@@ -85,7 +85,7 @@ Many lessons include a small, auto-graded coding exercise that models a real pip
     { term: "Matrix", definition: "A strategy that runs one job definition many times with different combinations of variables." },
     { term: "Artifact", definition: "A file or set of files a job uploads so later jobs or people can download it." },
     { term: "Cache key", definition: "The identifier used to save and restore a dependency cache, usually built from a lockfile hash." },
-    { term: "Required status check", definition: "A check that must succeed before a pull request can merge into a protected branch." },
+    { term: "Required status check", definition: "A check that must pass before a pull request can merge into a protected branch. Skipped and neutral results count as passing." },
     { term: "GITHUB_TOKEN", definition: "A short-lived token GitHub creates for each job, with permissions controlled by the permissions key." },
     { term: "Environment", definition: "A named deployment target with its own secrets and protection rules such as required reviewers." },
     { term: "OIDC", definition: "OpenID Connect: lets a workflow exchange a signed identity token for short-lived cloud credentials instead of storing long-lived keys." },
@@ -285,7 +285,7 @@ for name, minutes, fails in stages:
 # red after 3.5 minutes at unit
 \`\`\`
 
-Swap the order so integration runs first and the same broken change takes 12.5 minutes to turn red. Same tests, same failure, four times slower feedback.
+Swap the order so integration runs first and the same broken change takes 12.5 minutes to turn red. Same tests, same failure, more than three times slower feedback.
 
 :::tip
 Look at your last ten red runs. Which stage failed most often, and how far into the pipeline was it? That tells you what to move earlier.
@@ -375,7 +375,7 @@ Either way, the pull request is where CI meets review: GitHub runs workflows tri
 
 ## Required status checks
 
-A check that reports red but can still be merged is advice, not a rule. To make it a rule, protect the branch, either with a classic **branch protection rule** or a **ruleset**, both found in the repository settings, and add **required status checks**. Then GitHub blocks the merge button until every required check has succeeded on the latest commit of the PR. You can also require approving reviews and that branches be up to date before merging.
+A check that reports red but can still be merged is advice, not a rule. To make it a rule, protect the branch, either with a classic **branch protection rule** or a **ruleset**, both found in the repository settings, and add **required status checks**. Then GitHub blocks the merge button until every required check has passed on the latest commit of the PR. A conclusion of success, skipped or neutral counts as a pass, so a required job that is **skipped** does not block the merge. You can also require approving reviews and that branches be up to date before merging.
 
 Required checks are matched **by name**. For a GitHub Actions job, the check name is the job's \`name\` (or its id if no name is set). Two consequences follow:
 
@@ -390,6 +390,8 @@ A repository requires the check \`test\`. The workflow below was edited to give 
 name: CI
 on:
   pull_request:
+permissions:
+  contents: read
 jobs:
   test:
     name: Unit tests (Node 22)
@@ -400,7 +402,7 @@ jobs:
       - run: npm test
 \`\`\`
 
-Every new PR now shows a green "Unit tests (Node 22)" check, yet the merge button stays disabled. The required check is still called \`test\`, which no job reports any more. The fix is to update the required check in the branch settings to the new name, or keep the name stable. A good habit is to give jobs short, stable names and avoid putting versions in names of required checks; for matrix jobs, require a single summary job that \`needs\` the matrix.
+Every new PR now shows a green "Unit tests (Node 22)" check, yet the merge button stays disabled. The required check is still called \`test\`, which no job reports any more. The fix is to update the required check in the branch settings to the new name, or keep the name stable. A good habit is to give jobs short, stable names and avoid putting versions in names of required checks; for matrix jobs, require a single summary job that \`needs\` the matrix. Give that job \`if: always()\` and make it fail unless the matrix succeeded. Without that, a failing matrix leaves the summary job skipped, and a skipped check does not block merging. Module 2 shows the full pattern.
 
 ## Misconception: "admins can just merge, so protection is pointless"
 
@@ -416,23 +418,26 @@ The exact settings pages change over time. The GitHub docs pages on rulesets and
           keyTerms: [
             { term: "Trunk-based development", definition: "Working in short-lived branches merged into main frequently, often with feature flags." },
             { term: "Branch protection / ruleset", definition: "Repository settings that enforce rules, such as required checks and reviews, on matching branches." },
-            { term: "Required status check", definition: "A named check that must succeed on a PR's latest commit before it can merge." },
+            { term: "Required status check", definition: "A named check that must report success, skipped or neutral on a PR's latest commit before it can merge." },
           ],
           exercise: {
             type: "code",
             language: "python",
             title: "Can this pull request merge?",
-            prompt: "Write `merge_blockers(required, reported, approvals, min_approvals)`.\n\n- `required` is a list of required check names.\n- `reported` is a dict mapping check names to conclusions such as `\"success\"` or `\"failure\"`.\n- Return a list of human-readable blocker strings, in this order: one `\"missing: <name>\"` for each required check not in `reported`, then one `\"failed: <name>\"` for each required check whose conclusion is not `\"success\"` (both in the order of `required`), then `\"needs approvals\"` if `approvals < min_approvals`.\n- Checks that are reported but not required never block. An empty list means the PR can merge.",
+            prompt: "Write `merge_blockers(required, reported, approvals, min_approvals)`.\n\n- `required` is a list of required check names.\n- `reported` is a dict mapping check names to conclusions such as `\"success\"`, `\"skipped\"` or `\"failure\"`. As on GitHub, `\"success\"`, `\"skipped\"` and `\"neutral\"` all count as passing.\n- Return a list of human-readable blocker strings, in this order: one `\"missing: <name>\"` for each required check not in `reported`, then one `\"failed: <name>\"` for each required check with any other conclusion (both in the order of `required`), then `\"needs approvals\"` if `approvals < min_approvals`.\n- Checks that are reported but not required never block. An empty list means the PR can merge.",
             starter: "def merge_blockers(required, reported, approvals, min_approvals):\n    blockers = []\n    # check required names against reported conclusions\n    return blockers\n",
-            solution: "def merge_blockers(required, reported, approvals, min_approvals):\n    blockers = []\n    for name in required:\n        if name not in reported:\n            blockers.append(\"missing: \" + name)\n    for name in required:\n        if name in reported and reported[name] != \"success\":\n            blockers.append(\"failed: \" + name)\n    if approvals < min_approvals:\n        blockers.append(\"needs approvals\")\n    return blockers\n",
+            solution: "PASSING = {\"success\", \"skipped\", \"neutral\"}\n\n\ndef merge_blockers(required, reported, approvals, min_approvals):\n    blockers = []\n    for name in required:\n        if name not in reported:\n            blockers.append(\"missing: \" + name)\n    for name in required:\n        if name in reported and reported[name] not in PASSING:\n            blockers.append(\"failed: \" + name)\n    if approvals < min_approvals:\n        blockers.append(\"needs approvals\")\n    return blockers\n",
             tests: [
               { name: "all good", check: "merge_blockers(['test', 'lint'], {'test': 'success', 'lint': 'success'}, 1, 1) == []" },
               { name: "renamed job leaves required check missing", check: "merge_blockers(['test'], {'Unit tests (Node 22)': 'success'}, 1, 1) == ['missing: test']" },
               { name: "failure is reported", check: "merge_blockers(['test', 'lint'], {'test': 'failure', 'lint': 'success'}, 2, 1) == ['failed: test']" },
               { name: "optional checks never block", check: "merge_blockers(['test'], {'test': 'success', 'preview': 'failure'}, 1, 1) == []" },
               { name: "combined blockers in order", check: "merge_blockers(['a', 'b'], {'b': 'failure'}, 0, 1) == ['missing: a', 'failed: b', 'needs approvals']" },
+              { name: "missing checks come before failed ones", check: "merge_blockers(['a', 'b'], {'a': 'failure'}, 1, 1) == ['missing: b', 'failed: a']" },
+              { name: "skipped and neutral count as passing", check: "merge_blockers(['deploy', 'scan'], {'deploy': 'skipped', 'scan': 'neutral'}, 1, 1) == []" },
+              { name: "a cancelled check blocks", check: "merge_blockers(['test'], {'test': 'cancelled'}, 1, 1) == ['failed: test']" },
             ],
-            hints: ["Loop over required twice: once for missing names, once for non-success conclusions.", "Use `name in reported` to test whether a check was reported."],
+            hints: ["Loop over required twice: once for missing names, once for conclusions that do not count as passing.", "Use `name in reported` to test whether a check was reported."],
           },
           check: [
             {
@@ -544,7 +549,7 @@ Each job gets its **own fresh runner**. Steps within a job share a filesystem an
 
 ## Actions versus run steps
 
-\`actions/checkout@v7\` means "the \`checkout\` action from the \`actions\` organisation on GitHub, at the ref \`v7\`". The ref is a tag that the maintainers move to the latest v7 release. Version tags shown in this course were the current major versions in the official docs and READMEs in December 2026; check each action's releases page when you start a project, and in module 4 you will pin to exact commit SHAs.
+\`actions/checkout@v7\` means "the \`checkout\` action from the \`actions\` organisation on GitHub, at the ref \`v7\`". The ref is a tag that the maintainers move to the latest v7 release. Version tags shown in this course were the current major versions in the official docs and READMEs in December 2026; check each action's releases page when you start a project, and in module 4 you will fix them to exact commits.
 
 ## Misconception: "steps run in separate shells, but failures inside a pipe are caught"
 
@@ -641,7 +646,7 @@ YAML is whitespace-sensitive. Indent with spaces, and when a workflow does not a
           {
             type: "order",
             prompt: "Put these pipeline stages in the order that gives the fastest feedback for a typical web service.",
-            items: ["Lint and format check", "Unit tests", "Build the container image", "Integration tests against a database", "Deploy to staging", "Deploy to production"],
+            items: ["Lint and format check", "Unit tests", "Build the container image", "Integration tests that run the built image against a database", "Deploy to staging", "Deploy to production"],
             explain: "Cheap, fast and frequently failing checks first; slow checks that need a built artifact later; deployments last.",
           },
           {
@@ -765,6 +770,40 @@ When an event has both \`branches\` and \`paths\`, **both** must be satisfied. A
 
 They are, until a required check depends on that workflow. As you saw in module 1, a skipped workflow reports nothing, and a required check waits forever. Safer patterns are to filter at the **job** level with \`if:\` conditions (GitHub documents that a job skipped by its \`if\` condition reports its status as success, so it does not block a merge), or to leave the required workflow unfiltered and keep it fast.
 
+An \`if:\` condition cannot see the list of changed files, so a first job has to work it out. For a \`pull_request\` run, checkout fetches a merge commit whose first parent is the base branch:
+
+\`\`\`yaml
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      code: \${{ steps.diff.outputs.code }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+      - id: diff
+        shell: bash
+        run: |
+          if git diff --quiet HEAD^1 HEAD -- . ':(exclude)docs' ':(exclude)*.md'; then
+            echo "code=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "code=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  test:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm ci && npm test
+\`\`\`
+
+The filter names what is safe to **ignore**, here the \`docs\` folder and Markdown files. Any other change, including one to a test, \`package.json\` or a workflow file, runs the tests. A list of folders to include is riskier: forget one, and a broken change is skipped and can merge.
+
+Module 3 explains \`needs\` and outputs. Make \`changes\` a required check as well as \`test\`: if \`changes\` fails, \`test\` is skipped, and a skipped job does not block a merge. If you require one summary job instead, use the version in the matrix lesson that allows for skipped tests.
+
 ## Try it: test your filters locally
 
 You cannot run GitHub's matcher on your laptop, but you can list what a PR changes and reason about it:
@@ -796,6 +835,8 @@ Feed that list through the filter rules by hand, or with the matcher you write i
               { name: "single star stops at a slash", check: "included(['releases/*'], 'releases/1.0') === true && included(['releases/*'], 'releases/1.0/hotfix') === false" },
               { name: "later negation excludes", check: "included(['src/**', '!src/**/*.md'], 'src/api/README.md') === false && included(['src/**', '!src/**/*.md'], 'src/api/server.js') === true" },
               { name: "positive after negation re-includes", check: "included(['!docs/**', 'docs/api/**'], 'docs/api/ref.md') === true" },
+              { name: "an exclusion holds when later patterns do not match", check: "included(['src/**', '!src/gen/**', 'lib/**'], 'src/gen/a.js') === false" },
+              { name: "only exclusions means nothing is included", check: "included(['!docs/**'], 'src/a.js') === false" },
               { name: "docs-only change does not trigger", check: "shouldTrigger({ branches: ['main'], paths: ['src/**'] }, { branch: 'main', files: ['docs/intro.md'] }) === false" },
               { name: "one included file is enough", check: "shouldTrigger({ paths: ['src/**'] }, { branch: 'feature/x', files: ['docs/intro.md', 'src/app.js'] }) === true" },
               { name: "both filters must pass", check: "shouldTrigger({ branches: ['main'], paths: ['src/**'] }, { branch: 'dev', files: ['src/app.js'] }) === false" },
@@ -885,7 +926,7 @@ In CI, use \`npm ci\`, not \`npm install\`:
 
 | | \`npm install\` | \`npm ci\` |
 |---|---|---|
-| Reads | package.json, may update the lockfile | the lockfile only |
+| Reads | package.json, may update the lockfile | the lockfile, after checking it against package.json |
 | Lockfile out of sync | rewrites it | fails with an error |
 | Existing node_modules | updates it | deletes it first |
 
@@ -942,16 +983,18 @@ Change one byte of input and the hash changes completely, which is why a mismatc
             type: "code",
             language: "python",
             title: "Find requirements that break --require-hashes",
-            prompt: "Write `hash_mode_problems(lines)`. Each item in `lines` is one requirement written on a single line, such as `\"flask==3.1.0 --hash=sha256:abc\"`. Ignore blank lines and lines starting with `#`. Return the package names (the text before any of `=`, `<`, `>`, `~`, `!` or a space) of requirements that are **not** pinned with `==` or that have **no** `--hash=sha256:` option, in the order they appear.",
+            prompt: "Write `hash_mode_problems(lines)`. Each item in `lines` is one requirement written on a single line, such as `\"flask==3.1.0 --hash=sha256:abc\"`. Ignore blank lines and lines starting with `#`. Return the package names (the text before any of `=`, `<`, `>`, `~`, `!` or a space) of requirements that are **not** pinned with `==` or that have **no** `--hash=sha256:` option, in the order they appear. An `==` inside an environment marker, the condition after a `;`, is not a pin.",
             starter: "def hash_mode_problems(lines):\n    problems = []\n    return problems\n",
-            solution: "def package_name(line):\n    name = \"\"\n    for ch in line:\n        if ch in \"=<>~! \":\n            break\n        name += ch\n    return name\n\n\ndef hash_mode_problems(lines):\n    problems = []\n    for raw in lines:\n        line = raw.strip()\n        if not line or line.startswith(\"#\"):\n            continue\n        pinned = \"==\" in line\n        hashed = \"--hash=sha256:\" in line\n        if not (pinned and hashed):\n            problems.append(package_name(line))\n    return problems\n",
+            solution: "def package_name(line):\n    name = \"\"\n    for ch in line:\n        if ch in \"=<>~! \":\n            break\n        name += ch\n    return name\n\n\ndef hash_mode_problems(lines):\n    problems = []\n    for raw in lines:\n        line = raw.strip()\n        if not line or line.startswith(\"#\"):\n            continue\n        pinned = \"==\" in line.split(\";\")[0]\n        hashed = \"--hash=sha256:\" in line\n        if not (pinned and hashed):\n            problems.append(package_name(line))\n    return problems\n",
             tests: [
               { name: "fully pinned and hashed passes", check: "hash_mode_problems(['flask==3.1.0 --hash=sha256:aa11']) == []" },
               { name: "range is flagged", check: "hash_mode_problems(['requests>=2.31 --hash=sha256:bb22']) == ['requests']" },
               { name: "missing hash is flagged", check: "hash_mode_problems(['pytest==8.3.3']) == ['pytest']" },
               { name: "comments and blanks ignored, order kept", check: "hash_mode_problems(['# tools', '', 'black~=24.0', 'flask==3.1.0 --hash=sha256:aa11', 'click']) == ['black', 'click']" },
+              { name: "a hash does not excuse a loose version", check: "hash_mode_problems(['black~=24.0 --hash=sha256:cc33']) == ['black']" },
+              { name: "== in a marker is not a pin", check: "hash_mode_problems(['requests>=2.31 ; python_version == \"3.12\" --hash=sha256:dd44']) == ['requests']" },
             ],
-            hints: ["Strip each line, skip empty ones and comments, then test for both substrings.", "Build the name character by character until you hit one of the separator characters."],
+            hints: ["Strip each line, skip empty ones and comments, then test for both substrings. Look for `==` only before any `;`.", "Build the name character by character until you hit one of the separator characters."],
           },
           check: [
             {
@@ -1043,7 +1086,7 @@ How restoring works:
 
 1. If a cache with exactly \`key\` exists, it is restored and the output \`cache-hit\` is \`true\`.
 2. Otherwise each entry in \`restore-keys\` is tried in order as a **prefix**. If several caches start with that prefix, the most recently created one wins. \`cache-hit\` is \`false\`, because this is a partial match.
-3. If nothing matches, the job continues with no cache.
+3. If nothing matches, the job continues with no cache, and \`cache-hit\` is an empty string. So test for \`!= 'true'\`, not \`== 'false'\`.
 
 When the job succeeds and there was no exact hit, the action saves a new cache under \`key\`. Caches are **immutable**: an existing key is never overwritten, which is why the key must change whenever the content should. \`hashFiles('requirements.txt')\` does exactly that: edit the file and the key changes.
 
@@ -1086,10 +1129,12 @@ On Linux the command is \`sha256sum\`; macOS ships \`shasum -a 256\`. \`hashFile
             starter: "function restoreCache(key, restoreKeys, caches) {\n  return { cacheHit: false, matchedKey: null };\n}",
             solution: "function restoreCache(key, restoreKeys, caches) {\n  if (caches.some((c) => c.key === key)) return { cacheHit: true, matchedKey: key };\n  for (const prefix of restoreKeys) {\n    const matches = caches.filter((c) => c.key.startsWith(prefix));\n    if (matches.length > 0) {\n      let newest = matches[0];\n      for (const m of matches) if (m.created > newest.created) newest = m;\n      return { cacheHit: false, matchedKey: newest.key };\n    }\n  }\n  return { cacheHit: false, matchedKey: null };\n}",
             tests: [
-              { name: "exact key is a hit", check: "JSON.stringify(restoreCache('npm-Linux-abc', ['npm-Linux-'], [{key:'npm-Linux-abc',created:1},{key:'npm-Linux-zzz',created:9}])) === JSON.stringify({cacheHit:true,matchedKey:'npm-Linux-abc'})" },
-              { name: "prefix picks the newest", check: "JSON.stringify(restoreCache('npm-Linux-new', ['npm-Linux-'], [{key:'npm-Linux-old1',created:1},{key:'npm-Linux-old2',created:5},{key:'npm-macOS-x',created:9}])) === JSON.stringify({cacheHit:false,matchedKey:'npm-Linux-old2'})" },
+              { name: "exact key is a hit", check: "(r => r.cacheHit === true && r.matchedKey === 'npm-Linux-abc')(restoreCache('npm-Linux-abc', ['npm-Linux-'], [{key:'npm-Linux-abc',created:1},{key:'npm-Linux-zzz',created:9}]))" },
+              { name: "prefix picks the newest", check: "(r => r.cacheHit === false && r.matchedKey === 'npm-Linux-old2')(restoreCache('npm-Linux-new', ['npm-Linux-'], [{key:'npm-Linux-old1',created:1},{key:'npm-Linux-old2',created:5},{key:'npm-macOS-x',created:9}]))" },
               { name: "restore keys are tried in order", check: "restoreCache('pip-Linux-3.13-h2', ['pip-Linux-3.13-', 'pip-Linux-'], [{key:'pip-Linux-3.12-h1',created:9},{key:'pip-Linux-3.13-h1',created:2}]).matchedKey === 'pip-Linux-3.13-h1'" },
-              { name: "nothing matches", check: "JSON.stringify(restoreCache('a', ['b-'], [{key:'c',created:1}])) === JSON.stringify({cacheHit:false,matchedKey:null})" },
+              { name: "nothing matches", check: "(r => r.cacheHit === false && r.matchedKey === null)(restoreCache('a', ['b-'], [{key:'c',created:1}]))" },
+              { name: "newest wins even when it is listed first", check: "restoreCache('npm-Linux-new', ['npm-Linux-'], [{key:'npm-Linux-a',created:5},{key:'npm-Linux-b',created:1}]).matchedKey === 'npm-Linux-a'" },
+              { name: "a restore key matches only at the start of a key", check: "restoreCache('npm-Linux-new', ['npm-Linux-'], [{key:'old-npm-Linux-a',created:5}]).matchedKey === null" },
             ],
             hints: ["Check for an exact match before looking at restore keys.", "Return as soon as one prefix has matches; later prefixes are only fallbacks."],
           },
@@ -1116,7 +1161,7 @@ On Linux the command is \`sha256sum\`; macOS ships \`shasum -a 256\`. \`hashFile
               feedback: [
                 "A restore happened, but cache-hit specifically reports an exact key match.",
                 "Correct. cache-hit is true only when the primary key matched exactly.",
-                "There is no third value. It is true or false.",
+                "There is no value called partial. A prefix match reports false, and a complete miss leaves the output empty.",
                 "The output is set; it is false for a restore-key match.",
               ],
               explain: "A prefix match restores an older cache and reports cache-hit as false, so install steps must still run.",
@@ -1209,7 +1254,7 @@ A red check is the start of debugging, not the end. Make results easy to read:
 
 ## Requiring a matrix in branch protection
 
-Matrix check names include their values, so adding Node 26 next year would change the set of checks that branch protection must list. A common pattern is one small summary job that depends on the matrix and is the only required check:
+Matrix check names include their values, so adding Node 26 would change the set of checks that branch protection must list. A common pattern is one small summary job that depends on the matrix and is the only required check:
 
 \`\`\`yaml
   ci-passed:
@@ -1220,7 +1265,29 @@ Matrix check names include their values, so adding Node 26 next year would chang
       - run: test "\${{ needs.test.result }}" = "success"
 \`\`\`
 
-\`needs.test.result\` is \`success\` only if every matrix job succeeded. The \`if: always()\` makes the job report a real failure instead of being skipped, which matters because a skipped job counts as passing.
+\`needs.test.result\` is \`success\` when every matrix job succeeded. Do not rely on it to catch a failure you have allowed with \`continue-on-error\`. The \`if: always()\` makes the job report a real failure instead of being skipped, which matters because a skipped job counts as passing.
+
+If the workflow has the \`changes\` job from the triggers lesson, that version would block a documentation-only pull request, because \`test\` is skipped. Accept a skipped \`test\` only when \`changes\` succeeded and reported no code changes:
+
+\`\`\`yaml
+  ci-passed:
+    needs: [changes, test]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - shell: bash
+        env:
+          CHANGES: \${{ needs.changes.result }}
+          CODE: \${{ needs.changes.outputs.code }}
+          TEST: \${{ needs.test.result }}
+        run: |
+          [[ "$CHANGES" == "success" ]] || exit 1
+          if [[ "$CODE" == "false" ]]; then
+            [[ "$TEST" == "skipped" ]]
+          else
+            [[ "$TEST" == "success" ]]
+          fi
+\`\`\`
 
 ## Misconception: "more combinations means more confidence"
 
@@ -1246,6 +1313,8 @@ Write the matrix above in a throwaway repository and predict the job list before
               { name: "exclude removes matching combinations", check: "(r => r.length === 3 && !r.some(c => c.os === 'windows' && c.node === 22))(expandMatrix({ os: ['ubuntu', 'windows'], node: [22, 24], exclude: [{ os: 'windows', node: 22 }] }))" },
               { name: "include adds keys or creates a combination", check: "(r => r.map(c => Object.keys(c).sort().map(k => k + '=' + c[k]).join(',')).sort().join(' | '))(expandMatrix({ os: ['ubuntu', 'windows'], node: [22, 24], exclude: [{ os: 'windows', node: 22 }], include: [{ os: 'ubuntu', node: 24, coverage: true }, { os: 'macos', node: 24 }] })) === 'coverage=true,node=24,os=ubuntu | node=22,os=ubuntu | node=24,os=macos | node=24,os=windows'" },
               { name: "GitHub docs fruit example", check: "(r => r.map(c => Object.keys(c).sort().map(k => k + '=' + c[k]).join(',')).sort().join(' | '))(expandMatrix({ fruit: ['apple', 'pear'], animal: ['cat', 'dog'], include: [{ color: 'green' }, { color: 'pink', animal: 'cat' }, { fruit: 'apple', shape: 'circle' }, { fruit: 'banana' }, { fruit: 'banana', animal: 'cat' }] })) === 'animal=cat,color=pink,fruit=apple,shape=circle | animal=cat,color=pink,fruit=pear | animal=cat,fruit=banana | animal=dog,color=green,fruit=apple,shape=circle | animal=dog,color=green,fruit=pear | fruit=banana'" },
+              { name: "a partial exclude removes every match", check: "(r => r.length === 2 && r.every(c => c.os === 'ubuntu'))(expandMatrix({ python: ['3.12', '3.13'], os: ['ubuntu', 'windows'], exclude: [{ os: 'windows' }] }))" },
+              { name: "include can add back an excluded combination", check: "expandMatrix({ os: ['ubuntu', 'windows'], node: [22, 24], exclude: [{ os: 'windows', node: 22 }], include: [{ os: 'windows', node: 22 }] }).length === 4" },
               { name: "include-only matrix", check: "expandMatrix({ include: [{ site: 'a' }, { site: 'b' }] }).length === 2" },
             ],
             hints: ["Build the cross product one variable at a time, copying each partial combination.", "Remember how many combinations existed before processing include, and only merge into those."],
@@ -1439,7 +1508,9 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      - run: echo "Building version \${{ needs.version.outputs.version }}"
+      - env:
+          VERSION: \${{ needs.version.outputs.version }}
+        run: echo "Building version $VERSION"
 
   notify:
     needs: [build]
@@ -1470,7 +1541,7 @@ In an \`if\`, the \`\${{ }}\` wrapper is optional, so \`if: github.ref == 'refs/
 
 ## Misconception: "if: always() is the safe choice for cleanup and reports"
 
-\`always()\` also runs when someone cancels the run, which can mean a deploy or a long upload starts after a person deliberately stopped the pipeline. For reports, \`!cancelled()\` is usually what you mean: run on success or failure, but respect cancellation. Keep \`always()\` for genuine cleanup, such as releasing a lock.
+\`always()\` also runs when someone cancels the run, which can mean a deploy or a long upload starts after a person deliberately stopped the pipeline. For reports, \`!cancelled()\` is usually what you mean: run on success or failure, but respect cancellation. Keep \`always()\` for genuine cleanup, such as releasing a lock, and for a required summary job. That job must report a failure even when the run is cancelled, because a skipped required check counts as passing.
 
 A second trap: when a job in \`needs\` fails, its dependants are **skipped**, not failed. A required check on a skipped deploy job can therefore look "fine". Put the checks you care about on jobs that actually ran.
 
@@ -1521,6 +1592,7 @@ The runner reads that file after the step ends and turns each line into an outpu
               { name: "longer chain", check: "JSON.stringify(jobWaves({ deploy: ['build'], build: ['test'], test: [], docs: [] })) === JSON.stringify([['docs', 'test'], ['build'], ['deploy']])" },
               { name: "unknown need throws", check: "(() => { try { jobWaves({ build: ['tests'] }); return false; } catch (e) { return e instanceof Error; } })()" },
               { name: "cycle throws", check: "(() => { try { jobWaves({ a: ['b'], b: ['a'] }); return false; } catch (e) { return e instanceof Error; } })()" },
+              { name: "a longer cycle throws too", check: "(() => { try { jobWaves({ start: [], a: ['b'], b: ['c'], c: ['a'] }); return false; } catch (e) { return e instanceof Error; } })()" },
               { name: "empty workflow", check: "jobWaves({}).length === 0" },
             ],
             hints: ["Repeatedly pick every unfinished job whose needs are all finished.", "If a round picks nothing while jobs remain, there must be a cycle."],
@@ -1555,7 +1627,7 @@ The runner reads that file after the step ends and turns each line into an outpu
           takeaways: [
             "needs turns parallel jobs into stages; dependants of a failed job are skipped unless a status function overrides it.",
             "Pass small strings with GITHUB_OUTPUT and job outputs, and files with artifacts.",
-            "Prefer !cancelled() for reports and reserve always() for real cleanup; wrap expressions that start with ! in ${{ }}.",
+            "Prefer !cancelled() for reports; reserve always() for real cleanup and required summary jobs; wrap expressions that start with ! in ${{ }}.",
           ],
           resources: [
             { title: "GitHub Docs: Evaluate expressions in workflows and actions", url: "https://docs.github.com/en/actions/reference/workflows-and-actions/expressions", note: "Operators, functions and status checks" },
@@ -1601,6 +1673,7 @@ jobs:
         with:
           node-version: \${{ inputs.node-version }}
           cache: npm
+          registry-url: https://registry.npmjs.org
       - run: npm ci
         env:
           NODE_AUTH_TOKEN: \${{ secrets.npm-token }}
@@ -1624,7 +1697,9 @@ jobs:
       npm-token: \${{ secrets.NPM_TOKEN }}
 \`\`\`
 
-From another repository you would write \`uses: example-org/shared-workflows/.github/workflows/node-ci.yml@v1\`. Secrets are **not** passed automatically: list each one, or write \`secrets: inherit\` to pass all of the caller's secrets (only between repositories in the same organisation or enterprise). Environment variables set with \`env\` in the caller are not passed either. The called workflow's jobs appear in the caller's run, and the caller cannot add steps to them.
+From another repository you would write \`uses: example-org/shared-workflows/.github/workflows/node-ci.yml@v1\`. Secrets are **not** passed automatically: list each one, or write \`secrets: inherit\` to pass all of the caller's secrets (only between repositories in the same organisation or enterprise). Environment variables set with \`env\` in the caller are not passed either. \`registry-url\` matters here: it makes \`setup-node\` write an \`.npmrc\` that reads \`NODE_AUTH_TOKEN\`, so \`npm ci\` can use the token. The called workflow's jobs appear in the caller's run, and the caller cannot add steps to them.
+
+Token permissions only go down. A called workflow can reduce the \`GITHUB_TOKEN\` permissions the caller gives it, but never raise them. If a called job needs \`packages: write\`, the calling job must grant it.
 
 ## Composite actions: share steps
 
@@ -1666,11 +1741,11 @@ A reusable workflow can return values. Map a job output to a workflow output und
 
 ## Misconception: "reusing a workflow means I can't see or pin what runs"
 
-You can and should pin it: reference a tag or, better, a commit SHA for shared workflows from other repositories, just as you would for third-party actions. Changes to a shared workflow then reach callers only when they update the reference, ideally through a reviewed pull request.
+You can and should pin it: reference a full commit SHA for shared workflows from other repositories, or a tag if you trust whoever controls it. With a SHA, changes to a shared workflow reach callers only when they update the reference, ideally through a reviewed pull request. A tag can be moved without the caller noticing.
 
 ## Try it
 
-In a sandbox repository, move your setup steps into \`.github/actions/setup-project/action.yml\` and call it from two jobs. Then delete the \`shell: bash\` line and push: the run fails before any step executes, with an error about the missing \`shell\` property. Fix it, and you have proved both the reuse and the rule.`,
+In a sandbox repository, move your setup steps into \`.github/actions/setup-project/action.yml\` and call it from two jobs. Then delete the \`shell: bash\` line and push: checkout runs, then the job fails when it reaches the composite action, with an error about the missing \`shell\` property. Fix it, and you have proved both the reuse and the rule.`,
           keyTerms: [
             { term: "workflow_call", definition: "The trigger that makes a workflow callable as a job from other workflows." },
             { term: "Composite action", definition: "An action whose runs.using is composite: a list of steps executed inside the caller's job." },
@@ -1733,7 +1808,7 @@ In a sandbox repository, move your setup steps into \`.github/actions/setup-proj
           takeaways: [
             "Reusable workflows (workflow_call) share whole jobs; callers pass inputs and secrets explicitly.",
             "Composite actions share steps that run inside the caller's job; each run step needs a shell.",
-            "Pin shared workflows and actions to a tag or SHA so changes arrive through review.",
+            "Pin shared workflows to a full commit SHA so changes arrive through review; a tag can move.",
           ],
           resources: [
             { title: "GitHub Docs: Reuse workflows", url: "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows", note: "workflow_call, inputs, secrets and outputs" },
@@ -1885,14 +1960,14 @@ The exercise asks you to add the \`cancel-in-progress: true\` behaviour.`,
                 "redis, the service's name",
                 "localhost, through the mapped port",
                 "the container ID printed in the log",
-                "github.com, routed by the runner",
+                "host.docker.internal, Docker's name for the host",
               ],
               answer: 1,
               feedback: [
                 "The service name works when the job itself runs in a container on the same network.",
                 "Correct. Steps on the runner reach the service through the port mapped to localhost.",
                 "Container IDs change every run and are not how you address services.",
-                "Services run locally next to the job, not on github.com.",
+                "That name lets a container reach its host. These steps already run on the host.",
               ],
               explain: "On the runner, use localhost and the mapped port; inside a job container, use the service name.",
             },
@@ -1949,13 +2024,13 @@ Both kinds are ordinary pull requests, so your CI runs on them. That is the whol
 
 ## Updating actions, including SHA pins
 
-The \`github-actions\` ecosystem updates \`uses:\` references in your workflows. If you pin actions to commit SHAs with a version comment, as module 4 recommends, Dependabot can update the SHA and the comment together:
+The \`github-actions\` ecosystem updates \`uses:\` references in your workflows. Module 4 shows two ways to fix actions to exact commits: a workflow lockfile, or commit SHAs with a version comment. With a lockfile, Dependabot regenerates the matching entry in the same pull request. With SHAs, it can update the SHA and the comment together:
 
 \`\`\`yaml
 - uses: actions/checkout@<full-40-character-commit-sha> # v7.0.0
 \`\`\`
 
-(Copy real SHAs from the action's releases page; the placeholder above will not parse as a ref.) Pinning plus Dependabot gives you immutability without falling behind.
+(Copy real SHAs from the action's releases page; the placeholder above will not parse as a ref.) Either way you get fixed versions without falling behind. SHA pinning has one cost: Dependabot raises no vulnerability **alerts** for actions pinned to SHAs, so merge its version updates promptly.
 
 ## Dependabot pull requests are treated as untrusted
 
@@ -2194,7 +2269,7 @@ If a workflow has no \`permissions\` key at all, the token gets the **default** 
 
 ## Fork pull requests are restricted anyway
 
-For \`pull_request\` events from **forks**, GitHub gives the token read-only access and does not pass your secrets, whatever the workflow says. This is what makes it safe to run CI on strangers' code. Keep it that way; the next lessons show how people accidentally undo it.
+For \`pull_request\` events from **forks**, GitHub by default gives the token read-only access and does not pass your secrets, whatever permissions the workflow asks for. This is what makes it reasonable to run CI on strangers' code. Private repositories have settings that send write tokens or secrets to workflows from fork pull requests; leave them switched off. Keep the restriction in place: the next lessons show how people accidentally undo it.
 
 ## Misconception: "the token is short-lived, so its permissions don't matter"
 
@@ -2262,24 +2337,24 @@ Start every workflow with \`permissions: contents: read\`, then add write scopes
               prompt: "A workflow runs on `pull_request`. A contributor opens a PR from their fork. Your workflow has `permissions: contents: write`. What can the job's token do?",
               options: [
                 "Write to your repository, because the workflow requests write access",
-                "Read only, because fork pull requests always get a read-only token",
+                "Read only, because GitHub restricts the token for fork pull requests",
                 "Nothing at all, because forks get no token of any kind",
                 "Write, but only to branches whose names start with the fork's name",
               ],
               answer: 1,
               feedback: [
-                "Fork PRs under pull_request never get write access, whatever the workflow requests.",
-                "Correct. GitHub limits the token to read access and withholds secrets for fork PRs.",
+                "The permissions key cannot give write access to a fork PR. Only a private repository's own setting can, and it is off by default.",
+                "Correct. By default, GitHub limits the token to read access and withholds secrets for fork PRs.",
                 "A read-only token is still provided so the job can check out code.",
                 "There is no per-branch write access for fork tokens.",
               ],
-              explain: "pull_request runs from forks are deliberately restricted: read-only token and no secrets.",
+              explain: "pull_request runs from forks are deliberately restricted by default: read-only token and no secrets.",
             },
           ],
           takeaways: [
             "Declare permissions in every workflow; start from contents: read and add write scopes per job.",
             "Listing any scope sets the rest to none, and job-level permissions replace workflow-level ones.",
-            "Fork pull requests get a read-only token and no secrets under pull_request.",
+            "By default, fork pull requests get a read-only token and no secrets under pull_request.",
           ],
           resources: [
             { title: "GitHub Docs: GITHUB_TOKEN", url: "https://docs.github.com/en/actions/concepts/security/github_token", note: "Lifetime, scope and events it can trigger" },
@@ -2337,7 +2412,7 @@ Rotate secrets on a schedule and whenever someone with access leaves. Create the
 
 GitHub replaces the exact value of each secret with \`***\` in logs. That is a safety net, not a guarantee:
 
-- **Transformed values are not masked.** If a script prints the secret base64-encoded, URL-encoded or reversed, the log shows it in clear.
+- **Transformed values may not be masked.** The runner also looks for a few encoded forms of each secret, but GitHub does not guarantee that a transformed value is caught. A secret that a script reverses or splits can appear in full. Register every value you derive from a secret, including Base64 and URL-encoded forms, with \`::add-mask::\`.
 - **Structured secrets mask badly.** Store one value per secret, not a JSON blob of several.
 - **Values you generate at runtime** (a token fetched from an API) are unknown to GitHub. Mask them yourself with \`echo "::add-mask::$TOKEN"\` before anything else prints them.
 
@@ -2345,15 +2420,15 @@ GitHub replaces the exact value of each secret with \`***\` in logs. That is a s
 
 Debug output is exactly where transformed values appear: \`set -x\` traces, verbose HTTP clients that print headers, error messages that include connection strings. Never print secrets, masked or not, and remember that anyone who can read the logs, which on a public repository is everyone, can read whatever slips through.
 
-## Try it: why encoding defeats masking
+## Try it: how a transformation defeats masking
 
 \`\`\`bash
-printf '%s' 'example-not-a-real-token' | base64
+printf '%s\\n' 'example-not-a-real-token' | rev
 # Output:
-# ZXhhbXBsZS1ub3QtYS1yZWFsLXRva2Vu
+# nekot-laer-a-ton-elpmaxe
 \`\`\`
 
-The masker looks for \`example-not-a-real-token\`. The encoded line contains none of those characters in order, so it would be printed in full, and anyone can decode it.`,
+The masker looks for \`example-not-a-real-token\` and a few encoded forms of it. The reversed line is none of those, so it would be printed in full, and anyone can turn it back round.`,
           keyTerms: [
             { term: "Secret", definition: "An encrypted value available to workflows and masked in logs." },
             { term: "Configuration variable", definition: "A plain-text value read with the vars context, for non-sensitive settings." },
@@ -2364,7 +2439,7 @@ The masker looks for \`example-not-a-real-token\`. The encoded line contains non
             type: "code",
             language: "python",
             title: "Model log masking and its blind spot",
-            prompt: "Write `mask(log, secrets)` that returns `log` with every occurrence of every non-empty value in `secrets` replaced by `\"***\"`. Replace longer secrets first, so a secret that contains another is masked whole. Ignore empty strings in `secrets`.\n\nThe tests also show the limitation you just read about: an encoded secret is not masked.",
+            prompt: "Write `mask(log, secrets)` that returns `log` with every occurrence of every non-empty value in `secrets` replaced by `\"***\"`. Replace longer secrets first, so a secret that contains another is masked whole. Ignore empty strings in `secrets`.\n\nThis model masks exact values only. The tests also show the limitation you just read about: a transformed secret, here a reversed one, is not masked.",
             starter: "def mask(log, secrets):\n    return log\n",
             solution: "def mask(log, secrets):\n    values = sorted([s for s in secrets if s], key=len, reverse=True)\n    for value in values:\n        log = log.replace(value, \"***\")\n    return log\n",
             tests: [
@@ -2372,7 +2447,8 @@ The masker looks for \`example-not-a-real-token\`. The encoded line contains non
               { name: "masks every occurrence", check: "mask('a s1 b s1', ['s1']) == 'a *** b ***'" },
               { name: "longer secrets first", check: "mask('key=abc123', ['abc', 'abc123']) == 'key=***'" },
               { name: "empty secrets ignored", check: "mask('nothing here', ['']) == 'nothing here'" },
-              { name: "encoded value slips through (the limitation)", check: "mask('ZXhhbXBsZS1ub3QtYS1yZWFsLXRva2Vu', ['example-not-a-real-token']) == 'ZXhhbXBsZS1ub3QtYS1yZWFsLXRva2Vu'" },
+              { name: "longer secrets first, whatever order they are listed in", check: "mask('key=abc123', ['abc123', 'abc']) == 'key=***'" },
+              { name: "reversed value slips through (the limitation)", check: "mask('nekot-laer-a-ton-elpmaxe', ['example-not-a-real-token']) == 'nekot-laer-a-ton-elpmaxe'" },
             ],
             hints: ["Filter out empty strings, then sort by length, longest first.", "str.replace replaces every occurrence."],
           },
@@ -2418,7 +2494,7 @@ The masker looks for \`example-not-a-real-token\`. The encoded line contains non
           takeaways: [
             "Secrets are encrypted and masked; variables are plain configuration. The most specific level wins.",
             "Put deploy credentials on environments so only gated deployment jobs can read them.",
-            "Masking misses transformed and runtime values: never print secrets, and use ::add-mask:: for generated ones.",
+            "Masking can miss transformed and runtime values: never print secrets, and register derived or generated ones with ::add-mask::.",
           ],
           resources: [
             { title: "GitHub Docs: Using secrets in GitHub Actions", url: "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets", note: "Creating and using secrets at each level" },
@@ -2469,7 +2545,7 @@ The expression now sets an environment variable. The script refers to \`$TITLE\`
 ## Risky triggers
 
 - **pull_request** runs the PR's code with a read-only token and no secrets for forks. This is the safe default for CI.
-- **pull_request_target** runs in the context of the **base** repository, with a token that can have write access and with access to secrets. It exists for tasks such as labelling PRs that never execute the PR's code. If a \`pull_request_target\` workflow checks out the PR head and runs \`npm install\` or a test script, the attacker's code runs with your secrets. Since v7, \`actions/checkout\` refuses to check out a fork's pull request code under this trigger and under \`workflow_run\`, unless you set \`allow-unsafe-pr-checkout: true\`. Treat that input as a warning sign in review. The guard covers only this action: a \`run\` step that fetches the PR with \`git\` or \`gh\` is just as dangerous. GitHub's guidance is to avoid it unless necessary and never to check out untrusted code in it.
+- **pull_request_target** runs in the context of the **base** repository, with a token that can have write access and with access to secrets. The workflow file, and any checkout that sets no \`ref\`, come from that repository's **default branch**, not from the pull request or the branch it targets. The event exists for tasks such as labelling PRs that never execute the PR's code. If a \`pull_request_target\` workflow checks out the PR head and runs \`npm install\` or a test script, the attacker's code runs with your secrets. Since v7, \`actions/checkout\` refuses to check out a fork's pull request code under this trigger and under \`workflow_run\`, unless you set \`allow-unsafe-pr-checkout: true\`. Treat that input as a warning sign in review. The guard covers only this action: a \`run\` step that fetches the PR with \`git\` or \`gh\` is just as dangerous. GitHub's guidance is to allow this event only when it is necessary, and not to check out, build or run code from an untrusted pull request with access to secrets or a privileged token. In public repositories, GitHub's default event policy **blocks** this event, so a new workflow that uses it may never start.
 - **workflow_run** starts a privileged workflow after another finishes. Artifacts it downloads from an untrusted run are untrusted input too.
 
 ## Misconception: "our repository is private, so injection can't happen"
@@ -2512,6 +2588,11 @@ The first command builds the script by text substitution, as \`\${{ }}\` does, a
               { name: "env indirection is safe", check: "injectableSteps([{ name: 'greet', run: 'echo \"$TITLE\"' }]).length === 0" },
               { name: "numbers and SHAs are fine", check: "injectableSteps([{ name: 'n', run: 'echo ${{ github.event.pull_request.number }} ${{ github.sha }}' }]).length === 0" },
               { name: "head_ref and commit messages are flagged", check: "JSON.stringify(injectableSteps([{ name: 'a', run: 'git switch ${{ github.head_ref }}' }, { name: 'b', run: 'echo ok' }, { name: 'c', run: 'echo \"${{ github.event.head_commit.message }}\"' }])) === JSON.stringify(['a', 'c'])" },
+              { name: "every expression in a step is checked", check: "JSON.stringify(injectableSteps([{ name: 'two', run: 'echo ${{ github.sha }} ${{ github.event.issue.title }}' }])) === JSON.stringify(['two'])" },
+              { name: "text outside an expression is ignored", check: "injectableSteps([{ name: 'note', run: '# never put github.head_ref or github.event.issue.title here' }]).length === 0" },
+              { name: "all the listed endings are flagged", check: "['pull_request.body', 'head_commit.author.name', 'head_commit.author.email', 'pull_request.head.label', 'pull_request.head.ref', 'pull_request.head.repo.default_branch', 'pages.page_name'].every((e) => injectableSteps([{ name: 's', run: 'echo ${{ github.event.' + e + ' }}' }]).length === 1)" },
+              { name: "only github.event values are matched by their ending", check: "injectableSteps([{ name: 's', run: 'echo ${{ inputs.title }}' }]).length === 0" },
+              { name: "spaces inside the braces are optional", check: "injectableSteps([{ name: 's', run: 'echo ${{github.event.issue.title}}' }]).length === 1" },
               { name: "uses steps without run are ignored", check: "injectableSteps([{ name: 'checkout' }]).length === 0" },
             ],
             hints: ["Use indexOf to find each \"${{\" and the next \"}}\" after it.", "Split the expression on dots and look at the last part."],
@@ -2532,7 +2613,7 @@ The first command builds the script by text substitution, as \`\${{ }}\` does, a
               prompt: "What is the main risk?",
               options: [
                 "Coverage numbers will be calculated for the base branch instead",
-                "The fork's code runs with your secrets",
+                "The fork's install scripts and tests run with your secrets",
                 "The checkout step will refuse the fork's commit and fail the run",
                 "Tests run twice, once for pull_request and once for the target",
               ],
@@ -2560,7 +2641,7 @@ The first command builds the script by text substitution, as \`\${{ }}\` does, a
           id: "supply-chain-oidc-and-leaks",
           title: "Pinning actions, OIDC credentials and responding to leaks",
           objectives: [
-            "Pin third-party actions to full commit SHAs and audit unpinned references",
+            "Fix action versions with a workflow lockfile or full commit SHAs, and audit unpinned references",
             "Explain how OIDC replaces long-lived cloud keys in a workflow",
             "Respond to a leaked secret in the right order",
           ],
@@ -2570,7 +2651,9 @@ The first command builds the script by text substitution, as \`\${{ }}\` does, a
 
 \`actions/checkout@v7\` refers to a Git **tag**, and tags can be moved to point at different code. Usually that is how maintainers ship fixes. If the maintainer's account or repository is compromised, it can also ship malware to everyone using the tag. In March 2025 this happened to the widely used \`tj-actions/changed-files\` action: its version tags were moved to a malicious commit that printed CI secrets into workflow logs. Workflows pinned to a full commit SHA kept running the old, safe code.
 
-A full-length (40-character) commit SHA is the only immutable reference:
+GitHub's strongest protection against this is a **workflow dependency lockfile**, generally available since October 2026. \`gh actions-lock\`, an extension for the GitHub CLI, generates \`.github/workflows/actions.lock\`. The file records the exact commit of every action your workflows use, including the actions that those actions use. When a workflow runs, GitHub runs the recorded commit and checks that it still comes from the same source repository. Your \`uses:\` lines can keep readable tags. Commit the file, review every change to it, and never edit it by hand.
+
+Where you cannot adopt a lockfile, pin each action to a full-length (40-character) commit SHA. Inside a \`uses:\` line, that is the only kind of reference that cannot move:
 
 \`\`\`yaml
 steps:
@@ -2578,7 +2661,9 @@ steps:
   - uses: ./.github/actions/setup-project
 \`\`\`
 
-The SHA above is a placeholder; copy real SHAs from each action's release page, from the action's own repository rather than a fork. Keep the version comment so humans and Dependabot know what it is. Local actions (\`./...\`) come from your own repository and are already pinned by your commit. Container actions referenced with \`docker://\` should use an image **digest** (\`@sha256:...\`) for the same reason. Organisations can also enforce SHA pinning and allow-list actions in their settings.
+The SHA above is a placeholder; copy real SHAs from each action's release page, from the action's own repository rather than a fork. Keep the version comment so humans and Dependabot know what it is. Local actions (\`./...\`) come from your own repository and are already pinned by your commit. Container actions referenced with \`docker://\` should use an image **digest** (\`@sha256:...\`) for the same reason. Rely on a plain tag only if you trust the action's creator, and accept that it can still move.
+
+A lockfile does not cover calls to reusable workflows (\`uses:\` at the job level), so pin those to a full SHA either way. Organisations can require lockfiles or SHA pinning, and allow-list actions, in their settings.
 
 ## OIDC: no stored cloud keys
 
@@ -2621,16 +2706,17 @@ Bots scan public pushes within seconds, and a rewritten history does not reach e
 
 \`\`\`bash
 cd "$(mktemp -d)" && mkdir -p .github/workflows
-printf 'steps:\\n  - uses: actions/checkout@v7\\n  - uses: ./.github/actions/setup-project\\n  - uses: actions/setup-node@0123456789abcdef0123456789abcdef01234567 # v7\\n  - uses: example-org/deploy-action@main\\n' > .github/workflows/audit.yml
-grep -nE 'uses: [^.][^@]*@(v[0-9]+|main|master)$' .github/workflows/audit.yml
+printf 'steps:\\n  - uses: actions/checkout@v7.0.1\\n  - uses: ./.github/actions/setup-project\\n  - uses: actions/setup-node@0123456789abcdef0123456789abcdef01234567 # v7\\n  - uses: example-org/deploy-action@main\\n' > .github/workflows/audit.yml
+grep -rn 'uses:' .github --include='*.yml' --include='*.yaml' | grep -vE "@[0-9a-f]{40}|@sha256:[0-9a-f]{64}|uses: *['\\"]?\\./"
 # Output:
-# 2:  - uses: actions/checkout@v7
-# 5:  - uses: example-org/deploy-action@main
+# .github/workflows/audit.yml:2:  - uses: actions/checkout@v7.0.1
+# .github/workflows/audit.yml:5:  - uses: example-org/deploy-action@main
 \`\`\`
 
-Branch references such as \`@main\` are the worst case: they change with every commit upstream.`,
+The first \`grep\` lists every \`uses:\` line in your workflows and in the composite actions under \`.github\`. The second drops the ones that are fixed to a SHA or digest, or are local. Searching for what is **not** pinned means an unusual tag or branch name cannot slip through. In a repository with a lockfile, a tag listed here is fine if the lockfile covers that workflow. Branch references such as \`@main\` are the worst case: they change with every commit upstream.`,
           keyTerms: [
             { term: "SHA pinning", definition: "Referencing an action by its full 40-character commit SHA so the code cannot change underneath you." },
+            { term: "Workflow lockfile", definition: "The generated file .github/workflows/actions.lock, which records the exact commit of every action your workflows use." },
             { term: "OIDC token", definition: "A short-lived signed identity token a job can exchange for cloud credentials." },
             { term: "Push protection", definition: "Secret scanning feature that blocks pushes containing detected secrets." },
           ],
@@ -2638,15 +2724,18 @@ Branch references such as \`@main\` are the worst case: they change with every c
             type: "code",
             language: "javascript",
             title: "Audit action references",
-            prompt: "Write `unpinned(refs)` returning the references that are **not** immutably pinned, in order. A reference is pinned if it is:\n\n- a local action starting with `./`, or\n- `docker://...` containing `@sha256:` followed by exactly 64 lowercase hex characters, or\n- any other reference whose part after the last `@` is exactly 40 lowercase hex characters.\n\nAnything else (tags, branches, missing `@`) is unpinned.",
+            prompt: "This audit is for a repository that has no workflow lockfile. Write `unpinned(refs)` returning the references that are **not** immutably pinned, in order. A reference is pinned if it is:\n\n- a local action starting with `./`, or\n- `docker://...` containing `@sha256:` followed by exactly 64 lowercase hex characters, or\n- any other reference whose part after the last `@` is exactly 40 lowercase hex characters.\n\nAnything else (tags, branches, missing `@`) is unpinned.",
             starter: "function isHex(text, length) {\n  if (text.length !== length) return false;\n  for (const ch of text) if (!\"0123456789abcdef\".includes(ch)) return false;\n  return true;\n}\n\nfunction unpinned(refs) {\n  return [];\n}",
             solution: "function isHex(text, length) {\n  if (text.length !== length) return false;\n  for (const ch of text) if (!\"0123456789abcdef\".includes(ch)) return false;\n  return true;\n}\n\nfunction isPinned(ref) {\n  if (ref.startsWith(\"./\")) return true;\n  if (ref.startsWith(\"docker://\")) {\n    const at = ref.indexOf(\"@sha256:\");\n    return at !== -1 && isHex(ref.slice(at + 8), 64);\n  }\n  const at = ref.lastIndexOf(\"@\");\n  return at !== -1 && isHex(ref.slice(at + 1), 40);\n}\n\nfunction unpinned(refs) {\n  return refs.filter((r) => !isPinned(r));\n}",
             tests: [
               { name: "tags and branches are unpinned", check: "JSON.stringify(unpinned(['actions/checkout@v7', 'example-org/deploy@main'])) === JSON.stringify(['actions/checkout@v7', 'example-org/deploy@main'])" },
               { name: "full SHA is pinned", check: "unpinned(['actions/checkout@0123456789abcdef0123456789abcdef01234567']).length === 0" },
               { name: "short SHA is not enough", check: "unpinned(['actions/checkout@0123456']).length === 1" },
+              { name: "40 characters that are not hex are not a SHA", check: "unpinned(['example-org/deploy@' + 'z'.repeat(40)]).length === 1" },
+              { name: "capital letters are not accepted in a SHA", check: "unpinned(['example-org/deploy@' + 'A'.repeat(40)]).length === 1" },
               { name: "local actions are pinned", check: "unpinned(['./.github/actions/setup-project']).length === 0" },
               { name: "docker digests", check: "JSON.stringify(unpinned(['docker://alpine:3.20', 'docker://alpine@sha256:' + 'a'.repeat(64)])) === JSON.stringify(['docker://alpine:3.20'])" },
+              { name: "a shortened digest is not enough", check: "unpinned(['docker://alpine@sha256:abc123']).length === 1" },
               { name: "reusable workflow references", check: "unpinned(['example-org/shared/.github/workflows/ci.yml@' + 'b'.repeat(40), 'example-org/shared/.github/workflows/ci.yml@v1']).length === 1" },
             ],
             hints: ["Handle the ./ and docker:// cases first.", "Use lastIndexOf(\"@\") and check the remainder with isHex(text, 40)."],
@@ -2656,10 +2745,10 @@ Branch references such as \`@main\` are the worst case: they change with every c
               type: "order",
               prompt: "You discover a cloud access key was committed to a public repository an hour ago. Put the response in order.",
               items: [
-                "Revoke or rotate the key at the provider",
-                "Check the provider's logs for use of the key during the exposure",
-                "Store a replacement properly, preferably via OIDC or a short-lived credential",
-                "Remove the key from the repository and add push protection to prevent a repeat",
+                "Revoke the exposed key at the provider",
+                "Check the provider's logs for use of the key before you revoked it",
+                "Create a replacement, preferably OIDC-based, limited in the light of what the logs showed",
+                "With the replacement working, clean the old key out of the repository and add push protection",
               ],
               explain: "Revocation stops misuse immediately; investigation, replacement and clean-up follow. Removing the commit first does nothing for copies already taken.",
             },
@@ -2683,11 +2772,12 @@ Branch references such as \`@main\` are the worst case: they change with every c
             },
           ],
           takeaways: [
-            "Pin third-party actions to full commit SHAs with a version comment, and let Dependabot update them.",
+            "Fix third-party actions to exact commits with a workflow lockfile, or with full SHAs and version comments, and let Dependabot update them.",
             "OIDC swaps a signed, short-lived identity token for temporary cloud credentials; no long-lived key is stored.",
             "After a leak, revoke first, then investigate, replace and prevent.",
           ],
           resources: [
+            { title: "GitHub Docs: Workflow dependency lockfiles", url: "https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles", note: "What actions.lock records and how it compares with SHA pinning" },
             { title: "GitHub Docs: OpenID Connect", url: "https://docs.github.com/en/actions/concepts/security/openid-connect", note: "How OIDC works with GitHub Actions" },
             { title: "GitHub Docs: About secret scanning", url: "https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning", note: "Detection and push protection" },
           ],
@@ -2768,7 +2858,7 @@ Branch references such as \`@main\` are the worst case: they change with every c
             code: "on: pull_request_target\npermissions:\n  contents: read\n  pull-requests: write\njobs:\n  label:\n    runs-on: ubuntu-latest\n    env:\n      GH_TOKEN: ${{ github.token }}\n      PR: ${{ github.event.pull_request.number }}\n    steps:\n      - uses: actions/checkout@v7\n      - run: gh pr checkout \"$PR\" && npm ci && npm run label",
             answerLine: 13,
             fix: "      - run: gh pr edit \"$PR\" --add-label needs-triage",
-            explain: "The checkout step fetches the trusted base branch. The run step then switches to the PR's code, and npm ci executes it with a write token. The guard in checkout v7 does not cover commands in a run step. Label using event data, without running PR code.",
+            explain: "The checkout step fetches the trusted default branch. The run step then switches to the PR's code, and npm ci executes it with a write token. The guard in checkout v7 does not cover commands in a run step. Label using event data, without running PR code.",
           },
           {
             type: "short",
@@ -2835,6 +2925,7 @@ jobs:
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}
             type=sha
+          flavor: latest=false
       - name: Build and maybe push
         id: build
         uses: docker/build-push-action@v7
@@ -2852,11 +2943,11 @@ Walk through the decisions:
 
 - **Permissions**: \`packages: write\` lets the \`GITHUB_TOKEN\` push to GHCR. Only this job gets it.
 - **Pull requests build but do not push.** Building proves the Dockerfile still works. Not pushing means a PR, including one from a fork, cannot put an image into your registry, and the login step is skipped because the token for fork PRs is read-only anyway.
-- **metadata-action** turns the Git context into tags: a push to \`main\` gives \`main\` and \`sha-<short sha>\`; a tag \`v1.4.2\` gives \`1.4.2\`, \`1.4\` and the SHA tag; a PR build gets \`pr-<number>\`. Pre-release versions such as \`v2.0.0-rc.1\` only get the full version tag, so \`2.0\` never points at a release candidate.
+- **metadata-action** turns the Git context into tags: a push to \`main\` gives \`main\` and \`sha-<short sha>\`; a tag \`v1.4.2\` gives \`1.4.2\`, \`1.4\` and the SHA tag; a PR build gets \`pr-<number>\` and a SHA tag, neither of them pushed. By default the action would also add \`latest\` to a stable version; \`flavor: latest=false\` turns that off, for the reason given below. Pre-release versions such as \`v2.0.0-rc.1\` only get the full version tag, so \`2.0\` never points at a release candidate.
 - **Layer caching** with \`type=gha\` stores Docker build layers in the Actions cache, so unchanged layers are not rebuilt.
 - Image names on GHCR must be **lowercase**. If your organisation name has capitals, lowercase it in the image name.
 
-As elsewhere in this course, the action versions were current in December 2026; pin them to SHAs for production use.
+As elsewhere in this course, the action versions were current in December 2026; lock them or pin them to SHAs for production use.
 
 ## Tags are labels; digests are identity
 
@@ -2884,14 +2975,17 @@ New packages on GHCR are private by default and can be linked to the repository 
             type: "code",
             language: "javascript",
             title: "Which tags does this build get?",
-            prompt: "Write `imageTags(event)` returning `{ push, tags }` using these simplified rules (inspired by docker/metadata-action):\n\n- The short SHA tag is `\"sha-\"` + the first 7 characters of `event.sha`.\n- `{ type: \"branch\", name, sha }`: push is true; tags are the branch name with every `/` replaced by `-`, then the SHA tag.\n- `{ type: \"pr\", number, sha }`: push is false; tags are `[\"pr-\" + number]`.\n- `{ type: \"tag\", name, sha }` where name is `v` + a version: push is true. If the version contains `-` (a pre-release) the tags are `[version, shaTag]`. Otherwise they are `[version, major + \".\" + minor, shaTag]`.",
+            prompt: "Write `imageTags(event)` returning `{ push, tags }` using these simplified rules (inspired by docker/metadata-action):\n\n- The short SHA tag is `\"sha-\"` + the first 7 characters of `event.sha`.\n- `{ type: \"branch\", name, sha }`: push is true; tags are the branch name with every `/` replaced by `-`, then the SHA tag.\n- `{ type: \"pr\", number, sha }`: push is false; tags are `[\"pr-\" + number]` (the real action adds a SHA tag here too).\n- `{ type: \"tag\", name, sha }` where name is `v` + a version: push is true. If the version contains `-` (a pre-release) the tags are `[version, shaTag]`. Otherwise they are `[version, major + \".\" + minor, shaTag]`.",
             starter: "function imageTags(event) {\n  return { push: false, tags: [] };\n}",
             solution: "function imageTags(event) {\n  const shaTag = \"sha-\" + event.sha.slice(0, 7);\n  if (event.type === \"pr\") return { push: false, tags: [\"pr-\" + event.number] };\n  if (event.type === \"branch\") return { push: true, tags: [event.name.split(\"/\").join(\"-\"), shaTag] };\n  const version = event.name.slice(1);\n  if (version.includes(\"-\")) return { push: true, tags: [version, shaTag] };\n  const parts = version.split(\".\");\n  return { push: true, tags: [version, parts[0] + \".\" + parts[1], shaTag] };\n}",
             tests: [
-              { name: "main branch", check: "JSON.stringify(imageTags({ type: 'branch', name: 'main', sha: '3f1c9a0e77b2' })) === JSON.stringify({ push: true, tags: ['main', 'sha-3f1c9a0'] })" },
-              { name: "branch names are sanitised", check: "imageTags({ type: 'branch', name: 'release/2.0', sha: 'abcdef123456' }).tags[0] === 'release-2.0'" },
-              { name: "pull requests do not push", check: "JSON.stringify(imageTags({ type: 'pr', number: 42, sha: 'abcdef123456' })) === JSON.stringify({ push: false, tags: ['pr-42'] })" },
+              { name: "main branch", check: "(r => r.push === true && JSON.stringify(r.tags) === JSON.stringify(['main', 'sha-3f1c9a0']))(imageTags({ type: 'branch', name: 'main', sha: '3f1c9a0e77b2' }))" },
+              { name: "branch names are sanitised", check: "imageTags({ type: 'branch', name: 'release/2.0', sha: 'abcdef123456' }).tags[0] === 'release-2.0' && imageTags({ type: 'branch', name: 'fix/api/login', sha: 'abcdef123456' }).tags[0] === 'fix-api-login'" },
+              { name: "pull requests do not push", check: "(r => r.push === false && JSON.stringify(r.tags) === JSON.stringify(['pr-42']))(imageTags({ type: 'pr', number: 42, sha: 'abcdef123456' }))" },
               { name: "stable version tag", check: "JSON.stringify(imageTags({ type: 'tag', name: 'v1.4.2', sha: '0011223344556677' }).tags) === JSON.stringify(['1.4.2', '1.4', 'sha-0011223'])" },
+              { name: "any hyphenated suffix is a pre-release", check: "JSON.stringify(imageTags({ type: 'tag', name: 'v2.0.0-beta.1', sha: '9988776655' }).tags) === JSON.stringify(['2.0.0-beta.1', 'sha-9988776'])" },
+              { name: "two-digit version parts", check: "JSON.stringify(imageTags({ type: 'tag', name: 'v10.12.3', sha: '0011223344556677' }).tags) === JSON.stringify(['10.12.3', '10.12', 'sha-0011223'])" },
+              { name: "version tags are pushed", check: "imageTags({ type: 'tag', name: 'v1.4.2', sha: '0011223344556677' }).push === true && imageTags({ type: 'tag', name: 'v2.0.0-rc.1', sha: '9988776655' }).push === true" },
               { name: "pre-release skips major.minor", check: "JSON.stringify(imageTags({ type: 'tag', name: 'v2.0.0-rc.1', sha: '9988776655' }).tags) === JSON.stringify(['2.0.0-rc.1', 'sha-9988776'])" },
             ],
             hints: ["Compute the SHA tag once at the top.", "Strip the leading v with slice(1), then split on dots for major and minor."],
@@ -2988,8 +3082,9 @@ jobs:
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v7
-      - run: ./scripts/deploy.sh staging "\${{ needs.build.outputs.digest }}"
+      - run: ./scripts/deploy.sh staging "$DIGEST"
         env:
+          DIGEST: \${{ needs.build.outputs.digest }}
           DEPLOY_TOKEN: \${{ secrets.DEPLOY_TOKEN }}
 
   smoke-test:
@@ -3009,8 +3104,9 @@ jobs:
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v7
-      - run: ./scripts/deploy.sh production "\${{ needs.build.outputs.digest }}"
+      - run: ./scripts/deploy.sh production "$DIGEST"
         env:
+          DIGEST: \${{ needs.build.outputs.digest }}
           DEPLOY_TOKEN: \${{ secrets.DEPLOY_TOKEN }}
 \`\`\`
 
@@ -3183,6 +3279,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -3209,15 +3308,58 @@ jobs:
         uses: actions/deploy-pages@v5
 \`\`\`
 
-Unlike publishing straight from a branch, this lets you build first, so the site is generated by a tested build. The deploy job needs \`pages: write\` and \`id-token: write\` and runs in the \`github-pages\` environment, where you can add protection rules.
+Unlike publishing straight from a branch, this lets you build first, so the site is generated by a tested build. \`configure-pages\` reads the site's settings, so the build job needs \`pages: read\` as well as \`contents: read\`; without it the step fails. The deploy job needs \`pages: write\` and \`id-token: write\` and runs in the \`github-pages\` environment, where you can add protection rules.
 
 ## Rollback
 
 Something will eventually go wrong in production. Decide now how to undo it:
 
-- **Redeploy the previous artifact.** Because you deploy by digest or version, rolling back is deploying the last known-good one. Keep a record of what was deployed when (environment history does this) and keep old artifacts long enough: artifacts expire after their retention period, while registry images stay until you delete them.
+- **Redeploy the previous artifact.** Because you deploy by digest or version, rolling back is deploying the last known-good one. Keep a record of what was deployed when. GitHub's deployment history shows the commit, status and logs, not the image digest, so have the deploy job write the digest to its summary or to a deployment record. Keep old artifacts long enough too: artifacts expire after their retention period, while registry images stay until you delete them.
 - **Revert the commit** and let the normal pipeline ship the revert. Slower, but fully tested and recorded.
 - **Roll forward** with a fix when the problem is small and well understood.
+
+A small manual workflow makes the first option quick and repeatable:
+
+\`\`\`yaml
+# .github/workflows/rollback.yml
+name: Roll back production
+on:
+  workflow_dispatch:
+    inputs:
+      digest:
+        description: "Known-good image digest, from the deployment record"
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://app.example.com
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+      - name: Redeploy the digest
+        shell: bash
+        env:
+          DIGEST: \${{ inputs.digest }}
+          DEPLOY_TOKEN: \${{ secrets.DEPLOY_TOKEN }}
+        run: |
+          if [[ ! "$DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]]; then
+            echo "::error::Expected sha256: followed by 64 hex characters"
+            exit 1
+          fi
+          ./scripts/deploy.sh production "$DIGEST"
+          echo "Rolled back to $DIGEST" >> "$GITHUB_STEP_SUMMARY"
+\`\`\`
+
+The "Run workflow" button appears once the file is on the default branch. Run it from \`main\`. Nothing is rebuilt, the job still waits for the production reviewers, and the environment's deployment branch rule refuses a run started from any other branch. The digest is typed by a person, so it arrives through \`env\` and is checked before use.
 
 Database changes complicate all three: an old version may not work with a new schema. Make schema changes backward compatible (add first, remove later) so the previous version can still run.
 
@@ -3248,22 +3390,24 @@ The exercise makes this check strict enough to trust in a pipeline.`,
             type: "code",
             language: "python",
             title: "Release channel from a tag",
-            prompt: "Write `release_channel(tag)` returning `\"stable\"`, `\"prerelease\"` or `\"invalid\"`.\n\nA valid tag is `v` followed by `MAJOR.MINOR.PATCH`, optionally followed by `-` and a pre-release part. MAJOR, MINOR and PATCH must be non-empty digit strings with no leading zero (except `0` itself). The pre-release part must be non-empty, contain only letters, digits, `-` and `.`, and have no empty dot-separated pieces. Return `\"prerelease\"` when that part is present, `\"stable\"` otherwise.",
+            prompt: "Write `release_channel(tag)` returning `\"stable\"`, `\"prerelease\"` or `\"invalid\"`.\n\nA valid tag is `v` followed by `MAJOR.MINOR.PATCH`, optionally followed by `-` and a pre-release part. MAJOR, MINOR and PATCH must be non-empty strings of the digits 0 to 9 with no leading zero (except `0` itself). The pre-release part must be non-empty, contain only ASCII letters, digits, `-` and `.`, and have no empty dot-separated pieces. A piece made only of digits must not have a leading zero either (except `0` itself). Build metadata, such as `+build.5`, is not allowed. Return `\"prerelease\"` when that part is present, `\"stable\"` otherwise.",
             starter: "def release_channel(tag):\n    return \"stable\"\n",
-            solution: "ALLOWED = \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-\"\n\n\ndef is_number(part):\n    return part.isdigit() and (part == \"0\" or not part.startswith(\"0\"))\n\n\ndef release_channel(tag):\n    if not tag.startswith(\"v\"):\n        return \"invalid\"\n    core, sep, pre = tag[1:].partition(\"-\")\n    parts = core.split(\".\")\n    if len(parts) != 3 or not all(is_number(p) for p in parts):\n        return \"invalid\"\n    if not sep:\n        return \"stable\"\n    pieces = pre.split(\".\")\n    if not pre or any(p == \"\" or any(ch not in ALLOWED for ch in p) for p in pieces):\n        return \"invalid\"\n    return \"prerelease\"\n",
+            solution: "ALLOWED = \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-\"\n\n\ndef is_number(part):\n    return part.isascii() and part.isdigit() and (part == \"0\" or not part.startswith(\"0\"))\n\n\ndef is_prerelease_piece(piece):\n    if not piece or any(ch not in ALLOWED for ch in piece):\n        return False\n    return is_number(piece) if piece.isdigit() else True\n\n\ndef release_channel(tag):\n    if not tag.startswith(\"v\"):\n        return \"invalid\"\n    core, sep, pre = tag[1:].partition(\"-\")\n    parts = core.split(\".\")\n    if len(parts) != 3 or not all(is_number(p) for p in parts):\n        return \"invalid\"\n    if not sep:\n        return \"stable\"\n    if not all(is_prerelease_piece(p) for p in pre.split(\".\")):\n        return \"invalid\"\n    return \"prerelease\"\n",
             tests: [
               { name: "stable", check: "release_channel('v1.4.2') == 'stable' and release_channel('v0.0.0') == 'stable'" },
               { name: "pre-releases", check: "release_channel('v2.0.0-rc.1') == 'prerelease' and release_channel('v1.0.0-beta-2') == 'prerelease'" },
               { name: "missing v or parts", check: "release_channel('1.4.2') == 'invalid' and release_channel('v1.4') == 'invalid'" },
-              { name: "leading zeros rejected", check: "release_channel('v01.2.3') == 'invalid'" },
-              { name: "bad pre-release parts", check: "release_channel('v1.2.3-') == 'invalid' and release_channel('v1.2.3-rc..1') == 'invalid' and release_channel('v1.2.3-rc_1') == 'invalid'" },
+              { name: "leading zeros rejected", check: "release_channel('v01.2.3') == 'invalid' and release_channel('v1.02.3') == 'invalid' and release_channel('v1.2.03') == 'invalid'" },
+              { name: "every part must be a number", check: "release_channel('v1.x.3') == 'invalid' and release_channel('v1.2.x') == 'invalid' and release_channel('v1.\u0662.3') == 'invalid'" },
+              { name: "bad pre-release parts", check: "release_channel('v1.2.3-') == 'invalid' and release_channel('v1.2.3-rc..1') == 'invalid' and release_channel('v1.2.3-rc_1') == 'invalid' and release_channel('v1.2.3-rc+1') == 'invalid' and release_channel('v1.2.3-a/b') == 'invalid'" },
+              { name: "numeric pre-release pieces", check: "release_channel('v1.2.3-01') == 'invalid' and release_channel('v1.2.3-rc.01') == 'invalid' and release_channel('v1.2.3-0') == 'prerelease' and release_channel('v1.2.3-01a') == 'prerelease'" },
             ],
-            hints: ["str.partition('-') splits off the pre-release at the first hyphen.", "Check the three numeric parts before looking at the pre-release."],
+            hints: ["str.partition('-') splits off the pre-release at the first hyphen.", "Check the three numeric parts before looking at the pre-release.", "Python's str.isdigit() also accepts digits from other scripts; combine it with str.isascii()."],
           },
           check: [
             {
               type: "scenario",
-              scenario: "Version 3.2.0 is deployed and errors spike. 3.1.4 ran fine for a month. Its image is still in GHCR, recorded by digest in the production environment history.",
+              scenario: "Version 3.2.0 is deployed and errors spike. 3.1.4 ran fine for a month. Its image is still in GHCR, recorded by digest in the deployment record.",
               prompt: "What is the safest immediate rollback?",
               options: [
                 "Check out the v3.1.4 tag, rebuild the image and deploy the new build",
@@ -3293,7 +3437,7 @@ The exercise makes this check strict enough to trust in a pipeline.`,
               feedback: [
                 "Correct. It lets the job create the Pages deployment.",
                 "Correct. deploy-pages uses an OIDC token to verify the deployment's source.",
-                "The deploy job does not push commits; the build job reads code with contents: read.",
+                "The deploy job does not push commits. Reading the code is the build job's task, and contents: read is enough for that.",
                 "Packages are for registries such as GHCR, not Pages.",
               ],
               explain: "The Pages deploy job needs pages: write and id-token: write, in the github-pages environment.",
@@ -3301,7 +3445,7 @@ The exercise makes this check strict enough to trust in a pipeline.`,
           ],
           takeaways: [
             "Trigger releases from semver tags, mark hyphenated versions as pre-releases, and pass tag names via env.",
-            "Deploy Pages with build, upload-pages-artifact and deploy-pages, using pages and id-token write permissions.",
+            "Deploy Pages with build, upload-pages-artifact and deploy-pages, with pages: read for the build job, and pages: write and id-token: write for the deploy job.",
             "Roll back by redeploying a recorded known-good artifact; keep schema changes backward compatible.",
           ],
           resources: [
@@ -3336,14 +3480,14 @@ The exercise makes this check strict enough to trust in a pipeline.`,
 | Date or time tests fail | Runners use UTC; your laptop does not |
 | Different behaviour than locally | Unpinned runtime or dependencies; a global tool installed only on your machine |
 | Secret is empty | Fork PR, Dependabot PR, or environment secret without the environment |
-| A workflow never started | YAML error, filters excluded it, or it was triggered by an event created with the GITHUB_TOKEN, which generally does not start new workflow runs. Exceptions: workflow_dispatch and repository_dispatch start normally, and a pull request that the token opens, updates or reopens creates runs that wait for someone with write access to approve them |
+| A workflow never started | YAML error, filters excluded it, the pull request has a merge conflict, an Actions event policy blocks the event (public repositories block pull_request_target by default), or it was triggered by an event created with the GITHUB_TOKEN, which generally does not start new workflow runs. Exceptions: workflow_dispatch and repository_dispatch start normally, and a pull request that the token opens, updates or reopens creates runs that wait for someone with write access to approve them |
 | Job killed after hours | Default job timeout is 360 minutes; set \`timeout-minutes\` lower so hangs fail fast |
 
 ## Flaky tests and cache misses
 
 A **flaky test** passes and fails on the same commit. Automatic retries hide it and teach everyone to ignore red. Instead, find it (look for tests that both passed and failed on one SHA), quarantine it in a separate non-blocking job with an owner and an issue, and fix the cause: shared state, ordering, real network calls, time or randomness.
 
-**Cache misses** show up as slow runs with "Cache not found". Check the key: if it contains something that changes every run, such as \`github.sha\` or a timestamp, it can never hit. Check scope: a feature branch cannot use another feature branch's cache.
+**Cache misses** show up as slow runs with "Cache not found". Check the key: if it contains something that changes with every commit or run, such as \`github.sha\` or a timestamp, new runs will almost always miss. Check scope: a feature branch cannot use another feature branch's cache.
 
 ## Minutes cost money
 
@@ -3382,6 +3526,7 @@ The same instant is a different calendar date five hours west of UTC. A test tha
               { name: "pass and fail on one SHA is flaky", check: "JSON.stringify(flakyTests([{sha:'a1',test:'login',outcome:'pass'},{sha:'a1',test:'login',outcome:'fail'}])) === JSON.stringify(['login'])" },
               { name: "fail on a new SHA is a regression, not flakiness", check: "flakyTests([{sha:'a1',test:'cart',outcome:'pass'},{sha:'b2',test:'cart',outcome:'fail'}]).length === 0" },
               { name: "sorted and unique", check: "JSON.stringify(flakyTests([{sha:'a',test:'z',outcome:'fail'},{sha:'a',test:'z',outcome:'pass'},{sha:'b',test:'z',outcome:'fail'},{sha:'b',test:'z',outcome:'pass'},{sha:'a',test:'m',outcome:'pass'},{sha:'a',test:'m',outcome:'fail'}])) === JSON.stringify(['m','z'])" },
+              { name: "results for one test need not be next to each other", check: "JSON.stringify(flakyTests([{sha:'a',test:'x',outcome:'pass'},{sha:'a',test:'y',outcome:'pass'},{sha:'a',test:'x',outcome:'fail'}])) === JSON.stringify(['x'])" },
               { name: "always failing is not flaky", check: "flakyTests([{sha:'a',test:'x',outcome:'fail'},{sha:'a',test:'x',outcome:'fail'}]).length === 0" },
             ],
             hints: ["Group by test and SHA together.", "Use a Set for the names, then sort."],
@@ -3411,7 +3556,7 @@ The same instant is a different calendar date five hours west of UTC. A test tha
               prompt: "A cache step reports a miss on every run. Its key is `deps-${{ runner.os }}-${{ github.sha }}`. Why?",
               options: [
                 "runner.os is not available when the cache step runs",
-                "The key includes the commit SHA, which is different on every run",
+                "The key includes the commit SHA, which changes with every commit",
                 "Caches are always disabled for workflows triggered by push",
                 "hashFiles must appear in every cache key or saving fails",
               ],
@@ -3422,7 +3567,7 @@ The same instant is a different calendar date five hours west of UTC. A test tha
                 "Push-triggered workflows can save and restore caches.",
                 "hashFiles is the usual choice, not a requirement; the problem is the volatile SHA.",
               ],
-              explain: "A key containing a per-run value can never match exactly; use content hashes of dependency files.",
+              explain: "A key containing a per-commit value misses on every new commit; use content hashes of dependency files.",
             },
           ],
           takeaways: [
@@ -3530,9 +3675,9 @@ Build the pipeline that replaces all of that, in a **public practice repository 
 Your pipeline must cover:
 
 - **Pull request CI**: lint, unit tests across a matrix of two runtime versions, a coverage report uploaded as an artifact, and a single required "CI passed" job that branch protection can rely on.
-- **Security hardening**: least-privilege \`permissions\` in every workflow, third-party actions pinned to full commit SHAs with version comments, Dependabot for your package ecosystem and for GitHub Actions, and no untrusted context values interpolated into \`run\` scripts.
+- **Security hardening**: least-privilege \`permissions\` in every workflow, third-party actions fixed to exact commits (a committed \`.github/workflows/actions.lock\`, or full commit SHAs with version comments), Dependabot for your package ecosystem and for GitHub Actions, and no untrusted context values interpolated into \`run\` scripts.
 - **Container delivery**: build the image on every PR without pushing; on version tags, push to \`ghcr.io/<you>/todo-api\` with semver and SHA tags, and record the digest.
-- **Staged deployment**: deploy the recorded digest to a \`staging\` environment, run a smoke test, then pause for approval on a \`production\` environment with a required reviewer and a deployment branch or tag rule.
+- **Staged deployment**: deploy the recorded digest to a \`staging\` environment, run a smoke test, then pause for approval on a \`production\` environment with a required reviewer and a deployment branch or tag rule. Nothing real is deployed, so for the smoke test start the image by digest on the runner with \`docker run\` and call its health endpoint on \`localhost\`. If the GHCR package is private, that job must log in to GHCR and needs \`packages: read\`.
 - **Releases**: create a GitHub release with generated notes on each \`vX.Y.Z\` tag, marked as a pre-release for hyphenated versions.
 - **Runbook**: a \`docs/RUNBOOK.md\` that explains how to deploy, roll back to a previous digest, re-run with debug logging, handle a flaky test and respond to a leaked secret.
 
@@ -3541,7 +3686,7 @@ The result should be something you can show in a job interview: a repository whe
       "Every pull request to main runs lint and tests on at least two runtime versions via a matrix, installs dependencies from a committed lockfile with a reproducible command, and uploads a coverage report artifact with a unique name per matrix job",
       "A summary job named `ci-passed` needs all CI jobs, runs with `if: always()`, fails unless every needed job succeeded, and is the only required status check on main, enforced by a branch ruleset or protection rule",
       "Every workflow declares `permissions`, starting from `contents: read`, with write scopes granted only to the jobs that need them",
-      "All third-party actions are pinned to full 40-character commit SHAs with a version comment, and `.github/dependabot.yml` covers both the app's package ecosystem and `github-actions`",
+      "All third-party actions are fixed to exact commits, either by a committed `.github/workflows/actions.lock` that covers every workflow or by full 40-character commit SHAs with a version comment, and `.github/dependabot.yml` covers both the app's package ecosystem and `github-actions`",
       "No `run` script contains `${{ }}` expressions from untrusted contexts (titles, bodies, branch names, commit messages); such values are passed through `env`",
       "The image builds on pull requests without pushing, and on `v*.*.*` tags is pushed to GHCR with version and SHA tags; the image digest is written to the job summary and passed to later jobs as an output",
       "Deployment uses `staging` and `production` environments; production has a required reviewer and only accepts deployments from main or version tags; both deploy the same digest",
@@ -3563,9 +3708,9 @@ The result should be something you can show in a job interview: a repository whe
       {
         id: "hardening",
         title: "Security hardening",
-        description: "Add permissions blocks to every workflow, pin actions to SHAs, add Dependabot configuration, and add a PR-title check that reads the title through env.",
+        description: "Add permissions blocks to every workflow, lock actions or pin them to SHAs, add Dependabot configuration, and add a PR-title check that reads the title through env.",
         checks: [
-          "Searching the workflows for `@v` followed by a digit finds only version comments, not refs",
+          "With SHA pinning, searching the workflows for `@v` followed by a digit finds nothing, because each third-party `uses` line has a 40-character SHA and a version comment; with a lockfile, `actions.lock` is committed and lists every workflow that uses an action",
           "Every workflow file contains a permissions block",
           "A PR titled with quotes and semicolons is checked as text and does not execute anything",
           "Dependabot's page shows both ecosystems configured without errors",
@@ -3577,7 +3722,7 @@ The result should be something you can show in a job interview: a repository whe
         description: "Add the image workflow with metadata tags and the release workflow, then push a v0.1.0 tag and a v0.2.0-rc.1 tag.",
         checks: [
           "The PR run builds the image but the log shows no push",
-          "After tagging v0.1.0, GHCR shows 0.1.0, 0.1 and sha- tags pointing to one digest",
+          "After tagging v0.1.0, GHCR shows 0.1.0, 0.1 and sha- tags pointing to one digest (and latest, unless you set `flavor: latest=false`)",
           "The v0.2.0-rc.1 release is marked as a pre-release and 0.2 is not tagged",
           "Release notes list the merged pull requests",
         ],
@@ -3588,7 +3733,7 @@ The result should be something you can show in a job interview: a repository whe
         description: "Create the environments with protection rules and environment secrets, then add deploy-staging, smoke-test and deploy-production jobs using a simulated deploy script.",
         checks: [
           "A tagged release deploys to staging, runs the smoke test and pauses with Waiting for review",
-          "Approving releases production; the environment history shows the same digest for both",
+          "Approving releases production; the deployment records or job summaries for both environments show the same digest",
           "A workflow run from a feature branch cannot deploy to production",
           "Breaking the smoke test URL stops the pipeline before production",
         ],
@@ -3643,9 +3788,9 @@ The result should be something you can show in a job interview: a repository whe
       {
         criterion: "Security hardening",
         levels: {
-          excellent: "Least-privilege permissions everywhere, SHA-pinned actions kept current by Dependabot, environment-scoped secrets and no untrusted interpolation.",
-          proficient: "Permissions and pinning are present with minor gaps, such as one broad scope or one tag reference.",
-          developing: "Default permissions, tag or branch references, or untrusted values in run scripts remain.",
+          excellent: "Least-privilege permissions everywhere, locked or SHA-pinned actions kept current by Dependabot, environment-scoped secrets and no untrusted interpolation.",
+          proficient: "Permissions and pinning are present with minor gaps, such as one broad scope or one action left on an unlocked tag.",
+          developing: "Default permissions, unlocked tag or branch references, or untrusted values in run scripts remain.",
         },
       },
       {
@@ -3702,14 +3847,14 @@ The result should be something you can show in a job interview: a repository whe
         options: [
           "The job was renamed, so no job reports a check called test",
           "The workflow gained a matrix, which disables required checks",
-          "GitHub requires required checks to be re-approved every month",
+          "A required review was dismissed when the refactor was pushed",
           "The repository's default branch was renamed to trunk",
         ],
         answer: 0,
         feedback: [
           "Correct. Required checks match by name; the old name never reports.",
           "Matrices create checks named with their values; they do not disable requirements.",
-          "There is no such periodic re-approval.",
+          "A dismissed review shows as a missing approval, not as a waiting check called test.",
           "Branch renames move protection with the branch; the symptom points to a missing check name.",
         ],
         explain: "Keep required check names stable, or update branch rules when you rename jobs.",
@@ -3848,7 +3993,7 @@ The result should be something you can show in a job interview: a repository whe
           "A short timeout does not stop malicious code from running.",
           "Indirection through a variable does not make the reference immutable.",
         ],
-        explain: "Only full commit SHAs are immutable references.",
+        explain: "A tag can be moved. A full commit SHA, written in the uses line or recorded in a workflow lockfile, cannot.",
       },
       {
         type: "single",
@@ -3870,7 +4015,7 @@ The result should be something you can show in a job interview: a repository whe
       },
       {
         type: "scenario",
-        scenario: "Production runs 4.0.1, which is failing. 4.0.0 is recorded by digest in the environment history and its image is still in the registry.",
+        scenario: "Production runs 4.0.1, which is failing. 4.0.0 is recorded by digest in the deployment record and its image is still in the registry.",
         prompt: "What should the on-call engineer do first?",
         options: [
           "Rebuild v4.0.0 from its tag and deploy the fresh image",
@@ -3894,7 +4039,7 @@ The result should be something you can show in a job interview: a repository whe
           "A file name differs only in letter case from an import",
           "The test formats today's date without a time zone",
           "The runner uses a different runtime version because none is pinned",
-          "GitHub-hosted runners do not support automated tests",
+          "npm ci installed newer versions than the lockfile lists",
           "Files left on the runner by the previous job interfere",
         ],
         answers: [0, 1, 2],
@@ -3902,7 +4047,7 @@ The result should be something you can show in a job interview: a repository whe
           "Correct. Linux file systems are case-sensitive.",
           "Correct. Runners use UTC.",
           "Correct. Unpinned runtimes drift.",
-          "Runners run tests all the time; that is their main job.",
+          "npm ci installs exactly the locked versions, or fails if the lockfile and package.json disagree.",
           "Each GitHub-hosted job starts on a fresh virtual machine. Leftover files are a self-hosted runner problem.",
         ],
         explain: "Case sensitivity, time zones and unpinned versions are the usual works-on-my-machine causes.",

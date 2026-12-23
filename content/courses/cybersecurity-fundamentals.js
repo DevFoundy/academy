@@ -11,7 +11,7 @@ export default {
 
 You start with how defenders reason about risk and threats, then work outward: identity and passwords, people and devices, networks, the most common web application weaknesses in the OWASP Top 10:2025, the encryption concepts you need to use correctly, privacy and data protection, and secure operations: logging, backups, incident response and responsible disclosure. The course is an introduction, and each module points you to the specialist courses in this track when you want depth.
 
-Every lesson explains *why* a defence works, corrects a common misconception and gives you something to practise: classifying, matching, ordering, short scenarios and small defensive coding exercises in JavaScript and Python with worked solutions. Each module ends with an assessment, and the course ends with a final assessment and a capstone in which you write a security baseline for a small fictional organisation.
+Every lesson explains *why* a defence works, corrects a common misconception and gives you something to practise: classifying, matching, ordering, short scenarios and small defensive coding exercises in JavaScript and Python with worked solutions. If you don't code, read each worked solution and explain in your own words what it checks. Each module ends with an assessment, and the course ends with a final assessment and a capstone in which you write a security baseline for a small fictional organisation.
 
 The course is defensive throughout. It explains how attacks work only so that you can recognise, prevent and respond to them. All practical work uses synthetic data provided in the course, code you write yourself, or software on your own machine. Only ever test systems you own or have explicit written permission to test: unauthorised access to computer systems is a criminal offence in many jurisdictions.`,
   school: "cs",
@@ -43,7 +43,7 @@ The course is defensive throughout. It explains how attacks work only so that yo
     courses: [],
     knowledge: [
       "Basic familiarity with websites: pages, forms, logging in and URLs",
-      "Helpful but not required: reading short snippets of JavaScript or Python",
+      "Basic JavaScript and Python (functions, conditions, loops, lists and dictionaries) for the six coding exercises; you can follow the lessons and the capstone without it",
     ],
   },
   resources: [
@@ -152,7 +152,22 @@ Once you have judged a risk, there are four broad responses:
 
 Avoidance is underrated. Data you never collect can't leak. Before asking "how do we protect this?", ask "do we need it at all?" You will meet the same idea again in the privacy module as **data minimisation**.
 
-Whatever you choose, some risk always remains after controls are in place. That leftover is called **residual risk**, and it is the part someone must consciously accept.`,
+Whatever you choose, some risk always remains after controls are in place. That leftover is called **residual risk**, and it is the part someone must consciously accept.
+
+## Writing it down: a small risk register
+
+Here are two of the bakery's risks as register rows:
+
+| Risk | Likelihood | Impact | Rating | Owner | Response |
+|---|---|---|---|---|---|
+| Customer addresses exposed through the admin page | High | High | High | Developer | Reduce: add a login with MFA |
+| Site offline because of a traffic flood | Low | Medium | Low | Bakery owner | Accept: rely on the hosting provider's protections and review yearly |
+
+There is no single rule for combining the two ratings. Choose one, write it down and use it for every row. Here, two highs or a high and a medium give high, two mediums give medium, and a low with a medium gives low.
+
+Try the third row yourself, for the missing operating system updates, before reading on. A reasonable answer is likelihood medium (high if a missing fix is being actively exploited), impact high, rating high, owner developer, response "reduce: patch now and turn on automatic updates".
+
+You can rate assets too, by asking how bad it would be to lose each goal. For the bakery's customer addresses: confidentiality high, integrity medium, availability medium. The capstone asks you for both a register and an asset list rated this way.`,
           keyTerms: [
             { term: "Confidentiality", definition: "Only authorised people can read the information." },
             { term: "Integrity", definition: "Information and systems are accurate and unchanged except by authorised actions." },
@@ -266,20 +281,45 @@ STRIDE, a mnemonic originally developed at Microsoft, gives you six categories t
 STRIDE isn't a checklist to complete once. It is a set of prompts that stops you from only thinking about the one attack you heard about recently.
 
 :::example Worked example (fictional): a password reset feature
-**What are we working on?** A user enters their email address. The server creates a reset link containing a token, stores the token and emails the link. The user clicks the link and sets a new password. There is a trust boundary between the browser and the server, and another between the server and the email provider.
+**What are we working on?** A user enters their email address. The server creates a reset link containing a token, stores the token and emails the link. The user clicks the link and sets a new password. There is a trust boundary between the browser and the server, and another between the server and the email provider. In this sketch, square brackets are external entities, round brackets are processes and double square brackets are data stores:
+
+\`\`\`text
+[Customer's browser]
+   |  email address; later,
+   |  token and new password
+===|== trust boundary 1 =======
+   v
+(Web server) --token--> [[Database]]
+   |
+   |  reset link
+===|== trust boundary 2 =======
+   v
+[Email provider]
+   |  reset link
+   v
+[Customer's mailbox]
+\`\`\`
 
 **What can go wrong?** Walking through STRIDE:
 
-- **Spoofing:** someone requests a reset for another person's address. That alone is harmless *if* only the mailbox owner can use the link.
+- **Spoofing:** reset links never expire, so anyone who finds an old one in an archived email can take over the account.
 - **Tampering:** the token is just the user's ID, so changing \`?user=41\` to \`?user=42\` resets someone else's password.
 - **Repudiation:** a user claims they never changed their password, and there is no log to check.
 - **Information disclosure:** the form says "No account with that email", which tells anyone which addresses are registered.
 - **Denial of service:** a script requests thousands of resets and floods a user's inbox.
-- **Elevation of privilege:** reset links never expire, so an old link found in an archived email still works years later.
+- **Elevation of privilege:** the reset page also accepts a \`role\` field from the request, so an ordinary user can make themselves an administrator.
 
-**What are we going to do about it?** Use a long random token instead of a predictable ID; make it single-use and short-lived; show the same message whether or not the account exists; rate-limit requests; log resets and email the user when the password changes.
+**What are we going to do about it?** Use a long random token instead of a predictable ID; make it single-use and short-lived; accept only the token and the new password from the request; show the same message whether or not the account exists; rate-limit requests; log resets and email the user when the password changes.
 
 **Did we do a good enough job?** Review the list with someone who didn't design the feature, and turn each mitigation into a test or a review item.
+:::
+
+## Try it yourself
+
+Sketch a contact form that emails the shop and saves a copy of each message. Mark the external entities, the process, the data store and two trust boundaries, then name one STRIDE threat at each boundary. Finish your sketch before you read the answer below.
+
+:::note One possible answer
+**External entities:** the visitor's browser and the email provider. **Process:** the web server. **Data store:** the saved messages. **Boundary 1** is between the browser and the web server: a script submits thousands of messages (denial of service), so limit the rate. **Boundary 2** is between the web server and the email provider: messages sent without encryption could be read on the way (information disclosure), so connect over TLS.
 :::
 
 :::warning Misconception: "Threat modelling is a big document for security experts"
@@ -710,14 +750,14 @@ In a workplace, the same ideas apply to people and their accounts. **Single sign
                 "Nothing serious, because the button is hidden from other users",
                 "Any logged-in user can delete any note by sending the request directly",
                 "The password policy is too weak to stop other users' accounts being guessed",
-                "Users cannot log in without the button",
+                "Logged-out visitors can delete notes by sending the request",
               ],
               answer: 1,
               feedback: [
                 "Requests can be sent without the interface at all, for example from developer tools.",
                 "Correct: authorisation must be enforced on the server; hiding a button only changes the interface.",
                 "Password strength concerns authentication, but the flaw here is missing authorisation.",
-                "The login is unrelated: the problem is what logged-in users can do.",
+                "The endpoint does check for a logged-in user, so logged-out visitors are refused. The gap is what logged-in users can do.",
               ],
               explain: "Interface checks are for convenience. Only a server-side check that the user owns the note prevents unauthorised deletion.",
             },
@@ -760,7 +800,7 @@ For services that check passwords, SP 800-63B-4 sets out these points:
 
 - **Length is what matters.** A password used as the only factor must be at least **15 characters**. When it is one part of multi-factor authentication, the minimum is **8**. Services should allow passwords of at least **64 characters**, and accept spaces and any printable characters, so passphrases work.
 - **No composition rules.** Services must not demand mixtures of character types. Those rules produce predictable patterns such as \`Password1!\`, which attackers try early.
-- **Check against a blocklist.** New passwords are compared with lists of common, expected or previously breached passwords, and with context words such as the service name or the username.
+- **Check against a blocklist.** New passwords are compared with lists of common, expected or previously breached passwords, and with context words such as the service name or the username. The whole password is compared with the list, not words inside it.
 - **No forced periodic changes.** Rotation every few months leads to \`Spring2025!\` becoming \`Summer2025!\`. A password must be changed when there is **evidence of compromise**, such as appearing in a breach.
 - **Allow paste and password managers.** Blocking paste mostly blocks password managers, which make passwords stronger.
 - **No hints or security questions.** "Mother's maiden name" is often public, and hints help attackers as much as users.
@@ -797,7 +837,7 @@ If you build a system that stores passwords, assume one day someone may copy you
 - \`"too_short"\` if the password has fewer than **15** characters, or fewer than **8** when \`usesMfa\` is \`true\`
 - \`"too_long"\` if it has more than 128 characters (the team supports well over the 64 that the guidance asks for)
 - \`"common"\` if it appears in \`BLOCKLIST\`, ignoring upper and lower case
-- \`"contains_username"\` if it contains the username, ignoring case (only check usernames of 3 or more characters)
+- \`"is_username"\` if the whole password equals the username, ignoring case (a longer password that merely contains the username is fine)
 
 Return the codes in the order listed above. Spaces and any other characters are allowed. Count characters, not bytes.`,
             starter: `const BLOCKLIST = ["password12345678", "qwertyuiop123456", "123456789012345", "letmeinletmein123", "iloveyou12345678"];
@@ -820,26 +860,26 @@ function validatePassword(password, username, usesMfa) {
   if (length > 128) problems.push("too_long");
   const lower = password.toLowerCase();
   if (BLOCKLIST.includes(lower)) problems.push("common");
-  if (username && username.length >= 3 && lower.includes(username.toLowerCase())) {
-    problems.push("contains_username");
-  }
+  if (username && lower === username.toLowerCase()) problems.push("is_username");
   return problems;
 }
 `,
             tests: [
               { name: "accepts a long passphrase with no digits or symbols", check: "validatePassword('purple elephants dance quietly', 'sam', false).length === 0" },
               { name: "rejects a short 'complex' single-factor password", check: "JSON.stringify(validatePassword('Tr0ub4dor&3xyz', 'sam', false)) === JSON.stringify(['too_short'])" },
-              { name: "allows 8 characters when MFA is in use", check: "validatePassword('river map', 'sam', true).length === 0" },
+              { name: "accepts exactly 15 characters without MFA", check: "validatePassword('purple elephant', 'sam', false).length === 0" },
+              { name: "accepts exactly 8 characters with MFA, but not 7", check: "validatePassword('rivermap', 'sam', true).length === 0 && validatePassword('rivermp', 'sam', true).includes('too_short')" },
+              { name: "counts characters, not UTF-16 units", check: "validatePassword('🔑'.repeat(8), 'sam', false).includes('too_short')" },
               { name: "blocklist check ignores case", check: "validatePassword('PASSWORD12345678', 'sam', false).includes('common')" },
-              { name: "rejects a password containing the username, ignoring case", check: "validatePassword('my name is SAMANTHA and I code', 'samantha', false).includes('contains_username')" },
-              { name: "ignores usernames shorter than 3 characters", check: "validatePassword('a long phrase with jo in it', 'jo', false).length === 0" },
-              { name: "reports several problems in order", check: "JSON.stringify(validatePassword('samuel', 'samuel', false)) === JSON.stringify(['too_short', 'contains_username'])" },
+              { name: "rejects a password that is the username, ignoring case", check: "JSON.stringify(validatePassword('SAMANTHA', 'Samantha', true)) === JSON.stringify(['is_username'])" },
+              { name: "accepts a long password that only contains the username", check: "validatePassword('my name is samantha and I code', 'samantha', false).length === 0" },
+              { name: "reports several problems in order", check: "JSON.stringify(validatePassword('samuel', 'samuel', false)) === JSON.stringify(['too_short', 'is_username'])" },
               { name: "rejects passwords over 128 characters", check: "JSON.stringify(validatePassword('a'.repeat(129), 'sam', false)) === JSON.stringify(['too_long'])" },
             ],
             hints: [
               "Work out the minimum first: const minimum = usesMfa ? 8 : 15;",
               "Compare lower-case versions: password.toLowerCase() and username.toLowerCase().",
-              "Array.prototype.includes checks the blocklist; String.prototype.includes checks for the username.",
+              "BLOCKLIST.includes(...) checks the list; === compares the whole password with the username. For the length, [...password].length counts an emoji such as 🔑 as one character, but password.length counts it as two.",
             ],
           },
           check: [
@@ -909,7 +949,7 @@ Any MFA is a large improvement over a password alone. But methods differ in what
 |---|---|---|
 | SMS or voice code | A code is sent to your phone number | Can be phished; numbers can be moved to another SIM by tricking a carrier. NIST treats it as a *restricted* authenticator |
 | Authenticator app code (TOTP) | An app generates a code that changes every 30 seconds or so | Can be phished: a fake site asks for the code and uses it immediately |
-| Push approval | Your phone asks "Is this you?" | People approve prompts they didn't start, especially after many repeated prompts |
+| Push approval | Your phone asks "Is this you?" | People approve prompts they didn't start, especially after many repeated prompts. *Number matching*, where you type a number shown on the login screen into the app, makes this much less likely |
 | Passkey or security key (FIDO2/WebAuthn) | A device proves it holds a private key for that specific website | Hardest to phish; you need a plan for lost devices |
 
 TOTP (time-based one-time password, defined in RFC 6238) is better than SMS because the code never travels over the phone network. But both can be typed into the wrong website.
@@ -1047,15 +1087,16 @@ Set-Cookie: session=k7Hq2...long-random-value...; Secure; HttpOnly; SameSite=Lax
           {
             type: "debug",
             language: "javascript",
-            prompt: "This handler should let users view only their own profile. Click the line that should contain the missing authorisation check.",
+            prompt: "This handler should let users view only their own profile. Click the line whose access rule is wrong.",
             code: `app.get("/api/profiles/:id", requireLogin, async (req, res) => {
   const profile = await db.profiles.findById(req.params.id);
-  if (!profile) return res.status(404).end();
+  const allowed = Boolean(profile && req.user);
+  if (!allowed) return res.status(404).end();
   return res.json(profile);
 });`,
             answerLine: 3,
-            fix: "  if (!profile || profile.userId !== req.user.id) return res.status(404).end();",
-            explain: "The handler checks the user is logged in, but not that the profile belongs to them. The check must compare the profile's owner with the authenticated user.",
+            fix: "  const allowed = Boolean(profile) && profile.userId === req.user.id;",
+            explain: "The rule that sets `allowed` is true for any logged-in user, so it checks authentication only. It must compare the profile's owner with the authenticated user.",
           },
           {
             type: "fill",
@@ -1284,7 +1325,9 @@ A **secret** is a credential your software uses: a database password, API key or
 \`\`\`javascript
 // DON'T: anyone who can read the repository can use this key
 const paymentKey = "sk_live_example_not_real";
+\`\`\`
 
+\`\`\`javascript
 // DO: read it from the environment, set by the deployment platform or a secrets manager
 const paymentKey = process.env.PAYMENT_API_KEY;
 \`\`\`
@@ -1410,7 +1453,7 @@ When you use cloud services, security duties are split between you and the provi
 You are always responsible for your **identities, access settings and data**. A storage bucket set to public is the customer's mistake, not the provider's.
 
 :::example Worked example (fictional): a community bike co-op
-Spokes Co-op has a booking website on a hosted platform, a router in the workshop, six staff laptops and a card reader. A defender's network review asks: which ports does the router expose to the internet (ideally none)? Is the guest Wi-Fi separate from the laptops and card reader? Is the router's admin password changed and is its firmware updated? Who can change the booking site's DNS, and does that account use MFA? For the hosted platform, the co-op is still responsible for staff accounts, MFA and the site's sharing and data settings.
+Spokes Co-op has a booking website on a hosted platform, a router in the workshop, three shared laptops and a card reader. A defender's network review asks: which ports does the router expose to the internet (ideally none)? Is the guest Wi-Fi separate from the laptops and card reader? Is the router's admin password changed and is its firmware updated? Who can change the booking site's DNS, and does that account use MFA? For the hosted platform, the co-op is still responsible for staff accounts, MFA and the site's sharing and data settings.
 :::
 
 [Computer Networks](#/course/computer-networks) will cover these topics in depth.`,
@@ -1623,9 +1666,9 @@ API_TIMEOUT_SECONDS = 10`,
             type: "short",
             prompt: "In two or three sentences, explain why \"we're on the company VPN\" should not be enough to reach every internal system.",
             modelAnswer:
-              "A VPN only encrypts traffic between a device and the network; it says nothing about whether the device is healthy or the person is who they claim to be. A phished password or an infected laptop on the VPN would then reach everything. Under zero trust, each system still checks identity, MFA and permissions, and segmentation limits how far a compromised device can reach.",
+              "A company VPN encrypts traffic and usually checks a login once, but that login may be stolen and the device may be infected. A phished password or an infected laptop on the VPN would then reach everything. Under zero trust, each system still checks identity, MFA and permissions, and segmentation limits how far a compromised device can reach.",
             keyPoints: [
-              "A VPN encrypts traffic but does not prove identity or device health",
+              "One VPN login doesn't show that the person is genuine, the device is healthy or access to each system is justified",
               "A compromised account or device on the VPN would reach everything",
               "Each system should still authenticate and authorise, with segmentation limiting reach",
             ],
@@ -1710,14 +1753,14 @@ This course introduces A01, A02 and A05 in more detail in the next two lessons, 
                 "A legal standard that every website must be certified against",
                 "An awareness list of the most critical web application risks",
                 "A complete checklist that guarantees an application is secure",
-                "A list of the ten hacking groups most active in recent years",
+                "A ranking of the ten most damaging breaches of recent years",
               ],
               answer: 1,
               feedback: [
                 "It isn't a law or a certification scheme.",
                 "Correct: it raises awareness of broad risk categories, based on data and a community survey.",
                 "It is deliberately broad and incomplete; ASVS provides detailed requirements.",
-                "It lists categories of weakness, not attackers.",
+                "It ranks categories of weakness, not individual breaches.",
               ],
               explain: "The Top 10 is an awareness document. Use it as a starting point and use ASVS for detailed, testable requirements.",
             },
@@ -1942,7 +1985,8 @@ URLs leak through browser history, shared links, screenshots, server logs and an
 function canEditProject(user, project) {
   if (!user || !project) return false;   // deny by default
   if (user.role === "admin") return true;
-  return project.ownerId === user.id;    // owners may edit their own
+  // owners may edit their own; a missing ID never counts as a match
+  return user.id != null && project.ownerId === user.id;
 }
 \`\`\`
 
@@ -1987,7 +2031,7 @@ Larkfield Dental's website developer copies a nightly database backup to cloud s
 - \`user.role === "accountant"\`: may view invoices where \`invoice.companyId === user.companyId\`
 - \`user.role === "customer"\`: may view invoices where \`invoice.customerId === user.id\`
 
-Return \`false\` if \`user\` or \`invoice\` is missing, for any other role, and in every case not covered above. Always return a boolean.`,
+Return \`false\` if \`user\` or \`invoice\` is missing, for any other role, and in every case not covered above. A missing ID never counts as a match, even when both sides are missing. Always return a boolean.`,
             starter: `function canViewInvoice(user, invoice) {
   // Current version: anyone logged in can see everything.
   return Boolean(user);
@@ -1996,8 +2040,8 @@ Return \`false\` if \`user\` or \`invoice\` is missing, for any other role, and 
             solution: `function canViewInvoice(user, invoice) {
   if (!user || !invoice) return false;
   if (user.role === "admin") return true;
-  if (user.role === "accountant") return invoice.companyId === user.companyId;
-  if (user.role === "customer") return invoice.customerId === user.id;
+  if (user.role === "accountant") return user.companyId != null && invoice.companyId === user.companyId;
+  if (user.role === "customer") return user.id != null && invoice.customerId === user.id;
   return false;
 }
 `,
@@ -2009,11 +2053,12 @@ Return \`false\` if \`user\` or \`invoice\` is missing, for any other role, and 
               { name: "accountants cannot view other companies' invoices", check: "canViewInvoice({ id: 3, role: 'accountant', companyId: 6 }, { customerId: 8, companyId: 5 }) === false" },
               { name: "unknown roles are denied", check: "canViewInvoice({ id: 7, role: 'auditor' }, { customerId: 7, companyId: 5 }) === false" },
               { name: "missing user or invoice is denied", check: "canViewInvoice(null, { customerId: 7 }) === false && canViewInvoice({ id: 7, role: 'admin' }, null) === false" },
+              { name: "missing IDs never match", check: "canViewInvoice({ role: 'customer' }, {}) === false && canViewInvoice({ role: 'accountant' }, {}) === false" },
             ],
             hints: [
               "Start with the guard clause: return false if either argument is missing.",
               "Handle each role explicitly, and finish with return false so anything unexpected is denied.",
-              "Compare IDs with ===, so the result is always true or false.",
+              "Compare IDs with ===, so the result is always true or false. undefined === undefined is true, so first check that the user's ID exists: user.id != null.",
             ],
           },
           check: [
@@ -2024,14 +2069,14 @@ Return \`false\` if \`user\` or \`invoice\` is missing, for any other role, and 
               options: [
                 "Clients can add fields such as a role of admin, and the server saves them",
                 "Passwords will be stored in plain text because of this line",
-                "The form has too few fields to be secure",
+                "An attacker can make themselves an admin only by guessing a password",
                 "None, because the form shows only three fields to the user",
               ],
               answer: 0,
               feedback: [
                 "Correct: copying the whole body lets the client set fields it should never control (mass assignment).",
                 "This line is about which fields are saved; password hashing is a separate concern.",
-                "The number of fields isn't the issue; what the server accepts is.",
+                "No password is needed: the attacker can add the role to their own sign-up request.",
                 "The form doesn't limit what can be sent; anyone can craft a request directly.",
               ],
               explain: "Copy only the fields you expect, such as name and email, and set sensitive fields like role on the server.",
@@ -2147,14 +2192,14 @@ Return \`false\` if \`user\` or \`invoice\` is missing, for any other role, and 
           },
           {
             type: "order",
-            prompt: "Order the layers from first to last as a request from a browser reaches a database through a well-built web application.",
+            prompt: "Order the steps from first to last as a well-built web application handles a request to change a record.",
             items: [
               "The server identifies the user from their session (authentication)",
               "The server checks the user may perform this action on this record (authorisation)",
-              "The query runs with the user's value passed as a parameter",
-              "The returned data is encoded for the context where the page displays it",
+              "The change is written with a parameterised query",
+              "The result is encoded for the context where the page displays it",
             ],
-            explain: "The server must know who is asking before it can decide what they may do; it must decide the action is allowed before touching the database; the query must run before there is anything to return; and output encoding is applied as the result is placed into the page.",
+            explain: "The server must know who is asking before it can decide what they may do. The ownership check may itself need to read the record, but no change is made and no data is returned until it passes. Output encoding is applied last, as the result is placed into the page.",
           },
           {
             type: "short",
@@ -2233,7 +2278,7 @@ A delivery start-up shares a list of hashed customer phone numbers with a market
 
 **Encryption** transforms readable data (*plaintext*) into unreadable data (*ciphertext*) using a **key**. Only someone with the right key can decrypt it. Encryption provides **confidentiality**, and it is designed to be reversed by the right people.
 
-Use encryption when data must be read again later by someone authorised: files in a backup, data travelling over a network, a database field such as a bank account number that the business genuinely needs. The security then rests on protecting the key. Modern encryption also protects integrity, so tampering is detected; this is called *authenticated encryption*.
+Use encryption when data must be read again later by someone authorised: files in a backup, data travelling over a network, a database field such as a bank account number that the business genuinely needs. The security then rests on protecting the key. Encryption alone doesn't always detect tampering, so choose *authenticated encryption*, such as AES-GCM, which protects integrity as well.
 
 ## Choosing between them
 
@@ -2259,7 +2304,7 @@ A quick test: *does anyone need to get the original back?* If nobody does, as wi
 # Found in a shared configuration file, labelled "encrypted support login"
 token = "c3VwcG9ydDpTcHJpbmctTWVhZG93LUxhbnRlcm4="
 print(base64.b64decode(token).decode())`,
-            prompt: "What does this program print?",
+            prompt: "What does this program print? Don't decode it by hand: use any Base64 decoder, such as Python or `atob(\"...\")` in your browser's console, and type the result. Notice that you never need a key.",
             accept: ["support:Spring-Meadow-Lantern"],
             explain:
               "Base64 decoding needs no key, so the \"encrypted\" login is really a username and password in plain sight: support and Spring-Meadow-Lantern. Anyone who can read the configuration file has the credential. Treat it as exposed: rotate the password and move the secret into a secrets manager.",
@@ -2291,7 +2336,7 @@ print(base64.b64decode(token).decode())`,
                 "Hash them with a slow password hash such as Argon2id instead of SHA-256",
                 "Encrypt them, because payroll needs the real numbers",
                 "Base64-encode them so they are no longer readable in the database",
-                "Store them as plain text, because hashing them would be enough anyway",
+                "Store them as plain text, because payroll needs to read them",
               ],
               answer: 1,
               feedback: [
@@ -2325,7 +2370,7 @@ print(base64.b64decode(token).decode())`,
 
 ## What HTTPS does not do
 
-HTTPS protects data *in transit*. It says nothing about whether the site is honest, whether its database is secure, or whether its code has injection flaws. A phishing site can have a perfectly valid certificate for its own lookalike domain. The padlock means "your connection to *this* domain is private", not "this site is safe".
+HTTPS protects data *in transit*. It says nothing about whether the site is honest, whether its database is secure, or whether its code has injection flaws. A phishing site can have a perfectly valid certificate for its own lookalike domain. The padlock means "your connection to *this* domain is private", not "this site is safe". Some browsers, including Chrome, have replaced the padlock with a neutral settings icon, partly because people misread it as a sign of trust.
 
 ## Certificates and chains of trust
 
@@ -2337,7 +2382,7 @@ Certificates expire, and expired certificates cause outages. Automate renewal: m
 
 ## A good TLS configuration
 
-- **TLS 1.3** (RFC 8446) preferred; **TLS 1.2** acceptable with modern cipher suites.
+- **TLS 1.3** (RFC 9846, which replaced RFC 8446 in 2026) preferred; **TLS 1.2** acceptable with modern cipher suites.
 - **SSL, TLS 1.0 and TLS 1.1 disabled.** They have known weaknesses.
 - **HSTS** (HTTP Strict Transport Security, RFC 6797): a response header such as \`Strict-Transport-Security: max-age=31536000; includeSubDomains\` tells browsers to use only HTTPS for your site, so a user can't be quietly downgraded to plain HTTP.
 - **Certificates renewed automatically**, with monitoring that warns well before expiry.
@@ -2437,6 +2482,7 @@ print(check_tls(GOOD, datetime.date(2026, 12, 16)))
               { name: "only legacy protocols gives two problems in order", check: "check_tls(dict(GOOD, protocols=['TLSv1.1']), datetime.date(2026, 12, 16)) == ['legacy_protocol', 'no_modern_protocol']" },
               { name: "a missing HSTS setting is flagged", check: "check_tls({k: v for k, v in GOOD.items() if k != 'hsts_max_age'}, datetime.date(2026, 12, 16)) == ['missing_hsts']" },
               { name: "a certificate expiring in 29 days is flagged but 30 days is not", check: "check_tls(GOOD, datetime.date(2027, 1, 31)) == ['cert_expiring'] and check_tls(GOOD, datetime.date(2027, 1, 30)) == []" },
+              { name: "an expired certificate, HSTS set to 0 and SSLv3 are all flagged", check: "check_tls(dict(GOOD, protocols=['SSLv3', 'TLSv1.2'], hsts_max_age=0), datetime.date(2027, 4, 1)) == ['legacy_protocol', 'missing_hsts', 'cert_expiring']" },
               { name: "disabled upstream verification is flagged", check: "check_tls(dict(GOOD, verify_upstream_certs=False), datetime.date(2026, 12, 16)) == ['verification_disabled']" },
             ],
             hints: [
@@ -2490,7 +2536,7 @@ print(check_tls(GOOD, datetime.date(2026, 12, 16)))
             "Never disable certificate verification; use standard libraries, a secure random generator and protect your keys.",
           ],
           resources: [
-            { title: "RFC 8446: TLS 1.3", url: "https://www.rfc-editor.org/rfc/rfc8446", note: "The specification of TLS version 1.3" },
+            { title: "RFC 9846: TLS 1.3", url: "https://www.rfc-editor.org/rfc/rfc9846", note: "The specification of TLS version 1.3" },
             { title: "Transport Layer Security Cheat Sheet (OWASP)", url: "https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html", note: "Practical guidance on configuring TLS" },
             { title: "Let's Encrypt documentation", url: "https://letsencrypt.org/docs/", note: "How a free, automated certificate authority issues and renews certificates" },
           ],
@@ -2598,14 +2644,14 @@ Under the GDPR, a personal data breach must be reported to the supervisory autho
                 "Nothing, because the customer could have unticked the box if they wished",
                 "Consent must be a separate, unticked, freely given choice",
                 "Marketing emails never need any lawful basis at all",
-                "The box should be ticked and hidden so customers aren't confused",
+                "The box is fine as long as the page links to the privacy notice",
               ],
               answer: 1,
               feedback: [
                 "Pre-ticked boxes don't give clear, affirmative consent.",
                 "Correct: bundling marketing with the terms and pre-ticking the box means consent isn't specific or freely given.",
                 "Using personal data for marketing still needs a lawful basis.",
-                "Hiding it makes it less transparent, not more.",
+                "A privacy notice informs people, but it doesn't turn a bundled, pre-ticked box into consent.",
               ],
               explain: "Valid consent is specific, informed, unambiguous and freely given, so it can't be bundled into the terms or pre-ticked.",
             },
@@ -2649,7 +2695,7 @@ Under the GDPR, a personal data breach must be reported to the supervisory autho
             options: [
               "TLS 1.0, 1.1 and 1.2 enabled for the widest compatibility",
               "TLS 1.2 and 1.3 enabled, older versions off, HSTS sent",
-              "Only plain HTTP, with HTTPS used just on the login page",
+              "TLS 1.2 and 1.3 on the login page, plain HTTP elsewhere",
               "TLS 1.3 only, with certificate verification switched off",
             ],
             answer: 1,
@@ -2769,7 +2815,7 @@ Logging everything creates a second, poorly protected copy of your most sensitiv
 - **Restrict access** and keep logs for a defined period that suits investigation needs and legal obligations. NIST SP 800-92 describes log management in detail.
 
 :::example Worked example (fictional): a forged log line
-An app logs failed logins as \`login_failed user=<username>\`. Someone submits a username containing a line break followed by the text \`login_ok user=admin\`. The plain-text log now appears to contain a successful admin login that never happened, and an investigator could be misled. Encoding the line break, so the entry stays on one line as \`user=mallory\\nlogin_ok user=admin\`, keeps the record honest.
+An app logs failed logins as \`login_failed user=<username>\`. Someone submits a username containing a line break followed by the text \`login_ok user=admin\`. The plain-text log now appears to contain a successful admin login that never happened, and an investigator could be misled. Encoding the line break, so the entry stays on one line as \`user=mallory\\nlogin_ok user=admin\`, keeps the record honest. It has a limit, which the formatter you write in this lesson's exercise shares: a value containing spaces and \`=\` can still look like extra fields. Structured logging, such as one JSON object per line, avoids that too.
 :::
 
 ## Monitoring: someone has to look
@@ -2990,15 +3036,15 @@ If you can't find a contact, national bodies such as the UK NCSC and the US CISA
             {
               type: "single",
               prompt: "Which of the NIST CSF 2.0 functions is not one of its six?",
-              options: ["Govern", "Recover", "Retaliate", "Detect"],
+              options: ["Govern", "Recover", "Contain", "Detect"],
               answer: 2,
               feedback: [
                 "Govern is one of the six functions, added in CSF 2.0.",
                 "Recover is one of the six functions.",
-                "Correct: defenders don't retaliate; the six are Govern, Identify, Protect, Detect, Respond and Recover.",
+                "Correct: containment is an activity within Respond, not a function of its own.",
                 "Detect is one of the six functions.",
               ],
-              explain: "CSF 2.0's six functions are Govern, Identify, Protect, Detect, Respond and Recover. Attacking back is not part of defensive practice and may itself be unlawful.",
+              explain: "CSF 2.0's six functions are Govern, Identify, Protect, Detect, Respond and Recover. Containment is part of Respond.",
             },
           ],
           takeaways: [
@@ -3249,7 +3295,7 @@ Example of a strong answer: "Email, bank and university accounts each use a uniq
 
 **About Spokes Co-op (fictional)**
 
-- **People:** six staff: two mechanics, a workshop manager, a part-time bookkeeper, a volunteer coordinator and a co-ordinator who also looks after "IT". Volunteers help on Saturdays.
+- **People:** six staff: two mechanics, a workshop manager, a part-time bookkeeper, a volunteer coordinator and an office administrator who also looks after "IT". Volunteers help on Saturdays.
 - **Devices:** three shared laptops in the workshop (one is also used by volunteers), staff's personal phones, a router supplied by the internet provider, a card reader, and a printer.
 - **Services:** a booking website on a hosted website platform (customers book repairs and enter name, email, phone and bike details; an optional collection service asks for an address), a cloud email and file-sharing service, an online accounting service, a mailing-list service with about 1,200 subscribers, and a shared social media account.
 - **Current habits:** the social media and booking-platform admin passwords are on a sticky note; laptops share one Windows account; MFA is on for nobody; backups are "whatever the cloud keeps"; nobody knows who to call if something goes wrong.
@@ -3427,7 +3473,7 @@ Example of a strong answer: "Email, bank and university accounts each use a uniq
         options: [
           "Keep the policy but raise the forced change interval to every 30 days",
           "Keep the minimum, drop composition and rotation, add a blocklist and allow paste",
-          "Raise the minimum to 8 symbols and require a new password each month",
+          "Raise the minimum to 12, keep the symbol rule and change passwords monthly",
           "Remove MFA and instead require a 20-character password with three symbols",
         ],
         answer: 1,

@@ -1,0 +1,167 @@
+{
+ "course": "learner-showcase-organization",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 25,
+  "educationalClarity": 20,
+  "practicalExercises": 14,
+  "assessmentQuality": 13,
+  "curriculumStructure": 10,
+  "capstoneQuality": 10,
+  "accessibilityPresentation": 5
+ },
+ "total": 97,
+ "rationale": {
+  "technicalAccuracy": "The volunteer-briefing order now matches the run-of-show; no inaccuracy found.",
+  "educationalClarity": "Plain language, worked scenarios and templates; checklist timing is now consistent.",
+  "practicalExercises": "Borderline items now make the sorting tasks need judgement; one new item's explanation sits awkwardly with its key.",
+  "assessmentQuality": "Weak and padded options were rewritten as plausible choices and the final keys shortened; a few length and tone cues remain.",
+  "curriculumStructure": "Logical purpose-to-follow-up order with consistent timing between lessons.",
+  "capstoneQuality": "Detailed requirements, rubric and test cases; the buffer check now matches the sample timeline.",
+  "accessibilityPresentation": "Headings, templates and line-based layouts read well; no problem found that costs marks."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 89,
+   "findings": {
+    "critical": 0,
+    "major": 2,
+    "minor": 6
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 91
+  },
+  {
+   "round": "check of the corrections",
+   "total": 97
+  }
+ ],
+ "contentHash": "d1af7b21211f3a47",
+ "reviewedContentHash": "9fd2e3c85dc243c9",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "timeline-and-comms",
+   "problem": "No step in the timeline, communications template or budget lesson says to book captioners or sign language interpreters. The access question opens only at 4 to 5 weeks and the access plan is finalised at 2 to 3 weeks. These services usually need booking several weeks ahead, so a learner following this plan can find none available. The W3C WAI checklist the course cites tells organisers to arrange interpreters and captioners as part of planning.",
+   "status": "fixed",
+   "change": "Added provisional booking to the 8-10 week bullet, a template line, and the exercise task list."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "course",
+   "problem": "Many auto-scored items can be answered without the course because the distractors are implausible (ban all photography, confront the adult, cancel the showcase, gather posters and laptops during a fire alarm, promise no one will ask questions). Length cue is not the cause (the key is the longest option in 14 of 56 single-answer items).",
+   "status": "fixed",
+   "change": "Replaced distractors and matching feedback with near-misses in about 20 module and final questions. Keys and check prompts unchanged."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "run-of-show-and-roles",
+   "problem": "The run-of-show template gives start times only, has no buffers between segments and no plan for running late. The same lesson asks for start and end times, small buffers and a decided-in-advance cut, and the capstone milestone checks 'Buffers are included between segments'.",
+   "status": "fixed",
+   "change": "Added time ranges, buffers and a running-late Plan B."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "accessible-presentations-and-materials",
+   "problem": "The lesson asks learners to check contrast and text size but gives no measurable target or way to check, although it names WCAG.",
+   "status": "fixed",
+   "change": "Added the targets and a contrast-checker hint."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "writing-an-open-call",
+   "problem": "The selection lesson prioritises first-time presenters and says to collect that as a yes or no answer, but the call template never asks it, so the published criterion cannot be applied.",
+   "status": "fixed",
+   "change": "Added the optional yes/no line."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "photo-consent-and-minors",
+   "problem": "The worked example collects only parent consent, although the same lesson says the young person's own agreement also matters ('Both matter').",
+   "status": "fixed",
+   "change": "Added the pupil's own agreement."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Evacuation planning is checked in a milestone but appears in neither the requirements nor the rubric, and the brief allows online-only events, for which this check cannot be met and no alternative is given.",
+   "status": "fixed",
+   "change": "Added to requirement and excellent rubric level; milestone check reworded with online-only alternative."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The 420 minutes equal the milestone times and leave no time for the five test cases, several of which need another person to role-play or read materials.",
+   "status": "fixed",
+   "change": "Brief says about an extra hour; estimatedMinutes 480."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:3",
+   "problem": "This order puts the volunteer briefing before the dry run. The run-of-show lesson and template brief volunteers on the day, before doors open (09:40). timeline-and-comms only says 'confirm volunteers and roles' at 2 to 3 weeks.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Milestone check for logistics-and-timeline. The lesson's sample timeline and template schedule the dry run and reminders at 1 week before and never mark a week of slack, so a learner who follows the model may fail the check.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "accessible-presentations-and-materials",
+   "problem": "accessible-inclusive-events:assessment:4 and the access-plan milestone say presenters get the checklist with the confirmation, before rehearsal.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "course",
+   "problem": "Several lesson-check distractors are implausible or padded (also 'Say only that it was great', 'since the attendee is a friend'), so checks can be passed without the lesson. In final:8 and final:11 the key is also clearly the longest option (101 characters against 71 to 77).",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "selecting-without-gatekeeping:exercise",
+   "problem": "The classify exercises here, in recognition and in accessible presentations contrast obviously good and bad practice, so they test little judgement.",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "recognition-that-builds-belonging classify exercise",
+   "problem": "Introduced by the third-round correction: the new award item is keyed 'Likely to build belonging' while the explanation says such an award only 'does less harm', so the key is disputable.",
+   "status": "fixed",
+   "change": "The explanation now says the comment for every presenter builds belonging and the award alone would not."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "lesson checks and module assessment",
+   "problem": "A few keys still stand out by length (learning-by-explaining:check:1 90 v 67-73; supporting-presenters:assessment:0 89 v 46-70; accessible-venues check:1 89 v 45-57; photo-consent check:0 83 v 38-66), and some items can still be answered from tone.",
+   "status": "fixed",
+   "change": "Wrong options brought to similar length and made more plausible in the four named questions and in selecting-without-gatekeeping:check:0. The key of why-showcases-matter:assessment:2 was shortened. Feedback updated to match."
+  }
+ ],
+ "couldNotVerify": [
+  "External links and current wording of Contributor Covenant 3.0, W3C WAI, Samaritans and gov.uk pages were not fetched."
+ ]
+}

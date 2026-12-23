@@ -98,14 +98,19 @@ In the capstone you **produce a complete facilitator training programme design**
       note: "Background on short, focused practice-teaching episodes in teacher education",
     },
     {
-      title: "Community of practice (Wikipedia)",
-      url: "https://en.wikipedia.org/wiki/Community_of_practice",
-      note: "Lave and Wenger's idea of learning through participation in a community of practitioners",
+      title: "Situated Learning: Legitimate Peripheral Participation (Lave and Wenger, 1991)",
+      url: "https://doi.org/10.1017/CBO9780511815355",
+      note: "The book that introduced legitimate peripheral participation and communities of practice",
     },
     {
-      title: "Donald Kirkpatrick (Wikipedia)",
-      url: "https://en.wikipedia.org/wiki/Donald_Kirkpatrick",
-      note: "Includes a summary of the four-level model of training evaluation",
+      title: "Community of practice (Wikipedia)",
+      url: "https://en.wikipedia.org/wiki/Community_of_practice",
+      note: "Overview that includes Wenger's three elements: domain, community and practice",
+    },
+    {
+      title: "The Kirkpatrick Model (Kirkpatrick Partners)",
+      url: "https://www.kirkpatrickpartners.com/the-kirkpatrick-model/",
+      note: "The four levels of training evaluation, described by the organisation that maintains the model",
     },
     {
       title: "Training needs analysis (Wikipedia)",
@@ -121,6 +126,36 @@ In the capstone you **produce a complete facilitator training programme design**
       title: "Creating and Using Rubrics (Eberly Center, Carnegie Mellon University)",
       url: "https://www.cmu.edu/teaching/assessment/assesslearning/rubrics.html",
       note: "A university teaching centre's guide to writing rubrics, useful for observation and readiness rubrics",
+    },
+    {
+      title: "Learning Styles: Concepts and Evidence (Pashler, McDaniel, Rohrer and Bjork, 2008)",
+      url: "https://doi.org/10.1111/j.1539-6053.2009.01038.x",
+      note: "A research review that found no adequate evidence for matching teaching to learning styles",
+    },
+    {
+      title: "The Role of Deliberate Practice in the Acquisition of Expert Performance (Ericsson, Krampe and Tesch-Römer, 1993)",
+      url: "https://doi.org/10.1037/0033-295X.100.3.363",
+      note: "The original paper on deliberate practice",
+    },
+    {
+      title: "The Expertise Reversal Effect (Kalyuga, Ayres, Chandler and Sweller, 2003)",
+      url: "https://doi.org/10.1207/S15326985EP3801_4",
+      note: "Why support that helps novices can get in the way of more experienced learners",
+    },
+    {
+      title: "Recommended adult to child ratios for working with children (NSPCC Learning)",
+      url: "https://learning.nspcc.org.uk/research-resources/briefings/recommended-adult-child-ratios-working-with-children",
+      note: "UK guidance on having at least two adults present and on minimum ratios by age",
+    },
+    {
+      title: "Safer recruitment (NSPCC Learning)",
+      url: "https://learning.nspcc.org.uk/safeguarding-child-protection/safer-recruitment",
+      note: "UK guidance on references, vetting checks and induction for staff and volunteers in contact with children",
+    },
+    {
+      title: "Recognising and responding to abuse (NSPCC Learning)",
+      url: "https://learning.nspcc.org.uk/child-abuse-and-neglect/recognising-and-responding-to-abuse",
+      note: "UK guidance on signs of abuse, responding to a child, making notes and reporting",
     },
   ],
   glossary: [
@@ -190,7 +225,7 @@ In the capstone you **produce a complete facilitator training programme design**
     },
     {
       term: "Readiness criteria",
-      definition: "The standards a trainee must meet, shown through observed practice, before they facilitate with a given level of independence.",
+      definition: "The standards a trainee must meet, shown through observed practice, before they facilitate with a given level of independence. Safety gates, core-practice gates and developmental criteria are treated differently.",
     },
     {
       term: "Sign-off",
@@ -202,7 +237,11 @@ In the capstone you **produce a complete facilitator training programme design**
     },
     {
       term: "Shadowing",
-      definition: "A trainee observing an experienced facilitator in a real session, with a focus agreed in advance.",
+      definition: "A trainee observing an experienced facilitator in a real session, with a focus agreed in advance. In a children's setting, required checks come first.",
+    },
+    {
+      term: "Checked adult",
+      definition: "In this course, an adult whose references and background checks, as required by the organisation's policy and the law, are complete before they have any contact with children.",
     },
     {
       term: "Community of practice",
@@ -239,7 +278,7 @@ In the capstone you **produce a complete facilitator training programme design**
             "Choose evidence sources that show current facilitation performance rather than opinions about it",
             "Separate gaps that training can close from problems that need a different fix",
           ],
-          body: `Requests for "facilitator training" usually arrive with a solution attached: a one-day course, a slide deck, a handbook. Before you build any of that, find out what the facilitators must be able to do, what they do now, and why the two differ. That is a **training needs analysis**. Skipping it is the most common reason facilitator programmes teach the wrong things well.
+          body: `Requests for "facilitator training" usually arrive with a solution attached: a one-day course, a slide deck, a handbook. Before you build any of that, find out what the facilitators must be able to do, what they do now, and why the two differ. That is a **training needs analysis**. Skipping it makes it easy to teach the wrong things well.
 
 Three groups of people run through this course, and it helps to keep them apart. You are the **programme lead**. The people you train are **trainee facilitators**. The people they will eventually teach are **participants**. A needs analysis starts with the participants, because good facilitation is defined by what happens for them.
 
@@ -434,12 +473,12 @@ Keep the framework small enough to remember. Six to eight competencies with thre
 3. **Running practice**: gives clear task instructions, circulates, and helps without taking over.
 4. **Checking understanding**: uses questions and tasks that show what participants can do.
 5. **Inclusion**: uses structures that share participation and accessible materials.
-6. **Safety and conduct**: introduces the code of conduct, keeps to boundaries, knows the escalation route.
+6. **Safety and conduct**: introduces the code of conduct, keeps to boundaries, recognises possible signs of harm and reports them through the escalation route.
 7. **Reflecting and improving**: seeks feedback and changes something as a result.
 
 ## Worked example: Codeworks Clubs
 
-Codeworks runs after-school coding clubs for children aged 9 to 13 in libraries and schools, each led by a volunteer club lead. Esi, the volunteer coordinator, inherited a "club lead profile" with eleven qualities, including "enthusiastic", "good with children", "tech-savvy" and "patient".
+Codeworks runs after-school coding clubs for children aged 9 to 13 in libraries and schools, each led by a volunteer club lead with at least one other checked adult in the room. ("Checked" means that the references and background checks required by policy and law are complete; Module 5 explains why.) Esi, the volunteer coordinator, inherited a "club lead profile" with eleven qualities, including "enthusiastic", "good with children", "tech-savvy" and "patient".
 
 1. **She tests each statement.** None passes the two-observer test. "Good with children" could mean almost anything.
 2. **She goes back to her needs analysis.** It found three problems: leads typed code for stuck children, a few confident children dominated, and new leads did not know who to tell about a concern.
@@ -561,13 +600,13 @@ Bootcamps describing teaching-assistant roles, universities defining expectation
             "Explain how one framework feeds outcomes, observation, readiness, support and evaluation",
             "Plan a simple check of a draft framework against real practice",
           ],
-          body: `A list of indicators tells trainees what good facilitation looks like. **Proficiency levels** tell them, and you, how far along they are. Levels let you set realistic expectations for a first session, decide when someone can facilitate alone, and describe what growth looks like for experienced facilitators.
+          body: `A list of indicators tells trainees what good facilitation looks like. **Proficiency levels** tell them, and you, how far along they are. Levels let you set realistic expectations for a first session, decide when someone is ready to lead a session, and describe what growth looks like for experienced facilitators.
 
 ## What should change between levels
 
 Weak level descriptors change only an adjective or adverb: "sometimes", "often", "always", or "good", "very good", "excellent". Observers then fall back on overall impressions. Strong descriptors change something you can see:
 
-- **Independence**: does the facilitator need prompts, a script or a co-facilitator, or do they manage alone?
+- **Independence**: does the facilitator need prompts, a script or a co-facilitator's help, or do they run the session without them? In a children's setting, independent never means being the only adult.
 - **Consistency**: does the behaviour happen in every practice block, or only when things are calm?
 - **Range**: does it hold in harder situations, such as a mixed-ability group, a disruptive participant or an equipment failure?
 - **Explanation**: can they say why they did it and adapt it, or only follow the routine?
@@ -964,11 +1003,11 @@ Different outcomes need different evidence.
 
 | Evidence type | Good for | Limits |
 |---|---|---|
-| Observed microteaching | Specific techniques in a controlled setting | Peers are not real participants |
+| Announced microteaching assessment, separate from practice rounds | Specific techniques in a controlled setting | Peers are not real participants |
 | Observed real session | Readiness for the actual role | Hard to schedule; situations vary |
 | Session plan or run sheet | Planning, timing, accessibility | A good plan does not guarantee good delivery |
 | Written or spoken scenario responses | Rare, high-stakes events such as disclosures or serious conduct breaches | Shows judgement, not live performance |
-| Rehearsal (role play) | Difficult moments under some pressure | Still artificial; needs careful setup |
+| Announced rehearsal (role play), separate from practice | Difficult moments under some pressure | Still artificial; needs careful setup |
 | Reflective commentary | Whether the trainee can explain and adapt choices | Can be well written without matching practice |
 
 Rare events need special attention. You cannot wait for a trainee to meet a safeguarding disclosure before signing them off. For those outcomes, combine scenario responses with rehearsal so that you have evidence of judgement and of the first few sentences a trainee would say.
@@ -980,7 +1019,7 @@ Harbour University trains graduate teaching assistants (GTAs) to run first-year 
 | Outcome | Competency | Evidence | Activities |
 |---|---|---|---|
 | Run a 50-minute tutorial in which students work on problems for at least half the time, with the GTA circulating | Running practice | Observed real tutorial with look-fors on talk time and circulation | Modelled tutorial with commentary; microteaching of the first ten minutes |
-| Respond to a wrong answer in front of the group without embarrassing the student | Checking understanding | Rehearsal with peer playing the student; one observed tutorial | Modelling; rehearsal with rewind |
+| Respond to a wrong answer in front of the group without embarrassing the student | Checking understanding | Announced rehearsal, separate from practice, with a peer playing the student; one observed tutorial | Modelling; rehearsal with rewind |
 | Identify when a student concern must be passed on, and to whom | Safety and conduct | Responses to four written scenarios | Case discussion; university wellbeing team input |
 
 Building the matrix shows Ines two things. First, her draft programme included a lecture on assessment design that appears in no row, so she moves it to a later, optional workshop. Second, the wrong-answer outcome had no practice activity at all, so she adds a rehearsal.
@@ -1111,35 +1150,37 @@ The same matrix helps a company justify its workshop-leader programme to manager
 | Readiness | Gather evidence and decide | Observed session against criteria; sign-off conversation |
 | Ongoing | Keep developing | Co-facilitation, community of practice, refreshers |
 
-The phases overlap in practice, but the direction matters: trainees should move from watching, to practising in safe conditions, to practising with real participants under support, to facilitating independently.
+The phases overlap in practice, but the direction matters: trainees should move from watching, to practising in safe conditions, to practising with real participants under support, to facilitating independently. Where participants are children, all required checks and references come before the first contact of any kind, including shadowing.
 
 ## Design principles
 
 - **Practise early and often.** If the first time a trainee facilitates anything is in week four, you have built a lecture course. Put short practice into the first live session.
 - **Space it out.** Several shorter sessions spread over weeks, with real sessions in between, usually work better than one long day. Trainees get to try things, notice problems and bring them back. Spacing also suits volunteers who cannot give a whole weekend.
 - **Use live time for practice.** Move knowledge that people can read, such as policies and background, into preparation. Spend live time on things that need other people: practice, feedback and discussion of judgement calls.
-- **Offer different entry routes.** Your needs analysis may show that some trainees, such as qualified teachers, already meet several outcomes. Let them show evidence and skip foundations they do not need, but never skip the parts specific to your setting, such as your safeguarding route.
+- **Offer different entry routes.** Your needs analysis may show that some trainees, such as qualified teachers, already meet several outcomes. Let them show evidence and skip foundations they do not need, but never the parts specific to your setting, such as your safeguarding route, and never the required checks.
 
 ## Worked example: Codeworks Clubs
 
 Esi at Codeworks has new club leads starting in six weeks. Volunteers have told her they can give two weekday evenings and one Saturday morning, plus about an hour of reading.
 
-1. **She lists the evidence from her alignment matrix.** Two microteaching episodes, a rehearsal of a disclosure conversation, scenario responses on conduct, and one observed club session.
-2. **She places the evidence first.** The observed club session must happen in week five or six, so supported practice must start by week three.
+1. **She lists the evidence from her alignment matrix.** Scenario responses on conduct and safeguarding, an announced disclosure rehearsal, and two readiness observations, one of them in a real club. Practice rounds are not on the list, because trainees are told they do not count towards sign-off.
+2. **She places the evidence first.** The observed club session must happen in week six, so supported practice must start by week three. Before that, checks must be complete and trainees must know the signs of abuse, the boundaries and the reporting route.
 3. **She fits the activities around it.**
 
 | Week | Activity | Evidence point |
 |---|---|---|
-| 1 | Online preparation: policies, a video of a club session, a short reflection | Scenario responses on conduct (online) |
-| 2 | Evening 1: modelled club opening with commentary; microteaching of openings | Microteaching 1 |
-| 3 | Shadow an experienced lead at a real club, with a focus sheet | Shadowing notes |
-| 4 | Saturday: modelled practice time; microteaching of helping without taking over; rehearsal of difficult moments, including a disclosure | Microteaching 2; rehearsal |
-| 5 | Co-facilitate a real club, leading the practice block | Coached observation |
-| 6 | Lead a club with a coach observing; sign-off conversation | Readiness observation |
+| Before week 1 | References and background checks required by policy and law, started at recruitment | Completed checks recorded; no club visit without them |
+| 1 | Online preparation, one hour: policies and approved material on signs of abuse (40 minutes), a video extract of a club (10), a reflection (10) | — |
+| 2 | Evening 1: modelled club opening with commentary; microteaching of openings. Evening 2: signs of abuse, boundaries, the reporting route and first-response practice | Scenario responses on conduct and safeguarding (evening 2) |
+| 3 | Shadow an experienced lead at a real club, with a focus sheet | — |
+| 4 | Saturday: modelled practice time; microteaching of helping without taking over; rehearsal of difficult moments. Then a separate, announced assessment | Readiness observation 1 (a practice block with peers); disclosure rehearsal |
+| 5 | Co-facilitate a real club with an experienced lead, leading the practice block; coaching afterwards | — |
+| 6 | Lead a club with an experienced lead in the room, observed by an assessor who is not the trainee's coach; decision reviewed, then discussed | Readiness observation 2 |
 | Ongoing | Monthly online meet-up; termly refresher | — |
 
-4. **She checks the load.** One evening, one Saturday morning, three club visits and about an hour of reading, with the second evening kept free as a catch-up. The club visits use the weekly slot that leads have already committed to, so the training fits what volunteers offered, and every live session includes practice.
-5. **She checks the dependencies.** Shadowing and co-facilitation need experienced leads and real clubs in weeks 3 and 5, so she books those slots before recruiting trainees. She also shows the draft map to two current leads, who point out that week 4 falls in a school holiday. No club visit is planned for that week, so the Saturday can stay where it is.
+4. **She checks safety.** Every club has at least two checked adults, and trainees are extra to that number. A trainee whose checks are not back, or who missed evening 2, waits for a later club visit.
+5. **She checks the load.** Two evenings, one Saturday morning, three club visits and an hour of preparation. The club visits use the weekly slot that leads have already committed to, so the training fits what volunteers offered, and every live session includes practice.
+6. **She checks the dependencies.** Shadowing, co-facilitation and the observed club need experienced leads and real clubs in weeks 3, 5 and 6, so she books those slots before recruiting trainees. She also shows the draft map to two current leads, who point out that week 4 falls in a school holiday. No club visit is planned for that week, so the Saturday can stay where it is.
 
 ## Common mistakes
 
@@ -1171,14 +1212,15 @@ A company might run its map over a month of lunchtimes, a university over the fi
             prompt: `For a facilitator role you know (real or from this course's cases), draft a one-page programme map.
 
 1. State the time trainees can realistically give, and over how many weeks.
-2. List the evidence points from your outcomes and place them first.
+2. Decide the evidence points from your outcomes first, then place each one after the practice that prepares for it.
 3. Arrange preparation, foundations, supported practice, readiness and ongoing support around them.
 4. Mark where each live session includes practice.
 5. Describe one alternative entry route and what it does not let trainees skip.`,
             guidance: `**What a strong answer contains**
 
 - A realistic time budget that comes from trainees, not from the programme lead's wishes.
-- Evidence points placed before activities, with the readiness observation late enough for supported practice to happen first.
+- Evidence points chosen before activities, with each one placed after the practice that prepares for it and the readiness observation after supported practice.
+- In a children's setting, required checks and the reporting route completed before any contact, and at least two checked adults at every session.
 - Practice in every live session, including the first.
 - Spacing: real sessions or tasks between training sessions.
 - An entry route that recognises prior experience but keeps setting-specific content such as conduct and safeguarding procedures.
@@ -1193,8 +1235,8 @@ A company might run its map over a month of lunchtimes, a university over the fi
 
 **Sample answer outline (internal workshop leaders at a software company)**
 
-- Time: four one-hour lunchtime sessions over five weeks, plus co-leading one workshop.
-- Evidence: microteaching of a demo (week 2), rehearsal of handling a dominant participant (week 3), observed co-led workshop (week 4), observed solo workshop (week 5).
+- Time: four one-hour lunchtime sessions over five weeks, plus co-leading one workshop and leading one observed workshop.
+- Evidence: an announced demonstration assessment, separate from practice rounds (week 2), an announced rehearsal of handling a dominant participant (week 3), an observed co-led workshop (week 4) and an observed workshop led without help (week 5).
 - Practice: every lunchtime session includes a microteaching or rehearsal round.
 - Entry route: engineers who have run several well-reviewed workshops show one observed workshop and skip foundations, but still complete the conduct and escalation session.`,
           },
@@ -1206,17 +1248,17 @@ A company might run its map over a month of lunchtimes, a university over the fi
               options: [
                 "Accept the plan but ask volunteers to read the handbook and watch a model session before their first session",
                 "Accept the plan and fill the Saturday with as much content as possible from the handbook",
-                "Keep the Saturday, then add one coached co-led session before anyone leads alone",
+                "Keep the Saturday, but require completed checks and a coached co-led session before anyone leads",
                 "Insist on a ten-week programme with spaced practice instead",
               ],
               answer: 2,
               feedback: [
-                "Reading and watching may help with knowledge, but they do not provide practice or feedback. The gap between training and leading alone remains.",
-                "A day packed with content leaves little time for practice. Volunteers will be overloaded, then face their first real session alone with nobody to catch problems.",
-                "Using the Saturday for foundations with practice throughout respects the manager's constraint, and a co-led real session with a coached debrief adds the missing step between training and independence. Volunteers try their skills with real participants under support, and problems are caught before anyone leads alone.",
+                "Reading and watching may help with knowledge, but they do not provide practice or feedback, and new volunteers would still be alone with young people.",
+                "A day packed with content leaves little time for practice. Volunteers will be overloaded, then face their first real session alone with nobody to catch problems and no second adult to protect the young people.",
+                "Using the Saturday for foundations with practice throughout respects the manager's constraint, and a co-led real session with a coached debrief adds the missing step. References and the checks that policy and law require are finished before anyone meets the young people. Leading then means running the session, never being the only adult: at least two checked adults are present, and new leaders work with an experienced one.",
                 "A long programme might be ideal on paper, but volunteers have not offered that time. The manager is likely to reject the proposal, and you lose the chance to improve the plan.",
               ],
-              explain: "When time is constrained, protect practice in the live session and add a supported practice phase before independent facilitation.",
+              explain: "When time is constrained, protect practice in the live session and add supported practice before anyone leads. With children or young people, checks come before any contact, and no new volunteer leads alone.",
             },
             {
               type: "multi",
@@ -1239,8 +1281,9 @@ A company might run its map over a month of lunchtimes, a university over the fi
           ],
           takeaways: [
             "A programme map moves trainees from watching to safe practice to supported practice to independence.",
-            "Place evidence points first, put practice in every live session, and space sessions around real facilitation.",
+            "Decide evidence points first and place each after the practice that prepares for it, put practice in every live session, and space sessions around real facilitation.",
             "Fit the map to trainees' real time and offer entry routes that keep setting-specific content.",
+            "With children, complete checks and teach the reporting route before any contact, and have at least two checked adults at every session.",
           ],
         },
       ],
@@ -1320,16 +1363,16 @@ A company might run its map over a month of lunchtimes, a university over the fi
               "Each live session opens with an hour of theory, and practice begins once the theory is complete",
               "All training is compressed into one long day so that trainees can start facilitating sooner",
               "Experienced trainees can show evidence to skip foundations but still complete setting-specific safeguarding content",
-              "All policy reading happens in the live sessions so that nobody skips it",
+              "Trainees co-facilitate with real participants before the readiness observation takes place",
             ],
-            answers: [2],
+            answers: [2, 3],
             feedback: [
               "No. Practice should start in the first live session and appear in every one, not wait until the theory is covered.",
               "No. Spreading training over several weeks, with real sessions between them, lets trainees try things and bring problems back.",
-              "Yes. Different entry routes respect prior experience without skipping what is specific to your setting.",
-              "No. Reading together in live time uses up the time you need for practice. Put reading in preparation and use live time to apply it.",
+              "Yes. Different entry routes respect prior experience without skipping what is specific to your setting. No route skips required checks.",
+              "Yes. Supported practice gives trainees a chance to improve with real participants before they are judged.",
             ],
-            explain: "Good programme maps put practice in every live session from the start, space sessions around real facilitation, move reading into preparation, and offer entry routes that keep essential setting-specific content.",
+            explain: "Good programme maps put practice in every live session from the start, space sessions around real facilitation, put supported practice before the readiness decision, and offer entry routes that keep essential setting-specific content.",
           },
           {
             type: "short",
@@ -1501,7 +1544,7 @@ Company trainers can model how they open a workshop; university developers can s
 
 ## A protocol you can adapt
 
-The Carpentries' instructor training, at the time of writing, uses a version that shows the essentials. Trainees work in groups of three. Each prepares a very short introduction to a lesson, with deliberately little preparation time, because imperfect attempts give more to discuss. Each person teaches for about 90 seconds while another keeps time. The person who taught gives feedback on themselves first, then the others contribute, and roles rotate. Feedback is organised in a two-by-two grid: something that went well and something to improve, for both content (what was said) and delivery (how it was said). Later in the training, trainees teach the same material again and try to use the feedback they received.
+The Carpentries' instructor training, at the time of writing, uses a version that shows the essentials. Trainees work in groups of three. Each has about five minutes to prepare a very short introduction to a lesson. Each person teaches for about 90 seconds while another keeps time. The person who taught gives feedback on themselves first, then the others contribute, and roles rotate. Feedback is organised in a two-by-two grid: something that went well and something to improve, for both content (what was said) and delivery (how it was said). Later, trainees do a longer live-coding round, then teach that content again using the feedback they received.
 
 You can vary the details, but most good protocols decide the following:
 
@@ -1520,11 +1563,11 @@ You can vary the details, but most good protocols decide the following:
 Dev runs lunchtime training for engineers who will lead internal workshops. Session 2 focuses on live demonstration.
 
 1. **He sets the focus.** Two look-fors: "narrates each step and the reason for it" and "pauses after each step to let participants catch up".
-2. **He sets norms.** "This is practice, not a performance review. Nothing from today goes to your manager. Short and rough is fine, and it gives us more to work with."
+2. **He sets norms.** "This is practice, not a performance review. I keep the notes. They are not used for sign-off or sent to managers. I may report group patterns, without names, to improve the programme. Short and rough is fine."
 3. **He forms groups of three.** Each engineer has eight minutes to prepare a four-minute demonstration of one feature of an internal tool.
 4. **Round one.** Priyanka demonstrates the deployment dashboard. Her observer notes: "Narrated steps 1 to 3 with reasons. Steps 4 to 6 done in 20 seconds with no narration. Paused once."
 5. **Feedback.** Priyanka speaks first: "I rushed the end when I felt the time going." Peers add one strength and one improvement for content and for delivery, each tied to a look-for. Then she picks one change.
-6. **Round two.** She re-teaches the same four minutes. This time she pauses after every step and drops one step to save time. The observer notes four pauses.
+6. **Round two.** She re-teaches the same four minutes. This time she pauses after every step and drops one step to save time. The observer notes five pauses, one for each remaining step.
 
 By the end of the lunchtime, each engineer has taught twice and received specific feedback twice, which a day of lectures could not provide.
 
@@ -1532,7 +1575,7 @@ By the end of the lunchtime, each engineer has taught twice and received specifi
 
 Microteaching can feel exposing, especially for people who rarely present. Help by:
 
-- stating plainly that practice is separate from any assessment of readiness or performance;
+- stating plainly that practice is separate from any assessment of readiness or performance, and keeping to it: evidence for sign-off comes from a separate, announced observation or rehearsal;
 - keeping episodes short, so that the stakes feel small;
 - modelling the process yourself first, including receiving feedback;
 - letting people choose content they know well, so that they can focus on facilitation.
@@ -1619,7 +1662,7 @@ Microteaching suits volunteer clubs, graduate teaching assistant programmes, boo
           takeaways: [
             "Microteaching gives every trainee short, repeated, low-risk practice with feedback.",
             "Decide the focus, roles, timing, feedback structure and re-teach before the session.",
-            "Keep practice separate from assessment, and handle any recording with consent and care.",
+            "Never use practice rounds for sign-off; assess separately and say so in advance. Handle any recording with consent and care.",
           ],
         },
         {
@@ -1940,6 +1983,7 @@ In the debrief, Kofi compares the two responses himself and says the second is w
 
 - Agree the purpose: is this a coaching observation, or evidence for sign-off? Keep them separate where possible (Module 6).
 - Agree the look-fors and the tool in advance.
+- In a children's session, make sure the observer has completed the same required checks as any other adult there.
 - Tell participants that the observer is watching the facilitator, in line with your organisation's policy.
 - Record nothing that identifies participants unnecessarily. Use letters, not names.
 
@@ -2203,7 +2247,9 @@ The cycle suits volunteer coordinators, university academic developers, bootcamp
 
 ## Safety comes first, and it is not optional
 
-Most feedback is an invitation: here is what we saw, here is an idea, what do you think? Some is not. If a trainee did something that breaches your code of conduct or safeguarding policy, such as messaging a young participant privately or ignoring a harmful remark, say so clearly, explain why it matters, state what must happen instead, and follow your organisation's process. Do not bury it among developmental points or let it wait for the next cycle.
+Most feedback is an invitation: here is what we saw, here is an idea, what do you think? Some is not. If a trainee did something that raises a safeguarding concern or seriously breaches your code of conduct, such as messaging a young participant privately or harassing someone, act the same day. Stop the behaviour, write down the facts and report to the person your policy names, before any detailed conversation with the trainee. Leave questioning to that person, and ask them what you may say and when. If the concern came from something a child told you, do not raise it with the person concerned at all: report it straight away and let the designated contact decide what happens.
+
+For a lesser lapse, such as skipping the code of conduct or letting a dismissive comment pass, raise it plainly the same day, say what must happen instead, and log it. If you are unsure which kind it is, report it. Do not bury either kind among developmental points or let it wait for the next cycle.
 
 ## A written feedback format
 
@@ -2232,7 +2278,7 @@ Defensiveness is common and often reasonable: the trainee had context you did no
 
 - **Hedging until the message disappears.** Softening is kind, but "maybe, possibly, one tiny thing" can hide a real concern.
 - **Listing everything.** Comprehensive feedback feels thorough to the giver and overwhelming to the receiver.
-- **Different coaches, different standards.** If coaches interpret the framework differently, trainees get mixed messages. Calibration, taught in DFA-0778, fixes this.
+- **Different coaches, different standards.** If coaches interpret the framework differently, trainees get mixed messages. Calibration, taught in [Mentor Feedback Calibration](#/course/mentor-feedback-calibration), reduces this.
 - **Misconception: "safety concerns can wait for the formal review".** Concerns about conduct or safeguarding are raised immediately, through the proper route.
 
 ## Where this applies
@@ -2249,7 +2295,7 @@ The same approach works for bootcamp leads giving written feedback to teaching a
             },
             {
               term: "Non-negotiable feedback",
-              definition: "Feedback about a breach of conduct or safeguarding policy, which states clearly what must change and is followed through.",
+              definition: "Clear direction about a breach of conduct or safeguarding policy. A serious breach or safeguarding concern is reported through the proper route first; a lesser lapse is raised the same day and logged. Neither is offered as an optional suggestion.",
             },
           ],
           exercise: {
@@ -2297,18 +2343,18 @@ The coach's notes include: "Asked 'Does everyone understand?' four times, no rep
               prompt: "How should you handle this in your feedback?",
               options: [
                 "Leave it out and keep the coaching feedback to his facilitation",
-                "Raise it first and follow the reporting process, then give feedback",
+                "Stop the contact, report it the same day and hold the coaching feedback",
                 "Start with the many strengths and mention the contact briefly at the end, so he does not feel attacked",
                 "Mention it as one of several areas for growth in your written notes, alongside his strengths",
               ],
               answer: 1,
               feedback: [
                 "Coaching does not override safeguarding. Leaving it out puts the young person at risk and leaves you outside your organisation's policy.",
-                "A breach of a safeguarding boundary is not a developmental option. Raising it first and clearly, explaining why the policy exists, telling him what to do now (for example, stop the contact and follow the steps the policy sets out) and following your organisation's reporting process protect the young person and the trainee. He is likely to understand that this matters more than anything else you say.",
+                "A breach of a safeguarding boundary is not a developmental option. Tell him plainly to stop the contact and not to delete anything, make sure he is not alone with participants, record what you saw and report to the designated contact the same day. Leave any questioning to them, and ask what happens next, including whether he may continue in the role. Coaching feedback can wait.",
                 "A brief mention at the end of praise suggests it is minor. He may not stop the contact, and the young person remains exposed to a risk the policy is there to prevent.",
                 "Listing it among growth areas presents a policy breach as optional and delays action that the policy requires.",
               ],
-              explain: "Safety and conduct concerns are raised first, clearly and through your organisation's process. Developmental feedback follows. Follow your organisation's policy and the law where you work.",
+              explain: "Safeguarding concerns about an adult's conduct are stopped, recorded and reported the same day. Developmental feedback waits until the designated contact says how to proceed. Follow your organisation's policy and the law where you work.",
             },
             {
               type: "multi",
@@ -2331,7 +2377,7 @@ The coach's notes include: "Asked 'Does everyone understand?' four times, no rep
           ],
           takeaways: [
             "Ground feedback in evidence, tie it to the framework, and choose one priority for its effect on participants.",
-            "Conduct and safeguarding concerns come first, clearly, through your organisation's process.",
+            "Safeguarding concerns and serious conduct breaches come first: stop the behaviour, record the facts and report the same day. Raise lesser lapses plainly the same day and log them.",
             "Respond to pushback by returning to evidence; use calibration across coaches so trainees get consistent messages.",
           ],
         },
@@ -2471,20 +2517,27 @@ An **escalation route** is the agreed path for getting a concern to the right pe
 | Urgency | Examples | Facilitator action | Who next |
 |---|---|---|---|
 | Immediate danger | Medical emergency, violence, threat to someone's safety | Make people safe; call emergency services | Then the coordinator or designated contact, as policy says |
-| Same day | Harassment, a safeguarding concern, a serious conduct breach | Respond in the moment; record facts; report before leaving | Coordinator or designated contact |
+| Same day | Harassment, a safeguarding concern, a serious conduct breach | Respond in the moment; record facts; report before leaving | Designated contact for a safeguarding concern; coordinator for other conduct |
 | After the session | Minor disruption handled in the moment; a pattern you have noticed | Note it in the session log | Coordinator at the next check-in |
 
-Your map must come from your organisation's policy, not from this table. It should also include a route that **does not run through the facilitator**, for when a participant wants to report the facilitator themselves.
+Your map must come from your organisation's policy, not from this table. It should also include a route that **does not run through the facilitator**, for when a participant wants to report the facilitator themselves, and say who to tell if the concern is about the coordinator or designated contact.
 
 ## Worked example: Lattice Software
 
-Lattice's internal workshops follow the company's code of conduct for events. Dev adds a 75-minute conduct session to the workshop-leader programme.
+Lattice's internal workshops follow the company's code of conduct for events. Dev adds a 75-minute conduct session to the workshop-leader programme. This is his full session plan, which you can use as a pattern.
 
-1. **Preparation.** Engineers read the code and the one-page escalation map, and note one question.
-2. **Modelling.** Dev opens a mock workshop with a 40-second statement of the code. He pauses and explains: "I say how to raise a concern privately, because people rarely interrupt a senior colleague in public."
-3. **Sorting scenarios.** In pairs, engineers place eight short scenarios on the map. A senior attendee repeatedly calling a junior colleague "the intern" during an exercise causes debate: handle in the moment and log it, or report the same day? The group agrees that a repeated, demeaning pattern should be reported, and Dev confirms what the policy says.
-4. **Rehearsal.** Each engineer practises the in-the-moment response to that scenario: "Let's use names. Sam, what did your group decide?" Then the private follow-up with the senior attendee, and filling in the report form.
-5. **Check.** Engineers answer three new scenarios individually, in writing. Dev reviews the answers before sign-off, and two engineers who placed a harassment scenario in "after the session" get a follow-up conversation.
+**Outcome:** given the escalation map, engineers place new scenarios correctly and say the first in-the-moment response aloud. **Preparation:** read the code and the one-page map, and note one question. **Materials:** eight scenario cards, role cards, the map and the report form. **Accessibility:** cards sent in advance in large print and as text, a quiet space for pairs, and a spoken option for the written check.
+
+| Time | Activity |
+|---|---|
+| 0 to 5 | **Purpose.** Questions from the preparation; what will count towards sign-off (only the final check) |
+| 5 to 15 | **Modelling.** Dev opens a mock workshop with a 40-second statement of the code, then pauses to explain why he says how to raise a concern privately |
+| 15 to 35 | **Sorting.** Pairs place eight scenarios on the map, then compare |
+| 35 to 60 | **Rehearsal.** In threes, each engineer practises a first response and replays it with one change; the group then fills in the report form |
+| 60 to 70 | **Check.** Three new scenarios, answered individually |
+| 70 to 75 | **Close.** Step out of role, take the map, who to talk to afterwards |
+
+One card causes debate: a senior attendee repeatedly calls a junior colleague "the intern". Handle and log it, or report the same day? The group agrees that a repeated, demeaning pattern should be reported, and Dev confirms what the policy says. The line they rehearse is: "Let's use names. Sam, what did your group decide?" Dev reviews the individual answers before sign-off, and two engineers who placed a harassment scenario in "after the session" get a follow-up conversation.
 
 ## Common mistakes
 
@@ -2572,14 +2625,14 @@ Volunteer clubs, university tutorials, company workshops and open-source communi
               prompt: "Why should an escalation map include a route that does not go through the facilitator?",
               options: [
                 "Because a complete map reassures participants that every concern is covered",
-                "Because facilitators should never know about incidents in their sessions",
+                "Because the coordinator needs a second account of each incident to compare",
                 "Because a participant may need to report the facilitator's own behaviour",
                 "Because facilitators are too busy during sessions to receive reports properly",
               ],
               answer: 2,
               feedback: [
                 "Completeness is not the reason; protection is.",
-                "Facilitators usually need to know about most incidents in their sessions.",
+                "A second account can help a review, but that is not why the route exists. It exists for people who cannot safely report through the facilitator.",
                 "Correct. Without an independent route, concerns about facilitators go unreported.",
                 "Facilitators often do receive reports. The issue is reports about them.",
               ],
@@ -2597,6 +2650,7 @@ Volunteer clubs, university tutorials, company workshops and open-source communi
           title: "Safeguarding responsibilities and professional boundaries",
           objectives: [
             "Describe the facilitator's role in safeguarding as noticing, responding, recording and referring",
+            "State what must be in place before anyone works with children",
             "Design safeguarding training around your organisation's route and realistic scenarios",
             "Teach the professional boundaries that protect participants and facilitators",
           ],
@@ -2604,11 +2658,23 @@ Volunteer clubs, university tutorials, company workshops and open-source communi
 
 This lesson is about how to *train* facilitators. Courses earlier in the track cover the basics a facilitator needs, and the details depend on your organisation's policy and the law where you work. Laws, duties and job titles differ between countries and sectors, so never present one country's rules as universal.
 
+## Before anyone works with children
+
+Training does not replace safe recruitment and supervision. If your participants are children, build these rules into the programme:
+
+- **Checks first.** References and the background checks required by your policy and the law are complete before a volunteer has any contact with children, including shadowing and helping.
+- **At least two checked adults at every session.** Trainees are extra to that number. In the UK, the NSPCC recommends at least two adults even with small groups, and at least one adult to eight children aged 9 to 12, or one to ten aged 13 to 18. Some groups and activities need more.
+- **No new volunteer leads alone.** Until sign-off, and for a first period set by your policy after it, one of the checked adults is an experienced lead. After that, the second adult may be any checked adult. Even then, "independent" means running the session, not being the only adult.
+
+If a session cannot be staffed this way, it does not run.
+
+If your participants include adults at risk, follow your policy and the law on which checks each role needs, and complete them before contact.
+
 ## The facilitator's role
 
 Most organisations describe a facilitator's safeguarding role in similar terms:
 
-- **Notice.** Be alert to signs that someone may be at risk, and to concerning behaviour by adults.
+- **Notice.** Know the common physical, behavioural and emotional signs of abuse and neglect, and be alert to concerning behaviour by adults. Do not wait to be told before passing on a concern.
 - **Respond.** If someone tells you something, listen calmly, do not promise to keep it secret, and do not investigate or ask leading questions.
 - **Record.** Write down what was said and seen, in the person's own words where possible, with the date and time.
 - **Refer.** Pass the concern promptly to the **designated contact** named in your policy, or to emergency services if someone is in immediate danger.
@@ -2622,7 +2688,7 @@ Facilitators do not decide whether abuse has happened, and they do not diagnose.
 | Area | Typical expectation (check your own policy) |
 |---|---|
 | Contact outside sessions | Through official channels only; no private messaging or personal social media |
-| Being alone with a participant | Avoid one-to-one situations out of sight of others, especially with children |
+| Being alone with a participant | With children, keep a second checked adult present; with adults, avoid one-to-one situations out of sight of others |
 | Photos and recordings | Only with consent, as the policy permits, on organisation equipment |
 | Personal information | Do not ask for or share more than the session needs |
 | Gifts, favours and lifts | Follow policy; usually decline or log |
@@ -2633,17 +2699,18 @@ Facilitators do not decide whether abuse has happened, and they do not diagnose.
 Malik is designing the safeguarding session for digital-skills volunteers, whose participants are adults, some of whom may be at risk.
 
 1. **Preparation.** Volunteers read the library's policy and a one-page summary of the route. Malik checks the summary with the library's designated contact.
-2. **Scenario sorting.** In small groups, volunteers discuss six realistic, invented scenarios. One reads: "While you help Mrs K log into online banking, she says her nephew now 'handles all her money' and won't let her see the statements. She asks you not to tell anyone." Volunteers decide what they would do and why.
-3. **Rehearsal of the first response.** In pairs, volunteers practise the first few sentences: "Thank you for telling me. I can't keep this just between us, because I need to make sure you get the right help, but I'll only tell the person whose job it is." They practise not asking "Is he stealing from you?", which is a leading question.
-4. **Recording.** Each volunteer writes a record of the rehearsed conversation on the library's form. Malik compares them: two include opinions ("clearly financial abuse"); he shows how to record words and facts instead.
-5. **The route card.** Every volunteer leaves with a card naming the designated contact, how to reach them, and what to do if they are unavailable.
-6. **Looking after volunteers.** Malik explains that hearing a disclosure can be upsetting and tells them who they can talk to afterwards.
+2. **Signs.** Using the library's approved material, volunteers look at common signs of abuse and neglect, including financial abuse. Malik repeats one message: a sign is a reason to report, not proof.
+3. **Scenario sorting.** In small groups, volunteers discuss six realistic, invented scenarios. One reads: "While you show Mrs K how to attach a photo to an email, she says her nephew now 'handles all her money' and won't let her see the statements. She asks you not to tell anyone." Volunteers decide what they would do and why.
+4. **Rehearsal of the first response.** In pairs, volunteers practise the first few sentences: "Thank you for telling me. I can't keep this just between us. I'll tell the person here whose job it is to help. They may need to involve others, and I won't discuss it with anyone who doesn't need to know." They practise not asking "Is he stealing from you?", which is a leading question.
+5. **Recording.** Each volunteer writes a record of the rehearsed conversation on the library's form. Malik compares them: two include opinions ("clearly financial abuse"); he shows how to record words and facts instead.
+6. **The route card.** Every volunteer leaves with a card naming the designated contact, how to reach them, and what to do if they are unavailable.
+7. **Looking after volunteers.** Malik explains that hearing a disclosure can be upsetting and tells them who they can talk to afterwards.
 
 ## Common mistakes
 
 - **"Read and sign" as the whole training.** It shows exposure, not the ability to respond. Use scenarios and rehearsal.
 - **Generic online modules alone.** They may be a useful foundation, but trainees still need your route, your forms and your contact names.
-- **Teaching diagnosis.** Lists of "signs of abuse" can lead facilitators to jump to conclusions. Teach noticing and referring, not deciding.
+- **Teaching diagnosis, or leaving out signs altogether.** Facilitators need to know common signs of abuse and neglect, but a sign is a reason to report, not proof. Teach them to notice, record and refer, not to decide what happened or investigate.
 - **Misconception: "promising confidentiality builds trust".** It feels kind, but it is a promise facilitators cannot keep, and breaking it later can damage trust far more. Teach honest wording instead.
 
 ## Where this applies
@@ -2678,7 +2745,7 @@ Coding clubs for children, adult education, university wellbeing concerns and on
                 category: "Usually crosses a boundary",
               },
               {
-                text: "Staying with a participant in the main room until their parent arrives, with another adult present",
+                text: "Staying with a participant in the main room until their parent arrives, with another checked adult present",
                 category: "Usually within the role",
               },
               {
@@ -2709,8 +2776,8 @@ Coding clubs for children, adult education, university wellbeing concerns and on
               ],
               answer: 1,
               feedback: [
-                "Leads may understand safeguarding in general but not know who to call, what form to use, or what to say. In a real disclosure, that gap is where things go wrong.",
-                "This keeps the efficiency of the generic course and adds what it cannot provide: your route, forms and contacts, scenarios, and practice saying the first few sentences. Leads are much more likely to respond well and refer correctly.",
+                "Leads may understand safeguarding in general but not know who to call, what form to use, or what to say. Nobody has practised recognising signs or responding either. In a real disclosure, that gap is where things go wrong.",
+                "This keeps the efficiency of the generic course and adds what it cannot provide: your route, forms and contacts, scenarios about possible signs of abuse, and practice saying the first few sentences. Leads are much more likely to respond well and refer correctly.",
                 "Rebuilding general content wastes time that would be better spent on practice and on your organisation's specifics.",
                 "A quiz checks knowledge, not the ability to respond in conversation, and still does not teach your route.",
               ],
@@ -2736,7 +2803,8 @@ Coding clubs for children, adult education, university wellbeing concerns and on
             },
           ],
           takeaways: [
-            "Train facilitators to notice, respond, record and refer, not to investigate or diagnose.",
+            "Before any contact with children, complete the required checks and references. Keep at least two checked adults at every session, and never let a new volunteer lead alone.",
+            "Train facilitators to recognise signs, respond, record and refer, not to investigate or diagnose.",
             "Build training on your own route, contacts and forms, with scenarios and rehearsal of the first response.",
             "Teach specific boundaries, and never present one country's rules as universal: follow your organisation's policy and the law where you work.",
           ],
@@ -2749,7 +2817,7 @@ Coding clubs for children, adult education, university wellbeing concerns and on
             "Model inclusive practice in the design of the training itself",
             "Avoid placing the burden of inclusion training on trainees from marginalised groups",
           ],
-          body: `The course [Inclusive Group Learning](#/course/inclusive-group-learning) covers what inclusive facilitation looks like. This lesson is about how to make sure your facilitators actually learn and use it. The most common design is a single "inclusion" session late in the programme. It is also the least effective, because inclusion then looks like a separate topic rather than part of every facilitation decision.
+          body: `The course [Inclusive Group Learning](#/course/inclusive-group-learning) covers what inclusive facilitation looks like. This lesson is about how to make sure your facilitators actually learn and use it. A common design is a single "inclusion" session late in the programme. It is a weak one, because inclusion then looks like a separate topic rather than part of every facilitation decision.
 
 ## Thread it, don't bolt it on
 
@@ -2881,14 +2949,14 @@ Universities training tutors, volunteer networks, companies and open-source proj
               prompt: "Which change does most to thread inclusion through a facilitator programme?",
               options: [
                 "Adding an inclusion look-for to every microteaching round and to the readiness criteria",
-                "Putting diversity posters and an inclusion statement on the training room wall",
+                "Adding an inclusion question to the feedback form at the end of the programme",
                 "Adding a longer, more detailed inclusion lecture with case studies at the end of the programme",
                 "Asking every trainee to sign a statement that they value inclusion and respect",
               ],
               answer: 0,
               feedback: [
                 "Correct. Inclusion is then practised, observed and assessed alongside every other skill.",
-                "A poster signals intent but teaches nothing.",
+                "Trainees' answers may be useful, but nothing is practised or observed.",
                 "A longer lecture is still separate from practice.",
                 "A statement of values does not build behaviour.",
               ],
@@ -3021,7 +3089,7 @@ Universities training tutors, volunteer networks, companies and open-source proj
           title: "Readiness criteria and observed practice",
           objectives: [
             "Define readiness as safe, effective performance at a stated level of independence",
-            "Separate gate criteria from developmental criteria",
+            "Separate safety gates, core-practice gates and developmental criteria",
             "Plan an evidence base for readiness that uses more than one observation and source",
           ],
           body: `At some point every programme has to answer a hard question: is this person ready to facilitate? Answering it with "they attended everything" or "they seem good" is unfair to trainees, who deserve to know the standard, and unsafe for participants, who deserve facilitators who meet it.
@@ -3031,17 +3099,20 @@ Universities training tutors, volunteer networks, companies and open-source proj
 **Readiness** is safe and effective performance at a stated level of independence, given the support your programme provides. That definition has three useful consequences:
 
 - Readiness is not perfection. The "Ready" level from Module 1 is the target.
-- Readiness can be staged. Someone may be ready to co-facilitate before they are ready to lead alone.
+- Readiness can be staged. Someone may be ready to co-facilitate before they are ready to lead.
 - Readiness depends on context. A trainee ready to lead adult drop-ins may not yet be ready to lead a club for ten-year-olds.
+
+With children, two things sit outside the criteria because they are never up for assessment. Required checks and references are complete before any contact, and at least two checked adults are present at every session. "Independent" means leading without prompts, not being the only adult.
 
 ## Gate and developmental criteria
 
-**Readiness criteria** state what a trainee must show. Split them into two kinds.
+**Readiness criteria** state what a trainee must show. Split them into gates, of two types, and developmental criteria.
 
 | Kind | Meaning | Examples |
 |---|---|---|
-| Gate criteria | Must be met before sign-off at this level. No exceptions. | Knows and can apply the escalation and safeguarding route; keeps to boundaries; runs a session that is safe for participants |
-| Developmental criteria | Should be at least at "Developing", with a plan to grow | Varied questioning; smooth timing; confident handling of off-topic questions |
+| Safety gate | Must be met before any sign-off. If one is unmet, the outcome is "not yet". | Applies the escalation and safeguarding route; keeps to boundaries; runs a session that is safe for participants |
+| Core-practice gate | Must be at Ready to lead. At Developing, the outcome is "ready with support". At Not yet, or still short after a full support plan, it is "not yet". | The central skill the programme exists to build, such as guiding without taking over |
+| Developmental criterion | Should be at least at Developing, with a plan to grow | Varied questioning; smooth timing; confident handling of off-topic questions |
 
 Keep the gate list short. If everything is a gate, trainees who are safe and effective but still polishing will be held back, and volunteer programmes will lose good people. If nothing is a gate, safety becomes negotiable.
 
@@ -3064,29 +3135,29 @@ The Carpentries' instructor checkout includes a short teaching demonstration eva
 
 ## Worked example: Codeworks Clubs
 
-Esi writes readiness criteria for leading a club independently.
+Esi writes readiness criteria for leading a club, with a second checked adult always present. Checks were completed before trainees first visited a club.
 
 | Criterion | Kind | Evidence |
 |---|---|---|
-| Responds to the three safeguarding scenarios in line with policy and route | Gate | Written scenario responses; disclosure rehearsal |
-| Keeps to the boundaries in the club-lead code | Gate | Observations; coordinator check-ins |
-| Running practice at Ready (circulates, hints before showing, hands off keyboards) | Gate | Two observations, one in a real club |
-| Introduces the code of conduct and responds to a breach as trained | Gate | Observation; rehearsal |
+| Recognises possible signs of harm and responds to three safeguarding scenarios in line with policy and route | Safety gate | Scenario responses; announced disclosure rehearsal |
+| Keeps to the boundaries in the club-lead code | Safety gate | Observations; coordinator check-ins |
+| Running practice at Ready (circulates, hints before showing, hands off keyboards) | Core-practice gate | Two readiness observations, one in a real club |
+| Introduces the code of conduct and responds to a breach as trained | Safety gate | Readiness observation; announced rehearsal |
 | Checking understanding at Developing or above | Developmental | Observations |
 | Timing and transitions at Developing or above | Developmental | Observations |
 
-She shares the table with trainees in week 1. In week 6, Jonah's observations show running practice at Ready and checking understanding at Developing. His scenario responses are sound. He is signed off, with a development target for checking understanding that his coach will pick up after sign-off.
+She shares the table with trainees in week 1. In week 6, Jonah's observations show running practice at Ready and checking understanding at Developing. His scenario responses and rehearsal are sound. The assessor, who is not his coach, reviews the evidence with Esi. He is signed off as ready to lead, with a development target for checking understanding that his coach will pick up after sign-off. For his first term, the period Codeworks policy sets, the second checked adult in the room is an experienced lead.
 
 ## Common mistakes
 
 - **Attendance as readiness.** Completing sessions shows exposure, not performance.
 - **One observation decides everything.** A nervous first observation can understate ability; a lucky one can hide gaps.
 - **Criteria revealed at the end.** Trainees cannot aim at a standard they have not seen.
-- **Misconception: "safety can be learned on the job".** Gate criteria about safety and boundaries must be met before someone works with participants without close support.
+- **Misconception: "safety can be learned on the job".** Safety gates must be met before any sign-off, and until then a trainee works only alongside an experienced lead. With children, even that waits until checks are complete.
 
 ## Where this applies
 
-Universities signing off tutors, bootcamps confirming teaching assistants, companies approving workshop leaders and open-source projects approving mentors all benefit from a short gate list, developmental criteria with plans, and evidence from more than one look.`,
+Universities signing off tutors, bootcamps confirming teaching assistants, companies approving workshop leaders and open-source projects approving mentors all benefit from a short list of safety and core-practice gates, developmental criteria with plans, and evidence from more than one look.`,
           keyTerms: [
             {
               term: "Readiness",
@@ -3094,7 +3165,7 @@ Universities signing off tutors, bootcamps confirming teaching assistants, compa
             },
             {
               term: "Gate criterion",
-              definition: "A readiness criterion that must be met before sign-off at a given level, with no exceptions.",
+              definition: "A readiness criterion that must be met before someone is ready to lead. A safety gate must be met for any sign-off; a core-practice gate at Developing can lead to \"ready with support\".",
             },
             {
               term: "Developmental criterion",
@@ -3132,7 +3203,7 @@ Universities signing off tutors, bootcamps confirming teaching assistants, compa
                 category: "Developmental criterion",
               },
             ],
-            explain: "Gate criteria protect learners or define the core of the role: safety routes, boundaries and the central practice the programme exists to build (here, learners doing their own debugging). Questioning variety, precise timing and analogies matter but can keep developing after sign-off with support.",
+            explain: "Following the wellbeing route and the messaging policy are safety gates, because they protect learners. Letting the learner keep the keyboard is a core-practice gate, because learners doing their own debugging is what the programme exists to build. Questioning variety, precise timing and analogies matter but can keep developing after sign-off with support.",
           },
           check: [
             {
@@ -3149,10 +3220,10 @@ Universities signing off tutors, bootcamps confirming teaching assistants, compa
               feedback: [
                 "This makes participants responsible for quality control, and some harms, such as missed safeguarding concerns, are invisible to them.",
                 "Attendance shows commitment, not readiness. Participants may meet facilitators who do not know the safeguarding route, and problems will be found after they have caused harm.",
-                "This staged option gives the programme the facilitators it needs while protecting participants. Trainees who are not yet ready still contribute, co-facilitating with an experienced lead, and have a clear route to sign-off.",
+                "This staged option gives the programme the facilitators it needs while protecting participants. Trainees who are not yet ready still contribute, co-facilitating with an experienced lead once any checks the role requires are complete, and have a clear route to sign-off.",
                 "Holding everyone back, including those who are ready, worsens the shortage without improving safety.",
               ],
-              explain: "Readiness can be staged. Gate criteria protect participants; co-facilitation lets not-yet-ready trainees contribute safely while they develop.",
+              explain: "Readiness can be staged. Gates and completed checks protect participants; co-facilitation lets not-yet-ready trainees contribute safely while they develop.",
             },
             {
               type: "single",
@@ -3175,7 +3246,7 @@ Universities signing off tutors, bootcamps confirming teaching assistants, compa
           ],
           takeaways: [
             "Readiness is safe, effective performance at a stated level of independence, not perfection.",
-            "Keep gate criteria few and firm; let developmental criteria continue to grow after sign-off.",
+            "Keep gates few and firm. An unmet safety gate means \"not yet\"; a core-practice gate at Developing means \"ready with support\".",
             "Base decisions on more than one observation, including a real session, and share criteria at the start.",
           ],
         },
@@ -3195,9 +3266,9 @@ A pass-or-fail decision forces people into the wrong box. Most programmes do bet
 
 | Outcome | Meaning | What follows |
 |---|---|---|
-| Ready to lead | Meets all gate criteria for independent facilitation | Development targets; ongoing support (Module 7) |
-| Ready with support | Meets gate criteria for safety, but core facilitation is not yet consistently at Ready | Co-facilitation or check-ins for a set period, then review |
-| Not yet | One or more gate criteria not met | Development plan and re-assessment date (next lesson) |
+| Ready to lead | Meets every safety gate, and every core-practice gate is at Ready | Development targets; ongoing support (Module 7) |
+| Ready with support | Meets every safety gate, but a core-practice gate is still at Developing | Co-facilitation or check-ins for a set period, then review (with children, always co-facilitation with an experienced, checked lead) |
+| Not yet | A safety gate is unmet, or a core-practice gate is at Not yet or still short after a full support plan | Development plan and re-assessment date (next lesson) |
 
 ## A fair process
 
@@ -3218,10 +3289,10 @@ Readiness decisions are vulnerable to familiar errors. The **halo effect** lets 
 
 Ines chairs a short sign-off panel for graduate teaching assistants with a colleague from another department.
 
-1. **The evidence for Mei.** Two observed tutorials show running practice and checking understanding at Ready, with excellent explanations. In her written scenario responses, though, she said she would "keep an eye on" a student who mentioned feeling unsafe in a shared flat, rather than passing it to the university's wellbeing team as the route requires. That is a gate criterion.
+1. **The evidence for Mei.** Two observed tutorials show running practice and checking understanding at Ready, with excellent explanations. In her written scenario responses, though, she said she would "keep an eye on" a student who mentioned feeling unsafe in a shared flat, rather than passing it to the university's wellbeing team as the route requires. That is a safety gate.
 2. **The tension.** The colleague says, "Her teaching is the best we've seen. Surely we sign her off?" Ines names the halo effect: strong teaching does not show that Mei would refer a concern.
 3. **Checking the evidence.** They ask whether this is a misunderstanding or a pattern. Mei completes two further scenarios the same week and talks them through with Ines. She refers both correctly and explains that she had misread the first scenario as a housing complaint.
-4. **The decision.** Ready to lead, with the reasons recorded: teaching evidence, the initial scenario error, the follow-up evidence. The record shows why a gate criterion that was first missed is now met.
+4. **The decision.** Ready to lead, with the reasons recorded: teaching evidence, the initial scenario error, the follow-up evidence. The record shows why a safety gate that was first missed is now met.
 5. **Communication.** Ines tells Mei in person, then sends the written record.
 
 The process took an extra week, and the decision is one the panel can explain to anyone.
@@ -3279,7 +3350,7 @@ Companies approving workshop leaders, bootcamps confirming teaching assistants a
               feedback: [
                 "Indefinite delay leaves the trainee in limbo and the programme without a decision. It also avoids the boundary issue rather than addressing it.",
                 "The halo effect is at work: strong reviews are not evidence of keeping to boundaries. Newcomers may continue to be contacted privately, which the policy exists to prevent.",
-                "Writing down the evidence against each criterion, treating the private-message policy as a gate and asking another maintainer to review the evidence protect against the halo effect and your own liking for the trainee. You can then decide between \"ready with support\" and \"not yet\" on that basis. The trainee gets a decision you can explain, and the boundary is taken seriously.",
+                "Writing down the evidence against each criterion, treating the private-message policy as a safety gate and asking another maintainer to review the evidence protect against the halo effect and your own liking for the trainee. If the evidence shows the policy gate is not met, the outcome is \"not yet\", with a plan and a re-assessment date, however strong the reviews are. The trainee gets a decision you can explain, and the boundary is taken seriously.",
                 "Overcorrecting for possible bias is still a decision without a process. The trainee gets no reasons and no chance to understand or respond.",
               ],
               explain: "Fair decisions use written evidence against criteria, a second opinion where the assessor may be biased, and clear treatment of gate criteria.",
@@ -3338,11 +3409,11 @@ Companies approving workshop leaders, bootcamps confirming teaching assistants a
 | Evidence | What will be observed at re-assessment |
 | Who | The coach and the assessor, who should be different people where possible |
 
-Targets should be few: the gate criteria that were not met, and at most one or two developmental ones.
+Targets should be few: the gates that were not met, and at most one or two developmental ones.
 
 ## Alternative roles
 
-Not every trainee who is not yet ready needs to stop contributing. Depending on your programme, they might work as a helper or co-facilitator under an experienced lead, look after a welcome desk or logistics, help prepare materials, or support online. Present these as genuine roles, not consolation prizes, and be clear about which ones still lead to sign-off.
+Not every trainee who is not yet ready needs to stop contributing. Depending on your programme, they might work as a helper or co-facilitator under an experienced lead, look after a welcome desk or logistics, help prepare materials, or support online. Present these as genuine roles, not consolation prizes, and be clear about which ones still lead to sign-off. Any role that brings contact with children needs the same completed checks and the same two checked adults present.
 
 ## When the route should end
 
@@ -3352,9 +3423,9 @@ Throughout, protect the trainee's privacy. Readiness decisions are shared only w
 
 ## Worked example: Riverside Libraries
 
-Gwen is warm, popular and reliable. But in both readiness observations she completed tasks for participants, and in one she helped a participant fill in a bank form, against library policy.
+Gwen is warm, popular and reliable. But in both readiness observations she completed tasks for participants, and in one she helped a participant fill in a bank form, against library policy. The observer stopped that and reported it to Joanne the same day; Joanne confirmed that it could be handled through the readiness process.
 
-1. **The decision.** Not yet: two gate criteria not met (guiding without taking over; staying within the volunteer role).
+1. **The decision.** Not yet: a safety gate is unmet (staying within the volunteer role), and so is a core-practice gate (guiding without taking over, at Not yet).
 2. **The conversation.** Malik meets her the next morning. He starts with the decision, then shows the observation notes. Gwen is upset: "But they were so grateful." Malik acknowledges that and asks what the participant would do next week at home. After a pause Gwen says, "Ring me, I suppose."
 3. **The plan.** Targets: guiding at Ready across two sessions; correct handling of three boundary scenarios. Support: four co-facilitated sessions with Bridget using the "point, don't touch" look-for; a rehearsal on declining bank-related tasks. Re-assessment in six weeks by Joanne, not Bridget.
 4. **An alternative role meanwhile.** Gwen runs the welcome desk at two drop-ins, where her warmth is a real asset.
@@ -3387,7 +3458,7 @@ University GTA programmes, bootcamps, company workshop schemes and volunteer clu
           exercise: {
             type: "reflect",
             title: "Plan a not-yet conversation and development plan",
-            prompt: `A trainee workshop leader at a software company has been observed twice. Evidence: excellent demonstrations; in both workshops she did not introduce the code of conduct; when a participant made a dismissive comment about a colleague's question, she laughed and moved on. Both are gate criteria.
+            prompt: `A trainee workshop leader at a software company has been observed twice. Evidence: excellent demonstrations; in both workshops she did not introduce the code of conduct; when a participant made a dismissive comment about a colleague's question, she laughed and moved on. The observer raised both with her the same day and logged them. Both are safety gates.
 
 1. Write the first three sentences you would say in the not-yet conversation.
 2. Write a development plan with targets, support, timeline, evidence and who.
@@ -3426,14 +3497,14 @@ University GTA programmes, bootcamps, company workshop schemes and volunteer clu
               options: [
                 "Extend his support plan for as long as it takes, because he is enthusiastic and well liked by the children",
                 "Sign him off anyway and ask a colleague to keep an eye on him",
-                "Stop contacting him and let him drift away, to spare him an awkward conversation",
+                "Move him to a helper role for now, without saying that leading is no longer planned",
                 "Close his route to leading clubs, explain why, and offer another role",
               ],
               answer: 3,
               feedback: [
                 "Endless extension leaves him in limbo and uses coaching time without a decision. He may become discouraged, and the programme loses credibility.",
                 "Signing off without meeting a gate criterion shifts the cost to the children, whose chance to learn by doing is lost, and undermines the standard for others.",
-                "Silence is disrespectful, damages the programme's reputation, and loses someone who might have contributed in another role.",
+                "A helper role may suit him, but hiding the decision is unfair. He will keep expecting to lead, and trust suffers when he finds out.",
                 "A fair process with real support has reached a decision point. An honest explanation and a genuine alternative role, such as preparing projects or supporting at events, respect his commitment while protecting children's learning.",
               ],
               explain: "Development plans need decision points. When support has been given and a gate criterion is still not met, an honest decision with a genuine alternative is fairer than drift.",
@@ -3488,22 +3559,22 @@ University GTA programmes, bootcamps, company workshop schemes and volunteer clu
           },
           {
             type: "scenario",
-            scenario: "This continues the previous question. With the revised criteria, a volunteer has clearly met all the gates but is at \"Developing\" on running practice, which is now core. You use a three-outcome model.",
+            scenario: "This continues the previous question. With the revised criteria, a volunteer has met every safety gate but is at \"Developing\" on running practice, which is a core-practice gate. This is her first assessment, and you use a three-outcome model.",
             prompt: "What outcome is most appropriate?",
             options: [
               "Not yet, because running practice is core to the role and is not yet at Ready",
               "Ready with support, with co-facilitation or check-ins for a set period, then review",
               "Delay the decision until the volunteer reaches Ready on every criterion, then sign off",
-              "Ready to lead, because all the gates that protect participants have been met",
+              "Ready to lead, because all the safety gates that protect participants have been met",
             ],
             answer: 1,
             feedback: [
-              "The gates are met and the volunteer is safe. \"Not yet\" would hold back someone who can contribute with support.",
+              "\"Not yet\" is for an unmet safety gate, or a core-practice gate that is at Not yet or still short after a full support plan. At Developing, on a first assessment, she can contribute with support.",
               "Participants are safe, the volunteer contributes, and support focuses on the core skill. A review date keeps the arrangement from drifting.",
               "Indefinite delay is not a decision, and it wastes a volunteer who could be helping now.",
-              "Running practice is core to the role. Leading alone before it is at Ready risks sessions where participants do not get enough hands-on help.",
+              "Running practice is a core-practice gate, so it must be at Ready first. Leading before then risks sessions where participants do not get enough hands-on help.",
             ],
-            explain: "\"Ready with support\" fits trainees who meet safety gates but are still developing a core skill.",
+            explain: "\"Ready with support\" fits trainees who meet every safety gate but are at Developing on a core-practice gate.",
           },
           {
             type: "multi",
@@ -3574,7 +3645,9 @@ University GTA programmes, bootcamps, company workshop schemes and volunteer clu
             "Write a co-facilitation agreement that sets roles, signals and a debrief",
             "Explain how legitimate peripheral participation supports new facilitators",
           ],
-          body: `Sign-off is not the end of training. The first months of real facilitation are when new facilitators either consolidate what they learned or quietly drift back to old habits. Structured shadowing and co-facilitation are the most direct ways to support them.
+          body: `This lesson covers the path up to sign-off and the first months after it, because sign-off is not the end of training. The first months of real facilitation are when new facilitators either consolidate what they learned or quietly drift back to old habits. Structured shadowing and co-facilitation are among the most direct ways to support them.
+
+The early stages below normally happen **before** sign-off, as in the programme map in Module 2. After sign-off, repeat them when someone moves to a new setting or is "ready with support".
 
 ## Learning by taking part
 
@@ -3588,7 +3661,9 @@ A staged progression might look like this:
 | Lead a segment | Leads one planned segment, such as the opening | Leads the rest; observes the segment |
 | Co-lead | Shares the session in agreed parts | Shares; holds responsibility for incidents |
 | Lead with backup | Leads the whole session | Supports; steps in only as agreed |
-| Lead | Leads alone or with a peer | Available for check-ins |
+| Lead (after sign-off) | Leads the session without backup | Available for check-ins |
+
+In a children's setting, required checks come before the first stage, and at least two checked adults are in the room at every stage, including the last. Until sign-off, and for a first period set by your policy after it, one of them is an experienced lead.
 
 Some programmes skip early stages for trainees who arrive experienced. Others build co-facilitation into normal practice. The Carpentries, for example, has a rule that instructors never teach alone: workshops are taught by at least two instructors, which gives every new instructor a colleague in the room.
 
@@ -3609,14 +3684,15 @@ Co-facilitation goes wrong when roles are assumed rather than agreed. A short ag
 
 ## Worked example: Northside Bootcamp
 
-Hana pairs each newly signed-off teaching assistant with an experienced one for their first three weeks.
+Hana pairs each trainee teaching assistant with an experienced one for three weeks before the sign-off decision. All the learners are adults.
 
-1. **Week 1: shadow and segment.** New TA Luis shadows two debugging clinics with a focus sheet: "Where does the experienced TA position themselves? When do they ask rather than tell?" On day 3 he leads the opening segment of a clinic.
+1. **Week 1: shadow and segment.** Trainee TA Luis shadows two debugging clinics with a focus sheet: "Where does the experienced TA position themselves? When do they ask rather than tell?" On day 3 he leads the opening segment of a clinic.
 2. **The agreement.** Before Luis co-leads in week 2, he and Amira, the experienced TA, write a five-line agreement: Luis leads the clinic, Amira covers the two back tables; signal for time is a raised hand; Amira steps in only if a learner is distressed or Luis signals; any wellbeing concern goes to Amira, who follows the reporting route; ten-minute debrief straight after.
 3. **The debrief.** Amira asks what Luis noticed. He says one learner waited 15 minutes for help. They agree he will scan the room every few minutes.
 4. **Week 3: lead with backup.** Luis leads; Amira is in the room but working on other tasks. The debrief is short and mostly about one learner Luis wants to follow up.
 
-By week 4, Luis leads alone, with a weekly check-in.
+An assessor who is not Amira observes two of Luis's clinics that week. He is signed off as ready to lead, and from week 4 he runs clinics himself.
+5. **After sign-off: the first month.** Each week Luis brings one moment to a 15-minute check-in with Amira, and they agree one thing to try. In his fourth week she observes a busy clinic with one look-for, scanning the room, and they move to monthly check-ins because the habit is holding.
 
 ## Common mistakes
 
@@ -3624,7 +3700,7 @@ By week 4, Luis leads alone, with a weekly check-in.
 - **The experienced facilitator takes over.** Stepping in at the first sign of difficulty removes the learning. Agree in advance when to step in.
 - **The new facilitator stays a helper forever.** Plan the stages and move on when the evidence says they are ready.
 - **No debrief.** Without one, co-facilitation is just shared work.
-- **Misconception: "pairing new facilitators with the most senior person is always best".** The most senior person may be the busiest or the hardest to question. A recently signed-off peer who remembers the early stages can be a better partner, with a senior person available.
+- **Misconception: "pairing new facilitators with the most senior person is always best".** The most senior person may be the busiest or the hardest to question. A recently signed-off peer who remembers the early stages can be a better partner, with a senior person available. In a children's club, an experienced, checked lead must still be in the room.
 
 ## Where this applies
 
@@ -3646,7 +3722,7 @@ Volunteer clubs, libraries, university tutorials, company workshops and open-sou
           exercise: {
             type: "reflect",
             title: "Write a co-facilitation agreement",
-            prompt: `Imagine a newly signed-off facilitator in a programme you know, co-facilitating their first real session with an experienced colleague.
+            prompt: `Imagine a trainee facilitator in a programme you know, co-facilitating their first real session with an experienced colleague. If the participants are children, assume that all required checks are complete.
 
 1. Describe the session (participants, length, format).
 2. Write the co-facilitation agreement: segments and handovers, roles during practice, signals, when the experienced facilitator may step in, who handles incidents, and the debrief.
@@ -3658,7 +3734,7 @@ Volunteer clubs, libraries, university tutorials, company workshops and open-sou
 - Practice-time roles, not just talking turns.
 - Simple signals both people will remember.
 - A stated rule for stepping in that protects the new facilitator's learning, with an exception for safety.
-- Incident responsibility that follows the organisation's route.
+- Incident responsibility that follows the organisation's route and, with children, never leaves one adult alone with the group.
 - A short, focused debrief soon after the session.
 - Evidence for moving to the next stage, linked to the framework.
 
@@ -3683,7 +3759,7 @@ Volunteer clubs, libraries, university tutorials, company workshops and open-sou
           check: [
             {
               type: "scenario",
-              scenario: "A newly signed-off club lead is co-facilitating with an experienced lead. Ten minutes into the new lead's segment, the children get noisy. The experienced lead stands up, claps, takes over the explanation and finishes the segment. Nothing was agreed beforehand about stepping in.",
+              scenario: "A club lead signed off as \"ready with support\" is co-facilitating with an experienced lead. Ten minutes into the new lead's segment, the children get noisy. The experienced lead stands up, claps, takes over the explanation and finishes the segment. Nothing was agreed beforehand about stepping in.",
               prompt: "What is the most likely effect, and what should the programme change?",
               options: [
                 "The new lead loses practice; agree in advance when to step in",
@@ -3723,6 +3799,7 @@ Volunteer clubs, libraries, university tutorials, company workshops and open-sou
             "Stage the progression from shadowing to leading, and move on when evidence says so.",
             "Give shadowing a focus, and write co-facilitation agreements that cover practice roles, signals, stepping in, incidents and debrief.",
             "New facilitators learn by doing real, limited parts of the work, as in legitimate peripheral participation.",
+            "Shadowing and co-facilitation normally come before sign-off. With children, checks come first and at least two checked adults are always present.",
           ],
         },
         {
@@ -3733,7 +3810,7 @@ Volunteer clubs, libraries, university tutorials, company workshops and open-sou
             "Design community activities that improve facilitation, not just share news",
             "Plan how to sustain a community with limited time and budget",
           ],
-          body: `Facilitators who work alone, such as a volunteer running a club in a distant branch or an engineer running one workshop a term, rarely see anyone else facilitate. Their practice drifts, and they lose motivation. A **community of practice** gives them colleagues.
+          body: `Facilitators who are far from their peers, such as the lead of a club in a distant branch or an engineer running one workshop a term, rarely see anyone else facilitate. Their practice drifts, and they lose motivation. A **community of practice** gives them colleagues.
 
 ## What a community of practice is
 
@@ -3911,13 +3988,13 @@ Refreshers are also a retention tool. Facilitators who feel their skill is notic
 
 After a year, Esi plans an annual cycle for her club leads.
 
-1. **Scheduled.** Each September, a 90-minute safeguarding and conduct refresher, built around three new scenarios and a rehearsal. Leads who joined during the year attend too, as a check that their training stuck.
+1. **Scheduled.** Each September, a 90-minute safeguarding and conduct refresher, built around signs of abuse, three new scenarios and a rehearsal. Esi also confirms that each adult's checks are still current under the policy. Leads who joined during the year attend too, as a check that their training stuck.
 2. **Triggered.** In March the organisation updates its reporting form. Esi sends a two-minute video walkthrough and adds a scenario using the new form to the next community call.
 3. **Micro.** Every monthly call opens with a ten-minute scenario of the month, often from the case clinic.
 4. **Observation.** Each lead is observed once a year by a peer, with one look-for they choose plus "hands off keyboards", which the needs analysis showed drifts most.
 5. **Pathway.** Two experienced leads become mentors and run the microteaching rounds in the next training intake, after Esi observes them run one round with her.
 
-The cycle costs each lead about four hours a year beyond their clubs, and Esi can show which parts of the framework are holding up.
+The cycle costs each lead about five and a half hours a year beyond their clubs: 1.5 hours of refresher, 2 hours of monthly scenarios, and about 2 hours to observe a peer and debrief. The rest of any monthly call they join is extra. Esi can show which parts of the framework are holding up.
 
 ## Common mistakes
 
@@ -4031,7 +4108,7 @@ Universities can refresh tutors at the start of each term, companies when tools 
         questions: [
           {
             type: "scenario",
-            scenario: "A newly signed-off library volunteer is about to shadow an experienced volunteer for the first time. The experienced volunteer says: \"Just watch what I do and ask anything you like.\"",
+            scenario: "A trainee library volunteer is about to shadow an experienced volunteer for the first time. The experienced volunteer says: \"Just watch what I do and ask anything you like.\"",
             prompt: "What would make the shadowing more useful?",
             options: [
               "Let the new volunteer help participants during the session instead of just observing",
@@ -4042,7 +4119,7 @@ Universities can refresh tutors at the start of each term, companies when tools 
             answer: 3,
             feedback: [
               "Helping has value, but it is a different stage. Mixing them means the new volunteer neither observes properly nor gets supported practice.",
-              "Sign-off is not the end of learning. Shadowing in real sessions consolidates training.",
+              "The new volunteer would face participants without having seen the work done, and without the supported practice that comes before sign-off.",
               "Noting everything spreads attention thin and the new volunteer may miss the decisions that matter.",
               "A focus sheet with one or two look-fors turns watching into observing, and the experienced volunteer explaining two decisions afterwards adds the commentary that makes decisions visible. The new volunteer leaves with specific moves to try.",
             ],
@@ -4093,7 +4170,7 @@ Universities can refresh tutors at the start of each term, companies when tools 
             items: [
               "Shadow a real session with a focus sheet",
               "Lead one planned segment of a real session",
-              "Co-lead a session in agreed parts",
+              "Co-lead a session, sharing responsibility for all of it in agreed parts",
               "Lead the whole session with an experienced facilitator as backup",
               "Lead independently, with regular check-ins",
             ],
@@ -4147,7 +4224,7 @@ Universities can refresh tutors at the start of each term, companies when tools 
 | Level | Question | In a facilitator programme |
 |---|---|---|
 | 1. Reaction | Did trainees find the training favourable, engaging and relevant? | End-of-session feedback from trainees |
-| 2. Learning | Did trainees gain the intended knowledge and skills? | Microteaching and rehearsal evidence; scenario responses |
+| 2. Learning | Did trainees gain the intended knowledge and skills? | Scenario responses and announced rehearsals; group patterns from practice notes, without names |
 | 3. Behaviour | Do trainees apply what they learned in their real work? | Observations of real sessions after sign-off |
 | 4. Results | Did the outcomes the training was for actually happen? | What changes for **participants** and for the organisation |
 
@@ -4171,7 +4248,7 @@ Later versions of the model, promoted by Kirkpatrick's successors, recommend sta
 Dev reviews the first year of the workshop-leader programme.
 
 1. **Reaction.** Almost every engineer rated the sessions highly. Comments praised the microteaching. Useful, but not evidence of change.
-2. **Learning.** Microteaching records show most engineers reached Ready on demonstration by the second round; a few did not on inclusion look-fors.
+2. **Learning.** Microteaching notes, summarised as group patterns without names, show most engineers reached Ready on demonstration by the second round; a few did not on inclusion look-fors.
 3. **Behaviour.** Dev and a colleague observe eight real workshops two to three months after sign-off. Demonstrations are well paced, but in half the workshops the leader talks for most of the hour and hands-on time is cut. Engineers say they run out of time because the workshop slot shrank from 90 to 60 minutes.
 4. **Results.** Participant follow-up forms show that people who had hands-on time say they used the tool afterwards; those who did not mostly say they have not. Dev notes that a tool update during the year may also have affected use.
 
@@ -4291,14 +4368,14 @@ Any facilitator programme, from a weekend volunteer induction to a university-wi
 
 ## Start with decisions and questions
 
-Before choosing any instrument, write down what you will decide with the results. For example: "Keep, change or drop the Saturday rehearsal session"; "Decide whether new facilitators need more co-facilitation before leading alone". Then write evaluation questions that inform those decisions, and only then choose data.
+Before choosing any instrument, write down what you will decide with the results. For example: "Keep, change or drop the Saturday rehearsal session"; "Decide whether new facilitators need more co-facilitation before they lead". Then write evaluation questions that inform those decisions, and only then choose data.
 
 ## Practical data at each level
 
 | Level | Example question | Data source | When |
 |---|---|---|---|
 | Reaction | Which activities did trainees find most useful for practice? | Two or three specific questions at the end of each session | Each session |
-| Learning | Do trainees reach Ready on the core look-fors? | Microteaching and rehearsal notes; scenario responses (already collected for readiness) | During training |
+| Learning | Do trainees reach Ready on the core look-fors? | Scenario responses and announced rehearsals (already collected for readiness); group patterns from practice notes, without names | During training |
 | Behaviour | Do signed-off facilitators use the trained moves in real sessions? | Peer observations; co-facilitator debrief notes; participants asked about specific facilitator behaviours | Some weeks to months after sign-off |
 | Results | Are participants more independent? Are concerns referred correctly? Do facilitators stay? | Participant follow-up; incident records; retention records; comparison with the needs-analysis baseline | Termly or yearly |
 
@@ -4385,7 +4462,7 @@ From a five-person volunteer cohort to a university-wide tutor programme, the sa
 
 - Decisions: keep the rehearsal session or not; whether to offer a 60-minute workshop template.
 - Level 1: "Which activity best prepared you to run hands-on time?" at the end of each session.
-- Level 2: microteaching notes on demonstration and hands-on look-fors.
+- Level 2: group patterns, without names, from microteaching notes on demonstration and hands-on look-fors.
 - Level 3: two observed real workshops per cohort, two months after sign-off.
 - Level 4: participant follow-up two weeks after workshops on whether they used the tool; compare with baseline.
 - Ethics: themes not quotes; evaluation data not shared with managers by name.
@@ -4453,7 +4530,7 @@ Esi reviews a year of evidence before the next intake.
 1. **Results.** Children's projects show more independent coding than the baseline year. Retention of club leads has improved, but leads in the two most rural clubs left within six months.
 2. **Behaviour.** Peer observations show "hands off keyboards" holding well. Checking understanding is still at Developing for many leads.
 3. **Learning and reaction.** Trainees found the disclosure rehearsal hardest and most useful.
-4. **Change log.** Three changes, no more: add a microteaching round on checking understanding; pair rural leads with a remote buddy and a monthly online check-in; keep the rehearsal unchanged. Each change has a check planned for next year's observations and retention records.
+4. **Change log.** Three changes, no more: add a microteaching round on checking understanding; pair rural leads with a remote buddy and a monthly online check-in (support for the lead, not a replacement for the second checked adult in the room); keep the rehearsal unchanged. Each change has a check planned for next year's observations and retention records.
 
 ## Recap
 
@@ -4463,8 +4540,8 @@ Esi reviews a year of evidence before the next intake.
 | 2. Outcomes and structure | Backward design: results, then evidence, then activities; a spaced programme map with practice in every session |
 | 3. Teaching facilitation | Modelling with commentary, microteaching with a re-teach, deliberate practice and safe rehearsal |
 | 4. Observation and coaching | Low-inference notes, focused look-fors, coaching cycles, evidence-based feedback |
-| 5. Safety, boundaries, inclusion | Teach the three conduct jobs, your escalation route, notice-respond-record-refer, specific boundaries; thread inclusion through everything |
-| 6. Readiness | Few firm gates; evidence from more than one look; three outcomes; fair, documented decisions; respectful not-yet plans |
+| 5. Safety, boundaries, inclusion | With children, checks before contact, at least two checked adults and no new volunteer leading alone; teach signs, the three conduct jobs, your escalation route, notice-respond-record-refer and specific boundaries; thread inclusion through everything |
+| 6. Readiness | Few firm gates for safety and core practice; evidence from more than one look; three outcomes; fair, documented decisions; respectful not-yet plans |
 | 7. Ongoing support | Staged co-facilitation, communities of practice, practice-based refreshers, a pathway to mentoring |
 | 8. Evaluation | Four levels collected directly; participants at Level 4; decisions first; ethical data; small tested changes |
 
@@ -4478,6 +4555,7 @@ Can you:
 - run a microteaching round, including the re-teach, from memory?
 - turn "lost the room" into low-inference notes?
 - state your organisation's escalation and safeguarding route, and say what a facilitator must not promise?
+- list what must be in place before a volunteer has any contact with children?
 - explain the difference between "ready with support" and "not yet"?
 - name one limitation of Kirkpatrick's model and how you would work around it?
 
@@ -4602,16 +4680,16 @@ Use the capstone to design and pilot a real programme. Then build the habits tha
               "Leads are not applying their training; send a written reminder to circulate during practice",
               "The Level 1 and 2 evidence proves the programme works, so the Level 3 observations can be set aside",
               "The training failed, because Level 3 is weak; redesign the whole programme from the start",
-              "The skill was learned but the setting blocks it; report the ratio as a system issue and add a helper",
+              "The skill was learned but the setting blocks it; report the staffing now and fix it before clubs run",
             ],
             answer: 3,
             feedback: [
-              "A reminder blames leads for a system problem. Circulating among 20 children alone is hard however well trained you are.",
+              "A reminder blames leads for a system problem. Circulating among 20 children alone is hard however well trained you are, and one adult with 20 children is unsafe.",
               "Each level needs its own evidence. Strong learning does not guarantee behaviour, especially when conditions change.",
-              "Redesigning everything ignores evidence that the training works and does nothing about group size.",
-              "This reads the levels critically: learning happened, but context blocks behaviour. Reporting the ratio, considering a helper role and checking whether a short refresher on managing large groups would help address the real cause, and children get more help.",
+              "Redesigning everything ignores evidence that the training works and does nothing about unsafe staffing.",
+              "This reads the levels critically: learning happened, but the setting blocks it. One adult with 20 children is also a safeguarding problem to report at once, and the clubs should not run that way. The NSPCC recommends at least two adults, and at least one to eight children aged 9 to 12, so 20 children of that age need at least three checked adults.",
             ],
-            explain: "Kirkpatrick's levels are not a causal chain. When behaviour falls short despite good learning, examine the conditions as well as the training.",
+            explain: "Kirkpatrick's levels are not a causal chain. When behaviour falls short despite good learning, examine the conditions as well as the training. Unsafe staffing is acted on straight away, not at the next review.",
           },
           {
             type: "scenario",
@@ -4699,12 +4777,12 @@ Your programme design document has nine parts:
 
 1. **Needs analysis.** Required performance (starting from participants), current performance from at least three sources, and the gaps sorted into training needs and non-training needs.
 2. **Competency framework.** Five to eight competencies with behavioural indicators and three or four levels, including an inclusion indicator in every competency.
-3. **Programme map and alignment matrix.** Phases from preparation to ongoing support, with outcomes, evidence and activities aligned by backward design and a realistic time budget.
+3. **Programme map and alignment matrix.** Phases from preparation to ongoing support, with outcomes, evidence and activities aligned by backward design and a realistic time budget. If participants are children, show that required checks, references and the reporting route come before any contact, and that at least two checked adults are at every session.
 4. **Two full session plans.** Timed plans for two different training sessions, each with outcomes, activities (including modelling with commentary and microteaching or rehearsal), materials and accessibility notes.
 5. **Microteaching protocol.** Length, focus, roles, preparation, feedback structure, re-teach and norms.
 6. **Observation rubric.** Look-fors drawn from your framework, level descriptors and a low-inference recording tool.
-7. **Readiness criteria.** Gate and developmental criteria, evidence, the three outcomes (ready to lead, ready with support, not yet) and a fair process with a second opinion and an appeal route.
-8. **Safety and conduct module plan.** A session plan for training on your code of conduct, escalation route, safeguarding responsibilities and boundaries, built on your organisation's policy (or the provided case), with an escalation map, scenarios and a rehearsal with safeguards.
+7. **Readiness criteria.** Safety gates, core-practice gates and developmental criteria, evidence, the three outcomes (ready to lead, ready with support, not yet) and a fair process with a second opinion and an appeal route.
+8. **Safety and conduct module plan.** A session plan for training on your code of conduct, escalation route, signs of possible abuse or neglect, safeguarding responsibilities and boundaries, built on your organisation's policy (or the provided case), with an escalation map, scenarios and a rehearsal with safeguards. Trainees learn to recognise and report, not to investigate.
 9. **Evaluation plan.** Decision-led questions at all four of Kirkpatrick's levels, with Level 4 focused on participants, data sources, timing and ethical safeguards.
 
 Then you **pilot one of your two session plans** and write a **pilot report**: what you planned, what happened (with low-inference evidence), trainee feedback, what the evidence shows at Levels 1 and 2, and a change log of at least three revisions to your design, each linked to evidence.
@@ -4725,12 +4803,27 @@ Eastfield Adult College runs a free ten-week "Computers for Everyday Life" eveni
 - *Learner comment cards:* "My helper was so patient"; "I wish I'd done it myself"; "One helper asked for my email password so he could fix it."
 - *Observation notes from last year, two tables, 20 minutes each:* Table 1, helper typed on learners' keyboards six times; Table 2, helper explained clearly, then asked "All OK?" and moved on when nobody answered.
 - *Coordinator:* "Two helpers gave learners their personal phone numbers. One learner then rang a helper late at night about a scam text."
-- *Constraints:* the college's safeguarding policy names a designated contact for adults at risk; the classroom has twelve computers; three peer tutors are not confident readers of long documents.
+- *Constraints:* the classroom has twelve computers; three peer tutors are not confident readers of long documents.
+
+**Policy extract** (invented for this case; do not copy it into a real programme).
+
+- *Who can start:* all learners are aged 18 or over. References and any background checks the role requires are complete before a peer tutor supports a table. Peer tutors work only while a course tutor is in the room.
+- *Code of conduct:* treat everyone with respect; no harassment or demeaning remarks; ask before touching anyone's device.
+- *Boundaries:* contact learners only through the college office; never give out or ask for a personal phone number; never ask for, type or write down a password, PIN or bank detail; no one-to-one support out of sight of others.
+
+| Urgency | Action | Who |
+|---|---|---|
+| Immediate danger | Make people safe and call emergency services | Then the course tutor and the designated contact |
+| Safeguarding concern, harassment or serious breach | Record the facts and report before leaving the building; do not investigate | Safeguarding concerns: designated contact (Head of Student Services), or the deputy (evening duty manager) if unavailable. Harassment and other breaches: course coordinator |
+| Minor issue, resolved | Note it in the session log | Course tutor, by the end of the week |
+
+- *Concerns about a peer tutor or course tutor:* go straight to the designated contact, not through that person. Concerns about the designated contact go to the Vice Principal.
+- *Enforcement:* the Vice Principal decides on warnings or exclusion after reading the report. Tutors and peer tutors do not.
 
 **Provided pilot notes** (for the provided-case route; session: "Helping without taking over", four trainees, A to D, 90 minutes):
 
 - 0:00 to 0:15, trainer modelled helping a learner find a saved file, with two pause points. Trainee C asked, "What if they're really upset?" Trainer answered from experience.
-- 0:15 to 0:55, microteaching in groups of three or four, five-minute episodes, look-for "keeps hands off the learner's mouse and keyboard". Trainee A touched the mouse three times in round 1 and once in the re-teach. Trainee B: zero touches both rounds, but answered her own questions after about one second. Trainee D: zero touches; spoke very quietly; peers said they could not hear.
+- 0:15 to 0:55, microteaching in one group of four: 4 minutes to prepare, then 9 minutes each (a two-minute episode, about five minutes of feedback and changeover, and a two-minute re-teach), look-for "keeps hands off the learner's mouse and keyboard". Trainee A touched the mouse three times in round 1 and once in the re-teach. Trainee B: zero touches both rounds, but answered her own questions after about one second. Trainee C touched the keyboard once in round 1 and not at all in the re-teach. Trainee D: zero touches; spoke very quietly; peers said they could not hear.
 - 0:55 to 1:20, rehearsal: a learner asks the helper to "just do it, I'm hopeless". A and C used the phrase from the model ("Show me where you'd click first"); B did it for the learner; D froze, asked for a rewind, and succeeded on the second attempt.
 - 1:20 to 1:30, feedback forms. All four rated the session highly. Comments: "More rehearsals please"; "The paper handout was too long"; "Scary but useful"; "I'd like to see what to do about passwords."
 
@@ -4740,14 +4833,14 @@ You are observing and collecting information about real people. Before the pilot
 
 ### Time
 
-Plan for about **780 minutes** (13 hours), spread over several weeks: needs analysis about 90 minutes; competency framework about 75 minutes; programme map and alignment matrix about 75 minutes; two session plans about 120 minutes; microteaching protocol and observation rubric about 60 minutes; readiness criteria about 30 minutes; safety and conduct module plan about 60 minutes; evaluation plan about 60 minutes; preparing the pilot, including recruiting trainees and materials, about 45 minutes; running the pilot session about 90 minutes; analysing the pilot evidence and writing the pilot report about 60 minutes; and revising and assembling the design document about 15 minutes.`,
+Plan for about **1,005 minutes** (nearly 17 hours), spread over several weeks: needs analysis about 150 minutes; competency framework about 75 minutes; programme map and alignment matrix about 75 minutes; two session plans about 120 minutes; microteaching protocol and observation rubric about 60 minutes; rehearsal design with role cards about 30 minutes; readiness criteria about 30 minutes; safety and conduct module plan about 60 minutes; evaluation plan about 60 minutes; preparing the pilot, including recruiting trainees and materials, about 45 minutes; running the pilot session about 90 minutes; analysing the pilot evidence and writing the pilot report about 60 minutes; checks with a colleague (indicators, rubric and escalation map) about 60 minutes; and revising and assembling the design document about 90 minutes.`,
     requirements: [
       "The needs analysis defines required performance starting from participants, uses at least three evidence sources including at least one that shows behaviour, and sorts every gap into a training need or a non-training need with a named fix",
       "The competency framework has five to eight competencies, each with three to five behavioural indicators that pass the two-observer test, an inclusion indicator, and three or four levels that differ in independence, consistency or range",
-      "The programme map and alignment matrix show that every outcome has evidence and a practice activity, every live session includes practice, and the total time fits the trainees' stated availability",
+      "The programme map and alignment matrix show that every outcome has evidence and a practice activity, every live session includes practice, and the total time fits the trainees' stated availability; if participants are children, required checks and references come before any contact, at least two checked adults are at every session, and no new volunteer leads alone",
       "The two session plans are timed and include modelling with commentary and either microteaching or rehearsal; the microteaching protocol includes a re-teach; the observation rubric uses look-fors from the framework and a low-inference recording tool",
-      "The readiness criteria separate a short list of gate criteria from developmental criteria, state the evidence for each and the three outcomes, and describe a process with a second opinion and an appeal route",
-      "The safety and conduct module plan includes an escalation map built from the organisation's policy (or the provided case), at least four scenarios, a rehearsal of a first response with stated safeguards, and makes clear that trainees follow the organisation's policy and the law where they work; the evaluation plan sets decision-led questions at all four Kirkpatrick levels with Level 4 focused on participants",
+      "The readiness criteria separate a short list of safety and core-practice gates from developmental criteria, state the evidence for each and the three outcomes, and describe a process with a second opinion and an appeal route",
+      "The safety and conduct module plan teaches trainees to recognise and report possible signs of abuse, not to investigate, and includes an escalation map built from the organisation's policy (or the provided case), at least four scenarios, a rehearsal of a first response with stated safeguards, and makes clear that trainees follow the organisation's policy and the law where they work; the evaluation plan sets decision-led questions at all four Kirkpatrick levels with Level 4 focused on participants",
       "The pilot involves at least three trainees with consent (or uses the provided notes), and the pilot report includes low-inference evidence, Level 1 and 2 findings, and a change log of at least three revisions, each linked to specific evidence",
     ],
     milestones: [
@@ -4767,7 +4860,7 @@ Plan for about **780 minutes** (13 hours), spread over several weeks: needs anal
         description: "Write outcomes, build the alignment matrix and programme map, and write the two full session plans.",
         checks: [
           "Every row of the alignment matrix has an evidence entry and an activity entry, and no activity is left without an outcome",
-          "The evidence points in the programme map come before the activities that depend on them, and the readiness observation is preceded by supported practice",
+          "You chose the evidence points before the activities, and on the map each one comes after the practice that prepares for it; the readiness observation comes after supported practice, and any required checks come before contact with children",
           "Each session plan has timings that add up to the session length and at least one practice activity",
         ],
       },
@@ -4786,8 +4879,8 @@ Plan for about **780 minutes** (13 hours), spread over several weeks: needs anal
         title: "Plan safety training, readiness and evaluation",
         description: "Write the safety and conduct module plan, the readiness criteria and process, and the evaluation plan.",
         checks: [
-          "The escalation map includes a route that does not go through the facilitator",
-          "Your gate list is short, usually no more than about five, and every gate protects participants or defines the core of the role",
+          "The escalation map includes a route that does not go through the facilitator, and the module plan covers signs of possible abuse and how to report them",
+          "Your gate list is short, usually no more than about five, and every gate is labelled as a safety gate or a core-practice gate; required checks are listed separately, as a condition for starting",
           "Each Kirkpatrick level has at least one question linked to a named decision, and the plan states how small-group anonymity will be protected",
         ],
       },
@@ -4821,7 +4914,7 @@ Plan for about **780 minutes** (13 hours), spread over several weeks: needs anal
       {
         name: "Rubric consistency test",
         steps: "Ask a second person to use your observation rubric on the same microteaching episode or pilot segment as you, without discussing it.",
-        expected: "Your level judgements match or are one level apart on every look-for, and your low-inference notes record the same key events.",
+        expected: "Your level judgements match on most look-fors, and your low-inference notes record the same key events. Any difference, especially between Developing and Ready, leads to a rewritten descriptor and a second try.",
       },
       {
         name: "Change log evidence trace",
@@ -4841,7 +4934,7 @@ Plan for about **780 minutes** (13 hours), spread over several weeks: needs anal
       {
         criterion: "Backward design and programme coherence",
         levels: {
-          excellent: "Outcomes state behaviour, conditions and standard; every outcome has evidence and practice; the map is spaced, realistic and moves from modelled to supported to independent practice",
+          excellent: "Outcomes state behaviour, conditions and standard; every outcome has evidence and practice; the map is spaced, realistic and moves from modelled to supported to independent practice, with any required checks before contact with children",
           proficient: "Outcomes are mostly observable and aligned, but one or two lack practice, or the map concentrates practice late",
           developing: "The programme is organised around content to cover, with practice and evidence added at the end",
         },
@@ -4865,9 +4958,9 @@ Plan for about **780 minutes** (13 hours), spread over several weeks: needs anal
       {
         criterion: "Safety, boundaries and inclusion",
         levels: {
-          excellent: "The module is built on the organisation's actual route, separates in-the-moment response from enforcement, includes an independent route, specific boundaries, rehearsal with safeguards, and defers to policy and law; inclusion is threaded throughout the programme",
+          excellent: "The module is built on the organisation's actual route, teaches recognising and reporting rather than investigating, separates in-the-moment response from enforcement, includes an independent route, specific boundaries, rehearsal with safeguards, and defers to policy and law; any children's sessions have completed checks and at least two checked adults; inclusion is threaded throughout the programme",
           proficient: "The module covers the route and boundaries with scenarios, but rehearsal or the independent route is missing, or inclusion appears in one session only",
-          developing: "Safety is covered by reading and signing a policy, or legal duties are presented as universal",
+          developing: "Safety is covered by reading and signing a policy, legal duties are presented as universal, or the design lets an unchecked or new volunteer work with children alone",
         },
       },
       {
@@ -4879,7 +4972,7 @@ Plan for about **780 minutes** (13 hours), spread over several weeks: needs anal
         },
       },
     ],
-    estimatedMinutes: 780,
+    estimatedMinutes: 1005,
     stretch: [
       "Pilot your second session plan as well, and compare the evidence from the two pilots",
       "Recruit a second observer for the pilot, compare your low-inference notes and level judgements, and revise the rubric where you disagreed",
@@ -4928,22 +5021,22 @@ Plan for about **780 minutes** (13 hours), spread over several weeks: needs anal
       },
       {
         type: "scenario",
-        scenario: "Your alignment matrix for coding-club leads shows an outcome, \"introduce the code of conduct in under two minutes and explain how to raise a concern\", with evidence planned at the readiness observation. No training session includes practice of it.",
-        prompt: "What is the likely consequence if you do not change the design?",
+        scenario: "A youth charity shows you its draft map for volunteers who will lead sessions for 11-year-olds. Week 1: read the policies; recruitment checks are requested. Week 2: shadow a real session. Week 3: live training with microteaching, signs of abuse and the reporting route. Week 4: co-lead with an experienced leader. Week 5: observed session, then a decision.",
+        prompt: "Which change to the map matters most?",
         options: [
-          "Leads will learn it from the handbook before the observation, so there will be no problem",
-          "Leads will skip the code-of-conduct introduction entirely in all of their sessions",
-          "The readiness observation will automatically include enough practice time for this skill",
-          "Many leads will reach the observation unpractised, so it will test prior experience, not training",
+          "Add a second microteaching round in week 3, with a re-teach before anyone co-leads",
+          "Move the visit to after the checks are complete and the reporting route has been taught",
+          "Swap weeks 4 and 5, to observe volunteers before an experienced leader influences them",
+          "Replace the week 2 visit with a longer reading task on how good sessions are run",
         ],
-        answer: 3,
+        answer: 1,
         feedback: [
-          "Reading about an introduction is not the same as practising saying it to a group of children. Many leads will still be awkward or skip parts.",
-          "Some may, but the main problem is that nobody has had a chance to practise and get feedback.",
-          "An observation is an assessment point, not practice.",
-          "This is the usual result of evidence without practice. Some leads will struggle at the observation, and the programme will hold them back for a gap it created.",
+          "More practice would help, but it leaves unchecked volunteers visiting children in week 2.",
+          "In week 2, volunteers would meet children before their checks are back and before they know the signs of abuse or whom to tell. Required checks, references and the reporting route come before any contact, including shadowing. At least two checked adults are then present at every session.",
+          "This removes supported practice before the readiness observation, and the unsafe visit in week 2 is still there.",
+          "This happens to remove the early visit, but it also loses shadowing. Volunteers would still co-lead without anyone confirming that their checks are complete.",
         ],
-        explain: "Reading across each row of an alignment matrix checks that every outcome has practice as well as evidence. Practice in a microteaching round would fix this gap.",
+        explain: "A map can look well sequenced and still be unsafe. In a children's setting, checks and the reporting route come before the first contact. Follow your organisation's policy and the law where you work.",
       },
       {
         type: "order",
@@ -4959,22 +5052,22 @@ Plan for about **780 minutes** (13 hours), spread over several weeks: needs anal
       },
       {
         type: "scenario",
-        scenario: "In a microteaching round for library volunteers, a trainee guides a peer through a task but answers her own questions after about one second each time. Her peers say, \"Lovely and clear!\" She is pleased, and the group is about to rotate.",
-        prompt: "What should the trainer do?",
+        scenario: "A trainee library volunteer is at Ready on guiding without taking over in two observations, and participants praise him. In a written scenario about possible financial abuse, he says he would question the relative before telling anyone. In two follow-up scenarios he gives the same answer.",
+        prompt: "What should the sign-off decision be?",
         options: [
-          "Tell the group their feedback was not specific enough, and ask them to give it again properly",
-          "Pause for a specific moment linked to the look-for, then have her choose one change and re-teach",
-          "Step in with a detailed list of everything she could improve before the group rotates",
-          "Rotate as planned, since the feedback was positive and the round is running to time",
+          "Ready to lead, with a development target on responding to concerns",
+          "Ready with support, co-facilitating until his scenario answers improve",
+          "Not yet, with rehearsal of the reporting route and a re-assessment date",
+          "Ready to lead, provided the branch coordinator deals with any concerns",
         ],
-        answer: 1,
+        answer: 2,
         feedback: [
-          "Criticising the group may make them reluctant to give feedback at all. Coaching the process works better.",
-          "Asking an observer for a specific moment, then inviting her to choose one change, such as waiting silently, and use it straight away in a re-teach is how microteaching builds skill. The group also learns what useful feedback sounds like.",
-          "A long list is hard to act on, and the trainer has replaced the peer feedback the protocol is designed to build.",
-          "She leaves with praise but no change, and participants will keep getting answers before they have a chance to think.",
+          "Following the safeguarding route is a safety gate, not a developmental criterion. A target after sign-off leaves participants at risk now.",
+          "\"Ready with support\" is for a core-practice gate at Developing. Here the core practice is at Ready, and it is a safety gate that is unmet.",
+          "Applying the safeguarding route is a safety gate, and three answers show a pattern rather than a slip. Questioning the relative is investigating, and it could put the person at more risk. Strong guiding does not outweigh that.",
+          "The volunteer is the person who will hear the concern first. If he does not report it, the coordinator will never know.",
         ],
-        explain: "Microteaching works through specific feedback tied to look-fors, one chosen change and an immediate re-teach.",
+        explain: "Weigh each criterion on its own evidence. An unmet safety gate means \"not yet\", however strong the facilitation is. Volunteers recognise and report concerns; they do not investigate.",
       },
       {
         type: "multi",
@@ -4996,22 +5089,22 @@ Plan for about **780 minutes** (13 hours), spread over several weeks: needs anal
       },
       {
         type: "scenario",
-        scenario: "You observe a trainee workshop leader. Your notes read: \"Confident, good energy, lost some people in the middle.\" The trainee has asked for feedback on how she checks understanding.",
-        prompt: "What should you do before the debrief?",
+        scenario: "A university's tutor programme has these findings. Tutors rate the training highly. Practice notes show that most can run problem-solving tasks. Observations two months later show students working for most of the hour in groups of 12, but tutors lecturing where two groups have been merged into one of 24.",
+        prompt: "Which change best fits this evidence?",
         options: [
-          "Replace the impressions with low-inference evidence on the agreed look-for, with times",
-          "Ask a few participants afterwards whether they felt lost, and add their answers to the notes",
-          "Add a score out of ten for each impression so the feedback looks more objective",
-          "Use the notes as they are and talk her through each impression in turn",
+          "Repeat the original training for all tutors, then compare the new ratings with the old",
+          "Raise the readiness standard for running tasks, then sign off fewer tutors next term",
+          "Replace the microteaching rounds, since the skills shown there did not last",
+          "Rehearse tasks for large groups, report the merging and re-observe merged tutorials",
         ],
-        answer: 0,
+        answer: 3,
         feedback: [
-          "Evidence such as the questions she asked and how participants responded, with times, lets the trainee examine what happened on the skill she chose. The debrief can focus on one change, and she is less likely to feel judged.",
-          "Participant views can help, but they do not replace observation notes on the agreed focus, and asking them after the event may be outside what was agreed.",
-          "A score is still an impression, not evidence of what to change.",
-          "\"Lost some people\" gives her nothing specific to work with and may feel like a personal judgement.",
+          "Tutors already use the skill in groups of 12, so repeating the training misses the cause. Ratings would not show whether behaviour changed.",
+          "The tutors met the standard, and they still meet it in normal groups. A higher bar does nothing about merged groups.",
+          "The skills did last in groups of 12. Dropping the practice that built them would remove what works.",
+          "Behaviour slips only in merged groups, so the cause is partly the setting and partly a skill nobody has practised. This sends the system problem to someone who can fix it, adds focused practice and plans a check at Level 3.",
         ],
-        explain: "Coaching debriefs rest on low-inference notes about agreed look-fors, which trainees can interpret themselves.",
+        explain: "Compare where behaviour holds and where it slips. Then make a small change that fits the pattern, report system problems, and check the change with evidence at the same level.",
       },
       {
         type: "fill",
@@ -5021,63 +5114,63 @@ Plan for about **780 minutes** (13 hours), spread over several weeks: needs anal
       },
       {
         type: "scenario",
-        scenario: "Your organisation's safeguarding training for new volunteers is a generic online module plus signing the policy. A volunteer later tells you she heard a worrying disclosure from a participant, promised to keep it secret, and did not know who to tell.",
-        prompt: "What change to the programme would most directly prevent this?",
+        scenario: "Observations show that a company's new workshop leaders answer every question themselves. You have ten minutes in the next training session to model handing a question back to the group.",
+        prompt: "Which plan makes the best use of the ten minutes?",
         options: [
-          "Ask volunteers to sign the policy again each year, confirming that they have reread it",
-          "Email all volunteers a copy of the policy with the key points highlighted in bold",
-          "Add a live session on your own route, with rehearsal of the first response",
-          "Make the online module longer, with an extra unit on disclosures and secrecy",
+          "Model a run of questions without stopping, then invite comments on anything people noticed",
+          "Explain the technique with slides, then model it once to show the theory in action",
+          "Set a look-for, model one question, pause to say what you rejected, then let pairs try it",
+          "Model five ways to handle a question and ask leaders to write down as many as they can",
         ],
         answer: 2,
         feedback: [
-          "Signing again shows exposure, not the ability to respond.",
-          "The policy may be correct, but without practice and a simple route card, volunteers may still freeze or make promises they cannot keep.",
-          "A live session built on your own route, with a route card naming the designated contact, scenarios and rehearsal of the first few sentences, including how to avoid promising secrecy, means volunteers will know who to call and will have practised what to say. The next volunteer who hears a disclosure is far more likely to respond and refer correctly.",
-          "More generic content still does not teach your route or give practice in the conversation.",
+          "Without a look-for or pauses, leaders tend to follow the content and miss the decision you made.",
+          "The explanation uses up time that could go on practice, and leaders still do not hear why you chose that move in the moment.",
+          "The look-for directs attention, the pause makes your decision visible, and the pairs use the move straight away.",
+          "One or two moves per segment is plenty. Five spread attention thin and leave no time to practise any of them.",
         ],
-        explain: "Safeguarding training needs your organisation's route and rehearsal of the first response, not just exposure to the policy. Follow your organisation's policy and the law where you work.",
+        explain: "Modelling with commentary works in short segments: one move, a look-for, a planned pause to explain the decision, and then practice.",
       },
       {
         type: "single",
-        prompt: "In most organisations, who decides consequences such as excluding someone from future sessions after a code of conduct breach?",
+        prompt: "Four trainees have 40 minutes for microteaching. You planned five-minute episodes, each with feedback and a re-teach, but the round will not fit. What should you change?",
         options: [
-          "Whoever reported the incident, as they saw what happened",
-          "The facilitator, on the spot, as they know the group best",
-          "A named person or group, after reviewing a report",
-          "The other participants in the group, by a show of hands",
+          "Drop the re-teach, and keep the full five-minute episodes with feedback",
+          "Let two trainees teach today, and have the other two observe them",
+          "Cut the episodes to two minutes, and keep the feedback and re-teach",
+          "Keep both episodes at five minutes, and send the feedback by email later",
         ],
         answer: 2,
         feedback: [
-          "Reporters provide information; they do not decide outcomes.",
-          "Facilitators respond in the moment, but decisions about future attendance are usually made after a report.",
-          "Correct. Facilitators manage the moment; enforcement follows a report and review.",
-          "Participant votes are not a fair or safe process for enforcement.",
+          "Feedback that is not used straight away is easily forgotten. The second attempt is where trainees apply it.",
+          "Observing is useful, but half the group would leave without any practice.",
+          "Correct. Two minutes is enough for one or two look-fors, and everyone teaches, gets feedback and tries again.",
+          "Feedback has to come between the two attempts, or the re-teach only repeats the first try.",
         ],
-        explain: "Separating in-the-moment response from enforcement keeps decisions consistent and fair and protects facilitators from deciding alone.",
+        explain: "Microteaching depends on a short, focused episode, structured feedback and an immediate re-teach for everyone. When time is tight, shorten the episode, not the cycle.",
       },
       {
         type: "scenario",
-        scenario: "A trainee club lead meets every safety gate criterion. Two observations show running practice at Developing: she circulates when reminded by the session script, but not otherwise. Your programme uses three readiness outcomes.",
-        prompt: "Which decision is most appropriate?",
+        scenario: "In her last coaching cycle, a trainee tutor agreed to wait after asking a question, and rehearsed it. Today your tally shows that she waited after four of nine questions, all in the first half. Last time it was none of eight. She says, \"I think I did it every time.\"",
+        prompt: "What should you do in the debrief?",
         options: [
-          "Ready to lead, because all of the safety gate criteria have been met",
-          "Ready with support: co-facilitate or have check-ins on running practice, then review",
-          "Not yet, with no further role in the programme until she reaches Ready",
-          "Defer the decision until she has been observed several more times",
+          "Choose a new focus, now that she has shown she can wait after a question",
+          "Share the tally, ask what she notices, and rehearse waiting under time pressure",
+          "Tell her she stopped waiting halfway through, and give her three techniques to try",
+          "Record the skill as below Ready, and use today's tally as sign-off evidence",
         ],
         answer: 1,
         feedback: [
-          "Running practice is core to the role. Leading alone before it is consistent risks children getting less hands-on help.",
-          "She is safe, can contribute now, and gets support on the core skill. A review date stops the arrangement drifting.",
-          "She meets all safety criteria, so holding her back entirely loses a capable volunteer.",
-          "There is already evidence from two observations. Deferring leaves her in limbo.",
+          "The change has started but has not held for a whole session. Moving on now makes it easy to lose.",
+          "The evidence lets her find the pattern herself. Rehearsing the harder condition targets the point where the habit slips, and the same look-for can be observed next time.",
+          "This skips her own analysis, and three new techniques are too many to practise at once.",
+          "This was a coaching observation. Using it for sign-off breaks the trust that lets trainees be open about problems.",
         ],
-        explain: "\"Ready with support\" fits trainees who meet safety gates but are still developing a core skill.",
+        explain: "Coaching repeats the same focus until the change sticks. The trainee interprets the evidence first, then rehearses one change, and coaching stays separate from sign-off.",
       },
       {
         type: "single",
-        prompt: "Which arrangement best reflects legitimate peripheral participation for a newly signed-off facilitator?",
+        prompt: "Which arrangement best reflects legitimate peripheral participation for a new facilitator?",
         options: [
           "Watching recordings of real sessions for several weeks before taking part in any session",
           "Leading parts of real sessions alongside an experienced facilitator",

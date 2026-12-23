@@ -1,0 +1,343 @@
+{
+ "course": "discrete-mathematics",
+ "reviewer": "AI review, by a reviewer separate from the one who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "full first review, then a check of the corrections by the same reviewer",
+ "scores": {
+  "technicalAccuracy": 24,
+  "educationalClarity": 18,
+  "practicalExercises": 14,
+  "assessmentQuality": 14,
+  "curriculumStructure": 9,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 4
+ },
+ "total": 92,
+ "rationale": {
+  "technicalAccuracy": "The false statements are gone, the planar and repeated-squaring proofs hold step by step, and all 21 outputs match. The Hanoi minimality proof relies on unstated rules.",
+  "educationalClarity": "New explanations are clear and symbols are defined at first use. Lesson 15 is now dense, and the Hanoi puzzle is not fully described.",
+  "practicalExercises": "Every wrong version that omitted a required property now fails and correct alternatives pass. solve accepts floats, and some first functions can still be copied from the lesson.",
+  "assessmentQuality": "No wrong key; feedback and symbols corrected. The new repeated-squaring objective has no question outside the capstone.",
+  "curriculumStructure": "Prerequisites and objectives now match the content. Order and cross-references remain sound.",
+  "capstoneQuality": "The lessons now teach every task, and the insecurity paragraph is in the brief. Most expected values are given in advance, which leaves less for the learner to discover.",
+  "accessibilityPresentation": "Consistent layout. Exponents still mix Unicode superscripts with code-style forms."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 83,
+   "findings": {
+    "critical": 0,
+    "major": 9,
+    "minor": 21
+   }
+  },
+  {
+   "round": "check of the corrections",
+   "total": 92,
+   "findings": {
+    "critical": 0,
+    "major": 0,
+    "minor": 2
+   }
+  }
+ ],
+ "contentHash": "79e8c36555518935",
+ "reviewedContentHash": "5c0b0aa14d74fd9a",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "functions-and-bijections",
+   "problem": "False. Decoding needs only injectivity: distinct messages must get distinct codes. Counterexample: x ↦ 2x from ℤ to ℤ is decodable by halving but is not surjective; UTF-8 is decodable although many byte strings are not valid UTF-8. In the lesson that teaches injective versus bijective, this teaches the wrong condition.",
+   "status": "fixed",
+   "change": "x→2x on ℤ is injective, decodable, not surjective. Text now says injective, a bijection onto the valid codes."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "course",
+   "problem": "False as a universal claim. Hash functions such as SHA-256 and SipHash also rely on XOR, rotations and other bitwise steps; modular arithmetic is one common ingredient. A course about ∀ statements opens with a false one.",
+   "status": "fixed",
+   "change": "Clause now says many hash tables pick a slot with modular arithmetic; the similar sentence opening Lesson 15 softened too."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "bipartite-colouring-planarity",
+   "problem": "The first claim is false within the stated hypotheses (connected, V ≥ 3). The path on 3 vertices has one face bounded by only 2 edges. The inequality is true only if a bridge is counted twice in the length of the boundary walk. The K₃,₃ paragraph (\"faces of a bipartite graph have at least 4 edges\") has the same gap.",
+   "status": "fixed",
+   "change": "Path P₃ has one face with 2 edges, so the old step was false. Proof rewritten with boundary-walk lengths (sum 2E, each at least 3), a separate disconnected case, and parity for K₃,₃. Checked on 2,387 planar embeddings of connected graphs with 3-5 vertices. Assessment feedback, explanation and takeaway corrected to match."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "relations-and-orders:exercise",
+   "problem": "Transitivity is never tested. A solution that checks only reflexivity and antisymmetry passes all five tests (run). The two negative tests fail on antisymmetry and on reflexivity.",
+   "status": "fixed",
+   "change": "Added non-transitive test; the version without transitivity now fails."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "functions-and-bijections:exercise",
+   "problem": "Neither check is properly enforced. `t={f(a):a for a in A}; return t if set(t)==set(B) else None`, with no injectivity check, passes all four tests. So does a version that compares only sizes and never looks at the elements of B (both run).",
+   "status": "fixed",
+   "change": "Added two tests; each wrong version now fails one."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "trees-and-euler-trails:exercise",
+   "problem": "Two wrong versions of connected pass all six tests (run): one that scans the edge list once, and one that follows edges only in the direction written. Every connected test graph lists its edges outward from 0 in order.",
+   "status": "fixed",
+   "change": "Added edge-order/direction test; both wrong versions now fail."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "propositions-and-truth-tables:exercise",
+   "problem": "The solution is printed in the lesson just above the exercise. count_true is identical to the lesson code. The same happens in equivalence-and-conditionals (counterexample) and divisibility-primes-euclid (egcd). In all three the main function can be passed by copying, so the exercise does not show understanding.",
+   "status": "fixed",
+   "change": "Copied functions kept; added satisfying(f, n), differences(f, g, n) and solve(a, b, c) with tests. Used solve rather than the suggested modinv because modular inverses are first taught in Lesson 15."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "propositions-and-truth-tables:exercise",
+   "problem": "An is_tautology that evaluates only the all-True and all-False rows passes every test (run).",
+   "status": "fixed",
+   "change": "Added p == q test."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "sets-and-set-operations:exercise",
+   "problem": "The test named \"no subset is repeated\" removes repeats with set() before counting, so it cannot detect them. A version that returns 48 entries for 5 items passes (run).",
+   "status": "fixed",
+   "change": "Test now checks list length as well as distinct count."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "strong-induction-and-recursion:exercise",
+   "problem": "Primality is not checked beyond small factors. A version that divides only by 2, 3, 5, 7, 11 and 13 passes all tests but returns [289] for 17² (run).",
+   "status": "fixed",
+   "change": "Added factorise(289)."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "recurrence-relations:exercise",
+   "problem": "`def closed(n): return iterate(n)` passes all tests (run), so the learner can skip solving the recurrence, which is the point of the task.",
+   "status": "fixed",
+   "change": "closed must not call iterate (tested), and terms() must return roots and constants. An inlined loop in closed can still pass its own tests, but terms() cannot be answered by iterating."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "binomial-pigeonhole-inclusion-exclusion:exercise",
+   "problem": "The prompt requires exact integer inclusion–exclusion, but `round(factorial(n)/e) if n else 1` passes all tests (run). It is wrong for larger n.",
+   "status": "fixed",
+   "change": "Added n = 25 test; the floating-point version fails."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "counting-rules-permutations-combinations:exercise",
+   "problem": "A version using / instead of // passes, because 3.0 == 3 (run). It loses exactness on long words.",
+   "status": "fixed",
+   "change": "Added 27-letter test; the / version fails."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "The course never shows the algorithm. Lesson 15 only names repeated squaring and states an O(log₂ e) bound in one sentence. The learner must find the algorithm elsewhere before writing the recurrence that a requirement and a milestone check. The recurrence also uses ⌊e/2⌋, which Lesson 11 says its proof does not cover.",
+   "status": "fixed",
+   "change": "Lesson 15 has a Repeated squaring section: algorithm, 3¹³ mod 7, recurrence with floor, digit-count proof and witnesses. Checked for e = 1 to 20,000. Capstone brief and milestone aligned."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The \"excellent\" level of a rubric criterion depends on work that the brief, requirements and milestones never ask for. A learner who does everything asked can lose the top level.",
+   "status": "fixed",
+   "change": "Added to brief and requirements."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "mathematical-induction",
+   "problem": "Lessons 8, 10 and 13 import SymPy and Lessons 11 and 16 import NumPy. The prerequisites list only basic Python, and the course never tells learners to install either. The in-app Python runner loads only the Pyodide core (src/runners/python-runner.js has no package loading, and docs/course-production/mathematics.md says it \"does not load NumPy\"), so a learner who pastes these examples there gets an import error.",
+   "status": "fixed",
+   "change": "No package loading in src/runners/python-runner.js. Prerequisite added, plus a note where SymPy and NumPy first appear."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "graph-theory:assessment:4",
+   "problem": "False. A triangle plus an isolated vertex has V = 4 and E = 3 = V − 1 but is not a forest. Lesson 17 uses this very graph as a warning.",
+   "status": "fixed",
+   "change": "Feedback now cites C₄ (E = 4 > 3)."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "functions-and-bijections",
+   "problem": "Restricting the domain alone is not enough. x ↦ x² from ℝ≥0 to ℝ is still not surjective, so it has no inverse. This is the domain and codomain point the lesson is teaching.",
+   "status": "fixed",
+   "change": "Domain and codomain both named."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "asymptotics-and-master-theorem",
+   "problem": "One case is offered as the reason for a general claim, which the course itself warns against. The module assessment (item 3) then relies on the general claim for n¹⁰.",
+   "status": "fixed",
+   "change": "General claim now stated without proof; n² < 2ⁿ given as one case."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "asymptotics-and-master-theorem",
+   "problem": "Cases 1 and 3 are numbered the other way round in the course's own linked resource, https://en.wikipedia.org/wiki/Master_theorem_(analysis_of_algorithms), where case 1 is leaf-heavy and case 3 root-heavy. Learners are told to cite cases by number and will be confused.",
+   "status": "fixed",
+   "change": "Wikipedia article read: its case 3 is root-heavy. Note added under the table."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "trees-and-euler-trails",
+   "problem": "Too strong. Degree conditions that guarantee a Hamiltonian cycle exist, such as Dirac's theorem: n ≥ 3 and every degree at least n/2 (https://en.wikipedia.org/wiki/Hamiltonian_path). What is missing is a simple degree condition that is both necessary and sufficient.",
+   "status": "fixed",
+   "change": "Dirac's theorem and NP-completeness confirmed on Wikipedia; wording corrected."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "proof-techniques",
+   "problem": "There is an easy way: n = 3n − 2n = 2(k − n) − 1, which is odd. The reason given for choosing the contrapositive is not true.",
+   "status": "fixed",
+   "change": "Identity n = 2(k − n) − 1 checked for n from -200 to 199; text corrected."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "recurrence-relations",
+   "problem": "The text describes one strategy, which shows only that 2ⁿ − 1 moves are enough. The practice problem and check question ask how many moves the puzzle \"needs\", so the minimum is claimed without argument.",
+   "status": "fixed",
+   "change": "Minimality argument added; breadth-first search confirms 2ⁿ − 1 is the minimum for n = 1 to 7."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "graphs-and-handshake-lemma",
+   "problem": "The lesson gives only a necessary condition (even sum) and one ad hoc argument. It gives no method that decides a general sequence, so the objective is not met.",
+   "status": "fixed",
+   "change": "Objective narrowed to ruling out sequences."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "graphs-and-handshake-lemma",
+   "problem": "Matrix multiplication is not a prerequisite and is not explained. The claims about A² and the trace of A³ are given with no reason, in a course that promises proofs.",
+   "status": "fixed",
+   "change": "Reasons for A² and A³ added, matrix multiplication listed as optional; checked on all graphs with 3-5 vertices."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "predicates-and-quantifiers:exercise",
+   "problem": "Congruence notation is first defined in Lesson 7, four lessons later.",
+   "status": "fixed",
+   "change": "Explanation now uses divisibility by 5."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "propositions-and-truth-tables",
+   "problem": "The precedence of → and ↔ is never given, yet Lesson 3 writes ∀x (Prime(x) ∧ x > 2 → Odd(x)) without inner brackets and depends on it.",
+   "status": "fixed",
+   "change": "Precedence of → and ↔ added to Lesson 2."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "strong-induction-and-recursion",
+   "problem": "\"Balanced\" for brackets normally means correctly nested. Equal counts do not give that: \")(\" has equal counts. The property proved is weaker than the word suggests.",
+   "status": "fixed",
+   "change": "Now claims equal counts only, with )( as the failing converse."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "counting-and-number-theory:assessment:3",
+   "problem": "In the question k is the number of keys guaranteed (the answer, 3). In the explanation k is the number of buckets (4,096).",
+   "status": "fixed",
+   "change": "Buckets renamed b."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "asymptotics-and-master-theorem",
+   "problem": "The ceiling and floor symbols are used from here on (Master theorem, pigeonhole, ⌊1000/d⌋) but never defined, including in the glossary.",
+   "status": "fixed",
+   "change": "Floor and ceiling defined at first use and in the glossary."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "strong-induction-and-recursion",
+   "problem": "The principle required the step for every k ≥ b even with several base cases, but the stamp proof starts its step at k ≥ 15.",
+   "status": "fixed",
+   "change": "Step now runs from the last base case on; justification reworded."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "course description",
+   "problem": "\"Every loop invariant is an induction proof\" is loosely worded.",
+   "status": "fixed",
+   "change": "Now \"is proved by induction\"."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "project",
+   "problem": "The brief allowed the Master theorem for a recurrence with a floor, which Lesson 11 does not prove.",
+   "status": "fixed",
+   "change": "Brief asks for witnesses and exact counts for e = 17 and 3953 (7 and 20, computed)."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "recurrence-relations",
+   "problem": "The new minimality proof uses rules the lesson never states: three pegs, one disc at a time, no larger disc on a smaller one. With four pegs the sentence is false and fewer moves are enough (3 discs take 5 moves, not 7).",
+   "status": "fixed",
+   "change": "Breadth-first search: 3 discs need 7 moves with three pegs and 5 with four. The puzzle's rules are now stated before the argument that uses them."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "divisibility-primes-euclid:exercise",
+   "problem": "The prompt asks for a pair of integers, but a version that scales with c / g and returns floats passes every test (run).",
+   "status": "fixed",
+   "change": "A version scaling with c / g passed every test. The test now requires integers: that version fails, and the solution and an iterative alternative pass."
+  }
+ ],
+ "executed": [
+  "All 21 Python lesson examples, sandboxed: every output matched the text",
+  "Both predict exercises: output matches the accepted answer",
+  "12 coding exercises: solutions pass, starters fail, 29 alternative solutions tried",
+  "Each proposed replacement test except the roots()/constants() idea, against the official solution and the wrong versions",
+  "A program recomputing most numeric answers in practice, checks, assessments and final, and all capstone numbers, including exhaustive RSA over 11,413 messages, the 3,840 count, degrees, greedy colouring and planarity",
+  "Answer-position, answer-length and select-all counts"
+ ],
+ "notChecked": [
+  "The live site was not opened; the claim about NumPy and SymPy in the runner comes from reading its source and the production notes",
+  "Simple answers (for example 2⁵ = 32, tree edge counts, Euler-formula rearrangements) were checked by hand, not by program",
+  "Whether 360 minutes suits the capstone: no learner data"
+ ]
+}

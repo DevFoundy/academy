@@ -1,6 +1,6 @@
 /*
  * PostgreSQL and Relational Database Engineering (draft).
- * SQL in lesson bodies verified on PGlite (PostgreSQL 19.0 in WASM); see
+ * Single-session SQL in lesson bodies verified on PGlite (PostgreSQL 19.0, later edits on 17.5); see
  * docs/course-production/postgresql-engineering-references.md.
  */
 export default {
@@ -14,7 +14,7 @@ export default {
 
 You will work with PostgreSQL itself: its architecture and tooling, its type system and jsonb, constraints that enforce multi-row rules, migrations that do not lock out users, CTEs and window functions, full-text search, EXPLAIN plans, index design, vacuum, pooling, partitioning, isolation levels, row locks, roles, row-level security, backups and encrypted connections.
 
-Every SQL example in the lessons was run on PostgreSQL 19. Browser exercises run on SQLite, so runnable exercises use portable SQL and PostgreSQL-only features are practised through prediction, classification and debugging. The capstone is a multi-tenant appointment-booking database built on a free local PostgreSQL install; no paid service is required.`,
+Every single-session SQL example in the lessons was run on a PostgreSQL 17 or 19 build. Browser exercises run on SQLite, so runnable exercises use portable SQL and PostgreSQL-only features are practised through prediction, classification and debugging. The capstone is a multi-tenant appointment-booking database built on a free local PostgreSQL install; no paid service is required.`,
   school: "cs",
   track: "Backend & Cloud",
   level: "intermediate",
@@ -164,7 +164,7 @@ A running PostgreSQL **server** manages one **cluster**. A cluster is not a grou
 | Schema | A folder of tables, views, functions inside a database | Other schemas in the same database |
 | Table | Rows and columns | Indexes, constraints, policies |
 
-Two consequences surprise people. First, **roles belong to the cluster, not to a database**. The role \`app_user\` exists in every database on that server, although its privileges are granted per object. Second, a query cannot join tables across two databases in the same cluster. If two parts of your system need to join their data, they belong in two schemas of one database, not in two databases.
+Two consequences surprise people. First, **roles belong to the cluster, not to a database**. The role \`app_user\` exists in every database on that server, although its privileges are granted per object. Second, a query cannot join tables across two databases in the same cluster, unless you add an extension such as \`postgres_fdw\`, which works like a remote connection. If two parts of your system need to join their data, they belong in two schemas of one database, not in two databases.
 
 ## Schemas and the search_path
 
@@ -203,7 +203,7 @@ SELECT current_database(), current_user;
 "PostgreSQL writes every change to the table file before it says COMMIT" is a natural assumption and it is wrong. The commit is durable because the *log* is on disk, not because the table is. This is why turning off \`fsync\` to "speed things up" risks corrupting the whole cluster after a power cut: the WAL is the source of truth during recovery.
 
 :::note Versions in this course
-Every SQL example in the lessons was run on PostgreSQL 19.0 (through PGlite, a WebAssembly build). As of December 2026 the PostgreSQL project supports major versions 15, 16, 17, 18 and 19, each for five years after its first release ([versioning policy](https://www.postgresql.org/support/versioning/)). Version 14 reached end of life in November 2026. When a feature needs a newer major version than 15, a note says so.
+Every single-session SQL example in the lessons was run on PostgreSQL 17 or 19 (through PGlite, a WebAssembly build). Examples that need two sessions, or a server set up in a special way, say so. As of December 2026 the PostgreSQL project supports major versions 15, 16, 17, 18 and 19, each for five years after its first release ([versioning policy](https://www.postgresql.org/support/versioning/)). Version 14 reached end of life in November 2026. When a feature needs a newer major version than 15, a note says so.
 :::
 
 :::tip Where the in-app exercises run
@@ -318,9 +318,16 @@ You need a local PostgreSQL to follow the capstone. None of these options needs 
 \`\`\`bash
 # Docker: a throwaway local server. The password is a local development value only.
 docker run --name pg-dev -e POSTGRES_PASSWORD=dev-only-change-me \\
-  -p 5432:5432 -d postgres:18
+  -p 127.0.0.1:5432:5432 -d postgres:18   # 127.0.0.1 keeps the port private to this computer
 
 psql "postgresql://postgres@localhost:5432/postgres"
+\`\`\`
+
+Give each lesson its own database, because table names such as \`appointments\` and \`events\` repeat with different columns. In \`psql\`:
+
+\`\`\`text
+CREATE DATABASE lesson_jsonb;
+\\c lesson_jsonb
 \`\`\`
 
 :::warning Managed hosting is optional
@@ -336,7 +343,7 @@ postgresql://app_user:change-me@localhost:5432/app?sslmode=verify-full
             └─ user ─┘└ pass ─┘ └─ host ─┘└port┘└db┘└─ parameters ─┘
 \`\`\`
 
-Treat the whole string as a secret, because it usually contains the password. Keep it in an environment variable such as \`DATABASE_URL\`, loaded from a git-ignored file in development and from your platform's secret store in production. \`psql\` can also read passwords from a \`~/.pgpass\` file so they never appear on the command line or in shell history. The \`sslmode\` parameter controls whether the connection is encrypted and whether the server's certificate is checked; the security lesson in Module 5 explains which value to use.
+Treat the whole string as a secret, because it usually contains the password. Keep it in an environment variable such as \`DATABASE_URL\`, loaded from a git-ignored file in development and from your platform's secret store in production. \`psql\` can also read passwords from a \`~/.pgpass\` file so they never appear on the command line or in shell history. The shell expands \`"$DATABASE_URL"\` before \`psql\` starts, so on a shared machine leave the password out of that variable and put it in \`~/.pgpass\` (run \`chmod 600\` on it, or libpq ignores the file). The \`sslmode\` parameter controls whether the connection is encrypted and whether the server's certificate is checked; the security lesson in Module 5 explains which value to use.
 
 ## The meta-commands you will use daily
 
@@ -363,7 +370,7 @@ Add \`+\` for more detail (\`\\d+\`, \`\\dt+\`) such as storage sizes and descri
 
 ## Running scripts safely
 
-For migration and seed files, three flags prevent half-applied changes:
+For migration and seed files, two flags prevent half-applied changes:
 
 \`\`\`bash
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 --single-transaction -f migrate_001.sql
@@ -572,7 +579,7 @@ Arrays (\`text[]\`, \`int[]\`) are fine for small, ordered values that you alway
             {
               type: "scenario",
               prompt: "What went wrong?",
-              scenario: "A booking API stores `starts_at` in a `timestamp` (without time zone) column. A client in Berlin sends `2026-06-01 10:00:00+02`. A client in Tokyo later reads the booking as 10:00 and arrives two hours late.",
+              scenario: "A booking API stores `starts_at` in a `timestamp` (without time zone) column. A client in Berlin sends `2026-06-01 10:00:00+02`. A client in Tokyo later reads the booking as 10:00 local time and joins seven hours early.",
               options: [
                 "The +02 offset was discarded, so the stored value is a bare wall-clock time",
                 "The Tokyo client's session TimeZone converted the value from UTC incorrectly",
@@ -693,7 +700,7 @@ The query must use the same expression as the index (\`payload ->> 'plan'\`) for
 
 - You filter, join or sort on it in hot queries.
 - It needs a constraint: NOT NULL, a foreign key, a uniqueness rule or a CHECK.
-- It needs a precise type, such as \`numeric\` money or \`timestamptz\`, that JSON cannot express.
+- It needs a declared type, such as \`numeric(12,2)\` or \`timestamptz\`, that \`jsonb\` will not enforce.
 - Many rows repeat the same keys, so you pay the key-name storage in every row.
 
 A hybrid is common and healthy: real columns for the identity, ownership and money fields, plus a \`jsonb\` column for genuinely flexible extras.
@@ -757,7 +764,7 @@ That CHECK costs very little and stops arrays or bare strings from slipping into
                 category: "jsonb column",
               },
             ],
-            explain: "Values that need constraints, precise types or hot-path filtering belong in columns. Shapes you do not control, or that vary per tenant, fit jsonb.",
+            explain: "Values that need constraints, declared types or hot-path filtering belong in columns. Shapes you do not control, or that vary per tenant, fit jsonb.",
           },
           check: [
             {
@@ -795,7 +802,7 @@ WHERE kind = 'signup'
             "Use jsonb, not json, for data you query.",
             "-> returns jsonb and ->> returns text; cast ->> results for numbers.",
             "GIN (jsonb_ops or jsonb_path_ops) for containment; a B-tree expression index for one hot field.",
-            "Promote keys to columns when they need constraints, precise types or hot-path filtering.",
+            "Promote keys to columns when they need constraints, declared types or hot-path filtering.",
           ],
           resources: [
             {
@@ -1001,7 +1008,7 @@ Three details matter. The \`btree_gist\` extension lets a GiST index handle plai
 
 ## Deferrable foreign keys
 
-Normally a constraint is checked at the end of every statement. A **deferrable** constraint can be checked at COMMIT instead, which helps with circular references or bulk reorderings.
+Foreign keys are normally checked at the end of each statement, and UNIQUE and PRIMARY KEY row by row, so even \`UPDATE t SET position = position + 1\` can fail part-way. A **deferrable** constraint can be checked at COMMIT instead, which helps with circular references or bulk reorderings.
 
 \`\`\`sql
 CREATE TABLE teams (
@@ -1021,7 +1028,7 @@ INSERT INTO players VALUES (10, 1);
 COMMIT;                               -- both checks pass at commit
 \`\`\`
 
-Only UNIQUE, PRIMARY KEY, EXCLUDE and foreign-key constraints can be deferred; NOT NULL and CHECK always run immediately. Deferrable unique constraints also cannot be the target of \`INSERT ... ON CONFLICT\`.
+This foreign key proves only that the captain is an existing player, not that the player belongs to this team. Only UNIQUE, PRIMARY KEY, EXCLUDE and foreign-key constraints can be deferred; NOT NULL and CHECK always run immediately. Deferrable unique constraints also cannot be the target of \`INSERT ... ON CONFLICT\`.
 
 ## Generated columns
 
@@ -1046,7 +1053,7 @@ INSERT INTO order_lines (qty, unit_price) VALUES (3, 4.50) RETURNING line_total;
             },
             {
               term: "Deferrable constraint",
-              definition: "A constraint that can be checked at commit rather than after each statement.",
+              definition: "A constraint that can be checked at commit rather than while each statement runs.",
             },
             {
               term: "Generated column",
@@ -1078,7 +1085,7 @@ INSERT INTO order_lines (qty, unit_price) VALUES (3, 4.50) RETURNING line_total;
                 category: "UNIQUE NULLS NOT DISTINCT",
               },
               {
-                text: "A team's captain must be one of its players, and both rows are inserted in one transaction",
+                text: "A team must name an existing player as captain, each player needs an existing team, and both rows are inserted in one transaction",
                 category: "Deferrable foreign key",
               },
               {
@@ -1207,16 +1214,19 @@ A plain \`CREATE INDEX\` blocks INSERT, UPDATE and DELETE on the table for the w
 
 \`\`\`sql
 -- Must run outside a transaction block
+SET lock_timeout = 0;        -- no limit: this build has to wait for older transactions
+SET statement_timeout = 0;
 CREATE INDEX CONCURRENTLY customers_email_idx ON customers (email);
 \`\`\`
 
-It takes longer and scans the table twice, but writes continue. Two rules: it cannot run inside a transaction block, and if it fails (for example on a duplicate value for a UNIQUE index) it leaves an **INVALID** index behind. \`\\d customers\` shows it; drop it and retry, or use \`REINDEX INDEX CONCURRENTLY\`.
+It takes longer and scans the table twice, but writes continue. Do not keep a short \`lock_timeout\` for these builds. They wait for older transactions to finish without blocking reads or writes, and a timeout cancels the build. Two more rules: it cannot run inside a transaction block, and if it fails (on a timeout, or a duplicate value for a UNIQUE index) it leaves an **INVALID** index behind. \`\\d customers\` shows it; drop it and retry, or use \`REINDEX INDEX CONCURRENTLY\`.
 
 ## Constraints in two steps: NOT VALID, then VALIDATE
 
 Adding a foreign key or CHECK constraint normally scans the whole table to prove existing rows comply, while holding a lock. Split it:
 
 \`\`\`sql
+SET lock_timeout = '3s';   -- ALTER TABLE should fail fast again
 ALTER TABLE customers
   ADD CONSTRAINT email_lowercase CHECK (email = lower(email)) NOT VALID;  -- quick: new rows checked from now on
 ALTER TABLE customers
@@ -1231,8 +1241,8 @@ Renaming or retyping a column that application code uses cannot be done in one s
 
 1. **Expand**: add the new column (nullable, or with a constant default). Deploy code that writes to both columns.
 2. **Migrate**: backfill old rows in small batches, for example 5,000 rows per transaction, so no single transaction holds locks for long or generates huge WAL bursts.
-3. **Switch**: deploy code that reads from the new column.
-4. **Contract**: once nothing reads the old column, drop it in a later release.
+3. **Switch**: deploy code that reads from the new column but still writes both, so you can roll back.
+4. **Contract**: deploy code that no longer reads or writes the old column. If that column is NOT NULL without a default, drop its NOT NULL first, or inserts that skip it fail. Wait until no old instances are running, then drop the column in a later release.
 
 \`\`\`sql
 ALTER TABLE customers ADD COLUMN email_normalised text;
@@ -1259,21 +1269,21 @@ The no-rewrite \`ADD COLUMN ... DEFAULT\` optimisation dates from PostgreSQL 11,
             },
             {
               term: "Expand and contract",
-              definition: "A migration pattern that adds new structures, moves data and readers over, and removes old structures in a later release.",
+              definition: "A migration pattern that adds new structures, moves data, readers and writers over, and removes old structures in a later release.",
             },
           ],
           exercise: {
             type: "order",
             title: "Add a foreign key to a busy table",
-            prompt: "The 40-million-row `appointments` table needs a foreign key to `clinics`. Order the steps so the change never blocks traffic for long.",
+            prompt: "The 40-million-row `appointments` table needs a foreign key to `clinics`. Build the index first. Order the steps so the change never blocks traffic for long.",
             items: [
-              "SET lock_timeout = '3s' for the migration session",
-              "CREATE INDEX CONCURRENTLY on appointments (clinic_id), outside a transaction",
+              "CREATE INDEX CONCURRENTLY on appointments (clinic_id), in its own session with lock_timeout = 0",
+              "SET lock_timeout = '3s' in a new session for the ALTER TABLE steps",
               "ALTER TABLE appointments ADD CONSTRAINT ... FOREIGN KEY (clinic_id) REFERENCES clinics (id) NOT VALID",
-              "Find and fix any orphaned appointment rows",
+              "Find and fix orphaned appointment rows, now that no new ones can appear",
               "ALTER TABLE appointments VALIDATE CONSTRAINT appointments_clinic_fk",
             ],
-            explain: "Fail fast on locks, build the supporting index without blocking writes, add the constraint without scanning, clean the data, then validate under the weaker SHARE UPDATE EXCLUSIVE lock.",
+            explain: "Build the supporting index without blocking writes, and without a short lock_timeout that could cancel it and leave an INVALID index. Then fail fast on locks, add the constraint without scanning, clean the data, and validate under the weaker SHARE UPDATE EXCLUSIVE lock.",
           },
           check: [
             {
@@ -1317,7 +1327,7 @@ The no-rewrite \`ADD COLUMN ... DEFAULT\` optimisation dates from PostgreSQL 11,
           takeaways: [
             "Wrap migrations in transactions; CONCURRENTLY commands and VACUUM are the exceptions.",
             "A fast ALTER can still block everyone while it waits in the lock queue: set lock_timeout.",
-            "Use CREATE INDEX CONCURRENTLY and NOT VALID plus VALIDATE CONSTRAINT on large tables.",
+            "Use CREATE INDEX CONCURRENTLY (without a short lock_timeout) and NOT VALID plus VALIDATE CONSTRAINT on large tables.",
             "Change columns in use with expand, migrate in batches, switch, contract.",
           ],
           resources: [
@@ -1368,13 +1378,13 @@ INSERT INTO accounts (email) VALUES ('ana@example.com');    -- ERROR: duplicate 
 CREATE VIEW live_accounts AS SELECT id, email FROM accounts WHERE deleted_at IS NULL;
 \`\`\`
 
-A view such as \`live_accounts\` gives application code one safe place to read from.
+A view such as \`live_accounts\` gives application code one safe place to read from. If the table uses row-level security, create the view as Module 5 shows, or it can bypass the policies.
 
 **Archiving** moves deleted rows to a separate table (or deletes them and relies on an audit log). Live tables stay small and every query is correct by default; restoring is a deliberate operation. Prefer archiving when deletions are rare and undo is an admin task, and when deleted personal data should leave the hot path. Prefer soft delete when users routinely undo, for example a "trash" folder with a 30-day restore window, and pair it with a scheduled job that hard-deletes after the window.
 
 ## Audit tables: who changed what
 
-An audit trail answers "who changed this price, from what, to what, and when". A trigger can write it in the same transaction as the change, so the audit row exists if and only if the change committed.
+An audit trail answers "who changed this price, from what, to what, and when". A trigger can write it in the same transaction as the change, so the audit row exists if and only if the change committed. This example covers UPDATE only; add INSERT and DELETE triggers if the audit must show those too.
 
 \`\`\`sql
 CREATE TABLE prices (
@@ -1484,11 +1494,11 @@ INSERT INTO accounts (email) VALUES ('ana@example.com');
 INSERT INTO accounts (email) VALUES ('ben@example.com');
 
 SELECT email FROM accounts WHERE deleted_at IS NULL ORDER BY email;`,
-            verify: "SELECT (SELECT group_concat(email, ',') FROM (SELECT email FROM accounts WHERE deleted_at IS NULL ORDER BY email)) AS live_emails, (SELECT count(*) FROM sqlite_master WHERE type = 'index' AND sql LIKE '%WHERE%deleted_at IS NULL%') AS partial_unique_indexes",
+            verify: "SELECT (SELECT group_concat(email, ',') FROM (SELECT email FROM accounts WHERE deleted_at IS NULL ORDER BY email)) AS live_emails, (SELECT count(*) > 0 FROM pragma_index_list('accounts') AS l JOIN sqlite_master AS m ON m.name = l.name WHERE l.\"unique\" = 1 AND l.partial = 1 AND m.sql LIKE '%WHERE%deleted_at%IS NULL%' AND (SELECT group_concat(i.name) FROM pragma_index_info(l.name) AS i) = 'email') AS live_emails_are_unique",
             hints: [
               "Remove UNIQUE from the column definition: it applies to deleted rows too.",
               "Add CREATE UNIQUE INDEX ... ON accounts (email) WHERE deleted_at IS NULL after the table.",
-              "The check also confirms that a partial unique index exists, so simply dropping UNIQUE is not enough.",
+              "The check also confirms that a partial index on email exists and is UNIQUE, so dropping UNIQUE or adding a plain index is not enough.",
             ],
           },
           check: [
@@ -1612,10 +1622,11 @@ CREATE TABLE bookings (
               "Add display_name as a nullable column",
               "Deploy code that writes both fullname and display_name",
               "Backfill display_name in small batches",
-              "Deploy code that reads only display_name",
+              "Deploy code that reads display_name but still writes both columns",
+              "Deploy code that no longer reads or writes fullname",
               "Drop fullname in a later release",
             ],
-            explain: "Expand first, keep both columns in sync, backfill, switch readers, and only then contract by dropping the old column.",
+            explain: "Expand first, keep both columns in sync, backfill, then switch readers. Stop writing the old column before you drop it, or every write that names it fails.",
           },
           {
             type: "multi",
@@ -1769,10 +1780,10 @@ The result lists \`Therapies\`, then \`Therapies > Massage\`, \`Therapies > Phys
 
 ## Guarding against cycles
 
-If bad data makes a category its own ancestor, the recursion never ends. Two defences:
+If bad data makes a category its own ancestor, the recursion never ends. Two guards stop it:
 
 - Add a depth limit in the recursive part: \`WHERE t.depth < 20\`.
-- Track visited ids and stop when you revisit one. PostgreSQL has a \`CYCLE\` clause for this; a portable version keeps an array or delimited path of visited ids and checks it.
+- Track visited ids and stop when you revisit one, using an array or a delimited path.
 
 \`\`\`sql
 WITH RECURSIVE tree AS (
@@ -1785,9 +1796,20 @@ WITH RECURSIVE tree AS (
 SELECT count(*) AS nodes FROM tree;   -- 5
 \`\`\`
 
+A \`WHERE\` guard stops the loop **silently**: the query returns normal-looking rows and says nothing about the bad data. To find a cycle, use PostgreSQL's \`CYCLE\` clause, which tracks the path for you and marks the row that closes the loop:
+
+\`\`\`sql
+WITH RECURSIVE tree AS (
+  SELECT id, parent_id FROM categories          -- start everywhere, so no loop is missed
+  UNION ALL
+  SELECT c.id, c.parent_id FROM categories c JOIN tree t ON c.parent_id = t.id
+) CYCLE id SET is_cycle USING path
+SELECT id, path FROM tree WHERE is_cycle;       -- no rows: this data has no cycle
+\`\`\`
+
 ## A misconception about UNION versus UNION ALL
 
-With \`UNION\` (no ALL), each round discards rows identical to rows already produced. That can stop some cycles, but it costs a comparison against all previous rows and hides data problems. Prefer \`UNION ALL\` plus an explicit guard, so that a cycle in your data shows up as a depth-limit hit you can investigate.
+With \`UNION\` (no ALL), each round discards rows identical to rows already produced. That can stop some cycles, but it costs a comparison against all previous rows and hides data problems. Prefer \`UNION ALL\` plus an explicit guard, and run a separate \`CYCLE\` check to find bad data.
 
 :::note Portability
 CTEs and recursive CTEs are standard SQL and run on SQLite too, which is why this lesson's exercise is runnable in the browser. Arrays, \`cardinality\` and the \`CYCLE\` clause are PostgreSQL features; the exercise uses a portable depth column instead.
@@ -1876,11 +1898,11 @@ SELECT id, name, depth FROM tree;`,
               answer: 1,
               feedback: [
                 "UNION can stop some cycles but hides the problem and compares against every previous row.",
-                "Correct. An explicit cycle guard stops the loop and makes the bad data visible so it can be repaired.",
+                "Correct. An explicit guard stops the loop, and the tracked ids let you find the rows to repair.",
                 "A faster infinite loop is still infinite.",
                 "A transaction does not stop a query that never finishes.",
               ],
-              explain: "Guard recursive queries with visited-id tracking (or PostgreSQL's CYCLE clause) and a depth limit, and treat a hit as a data bug.",
+              explain: "Guard recursive queries with visited-id tracking (or PostgreSQL's CYCLE clause) and a depth limit. A WHERE guard stops silently, so check for cycles separately and repair them.",
             },
           ],
           takeaways: [
@@ -2212,29 +2234,37 @@ North returns three rows, South one, and East none, because \`CROSS JOIN\` drops
             title: "Count stock deliveries with an upsert",
             prompt: `This exercise runs on **SQLite** in your browser. SQLite supports \`INSERT ... ON CONFLICT (...) DO UPDATE\` with the same \`excluded\` row as PostgreSQL.
 
-The starter records three deliveries into \`stock_levels\`, but the third delivery is for a product that already has a row, so the plain INSERT fails with a primary-key violation. Rewrite the inserts so a delivery **adds** its quantity to an existing row. After the script, product 1 should have 15 units and product 2 should have 4.`,
-            starter: `CREATE TABLE stock_levels (product_id INTEGER PRIMARY KEY, qty INTEGER NOT NULL);
+The starter creates four deliveries with random quantities, so you cannot type the totals. The last INSERT copies them into \`stock_levels\`, but product 1 has three deliveries, so it fails with a primary-key violation.
 
-INSERT INTO stock_levels (product_id, qty) VALUES (1, 10);
-INSERT INTO stock_levels (product_id, qty) VALUES (2, 4);
-INSERT INTO stock_levels (product_id, qty) VALUES (1, 5);
+Leave the first three statements alone. Rewrite only the last INSERT so that each delivery **adds** its quantity to an existing row. Apply the deliveries one row at a time, without grouping them first. Keep \`WHERE true\`: SQLite needs it to read \`ON CONFLICT\` correctly after a SELECT. PostgreSQL does not.`,
+            starter: `CREATE TABLE stock_levels (product_id INTEGER PRIMARY KEY, qty INTEGER NOT NULL);
+CREATE TABLE deliveries (id INTEGER PRIMARY KEY, product_id INTEGER NOT NULL, qty INTEGER NOT NULL);
+INSERT INTO deliveries (product_id, qty) VALUES
+  (1, 100 + (random() & 1023)), (2, 100 + (random() & 1023)),
+  (1, 100 + (random() & 1023)), (1, 100 + (random() & 1023));
+
+-- Rewrite this statement
+INSERT INTO stock_levels (product_id, qty)
+SELECT product_id, qty FROM deliveries WHERE true ORDER BY id;
 
 SELECT product_id, qty FROM stock_levels ORDER BY product_id;`,
             solution: `CREATE TABLE stock_levels (product_id INTEGER PRIMARY KEY, qty INTEGER NOT NULL);
+CREATE TABLE deliveries (id INTEGER PRIMARY KEY, product_id INTEGER NOT NULL, qty INTEGER NOT NULL);
+INSERT INTO deliveries (product_id, qty) VALUES
+  (1, 100 + (random() & 1023)), (2, 100 + (random() & 1023)),
+  (1, 100 + (random() & 1023)), (1, 100 + (random() & 1023));
 
-INSERT INTO stock_levels (product_id, qty) VALUES (1, 10)
-  ON CONFLICT (product_id) DO UPDATE SET qty = stock_levels.qty + excluded.qty;
-INSERT INTO stock_levels (product_id, qty) VALUES (2, 4)
-  ON CONFLICT (product_id) DO UPDATE SET qty = stock_levels.qty + excluded.qty;
-INSERT INTO stock_levels (product_id, qty) VALUES (1, 5)
-  ON CONFLICT (product_id) DO UPDATE SET qty = stock_levels.qty + excluded.qty;
+-- Add each delivery to the stock
+INSERT INTO stock_levels (product_id, qty)
+SELECT product_id, qty FROM deliveries WHERE true ORDER BY id
+ON CONFLICT (product_id) DO UPDATE SET qty = stock_levels.qty + excluded.qty;
 
 SELECT product_id, qty FROM stock_levels ORDER BY product_id;`,
-            verify: "SELECT product_id, qty FROM stock_levels ORDER BY product_id",
+            verify: "SELECT (SELECT count(*) FROM deliveries) AS deliveries, (SELECT count(*) FROM stock_levels AS s WHERE s.qty = (SELECT sum(d.qty) FROM deliveries AS d WHERE d.product_id = s.product_id)) AS products_correct, total_changes() - (SELECT count(*) FROM customers) - (SELECT count(*) FROM products) - (SELECT count(*) FROM orders) - (SELECT count(*) FROM order_items) - (SELECT count(*) FROM deliveries) AS deliveries_applied",
             hints: [
-              "Add an ON CONFLICT (product_id) clause to each INSERT.",
+              "Add an ON CONFLICT (product_id) clause at the end of the last INSERT, after ORDER BY id.",
               "In DO UPDATE, excluded.qty is the quantity you tried to insert.",
-              "SET qty = stock_levels.qty + excluded.qty adds the delivery to the existing stock.",
+              "SET qty = stock_levels.qty + excluded.qty adds the delivery to the existing stock. The check expects 4 deliveries applied and 2 products with the correct total.",
             ],
           },
           check: [
@@ -2484,17 +2514,17 @@ FROM visits;`,
             prompt: "Which query returns the most expensive service per clinic, one row each?",
             scenario: "`services (clinic, name, price)`. Ties should be broken by name.",
             options: [
-              "SELECT clinic, name, max(price) FROM services GROUP BY clinic",
-              "Rank with row_number() per clinic in a CTE, keep rank 1",
-              "SELECT clinic, name, price FROM services WHERE row_number() OVER (ORDER BY price) = 1",
-              "SELECT DISTINCT ON price clinic, name FROM services ORDER BY price DESC",
+              "SELECT clinic, name, price FROM services WHERE row_number() OVER (PARTITION BY clinic ORDER BY price DESC, name) = 1",
+              "WITH r AS (SELECT *, row_number() OVER (PARTITION BY clinic ORDER BY price DESC, name) AS n FROM services) SELECT clinic, name, price FROM r WHERE n = 1",
+              "WITH r AS (SELECT *, row_number() OVER (ORDER BY clinic, price DESC, name) AS n FROM services) SELECT clinic, name, price FROM r WHERE n = 1",
+              "WITH r AS (SELECT *, rank() OVER (PARTITION BY clinic ORDER BY price DESC) AS n FROM services) SELECT clinic, name, price FROM r WHERE n = 1",
             ],
             answer: 1,
             feedback: [
-              "PostgreSQL rejects this: name is neither grouped nor aggregated.",
-              "Correct. Rank inside each clinic with a deterministic tie-breaker, then filter in the outer query.",
               "Window functions cannot appear in WHERE; they are computed after it.",
-              "This is not valid syntax and would not partition by clinic anyway.",
+              "Correct. Rank inside each clinic with a deterministic tie-breaker, then filter in the outer query.",
+              "Without PARTITION BY the numbering never restarts, so only one row comes back for the whole table.",
+              "rank() gives tied services the same number, so a clinic with a tie returns more than one row.",
             ],
             explain: "Top-N per group: rank in a CTE with PARTITION BY, then filter on the rank outside.",
           },
@@ -2634,7 +2664,7 @@ A plan is a tree. Each line starting with a node name (\`Seq Scan\`, \`Index Sca
 - **actual time=0.712..21.042** is milliseconds to the first row and to the last row, per loop.
 - **loops=1** says how many times the node ran. A node inside a nested loop may run thousands of times; multiply time and rows by loops.
 - **Rows Removed by Filter: 199990** is the giveaway here: PostgreSQL read 200,000 rows to return 10.
-- **Buffers: shared hit=3333** counts 8 kB pages found in shared buffers; \`read\` would count pages fetched from the operating system or disk. Buffers measure *work*, which is more stable than timings that depend on caching and machine load.
+- **Buffers: shared hit=3333** counts buffer accesses (8 kB each) served from shared buffers; \`read\` would count those fetched from the operating system or disk. The same page can be counted more than once, so this is not the table's size. Buffers measure *work*, which is more stable than timings that depend on caching and machine load.
 
 ## The two questions to ask
 
@@ -2659,7 +2689,7 @@ Bitmap Heap Scan on appointments  (cost=4.37..42.17 rows=10 width=34) (actual ti
 Execution Time: 0.067 ms
 \`\`\`
 
-Buffers dropped from 3,333 pages to 12. A **bitmap** scan first collects matching row locations from the index, then visits the table pages in physical order; PostgreSQL picks it when several rows match. For a single row it usually picks a plain **Index Scan**, and when every needed column is in the index, an **Index Only Scan**.
+Buffer accesses dropped from 3,333 to 12. A **bitmap** scan first collects matching row locations from the index, then visits the table pages in physical order; PostgreSQL picks it when several rows match. For a single row it usually picks a plain **Index Scan**, and when every needed column is in the index, an **Index Only Scan**.
 
 ## Safety and honesty rules
 
@@ -2691,7 +2721,7 @@ For sharing plans with teammates, \`EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON)\` pr
             },
             {
               term: "Buffers",
-              definition: "Counts of 8 kB pages a node touched, split into hits in shared buffers and reads from outside.",
+              definition: "Counts of 8 kB buffer accesses by a node, split into hits in shared buffers and reads from outside.",
             },
           ],
           exercise: {
@@ -2715,10 +2745,10 @@ For sharing plans with teammates, \`EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON)\` pr
               ],
               [
                 "Buffers: shared hit=3333 read=40",
-                "Pages found in cache versus fetched from outside shared buffers",
+                "Page accesses served from cache versus fetched from outside shared buffers",
               ],
             ],
-            explain: "Costs and the first rows figure are estimates; actual time, actual rows and loops describe real execution; buffers count the pages of work done.",
+            explain: "Costs and the first rows figure are estimates; actual time, actual rows and loops describe real execution; buffers count the page accesses.",
           },
           check: [
             {
@@ -2785,7 +2815,7 @@ For sharing plans with teammates, \`EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON)\` pr
             "Choose between B-tree, hash, GIN, GiST, SP-GiST and BRIN for a workload",
             "Order multicolumn index keys: equality first, then range or sort",
             "Use partial, expression and covering (INCLUDE) indexes",
-            "Weigh an index's write and storage cost and remove unused indexes",
+            "Weigh an index's write and storage cost and review indexes that look unused",
           ],
           body: `[Databases and SQL](#/course/databases-sql) showed that an index speeds up lookups and slows down writes. In PostgreSQL the real skill is choosing the *kind* of index and its *shape*: which index type, which columns in which order, which rows, and which extra columns. A well-chosen index can turn a 20 ms query into 0.1 ms; three badly chosen ones can slow every insert while never being used.
 
@@ -2826,13 +2856,13 @@ A B-tree on \`(clinic_id, starts_at)\` is sorted by clinic first, then by time w
 
 - \`WHERE clinic_id = 7 AND starts_at >= ...\` uses both columns: jump to clinic 7, then scan the time range.
 - \`WHERE clinic_id = 7 ORDER BY starts_at\` can return rows already sorted, with no Sort node.
-- \`WHERE starts_at >= ...\` alone cannot use the clinic ordering; the planner may still read the index, but much less efficiently than an index led by \`starts_at\`.
+- \`WHERE starts_at >= ...\` alone cannot use the clinic ordering; the planner may still read the index, but usually much less efficiently than an index led by \`starts_at\`. From PostgreSQL 18, **skip scan** can make this efficient when the leading column has few distinct values, so check with EXPLAIN.
 
 The rule of thumb: put columns tested with **equality first**, then the column used for a **range or ORDER BY**. The documentation adds that multicolumn indexes should be used sparingly; one well-ordered index often serves several queries.
 
 ## Partial indexes: index only the rows you query
 
-If 95 % of appointments are completed and your hot query looks for the few that are still booked, index only those:
+If about 95 % of appointments are completed and your hot query looks for the few that are still booked, index only those:
 
 \`\`\`sql
 CREATE TABLE bookings (
@@ -2842,8 +2872,8 @@ CREATE TABLE bookings (
   status    text NOT NULL
 );
 INSERT INTO bookings (clinic_id, starts_at, status)
-SELECT g % 20, timestamptz '2026-01-01' + (g || ' minutes')::interval,
-       CASE WHEN g % 20 = 0 THEN 'booked' ELSE 'completed' END
+SELECT g % 20, now() - interval '10 days' + (g || ' minutes')::interval,
+       CASE WHEN g % 19 = 0 THEN 'booked' ELSE 'completed' END
 FROM generate_series(1, 50000) g;
 CREATE INDEX bookings_upcoming_idx ON bookings (clinic_id, starts_at)
   WHERE status = 'booked';
@@ -2881,10 +2911,20 @@ Included columns do not affect sort order or uniqueness, so they are a cheap way
 
 ## Every index has a price
 
-Each index must be updated on every INSERT and on UPDATEs that change indexed columns, it takes disk and cache space, and it can stop PostgreSQL from using cheap **HOT** (heap-only tuple) updates. Before adding an index, find the query it serves in \`pg_stat_statements\`; after adding it, check \`pg_stat_user_indexes.idx_scan\` to confirm it is used, and drop indexes that stay at zero.
+Each index must be updated on every INSERT and on UPDATEs that change indexed columns, it takes disk and cache space, and it can stop PostgreSQL from using cheap **HOT** (heap-only tuple) updates. Before adding an index, find the query it serves in \`pg_stat_statements\`; after adding it, check \`pg_stat_user_indexes.idx_scan\` to confirm it is used.
+
+Treat a zero as a question, not a verdict:
+
+- Never drop a primary-key, UNIQUE or exclusion index on this evidence. Rejecting a duplicate does not count as a scan, so \`accounts_live_email\` from the modelling lesson can sit at zero while it does essential work.
+- Each server keeps its own counts, so check read replicas too.
+- Look over a period that covers monthly jobs, and remember that a statistics reset restarts the count.
+
+Only then remove the index, with \`DROP INDEX CONCURRENTLY\`. An index on a partitioned table cannot be dropped concurrently; use a plain \`DROP INDEX\` on the parent index with a short \`lock_timeout\`.
 
 \`\`\`sql
-SELECT indexrelname, idx_scan FROM pg_stat_user_indexes WHERE relname = 'bookings';
+SELECT s.indexrelname, s.idx_scan, i.indisunique OR i.indisexclusion AS enforces_a_rule
+FROM pg_stat_user_indexes s JOIN pg_index i ON i.indexrelid = s.indexrelid
+WHERE s.relname = 'bookings';
 \`\`\``,
           keyTerms: [
             {
@@ -2976,7 +3016,7 @@ SELECT indexrelname, idx_scan FROM pg_stat_user_indexes WHERE relname = 'booking
             "B-tree for equality, ranges and sorting; GIN for elements inside values; GiST for overlap; BRIN for huge, naturally ordered tables.",
             "Multicolumn order: equality columns first, then range or sort columns.",
             "Partial, expression and INCLUDE indexes target real queries cheaply.",
-            "Every index costs writes and space: verify use with idx_scan and drop the idle ones.",
+            "Every index costs writes and space: verify use with idx_scan and review idle ones, but never drop one that enforces a rule.",
           ],
           resources: [
             {
@@ -3031,14 +3071,14 @@ ORDER BY xact_start
 LIMIT 5;
 \`\`\`
 
-Setting \`idle_in_transaction_session_timeout\` on application roles ends such sessions automatically. Long-running analytics queries and abandoned replication slots have the same effect.
+Setting \`idle_in_transaction_session_timeout\` on application roles ends such sessions automatically. Long-running analytics queries have the same effect. So can a replication slot: an abandoned physical slot whose standby used \`hot_standby_feedback\` keeps an old \`xmin\` (see \`pg_replication_slots\`), and any abandoned slot also makes WAL pile up on disk.
 
 ## VACUUM FULL is not routine maintenance
 
 \`VACUUM FULL\` rewrites the table into a new, compact file. It returns space to the operating system, but it holds an **ACCESS EXCLUSIVE** lock for the whole rewrite, blocking all reads and writes. Treat it as an emergency tool for a table that bloated once and will not grow back, run in a maintenance window.
 
 :::note New in PostgreSQL 19
-PostgreSQL 19 adds a \`REPACK\` command that replaces \`VACUUM FULL\` and \`CLUSTER\` for rewriting tables. Check the [PostgreSQL 19 release notes](https://www.postgresql.org/docs/19/release-19.html) for its locking behaviour before relying on it; on versions 15 to 18, \`VACUUM FULL\` remains the built-in option.
+PostgreSQL 19 adds a \`REPACK\` command that replaces \`VACUUM FULL\` and \`CLUSTER\` for rewriting tables. Plain \`REPACK\` takes an ACCESS EXCLUSIVE lock, like \`VACUUM FULL\`. [\`REPACK (CONCURRENTLY)\`](https://www.postgresql.org/docs/19/sql-repack.html) allows reads and writes during the rebuild and takes that lock only briefly at the end. \`VACUUM FULL\` still works in 19, and it remains the built-in option on versions 15 to 18.
 :::
 
 ## Transaction ID wraparound
@@ -3101,12 +3141,12 @@ A query that takes 2 ms but runs 3 million times a day usually matters more than
             prompt: "A `job_runs` table is updated constantly. Its live data is about 2 GB, but the table has grown to 40 GB over three months and keeps growing. Autovacuum is enabled. Write a short diagnosis plan: what you would check, in what order, what each finding would mean, and what you would change. Mention at least one thing you would *not* do as a first step and why.",
             guidance: `A strong answer:
 
-- Checks \`pg_stat_activity\` for long-open or idle-in-transaction sessions, and replication slots, because they hold back cleanup across the database.
+- Checks \`pg_stat_activity\` for long-open or idle-in-transaction sessions, and \`pg_replication_slots\` for a slot with an old \`xmin\`, because they hold back cleanup across the database.
 - Checks \`pg_stat_user_tables\` (\`n_dead_tup\`, \`last_autovacuum\`) to see whether autovacuum runs on this table and keeps up.
 - Considers per-table autovacuum settings such as a lower \`autovacuum_vacuum_scale_factor\` for a hot table.
 - Sets \`idle_in_transaction_session_timeout\` for application roles if abandoned transactions are found.
 - Explains that plain VACUUM makes space reusable but usually does not shrink the file, so growth stopping is the first success signal.
-- Warns against reaching for \`VACUUM FULL\` (or \`REPACK\` on 19) first, because it rewrites the table under an ACCESS EXCLUSIVE lock and does not fix the cause.`,
+- Warns against reaching for \`VACUUM FULL\` (or \`REPACK\` on 19) first: it does not fix the cause, and without \`CONCURRENTLY\` it blocks all access during the rewrite.`,
           },
           check: [
             {
@@ -3123,7 +3163,7 @@ A query that takes 2 ms but runs 3 million times a day usually matters more than
                 "VACUUM reclaims dead tuples; ANALYZE is a separate step.",
                 "Correct. Future inserts and updates reuse the space. Only a rewrite such as VACUUM FULL shrinks the file.",
                 "In autocommit mode, a DELETE commits immediately.",
-                "Replication does not hold row versions in the table file.",
+                "A replication slot can delay cleanup, but even when every dead row is removed, plain VACUUM rarely shrinks the file.",
               ],
               explain: "VACUUM recycles space inside the file; returning it to the operating system requires rewriting the table.",
             },
@@ -3221,9 +3261,10 @@ Many hosted PostgreSQL services include a built-in pooler, sometimes only on pai
 \`\`\`sql
 CREATE TABLE events (
   tenant_id  bigint NOT NULL,
+  id         uuid NOT NULL DEFAULT gen_random_uuid(),
   created_at timestamptz NOT NULL,
   kind       text NOT NULL,
-  PRIMARY KEY (tenant_id, created_at)
+  PRIMARY KEY (tenant_id, id, created_at)
 ) PARTITION BY RANGE (created_at);
 
 CREATE TABLE events_2026_11 PARTITION OF events
@@ -3231,7 +3272,8 @@ CREATE TABLE events_2026_11 PARTITION OF events
 CREATE TABLE events_2026_12 PARTITION OF events
   FOR VALUES FROM ('2026-12-01') TO ('2027-01-01');
 
-INSERT INTO events VALUES (1, '2026-11-15 10:00+00', 'login'), (1, '2026-12-03 09:00+00', 'login');
+INSERT INTO events (tenant_id, created_at, kind) VALUES
+ (1, '2026-11-15 10:00+00', 'login'), (1, '2026-12-03 09:00+00', 'login');
 SELECT tableoid::regclass AS partition, created_at FROM events ORDER BY created_at;
 
 EXPLAIN SELECT count(*) FROM events WHERE created_at >= '2026-12-01' AND created_at < '2026-12-08';
@@ -3242,7 +3284,8 @@ Range bounds include the lower bound and exclude the upper one, so adjacent mont
 
 Rules that shape your design:
 
-- A primary key or unique constraint on a partitioned table must include all partition key columns. That is why the key above is \`(tenant_id, created_at)\` and not just an id.
+- A primary key or unique constraint on a partitioned table must include all partition key columns. That is why \`created_at\` is in the key above; \`id\` keeps two events at the same instant apart.
+- An exclusion constraint must compare the partition columns with \`=\` (and before PostgreSQL 17 a partitioned table cannot have one). A no-overlap rule therefore cannot span partitions split by start time, so keep such a table unpartitioned.
 - Inserting a row with no matching partition fails, unless you create a \`DEFAULT\` partition.
 - Autovacuum does not run ANALYZE on the partitioned parent itself, so analyse the parent manually after big loads if queries depend on its statistics.
 
@@ -3420,7 +3463,7 @@ Partitioning adds planning overhead, constraint limitations and operational work
             prompt: "Which of these hold back VACUUM from removing dead tuples? Select all that apply.",
             options: [
               "A session that ran BEGIN hours ago and is idle in transaction",
-              "An abandoned replication slot that no consumer reads",
+              "An abandoned physical replication slot whose standby used hot_standby_feedback",
               "A long analytics query that has been running for six hours",
               "A large number of indexes on the table",
               "An autovacuum scale factor left at its default on a large table",
@@ -3428,7 +3471,7 @@ Partitioning adds planning overhead, constraint limitations and operational work
             answers: [0, 1, 2],
             feedback: [
               "Correct. Its snapshot may still need old row versions.",
-              "Correct. Slots retain what their consumer has not acknowledged.",
+              "Correct. Its xmin holds back cleanup. Any abandoned slot also makes WAL pile up on disk.",
               "Correct. A long-running query holds an old snapshot.",
               "Indexes make vacuum slower but do not prevent dead tuples from being removed.",
               "That delays when a vacuum starts. Once it runs, it can still remove the dead tuples.",
@@ -3566,7 +3609,7 @@ COMMIT;
 
 ## Choosing a level
 
-Keep Read Committed as the default and write statements that are safe under it: in-database arithmetic, constraints, \`ON CONFLICT\`, and explicit row locks where needed. Use Serializable for transactions that enforce rules across multiple rows, as in the on-call example, when a constraint cannot express the rule. If you do, every such transaction must run through a retry wrapper; this lesson's exercise builds one.`,
+Keep Read Committed as the default and write statements that are safe under it: in-database arithmetic, constraints, \`ON CONFLICT\`, and explicit row locks where needed. Use Serializable for transactions that enforce rules across multiple rows, as in the on-call example, when a constraint cannot express the rule. Every transaction that reads or writes the rows behind the rule must run at Serializable, not just one of them. If you do this, every such transaction must run through a retry wrapper; this lesson's exercise builds one.`,
           keyTerms: [
             {
               term: "MVCC",
@@ -3629,6 +3672,18 @@ function runWithRetry(attempt, maxAttempts) {
               {
                 name: "does not retry a unique violation",
                 check: "(() => { let n = 0; try { runWithRetry(() => { n++; throw { code: '23505' }; }, 5); return false; } catch (e) { return e.code === '23505' && n === 1; } })()",
+              },
+              {
+                name: "does not retry other errors, with or without a code",
+                check: "(() => { const errors = [{ code: '23P01' }, { code: '40003' }, new Error('plain')]; return errors.every((error) => { let n = 0; try { runWithRetry(() => { n++; throw error; }, 4); return false; } catch (e) { return e === error && n === 1; } }); })()",
+              },
+              {
+                name: "passes the attempt number to attempt",
+                check: "(() => { const seen = []; runWithRetry((n) => { seen.push(n); if (seen.length < 3) throw { code: '40001' }; return 'ok'; }, 5); return seen.join(',') === '1,2,3'; })()",
+              },
+              {
+                name: "rethrows the last error, not the first",
+                check: "(() => { let n = 0; try { runWithRetry(() => { n++; throw { code: '40001', n }; }, 3); return false; } catch (e) { return e.code === '40001' && e.n === 3; } })()",
               },
               {
                 name: "gives up after maxAttempts",
@@ -3782,6 +3837,8 @@ RETURNING jobs.id, jobs.kind;
 
 Two workers running this at the same moment receive *different* jobs, and neither waits for the other. The documentation notes that \`SKIP LOCKED\` gives an inconsistent view of the data on purpose, which is why it suits queues and not general queries such as reports. A worker that crashes mid-job leaves its row in \`running\`; pair the queue with a reaper that re-queues jobs stuck in \`running\` longer than a timeout.
 
+This gives **at-least-once** processing: a job can run again after a crash, or when a slow worker outlives the timeout. Make handlers idempotent, for example by passing the job id to the email or payment provider as an idempotency key.
+
 ## Deadlocks
 
 A **deadlock** happens when two transactions each hold a lock the other needs:
@@ -3826,7 +3883,7 @@ Use \`pg_advisory_xact_lock\` when you run behind a transaction-mode pooler, bec
           exercise: {
             type: "order",
             title: "Claim and finish a job safely",
-            prompt: "Order the steps a queue worker should follow so that two workers never process the same job and a crash never loses one.",
+            prompt: "Order the steps a queue worker should follow so that two workers never claim the same queued job at once and a crash does not lose one.",
             items: [
               "BEGIN a short transaction",
               "SELECT the oldest ready job ... FOR UPDATE SKIP LOCKED LIMIT 1",
@@ -3834,7 +3891,7 @@ Use \`pg_advisory_xact_lock\` when you run behind a transaction-mode pooler, bec
               "Do the slow work (send the email) outside any open transaction",
               "UPDATE the job to 'done', or back to 'queued' with a later run_after on failure",
             ],
-            explain: "Claim atomically with SKIP LOCKED and commit quickly, so no locks are held during slow work. A reaper re-queues jobs stuck in 'running' if a worker crashes.",
+            explain: "Claim atomically with SKIP LOCKED and commit quickly, so no locks are held during slow work. A reaper re-queues jobs stuck in 'running' if a worker crashes, so a job can run more than once and its handler must be idempotent.",
           },
           check: [
             {
@@ -3878,7 +3935,7 @@ Use \`pg_advisory_xact_lock\` when you run behind a transaction-mode pooler, bec
           takeaways: [
             "FOR UPDATE serialises read-modify-write on specific rows; plain reads are not blocked.",
             "NOWAIT and lock_timeout fail fast with SQLSTATE 55P03 instead of queueing.",
-            "FOR UPDATE SKIP LOCKED turns a table into a multi-worker queue.",
+            "FOR UPDATE SKIP LOCKED turns a table into a multi-worker queue; processing is at-least-once, so make jobs idempotent.",
             "Prevent deadlocks with a consistent lock order and short transactions.",
           ],
           resources: [
@@ -3983,8 +4040,19 @@ How the pieces fit:
 
 RLS trusts whatever value the application puts in \`app.tenant_id\`, so that value must come from the authenticated session on the server, never from a request parameter. RLS policies also add a predicate to every query, so index \`tenant_id\` (usually as the leading column) and check plans with EXPLAIN. Finally, RLS protects rows, not the database: keep roles minimal as well.
 
+**Views are the easiest leak.** A view runs with its owner's rights by default, so one created by a superuser or a \`BYPASSRLS\` role returns every tenant's rows. Create views over tenant tables with \`security_invoker\` (PostgreSQL 15 and later) and test them as the application role:
+
+\`\`\`sql
+CREATE VIEW app.appointment_list WITH (security_invoker = true) AS
+  SELECT id, tenant_id, patient, starts_at FROM app.appointments;
+GRANT SELECT ON app.appointment_list TO app_rw;
+SET ROLE app_user;
+SELECT count(*) FROM app.appointment_list;   -- 0 with no tenant set; without security_invoker it would be 3
+RESET ROLE;
+\`\`\`
+
 :::tip Policy types
-Policies are permissive by default and combine with OR. A \`RESTRICTIVE\` policy combines with AND, which is useful for an extra rule that must always hold, such as "never show soft-deleted rows", on top of the tenant policy.
+Policies are permissive by default and combine with OR. A \`RESTRICTIVE\` policy combines with AND, which is useful for an extra rule that must always hold, such as "the API role never sees rows of a suspended tenant", on top of the tenant policy. Do not use one to hide soft-deleted rows: when the application's UPDATE sets \`deleted_at\`, the new row is no longer visible to it and the statement fails. Hide deleted rows in a view instead.
 :::`,
           keyTerms: [
             {
@@ -4054,6 +4122,7 @@ SELECT set_config('app.tenant_id', $request_query_param_tenant, true);`,
             "Separate owner, application and human roles; the application gets DML only.",
             "Use ALTER DEFAULT PRIVILEGES so future tables get the right grants.",
             "PostgreSQL 15 removed public CREATE on the public schema for new databases; revoke it on upgraded ones.",
+            "Views bypass RLS with their owner's rights unless created with security_invoker = true.",
             "Policies using nullif(current_setting(..., true), '') with set_config(..., true) fail closed and work behind transaction pooling.",
           ],
           resources: [
@@ -4094,11 +4163,16 @@ pg_restore -d app_restore_test --no-owner app_2026-12-16.dump
 
 # Roles and tablespaces live outside any single database
 pg_dumpall --globals-only -f globals.sql
+
+# In a new cluster, load the roles before the dump
+psql -f globals.sql postgres
 \`\`\`
 
-The formats: plain SQL (\`-Fp\`, the default), custom (\`-Fc\`), directory (\`-Fd\`, which can dump in parallel with \`-j\`) and tar. Custom and directory are compressed by default and let \`pg_restore\` restore single tables or reorder steps. Because roles are cluster-wide, \`pg_dump\` does not include them; dump them separately with \`pg_dumpall --globals-only\`.
+The formats: plain SQL (\`-Fp\`, the default), custom (\`-Fc\`), directory (\`-Fd\`, which can dump in parallel with \`-j\`) and tar. Custom and directory are compressed by default and let \`pg_restore\` restore single tables or reorder steps. Because roles are cluster-wide, \`pg_dump\` does not include them; dump them separately with \`pg_dumpall --globals-only\`. Load that file into a **new cluster**, such as a second container, where the roles do not exist yet. An error that the built-in superuser already exists is harmless.
 
-Logical dumps are portable across major versions and architectures, which makes them the standard tool for upgrades, copying a database to another machine, and per-tenant exports. Their limits: restoring a large database takes a long time (indexes are rebuilt), and a nightly dump can lose up to a day of changes.
+Run \`pg_dump\` as a superuser or a \`BYPASSRLS\` role. If row-level security applies to its role, the dump stops with an error.
+
+Logical dumps are portable across major versions and architectures, which makes them the standard tool for upgrades, copying a database to another machine, and exporting selected tables or schemas. (\`pg_dump\` has no row filter, so with shared tables export one tenant with \`COPY (SELECT ... WHERE tenant_id = ...) TO ...\`.) Their limits: restoring a large database takes a long time (indexes are rebuilt), and a nightly dump can lose up to a day of changes.
 
 ## Physical backups and point-in-time recovery
 
@@ -4106,7 +4180,8 @@ A **physical backup** copies the cluster's data files. On its own it is a snapsh
 
 1. Configure WAL archiving: \`wal_level = replica\` (or higher), \`archive_mode = on\`, and an \`archive_command\` or \`archive_library\` that copies each completed WAL segment somewhere safe.
 2. Take a **base backup** with \`pg_basebackup\`.
-3. To recover, restore the base backup, point the server at the WAL archive, set a target such as \`recovery_target_time = '2026-12-16 14:02:00+00'\`, and start it. PostgreSQL replays WAL up to that moment.
+3. To recover, restore the base backup into an empty data directory. Set \`restore_command\` (how to fetch archived WAL) and a target such as \`recovery_target_time = '2026-12-16 14:02:00+00'\`, which must be later than the end of the base backup. Create an empty \`recovery.signal\` file in the data directory, then start the server.
+4. PostgreSQL replays WAL up to that moment and, by default, pauses read-only. Check the data, then run \`SELECT pg_wal_replay_resume();\` to finish recovery and accept writes.
 
 \`\`\`bash
 # Not executed in this course's checks: needs a running server with archiving configured
@@ -4138,7 +4213,7 @@ SELECT pgp_sym_decrypt(pgp_sym_encrypt('allergy: penicillin', 'dev-only-change-m
                        'dev-only-change-me') AS round_trip;
 \`\`\`
 
-Read the trade-off carefully. pgcrypto runs **inside the server**, so the key travels to the database with every call and can appear in logs (for example \`log_statement\` or \`pg_stat_statements\` query text) or to anyone who can see running queries. The documentation itself warns that data and passwords move between client and pgcrypto in clear text unless the connection is protected. Encrypting in the application, with keys held in a secret manager, keeps the key away from the database entirely; the database then stores opaque bytes it cannot search. Choose based on who you are defending against.
+Read the trade-off carefully. pgcrypto runs **inside the server**, so the key travels to the database with every call and can appear in the server log (for example with \`log_statement\`) or in \`pg_stat_activity\`, to anyone allowed to see running queries. The documentation itself warns that data and passwords move between client and pgcrypto in clear text unless the connection is protected. Encrypting in the application, with keys held in a secret manager, keeps the key away from the database entirely; the database then stores opaque bytes it cannot search. Choose based on who you are defending against.
 
 ## Secrets and transport
 
@@ -4174,7 +4249,7 @@ postgresql://app_user:change-me@db.internal.example:5432/app?sslmode=verify-full
                 category: "Base backup + WAL archive (PITR)",
               },
               {
-                text: "Copy one tenant's tables to a developer's laptop running a newer major version",
+                text: "Move a small database to a new server running a newer major version",
                 category: "pg_dump / pg_restore",
               },
               {
@@ -4237,7 +4312,7 @@ postgresql://app_user:change-me@db.internal.example:5432/app?sslmode=verify-full
           ],
           takeaways: [
             "pg_dump is consistent, portable and selective; roles need pg_dumpall --globals-only.",
-            "PITR needs a base backup plus archived WAL and recovers to any moment.",
+            "PITR needs a base backup, archived WAL, restore_command and a recovery.signal file, and recovers to any archived moment after the backup.",
             "Replicas give availability, not protection from mistakes; test restores on a schedule.",
             "Minimise and expire personal data; use sslmode=verify-full and keep secrets out of code.",
           ],
@@ -4332,18 +4407,18 @@ ALTER DEFAULT PRIVILEGES FOR ROLE app_owner IN SCHEMA app GRANT SELECT, INSERT, 
             items: [
               "Stop writes and note the time just before the mistake (14:02)",
               "Restore the most recent base backup taken before 14:02 to a new data directory",
-              "Configure recovery from the WAL archive with recovery_target_time = 14:02",
+              "Set restore_command and recovery_target_time = 14:02, and create recovery.signal",
               "Start the server and let it replay WAL up to the target",
-              "Verify the appointments data, then repoint the application or copy rows back",
+              "Verify the appointments data, resume to end recovery, then repoint the application",
             ],
-            explain: "PITR restores a base backup and replays archived WAL to a chosen moment; verify before switching traffic.",
+            explain: "PITR restores a base backup and replays archived WAL to a chosen moment. The server pauses there read-only by default: verify, run pg_wal_replay_resume(), then switch traffic.",
           },
           {
             type: "single",
             prompt: "Why might application-side encryption be preferable to pgcrypto for a column of medical notes?",
             options: [
               "pgcrypto is unable to encrypt text values longer than 255 characters",
-              "With pgcrypto the key reaches the server and can surface in logs or query stats",
+              "With pgcrypto the key reaches the server and can surface in logs or pg_stat_activity",
               "Application-side encryption lets PostgreSQL index and search the plaintext",
               "pgcrypto stores the encryption key in the table next to the ciphertext",
             ],
@@ -4382,7 +4457,7 @@ Use a free local PostgreSQL (native package, Postgres.app or the official Docker
       "Row-level security is enabled and forced on every tenant table, with USING and WITH CHECK policies reading nullif(current_setting('app.tenant_id', true), '')",
       "Seed data covers at least three tenants and at least 50,000 appointments generated with generate_series, then ANALYZE is run",
       "At least four workload queries (including a window function and a LATERAL or recursive query) are indexed and justified with before-and-after EXPLAIN (ANALYZE, BUFFERS) output",
-      "A runbook documents and records an executed pg_dump and pg_restore into a fresh database, including roles via pg_dumpall --globals-only, plus a written PITR plan",
+      "A runbook documents and records an executed pg_dump and pg_restore into a fresh cluster (for example a second container), including roles via pg_dumpall --globals-only, plus a written PITR plan",
       "No real credentials are committed: connection strings come from environment variables and the repository includes only an example env file with placeholder values",
     ],
     milestones: [
@@ -4403,7 +4478,7 @@ Use a free local PostgreSQL (native package, Postgres.app or the official Docker
         description: "After seeding, write a migration that adds a new constrained column and an index to the large appointments table without long blocking.",
         checks: [
           "The migration sets lock_timeout before any ALTER TABLE",
-          "The index is built with CREATE INDEX CONCURRENTLY in a separate file",
+          "The index is built with CREATE INDEX CONCURRENTLY in a separate file, without a short lock_timeout",
           "A new CHECK or foreign key is added NOT VALID and then validated",
           "Re-running the migration suite on an empty database succeeds",
         ],
@@ -4417,6 +4492,7 @@ Use a free local PostgreSQL (native package, Postgres.app or the official Docker
           "With app.tenant_id set via set_config(..., true), only that tenant's rows are visible",
           "Inserting a row for another tenant fails with a row-level security error",
           "The application role cannot CREATE or DROP tables in the schema",
+          "Every view over a tenant table uses security_invoker = true and returns zero rows to the application role with no tenant set",
         ],
       },
       {
@@ -4426,7 +4502,7 @@ Use a free local PostgreSQL (native package, Postgres.app or the official Docker
         checks: [
           "Each query has saved EXPLAIN (ANALYZE, BUFFERS) output before and after indexing",
           "At least one partial or covering (INCLUDE) index is justified by a plan",
-          "pg_stat_user_indexes shows every new index has been used at least once",
+          "pg_stat_user_indexes shows every index added for a query has been used at least once",
           "Queries run as the application role, so plans include the RLS predicate",
         ],
       },
@@ -4435,7 +4511,7 @@ Use a free local PostgreSQL (native package, Postgres.app or the official Docker
         title: "Backup and restore runbook",
         description: "Back up the database, restore it elsewhere, and document recovery procedures.",
         checks: [
-          "pg_dump -Fc and pg_dumpall --globals-only outputs restore into a fresh local database",
+          "pg_dump -Fc (run as a superuser or BYPASSRLS role) and pg_dumpall --globals-only outputs restore into a fresh local cluster, for example a second container",
           "A sanity query comparing appointment counts per tenant matches between source and restore",
           "The runbook explains how PITR with a base backup and WAL archive would recover to a chosen time",
           "The runbook lists where personal data lives (tables, backups, logs) and its retention rule",
@@ -4465,7 +4541,7 @@ Use a free local PostgreSQL (native package, Postgres.app or the official Docker
       },
       {
         name: "Restore matches source",
-        steps: "Run the runbook: pg_dumpall --globals-only and pg_dump -Fc, create a fresh database, restore, and compare per-tenant appointment counts.",
+        steps: "Run the runbook: pg_dumpall --globals-only and pg_dump -Fc, start a fresh cluster, load the roles, create a database, restore, and compare per-tenant appointment counts.",
         expected: "Counts match exactly and the restored application role can log in with a newly set password.",
       },
     ],
@@ -4497,7 +4573,7 @@ Use a free local PostgreSQL (native package, Postgres.app or the official Docker
       {
         criterion: "Performance evidence",
         levels: {
-          excellent: "Each index is justified by before-and-after plans with buffers, usage is confirmed, and unused or redundant indexes are removed.",
+          excellent: "Each index is justified by before-and-after plans with buffers, usage is confirmed, and unused or redundant indexes that enforce no rule are removed.",
           proficient: "Indexes are justified with EXPLAIN output for most queries.",
           developing: "Indexes are added by guesswork without plan evidence.",
         },
@@ -4514,7 +4590,7 @@ Use a free local PostgreSQL (native package, Postgres.app or the official Docker
     estimatedMinutes: 720,
     stretch: [
       "Add a SKIP LOCKED reminder-notification queue with a reaper for stuck jobs",
-      "Partition appointments by month and drop an old partition as part of a retention job",
+      "Add an append-only, monthly-partitioned appointment_events (audit) table and drop an old partition as part of a retention job; keep appointments itself unpartitioned, because its no-overlap constraint cannot span partitions",
       "Configure WAL archiving locally and perform an actual point-in-time recovery",
       "Put PgBouncer in transaction mode in front of the database and prove the RLS pattern still isolates tenants",
     ],
@@ -4568,7 +4644,7 @@ ALTER TABLE visits ADD COLUMN source text;
 CREATE INDEX visits_source_idx ON visits (source);
 ALTER TABLE visits ADD CONSTRAINT source_known CHECK (source IN ('web', 'app', 'phone')) NOT VALID;`,
         answerLine: 3,
-        fix: "CREATE INDEX CONCURRENTLY visits_source_idx ON visits (source);",
+        fix: "CREATE INDEX CONCURRENTLY visits_source_idx ON visits (source);  -- in its own session, with lock_timeout = 0",
         explain: "A plain CREATE INDEX blocks inserts, updates and deletes for the whole build. CONCURRENTLY lets writes continue.",
       },
       {
@@ -4655,22 +4731,23 @@ ON CONFLICT (event_id) DO ____;`,
         explain: "Match the index type to the operators your queries use.",
       },
       {
-        type: "single",
-        prompt: "A table's size doubled after a large UPDATE and stays doubled after VACUUM. What is true?",
+        type: "scenario",
+        prompt: "What should the team do first?",
+        scenario: "The `orders` table keeps growing. `pg_stat_user_tables` shows 40 million dead tuples for it, although `last_autovacuum` was ten minutes ago. `pg_stat_activity` shows one session that updated a row yesterday and is still `idle in transaction`.",
         options: [
-          "The table is corrupted and must be restored from backup",
-          "VACUUM made the dead space reusable; the file itself does not usually shrink",
-          "Autovacuum failed, so the dead rows are still visible to queries",
-          "Only VACUUM FULL can make the dead rows invisible to queries",
+          "Lower autovacuum_vacuum_scale_factor on orders so vacuum starts sooner",
+          "End the idle session, then fix the code that left its transaction open",
+          "Run VACUUM FULL on orders during the day to give the space back",
+          "Run ANALYZE on orders so the planner stops counting the dead rows",
         ],
         answer: 1,
         feedback: [
-          "Bloat after mass updates is normal, not corruption.",
-          "Correct. Future writes reuse the space; shrinking needs a rewrite such as VACUUM FULL.",
-          "Dead rows are never visible to new snapshots; VACUUM is about space.",
-          "MVCC visibility rules already hide dead rows.",
+          "Vacuum already runs often. It cannot remove the rows while the old transaction is open.",
+          "Correct. The open transaction holds back cleanup. Once it ends, the next vacuum can reclaim the dead tuples.",
+          "It blocks all reads and writes during the rewrite and does not fix the cause.",
+          "ANALYZE refreshes planner statistics. It does not remove dead tuples.",
         ],
-        explain: "VACUUM recycles space within the file; rewrites return it to the operating system at the cost of an exclusive lock.",
+        explain: "Many dead tuples just after an autovacuum mean something is blocking cleanup. End the old transaction, and set idle_in_transaction_session_timeout so it cannot happen again.",
       },
       {
         type: "scenario",
@@ -4696,7 +4773,7 @@ ON CONFLICT (event_id) DO ____;`,
         prompt: "Order the statements a queue worker runs to claim a job without blocking other workers.",
         items: [
           "BEGIN;",
-          "SELECT id FROM jobs WHERE status = 'queued' ORDER BY run_after LIMIT 1 FOR UPDATE SKIP LOCKED;",
+          "SELECT id FROM jobs WHERE status = 'queued' AND run_after <= now() ORDER BY run_after LIMIT 1 FOR UPDATE SKIP LOCKED;",
           "UPDATE jobs SET status = 'running', attempts = attempts + 1 WHERE id = $claimed_id;",
           "COMMIT;",
         ],

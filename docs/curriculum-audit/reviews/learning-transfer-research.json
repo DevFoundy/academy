@@ -1,0 +1,237 @@
+{
+ "course": "learning-transfer-research",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 24,
+  "educationalClarity": 19,
+  "practicalExercises": 15,
+  "assessmentQuality": 14,
+  "curriculumStructure": 10,
+  "capstoneQuality": 10,
+  "accessibilityPresentation": 5
+ },
+ "total": 97,
+ "rationale": {
+  "technicalAccuracy": "The duration claim is gone and the Pan and Rickard attributions are now right; one Kraft boundary is still stated the old way.",
+  "educationalClarity": "Both conditions are now named in the pilot examples; one takeaway does not match its lesson body.",
+  "practicalExercises": "The predict exercise now models response congruency (run; output matches the accepted answer); nothing further found that matters.",
+  "assessmentQuality": "Earlier assessment flaws are fixed; one keyed option still lists only two of the four copied features.",
+  "curriculumStructure": "Coherent from definitions through mechanisms, design, measurement and evidence to a proposal; nothing that matters.",
+  "capstoneQuality": "Raised: the milestone check now matches the requirement and test case.",
+  "accessibilityPresentation": "Consistent headings and tables; nothing that matters."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 84,
+   "findings": {
+    "critical": 5,
+    "major": 5,
+    "minor": 4
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 90
+  },
+  {
+   "round": "check of the corrections",
+   "total": 97
+  }
+ ],
+ "contentHash": "d09a007fc9793aad",
+ "reviewedContentHash": "3c6088a76294fbb7",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "critical",
+   "where": "final:11",
+   "problem": "Cheung and Slavin (2016) abstract (eric.ed.gov/?id=EJ1106562) lists published articles, small-scale trials, experimenter-made measures and quasi-experiments; no duration effect. The review set required a minimum duration (12 weeks), so the study could not show that short studies inflate effects. The keyed answer is therefore partly false.",
+   "status": "fixed",
+   "change": "Keyed option reworded; key and feedback unchanged."
+  },
+  {
+   "round": 1,
+   "severity": "critical",
+   "where": "experimental-designs-for-transfer",
+   "problem": "Cheung and Slavin (2016) abstract (eric.ed.gov/?id=EJ1106562) lists published articles, small-scale trials, experimenter-made measures and quasi-experiments; no duration effect. The review set required a minimum duration (12 weeks), so the study could not show that short studies inflate effects.",
+   "status": "fixed",
+   "change": "Reworded evidence bullet."
+  },
+  {
+   "round": 1,
+   "severity": "critical",
+   "where": "threats-to-validity",
+   "problem": "Cheung and Slavin (2016) abstract (eric.ed.gov/?id=EJ1106562) lists published articles, small-scale trials, experimenter-made measures and quasi-experiments; no duration effect. The review set required a minimum duration (12 weeks), so the study could not show that short studies inflate effects.",
+   "status": "fixed",
+   "change": "'short durations' replaced with publication in journals."
+  },
+  {
+   "round": 1,
+   "severity": "critical",
+   "where": "threats-to-validity",
+   "problem": "Cheung and Slavin (2016) abstract (eric.ed.gov/?id=EJ1106562) lists published articles, small-scale trials, experimenter-made measures and quasi-experiments; no duration effect. The review set required a minimum duration (12 weeks), so the study could not show that short studies inflate effects.",
+   "status": "fixed",
+   "change": "Reworded evidence bullet."
+  },
+  {
+   "round": 1,
+   "severity": "critical",
+   "where": "replication-and-publication-bias",
+   "problem": "Cheung and Slavin (2016) abstract (eric.ed.gov/?id=EJ1106562) lists published articles, small-scale trials, experimenter-made measures and quasi-experiments; no duration effect. The review set required a minimum duration (12 weeks), so the study could not show that short studies inflate effects.",
+   "status": "fixed",
+   "change": "'short durations' replaced with publication in journals."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "retrieval-practice-and-transfer",
+   "problem": "Pan and Rickard's main moderator is response congruency (the same correct responses on practice and final test), not shared information. Their other two are elaborated retrieval practice (broad encoding or elaborative feedback) and high initial test performance; the third is omitted. Without any of them predicted transfer is weak to null, more so after publication-bias adjustment (paper; summary at notes.andymatuschak.org/zC1oBp6yE72b7YHzaJZmjXf).",
+   "status": "fixed",
+   "change": "Rewrote lesson bullets, summary, evidence bullet, takeaway, exercise prompt and explain, assessment multi (now three keys), and other mentions."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "writing-a-transfer-study-proposal",
+   "problem": "In the blocked order each pair is two problems of one type; interleaved pairs are two different types. The identical prompt therefore produces a different comparison task in each arm (the blocked arm compares same-structure cases, the course's own analogical-encoding manipulation). Order is not the only difference.",
+   "status": "fixed",
+   "change": "Prompt is now per problem."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "Far items must need the target principle, so they share deep structure with practice. The designing-transfer-measures lesson says isomorphs 'Keep the structure and the required method identical'. The test case is impossible to pass as written. Milestone write-measures-and-scoring-guide ('reused wording, numbers or structure' for near isomorphs too) and the threats lesson ('wording, numbers or structure') repeat the error.",
+   "status": "fixed",
+   "change": "Test case, milestone, threats bullet and key term now ban wording, numbers, cover story, surface layout."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "The same project requires the comparison version to differ 'only in the feature you are testing', and the rubric and test case 'The comparison isolates one feature' enforce one difference. Two added mechanisms give at least two differences unless one is shared, which is never said.",
+   "status": "fixed",
+   "change": "Milestone and requirement 2: test one mechanism, build the others into both."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "communicating-findings-honestly",
+   "problem": "Keyed 'Underclaims', but asserting a null effect from ten people claims more than the evidence supports, which fits the course's own key term 'Overclaiming = Stating findings more strongly or more broadly than the evidence supports.' A learner can defensibly choose Overclaims and is marked wrong.",
+   "status": "fixed",
+   "change": "Classify item and explain replaced."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "communicating-findings-honestly",
+   "problem": "The model calibrated summary drops both outcome results (near favoured comparison, far overlapped), against the lesson's own advice to separate near and far and report every planned outcome.",
+   "status": "fixed",
+   "change": "Added both descriptive results."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "transfer-synthesis:assessment:1",
+   "problem": "Tests recall of an arbitrary order (measures before design is a convention only); my expert blind order swapped them.",
+   "status": "fixed",
+   "change": "Explain says so."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "reading-a-transfer-study-critically",
+   "problem": "d = 0.35 lies between Cohen's small (0.2) and medium (0.5).",
+   "status": "fixed",
+   "change": "'between small and medium'."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "why-transfer-is-hard",
+   "problem": "Keyed structural, but timing is not part of percentage-change structure (it applies to any new versus reference amount); the explanation itself says so.",
+   "status": "fixed",
+   "change": "Keyed option text replaced."
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "final:11",
+   "problem": "The feedback for the option 'Large samples, standardised achievement tests and longer programme durations' still says longer durations go with smaller effects. The corrections removed this claim everywhere else because Cheung and Slavin (2016) report no duration effect (they required a minimum duration).",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "communicating-findings-honestly",
+   "problem": "Here the intervention is the 'comparison method', and elsewhere in the course the 'comparison' condition is the control. A reader cannot tell whether near scores favoured the new method or the control, so the model calibrated summary has no readable result. The same wording is in step 3.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "communicating-findings-honestly",
+   "problem": "The replacement item is answerable from tone ('nothing at all') without judging calibration.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "retrieval-practice-and-transfer:check:0",
+   "problem": "Pan and Rickard's moderator is response congruency (same responses), which the lesson now says. A question with changed numbers normally needs different responses, so this attribution keeps the old 'overlap' reading.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "communicating-findings-honestly",
+   "problem": "Kraft (2020) defines large as 0.20 SD or greater; 0.05 to less than 0.20 is medium.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "retrieval-practice-and-transfer:exercise",
+   "problem": "The code still labels response congruency as 'overlap', mixing the two ideas the lesson now separates.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The milestone description, requirement text and test case were updated to include cover stories and surface layout, but this check was not.",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "experimental-designs-for-transfer",
+   "problem": "Kraft's large band is 0.20 or more, and medium is 0.05 to under 0.20. The communicating lesson and the final assessment were corrected; this sentence was not, so the course states the boundary two ways.",
+   "status": "fixed",
+   "change": "Bands now 0.05 to under 0.20 medium, 0.20 or more large."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "threats-to-validity:check:1",
+   "problem": "The lesson, key term, project requirement and project check now all name wording, numbers, cover story and surface layout; this keyed option still names only the first two.",
+   "status": "fixed",
+   "change": "Option names wording, numbers, cover story and layout."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "meta-analyses-and-the-far-transfer-debate",
+   "problem": "The body names elaborated retrieval practice, response congruency and high success in practice. It gives no 'material type' moderator, and 'overlap' blurs response congruency, which the course now keeps separate.",
+   "status": "fixed",
+   "change": "Takeaway names response congruency, success during practice and type of material. Type of material stays because the lesson cites Brunmair and Richter on it."
+  }
+ ],
+ "couldNotVerify": [
+  "Kraft (2020) thresholds were not re-fetched; checked against own knowledge."
+ ]
+}

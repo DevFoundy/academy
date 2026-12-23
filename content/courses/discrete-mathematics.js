@@ -5,7 +5,7 @@ export default {
   title: "Discrete Mathematics",
   subtitle: "Logic, proof, counting, number theory and graphs for computing",
   summary: "Learn the mathematics underneath computer science: logic as a language for proof, sets and relations, induction and recurrences, formal asymptotics, counting, modular arithmetic with a toy RSA, and graph theory, each checked in Python.",
-  description: `Discrete mathematics studies objects you can count: truth values, integers, finite sets, sequences and networks. It is the mathematics of programs. Every loop invariant is an induction proof, every complexity bound is a statement with quantifiers, every hash function is modular arithmetic and every network is a graph.
+  description: `Discrete mathematics studies objects you can count: truth values, integers, finite sets, sequences and networks. It is the mathematics of programs. Every loop invariant is proved by induction, every complexity bound is a statement with quantifiers, many hash tables pick a slot with modular arithmetic and every network is a graph.
 
 You will learn to read and write proofs. The course starts with truth tables and concrete examples, then builds up to the arguments a first-year university course expects: proofs by induction, the Master theorem for divide-and-conquer recurrences, inclusion–exclusion, modular inverses and a working toy RSA, and Euler's formula for planar graphs.
 
@@ -59,6 +59,8 @@ Every lesson pairs the mathematics with Python. You use code to test conjectures
       "Sums of a few terms and the idea of a sequence",
       "The number sets ℕ = {0, 1, 2, …}, ℤ, ℚ and ℝ, and what a prime number is",
       "Writing Python functions with loops, lists, sets and dictionaries",
+      "Python 3.8 or later on your own computer with NumPy and SymPy (python -m pip install numpy sympy) to run the examples in Lessons 8, 10, 11, 13 and 16; the exercises and capstone need only the standard library",
+      "Optional: matrix multiplication, used only for one example in Lesson 16",
     ],
   },
   resources: [
@@ -143,6 +145,10 @@ Every lesson pairs the mathematics with Python. You use code to test conjectures
       definition: "f(n) = O(g(n)) if there are constants c > 0 and n₀ with f(n) ≤ c·g(n) for all n ≥ n₀.",
     },
     {
+      term: "Floor and ceiling",
+      definition: "⌊x⌋ is the largest integer that is at most x; ⌈x⌉ is the smallest integer that is at least x.",
+    },
+    {
       term: "Binomial coefficient",
       definition: "C(n, k), the number of k-element subsets of an n-element set, equal to n!/(k!(n − k)!).",
     },
@@ -215,12 +221,13 @@ Every lesson pairs the mathematics with Python. You use code to test conjectures
             type: "code",
             language: "python",
             title: "Count satisfying assignments",
-            prompt: `Write two functions that work for any Boolean function \`f\` of \`n\` arguments:
+            prompt: `Write three functions that work for any Boolean function \`f\` of \`n\` arguments:
 
 - \`count_true(f, n)\` returns how many of the 2ⁿ assignments make \`f\` true;
-- \`is_tautology(f, n)\` returns \`True\` exactly when \`f\` is true for every assignment.
+- \`is_tautology(f, n)\` returns \`True\` exactly when \`f\` is true for every assignment;
+- \`satisfying(f, n)\` returns the list of assignments (tuples) that make \`f\` true, in the order \`product\` gives them.
 
-Use \`itertools.product([True, False], repeat=n)\` to generate the assignments and call \`f(*row)\` on each. For example, \`count_true(lambda p, q: p and q, 2)\` is \`1\`.`,
+Use \`itertools.product([True, False], repeat=n)\` to generate the assignments and call \`f(*row)\` on each. For example, \`count_true(lambda p, q: p and q, 2)\` is \`1\` and \`satisfying(lambda p, q: p and q, 2)\` is \`[(True, True)]\`.`,
             starter: `from itertools import product
 
 def count_true(f, n):
@@ -229,6 +236,9 @@ def count_true(f, n):
 
 def is_tautology(f, n):
     return False
+
+def satisfying(f, n):
+    return []
 `,
             solution: `from itertools import product
 
@@ -237,6 +247,9 @@ def count_true(f, n):
 
 def is_tautology(f, n):
     return count_true(f, n) == 2 ** n
+
+def satisfying(f, n):
+    return [row for row in product([True, False], repeat=n) if f(*row)]
 `,
             tests: [
               {
@@ -263,10 +276,23 @@ def is_tautology(f, n):
                 name: "p or not (p and q) is a tautology",
                 check: "is_tautology(lambda p, q: p or not (p and q), 2) is True",
               },
+              {
+                name: "p == q holds in the first and last rows but is not a tautology",
+                check: "is_tautology(lambda p, q: p == q, 2) is False",
+              },
+              {
+                name: "satisfying lists the rows of (p or q) and not r",
+                check: "satisfying(lambda p, q, r: (p or q) and not r, 3) == [(True, True, False), (True, False, False), (False, True, False)]",
+              },
+              {
+                name: "a contradiction has no satisfying rows",
+                check: "satisfying(lambda p: p and not p, 1) == []",
+              },
             ],
             hints: [
               "sum(1 for row in ... if f(*row)) counts the rows where f is true.",
               "A formula with n variables is a tautology when it is true in all 2 ** n rows.",
+              "satisfying keeps the rows themselves instead of counting them.",
             ],
           },
           check: [
@@ -475,7 +501,7 @@ print(count_true(lambda p: p and not p, 1), "of", 2 ** 1, "rows: contradiction")
             title: "An equivalence checker",
             prompt: `Write \`counterexample(f, g, n)\`. It takes two Boolean functions of \`n\` arguments and returns the **first** assignment (a tuple, in the order produced by \`itertools.product([True, False], repeat=n)\`) where \`f\` and \`g\` disagree, or \`None\` if they agree on every assignment.
 
-Then write \`equivalent(f, g, n)\`, which returns \`True\` exactly when there is no counterexample. A helper \`imp(a, b)\` for the conditional is provided.`,
+Then write \`equivalent(f, g, n)\`, which returns \`True\` exactly when there is no counterexample, and \`differences(f, g, n)\`, which returns a list of **every** assignment where \`f\` and \`g\` disagree, in the same order. A helper \`imp(a, b)\` for the conditional is provided.`,
             starter: `from itertools import product
 
 def imp(a, b):
@@ -486,6 +512,9 @@ def counterexample(f, g, n):
 
 def equivalent(f, g, n):
     return True
+
+def differences(f, g, n):
+    return []
 `,
             solution: `from itertools import product
 
@@ -500,6 +529,9 @@ def counterexample(f, g, n):
 
 def equivalent(f, g, n):
     return counterexample(f, g, n) is None
+
+def differences(f, g, n):
+    return [row for row in product([True, False], repeat=n) if f(*row) != g(*row)]
 `,
             tests: [
               {
@@ -522,10 +554,19 @@ def equivalent(f, g, n):
                 name: "conditional is not associative",
                 check: "counterexample(lambda p, q, r: imp(imp(p, q), r), lambda p, q, r: imp(p, imp(q, r)), 3) == (False, True, False)",
               },
+              {
+                name: "the converse differs in exactly two rows",
+                check: "differences(lambda p, q: imp(p, q), lambda p, q: imp(q, p), 2) == [(True, False), (False, True)]",
+              },
+              {
+                name: "equivalent formulas have no differences",
+                check: "differences(lambda p, q: imp(p, q), lambda p, q: (not p) or q, 2) == []",
+              },
             ],
             hints: [
               "Loop over product([True, False], repeat=n) and return the first row where f(*row) != g(*row).",
               "equivalent can simply call counterexample and test whether the result is None.",
+              "differences uses the same comparison but collects every row instead of returning at the first.",
             ],
           },
           check: [
@@ -592,6 +633,8 @@ The only way to break a promise "if p then q" is to have p happen and q fail. Wh
 English has many phrasings of p → q: "q if p", "p only if q", "p is sufficient for q", "q is necessary for p". Note that "p only if q" is p → q, not q → p.
 
 The **biconditional** p ↔ q ("p if and only if q") is true exactly when p and q have the same truth value. It is the same as (p → q) ∧ (q → p).
+
+The connectives → and ↔ bind more loosely than ¬, ∧ and ∨, so p ∧ q → r means (p ∧ q) → r.
 
 ## Logical equivalence
 
@@ -746,7 +789,7 @@ c = all(any((x + y) % 5 == 0 for y in D) for x in D)
 print(a, b, c)`,
             prompt: "The domain is D = {0, 1, 2, 3, 4}. Predict the exact output.",
             accept: ["False True True"],
-            explain: "a is ∀x ∃y (y > x): false, because x = 4 has no larger y in D. b is ∃y ∀x (y ≥ x): true with witness y = 4. c is ∀x ∃y (x + y ≡ 0 mod 5): true, because y = (5 − x) mod 5 is in D for every x.",
+            explain: "a is ∀x ∃y (y > x): false, because x = 4 has no larger y in D. b is ∃y ∀x (y ≥ x): true with witness y = 4. c is ∀x ∃y (x + y is divisible by 5): true, because y = (5 − x) % 5 is in D for every x.",
           },
           check: [
             {
@@ -1048,7 +1091,7 @@ To show ∀x P(x) is false, exhibit one x with P(x) false (Lesson 3). The claim 
 
 **Claim.** For all integers n, if 3n + 2 is odd then n is odd.
 
-1. *Choose a strategy.* A direct proof would start from 3n + 2 = 2k + 1, which gives 3n = 2k − 1 and no easy way to show n is odd. The contrapositive is "if n is even then 3n + 2 is even". It starts from a usable form, so use it.
+1. *Choose a strategy.* A direct proof would start from 3n + 2 = 2k + 1, which gives 3n = 2k − 1; finishing from there needs a trick (n = 3n − 2n = 2(k − n) − 1). The contrapositive is "if n is even then 3n + 2 is even". It starts from a usable form, so use it.
 2. *Assume the negated conclusion.* Let n be even: n = 2k for some integer k.
 3. *Compute.* 3n + 2 = 6k + 2 = 2(3k + 1).
 4. *Repack.* 3k + 1 is an integer, so 3n + 2 is even.
@@ -1249,7 +1292,7 @@ One approach: start with \`[frozenset()]\`, and for each item extend the list wi
               },
               {
                 name: "no subset is repeated",
-                check: "len(set(power_set(list(range(5))))) == 32",
+                check: "len(power_set(list(range(5)))) == 32 and len(set(power_set(list(range(5))))) == 32",
               },
               {
                 name: "the empty list has one subset",
@@ -1460,6 +1503,14 @@ Check injectivity (no output repeats) and surjectivity (every element of \`B\` i
                 check: "inverse(lambda x: x, [1, 2], [1, 2, 3]) is None",
               },
               {
+                name: "a map that hits all of B but repeats an output has no inverse",
+                check: "inverse(lambda x: x % 2, [0, 1, 2], [0, 1]) is None",
+              },
+              {
+                name: "equal sizes are not enough when an output lies outside B",
+                check: "inverse(lambda x: x + 1, [1, 2], [1, 2]) is None",
+              },
+              {
                 name: "inverse undoes f",
                 check: "all(inverse(lambda x: (7 * x) % 12, list(range(12)), list(range(12)))[(7 * a) % 12] == a for a in range(12))",
               },
@@ -1515,7 +1566,7 @@ Check injectivity (no output repeats) and surjectivity (every element of \`B\` i
           ],
           body: `**Builds on:** Lesson 4 (direct proof, counterexamples), Lesson 5 (sets, Cartesian products, cardinality).
 
-A Python function can print, crash or return different values on different calls. A mathematical function is stricter, which makes its properties provable. They matter in computing: an injective hash has no collisions, and only a bijective encoding can be decoded.
+A Python function can print, crash or return different values on different calls. A mathematical function is stricter, which makes its properties provable. They matter in computing: an injective hash has no collisions, and an encoding can be decoded without ambiguity exactly when it is injective, because it is then a bijection onto the set of valid codes.
 
 ## Definition
 
@@ -1590,7 +1641,7 @@ The map x ↦ 3x + 2 on the remainders 0 to 9 is a bijection, but x ↦ 2x is no
 - **Mixing up the codomain and the image.** Surjectivity compares the image with the stated codomain; change the codomain and the answer can change.
 - **Proving injectivity with examples.** Checking that f(1) ≠ f(2) shows nothing about all pairs.
 - **Proving the converse for injectivity.** a₁ = a₂ → f(a₁) = f(a₂) is true for every function. You need f(a₁) = f(a₂) → a₁ = a₂.
-- **Inverting a non-bijection.** x ↦ x² on ℝ has no inverse; √ is an inverse only after restricting to x ≥ 0.
+- **Inverting a non-bijection.** x ↦ x² on ℝ has no inverse; √ is its inverse only after restricting both the domain and the codomain to the non-negative reals.
 - **Composing in the wrong order.** g ∘ f applies f first.
 
 ## Practice problems
@@ -1669,6 +1720,10 @@ def covers(R, A):
               {
                 name: "strict < is not a partial order",
                 check: "not is_partial_order({(a, b) for a in range(3) for b in range(3) if a < b}, range(3))",
+              },
+              {
+                name: "a relation that is not transitive is not a partial order",
+                check: "not is_partial_order({(1, 1), (2, 2), (3, 3), (1, 2), (2, 3)}, [1, 2, 3])",
               },
               {
                 name: "Hasse diagram of divisors of 18 has 7 edges",
@@ -2092,7 +2147,7 @@ Step 5 is where the condition k ≥ 5 is used. The base case had to start at 5: 
 
 ## In code
 
-Checking many cases does not replace the proof, but it catches a wrong formula before you waste time proving it. Exact arithmetic with \`Fraction\` avoids rounding doubts, and SymPy can confirm a closed form symbolically.
+Checking many cases does not replace the proof, but it catches a wrong formula before you waste time proving it. Exact arithmetic with \`Fraction\` avoids rounding doubts, and SymPy can confirm a closed form symbolically. SymPy is a separate package: install it with \`python -m pip install sympy\` and run this example on your own computer, because the in-app Python runner does not load it.
 
 \`\`\`python
 from fractions import Fraction
@@ -2203,6 +2258,10 @@ Mirror the strong-induction proof: find the smallest divisor \`d\` of \`n\` with
                 name: "factors are in non-decreasing order",
                 check: "all(factorise(n) == sorted(factorise(n)) for n in range(2, 301))",
               },
+              {
+                name: "289 = 17·17",
+                check: "factorise(289) == [17, 17]",
+              },
             ],
             hints: [
               "Count d upwards from 2 until n % d == 0.",
@@ -2244,9 +2303,9 @@ Ordinary induction lets the step from k to k + 1 use only P(k). Many facts need 
 Let P(n) be a predicate on integers n ≥ b. If
 
 1. P(b) is true (sometimes several base cases P(b), …, P(b + j)), and
-2. for every k ≥ b, [P(b) ∧ P(b + 1) ∧ … ∧ P(k)] → P(k + 1),
+2. for every k from the last base case on, [P(b) ∧ P(b + 1) ∧ … ∧ P(k)] → P(k + 1),
 
-then P(n) holds for all n ≥ b. The justification is the same least-counterexample argument as in Lesson 8: if m were the least counterexample, P held for every value from b to m − 1, so the step gives P(m).
+then P(n) holds for all n ≥ b. The justification is the same least-counterexample argument as in Lesson 8: if m were the least counterexample, m would lie beyond the base cases and P would hold for every value from b to m − 1, so the step would give P(m).
 
 Strong induction is no more powerful than ordinary induction (apply ordinary induction to "P(b), …, P(n) all hold"), just more convenient.
 
@@ -2272,7 +2331,7 @@ giving 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, … Because each term needs the *two
 
 Two base cases are needed because the step at k + 1 = 2 reaches back to both F₁ and F₀.
 
-Sets can be defined recursively too. The **well-formed bracket strings** are: the empty string; (s) whenever s is well formed; st whenever s and t are well formed. Claims about such sets are proved by **structural induction**: prove the claim for the base element, then show each rule preserves it. For example, each rule preserves "equal numbers of ( and )", so every well-formed string is balanced.
+Sets can be defined recursively too. The **well-formed bracket strings** are: the empty string; (s) whenever s is well formed; st whenever s and t are well formed. Claims about such sets are proved by **structural induction**: prove the claim for the base element, then show each rule preserves it. For example, each rule preserves "equal numbers of ( and )", so every well-formed string has as many ( as ). The converse fails: )( has equal numbers but is not well formed.
 
 A recursive Python function mirrors a recursive definition exactly. The naive Fibonacci function recomputes the same values exponentially often; [Algorithms and Data Structures](#/course/algorithms-data-structures) shows how memoisation fixes that. Here the focus is on proving facts about the values.
 
@@ -2374,15 +2433,19 @@ The third line lists every amount below 12 that cannot be made: 11 is the larges
             prompt: `The sequence aₙ = 2aₙ₋₁ + 3aₙ₋₂ has a₀ = 2 and a₁ = 2.
 
 1. Write \`iterate(n)\` that computes aₙ from the recurrence with a loop.
-2. Solve the recurrence by hand with the characteristic equation, then write \`closed(n)\` that returns aₙ from your closed form using only integer arithmetic.
+2. Solve the recurrence by hand with the characteristic equation, then write \`closed(n)\` that returns aₙ from your closed form using only integer arithmetic. It must not call \`iterate\`.
+3. Write \`terms()\` that returns your closed form as a dictionary mapping each characteristic root to its constant. For the lesson's example 2·3ⁿ − 2ⁿ it would return \`{3: 2, 2: -1}\`.
 
-The tests compare your two functions for n up to 40.`,
+The tests compare \`closed\` with \`iterate\` for n up to 40 and check your roots and constants.`,
             starter: `def iterate(n):
     a, b = 2, 2
     return a
 
 def closed(n):
     return 0
+
+def terms():
+    return {}
 `,
             solution: `def iterate(n):
     a, b = 2, 2
@@ -2393,6 +2456,9 @@ def closed(n):
 def closed(n):
     # r^2 = 2r + 3 has roots 3 and -1; A + B = 2 and 3A - B = 2 give A = B = 1
     return 3 ** n + (-1) ** n
+
+def terms():
+    return {3: 1, -1: 1}
 `,
             tests: [
               {
@@ -2410,6 +2476,14 @@ def closed(n):
               {
                 name: "closed form matches the recurrence up to n = 40",
                 check: "all(closed(n) == iterate(n) for n in range(41))",
+              },
+              {
+                name: "closed does not call iterate",
+                check: "'iterate' not in closed.__code__.co_names",
+              },
+              {
+                name: "the roots and constants are right",
+                check: "terms() == {3: 1, -1: 1}",
               },
             ],
             hints: [
@@ -2451,7 +2525,9 @@ A recursive algorithm's running time satisfies a recurrence: the cost for size n
 
 Substitute the recurrence into itself until a pattern appears, then prove the pattern by induction.
 
-The **Towers of Hanoi** moves n discs between pegs. Moving n discs means moving n − 1 discs aside, moving the largest disc, and moving n − 1 discs back on top, so the number of moves satisfies H(1) = 1 and H(n) = 2H(n − 1) + 1. Unrolling:
+The **Towers of Hanoi** moves n discs of different sizes from one peg to another. There are three pegs. You move one disc at a time, always the top disc of a peg, and never put a larger disc on a smaller one. Moving n discs means moving n − 1 discs aside, moving the largest disc, and moving n − 1 discs back on top, which takes 2H(n − 1) + 1 moves if H(n) is the least number of moves for n discs.
+
+No method does better. Before the largest disc first moves, the other n − 1 discs must all be on one other peg, which takes at least H(n − 1) moves. After its last move they must go from one peg back on top of it, which takes at least H(n − 1) more. The largest disc itself moves at least once. So H(1) = 1 and H(n) = 2H(n − 1) + 1 exactly. Unrolling:
 
 \`\`\`text
 H(n) = 2H(n − 1) + 1
@@ -2634,9 +2710,9 @@ The pair (c, n₀) is a **witness**. Note the quantifier order from Lesson 3: c 
 
 **Proving an upper bound.** Claim: 3n² + 5n + 2 = O(n²). For n ≥ 1 we have n ≤ n² and 1 ≤ n², so 3n² + 5n + 2 ≤ 3n² + 5n² + 2n² = 10n². Witness: c = 10, n₀ = 1. Larger c or n₀ also work.
 
-**Disproving a bound.** n² is not O(n). Suppose c and n₀ worked, so n² ≤ cn for all n ≥ n₀. Dividing by n gives n ≤ c, which fails for n = max(n₀, ⌈c⌉ + 1). Contradiction.
+**Disproving a bound.** n² is not O(n). Suppose c and n₀ worked, so n² ≤ cn for all n ≥ n₀. Dividing by n gives n ≤ c, which fails for n = max(n₀, ⌈c⌉ + 1). Contradiction. Here ⌈x⌉ (**ceiling**) is the smallest integer ≥ x, and ⌊x⌋ (**floor**) is the largest integer ≤ x.
 
-**Useful facts.** Logarithm bases do not matter: \`log_a n\` = log₂ n / log₂ a, a constant multiple, so every log is Θ(log₂ n). Every polynomial is dominated by an exponential: Lesson 8 proved n² < 2ⁿ for n ≥ 5, so n² = O(2ⁿ) with witness c = 1, n₀ = 5.
+**Useful facts.** Logarithm bases do not matter: \`log_a n\` = log₂ n / log₂ a, a constant multiple, so every log is Θ(log₂ n). Every polynomial is dominated by every exponential with base above 1; we state this without proof. Lesson 8 proved one case: n² < 2ⁿ for n ≥ 5, so n² = O(2ⁿ) with witness c = 1, n₀ = 5.
 
 ## The Master theorem
 
@@ -2653,6 +2729,8 @@ T(n) = a·T(n/b) + Θ(nᵈ),   with constants a ≥ 1, b > 1, d ≥ 0.
 | 1 | d > \`log_b a\` (q < 1) | T(n) = Θ(nᵈ) |
 | 2 | d = \`log_b a\` (q = 1) | T(n) = Θ(nᵈ log n) |
 | 3 | d < \`log_b a\` (q > 1) | T(n) = Θ(\`n^(log_b a)\`) |
+
+Case numbers differ between books. In the Wikipedia article linked from this course, cases 1 and 3 are swapped, so quote the condition as well as the number.
 
 **Proof for n = bᵏ.** Suppose the extra work f(n) satisfies c₁nᵈ ≤ f(n) ≤ c₂nᵈ and T(1) is a positive constant. Unroll the recurrence as a tree. Level j has aʲ subproblems of size n/bʲ, so its work lies between c₁ and c₂ times
 
@@ -2686,7 +2764,7 @@ Solve T(n) = 4T(n/2) + n.
 
 ## In code
 
-Computing T exactly on powers of 2 and dividing by the predicted growth shows the ratio settling to a constant. NumPy's least-squares line through (log₂ n, log₂ T(n)) estimates the exponent of a polynomial growth rate.
+Computing T exactly on powers of 2 and dividing by the predicted growth shows the ratio settling to a constant. NumPy's least-squares line through (log₂ n, log₂ T(n)) estimates the exponent of a polynomial growth rate. NumPy is a separate package too (\`python -m pip install numpy\`), so run this example on your own computer.
 
 \`\`\`python
 import math
@@ -2915,6 +2993,10 @@ def arrangements(word):
                 name: "matches brute force on short words",
                 check: "all(arrangements(w) == len(set(__import__('itertools').permutations(w))) for w in ['BANANA', 'LETTER', 'AABBC', 'X'])",
               },
+              {
+                name: "exact on a 27-letter word",
+                check: "arrangements('ABCDEFGHIJKLMNOPQRSTUVWXYZA') == __import__('math').factorial(27) // 2",
+              },
             ],
             hints: [
               "collections.Counter(word) gives the number of times each letter appears.",
@@ -3117,6 +3199,10 @@ def derangements(n):
                 name: "close to n!/e for n = 12",
                 check: "derangements(12) == round(__import__('math').factorial(12) / __import__('math').e)",
               },
+              {
+                name: "exact for n = 25, where floating point is not",
+                check: "derangements(25) == 5706255282633466762357224",
+              },
             ],
             hints: [
               "Term j counts permutations fixing a chosen set of j points: C(n, j) choices of the set, (n − j)! ways to arrange the rest.",
@@ -3297,15 +3383,27 @@ True
             title: "Extended Euclidean algorithm",
             prompt: `Write \`egcd(a, b)\` for non-negative integers, not both zero. It returns a tuple \`(g, x, y)\` where \`g = gcd(a, b)\` and \`a*x + b*y == g\`.
 
-Use the recursion from the lesson: if \`b == 0\` return \`(a, 1, 0)\`; otherwise call \`egcd(b, a % b)\` and convert its coefficients.`,
+Use the recursion from the lesson: if \`b == 0\` return \`(a, 1, 0)\`; otherwise call \`egcd(b, a % b)\` and convert its coefficients.
+
+Then write \`solve(a, b, c)\` for the same kind of \`a\` and \`b\` and any integer \`c\`. It returns a pair of integers \`(x, y)\` with \`a*x + b*y == c\`, or \`None\` when no such pair exists. Any valid pair is accepted.`,
             starter: `def egcd(a, b):
     return (1, 0, 0)
+
+def solve(a, b, c):
+    return None
 `,
             solution: `def egcd(a, b):
     if b == 0:
         return (a, 1, 0)
     g, x, y = egcd(b, a % b)
     return (g, y, x - (a // b) * y)
+
+def solve(a, b, c):
+    g, x, y = egcd(a, b)
+    if c % g != 0:
+        return None
+    k = c // g
+    return (x * k, y * k)
 `,
             tests: [
               {
@@ -3324,10 +3422,19 @@ Use the recursion from the lesson: if \`b == 0\` return \`(a, 1, 0)\`; otherwise
                 name: "agrees with math.gcd on many pairs",
                 check: "all(egcd(a, b)[0] == __import__('math').gcd(a, b) and a * egcd(a, b)[1] + b * egcd(a, b)[2] == egcd(a, b)[0] for a in range(0, 60) for b in range(1, 60))",
               },
+              {
+                name: "252x + 198y = c is solved when 18 divides c",
+                check: "all((lambda x, y: isinstance(x, int) and isinstance(y, int) and 252 * x + 198 * y == c)(*solve(252, 198, c)) for c in (18, 54, 0, -36))",
+              },
+              {
+                name: "252x + 198y = 20 has no solution",
+                check: "solve(252, 198, 20) is None",
+              },
             ],
             hints: [
               "If egcd(b, a % b) returns (g, x, y), then b*x + (a % b)*y == g.",
               "Substitute a % b = a - (a // b) * b and collect the coefficients of a and b.",
+              "gcd(a, b) divides every a*x + b*y, so it must divide c. If it does, multiply the Bézout coefficients by c // g.",
             ],
           },
           check: [
@@ -3489,7 +3596,7 @@ The conversion step works because if bx′ + (a mod b)y′ = g and a mod b = a �
           id: "modular-arithmetic-and-rsa",
           title: "Modular arithmetic and a toy RSA",
           objectives: [
-            "Compute with congruences, powers and inverses modulo n",
+            "Compute with congruences, powers and inverses modulo n, and count the multiplications in repeated squaring",
             "Prove Fermat's little theorem",
             "Generate a toy RSA key pair and prove that decryption recovers every message",
           ],
@@ -3592,9 +3699,9 @@ def decrypt(c, n, d):
             "a has an inverse modulo n exactly when gcd(a, n) = 1; extended Euclid finds it.",
             "RSA decrypts correctly because of Fermat's little theorem modulo p and q and Euclid's lemma.",
           ],
-          body: `**Builds on:** Lesson 7 (congruence a ≡ b (mod n) as an equivalence relation), Lesson 14 (division algorithm, gcd, extended Euclid, Euclid's lemma), Lesson 6 (bijections), Lesson 12 (product rule).
+          body: `**Builds on:** Lesson 7 (congruence a ≡ b (mod n) as an equivalence relation), Lesson 11 (Θ with witnesses, floor), Lesson 14 (division algorithm, gcd, extended Euclid, Euclid's lemma), Lesson 6 (bijections), Lesson 12 (product rule).
 
-Modular arithmetic is arithmetic on remainders, the basis of hash tables, checksums and public-key cryptography. This lesson proves Fermat's little theorem and uses it to build and prove a deliberately tiny RSA.
+Modular arithmetic is arithmetic on remainders. Many hash tables, checksums and public-key cryptosystems use it. This lesson proves Fermat's little theorem and uses it to build and prove a deliberately tiny RSA.
 
 ## Arithmetic modulo n
 
@@ -3604,9 +3711,28 @@ Fix n ≥ 2. Lesson 7 showed that congruence modulo n is an equivalence relation
 
 **Proof.** Write a′ = a + jn and b′ = b + kn. Then a′ + b′ = (a + b) + (j + k)n, and a′b′ = ab + (ak + bj + jkn)n. ∎
 
-So you may reduce modulo n at any point in a calculation. To compute 3¹⁰⁰ mod 7, reduce powers as you go: 3³ = 27 ≡ 6 ≡ −1, so 3⁶ ≡ 1 and 3¹⁰⁰ = (3⁶)¹⁶ · 3⁴ ≡ 3⁴ = 81 ≡ 4 (mod 7). Computers use **repeated squaring**, which needs only O(log₂ e) multiplications for an exponent e; Python's \`pow(a, e, n)\` does this.
+So you may reduce modulo n at any point in a calculation. To compute 3¹⁰⁰ mod 7, reduce powers as you go: 3³ = 27 ≡ 6 ≡ −1, so 3⁶ ≡ 1 and 3¹⁰⁰ = (3⁶)¹⁶ · 3⁴ ≡ 3⁴ = 81 ≡ 4 (mod 7).
 
 Division is different: 2 · 3 ≡ 2 · 8 (mod 10) but 3 ≢ 8. You may cancel a only if it has an inverse.
+
+## Repeated squaring
+
+Computing xᵉ by multiplying by x again and again takes about e multiplications. **Repeated squaring** halves the exponent instead. For e ≥ 1 let h = ⌊e/2⌋. If e is even, then e = 2h and xᵉ = (xʰ)². If e is odd, then e = 2h + 1 and xᵉ = x · (xʰ)². Start from x⁰ = 1 and reduce modulo n after every multiplication. For 3¹³ mod 7 the exponents halve as 13, 6, 3, 1, 0. Working back up:
+
+\`\`\`text
+3¹  = 3 · (3⁰)² = 3 · 1² = 3
+3³  = 3 · (3¹)² = 3 · 3² = 27 ≡ 6   (mod 7)
+3⁶  =     (3³)² ≡ 6²     = 36 ≡ 1   (mod 7)
+3¹³ = 3 · (3⁶)² ≡ 3 · 1² = 3        (mod 7)
+\`\`\`
+
+Let M(e) be the number of multiplications. Then M(0) = 0, and for e ≥ 1, M(e) = M(⌊e/2⌋) + 1 if e is even and M(⌊e/2⌋) + 2 if e is odd.
+
+**Claim.** If e ≥ 1 has L binary digits, then L ≤ M(e) ≤ 2L, so M(e) = Θ(log₂ e).
+
+**Proof.** Replacing e by ⌊e/2⌋ removes its last binary digit, so exactly L halvings reach 0, where M(0) = 0. Each halving adds 1 or 2, which gives L ≤ M(e) ≤ 2L. Having L digits means \`2^(L − 1)\` ≤ e < \`2^L\`, so L − 1 ≤ log₂ e < L. Hence log₂ e < L ≤ M(e) ≤ 2L ≤ 2 log₂ e + 2. For e ≥ 2 we have log₂ e ≥ 1, so M(e) ≤ 4 log₂ e. The witnesses are 1 and 4 with n₀ = 2. ∎
+
+For e = 13 = 1101 in binary, M(13) = 2 + 1 + 2 + 2 = 7, between 4 and 8. This argument handles the floor directly, which Lesson 11's proof of the Master theorem does not. Python's \`pow(a, e, n)\` is built on the same idea.
 
 ## Modular inverses
 
@@ -3770,7 +3896,7 @@ True
               "Correct: ⌈10000/4096⌉ = ⌈2.44…⌉ = 3. If every bucket held at most 2, there would be at most 8,192 keys.",
               "2 is guaranteed, but 3 is guaranteed as well, and the question asks for the largest.",
             ],
-            explain: "Generalised pigeonhole: some bucket holds at least ⌈N/k⌉ = ⌈10000/4096⌉ = 3 keys, and an even spread shows 4 cannot be guaranteed.",
+            explain: "Generalised pigeonhole: with N keys in b buckets, some bucket holds at least ⌈N/b⌉ = ⌈10000/4096⌉ = 3 keys, and an even spread shows 4 cannot be guaranteed.",
           },
           {
             type: "fill",
@@ -3830,7 +3956,7 @@ True
           objectives: [
             "Use the vocabulary of graphs: vertices, edges, degree, walk, path, cycle, component",
             "Prove the handshake lemma by double counting and apply its corollary",
-            "Decide whether a degree sequence can occur",
+            "Rule out impossible degree sequences with the handshake lemma and adjacency arguments",
           ],
           keyTerms: [
             {
@@ -3944,7 +4070,9 @@ Model people as vertices and handshakes as edges. The degree sum would be 7 · 3
 
 ## In code
 
-An adjacency list (a dict of sets) is the natural Python representation. With only 4 vertices there are 2⁶ = 64 graphs, so the handshake lemma can be checked on all of them. The **adjacency matrix** A has aᵢⱼ = 1 when ij is an edge; NumPy makes a useful fact visible: entry (i, j) of A² counts walks of length 2 from i to j, so its diagonal holds the degrees, and the trace of A³ is 6 times the number of triangles.
+An adjacency list (a dict of sets) is the natural Python representation. With only 4 vertices there are 2⁶ = 64 graphs, so the handshake lemma can be checked on all of them. The **adjacency matrix** A has aᵢⱼ = 1 when ij is an edge; NumPy makes a useful fact visible (skip it if you have not met matrix multiplication). By the definition of the matrix product, entry (i, j) of A² is the sum of aᵢₖaₖⱼ over all k. Each term is 1 exactly when i, k, j is a walk, so the entry counts walks of length 2 from i to j. A walk i, k, i exists for each neighbour k of i, so the diagonal holds the degrees.
+
+In the same way, entry (i, i) of A³ counts closed walks of length 3 from i. With no loops, such a walk visits three different vertices, so it goes round a triangle. Each triangle gives 6 of them (3 starts, 2 directions), so the trace of A³, the sum of its diagonal, is 6 times the number of triangles.
 
 \`\`\`python
 from itertools import combinations
@@ -4092,6 +4220,10 @@ def euler_kind(n, edges):
                 name: "disconnected graph detected",
                 check: "not connected(4, [(0, 1), (2, 3)])",
               },
+              {
+                name: "edge order and direction do not matter",
+                check: "connected(4, [(2, 3), (1, 2), (1, 0)])",
+              },
             ],
             hints: [
               "Build an adjacency list and run a depth-first search from vertex 0 with a stack.",
@@ -4216,7 +4348,7 @@ Königsberg has four odd vertices, so no Euler trail exists (it is a multigraph,
 
 - **Forgetting connectivity.** Two disjoint triangles have all degrees even but no Euler circuit.
 - **Assuming n − 1 edges makes a tree.** It must also be connected (or acyclic): a triangle plus an isolated vertex has 4 vertices and 3 edges.
-- **Confusing Euler with Hamilton.** A Hamiltonian path visits every *vertex* once, a much harder problem with no degree test.
+- **Confusing Euler with Hamilton.** A Hamiltonian path visits every *vertex* once, a much harder problem: it is NP-complete, and no simple degree condition is known that is both necessary and sufficient.
 
 ## Practice problems
 
@@ -4328,7 +4460,7 @@ Königsberg has four odd vertices, so no Euler trail exists (it is a multigraph,
           takeaways: [
             "Bipartite ⇔ no odd cycle; colouring by parity of distance from a root proves it and BFS computes it.",
             "Greedy colouring uses at most Δ + 1 colours; a clique gives a lower bound.",
-            "V − E + F = 2 for connected planar graphs, so simple planar graphs have E ≤ 3V − 6; K₅ and K₃,₃ are not planar.",
+            "V − E + F = 2 for connected planar graphs, so simple planar graphs with V ≥ 3 have E ≤ 3V − 6; K₅ and K₃,₃ are not planar.",
           ],
           body: `**Builds on:** Lesson 16 (walks, cycles, degrees, the handshake lemma), Lesson 17 (trees have n − 1 edges, spanning trees), Lesson 9 (strong induction), Lesson 8 (induction).
 
@@ -4360,15 +4492,19 @@ A graph is **planar** if it can be drawn with no edges crossing. A planar drawin
 
 **Theorem (Euler's formula).** For a connected planar graph drawn with V vertices, E edges and F faces, V − E + F = 2.
 
-**Proof.** Induction on E for a fixed V. Base case: the smallest connected graph on V vertices is a tree, with E = V − 1 (Lesson 17) and one face, so V − (V − 1) + 1 = 2. Step: if a connected graph is not a tree, it has a cycle. Remove one edge e of that cycle. The graph stays connected, and the two faces on either side of e merge into one, because the cycle separates the plane into an inside and an outside. So E and F each drop by 1, V − E + F is unchanged, and by the IH it equals 2. ∎
+**Proof.** Induction on E for a fixed V. Base case: the smallest connected graph on V vertices is a tree, with E = V − 1 (Lesson 17) and one face (no cycle, so nothing is enclosed), so V − (V − 1) + 1 = 2. Step: if a connected graph is not a tree, it has a cycle. Remove one edge e of that cycle. The graph stays connected, and the two faces on either side of e merge into one, because the cycle separates the plane into an inside and an outside. So E and F each drop by 1, V − E + F is unchanged, and by the IH it equals 2. ∎
 
 The step uses the **Jordan curve theorem** (a simple closed curve separates the plane into inside and outside), assumed here without proof.
 
 **Corollary.** A simple planar graph with V ≥ 3 vertices has E ≤ 3V − 6.
 
-**Proof.** First let G be connected. Each face is bounded by at least 3 edges, and each edge borders at most 2 faces, so 3F ≤ 2E. Substituting F = 2 − V + E gives 3(2 − V + E) ≤ 2E, that is E ≤ 3V − 6. A disconnected graph can be made connected by adding edges without crossings, which only increases E. ∎
+**Proof.** First let G be connected. Walk once round the boundary of each face and call the number of steps the **length** of the face. An edge with different faces on its two sides is walked once for each; an edge with the same face on both sides, such as any edge of a tree, is walked twice for that face. So every edge is counted exactly twice, and the lengths add up to 2E.
 
-**K₅ is not planar:** V = 5, E = 10, but 3V − 6 = 9. For **K₃,₃**, faces of a bipartite graph have at least 4 edges (there are no triangles), so 4F ≤ 2E gives E ≤ 2V − 4 = 8 < 9. The **four colour theorem** (χ ≤ 4 for planar graphs) needed a computer-assisted proof and is not proved here.
+Each length is at least 3. Length 1 would need a loop. Length 2 would need two parallel edges, or a single edge walked out and back, and then G would be just that edge with V = 2. A simple connected graph with V ≥ 3 has none of these. So 3F ≤ 2E. Substituting F = 2 − V + E gives 3(2 − V + E) ≤ 2E, that is E ≤ 3V − 6.
+
+If G is not connected, some face touches two components. Draw an edge across it between them: nothing crosses and the graph stays simple. Repeat until the graph is connected. The result has the same V and more edges, and it satisfies the bound, so G does too. ∎
+
+**K₅ is not planar:** V = 5, E = 10, but 3V − 6 = 9. For **K₃,₃**, every step of a walk switches sides, so a closed walk has even length. Each face length is therefore even and at least 3, so at least 4. If K₃,₃ were planar, 4F ≤ 2E with F = 2 − V + E would give E ≤ 2V − 4 = 8, but E = 9. The **four colour theorem** (χ ≤ 4 for planar graphs) needed a computer-assisted proof and is not proved here.
 
 ## Worked example
 
@@ -4498,12 +4634,12 @@ tree 2
             options: ["E ≤ 2V − 4", "E ≤ 3V − 6", "E ≤ V − 1", "E ≥ 2V − 4"],
             answer: 0,
             feedback: [
-              "Correct: with no triangles each face has at least 4 edges, so 4F ≤ 2E, giving E ≤ 2V − 4 = 8 < 9.",
+              "Correct: with no triangles each face's boundary walk has length at least 4, so 4F ≤ 2E, giving E ≤ 2V − 4 = 8 < 9.",
               "This holds for K₃,₃ (9 ≤ 12), so it cannot rule it out.",
-              "This holds only for forests; most planar graphs have more edges.",
+              "This fails for many planar graphs with no triangles, such as C₄, where E = 4 > 3.",
               "This is a lower bound and points the wrong way.",
             ],
-            explain: "Triangle-free planar graphs satisfy 4F ≤ 2E; with Euler's formula this gives E ≤ 2V − 4. K₃,₃ has V = 6 and E = 9 > 8.",
+            explain: "Connected triangle-free planar graphs with V ≥ 3 satisfy 4F ≤ 2E; with Euler's formula this gives E ≤ 2V − 4. K₃,₃ has V = 6 and E = 9 > 8.",
           },
           {
             type: "order",
@@ -4548,8 +4684,9 @@ tree 2
 - Generate the key pair with your own extended Euclidean algorithm (no \`pow(e, -1, phi)\` for this step), and check the result against \`pow\`.
 - Verify by exhaustive search that decryption recovers every message 0 ≤ m < n.
 - Count the valid public exponents: the integers in {1, …, φ} coprime to φ. Compute the count twice, by brute force and by inclusion–exclusion over the prime factors of φ.
-- Analyse fast modular exponentiation: write its recurrence for the number of multiplications, solve it, and state the bound with witnesses or via the Master theorem.
+- Analyse fast modular exponentiation: write its recurrence for the number of multiplications, solve it for every e ≥ 1 (not only powers of 2), and state the Θ bound with witnesses. Give the exact count for e = 17 and for your private exponent.
 - Write the correctness proof of RSA in your own words, citing Fermat's little theorem and Euclid's lemma at the steps where they are used.
+- Explain in a short paragraph why this toy RSA is insecure in practice: consider the size of n and the missing randomised padding.
 
 **Part B: exam scheduling.** Eight exams, numbered 1 to 8, conflict (share a student) in these pairs: 12, 13, 23, 24, 35, 45, 46, 56, 57, 67, 68, 78.
 
@@ -4568,6 +4705,7 @@ Submit one Python file (standard library only) with clear printed output, plus a
       "Verifies the handshake lemma on the conflict graph and identifies its odd-degree vertices",
       "Proves that the minimum number of exam slots is 3 with a matching lower bound and colouring",
       "Applies Euler's theorem to the invigilator question and Euler's formula to a planar drawing",
+      "Explains why this toy RSA is insecure in practice: a small n can be factored, and there is no randomised padding",
     ],
     milestones: [
       {
@@ -4589,6 +4727,7 @@ Submit one Python file (standard library only) with clear printed output, plus a
           "11200 factorises as 2⁶ · 5² · 7",
           "Brute force and inclusion–exclusion both give 3840 integers coprime to 11200",
           "The report gives M(e) = M(⌊e/2⌋) + Θ(1) (or an equivalent count) and concludes Θ(log e)",
+          "The report counts the multiplications for exponents 17 and 3953 (7 and 20 with Lesson 15's method, which starts from x⁰ = 1)",
         ],
       },
       {

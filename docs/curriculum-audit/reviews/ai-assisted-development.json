@@ -1,0 +1,210 @@
+{
+ "course": "ai-assisted-development",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 25,
+  "educationalClarity": 19,
+  "practicalExercises": 15,
+  "assessmentQuality": 14,
+  "curriculumStructure": 10,
+  "capstoneQuality": 10,
+  "accessibilityPresentation": 5
+ },
+ "total": 98,
+ "rationale": {
+  "technicalAccuracy": "The diff excerpt now matches the learner's classic-script project and its hunk headers and line numbers count correctly.",
+  "educationalClarity": "Clear teaching; the server sketch's error message differs from the spec it says it repeats.",
+  "practicalExercises": "The diff exercise can now only be sorted by reading the lines; the code exercises are well specified.",
+  "assessmentQuality": "Feedback explains each choice and keys match, but the keyed option is often noticeably the longest.",
+  "curriculumStructure": "Cross-references resolve and ES modules now first appear where they are explained.",
+  "capstoneQuality": "Requirements, milestones, test cases and a levelled rubric are consistent with the lessons, including the module conversion and accessibility check.",
+  "accessibilityPresentation": "Readable headings, tables and code; the starter page shows a label, visible focus and an announced error."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 85,
+   "findings": {
+    "critical": 0,
+    "major": 4,
+    "minor": 10
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 92
+  },
+  {
+   "round": "check of the corrections",
+   "total": 98
+  }
+ ],
+ "contentHash": "ec5fc650f6a95093",
+ "reviewedContentHash": "9b0a46fd33c2f575",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "generating-your-first-feature",
+   "problem": "No element with id \"title-error\" exists in anything the learner has: the prompting lesson describes index.html with only task-form, task-title and task-list, and the course never shows index.html or how app.js and tasks.js are loaded. A learner who follows along gets message === null, so message.textContent throws on both the empty and the valid path and no task is ever added. The line-by-line walkthrough does not mention the missing element.",
+   "status": "fixed",
+   "change": "Added full index.html, script order, and title-error to the structured prompt"
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "deployment-pipelines",
+   "problem": "False for the setup taught. A workflow with on: [push, pull_request] only reports results; it blocks nothing unless branch protection or a ruleset requires the check. Pages \"Deploy from a branch\" publishes every push to main whether or not this CI workflow passes. A learner would believe broken code cannot be merged or deployed. The same claim is repeated in check:1 (\"an automatic, consistent gate in front of main\").",
+   "status": "fixed",
+   "change": "Reworded claim, added ruleset steps and the Deploy-from-a-branch warning; fixed objective, feedback, explain and takeaway"
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "working-with-coding-agents",
+   "problem": "git diff main compares tracked files only (checked in a scratch repository). A new script or workflow that the agent created and did not add is invisible, which defeats the review this lesson asks for.",
+   "status": "fixed",
+   "change": "Added git status and git add -N .; also fixed the model answer, diff lesson and version-control commands (did not use git add -A, which conflicts with 'stage files by name')"
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "course",
+   "problem": "Objectives and skills promise writing tests that catch failures and reading diffs, but no exercise has the learner write a test (parseTags supplies them) and no exercise presents a real unified diff (the diff exercise lists changes in prose). Both skills are first practised unaided in the capstone.",
+   "status": "fixed",
+   "change": "parseTags exercise now also requires meetsSpec(fn), checked against one correct and five broken versions; diff exercise now shows a git-generated unified diff"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "security-fundamentals",
+   "problem": "Repository-level push protection requires GitHub Secret Protection on private repositories, so a learner with a free private repository cannot switch it on.",
+   "status": "fixed",
+   "change": "Added plan limits; 'wherever your plan allows'"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "security-fundamentals",
+   "problem": "The course teaches cookie sessions that the browser sends automatically but never names cross-site request forgery; SameSite appears without the attack it addresses.",
+   "status": "fixed",
+   "change": "Added CSRF section, resource and link from the SameSite mention"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "frontend-backend-and-apis",
+   "problem": "The restricting policy is the same-origin policy; CORS is the mechanism by which a server relaxes it. The wording suggests CORS is the restriction, which encourages the \"disable CORS\" mistake.",
+   "status": "fixed",
+   "change": "Reworded as suggested"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "frontend-backend-and-apis",
+   "problem": "In Express 5, req.body is undefined when no body parser matched the request (for example a missing Content-Type), so this line throws and returns 500 instead of 400, in the example about the server checking everything.",
+   "status": "fixed",
+   "change": "Used req.body?. in the lesson snippet and the debug snippet's done line"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "architecture-and-structure:check:0",
+   "problem": "Moving from synchronous localStorage to a server makes load and save asynchronous, so app.js must also await them and handle loading and errors.",
+   "status": "fixed",
+   "change": "Replaced the explain text"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "context-and-constraints",
+   "problem": "The block is fenced as bash, but it is not valid shell (bash -n fails on the angle brackets), and a .env paste is not a command.",
+   "status": "fixed",
+   "change": "Fenced as text; its example exception is now stale (see extra)"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "generating-your-first-feature",
+   "problem": "A beginner is never told what to put in .gitignore, the next command is git add ., and visibility of the GitHub repository is not mentioned although Pages on a free account needs a public repository.",
+   "status": "fixed",
+   "change": "Added file contents and public-repo note"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "deployment-pipelines",
+   "problem": "The advice arrives in module 6, after every earlier example and the capstone build have used the key \"tasks\"; following it now is the key rename that the diff lesson says makes saved tasks vanish.",
+   "status": "fixed",
+   "change": "Deployment note now prefixes new projects and describes migrating TaskFlow"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The course never shows a <label> element or a visible-focus style, its prerequisites do not include HTML, and no milestone check or test case verifies labels.",
+   "status": "fixed",
+   "change": "Labelled form and focus-visible rule in index.html; added a security-review milestone check at the end of the list"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "iterative-prompting:check:0",
+   "problem": "Several distractors are dismissible without having read the lesson (this one, \"Browsers block stylesheets on github.io\", \"Remove dark mode, since it is the newest feature\"), so some checks measure little.",
+   "status": "fixed",
+   "change": "Replaced three distractors and their feedback"
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "working-with-existing-code:exercise",
+   "problem": "Every item that belongs to the request is worded \"the added ...\" and every item to question is worded \"the changed ...\", so the whole exercise can be solved without reading the diff, which is the skill the new version was meant to practise.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "working-with-existing-code:exercise",
+   "problem": "The excerpt uses type=\"module\" and export, although the learner's TaskFlow uses two classic scripts until Lesson 5.2, and app.js shown from line 1 has no import lines for loadTasks, saveTasks or clearCompleted, so as a module it would throw.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "iterative-prompting:check:0",
+   "problem": "The replacement distractor still rules itself out with \"without running it\".",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:8",
+   "problem": "The keyed option is 90 characters against at most 49 for the others, so it can be picked on length.",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "frontend-backend-and-apis",
+   "problem": "The lesson says the server repeats the spec's validation rules, but the spec's exact messages are \"Title is required\" and \"Title must be 100 characters or fewer\", and the course teaches that exact messages matter.",
+   "status": "fixed",
+   "change": "The endpoint now returns the spec's two messages, and the sentence below it says the server repeats rules and messages."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "from-idea-to-requirements:check:0",
+   "problem": "In 9 of 62 choice items the keyed option is more than 15 characters longer than any distractor (here 111 against 81), against 1 item the other way, so length is a cue.",
+   "status": "fixed",
+   "change": "Shortened the ten keys that were 16 or more characters longer than any distractor. None is now more than 13 longer."
+  }
+ ],
+ "couldNotVerify": [
+  "The GitHub ruleset menu path was not exercised in a live repository.",
+  "The CI workflow and the TaskFlow page were not run on GitHub or in a browser.",
+  "Some unchanged lessons in the first three modules were not re-read."
+ ]
+}

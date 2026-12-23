@@ -11,7 +11,7 @@ The second half moves to speed. You learn how a browser turns bytes into pixels,
 
 Every module has runnable exercises that grade your code in the browser: contrast maths, percentile and session-window calculations, roving tabindex logic, budget checks and accessible markup. The capstone is a portfolio-ready audit and remediation of a community events page, with a WCAG 2.2 AA report, test scripts, before-and-after metrics and a CI plan.
 
-You should already build pages with HTML, CSS and JavaScript. Basics such as alt text, headings and labels are covered in [HTML and CSS Foundations](#/course/html-css-foundations) and, for educators, [Digital Classroom Accessibility](#/course/digital-classroom-accessibility); this course goes further and deeper.`,
+You should already build pages with HTML, CSS and JavaScript. Basics such as alt text, headings and labels are covered in [HTML and CSS Foundations](#/course/html-css-foundations) and, for educators, [Digital Classroom Accessibility](#/course/digital-classroom-accessibility); this course goes further and deeper. Some worked examples use React with TypeScript.`,
   school: "programming",
   level: "advanced",
   audience: "Frontend developers who ship production interfaces and want to meet WCAG 2.2 AA and Core Web Vitals with evidence, not guesswork.",
@@ -50,6 +50,7 @@ You should already build pages with HTML, CSS and JavaScript. Basics such as alt
     courses: ["html-css-foundations", "javascript-fundamentals"],
     knowledge: [
       "Builds web pages with HTML, CSS and JavaScript",
+      "Can read React function components that use hooks (useState, useEffect, useRef) and basic TypeScript types",
       "Can use browser developer tools to inspect elements and network requests",
     ],
   },
@@ -612,6 +613,12 @@ Accessibility law is outside the scope of this course and varies by country, but
                 text: "skip",
               },
               {
+                description: "No link to #main comes after another link, the navigation or the header",
+                selector: "a ~ a[href=\"#main\"], nav ~ a[href=\"#main\"], header ~ a[href=\"#main\"], header ~ * a[href=\"#main\"]",
+                min: 0,
+                max: 0,
+              },
+              {
                 description: "The header contains a nav named Primary",
                 selector: "header nav[aria-label=\"Primary\"]",
               },
@@ -700,7 +707,7 @@ The other practical rules that follow from it:
 | Navigation | \`<a href>\` | focus, Enter, role link, history and "open in new tab" |
 | On/off choice | \`<input type="checkbox">\` | checked state, Space, label association |
 | Show/hide | \`<details>\` and \`<summary>\` | expanded state, toggle keys |
-| Modal | \`<dialog>\` with \`showModal()\` | focus move, inert background, Escape |
+| Modal | \`<dialog>\` with \`showModal()\` | focus move and return, inert background, Escape |
 | Grouping a form | \`<fieldset>\` and \`<legend>\` | group role and group name |
 
 ## Landmarks and the page outline
@@ -708,6 +715,8 @@ The other practical rules that follow from it:
 Screen reader users navigate by landmarks and headings far more than by tabbing. HTML sectioning elements map to landmark roles: \`<header>\` at page level becomes banner, \`<nav>\` navigation, \`<main>\` main, \`<aside>\` complementary, \`<footer>\` at page level contentinfo, and \`<form>\` or \`<section>\` become landmarks only when they have an accessible name.
 
 Two practical rules: put all content inside some landmark, and when you have more than one landmark of the same type, name each one (\`<nav aria-label="Primary">\`, \`<nav aria-label="Footer">\`). Otherwise the landmark list shows "navigation, navigation".
+
+Declare the page's language too, for example \`<html lang="en">\`, so that screen readers can choose the right pronunciation. This is 3.1.1 Language of Page (A).
 
 ## Skip links
 
@@ -717,6 +726,17 @@ A skip link lets keyboard users jump past repeated navigation, supporting 2.4.1 
 <a class="skip-link" href="#main">Skip to main content</a>
 <header>...</header>
 <main id="main" tabindex="-1">...</main>
+\`\`\`
+
+This CSS moves the link off-screen until it receives focus. Do not hide it with \`display: none\`, which would also remove it from the tab order:
+
+\`\`\`css
+.skip-link {
+  position: absolute; left: 0; top: 0; z-index: 1;
+  padding: 0.5rem 1rem; background: #fff; color: #1d4ed8;
+  transform: translateY(-110%);
+}
+.skip-link:focus { transform: none; }
 \`\`\`
 
 The \`tabindex="-1"\` makes the target focusable by script and by fragment navigation without adding it to the tab order, so focus reliably lands on it in all browsers.
@@ -1134,7 +1154,7 @@ An audit report must say what was tested, how and with what: pages and states co
             prompt: `The starter builds a delete confirmation from \`div\`s and a clickable \`×\`. Rewrite it so that:
 
 - the trigger is a \`<button type="button">\` with the text "Delete event"
-- the modal is a \`<dialog>\` with \`aria-labelledby\` pointing at an \`<h2>\` inside it
+- the modal is a \`<dialog>\` with \`aria-labelledby="delete-title"\`, pointing at an \`<h2 id="delete-title">\` inside it
 - the dialog contains a \`<form method="dialog">\` with a "Cancel" button and a "Delete" button
 - no \`div\` or \`span\` has an \`onclick\` attribute
 
@@ -1260,7 +1280,7 @@ Sometimes you must move focus yourself. The rule of thumb: move focus when the u
 
 ## Dialogs: native first
 
-The \`<dialog>\` element opened with \`showModal()\` gives you most of the dialog contract: it is placed in the top layer, the rest of the page becomes inert (not focusable or clickable, and hidden from assistive technology), focus moves into the dialog, and Escape fires a \`cancel\` event that closes it. You still decide *which* element gets initial focus and make sure focus *returns* to the trigger, especially when React state controls whether the dialog is open.
+The \`<dialog>\` element opened with \`showModal()\` gives you most of the dialog contract: it is placed in the top layer, the rest of the page becomes inert (not focusable or clickable, and hidden from assistive technology), focus moves into the dialog, and Escape fires a \`cancel\` event that closes it. Closing it also returns focus to the element that was focused before it opened. You still decide *which* element gets initial focus. You must also handle focus return yourself when a framework removes the dialog without calling \`close()\`, or when the trigger no longer exists.
 
 Here is a confirmation dialog for deleting an event. It focuses the safe action (Cancel) first, keeps React state in sync when the user presses Escape, and returns focus to whatever opened it:
 
@@ -1317,7 +1337,7 @@ export function ConfirmDialog({ open, title, message, confirmLabel, onConfirm, o
 }
 \`\`\`
 
-Walk through it. When \`open\` becomes true, the effect remembers the focused element, opens the dialog modally and focuses Cancel, because for a destructive action the safe choice should be the default. Escape triggers \`cancel\`; the handler prevents the browser from closing the dialog on its own and asks the parent to set \`open\` to false, so state and DOM never disagree. When \`open\` becomes false, the effect closes the dialog and returns focus, but only if the trigger still exists (\`isConnected\`). If the event was deleted, the parent should move focus somewhere meaningful instead.
+Walk through it. When \`open\` becomes true, the effect remembers the focused element, opens the dialog modally and focuses Cancel, because for a destructive action the safe choice should be the default. Escape triggers \`cancel\`; the handler prevents the browser from closing the dialog on its own and asks the parent to set \`open\` to false, so state and DOM never disagree. When \`open\` becomes false, the effect closes the dialog and returns focus, but only if the trigger still exists (\`isConnected\`). \`close()\` already restores focus in browsers; the explicit call makes the target clear and easy to test. If the event was deleted, the parent should move focus somewhere meaningful instead.
 
 ## \`inert\` for non-modal cases
 
@@ -1386,7 +1406,7 @@ The global \`inert\` attribute makes a subtree unfocusable, unclickable and hidd
 - the email input \`#email\` has \`autocomplete="email"\`, \`aria-invalid="true"\` and \`aria-describedby="email-hint email-error"\`
 - a \`<p id="email-hint">\` and a \`<p id="email-error">\` exist, and the error text starts "Enter an email address"
 - the ticket choice is a \`<fieldset>\` with a \`<legend>\` and at least two radio inputs named \`ticket\`
-- no input relies on a \`placeholder\` as its label`,
+- the email field has a real \`<label for="email">\`, and no input has a \`placeholder\` attribute`,
             starter: `<form>
   <input id="name" placeholder="Your name">
   <input id="email" placeholder="Email" class="red-border">
@@ -1458,7 +1478,7 @@ The global \`inert\` attribute makes a subtree unfocusable, unclickable and hidd
                 min: 2,
               },
               {
-                description: "No placeholder used as a label",
+                description: "No input has a placeholder attribute",
                 selector: "input[placeholder]",
                 min: 0,
                 max: 0,
@@ -1559,7 +1579,7 @@ In practice this means three engineering rules:
 
 ## A worked failure
 
-A community booking form has placeholder-only labels, a red border on errors, a "Re-type your email" field, and a submit button that does nothing visible when validation fails. Map each to its criterion: 3.3.2 and 4.1.2 for the labels, 1.4.1 and 3.3.1 for colour-only errors, the email confirmation field under 3.3.7 (the Understanding document's advice is not to ask for the same information twice in the same activity, and the security exception covers things like confirming a new password, not an email address), and the silent failure breaks 3.3.1 because no error is described in text. Precise mapping keeps your fixes focused and your report credible.
+A community booking form has placeholder-only labels, a red border on errors, a "Re-type your email" field, and a submit button that does nothing visible when validation fails. Map each to its criterion: 3.3.2 for the labels (browsers may use a placeholder as a fallback name, so a scanner can pass the field under 4.1.2 even though the visible label disappears), 1.4.1 and 3.3.1 for colour-only errors, the email confirmation field under 3.3.7 (the Understanding document's advice is not to ask for the same information twice in the same activity, and the security exception covers things like confirming a new password, not an email address), and the silent failure breaks 3.3.1 because no error is described in text. Precise mapping keeps your fixes focused and your report credible.
 `,
         },
         {
@@ -1715,6 +1735,15 @@ The reliable pattern: render an empty region on page load, then set its text.
 <p role="status" id="results-status" class="visually-hidden"></p>
 \`\`\`
 
+The \`visually-hidden\` class is not built in; you write it yourself. It hides the text on screen but keeps it in the accessibility tree, which \`display: none\` would not:
+
+\`\`\`css
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+\`\`\`
+
 \`\`\`javascript
 // Later, after filtering
 document.getElementById("results-status").textContent = "12 events match your filters";
@@ -1773,7 +1802,7 @@ export function SaveStatus({ save }: { save: () => Promise<void> }) {
 }
 \`\`\`
 
-Both regions are rendered from the first paint, initially empty. Success goes to the polite status region; failure goes to the assertive alert region, because the user needs to act. The spec for this course checks that the text appears in the right region after a successful and a failed save. Notice what the component does *not* do: it never moves focus. The user stays on the button and can press it again.
+Both regions are rendered from the first paint, initially empty. Success goes to the polite status region; failure goes to the assertive alert region, because the user needs to act. To test it, render the component and check that the text appears in the right region after a successful and a failed save. Notice what the component does *not* do: it never moves focus. The user stays on the button and can press it again.
 
 ## Choosing between focus and announcement
 
@@ -1967,9 +1996,9 @@ export function Tabs({ label, tabs }: { label: string; tabs: Tab[] }) {
   const base = useId();
 
   function onKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+    event.preventDefault(); // stop Home and End scrolling the page
     const next = nextIndex(selected, event.key, tabs.length);
-    if (next === selected) return;
-    event.preventDefault();
     setSelected(next);
     refs.current[next]?.focus();
   }
@@ -2011,11 +2040,11 @@ export function Tabs({ label, tabs }: { label: string; tabs: Tab[] }) {
 }
 \`\`\`
 
-Points to notice. The key logic lives in a pure function, \`nextIndex\`, which you can test without a DOM (and will write yourself in the exercise). The tab elements are real \`<button>\`s, so clicks and focus work natively; ARIA only adds the tab semantics. The ref callback uses a block body, because React 19's types reject a ref callback that implicitly returns a value. The panel gets \`tabIndex={0}\` so keyboard users can reach panel content that contains no focusable elements, as APG recommends. The spec file for this course renders the component and checks that arrow keys move both focus and selection and that only one tab is in the Tab order.
+Points to notice. The key logic lives in a pure function, \`nextIndex\`, which you can test without a DOM (and will write yourself in the exercise). The tab elements are real \`<button>\`s, so clicks and focus work natively; ARIA only adds the tab semantics. The ref callback uses a block body, because React 19's types reject a ref callback that implicitly returns a value. The panel gets \`tabIndex={0}\` so keyboard users can reach panel content that contains no focusable elements, as APG recommends. To test it, render the component and check that arrow keys move both focus and selection and that only one tab is in the Tab order.
 
 ## Combobox caveats
 
-The combobox (a text input with a popup list of suggestions) is the hardest common pattern. Its ARIA has changed significantly between ARIA 1.0, 1.1 and 1.2, and support varies across screen readers. If you need one, follow the current APG combobox pattern exactly, use a well-tested library where possible, and budget time for screen reader testing on several platforms. Often a native \`<input>\` with \`<datalist>\`, or a plain \`<select>\`, is good enough.
+The combobox (a text input with a popup list of suggestions) is the hardest common pattern. Its ARIA has changed significantly between ARIA 1.0, 1.1 and 1.2, and support varies across screen readers. If you need one, follow the current APG combobox pattern exactly, use a well-tested library where possible, and budget time for screen reader testing on several platforms. Often a plain \`<select>\`, or a text input with a search button and a list of results, is good enough. A native \`<input>\` with \`<datalist>\` is simpler to build than a combobox, but test it before you rely on it. MDN warns that its options do not grow with page zoom, and that some screen reader and browser pairs, including NVDA with Firefox, do not announce them.
 
 Building component libraries with these patterns is covered further in [UI/UX and Design Systems](#/course/uiux-design-systems) and, for React state, [Advanced React and State Management](#/course/advanced-react-state-management).
 `,
@@ -2061,7 +2090,7 @@ Building component libraries with these patterns is covered further in [UI/UX an
               "Correct. Modal dialogs render in the top layer.",
               "The browser focuses the first focusable element (or one with autofocus); it cannot know which action is safest.",
             ],
-            explain: "showModal() handles inertness, the top layer and Escape. Initial focus choice and focus return in component frameworks are still your job.",
+            explain: "showModal() handles inertness, the top layer and Escape, and close() returns focus. Choosing the initial focus is still your job, and so is focus return when a framework removes the dialog without closing it.",
           },
           {
             type: "debug",
@@ -2416,7 +2445,7 @@ Windows contrast themes replace your colours with a user-chosen palette, exposed
                 category: "1.4.4 Resize Text",
               },
               {
-                text: "A heading rendered as an image of text becomes unreadable at 200%",
+                text: "Form labels overlap their inputs when text is enlarged to 200%",
                 category: "1.4.4 Resize Text",
               },
               {
@@ -2439,7 +2468,7 @@ Windows contrast themes replace your colours with a user-chosen palette, exposed
             explain: "Resize Text is about scaling text to 200%. Reflow is about a 320 CSS pixel viewport (400% zoom) without two-dimensional scrolling. Text Spacing is about user-applied line, paragraph, letter and word spacing.",
           },
           takeaways: [
-            "Text must resize to 200% and pages must reflow at 320 CSS pixels without two-dimensional scrolling.",
+            "Text (except captions and images of text) must resize to 200%, and pages must reflow at 320 CSS pixels without two-dimensional scrolling.",
             "Users may apply 1.5 line height, 2× paragraph spacing, 0.12em letter and 0.16em word spacing; nothing may break.",
             "Fixed heights, fixed widths and overflow: hidden cause most failures; prefer intrinsic sizing.",
           ],
@@ -2459,7 +2488,7 @@ Windows contrast themes replace your colours with a user-chosen palette, exposed
 
 ## 1.4.4 Resize Text (AA)
 
-Text must be resizable up to 200% without assistive technology and without loss of content or functionality. Browser zoom usually satisfies this if the layout survives it. The failures come from fixed heights and clipping:
+Text, except captions and images of text, must be resizable up to 200% without assistive technology and without loss of content or functionality. (Images of text are covered by 1.4.5 Images of Text.) Browser zoom usually satisfies this if the layout survives it. The failures come from fixed heights and clipping:
 
 \`\`\`css
 /* Fails at 200%: text overflows a fixed box and is clipped */
@@ -2493,6 +2522,8 @@ The \`min(100%, 18rem)\` trick stops a grid track from forcing overflow when the
 - Sticky headers and footers that, at 400% zoom, cover most of the viewport. Make them static below a height threshold with a media query on height, or reduce them.
 - Off-canvas menus whose close button ends up off-screen.
 - Toolbars of icons that do not wrap.
+
+Phones need one more thing: \`<meta name="viewport" content="width=device-width, initial-scale=1">\` in the head. Without it, many mobile browsers lay the page out at a desktop width and shrink it, so your narrow layout never appears.
 
 Test it in your browser by setting the window to 1280px wide and zooming to 400%, or by using responsive mode at 320px wide. Responsive design basics are covered in [HTML and CSS Foundations](#/course/html-css-foundations); here the point is that responsiveness is an accessibility requirement, not only a mobile convenience.
 
@@ -2802,7 +2833,9 @@ In the exercise you will write a target-size checker that applies the Spacing ex
 - the video has \`controls\`, explicit \`width\` and \`height\`, and **no** \`autoplay\`
 - it has a captions \`<track>\` with \`kind="captions"\`, \`srclang\` and \`label\`
 - it sits in a \`<figure>\` whose \`<figcaption>\` links to a transcript (link text includes "transcript")
-- the footer has \`<nav aria-label="Help">\` with a link to \`/help\``,
+- the footer has \`<nav aria-label="Help">\` with a link to \`/help\`
+
+Assume the tour's narration already describes everything important on screen, so no separate audio description is needed.`,
             starter: `<video src="market-tour.mp4" autoplay loop></video>
 <p>Watch our market tour!</p>
 <footer>
@@ -2856,7 +2889,7 @@ In the exercise you will write a target-size checker that applies the Spacing ex
             ],
           },
           takeaways: [
-            "Pre-recorded video needs captions and audio description or a text alternative; script narration so visuals are described.",
+            "For Level AA, pre-recorded video needs captions and audio description, unless the soundtrack already conveys all important visuals; a text alternative is enough only at Level A.",
             "Avoid unexpected changes of context and keep navigation and labels consistent across pages.",
             "Place repeated help in the same relative order on every page, ideally from a shared layout.",
           ],
@@ -2941,7 +2974,7 @@ The criterion does not require you to provide help. It requires that help you do
 
 ## Putting it together
 
-A community association page might embed a two-minute event video, a booking form with a 20-minute session timeout, and a help link. An inclusive version captions the video and links a transcript, avoids autoplay, warns before the timeout and offers "Extend session" as one button, and places "Help and FAQs" in the same footer region on every page, including the booking steps. None of those changes is expensive. All of them are cheaper to build in than to retrofit after an audit.
+A community association page might embed a two-minute event video, a booking form with a 20-minute session timeout, and a help link. An inclusive version captions the video, scripts the narration to describe what is shown (or adds audio description) and links a transcript. It avoids autoplay, warns before the timeout and offers "Extend session" as one button, and places "Help and FAQs" in the same footer region on every page, including the booking steps. None of those changes is expensive. All of them are cheaper to build in than to retrofit after an audit.
 `,
         },
       ],
@@ -2986,7 +3019,7 @@ A community association page might embed a two-minute event video, a booking for
           },
           {
             type: "debug",
-            prompt: "Click the line that makes this animation ignore the user's reduced-motion setting.",
+            prompt: "The reduced-motion query is meant to stop the hero's drift animation but has no effect on it. Click the line that explains why.",
             language: "css",
             code: `.hero {
   background: url(market.jpg) center / cover;
@@ -3020,19 +3053,19 @@ A community association page might embed a two-minute event video, a booking for
           },
           {
             type: "single",
-            prompt: "A training video's narrator says \"Click here, then drag this over there\" while the screen shows which buttons are used. Which requirement does this create?",
+            prompt: "A training video's narrator says \"Click here, then drag this over there\" while the screen shows which buttons are used. Which requirement does this create at Level AA?",
             options: [
               "Only captions, as the narration is already spoken",
-              "Audio description or a full text alternative",
-              "A sign language interpretation at Level AA",
+              "Audio description of the on-screen actions",
+              "A sign language version of the narration",
               "Nothing, if the video has a transcript of the audio",
             ],
             answer: 1,
             feedback: [
               "Captions convey the audio; they do not explain which button \"here\" refers to.",
-              "Correct. Visual information the narration does not convey needs audio description (1.2.5 at AA) or a media alternative.",
+              "Correct. 1.2.5 (AA) requires audio description for visual information the narration does not convey. A full text alternative satisfies only 1.2.3 at Level A.",
               "Sign language is 1.2.6 at Level AAA.",
-              "A transcript of the audio alone still lacks the visual information; a full text alternative must describe the visuals too.",
+              "A transcript does not meet 1.2.5. Even a full text alternative that describes the visuals satisfies only 1.2.3 at Level A.",
             ],
             explain: "When narration depends on what is shown, blind users miss essential information. Script the narration to describe it, or add audio description.",
           },
@@ -3177,7 +3210,7 @@ The main thread runs your JavaScript, handles input events, computes style and l
 - clicks and key presses wait in a queue, so the page feels unresponsive;
 - the browser cannot render a new frame, so animations stutter and visual feedback is delayed.
 
-Parsing a large JavaScript bundle, running framework hydration, and executing third-party scripts are typical sources of long tasks. Images decoding, network fetches and some compositing happen off the main thread, so they do not block input directly, but their results still need main-thread work to show.
+Parsing a large JavaScript bundle, running framework hydration, and executing third-party scripts are typical sources of long tasks. Image decoding, network fetches and some compositing happen off the main thread, so they do not block input directly, but their results still need main-thread work to show.
 
 ## Reading a performance trace
 
@@ -3806,7 +3839,7 @@ For how budgets connect to component libraries and design decisions, see [UI/UX 
           {
             type: "scenario",
             prompt: "What is the main cause of the late LCP?",
-            scenario: "A trace shows the HTML arriving at 300 ms. The hero image, the LCP element, is set with `background-image` in `main.css`. `main.css` finishes at 900 ms, and the image request starts at 950 ms and finishes at 2.6 s.",
+            scenario: "A trace shows the HTML arriving at 300 ms. The hero image, the LCP element, is set with `background-image` in `main.css`. `main.css` finishes at 2.0 s, and the image request starts at 2.05 s and finishes at 2.6 s.",
             options: [
               "The server's HTML response is too slow",
               "The image is discovered only after the CSS is parsed",
@@ -3817,7 +3850,7 @@ For how budgets connect to component libraries and design decisions, see [UI/UX 
             feedback: [
               "HTML at 300 ms is not the bottleneck here.",
               "Correct. CSS background images are invisible to the preload scanner, so the request waits for main.css. An <img> in HTML would start much earlier.",
-              "Size may matter too, but the request starting at 950 ms is the bigger delay.",
+              "The download takes only 0.55 s. The 1.75 s wait before the request starts is the bigger delay.",
               "Nothing in the trace points to script blocking; the delay is in resource discovery.",
             ],
             explain: "Late discovery is a classic LCP problem. Put the LCP image in HTML (or preload it) so the request starts as soon as the HTML arrives.",
@@ -4332,7 +4365,7 @@ export async function processInChunks<T>(
 }
 \`\`\`
 
-Read \`processInChunks\` line by line. It runs items one by one, checking elapsed time after each. Once the current slice reaches the budget, it awaits \`yieldToMain()\`, which ends the current task; the browser can then handle input and paint before the loop resumes. Yielding on a time budget, rather than after every item, avoids paying the yield overhead thousands of times. The \`now\` parameter exists so tests can inject a fake clock; the spec for this lesson uses one to prove that 10 items costing 20 ms each yield three times with a 50 ms budget.
+Read \`processInChunks\` line by line. It runs items one by one, checking elapsed time after each. Once the current slice reaches the budget, it awaits \`yieldToMain()\`, which ends the current task; the browser can then handle input and paint before the loop resumes. Yielding on a time budget, rather than after every item, avoids paying the yield overhead thousands of times. The \`now\` parameter exists so tests can inject a fake clock. With one, you can prove that 10 items costing 20 ms each yield three times with a 50 ms budget. Each full slice there lasts 60 ms, because time is checked only after an item finishes, so a slice can overshoot the budget by up to one item. To keep tasks under 50 ms, choose a smaller budget, such as 25 ms.
 
 ## Respond first, then do the rest
 
@@ -4620,7 +4653,7 @@ Use the DevTools Performance panel's layout shift track to see which elements mo
               feedback: [
                 "That is no-store. no-cache allows storage.",
                 "Correct. The browser must check with the server, often getting a cheap 304.",
-                "That would be closer to s-maxage combined with private rules; no-cache applies to all caches.",
+                "That would be closer to `max-age=0, s-maxage=600`; no-cache applies to all caches.",
                 "Session-length caching is not what no-cache means.",
               ],
               explain: "no-cache means \"revalidate before use\"; no-store means \"never store\".",
@@ -4680,6 +4713,7 @@ When a browser has a cached response, two questions decide what happens next:
 | \`private\` | Only the browser may cache it, not shared caches such as CDNs |
 | \`public\` | Shared caches may store it |
 | \`s-maxage=N\` | Freshness for shared caches, overriding \`max-age\` there |
+| \`stale-while-revalidate=N\` | After \`max-age\` expires, a cache may serve the stale copy for up to N more seconds while it revalidates in the background |
 
 Note the trap: \`no-cache\` does **not** mean "do not cache". It means "check before using". Use \`no-store\` for responses that must never be kept, such as pages with personal data.
 
@@ -4718,7 +4752,17 @@ A **service worker** is a script that sits between your pages and the network fo
 - **Network first** for HTML: try the network for freshness, fall back to a cached copy or an offline page.
 - **Stale-while-revalidate** for content where slightly old data is acceptable: serve the cached copy now and update the cache in the background.
 
+This example is cache first. The \`install\` handler fills the cache; without it, every request would fall through to the network:
+
 \`\`\`javascript
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches.open("static-v1").then((cache) =>
+      cache.addAll(["/assets/app.3f9a1c.js", "/assets/site.8b2d4e.css"]),
+    ),
+  );
+});
+
 self.addEventListener("fetch", (event) => {
   if (event.request.destination === "style" || event.request.destination === "script") {
     event.respondWith(
@@ -4750,7 +4794,7 @@ An events site sends \`Cache-Control: max-age=86400\` on HTML and \`no-cache\` o
           keyTerms: [
             {
               term: "WCAG-EM",
-              definition: "W3C's Website Accessibility Conformance Evaluation Methodology for scoping and running audits.",
+              definition: "W3C's WCAG Evaluation Methodology for scoping and running audits.",
             },
             {
               term: "Impact",
@@ -4882,7 +4926,7 @@ Before testing anything, write down:
 - **Environment**: browsers, assistive technology and versions, device profiles, throttling settings.
 - **Method**: which checks are automated, which manual, and whether people with disabilities take part.
 
-The W3C's Website Accessibility Conformance Evaluation Methodology (WCAG-EM) describes this scoping in detail.
+The W3C's WCAG Evaluation Methodology (WCAG-EM) describes this scoping in detail. Version 2, published in July 2026, also covers apps and other digital products.
 
 ## 2. Collect evidence in layers
 
@@ -4923,14 +4967,58 @@ import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 test("events page has no serious accessibility violations", async ({ page }) => {
-  await page.goto("/events");
+  await page.goto("/events.html");
   const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
   const blocking = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
   expect(blocking).toEqual([]);
 });
 \`\`\`
 
-For performance, Lighthouse CI can run several times per URL (to reduce noise), take the median, and assert thresholds and resource sizes. Run browsers headless in CI, and keep the device profile fixed so results are comparable over time.
+axe-core has no rule for a \`div\` with a click handler, so add keyboard tests for core tasks too: tab to an event card, press Enter and check the result.
+
+For performance, Lighthouse CI can run several times per URL (to reduce noise) and assert thresholds and resource sizes. It uses the best run unless you ask for the median. This \`lighthouserc.json\` tests a static site in \`public\`; script size is in bytes:
+
+\`\`\`json
+{
+  "ci": {
+    "collect": {
+      "staticDistDir": "./public",
+      "url": ["http://localhost/events.html"],
+      "numberOfRuns": 3
+    },
+    "assert": {
+      "assertions": {
+        "largest-contentful-paint": ["error", { "maxNumericValue": 2500, "aggregationMethod": "median" }],
+        "cumulative-layout-shift": ["error", { "maxNumericValue": 0.1, "aggregationMethod": "median" }],
+        "total-blocking-time": ["error", { "maxNumericValue": 200, "aggregationMethod": "median" }],
+        "resource-summary:script:size": ["error", { "maxNumericValue": 170000, "aggregationMethod": "median" }]
+      }
+    }
+  }
+}
+\`\`\`
+
+One GitHub Actions job can run both tools, with \`@playwright/test\`, \`@axe-core/playwright\` and \`@lhci/cli\` as dev dependencies and a \`webServer\` and \`baseURL\` in your Playwright config:
+
+\`\`\`yaml
+name: quality
+on: pull_request
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
+      - run: npx lhci autorun
+        if: success() || failure()
+\`\`\`
+
+The last line runs the budget check even when an accessibility test fails, so one run reports both. Run browsers headless in CI, and keep the device profile fixed so results are comparable over time.
 
 Decide the policy carefully:
 
@@ -5077,6 +5165,15 @@ This workflow is the shape of the capstone project: you will audit a seeded page
 
 Recreate the page below as \`events.html\` in a new repository (add your own placeholder images of realistic sizes, for example a 2400×1350 JPEG hero of about 900 KB, and a web font file). It contains seeded defects. Some are obvious, some are not; part of the task is finding them all.
 
+Also write the missing supporting files, so that the defects are real and can be measured:
+
+- \`styles.css\`: about 140 KB with padding rules, an \`@font-face\` for your font, \`.modal\` hidden until opened, and \`.sticky-bottom { position: fixed; bottom: 0; }\` tall enough to cover a focused link completely.
+- \`carousel-lib.js\`: about 210 KB with padding, rotating three slides every 4 seconds with no pause control.
+- \`tracking.js\`: a small script.
+- Page scripts for \`filter()\`, \`openEvent()\`, \`share()\`, \`save()\`, \`submitBooking()\`, \`ok()\` and Load more. Leave the click handlers mouse-only, as in the markup.
+
+Pad with varied content, such as random strings in comments. Repeated text compresses to almost nothing, so it would not slow the page.
+
 \`\`\`html
 <!doctype html>
 <html>
@@ -5091,7 +5188,7 @@ Recreate the page below as \`events.html\` in a new repository (add your own pla
     .hero { height: 60vh; background-image: url(hero.jpg); }
     .card-title { height: 40px; overflow: hidden; color: #9a9a9a; }
     .tag { color: #fff; background: #f28c28; }
-    .icon-btn { width: 16px; height: 16px; margin: 1px; }
+    .icon-btn { display: inline-block; width: 16px; height: 16px; margin: 1px; }
   </style>
 </head>
 <body>
@@ -5127,13 +5224,13 @@ The booking flow has a second page (\`booking-confirm.html\`) that asks for the 
 Deliver a public repository containing: the original page tagged \`before\`, your fixed page, an audit report, test scripts, metrics, a performance budget and a CI configuration. This is a portfolio piece: write the report for a non-specialist committee as well as for developers.`,
     requirements: [
       "An audit report listing every finding with location, WCAG 2.2 success criterion (or metric), severity by user impact, evidence and the fix applied",
-      "Findings cover at least these criteria where applicable: 1.1.1, 1.3.1, 1.4.3, 1.4.11, 2.1.1, 2.2.2, 2.4.7, 2.4.11, 2.5.8, 3.2.6, 3.3.7, 4.1.2 and 4.1.3",
+      "Findings cover at least these criteria where applicable: 1.1.1, 1.3.1, 1.3.5, 1.4.3, 1.4.4, 1.4.11, 1.4.12, 2.1.1, 2.2.2, 2.4.1, 2.4.7, 2.4.11, 2.5.8, 3.1.1 (Language of Page), 3.2.6, 3.3.7, 4.1.2 and 4.1.3",
       "Keyboard and screen reader test scripts with numbered steps and observable expected results, run before and after the fixes on at least one desktop and one mobile screen reader",
       "Before and after lab metrics (LCP with its four sub-parts, CLS and TBT) from at least three runs each on a fixed throttled mobile profile, reported as medians",
       "A field-measurement plan using the web-vitals library with attribution, stating segments, p75 reporting and how results will be compared by release",
       "A written performance budget with milestone, quantity and rule-based limits derived from your measurements",
       "Fixed HTML, CSS and JavaScript that pass the keyboard and screen reader scripts and meet the budget",
-      "A CI configuration (for example GitHub Actions) that runs axe-core checks and Lighthouse CI assertions headlessly on every pull request, with a documented baseline policy",
+      "A CI configuration (for example GitHub Actions) that runs axe-core checks, at least one keyboard test and Lighthouse CI assertions headlessly on every pull request, with a documented baseline policy",
     ],
     milestones: [
       {
@@ -5161,6 +5258,7 @@ Deliver a public repository containing: the original page tagged \`before\`, you
         title: "Accessibility remediation",
         description: "Fix structure, focus, forms, live regions, contrast, target size, motion and consistent help.",
         checks: [
+          "The html element has a lang attribute, and the head has a viewport meta tag so phones lay the page out at their own width",
           "The page has named landmarks, a skip link and one h1, and cards use real links or buttons",
           "Booking uses a native dialog with focus moved in and returned, labelled fields, described errors and no redundant email entry across steps",
           "Filtering and Load more announce results through a status region",
@@ -5183,7 +5281,7 @@ Deliver a public repository containing: the original page tagged \`before\`, you
         title: "CI checks and final report",
         description: "Automate the checks, rerun every script and finding, and write the report.",
         checks: [
-          "CI runs headless axe-core and Lighthouse CI on pull requests and fails on new serious or critical violations or budget overruns",
+          "CI runs headless axe-core, a keyboard test and Lighthouse CI on pull requests and fails on new serious or critical violations, a card that cannot be opened by keyboard, or budget overruns",
           "Every finding is retested and marked fixed, partially fixed or deferred with a reason",
           "The report states conformance status honestly, including what automated testing cannot show",
         ],
@@ -5212,8 +5310,8 @@ Deliver a public repository containing: the original page tagged \`before\`, you
       },
       {
         name: "CI regression guard",
-        steps: "On a branch, reintroduce a clickable div card and an unlabelled input, and add a 200 KB script; open a pull request.",
-        expected: "The CI run fails, reporting the new serious accessibility violations and the script budget overrun by name.",
+        steps: "On a branch, reintroduce a clickable div card and an input with no label and no placeholder, and add a script that is still about 200 KB after compression; open a pull request.",
+        expected: "The CI run fails. axe-core reports the unlabelled input as a critical violation, and Lighthouse CI reports the script budget overrun by name. axe-core does not report the clickable div; your keyboard test, which tabs to the card and presses Enter, catches it.",
       },
     ],
     rubric: [
@@ -5308,21 +5406,21 @@ Deliver a public repository containing: the original page tagged \`before\`, you
       },
       {
         type: "single",
-        prompt: "In React, a component renders `{saved && <div role=\"status\">Saved</div>}`. Users of several screen readers hear nothing on save. What is the fix?",
+        prompt: "In React, an empty `role=\"status\"` region is mounted from the first render. The first save sets its text to `Saved`, which is announced. A second save sets the same text, and nothing is heard. What is the best fix?",
         options: [
-          "Change role=\"status\" to role=\"alert\" for this message",
-          "Keep the region mounted and change only its text",
-          "Move focus to the Saved message after saving",
-          "Add aria-live=\"polite\" to the same conditional div",
+          "Render a new status region with its text for each save",
+          "Make each message specific, such as Saved at 14:02",
+          "Change the region to role=\"alert\" for save messages",
+          "Move focus to the status region after every save",
         ],
         answer: 1,
         feedback: [
-          "An alert inserted with its text has the same problem, and \"Saved\" is not urgent.",
-          "Correct. Live regions announce changes to content of a region that already exists.",
+          "A region inserted together with its text is often not announced at all.",
+          "Correct. The text now changes on every save, so the region has something to announce.",
+          "The text would still not change, and a successful save is not urgent.",
           "Moving focus for a non-actionable message disrupts the user; 4.1.3 asks for announcement without focus.",
-          "role=\"status\" already implies polite; the problem is inserting the region with its text.",
         ],
-        explain: "Render the live region from the start, empty, and update its content when the status changes.",
+        explain: "Live regions announce changes. Setting identical text changes nothing, so make each message specific or clear the region first.",
       },
       {
         type: "scenario",

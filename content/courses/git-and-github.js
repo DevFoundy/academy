@@ -1037,7 +1037,17 @@ To move a branch back by whole commits, use \`git reset\`. \`HEAD~1\` means "the
 | \`git reset HEAD~1\` (\`--mixed\`, the default) | Yes | Kept in the working tree, unstaged |
 | \`git reset --hard HEAD~1\` | Yes | **Discarded**, along with any other uncommitted edits |
 
-\`--hard\` destroys uncommitted work. If you reset away a *commit* by mistake, \`git reflog\` lists where HEAD has recently pointed, which often lets you find that commit's hash and recover it. The reflog is local to your machine and its entries expire after a while, so don't rely on it as a plan.
+\`--hard\` destroys uncommitted work. If you reset away a *commit* by mistake, you can often recover it with \`git reflog\`, which lists where HEAD has recently pointed, newest first:
+
+\`\`\`console
+$ git reflog
+3f2a1c9 (HEAD -> main) HEAD@{0}: reset: moving to HEAD~1
+8b1e4d2 HEAD@{1}: commit: Add introduction paragraph
+$ git reset --hard HEAD@{1}
+HEAD is now at 8b1e4d2 Add introduction paragraph
+\`\`\`
+
+\`HEAD@{1}\` means "where HEAD was one move ago", here the commit you lost. Its hash works too. Run \`git status\` first, because this \`--hard\` also discards uncommitted edits. The reflog is local to your machine and its entries expire after a while, so don't rely on it as a plan.
 
 ## Already shared: git revert
 
@@ -1100,13 +1110,23 @@ git revert --no-edit HEAD
 git log --oneline
 \`\`\`
 
-Then discard the unstaged edit with \`git restore style.css\` and run \`git status --short\` again. Paste the output of the three inspection commands and the final status, and add one sentence on why \`git revert\` would still be the right undo if you had already pushed the soup commit.`,
+Then discard the unstaged edit with \`git restore style.css\` and run \`git status --short\` again. Finally, practise a recovery: remove the newest commit, find it in the reflog and bring it back.
+
+\`\`\`bash
+git reset --hard HEAD~1
+git reflog
+git reset --hard HEAD@{1}
+git log --oneline
+\`\`\`
+
+Paste the output of the three inspection commands, the status after the restore, and the reflog and final log. Add one sentence on why \`git revert\` would still be the right undo if you had already pushed the soup commit.`,
             guidance: `Check your output against these points:
 
 - The first \`git status --short\` shows \`M  index.html\` (the M in the first column means staged) and \` M style.css\` (the M in the second column means changed but not staged). Only index.html goes into the next commit.
 - \`git diff --staged\` shows one added line, \`+<p>Soup</p>\`, and nothing from style.css.
 - \`git log --oneline\` lists three commits, newest first: \`Revert "Add soup recipe"\`, \`Add soup recipe\` and \`Add home page and styles\`. Your hashes will differ.
 - After \`git restore style.css\`, \`git status --short\` prints nothing: the working tree matches the last commit.
+- The top two \`git reflog\` lines are the reset to \`HEAD~1\` and, below it, the revert. \`HEAD@{1}\` means where HEAD was one move ago, so the second reset brings the revert commit back and the last log lists three commits again.
 - A strong sentence says that revert adds a new commit instead of removing one, so anyone who already pulled the original commit stays in sync. Keep the practice folder: you'll push it in module 4.`,
             modelAnswer: `\`\`\`console
 $ git status --short
@@ -1126,7 +1146,19 @@ a2f0e67 Add soup recipe
 92088a2 Add home page and styles
 $ git restore style.css
 $ git status --short
-$
+$ git reset --hard HEAD~1
+HEAD is now at a2f0e67 Add soup recipe
+$ git reflog
+a2f0e67 HEAD@{0}: reset: moving to HEAD~1
+178d5fb HEAD@{1}: revert: Revert "Add soup recipe"
+a2f0e67 HEAD@{2}: commit: Add soup recipe
+92088a2 HEAD@{3}: commit (initial): Add home page and styles
+$ git reset --hard HEAD@{1}
+HEAD is now at 178d5fb Revert "Add soup recipe"
+$ git log --oneline
+178d5fb Revert "Add soup recipe"
+a2f0e67 Add soup recipe
+92088a2 Add home page and styles
 \`\`\`
 
 git revert adds a commit that undoes the soup change, so nobody who already has the original commit has to repair their copy.`,
@@ -1341,7 +1373,7 @@ Now Sam runs \`git switch main\`. Git updates the working tree to match \`main\`
 If you have uncommitted edits, Git carries them with you when it can do so safely. If switching would overwrite them, Git refuses and lists the affected files. You then have two good options:
 
 - Commit the work on the branch it belongs to, then switch.
-- Set it aside with \`git stash\`, which saves your uncommitted changes and cleans the working tree. Later, \`git stash pop\` brings them back.
+- Set it aside with \`git stash -u\`, which saves your uncommitted changes, including new untracked files, and cleans the working tree. Plain \`git stash\` leaves untracked files where they are. Later, \`git stash pop\` brings the changes back.
 
 ## Naming branches
 
@@ -1356,7 +1388,7 @@ $ git branch -d add-search
 Deleted branch add-search (was 7d3e9f1).
 \`\`\`
 
-Deleting a merged branch removes only the pointer. The commits stay in history, reachable through the branch they were merged into. \`-d\` refuses to delete a branch whose commits haven't been merged anywhere, which protects you from losing work. \`-D\` deletes it anyway, so use it only when you really mean to abandon those commits.
+Deleting a merged branch removes only the pointer. The commits stay in history, reachable through the branch they were merged into. \`-d\` refuses to delete a branch whose commits aren't merged into its upstream branch (or into your current branch, if it has no upstream), which protects you from losing work. \`-D\` deletes it anyway, so use it only when you really mean to abandon those commits.
 
 ## Pausing a feature for an urgent fix
 
@@ -1364,7 +1396,7 @@ Sam is halfway through \`add-search\` when Alex reports a broken footer link. Sa
           keyTerms: [
             { term: "Branch", definition: "A movable pointer to a commit; creating one copies no files." },
             { term: "git switch -c", definition: "Create a new branch at the current commit and switch to it." },
-            { term: "Stash", definition: "A temporary store for uncommitted changes, used with git stash and git stash pop." },
+            { term: "Stash", definition: "A temporary store for uncommitted changes, used with git stash and git stash pop. Add -u to include untracked files." },
           ],
           exercise: {
             type: "predict",
@@ -1676,14 +1708,28 @@ git commit -am "Change title"
 git merge rename-title
 \`\`\`
 
-Open index.html, choose the final title and delete every marker line. Check the file, stage it with \`git add index.html\`, and finish the merge with \`git commit\`. Paste the output of \`git merge rename-title\` and of \`git log --oneline --graph\`.`,
+Open index.html, choose the final title and delete every marker line. Check the file, stage it with \`git add index.html\`, and finish the merge with \`git commit\`. Then practise setting unfinished work aside:
+
+\`\`\`bash
+echo "<p>Draft</p>" >> index.html
+echo "ideas" > notes.txt
+git stash -u
+git status --short
+git stash pop
+git status --short
+git restore index.html
+rm notes.txt
+\`\`\`
+
+Paste the output of \`git merge rename-title\`, of \`git log --oneline --graph\` and of both \`git status --short\` commands.`,
             guidance: `Check your work against these points:
 
 - The merge stops with \`CONFLICT (content): Merge conflict in index.html\` and \`Automatic merge failed; fix conflicts and then commit the result.\`
 - Before you edit, main's version sits between \`<<<<<<< HEAD\` and \`=======\`, and the rename-title version between \`=======\` and \`>>>>>>> rename-title\`. \`git status --short\` lists the file as \`UU index.html\`.
 - After resolving, the file has one \`<h1>\` line and no \`<<<<<<<\`, \`=======\` or \`>>>>>>>\` lines. Check the result before you stage it, because staging is how you tell Git the conflict is resolved.
 - \`git commit\` opens your editor with the message \`Merge branch 'rename-title'\`; save and close it to finish.
-- \`git log --oneline --graph\` shows two lines of history joining at a merge commit.`,
+- \`git log --oneline --graph\` shows two lines of history joining at a merge commit.
+- The first \`git status --short\` after the stash prints nothing, because \`-u\` took the new file too. After \`git stash pop\` it shows \` M index.html\` and \`?? notes.txt\`. The last two commands discard that practice work.`,
             modelAnswer: `\`\`\`console
 $ git merge rename-title
 Auto-merging index.html
@@ -1696,9 +1742,28 @@ $ git log --oneline --graph
 * | 03caccc Change title
 |/
 * af3470d Add title
+$ git stash -u
+Saved working directory and index state WIP on main: aabf295 Merge branch 'rename-title'
+$ git status --short
+$ git stash pop
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+\tmodified:   index.html
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+\tnotes.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+Dropped refs/stash@{0} (12dc0290c7b5e4eed9da0377a194eab715a5f072)
+$ git status --short
+ M index.html
+?? notes.txt
 \`\`\`
 
-I kept both ideas as \`<h1>Sam's Family Recipes</h1>\`, deleted the three marker lines, checked the file, then ran git add and git commit.`,
+I kept both ideas as \`<h1>Sam's Family Recipes</h1>\`, deleted the three marker lines, checked the file, then ran git add and git commit. The stash emptied the working tree, and popping it brought both changes back.`,
           },
           check: [
             {
@@ -1904,7 +1969,7 @@ Your first push needs to prove who you are. GitHub doesn't accept your account p
 ssh-keygen -t ed25519 -C "sam@example.com"
 \`\`\`
 
-This writes a private key, \`~/.ssh/id_ed25519\`, which never leaves your computer, and a public key, \`~/.ssh/id_ed25519.pub\`. On GitHub, open **Settings**, then **SSH and GPG keys**, choose **New SSH key** and paste the contents of the \`.pub\` file. Then test the connection:
+If it asks to overwrite an existing key, answer \`n\` and use the key you already have. Choose a passphrase when asked. The command writes a private key, \`~/.ssh/id_ed25519\`, which never leaves your computer, and a public key, \`~/.ssh/id_ed25519.pub\`. On GitHub, open **Settings**, then **SSH and GPG keys**, choose **New SSH key** and paste the contents of the \`.pub\` file. Then test the connection. The first time, SSH shows the fingerprint of GitHub's key. Compare it with the fingerprints published in GitHub's documentation before you type \`yes\`.
 
 \`\`\`console
 $ ssh -T git@github.com
@@ -2128,7 +2193,7 @@ $ git pull
 $ git branch -d fix-footer-link
 \`\`\`
 
-If the PR was squashed or rebased, \`git branch -d\` may report that the branch isn't fully merged, because the commits on \`main\` have different hashes from yours. Once you've confirmed the PR was merged, \`git branch -D\` deletes it.`,
+If the PR was squashed or rebased, the commits on \`main\` have different hashes from yours. \`git branch -d\` may then warn that the branch isn't merged to \`HEAD\`, or refuse to delete it once the deleted remote branch has been pruned from your repository (\`git fetch --prune\`). Once you've confirmed the PR was merged, \`git branch -D\` deletes it.`,
           keyTerms: [
             { term: "Pull request", definition: "A GitHub proposal to merge a compare branch into a base branch, with discussion and review." },
             { term: "Base branch", definition: "The branch a pull request will merge into, usually main." },
@@ -2513,6 +2578,8 @@ $ git commit -m "Stop tracking debug log"
 
 The file disappears from future snapshots, but it's still in the old ones. For an ordinary log file that's fine. For a password or API key it is not, which is the subject of the next lesson.
 
+Keeping the file applies to your copy only. The commit records a deletion, so when a teammate pulls it, Git deletes their copy. If it's a settings file they need, ask them to back it up first.
+
 ## README.md: the front door
 
 GitHub displays \`README.md\` on the repository's main page, so it is the first thing visitors read. It's written in Markdown. A useful README answers five questions:
@@ -2549,7 +2616,7 @@ Sam's repository contains \`.DS_Store\`, \`debug.log\` and \`node_modules/\`. Sa
 echo "debug" > debug.log
 git add debug.log
 git commit -m "Add log by mistake"
-echo "*.log" > .gitignore
+echo "*.log" >> .gitignore
 echo "more" >> debug.log
 git status --short
 git rm --cached debug.log
@@ -2563,9 +2630,9 @@ ls
 Paste the output of both \`git status --short\` commands, the last commit and \`ls\`. Then explain in one sentence why the first status still listed debug.log.`,
             guidance: `Check your output against these points:
 
-- The first \`git status --short\` shows \` M debug.log\` and \`?? .gitignore\`: the new rule doesn't stop Git tracking a file it already tracks.
+- The first \`git status --short\` shows \` M debug.log\` and \`?? .gitignore\` (\` M .gitignore\` if the repository already had one): the new rule doesn't stop Git tracking a file it already tracks.
 - \`git rm --cached debug.log\` prints \`rm 'debug.log'\`. It removes the file from the staging area only.
-- The commit reports \`delete mode 100644 debug.log\` and \`create mode 100644 .gitignore\`. The file leaves the next snapshot, not your disk.
+- The commit reports \`delete mode 100644 debug.log\`, and also \`create mode 100644 .gitignore\` if that file is new. The log file leaves the next snapshot, not your disk.
 - The second \`git status --short\` prints nothing, even though debug.log changed again, because it is now untracked and ignored.
 - \`ls\` still lists debug.log.
 - A strong explanation says that .gitignore only applies to files Git isn't already tracking.`,
@@ -2670,7 +2737,7 @@ const WEATHER_API_KEY = "wk-4f9a8c2e7b1d3065";
 
 The misconception to drop is "I'll force-push a cleaned history and the secret is gone." Rotation is the fix; cleaning history is tidying up afterwards.
 
-If you notice the secret *before* pushing, it exists only on your machine. Remove it and amend or reset the unpushed commit, as in module 2. If there's any doubt about whether it left your machine, rotate it anyway: rotating is cheap, and a leak is not.
+If you notice the secret *before* pushing, it exists only on your machine. If it is in your latest commit, remove it and amend that commit. If it is in an earlier unpushed commit, amending is not enough: use \`git reset\` to go back to the commit before it, commit again without the secret, and check \`git log -p\` before you push. If there's any doubt about whether it left your machine, rotate it anyway: rotating is cheap, and a leak is not.
 
 ## Keeping secrets out in the first place
 
@@ -3027,7 +3094,7 @@ The Academy can't inspect your repository, so you check each milestone yourself.
       {
         id: "local-history",
         title: "Start with clean local history",
-        description: "Create the project folder and repository, add a .gitignore first, then build the first version of the site in small commits.",
+        description: "Create the project folder and repository, add a .gitignore first, then build the first version of the site in small commits. For the licence, copy the text of one from choosealicense.com into a file called LICENSE and fill in any year and name it asks for.",
         checks: [
           "git status shows \"nothing to commit, working tree clean\"",
           "git log --oneline shows at least four commits with imperative, specific summaries",
@@ -3059,7 +3126,7 @@ The Academy can't inspect your repository, so you check each milestone yourself.
       {
         id: "deliberate-conflict",
         title: "Create and resolve a merge conflict",
-        description: "Create two branches from the same commit and change the same line differently on each, for example the site title. Merge one through a pull request. Then update your local main with git switch main and git pull, switch to the second branch, run git merge main, resolve the conflict, push, and merge its pull request.",
+        description: "Create two branches from the same commit and change the same line differently on each, for example the site title. Merge one through a pull request. Then update your local main with git switch main and git pull, switch to the second branch, run git merge main, resolve the conflict, push, and merge its pull request. Merge both pull requests with Create a merge commit, not squash or rebase, so the commit that resolved the conflict stays in main.",
         checks: [
           "git merge reported \"CONFLICT (content)\" for the file you edited on both branches",
           "After resolving, a search for <<<<<<<, ======= and >>>>>>> in your files finds nothing",
@@ -3097,8 +3164,8 @@ The Academy can't inspect your repository, so you check each milestone yourself.
       },
       {
         name: "History shows the workflow",
-        steps: "Run git log --oneline --graph on main.",
-        expected: "The graph shows merges from at least two feature branches, including the merge commit that resolved the deliberate conflict, and no conflict markers in any file.",
+        steps: "Run git log --oneline --graph on main. Then run git grep -nE \"^(<<<<<<<|=======|>>>>>>>)\" to search the tracked files for conflict markers.",
+        expected: "The graph shows merges from at least two feature branches, including the merge commit that resolved the deliberate conflict. The git grep command prints nothing.",
       },
       {
         name: "Publishing follows main",
@@ -3179,48 +3246,60 @@ The Academy can't inspect your repository, so you check each milestone yourself.
       },
       {
         type: "scenario",
-        scenario: "You edit `index.html` and `style.css`, run `git add style.css`, then `git commit -m \"Darken link colour\"`.",
-        prompt: "What does `git status` show afterwards?",
+        scenario: "You make a good change to `style.css` and stage it. Then you try an experiment in the same file, don't stage it, and decide it was a mistake.",
+        prompt: "Which command drops the experiment and keeps the good change staged?",
         options: [
-          "index.html under \"Changes not staged for commit\"",
-          "\"nothing to commit, working tree clean\"",
-          "index.html and style.css under \"Changes to be committed\"",
-          "Both files under \"Untracked files\"",
+          "git restore style.css",
+          "git restore --staged style.css",
+          "git reset --hard",
+          "git commit --amend",
         ],
         answer: 0,
         feedback: [
-          "Correct: index.html was never staged, so its edit is still waiting in the working tree.",
-          "The index.html edit hasn't been committed, so the tree isn't clean.",
-          "Nothing is staged after the commit: style.css was committed, and index.html was never added.",
-          "Both files are tracked, so neither is untracked.",
+          "Correct: plain restore copies the staged version over the working tree, so only the unstaged experiment goes.",
+          "This unstages the good change and leaves the experiment in the file.",
+          "This discards all uncommitted changes, so the good change goes too.",
+          "This puts the staged change into the last commit and leaves the experiment in the file.",
         ],
-        explain: "A commit records only the staging area. Unstaged edits remain as modified files.",
+        explain: "git restore takes the staged version by default, so it removes only edits you made after staging.",
       },
       {
-        type: "single",
-        prompt: "Which is the most accurate description of what a commit stores?",
+        type: "scenario",
+        scenario: "Your last three commits are called \"wip\", \"more wip\" and \"wip again\". You haven't pushed any of them. You want one commit that holds all their changes and has a clear message. `HEAD~3` means the commit three before HEAD.",
+        prompt: "What should you run before a new git commit?",
         options: [
-          "A snapshot of all tracked files, an author, a message and a link to its parent",
-          "The lines that changed since the previous commit",
-          "A copy of all files in the folder, tracked or not",
-          "A list of commands you ran since the last commit",
+          "git reset --soft HEAD~3",
+          "git reset --hard HEAD~3",
+          "git revert --no-edit HEAD~3",
+          "git restore --staged .",
         ],
         answer: 0,
         feedback: [
-          "Correct: commits are snapshots linked to their parents.",
-          "This is the 'commits are diffs' misconception; diffs are computed on demand.",
-          "Untracked files are never included.",
-          "Git records content, not the commands you typed.",
+          "Correct: the branch moves back three commits and all their changes stay staged, ready for one new commit.",
+          "--hard moves the branch back too, but it discards the changes you want to keep.",
+          "This adds a commit that undoes one older commit; the three wip commits stay in the history.",
+          "This only unstages changes. It doesn't touch commits you've already made.",
         ],
-        explain: "Each commit is a full snapshot with metadata and a parent link.",
+        explain: "Unpushed commits are safe to replace. A soft reset removes the commits but keeps their changes staged.",
       },
       {
-        type: "code",
-        language: "text",
-        prompt: "Complete the command that shows exactly what your next commit will contain.",
-        code: "git diff ____",
-        accept: ["--staged", "--cached"],
-        explain: "git diff --staged compares the staging area with the last commit.",
+        type: "scenario",
+        scenario: "You ran `git reset --hard HEAD~1` on a commit you had never pushed, then realised you still need it.",
+        prompt: "How do you get the commit back?",
+        options: [
+          "Find its hash in git reflog, then git reset --hard to it",
+          "Run git restore . to reload the files from that commit",
+          "Run git revert HEAD to reverse the reset you just ran",
+          "Run git pull to download the commit from the remote",
+        ],
+        answer: 0,
+        feedback: [
+          "Correct: the reflog records where HEAD pointed before the reset, and --hard brings the files back as well as the commit.",
+          "restore takes files from the staging area by default, which now matches the earlier commit.",
+          "revert undoes the changes of a commit; it would undo the one you are now on.",
+          "You never pushed the commit, so the remote doesn't have it.",
+        ],
+        explain: "git reflog lists recent positions of HEAD, so you can usually recover a commit after a mistaken reset. --hard also discards uncommitted edits, so check git status first.",
       },
       {
         type: "multi",
@@ -3255,47 +3334,61 @@ git push`,
         explain: "--amend replaces a commit your teammates already have, so the push is rejected unless forced, and forcing it would rewrite shared history. A new commit fixes the typo and can be pushed normally.",
       },
       {
-        type: "fill",
-        prompt: "To create a new branch called add-search and switch to it in one command, run git switch ____ add-search.",
-        accept: ["-c", "--create"],
-        explain: "git switch -c creates the branch at the current commit and switches to it.",
+        type: "scenario",
+        scenario: "You have edited `index.html`, which Git tracks, and created `search.js`, which you have never added. You run `git stash`.",
+        prompt: "What does `git status --short` list now?",
+        options: [
+          "Only search.js, marked as untracked",
+          "Nothing, because the working tree is clean",
+          "Only index.html, marked as modified",
+          "Both files, just as before the stash",
+        ],
+        answer: 0,
+        feedback: [
+          "Correct: plain git stash leaves untracked files where they are.",
+          "That would need git stash -u, which includes untracked files.",
+          "index.html is tracked, so its edit is exactly what git stash saves.",
+          "The edit to the tracked file has been set aside.",
+        ],
+        explain: "git stash saves changes to tracked files. Use git stash -u to take new untracked files too.",
       },
       {
         type: "scenario",
-        scenario: "`main` has gained two new commits since you created `add-footer`, and `add-footer` has three commits of its own. None of them touch the same lines. You run `git merge add-footer` on main.",
-        prompt: "What happens?",
+        scenario: "`main` has gained two commits since you created `add-footer`, which has three commits of its own. None of them touch the same lines. You are on `add-footer` and run `git merge main`.",
+        prompt: "Which branches point at a different commit afterwards?",
         options: [
-          "Git creates a merge commit with two parents",
-          "Git fast-forwards main to the tip of add-footer",
-          "Git stops with a conflict, because both branches changed",
-          "Git refuses to merge until you rebase add-footer onto main",
+          "Only add-footer, which moves to a new merge commit",
+          "Only main, which moves to a new merge commit",
+          "Both, because they now share one merge commit",
+          "Neither, because the merge waits until you push",
         ],
         answer: 0,
         feedback: [
-          "Correct: the branches have diverged, so a three-way merge records their joining.",
-          "A fast-forward is only possible if main has no commits of its own since the split.",
-          "Without overlapping edits there is nothing to conflict.",
-          "Merging diverged branches is exactly what git merge does.",
+          "Correct: the merge commit is made on the branch you are on, and main stays where it was.",
+          "git merge main brings main's work into your current branch; it doesn't move main.",
+          "main would reach the merge commit only if you then switched to it and merged add-footer.",
+          "Merging is a local operation. Pushing only sends the result to the remote.",
         ],
-        explain: "Diverged branches without overlapping edits merge cleanly into a merge commit.",
+        explain: "git merge changes the current branch only. Here both branches have new commits, so Git makes a merge commit on add-footer.",
       },
       {
-        type: "single",
-        prompt: "During a conflict, which part of the file shows your current branch's version?",
+        type: "scenario",
+        scenario: "A page heading said \"Soups\". Your branch changed it to \"Soups and stews\". The branch you are merging in changed the same line to \"Vegan soups\". Git reports a conflict, and you want one heading that includes both changes.",
+        prompt: "Which edited version should you stage?",
         options: [
-          "The lines between <<<<<<< HEAD and =======",
-          "The lines between ======= and >>>>>>>",
-          "The lines after >>>>>>>",
-          "Your version is saved in a separate .orig file instead",
+          "One heading, \"Vegan soups and stews\", with no marker lines",
+          "One heading, \"Soups and stews\", with no marker lines",
+          "Both headings, one above the other, with no marker lines",
+          "Both headings, with the three marker lines left in for Git to remove",
         ],
         answer: 0,
         feedback: [
-          "Correct: HEAD is your current branch, shown first.",
-          "That section is the incoming branch's version.",
-          "Lines after the closing marker are ordinary, non-conflicting content.",
-          "Both versions appear in the file itself, between the markers.",
+          "Correct: you write the combined line yourself and delete every marker.",
+          "This keeps only your branch's change and drops the incoming one.",
+          "The page would then show two headings, and neither holds both changes.",
+          "Git doesn't remove the markers. They would be committed as part of the page.",
         ],
-        explain: "Top section: HEAD (current branch). Bottom section: the branch being merged in.",
+        explain: "Resolving a conflict means writing the final content you want, which can combine both sides, and deleting all three marker lines.",
       },
       {
         type: "order",
@@ -3316,7 +3409,7 @@ git push`,
         scenario: "You want to fix a typo in an open-source project's README. You don't have write access to the repository.",
         prompt: "How do you contribute the fix?",
         options: [
-          "Fork the repository, push a branch to your fork, and open a pull request to the original repository",
+          "Fork it, push a branch to your fork and open a pull request",
           "Clone the repository and push your branch straight to it",
           "Email the project a copy of the whole repository with your change",
           "Open an issue that contains the entire corrected README",
@@ -3331,41 +3424,42 @@ git push`,
         explain: "Without write access, fork, push to your fork, and open a pull request against the original.",
       },
       {
-        type: "single",
-        prompt: "You run `git push` and it's rejected with \"fetch first\". What does that mean?",
+        type: "scenario",
+        scenario: "Your `git push` is rejected with \"fetch first\". You run `git fetch`, then run `git push` again straight away.",
+        prompt: "What happens to the second push?",
         options: [
-          "The remote has commits you don't have yet, so integrate them first",
-          "Your internet connection dropped partway through uploading the commits",
-          "You don't have permission to push to this repository's default branch",
-          "Your commits contain a conflict",
+          "It's rejected again, because your branch still lacks the new commits",
+          "It succeeds, because fetching merged the new commits into your branch",
+          "It succeeds, but it overwrites your teammate's commits on the remote",
+          "It's rejected, because fetching removed your own unpushed commits",
         ],
         answer: 0,
         feedback: [
-          "Correct: git pull, resolve and test, then push.",
-          "A network failure gives a different error.",
-          "A permission problem gives an authentication or access error.",
-          "Conflicts are resolved locally during a merge; the push hasn't got that far.",
+          "Correct: fetch only updates origin/main. Merge it, or use git pull, then test and push.",
+          "fetch downloads commits but doesn't merge them. git pull does both.",
+          "A plain push never overwrites commits you haven't integrated. Only a forced push can.",
+          "fetch leaves your branch and your commits alone.",
         ],
-        explain: "A \"fetch first\" rejection protects commits on the remote that you haven't integrated.",
+        explain: "A push is accepted only when your branch contains the remote's commits. Fetching downloads them; merging or pulling integrates them.",
       },
       {
         type: "scenario",
-        scenario: "A file called `debug.log` was committed weeks ago. You add `*.log` to `.gitignore`, but Git keeps reporting changes to `debug.log`.",
-        prompt: "What should you do?",
+        scenario: "You run `git rm --cached config.local.json`, commit and push. Your teammate has an unchanged copy of that file and runs `git pull`.",
+        prompt: "What happens to your teammate's file?",
         options: [
-          "Run git rm --cached debug.log and commit, so Git stops tracking it",
-          "Nothing: the new .gitignore pattern starts working after your next push",
-          "Change the pattern to !*.log",
-          "Delete the .git folder and start a new repository without debug.log",
+          "Git deletes it, because your commit records a deletion",
+          "It stays on disk, and Git now lists it as untracked",
+          "Git stops the pull and reports a merge conflict",
+          "Nothing, because --cached only ever affects your copy",
         ],
         answer: 0,
         feedback: [
-          "Correct: .gitignore only affects untracked files, so remove it from the index.",
-          ".gitignore works locally and immediately, but never for tracked files.",
-          "! re-includes files, the opposite of what you want.",
-          "That destroys your entire history to fix one file.",
+          "Correct: pulling a commit that removes a tracked file removes it from their folder too.",
+          "That is what happens on your machine, not on a machine that pulls the commit.",
+          "Their copy is unchanged, so there is nothing to conflict with.",
+          "--cached protects the file only where you run the command.",
         ],
-        explain: "Tracked files stay tracked until you git rm --cached them.",
+        explain: "git rm --cached keeps your file, but others lose theirs when they pull the deletion. Warn them to back up settings files.",
       },
       {
         type: "scenario",

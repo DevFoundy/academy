@@ -1,0 +1,386 @@
+{
+ "course": "game-design-gameplay-programming",
+ "reviewer": "AI review, by a reviewer separate from the one who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "full first review, then a check of the corrections by the same reviewer",
+ "scores": {
+  "technicalAccuracy": 24,
+  "educationalClarity": 19,
+  "practicalExercises": 14,
+  "assessmentQuality": 14,
+  "curriculumStructure": 9,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 5
+ },
+ "total": 94,
+ "rationale": {
+  "technicalAccuracy": "No false statement found in the changed text. Exercise results and starter behaviour match my runs.",
+  "educationalClarity": "Worked examples agree with the code. One lesson example still models a locked door differently from its exercise.",
+  "practicalExercises": "All 13 references pass, and every prompt-breaking wrong solution I tried now fails. The key-and-door tests reject any-key solutions and accept five differently written correct ones.",
+  "assessmentQuality": "Changed keys check out, and the replaced final questions test transfer. Many questions remain close to lesson wording.",
+  "curriculumStructure": "The prerequisite and four browser rules close most of the gap, but browser skills are still taught mainly by a starter listing.",
+  "capstoneQuality": "Testable, fairly timed, and the starter runs, extends and survives old or damaged saves. It remains a very large project for someone new to browser code.",
+  "accessibilityPresentation": "Menu rows, dual cues, live regions and flash warnings are consistent. I found nothing still open."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 75,
+   "findings": {
+    "critical": 1,
+    "major": 10,
+    "minor": 18
+   }
+  },
+  {
+   "round": "check of the corrections",
+   "total": 92,
+   "findings": {
+    "critical": 0,
+    "major": 2,
+    "minor": 2
+   }
+  },
+  {
+   "round": "second check",
+   "total": 94,
+   "findings": {
+    "critical": 0,
+    "major": 0,
+    "minor": 1
+   }
+  }
+ ],
+ "contentHash": "0bf0a41d2a32e7e1",
+ "reviewedContentHash": "2888fdd6a7264d02",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "critical",
+   "where": "level-design-principles:exercise",
+   "problem": "The expected answer is false. In this test the exits are a->b, b->c and a->goal (needs k); c, which holds the key, has exits: [] and b has no exit back to a. A player who takes the key is stuck in c for ever and the goal can never be reached, which is exactly the lesson's own definition of a softlock, yet the test demands true. Run: a breadth-first search over (room, items held), i.e. what a player can actually walk, returns false and scores 4/5; it is rejected only by this test. The reference solution calls an unfinishable level completable because it opens doors in rooms the player can no longer return to.",
+   "status": "fixed",
+   "change": "Proved: a search over (room, items held) scored 4/5 on the old tests because the player is trapped in c. Test level now has two-way exits; the prompt states exits can be walked back. That search now passes 5/5, and a single-pass solution still fails."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "level-design-principles",
+   "problem": "The method finds levels that can never be completed; it does not find softlocks in general. A one-way drop past the key, or a consumable key spent on the wrong door, softlocks the player while this search still reports the goal reached. The takeaway 'check reachability automatically to prevent softlocks', the exercise title 'Check a level for softlocks' and module assessment 1's 'softlock checker' repeat the over-claim, so a learner will ship a level the tool calls safe.",
+   "status": "fixed",
+   "change": "Lesson now says the check is necessary, not sufficient, and describes the search over states. Objective, takeaway, exercise title, starter note and module assessment prompt corrected."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "tuning-tables",
+   "problem": "The invariant does not guarantee that with the course's own numbers, because maxSpeed is a cap the lantern never reaches. Ran updateLantern from the prototyping lesson with this table's accel 900 and drag 4.5 at 60 steps/s: straight-line top speed is 185, not 220 (210 at drag 4, 97.5 at drag 8). The worked example's repaired value, chaseSpeed 200, passes validation and still catches a fleeing lantern from 100 px behind in 4.1 s; adaptive level 5 (190) is also faster than the player. The false guarantee is repeated in the difficulty lesson ('always below the lantern's 220 maximum'), balance-and-difficulty:assessment:1, final:6 and the capstone.",
+   "status": "fixed",
+   "change": "Simulated: top speed 185 at accel 900, drag 4.5; a 200 px/s wisp catches the lantern in 4.13 s. Accel is now 1200 in both tables (220 reached at drag 2 to 5; wisp never catches it). Added a reachable-top-speed invariant, and matched the difficulty lesson and capstone check."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "feedback-and-game-feel:assessment:2",
+   "problem": "The keyed cause cannot happen with the numbers given. A press made during a 0.1 s freeze is at most 0.1 s old by the OS clock when the freeze ends, and the buffer is 0.12 s, so no press made during the freeze has expired. The feedback 'presses expire before the simulation can use them' is false here; a learner who does the arithmetic rejects the key, and no other option is right either.",
+   "status": "fixed",
+   "change": "0.3 s freeze, presses made early; feedback and explanation now do the arithmetic."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "progression-and-rewards",
+   "problem": "The rate doubles, and the stated correction barely moves it. With core weight 5 against 95 for the rest and +1 per miss, the mean gap is 9.61 drops, a 10.4% rate instead of 5%. Base weight 4 gives 10.22 drops, 9.8%. (Exact sum of the survival probabilities, run.) A learner copying this believes a +1 pity counter is nearly free.",
+   "status": "fixed",
+   "change": "Exact sum: base 5 +1 = 10.41%, base 4 +1 = 9.79%, base 2 +0.25 = 5.09 to 5.19%. Text now uses the last. Chance of a 60-drop drought falls from 4.6% to 0.4%."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "tunable-juice",
+   "problem": "False with the lesson's own numbers. Trauma adds before it is squared, so three quick light hits (0.2 each) give 0.6 squared = 0.36, more than one heavy hit (0.5 squared = 0.25), and five light hits reach 1.0, full shake. Squaring makes a single small hit subtle; it amplifies stacking relative to a single hit. Repeated in Common mistakes ('Without squaring ... stacked minor events shake as hard as major ones') and in check 0's explanation ('stacked minor events stay gentle').",
+   "status": "fixed",
+   "change": "0.6 squared = 0.36 against 0.5 squared = 0.25. Corrected in body, common mistakes and check explanation."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "tuning-tables:exercise",
+   "problem": "No test uses a value above max. Deleting '|| v > rule.max' passes all 7 tests, so a validator that cannot catch an over-fast wisp (the lesson's own 240 example) is marked correct. Accepting Infinity also passes 7/7 although the prompt asks for a finite number.",
+   "status": "fixed",
+   "change": "Mutant runs: the wrong solutions passed the old tests and fail the new ones; starter fails, reference and an independently written solution pass."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "progression-and-rewards:exercise",
+   "problem": "This test does not test its name. Replacing the total with a hard-coded 100 passes all 7 tests: with weights 1 and 3 the roll is 30, never goes below zero, and the fallback returns the last entry, 'q', which is the expected answer. The exercise's main idea, scaling by the total weight, is ungraded. Math.ceil instead of Math.round for the XP curve also passes 7/7.",
+   "status": "fixed",
+   "change": "Mutant runs: the wrong solutions passed the old tests and fail the new ones; starter fails, reference and an independently written solution pass."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "accessibility-in-games:exercise",
+   "problem": "A safety check that misses unsafe flashing is marked correct. A solution that counts flashes per whole clock second (Math.floor(time)) passes 7/7 but returns false for [2.6, 2.8, 3.1, 3.3], four flashes in 0.7 s. No test has a burst crossing a second boundary, although the sliding window is the point of the exercise.",
+   "status": "fixed",
+   "change": "Mutant runs: the wrong solutions passed the old tests and fail the new ones; starter fails, reference and an independently written solution pass."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "The capstone rests on browser skills the course neither teaches nor requires. The prerequisites accept a small game 'in any engine', but no lesson contains a line of Canvas drawing, Web Audio, keydown handling, matchMedia, saving to localStorage or a node --test file; they appear only as names and links. The 'live region' required by the Remap conflict test case appears nowhere else in the file. Nor does any lesson say that an AudioContext must be created or resumed from a user gesture (https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Best_practices), so a learner's title-screen or first sound will be silent with no explanation.",
+   "status": "fixed",
+   "change": "Added a five-file browser starter to the project brief (canvas, input, sound after a key press, saved settings, matchMedia default, live region, node --test), four browser rules in the last lesson, and a prerequisite line. Extracted from the published text and run: 2 Node tests pass; headless Chrome confirms movement, running AudioContext after a key, dash sound, live-region text, saving, reload, corrupt save, reduced-motion default and no page errors."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "Ten hours does not fit the work: 11 requirements covering a deterministic engine, state-machine enemies, three arenas, remapping with conflict handling, six kinds of screen, seven accessibility settings, synthesised audio with captions, telemetry and its viewer, a tested module set, a design document, and at least two moderated playtests with a report and changes. That is for an intermediate learner who has never been shown the browser APIs. Recruiting and running two sessions alone takes several hours.",
+   "status": "fixed",
+   "change": "600 raised to 1800 minutes; the validator allows 2400. docs/CONTENT_SCHEMA.md still says 1200, but other courses already exceed that."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "events-components-and-data:exercise",
+   "problem": "The prompt also requires that a handler removed by another handler mid-emit is still called. A bus that checks list.includes(h) before each call breaks that rule and passes 5/5. The reference solution has a flaw too: subscribe the same function twice and call the first unsubscribe twice, and both subscriptions are gone (ran: 0 calls, should be 1).",
+   "status": "fixed",
+   "change": "Mutant runs: the wrong solutions passed the old tests and fail the new ones; starter fails, reference and an independently written solution pass. Reference solution now stores one entry per subscription."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "input-buffering-and-coyote-time:exercise",
+   "problem": "Wrong buffers pass 7/7: one that forgets every action when any press is consumed, one that holds a single press in total, and one using < instead of the specified <= in both functions (which also treats lastGroundedTime 0 as never grounded). The prompt says consume 'removes that press'.",
+   "status": "fixed",
+   "change": "Mutant runs: the wrong solutions passed the old tests and fail the new ones; starter fails, reference and an independently written solution pass."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "performance-budgets:exercise",
+   "problem": "Two wrong solutions pass 5/5: plain .sort(), which puts id 10 before id 2, and Math.trunc instead of the specified Math.floor, which merges the cells on either side of zero. Hint 1 even shows a negative cell, but no test uses negative coordinates.",
+   "status": "fixed",
+   "change": "The wrong solution passed the old tests and fails the new one; starter fails, reference passes."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "fixed-timestep-and-determinism:exercise",
+   "problem": "Clamping the accumulator instead of the frame time (accumulator = Math.min(accumulator + frameTime, maxFrame)) passes 6/6 although step 1 of the prompt says to clamp frameTime.",
+   "status": "fixed",
+   "change": "The wrong solution passed the old tests and fails the new one; starter fails, reference passes."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "difficulty-and-assist:exercise",
+   "problem": "Every test uses step: 1, so ignoring t.step and adding or subtracting 1 passes 7/7.",
+   "status": "fixed",
+   "change": "The wrong solution passed the old tests and fails the new one; starter fails, reference passes."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "fixed-timestep-and-determinism",
+   "problem": "Not exactly in all three cases. Running the lesson's accumulator for 1,440 frames of 1/144 s gives 599 steps, because the additions round; 30 and 60 Hz give 600. A learner who asserts 600 steps gets a failing test and suspects their loop.",
+   "status": "fixed",
+   "change": "Ran the accumulator: 599 steps at 144 Hz, 600 at 30, 60, 75 and 120. Text corrected."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "A correct build can fail this. The required frame-time clamp discards time whenever a frame takes longer than 0.25 s, so a throttled tab moves the lantern less per real second; that is the behaviour the fixed-step lesson describes ('The game slows down instead of freezing').",
+   "status": "fixed",
+   "change": "Milestone check now covers refresh rate only, plus slowing after a stall."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "tunable-juice",
+   "problem": "The lesson scales simulation time for hit-stop, then the architecture module insists every update receives exactly STEP. Nothing says how the two fit. Multiplying the step by 0.05 gives a variable timestep, which the capstone forbids, and driving the timer from frame dt inside gameplay breaks replays.",
+   "status": "fixed",
+   "change": "Added a short section to the fixed-step lesson and a pointer from the hit-stop section."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "prototyping-to-answer-questions",
+   "problem": "The code does not do that, and the test is confounded. At drag 8 the lantern takes 0.35 s to lose 95% of its speed, and its top speed falls to 97.5 px/s against 210 at drag 4 (ran). Testers were comparing speed as well as momentum, in a lesson about answering one question at a time.",
+   "status": "fixed",
+   "change": "0.35 s to lose 95% of speed; top speed 130 at the new accel. Text corrected and the confound named."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "prototyping-to-answer-questions",
+   "problem": "Diagonal input is not normalised, so holding two directions accelerates 1.41 times harder. With the tuning table's drag 4.5 the lantern reaches 220 diagonally but only 185 straight (ran). This is a well-known movement bug and learners will carry this function into the capstone.",
+   "status": "fixed",
+   "change": "Input is normalised in updateLantern; straight and diagonal top speeds now match in simulation. The first correction settled only part of this. The rest was filed again as a round 2 finding and settled there."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "hud-and-menu-ux",
+   "problem": "A health bar floating over a character is not diegetic in the standard classification: it sits in the world's geometry but the character is unaware of it, which makes it spatial. See https://www.gamedeveloper.com/design/user-interface-design-in-video-games, which summarises Fagerholt and Lorentzon and uses floating player names as its spatial example. It also contradicts the lesson's key term, 'exists inside the game world'.",
+   "status": "fixed",
+   "change": "Checked against the cited Game Developer article. Health bar over a character is now described as spatial."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "hud-and-menu-ux",
+   "problem": "The six named rows contain no volume or sound control, but the next paragraph fixes a problem with 'the \"Volume\" row'. The reader cannot reconcile the two, and the capstone menu inherits the gap.",
+   "status": "fixed",
+   "change": "Menu now has nine named rows, including Sound, Volume and Captions; sound volume added to the capstone settings."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "feedback-and-game-feel:assessment:3",
+   "problem": "Keyed as keeping the player informed, but the replacement is sound alone, which a deaf player or someone playing muted does not get. The first lesson of the module says important information needs more than one channel. The tunable-juice worked example has the same gap ('hit-stop is replaced by a short sound').",
+   "status": "fixed",
+   "change": "Option, feedback and worked example now use an outline pulse with the sound."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "feedback-channels",
+   "problem": "The next lesson's table gives the same event flash: true, and playFeedback silently ignores the flash and hud fields, so the lanternLow warning never reaches the HUD.",
+   "status": "fixed",
+   "change": "Tables agree (flash: true) and playFeedback handles flash and hud."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "prototyping-to-answer-questions:exercise",
+   "problem": "Steps 2 and 3 can be done in either order: a team can choose paper or grey boxes before writing the success sign, and the lesson itself presents 'Pick the cheapest tool' before 'Decide the success sign in advance'. A learner who follows the lesson's order is marked wrong.",
+   "status": "fixed",
+   "change": "Two interchangeable steps merged; five steps remain."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "input-buffering-and-coyote-time:check:1",
+   "problem": "The faulty line assigns a variable to itself, so it can be picked without knowing what coyote time is.",
+   "status": "fixed",
+   "change": "Line 6 is now lastGroundedTime = now; explanation updated. Prompt unchanged."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "final:9",
+   "problem": "The final repeats questions the learner has already answered with feedback: this is level-design-principles check 0 with shorter labels, final:1 reuses an item from the first lesson's sorting exercise, and final:6 is the tuning lesson's worked example with the same numbers (240 and 220). They test recall, not transfer.",
+   "status": "fixed",
+   "change": "final:1, final:6 and final:9 use a new behaviour, invariant and mechanic."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "playtesting-and-telemetry",
+   "problem": "Two safety points are missing from consent. Nothing says to warn testers about flashing or strong motion before they play an unfinished build, although the course teaches photosensitive epilepsy, and nothing says to get a parent's or guardian's permission when the tester is a child, a common case for a small game.",
+   "status": "fixed",
+   "change": "Added flashing and motion warning, and parent or guardian permission for children, to the lesson and playtest milestone."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "major",
+   "where": "gameplay-architecture:assessment:3",
+   "problem": "Blind reader: duplicate stacks and wording gave the order away",
+   "status": "fixed",
+   "change": "Replaced with a single-answer question on the stack after push, push, pop, push."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "prototyping-to-answer-questions:check:1",
+   "problem": "Blind reader: other correct words rejected",
+   "status": "fixed",
+   "change": "Accepts evidence, insight, insights, lessons and information too."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "level-design-principles:check:0 and final:9",
+   "problem": "Blind reader doubted the order",
+   "status": "fixed",
+   "change": "Ruling says the key is right; check left alone, final:9 replaced under finding 27."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "info",
+   "where": "assessment-cues test",
+   "problem": "Fails at the time of writing because of probability-and-statistics-for-cs, not this course",
+   "status": "fixed",
+   "change": "This course has no failing check."
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "project",
+   "problem": "New fault. The starter breaks on the learner's first extension. Pressing M, as the text invites, saves the whole settings object including bindings. The saved bindings then replace the default ones, so an action added later is missing. Reproduced in headless Chrome: press M, add pulse: [\"KeyE\"] to defaults.bindings, call held(\"pulse\") in update, reload: 'Cannot read properties of undefined (reading 'some')', the frame loop stops and the canvas stays blank until storage is cleared. Without the isHeld call, the new key silently does nothing. Someone new to browser code will not connect this to an old save.",
+   "status": "fixed",
+   "change": "loadSettings merges bindings action by action and ignores values of the wrong type. Headless Chrome: a save made before a pulse action was added loads, draws, and the new key works while the saved motion setting is kept. Seven damaged saves (broken JSON, null, 5, a string, [], null bindings, wrong types) all load, move and dash with no page error. Added the localStorage.clear() hint."
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "level-design-principles:exercise",
+   "problem": "My first review missed this, and it is still open. A solution in which any key opens any door (items.size > 0 instead of items.has(exit.requires)) passes 5/5, and so does one that returns true whenever a second room was reached. Both false-expecting levels leave the player in the start room with no items, so matching the key to the door is never graded.",
+   "status": "fixed",
+   "change": "Added the wrong-key test. Any-key-opens-any-door and second-room solutions now score 5/6. The reference and four other correct solutions pass 6/6."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "level-design-principles:exercise",
+   "problem": "The data does not match the assumption: vault, goal and some key rooms have exits: []. A learner who takes the sentence as an instruction and adds a return edge for each listed exit fails the locked-door test, because the unlocked exit vault to hall becomes an unlocked way in (run: 4/5).",
+   "status": "fixed",
+   "change": "Every level now lists its return exits, with locked doors locked from both sides, and the prompt says so. Walking searches pass whether they follow listed exits only or add the missing or same-lock return exits."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The starter repeats the diagonal bug just fixed in the prototyping lesson: one key moves at 160 px/s, two keys at 226 (headless Chrome). Nothing keeps the lantern on the canvas either; holding right for a few seconds takes it to x = 859 on a 640-pixel canvas and it disappears.",
+   "status": "fixed",
+   "change": "Settles earlier finding 20. Starter normalises the direction and keeps the lantern on the canvas. Measured in headless Chrome: straight and diagonal speeds match (see fx-gd/drv3.mjs) and the lantern stops at the edge."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "level-design-principles",
+   "problem": "The lesson example lets the player leave the locked vault without the silver key, while the exercise built on it now says a locked door needs its key from both sides. The result of the check is the same either way; only the two models differ.",
+   "status": "fixed",
+   "change": "The lesson's vault door now needs the key from both sides, as in the exercise. The result of the check is the same."
+  }
+ ],
+ "needsHuman": [
+  "accessibility-in-games: Motion and flashing (photosensitive epilepsy, unchanged) and the flash audit exercise",
+  "playtesting-and-telemetry: Planning a session, step 3 (flash warning, consent, children) and the matching playtest milestone check",
+  "progression-and-rewards: note on legal questions around paid random rewards (unchanged)"
+ ],
+ "executed": [
+  "All 13 coding exercises extracted from the lessons file: every reference solution passes and every starter fails at least one test.",
+  "32 altered or independently written solutions against the tests. Wrong solutions pass in 8 exercises (see findings). Two wrong solutions each for tunable-juice, hud-and-menu-ux, state-machines, debugging-gameplay and level-design-principles were all rejected, and correct solutions written differently passed for tunable-juice, hud-and-menu-ux, state-machines and events-components-and-data.",
+  "Every test proposed in the findings: the reference solution passes it and the wrong solution it targets fails it. The changed level in the critical finding is reachable by a walking search.",
+  "updateLantern top speed and stopping time for accel 900 at drag 2, 4, 4.5 and 8, straight and diagonal; accel 1200 at drag 4 and 4.5; a chase at 200 px/s.",
+  "Pity-counter average rates by exact summation: base 5 +1 = 10.4%, base 4 +1 = 9.8%, base 2 +0.25 = 5.19%.",
+  "Accumulator step counts over 10 s at 30, 60, 75, 120 and 144 Hz; mulberry32 compared with its published form over 100,000 draws (identical); arena grid row widths (all 20).",
+  "Answer patterns for 90 questions: the key is the longest option in 7 of 44 single-answer questions, and select-all key counts vary. 34 of 44 keys are stored in second place, but the site shuffles options (src/core/scoring.js), so this is not a fault.",
+  "Web checks: Game Accessibility Guidelines full list, WCAG 2.2 SC 2.3.1, the MDA paper, MDN Web Audio best practices, and the existence of Godot 4.8-stable, Unity 6.7 LTS and three.js r187."
+ ],
+ "notChecked": [
+  "difficulty-and-assist and events-components-and-data were each tried with one genuinely wrong solution, besides the starter. Differently written correct solutions were run only for five exercises, including level-design-principles, where the test wrongly rejects them.",
+  "Capstone: I did not build it, so the time estimate is a judgement from the requirement list.",
+  "Browser behaviour (rendering, audio, live regions) was not run.",
+  "Links to other courses were not opened.",
+  "The claim that the course APIs were checked against MDN is the author's own.",
+  "Diegetic versus spatial UI was checked in a Game Developer article summarising the Fagerholt and Lorentzon thesis, not in the thesis."
+ ]
+}

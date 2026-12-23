@@ -1,0 +1,331 @@
+{
+ "course": "mentor-feedback-calibration",
+ "reviewer": "AI review, by a reviewer separate from the one who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "full first review, then a check of the corrections by the same reviewer",
+ "scores": {
+  "technicalAccuracy": 24,
+  "educationalClarity": 18,
+  "practicalExercises": 14,
+  "assessmentQuality": 14,
+  "curriculumStructure": 9,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 5
+ },
+ "total": 93,
+ "rationale": {
+  "technicalAccuracy": "All original and new statistics recompute correctly; Fleiss' kappa and control samples are now described properly. One leftover line on anchors.",
+  "educationalClarity": "The confidentiality and safeguarding cases now follow their own rules. Amy's contact route is left vague.",
+  "practicalExercises": "Sample answers now meet their own checklists. The QA sample omits narrow passes.",
+  "assessmentQuality": "Kappa is now scored from counts, with fresh numbers and sound distractors. One final answer stands out by length.",
+  "curriculumStructure": "Three-rater calculation is now taught from raw scores before the capstone needs it.",
+  "capstoneQuality": "Anchor and log tests can now fail, rater effects need not be invented, and ranking and mentor time are clear. The log test needs a timing rule.",
+  "accessibilityPresentation": "Consistent, readable and plain; the UK grade term is explained."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 87,
+   "findings": {
+    "critical": 0,
+    "major": 5,
+    "minor": 14
+   }
+  },
+  {
+   "round": "check of the corrections",
+   "total": 93,
+   "findings": {
+    "critical": 0,
+    "major": 0,
+    "minor": 5
+   }
+  }
+ ],
+ "contentHash": "29063387dfe943bb",
+ "reviewedContentHash": "a73b0c2ed77982ff",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "confidentiality-and-contact",
+   "problem": "The lesson has just listed three kinds of information a mentor must share: progress, safety concerns and \"Information the law requires you to share\". The model statement, which learners are told to write and use \"at every first meeting\", names only the first two and says there are exactly two. It therefore makes the over-broad promise the lesson warns against. The exercise guidance requires \"legal obligations\" as a named exception, but its own sample answer also omits it, so the sample fails its own checklist.",
+   "status": "fixed",
+   "change": "Proved from the lesson's own list of three. Statement and sample answer now open by saying secrecy can't be promised, and name progress, risk of harm (same day) and legal duties. The reviewer's 'stays between us, with three exceptions' was not used, because the lesson lists that phrase as a mistake. Exercise, mini-rubric, takeaway and module short answer match."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "confidentiality-and-contact",
+   "problem": "A 15-year-old has signalled that she has \"something else I don't want to say in the group\". The club meets on Saturdays, so the model response can leave her without any reply for up to a week. The decision on whether follow-up is needed comes only in step 4, after that session. The course itself says to refer the same day when worried, and the feedback on final:10 says silence may stop a learner seeking help. NSPCC guidance: \"You should never wait until a child or young person tells you directly that they are being abused before sharing concerns\" (https://learning.nspcc.org.uk/child-abuse-and-neglect/recognising-and-responding-to-abuse). Jonah does tell the coordinator the same day, so this is a gap in the response, not a failure to report.",
+   "status": "fixed",
+   "change": "Proved from the Saturday-only timetable and NSPCC guidance (never wait before sharing concerns). Jonah tells the named safeguarding lead and the coordinator the same day; the lead decides the reply that day; Amy hears back that day; emergency services first if immediate danger. The 'some weeks later' ending is gone."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "rater-drift",
+   "problem": "The six assistants have each scored these five reports, discussed them and recorded agreed levels. When one reappears \"not labelled\" in a batch they can recognise it and recall the agreed level, so it cannot test their standard reliably. The lesson also recommends using \"often an anchor\", which raters have studied with its level and annotation. Module 5 warns of exactly this memory effect, but this lesson never does, and the reflect exercise repeats the flaw (\"all assessors score two anchor portfolios unlabelled\").",
+   "status": "fixed",
+   "change": "Controls are now unfamiliar to the raters checked, in the body, case, common mistake, key term, exercise, questions, takeaways, monitoring lesson and stretch task. The last-term anchor check stays: a mismatch is still a signal, and the lesson now says a match proves less."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "This acceptance test cannot fail for the right reason. The project requires annotations that use the descriptor's language and \"say why the sample is not a level higher or lower\", so the annotation gives the level away even when the heading is hidden (compare the course's example: \"meeting level 3. Not level 4: ...\"). The expected result even has the tester \"using the annotations\". The anchor-samples worked example, step 6, has the same circular test.",
+   "status": "fixed",
+   "change": "Annotations must say why a sample is not a level higher or lower, so they reveal the level. The test now scores unseen samples with agreed levels. Step 6 and the order exercise in anchor-samples match."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "This is compulsory, but the data may contain no such effect. The minimum project has three mentors and six samples (three in fallback round 2), and mentors who mostly agree may show none. The course itself says small numbers swing a lot. Requiring two \"observed\" effects pushes learners to over-read noise, in the same sentence that asks them to interpret figures \"honestly\". A milestone check repeats it (\"At least two rater effects are named, each with evidence from your score tables\").",
+   "status": "fixed",
+   "change": "Requirement, brief item 7, milestone description and check, and two rubric levels now ask learners to examine two effects and say present, absent or cannot be judged."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "feedback-that-gets-used",
+   "problem": "The rule starts with \"If the same problem appears eight times, comment fully on one instance\". That leaves seven others, not five. The later check question counts correctly (eleven errors, \"the other ten\").",
+   "status": "fixed",
+   "change": "8 - 1 = 7. Changed."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "rater-drift",
+   "problem": "The numbers do not fit. 300 reports among six assistants is 50 each, or 2.5 batches of twenty, so about two or three controls each over three weeks. Yet Lucas scores two controls around week 1 and all six assistants score two more in week 2, which implies at least four batches (about 80 reports) each. Recomputed by program.",
+   "status": "fixed",
+   "change": "50 reports each = 5 batches of ten, one added control per batch (calc.py). Fits two controls in week 1 and two in week 2."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "cohens-kappa",
+   "problem": "Fleiss' kappa generalises Scott's pi, which uses pooled category rates, not Cohen's kappa (https://en.wikipedia.org/wiki/Fleiss%27_kappa, a page the course links: \"Fleiss's kappa is a generalisation of Scott's pi\"). The same lesson lists pooled totals as a mistake and names Scott's pi as a different statistic, so the difference matters here. Standard Fleiss' kappa also treats levels as unordered categories, which the sentence before might lead a reader to miss.",
+   "status": "fixed",
+   "change": "Confirmed on Wikipedia's Fleiss's kappa page: it generalises Scott's pi. Sentence and resource note rewritten."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The brief allows up to ten minutes a sample. Six samples (60 min), the session (90 min) and round 2 (30 min for three samples, 60 min for six) come to 180 to 210 minutes, before briefing and reading the rubric. Two hours is realistic only for very short samples such as the provided bug reports. Mentors are asked to agree on the basis of this figure.",
+   "status": "fixed",
+   "change": "calc.py: 180 to 210 minutes at ten minutes a sample, about 117 with the short samples, before reading the rubric. Now about two and a half hours, or up to four."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Each sample has scores on three to five criteria, but the brief never says how to rank samples whose disagreement differs by criterion. A sample can be worst on one criterion and unanimous on another. This choice decides which samples are rescored, so it affects the main result.",
+   "status": "fixed",
+   "change": "Ranking rule (total pairwise difference across criteria, larger single difference breaks ties) added to the brief, fallback route and milestone check."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "exact-adjacent-agreement",
+   "problem": "The capstone needs average pairwise exact and adjacent agreement from raw scores of three mentors, per criterion and overall. The only three-rater example starts from counts already made, covers exact agreement only (\"Do the same for adjacent agreement\") and never shows an overall figure across criteria. The arithmetic shown is correct.",
+   "status": "fixed",
+   "change": "Raw table for three raters, six samples and two criteria added; exact, adjacent, unanimous, overall and ranking all computed in calc.py (67%, 89%, 61%, 94%, 64%, 92%, 3 of 6). It keeps the original 4/3/5 pair counts."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "final:6",
+   "problem": "This repeats the numbers and the answer (0.60) of the lesson's worked example, also about 20 projects. final:7 likewise repeats the Daniel and Priya example (5 exact and 3 one apart out of 10, 80%). Both can be answered from memory. No scored question asks learners to work out pe or kappa from a table, although \"Calculate\" kappa is a course objective; only a self-marked reflection does.",
+   "status": "fixed",
+   "change": "final:6 now needs kappa from counts (po 0.80, pe 0.5067, kappa 0.5946). final:7 uses 20 samples, 11 exact and 6 one apart = 85%. The suggested 12 samples would echo a module 5 question."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "power-dual-relationships",
+   "problem": "The same paragraph says Leon raised it \"Six months later\". A learner who hid difficulties for six months is not an example of catching a problem early, and the case presents the safeguards as a success.",
+   "status": "fixed",
+   "change": "'Six months later' is now 'Six weeks later', which fits 'caught early'."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "safeguarding-and-wellbeing",
+   "problem": "Grace promises something outside her control. The safeguarding lead may have to share the information, and in the story puts Leon in touch with support services. Step 3 of the lesson says not to promise \"outcomes you cannot guarantee\".",
+   "status": "fixed",
+   "change": "Grace now says she will only tell the safeguarding lead, who may need to involve others."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "safeguarding-and-wellbeing",
+   "problem": "In a numbered sequence, emergency action comes fifth, after reassurance and explaining next steps. The exercise for the same lesson says it \"comes first\". A learner using the list as a checklist gets the less safe order.",
+   "status": "fixed",
+   "change": "Immediate danger moved above the numbered steps."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "onboarding-and-recalibration",
+   "problem": "This drops the \"most scores match the agreed level\" condition from the lesson's own example check. A mentor one level lenient on every testing score would pass unless a pass decision changed, yet that is the pattern the story says the check caught.",
+   "status": "fixed",
+   "change": "Condition added per criterion: a mentor one level lenient on one of four criteria still matches 75% overall, so a pooled figure could hide it. The general example matches."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "monitoring-and-quality-assurance",
+   "problem": "On the four-level scales used throughout, with the pass line between levels 2 and 3, \"within one level\" of the line covers levels 2 and 3, usually most of the work. For 120 projects and six mentors this can mean blind second-marking the majority, which defeats the purpose of sampling. The lesson never defines \"near the pass line\".",
+   "status": "fixed",
+   "change": "'Near' must now be defined narrowly in advance, with an example. The sample plan has an illustrative count of 41 of 120 (calc.py). The suggested 'one criterion level would change the decision' could still catch most work where every criterion must pass, so it was not used."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "feedback-grading-praise",
+   "problem": "This is the basis for a lesson objective and three scored questions, but it rests on an anecdote in a course that promises to go \"deeper into theory\". Research exists and is more qualified than the lesson suggests: Koenka et al. found grades linked to poorer achievement and motivation than comments, but better achievement than no feedback (https://scholars.duke.edu/publication/1427115). I read search summaries, not the full papers.",
+   "status": "fixed",
+   "change": "Koenka et al. (2021) abstract read on the Duke page and cited with its limit: it compares grades with comments and does not test a grade beside a comment."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "feedback-grading-praise",
+   "problem": "\"2:1\" is a UK degree class. It is never explained, and the worked example depends on it.",
+   "status": "fixed",
+   "change": "Upper second explained in the example."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "major",
+   "where": "safeguarding-and-wellbeing",
+   "problem": "'within the time your policy sets' allowed a delay in referring",
+   "status": "fixed",
+   "change": "Now the same day or sooner, in the steps, order exercise, questions and takeaways. Added what to do if the designated person can't be reached or is the subject of the concern."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "major",
+   "where": "pushback-and-emotion",
+   "problem": "Distress beyond the work was only signposted, even with a possible risk of harm",
+   "status": "fixed",
+   "change": "Added same-day referral, and emergency services first, in the body and the tearful-learner check."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "major",
+   "where": "final:10",
+   "problem": "Feedback put the reply off to the next working day",
+   "status": "fixed",
+   "change": "Prompt reply, same-day referral, emergency services first. Option 2 reworded; key unchanged."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "confidentiality-and-contact:check:1",
+   "problem": "No time limit for telling the coordinator",
+   "status": "fixed",
+   "change": "Same day added to the right option, feedback and explanation; prompt unchanged."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "project, log usability test",
+   "problem": "Same circular fault as finding 3: the log records the level being tested",
+   "status": "fixed",
+   "change": "Now uses an undiscussed sample whose level is left out of the log."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "specific-criteria-referenced-actionable:check:1",
+   "problem": "Reader's doubt: the order is a convention",
+   "status": "fixed",
+   "change": "Prompt already says 'the order used in this lesson'. Explanation now says it is a convention, and the model answer in check:0 follows it."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "final:8 and calibration-protocol exercise",
+   "problem": "Reader's doubt: agreement could be measured before the reveal",
+   "status": "fixed",
+   "change": "Item now says 'from the revealed scores, before discussion'."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "confidentiality-and-contact",
+   "problem": "New. The case says the policy allows contact only through the group chat, and step 3 rules out mentioning the matter there. The lesson also says to avoid private one-to-one messaging with minors. Yet Sam contacts Amy the same day by a route that is never named, so a learner may copy a private message.",
+   "status": "fixed",
+   "change": "Route named: the lead checks the number in the club's records is safe, then she and Sam phone together and log the call. The lead decides whether and when to tell a parent or carer. For a human to read."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "monitoring-and-quality-assurance",
+   "problem": "New. Both the definition and the sample plan add narrow fails but not narrow passes, unless the first marker flags them. A lenient marker is unlikely to flag a wrong pass, and the course itself says \"lenient errors are rarely complained about\".",
+   "status": "fixed",
+   "change": "Narrow passes added to the lesson and sample plan, with the reason. Count recomputed by program: 36 + 8 + 7 = 51 of 120."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "New. No timing is given. On the fallback route the undiscussed samples are the ones rescored in round 2, so agreeing a level before then would contaminate the \"after\" figure.",
+   "status": "fixed",
+   "change": "The level is agreed only once all round 2 scores are in."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "rater-drift",
+   "problem": "Leftover. The lesson now says a remembered anchor tests memory, not the standard, but this common mistake still tells teams to check drift against anchors.",
+   "status": "fixed",
+   "change": "Common mistake now says unfamiliar work with agreed levels."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:10",
+   "problem": "The right answer is 137 characters and the next longest is 109, so it stands out by length. It was already so before the correction.",
+   "status": "fixed",
+   "change": "Right option cut from 137 to 113 characters; the next longest is 109. 'Emergency services first' kept, because the suggested 'urgently' would lose it."
+  }
+ ],
+ "promptChanges": [
+  {
+   "where": "final:6",
+   "why": "Repeated the lesson's worked numbers. Final question, not a lesson check."
+  },
+  {
+   "where": "final:7",
+   "why": "Repeated the lesson's worked numbers. Final question, not a lesson check."
+  }
+ ],
+ "needsHuman": [
+  "confidentiality-and-contact: model statement, exercise and sample answer",
+  "confidentiality-and-contact: Amy case and the 14-year-old check",
+  "safeguarding-and-wellbeing: warning box, referral route when the designated person can't be reached, response steps, Leon case, order exercise, partner-threat check, takeaways",
+  "pushback-and-emotion: distress paragraph and tearful-learner check",
+  "boundaries-and-ethics module assessment: safeguarding role question and confidentiality short answer",
+  "final:10 and final:11: late-night private message and disclosure of harm"
+ ],
+ "executed": [
+  "work-mentor-feedback-calibration/stats.py, in the sandbox: recomputed exact and adjacent agreement, rater averages and spreads, pairwise counts, chance pairs, and po, pe and Cohen's kappa for every two-by-two table; kappa cross-checked with scikit-learn cohen_kappa_score. All stated figures match: 50%/80%; kappa 0.60, 0.44 and 0.45; pe 0.50, 0.82 and 0.5616; averages 1.67, 3.33 and 2.5; 67%; 33%/67%; 83%.",
+  "The same script showed that the 36-of-40, kappa about 0.4 scenario is achievable (34/2/2/2 gives 0.444), that the 4/3/5 pair counts are possible, that 55%, 75% and 90% fit five raters with eight and four extracts, and that the capstone times add up to 720 minutes.",
+  "mcq.py, in the sandbox: 118 questions. The key is the longest option in 22 of 77 single-answer questions, and select-all questions have 2, 3 or 4 right answers. In the final assessment 7 of 9 single-answer keys are stored first, but src/core/scoring.js shuffles options for display, so this is not reported.",
+  "Requested all 11 resource links; each returned HTTP 200.",
+  "The course has no code examples or coding exercises, so there were no tests to try wrong solutions against. All keys and accepted answers were checked by reading."
+ ],
+ "notChecked": [
+  "Hattie and Timperley (2007): the PDF text could not be extracted, so claims were checked against secondary summaries only.",
+  "Carless and Boud (2018) and the grades-versus-comments research: checked from search summaries, not the full papers.",
+  "Resource pages: only that they respond, except the Fleiss' kappa page, which was searched.",
+  "The capstone was not run with real mentors, so its times are estimates from the brief's own figures.",
+  "Safeguarding law and policy differ by country; only NSPCC (UK) guidance was consulted.",
+  "The rendered page and keyboard or screen-reader use were not tested."
+ ]
+}

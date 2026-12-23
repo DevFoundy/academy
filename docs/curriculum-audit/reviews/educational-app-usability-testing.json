@@ -1,0 +1,119 @@
+{
+ "course": "educational-app-usability-testing",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 25,
+  "educationalClarity": 20,
+  "practicalExercises": 15,
+  "assessmentQuality": 15,
+  "curriculumStructure": 10,
+  "capstoneQuality": 10,
+  "accessibilityPresentation": 5
+ },
+ "total": 100,
+ "rationale": {
+  "technicalAccuracy": "The median sentence is now correct; the figures rechecked on full reread (bandwidth, five-user model, adjusted Wald, SUS, priority) are right.",
+  "educationalClarity": "The reworded sentence removed the one unclear reference; nothing material found on full reread.",
+  "practicalExercises": "Exercises were solvable with passing solutions and failing starters when last run; their code did not change.",
+  "assessmentQuality": "The download-time item now accepts both the variable name and 30.",
+  "curriculumStructure": "Seven modules run from context to reporting; nothing material found.",
+  "capstoneQuality": "The supplied CSV parser now returns null for an empty seq cell, confirmed by running it with LF and CRLF input, and the brief says to filter nulls.",
+  "accessibilityPresentation": "Tables, code blocks and headings are consistent; nothing material found."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 87,
+   "findings": {
+    "critical": 0,
+    "major": 3,
+    "minor": 3
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 96
+  },
+  {
+   "round": "check of the corrections",
+   "total": 100
+  }
+ ],
+ "contentHash": "e1e76d269c1a502c",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "observation-notes-and-logging",
+   "problem": "In this log the only assist is A1, the neutral prompt. Module 6 says success allows a neutral prompt and 'assisted' means 'Completed only after an assist above a neutral prompt', so this attempt is not assisted. The outcome codes also differ from the Module 6 levels (success, minor-issue, assisted, failure): the log uses 'success-assisted', and other places use 'failure' or 'gave-up'. summariseTask counts only the four level names, so 'success-assisted' taken from a log is not counted correctly. A learner would misclassify attempts.",
+   "status": "fixed",
+   "change": "Log uses A2 and end assisted in lesson, example, exercise prompt and tests; lesson states end outcomes are the four levels; A2+ rule replaces A3/A4 rule (A4 = failure); Nia log and gave-up code corrected."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "The capstone allows learners under 18 as participants, but requires ten SUS responses from every participant (and a t interval for mean SUS). seq-and-sus teaches that SUS was designed for adults, that younger children need simpler tools such as the Smileyometer, and that those must not be compared with SUS. A study with young learners cannot meet the requirement without going against the lesson.",
+   "status": "fixed",
+   "change": "Requirement 4 and 5, run-sessions description and check, and data-sheet note now limit SUS (and allow a child-friendly rating instead of SEQ) for younger children; interval only where SUS used."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "edtech-ux-foundations:assessment:3",
+   "problem": "The only accepted answer is 'devices', but the question never names that variable. 'deviceCount', 'numDevices' or 'numberOfDevices' are all correct expressions of the idea and would be marked wrong.",
+   "status": "fixed",
+   "change": "Snippet now declares const devices = 30."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The sample data sheet lacks the errors and assists columns that requirement 4 demands, and parseSimpleCsv converts only seconds and seq. A learner who copies it will not meet the requirement.",
+   "status": "fixed",
+   "change": "Added both columns, parser conversions, and a second-file note for SUS."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "course",
+   "problem": "Garbled: nobody types in their head. It confuses the point that she had the right answer and the widget changed it.",
+   "status": "fixed",
+   "change": "Reworded to 'had worked out 7/12 correctly'."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "course",
+   "problem": "Much of the later assessment repeats earlier items or lesson sentences with little change: final:11 repeats the unique-participants check, final:13 repeats the consent-for-clips check, final:3 repeats the disclosure check, and analysis-accessibility-and-reporting:assessment:4 reuses the lesson's own 'Improve audio' / '48-pixel orange button' example. These test recall of the wording more than transfer.",
+   "status": "fixed",
+   "change": "Rewrote final:3 (written disclosure found during coding), final:11 (frequency calculation), final:13 (withdrawal before stated date) and analysis assessment:4 (Save versus Send). Check prompts unchanged."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The corrected brief tells learners to leave seq empty for younger children and to keep empty cells out of averages, but the parser it supplies turns an empty cell into 0 (Number(\"\") is 0), so by the time of averaging the empty cell is a rating of 0 on a 1 to 7 scale. The brief notes the conversion but the code does not handle it.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "task-success-time-and-errors",
+   "problem": "Only one number (the 115-second mean) has just been given, so 'Neither number' has nothing to refer to.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "edtech-ux-foundations:assessment:3",
+   "problem": "Now that the snippet declares devices as 30, a learner who types 30 gets an expression with the identical value but is marked wrong, because only 'devices' is accepted.",
+   "status": "fixed"
+  }
+ ],
+ "couldNotVerify": [
+  "Named sources (BERA 2024 guidelines, Nielsen and Nielsen Norman Group figures) were checked from memory, not opened."
+ ]
+}

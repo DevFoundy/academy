@@ -1,0 +1,215 @@
+{
+ "course": "learning-content-interoperability",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 25,
+  "educationalClarity": 19,
+  "practicalExercises": 15,
+  "assessmentQuality": 15,
+  "curriculumStructure": 10,
+  "capstoneQuality": 10,
+  "accessibilityPresentation": 5
+ },
+ "total": 99,
+ "rationale": {
+  "technicalAccuracy": "Nonce limitation is now stated; launch-mode code and test agree with the cmi5 specification.",
+  "educationalClarity": "Clear; two warnings still open with a fragment.",
+  "practicalExercises": "All 17 code solutions pass in the sandbox, including the new launch-mode test, and every starter fails at least one test.",
+  "assessmentQuality": "Sampled keys and feedback match; keyed option is strictly longest in 9 of 50 items, so no length cue.",
+  "curriculumStructure": "Logical module progression.",
+  "capstoneQuality": "Tools listed, migration path required and graded, validator spec matches tests.",
+  "accessibilityPresentation": "Readable tables and code."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 78,
+   "findings": {
+    "critical": 1,
+    "major": 7,
+    "minor": 6
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 97
+  },
+  {
+   "round": "check of the corrections",
+   "total": 99
+  }
+ ],
+ "contentHash": "38c886000a66635c",
+ "reviewedContentHash": "e812c76fe4aee9e0",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "final:12",
+   "problem": "Ambiguous. Keyed false, which holds if 'required' means a value is required. But the OneRoster 1.2 CSV binding requires the header row with fields in the defined order, so the status (and dateLastModified) columns must be present in bulk files with blank values. A learner who knows this can fairly tick it, and the lesson's 'must not be used in bulk mode' invites dropping the column, which breaks conformance.",
+   "status": "fixed",
+   "change": "Option, feedback, lesson, check feedback and takeaway say columns present, values blank in bulk"
+  },
+  {
+   "round": 1,
+   "severity": "critical",
+   "where": "cmi5-defined-statements",
+   "problem": "False. The cmi5 specification defines Satisfied only for a block or a course (all of its AUs have met moveOn), with the block or course as the object; an AU is never its object. The Kofi example ('so it sends **Satisfied** for the AU') and the key term repeat the error. An LMS built from this would emit non-conformant statements.",
+   "status": "fixed",
+   "change": "Verb table, worked example, key term and feedback corrected"
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "scorm-2004:assessment:3",
+   "problem": "The SCORM 1.2 RTE limits cmi.core.score.raw, min and max to 0-100: Moodle's scorm_12.js and scorm-again both enforce score_range 0#100, the latter citing RTE 3.4.2.2.2. The feedback and scorm-status-mapping teach that no such rule exists, so a learner may discard conforming scores as unknown. The keyed answer stands, because the stem says the course was scored out of 40.",
+   "status": "fixed",
+   "change": "Lesson table, scoring paragraph, feedback and final question say 0 to 100 and that this content does not follow it; key unchanged"
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "scorm-12-runtime:exercise",
+   "problem": "A SCO may not set 'not attempted' in SCORM 1.2: it is the LMS's initial value. scorm.com's reference lists all six values as read/write, but the writable vocabulary for lesson_status has five values (the six-value one applies to objectives.n.status); Moodle and scorm-again enforce that and return 405. The mock and the lesson table teach that writing it succeeds.",
+   "status": "fixed",
+   "change": "Lesson table, exercise text, starter and solution reject not attempted with 405; test added"
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "cmi5-defined-statements",
+   "problem": "The launchMode rule is missing. cmi5 says that in Browse or Review mode the AU MUST send Initialized and Terminated and MUST NOT send other cmi5 defined statements. The lesson names launchMode in LaunchData but never says what it changes, so an AU built from the course sends Completed or Passed during review.",
+   "status": "fixed",
+   "change": "Rule added"
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "cmi5-defined-statements",
+   "problem": "The course never says that result.duration is mandatory: the cmi5 specification requires it in the AU's completed, passed, failed and terminated statements. Statements built from the lesson would be non-conformant.",
+   "status": "fixed",
+   "change": "Added to context section and worked example"
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "lti-security",
+   "problem": "Nonce checking is only half taught. OIDC Core requires the token's nonce to be the value sent in the authentication request; the checklist, the validator exercise and the capstone only reject reuse, so a never-issued nonce passes (verified by running the solution). This contradicts the login lesson's claim that the nonce binds the response to this request.",
+   "status": "fixed",
+   "change": "Validator takes issuedNonces; lesson, checklist, exercise, tests, debug snippet and capstone updated"
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "oneroster-and-caliper",
+   "problem": "File dependencies and roles.csv are never mentioned. A 1.2 bulk set must be semantically complete (every referenced object defined), so users, classes and enrollments alone are not valid: classes.csv requires courseSourcedId, schoolSourcedId and termSourcedIds, and 1.2 moved user role and org membership to roles.csv. assessment-course-and-roster-standards:assessment:3 keys exactly the incomplete set.",
+   "status": "fixed",
+   "change": "Added dependencies and roles.csv; reworded assessment option"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "lti-id-token-claims:exercise",
+   "problem": "The solution adds the nonce whenever the nonce check itself passes, even if iss or deployment_id fails. Running it with a bad deployment and then a corrected token with the same nonce returns ['nonce']. The hint contradicts the code.",
+   "status": "fixed",
+   "change": "Nonce deleted only when the whole launch passes; hint and test match"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "lti-id-token-claims",
+   "problem": "target_link_uri is listed as required, but neither the validator exercise nor the capstone checks it; the solution returns [] for claims without it.",
+   "status": "fixed",
+   "change": "Stated as left out on purpose; a real tool must check it"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "lti-13-advantage:assessment:2",
+   "problem": "Replacing line 5 with this leaves line 6 calling startSession with the undeclared variable role, so the corrected code throws a ReferenceError.",
+   "status": "fixed",
+   "change": "Fix line declares role from the signed claim"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "lti-security",
+   "problem": "The course teaches response_mode=form_post, so the id_token travels in a POST body and is not in browser history.",
+   "status": "fixed",
+   "change": "Proxy log or saved network capture"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The brief says only 'a dozen external tools launched with LTI 1.1 links' and names none, and neither the requirements nor the rubric mentions the migration path, so learners must invent the inventory and do not know it is graded.",
+   "status": "fixed",
+   "change": "Three fictional tools added, plus requirement, milestone and rubric wording"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The duration must come from cmi.session_time, which is write-only (405 on GetValue), and no milestone says how the prototype reads it.",
+   "status": "fixed",
+   "change": "Brief allows a snapshot function outside the SCORM API"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "lti-security",
+   "problem": "The checklist binds the nonce to this login's state, but the validator exercise and capstone accept any outstanding issued nonce, so a learner is not told the exercise omits that binding (OIDC: the token nonce must match the one sent in this request).",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "lti-security",
+   "problem": "The test list omits a never-issued nonce, the case the corrected validator was changed to reject.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "cmi5-defined-statements",
+   "problem": "The inserted parenthesis sits between Session 2's statement list and its 'Valid:' verdict, so the verdict reads as belonging to the note.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "cmi5-defined-statements:exercise",
+   "problem": "The newly added launchMode rule is not practised or assessed: checkSession has no launchMode input.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "oneroster-and-caliper",
+   "problem": "The 'common mistake' box opens with a sentence fragment under an imperative title.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "assessment-course-and-roster-standards:assessment:3",
+   "problem": "The lesson now stresses that required files cannot be left out; 'modular files' keeps the earlier looser wording.",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "conformance-and-test-tools; common-cartridge",
+   "problem": "This warning, and the Common Cartridge one (\"Assuming that LTI links ... after import.\"), open with a sentence fragment, the same fault corrected in the OneRoster warning.",
+   "status": "fixed",
+   "change": "Both warnings now begin 'A common mistake is ...'."
+  }
+ ],
+ "couldNotVerify": [
+  "SCORM 1.2 values checked against the scorm-again implementation, not the ADL document",
+  "LTI claim and service details, and most SCORM 2004 and QTI details, were not rechecked against the primary specifications"
+ ]
+}

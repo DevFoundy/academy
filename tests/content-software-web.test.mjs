@@ -32,7 +32,7 @@ test("DTCG exercise follows the specification's type order: own, alias target, t
 test("seat-hold model lets the same buyer renew, as the lesson text now says", async () => {
   const course = await load("software-architecture-system-design");
   const body = course.modules.flatMap((m) => m.lessons).find((l) => l.body.includes("function makeSeats(")).body;
-  assert.match(body, /lets a buyer renew their own hold/);
+  assert.match(body, /A buyer who repeats a request renews their own hold/);
   const source = body.slice(body.indexOf("function makeSeats("), body.indexOf("let t = 0;"));
   const seats = new Function(`${source}\nreturn makeSeats;`)()({ now: () => 0 }, 10);
   assert.deepEqual([seats.hold("B7", "ana"), seats.hold("B7", "ana"), seats.hold("B7", "ben")], [true, true, false]);

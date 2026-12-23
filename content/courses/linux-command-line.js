@@ -9,7 +9,7 @@ export default {
 
 You start with what a shell actually is and how the filesystem is laid out, then learn to move, copy and delete files without accidents. Module 2 turns text streams into answers with redirection, pipes, \`grep\`, \`sed\`, \`awk\`, \`find\` and \`xargs\`. Module 3 covers users, permissions, processes, signals and exit codes, the ideas behind most "permission denied" and "it hangs" problems. Module 4 teaches shell scripting for automation: quoting, conditionals, loops, functions, argument parsing and strict mode, with its real caveats. Module 5 covers environment variables and \`PATH\`, reproducible development environments, secrets hygiene, package managers, services and logs, and a systematic troubleshooting method for networked applications.
 
-Every lesson includes a **Try it** demonstration that runs in a throwaway directory created with \`mktemp -d\`, so you never touch real data. Examples were run in bash on macOS (BSD tools); where GNU/Linux tools behave differently, the lesson says so. The capstone is a tested, documented command-line toolkit you can put in your portfolio.
+Every lesson includes a **Try it** demonstration. Demonstrations that create or change files use a throwaway directory created with \`mktemp -d\`; the others only read information or manage processes they start. Every example is written for bash, so macOS learners, whose default shell is zsh, type \`bash\` first. Examples were run in bash on macOS (BSD tools); where GNU/Linux tools behave differently, the lesson says so. The capstone is a tested, documented command-line toolkit you can put in your portfolio.
 
 Version control is not covered here; it has its own course, [Git and GitHub](#/course/git-and-github).`,
   school: "cs",
@@ -154,6 +154,8 @@ The shell splits the line on spaces *before* the program runs. That is why a fil
 
 ## Which shell am I in?
 
+Every example in this course is for bash. **On macOS, type \`bash\` and press Return before you paste any command.** The default macOS shell, zsh, does not treat \`#\` as the start of a comment when you type at the prompt, so the words of a comment are passed to the command as extra arguments. It also treats word splitting and unmatched patterns differently.
+
 \`\`\`bash
 echo "$SHELL"     # your login shell, e.g. /bin/zsh or /bin/bash
 echo "$0"         # the shell actually running this line
@@ -168,7 +170,9 @@ Many people think the terminal "runs Linux commands" and that closing it is harm
 
 ## Try it: build a sandbox
 
-Every practical demonstration in this course runs in a throwaway directory so that a typo cannot damage real files. \`mktemp -d\` creates a new, empty directory with a unique name in your system's temporary area and prints its path.
+If your prompt is zsh (the macOS default), type \`bash\` first.
+
+Demonstrations in this course that create or change files run in a throwaway directory, so that a typo cannot damage real files. \`mktemp -d\` creates a new, empty directory with a unique name in your system's temporary area and prints its path.
 
 \`\`\`bash
 SANDBOX=$(mktemp -d)
@@ -326,6 +330,8 @@ One more habit for scripts: a failed \`cd\` does not stop a script by default, s
 
 ## Try it
 
+If your prompt is zsh (the macOS default), type \`bash\` first.
+
 \`\`\`bash
 cd "$(mktemp -d)"
 mkdir -p app/config logs
@@ -348,7 +354,7 @@ Before each \`cd\`, predict the directory you will land in, then check with \`pw
             title: "Write a path resolver",
             prompt: `Shells and tools resolve paths the same way: start from the working directory (or \`/\` for absolute paths), then walk the segments. Write \`resolvePath(cwd, home, input)\` that returns the normalised absolute path.
 
-- If \`input\` starts with \`~\`, replace that \`~\` with \`home\`.
+- If \`input\` is \`~\` or starts with \`~/\`, replace that \`~\` with \`home\`. A \`~\` anywhere else is an ordinary character.
 - Absolute inputs start from \`/\`; relative inputs start from \`cwd\`.
 - Skip empty segments and \`.\`; \`..\` removes the last segment but never goes above \`/\`.
 - Return \`/\` followed by the remaining segments joined with \`/\`.`,
@@ -377,6 +383,8 @@ Before each \`cd\`, predict the directory you will land in, then check with \`pw
               { name: "cannot climb above root", check: `resolvePath("/home/ana", "/home/ana", "../../../..") === "/"` },
               { name: "repeated and trailing slashes", check: `resolvePath("/srv", "/root", "a//b/") === "/srv/a/b"` },
               { name: "dot is the working directory", check: `resolvePath("/etc/nginx", "/root", ".") === "/etc/nginx"` },
+              { name: "a bare tilde is home", check: `resolvePath("/srv", "/home/ana", "~") === "/home/ana"` },
+              { name: "a tilde elsewhere is ordinary", check: `resolvePath("/srv", "/home/ana", "backup~/x") === "/srv/backup~/x"` },
             ],
             hints: [
               "Split the full path on / and loop over the pieces, pushing and popping an array.",
@@ -452,7 +460,12 @@ mv notes.bak logs/           # move into a directory
 mv draft.txt final.txt       # rename (a move within one directory)
 rm final.txt                 # delete a file
 rmdir logs/2026/12           # delete an EMPTY directory
-rm -r build/                 # delete a directory and everything inside it
+\`\`\`
+
+Deleting a directory and everything inside it needs \`-r\`. The example is commented out because a wrong path cannot be undone:
+
+\`\`\`text
+# rm -r build/
 \`\`\`
 
 \`cp\` and \`mv\` silently overwrite an existing destination. Add \`-i\` (interactive) to be asked first, or \`-n\` to never overwrite. \`-R\` is the portable spelling for recursion: GNU \`cp\` treats \`-r\` the same way, but the BSD manual page describes \`-r\` as a historic option whose behaviour differs between systems.
@@ -505,8 +518,9 @@ echo "$HOME"                 # prints /home/ana
 
 An unset variable expands to nothing, turning a scoped delete into an attempt to delete everything you have permission to remove. Bash can protect you: \`\${BUILD_DIR:?}\` stops with an error when the variable is unset or empty.
 
-\`\`\`bash
-rm -rf -- "\${BUILD_DIR:?BUILD_DIR is not set}"/*
+\`\`\`text
+# The guarded form, still commented out: read it, do not paste it
+# rm -rf -- "\${BUILD_DIR:?BUILD_DIR is not set}"/*
 \`\`\`
 
 The \`--\` marks the end of options, so a file named \`-rf\` cannot be mistaken for a flag.
@@ -516,6 +530,8 @@ The \`--\` marks the end of options, so a file named \`-rf\` cannot be mistaken 
 :::
 
 ## Try it
+
+If your prompt is zsh (the macOS default), type \`bash\` first.
 
 \`\`\`bash
 cd "$(mktemp -d)"
@@ -594,6 +610,7 @@ function matchFrom(p, i, s, j) {
               { name: "negated sets", check: `globMatch("[!a]*", "backup") === true && globMatch("[!a]*", "app") === false` },
               { name: "star skips hidden files", check: `globMatch("*", ".env") === false && globMatch(".*", ".env") === true` },
               { name: "star can match nothing", check: `globMatch("notes*.txt", "notes.txt") === true` },
+              { name: "dots and plus signs are ordinary characters", check: `globMatch("*.log", "errorlog") === false && globMatch("a+b.txt", "a+b.txt") === true` },
             ],
             hints: [
               "For *, try every possible split: let the star swallow 0, 1, 2, ... characters and recurse on the rest of the pattern.",
@@ -628,14 +645,14 @@ function matchFrom(p, i, s, j) {
                 "Add the -i flag so rm asks before deleting each file it finds",
                 "Use \"${CACHE_DIR:?}\" so the script stops when the variable is empty",
                 "Remove the quotes around $CACHE_DIR so an empty value disappears",
-                "Run the script with sudo so permission errors cannot interrupt it",
+                "Add [ -d \"$CACHE_DIR\" ] as a separate line just above the rm",
               ],
               answer: 1,
               feedback: [
                 "CI jobs are not interactive, so the prompt would hang or read end-of-input. It also does not fix the empty-variable path.",
                 "Correct. ${VAR:?} makes bash print an error and stop instead of expanding to nothing and deleting from /.",
                 "Unquoted, an empty variable still produces /* and the dangerous delete remains. Quoting is not the issue here.",
-                "sudo would turn a mostly harmless failure into a catastrophic one, letting rm delete system files.",
+                "A test on its own line only sets an exit status. The script does not act on it, so by default the next line still runs.",
               ],
               explain: "With CACHE_DIR empty, \"$CACHE_DIR\"/* becomes /*. The :? expansion turns that into an immediate, explained failure.",
             },
@@ -713,6 +730,8 @@ When a command copied from a tutorial fails on your machine, check \`man\` on th
 :::
 
 ## Try it
+
+If your prompt is zsh (the macOS default), type \`bash\` first.
 
 \`\`\`bash
 type cd ls grep
@@ -858,7 +877,7 @@ type -t ls`,
           {
             type: "code",
             language: "text",
-            prompt: "Complete the command so it fails with a clear error instead of deleting from `/` when `OUT` is unset or empty.",
+            prompt: "Complete the command, without a custom message, so it fails with an error instead of deleting from `/` when `OUT` is unset or empty.",
             code: "rm -rf -- \"${OUT____}\"/*",
             accept: [":?", ":?OUT is not set", ":?OUT not set"],
             explain: "${OUT:?} stops the shell with an error when OUT is unset or empty. You can add a message after the question mark.",
@@ -939,7 +958,7 @@ command < input.txt     # stdin from a file
 
 ## Worked example
 
-Here is a real run, listing one file that exists and one that does not:
+Here is a real run on macOS, listing one file that exists and one that does not:
 
 \`\`\`bash
 $ ls access.log /nope > out.txt 2> err.txt
@@ -951,7 +970,7 @@ $ cat err.txt
 ls: /nope: No such file or directory
 \`\`\`
 
-The result went to one file and the error to the other. The exit status \`1\` tells you something failed even though some output was produced. On Linux, GNU \`ls\` words the error slightly differently (\`ls: cannot access '/nope': No such file or directory\`), so never write scripts that depend on the exact wording of an error message.
+The result went to one file and the error to the other. The non-zero exit status tells you something failed even though some output was produced. macOS \`ls\` returns 1 here; GNU \`ls\` on Linux returns 2. GNU \`ls\` also words the error slightly differently (\`ls: cannot access '/nope': No such file or directory\`), so never write scripts that depend on the exact wording of an error message.
 
 ## Order matters
 
@@ -992,6 +1011,8 @@ EOF
 Quoting the delimiter (\`'EOF'\`) stops the shell from expanding \`$variables\` inside the block.
 
 ## Try it
+
+If your prompt is zsh (the macOS default), type \`bash\` first.
 
 \`\`\`bash
 cd "$(mktemp -d)"
@@ -1138,9 +1159,11 @@ $ printf 'GET\\nPOST\\nGET\\n' | sort | uniq | wc -l
 
 ## Pipelines and failure
 
-The exit status of a pipeline is, by default, the exit status of its *last* command. If \`cut\` fails because the file is missing but \`head\` succeeds, the whole pipeline reports success. Module 4 shows how \`set -o pipefail\` changes that in scripts.
+The exit status of a pipeline is, by default, the exit status of its *last* command. If \`cut\` fails because the file is missing but \`head\` succeeds, the whole pipeline reports success. Module 4 shows how \`set -o pipefail\` changes that in scripts, and why \`head\` then needs care on large input.
 
 ## Try it
+
+If your prompt is zsh (the macOS default), type \`bash\` first.
 
 Create the sample log in a sandbox (copy these eight lines into \`access.log\` with a here document), then answer each question with a pipeline:
 
@@ -1275,6 +1298,8 @@ When a one-liner grows past what you can read at a glance, move it into a script
 
 ## Try it
 
+If your prompt is zsh (the macOS default), type \`bash\` first.
+
 Using the sample \`access.log\`:
 
 \`\`\`bash
@@ -1330,6 +1355,7 @@ def error_rate(lines):
             tests: [
               { name: "counts each status", check: `count_statuses(['1.2.3.4 - - [x +0] "GET / HTTP/1.1" 200 5', '1.2.3.4 - - [x +0] "GET /a HTTP/1.1" 404 9', '1.2.3.4 - - [x +0] "GET / HTTP/1.1" 200 5']) == {"200": 2, "404": 1}` },
               { name: "skips short or malformed lines", check: `count_statuses(['garbage', '', '1.2.3.4 - - [x +0] "GET / HTTP/1.1" OK 5', '1.2.3.4 - - [x +0] "GET / HTTP/1.1" 2000 5']) == {}` },
+              { name: "nine fields is too few", check: `count_statuses(['1.2.3.4 - - [x +0] "GET / HTTP/1.1" 200']) == {}` },
               { name: "error rate of mixed traffic", check: `error_rate(['a - - [x +0] "GET / H" 200 1', 'a - - [x +0] "GET / H" 503 0', 'a - - [x +0] "GET / H" 500 0', 'a - - [x +0] "GET / H" 404 0']) == 0.5` },
               { name: "error rate ignores malformed lines", check: `error_rate(['oops', 'a - - [x +0] "GET / H" 500 0', 'a - - [x +0] "GET / H" 200 1', 'a - - [x +0] "GET / H" 200 1']) == 0.33` },
               { name: "no valid lines gives 0.0", check: `error_rate([]) == 0.0 and error_rate(['bad line']) == 0.0` },
@@ -1406,10 +1432,12 @@ Before deleting anything, confirm what is actually full. \`df -h\` shows free sp
 \`\`\`bash
 find logs -type f -name '*.log'          # regular files ending in .log
 find logs -type d -name 'old*'           # directories starting with old
-find logs -type f -mtime +30             # modified more than 30 days ago
+find logs -type f -mtime +30             # last modified at least 31 days ago (see below)
 find logs -type f -size +100M            # bigger than 100 MiB
 find . -maxdepth 1 -type f               # do not descend into subdirectories
 \`\`\`
+
+\`find\` counts age in whole days and rounds down, so \`-mtime +30\` means more than 30 full days: at least 31.
 
 Quote the \`-name\` pattern. Unquoted, the shell may expand \`*.log\` in the *current* directory before \`find\` ever sees it, which silently changes the search.
 
@@ -1435,7 +1463,7 @@ logs/app.log
 logs/old/web 1.log
 \`\`\`
 
-\`-print0\` separates names with a NUL byte, the one character that cannot appear in a Unix file name, and \`xargs -0\` splits on it. Use the pair whenever names come from \`find\`.
+\`-print0\` separates names with a NUL byte, the one byte that cannot appear in a Unix path, and \`xargs -0\` splits on it. Use the pair whenever names come from \`find\`.
 
 ## Deleting with find
 
@@ -1444,7 +1472,12 @@ logs/old/web 1.log
 \`\`\`bash
 find build -type f -name '*.tmp' -mtime +7 -print     # 1. preview
 find build -type f -name '*.tmp' -mtime +7 -print | wc -l   # 2. count
-find build -type f -name '*.tmp' -mtime +7 -delete    # 3. same tests, -delete last
+\`\`\`
+
+Only when the list and the count are right, repeat the same tests with \`-delete\` last:
+
+\`\`\`text
+# find build -type f -name '*.tmp' -mtime +7 -delete
 \`\`\`
 
 Keep the tests identical, put \`-delete\` at the very end, and always give an explicit starting directory rather than relying on the current one.
@@ -1458,6 +1491,8 @@ Keep the tests identical, put \`-delete\` at the very end, and always give an ex
 Both GNU and BSD \`find\` support everything in this lesson. GNU \`find\` allows omitting the starting directory (it defaults to \`.\`); BSD \`find\` on macOS requires it. Writing the directory explicitly is portable and clearer.
 
 ## Try it
+
+If your prompt is zsh (the macOS default), type \`bash\` first.
 
 \`\`\`bash
 cd "$(mktemp -d)"
@@ -1473,13 +1508,13 @@ find logs -name '*.log' -print0 | xargs -0 ls
 \`touch -t\` sets a file's timestamp, which lets you test age-based rules without waiting a month. The \`-mtime +30\` result depends on today's date; with the timestamp above it matches from early December 2026 onwards.`,
           keyTerms: [
             { term: "find expression", definition: "Tests such as -name and -mtime, and actions such as -print and -exec, evaluated left to right for each file." },
-            { term: "NUL separator", definition: "The zero byte used by -print0 and xargs -0 to separate names safely, since it cannot occur in file names." },
+            { term: "NUL separator", definition: "The zero byte used by -print0 and xargs -0 to separate names safely, since it cannot occur in paths." },
             { term: "xargs", definition: "A tool that reads items from stdin and runs a command with them as arguments." },
           ],
           exercise: {
             type: "order",
             title: "Clean up old logs safely",
-            prompt: "A build server's `/srv/ci/logs` is filling up. Put these steps in the safest order to compress logs older than 14 days.",
+            prompt: "A build server's `/srv/ci/logs` is filling up. Put these steps in the safest order to compress logs last modified at least 15 days ago.",
             items: [
               "Check usage with du -sh /srv/ci/logs and confirm which directory is large",
               "Preview: find /srv/ci/logs -type f -name '*.log' -mtime +14 -print",
@@ -1496,14 +1531,14 @@ find logs -name '*.log' -print0 | xargs -0 ls
               prompt: "What can go wrong?",
               options: [
                 "Nothing, because find always quotes names before printing them",
-                "rm may receive holiday and photo.part as separate names and delete the wrong file",
+                "rm gets the name in two pieces and may delete the wrong photo.part",
                 "xargs will refuse to run rm when any name contains a space",
                 "find skips names with spaces unless you add -print explicitly",
               ],
               answer: 1,
               feedback: [
                 "find prints names raw, one per line, without any quoting.",
-                "Correct. xargs splits on whitespace, so the name breaks into fragments, and photo.part matches an unrelated file in the job's directory.",
+                "Correct. xargs splits on whitespace, so rm receives /srv/uploads/holiday and photo.part, and photo.part is an unrelated file in the job's directory.",
                 "xargs does not refuse; it splits silently, which is what makes it dangerous.",
                 "find matches names with spaces normally; -print is the default action.",
               ],
@@ -1714,6 +1749,8 @@ sudo -u postgres psql            # run as another, unprivileged account
 
 ## Try it
 
+If your prompt is zsh (the macOS default), type \`bash\` first.
+
 These commands only read information and are safe on any machine:
 
 \`\`\`bash
@@ -1725,7 +1762,7 @@ awk -F: '$3 == 0 { print $1 }' /etc/passwd          # accounts with UID 0
 awk -F: '$7 !~ /(nologin|false)$/ { print $1, $7 }' /etc/passwd   # accounts with a login shell
 \`\`\`
 
-On macOS, most accounts come from the Directory Service rather than \`/etc/passwd\`, so the file lists only a few system accounts and \`getent\` is not available. On a Linux machine or container, compare how many accounts have a real login shell with how many are service accounts.`,
+On macOS, ordinary user accounts come from the Directory Service rather than \`/etc/passwd\`, so the file lists many system accounts but not your own, and \`getent\` is not available. On a Linux machine or container, compare how many accounts have a real login shell with how many are service accounts.`,
           keyTerms: [
             { term: "UID", definition: "The numeric user ID the kernel uses for permission checks; root is UID 0." },
             { term: "Service account", definition: "A non-login account that exists only to own files and run a specific program." },
@@ -1786,6 +1823,7 @@ def login_accounts(text):
             tests: [
               { name: "parses fields and types", check: `parse_passwd("ana:x:1000:1000:Ana:/home/ana:/bin/bash") == [{"name": "ana", "uid": 1000, "gid": 1000, "home": "/home/ana", "shell": "/bin/bash"}]` },
               { name: "skips comments, blanks and malformed lines", check: `len(parse_passwd("# local accounts\\n\\nbroken:line\\nroot:x:0:0:root:/root:/bin/bash")) == 1` },
+              { name: "skips lines with too many fields", check: `parse_passwd("ana:x:1000:1000:Ana:/home/ana:/bin/bash:extra") == []` },
               { name: "finds every UID 0 account", check: `root_accounts("root:x:0:0:root:/root:/bin/bash\\nana:x:1000:1000::/home/ana:/bin/bash\\ntoor:x:0:0::/root:/bin/sh") == ["root", "toor"]` },
               { name: "excludes nologin and false shells", check: `login_accounts("root:x:0:0:root:/root:/bin/bash\\nwww-data:x:33:33::/var/www:/usr/sbin/nologin\\nsync:x:4:65534::/bin:/bin/false\\nana:x:1000:1000::/home/ana:/bin/zsh") == ["root", "ana"]` },
             ],
@@ -1804,14 +1842,14 @@ def login_accounts(text):
                 "npm needs root for builds and installs, so sudo should become the default for every npm command",
                 "sudo created root-owned files in the project that the normal user can no longer modify",
                 "The node_modules folder was corrupted by the failed build and has to be recreated from scratch",
-                "Ubuntu removes sudo-created files overnight, so the dependencies need installing again",
+                "sudo reset the permissions of the developer's own account, so later commands are denied",
               ],
               answer: 1,
               feedback: [
                 "Project builds should never need root. Running everything with sudo spreads the problem and the risk.",
                 "Correct. Files created under sudo belong to root, so later commands as the normal user hit permission errors. Fix ownership and stop using sudo for project commands.",
                 "Recreating the folder as root would repeat the cause. The errors are about ownership, not corruption.",
-                "No such cleanup happens. The files are still there, owned by root.",
+                "sudo changes who runs one command, not what the developer's account may do. The new files simply belong to root.",
               ],
               explain: "Using sudo inside a user's project creates root-owned files. Restore ownership of the project to the user, then run project commands without sudo.",
             },
@@ -1914,6 +1952,8 @@ That is 640 for the file and 750 for the directory. The umask is a mask, not a s
 :::
 
 ## Try it
+
+If your prompt is zsh (the macOS default), type \`bash\` first.
 
 \`\`\`bash
 cd "$(mktemp -d)"
@@ -2060,7 +2100,7 @@ ps aux | grep '[n]ode'           # every process, filtered for node
 top                              # live view; press q to quit
 \`\`\`
 
-\`ps aux\` works on both Linux and macOS. The \`[n]ode\` trick stops \`grep\` from matching its own command line, because the pattern \`[n]ode\` does not literally contain the text \`[n]ode\`. \`pgrep -fl node\` is a tidier alternative on both systems. On Linux, \`/proc/<PID>/\` exposes details such as the command line and open files.
+\`ps aux\` works on both Linux and macOS. The \`[n]ode\` trick stops \`grep\` from matching its own command line, because the pattern matches the text \`node\`, while \`grep\`'s own command line contains \`[n]ode\`. \`pgrep -fl node\` is a tidier alternative on both systems. On Linux, \`/proc/<PID>/\` exposes details such as the command line and open files.
 
 ## Foreground and background jobs
 
@@ -2107,6 +2147,8 @@ trap 'rm -rf -- "$tmp"' EXIT     # runs however the script exits, including afte
 :::
 
 ## Try it
+
+If your prompt is zsh (the macOS default), type \`bash\` first.
 
 \`\`\`bash
 sleep 300 &
@@ -2189,7 +2231,7 @@ Every command finishes with an **exit status** from 0 to 255. The convention is 
 \`\`\`bash
 $ ls /etc/hosts > /dev/null; echo $?
 0
-$ ls /nope 2> /dev/null; echo $?
+$ ls /nope 2> /dev/null; echo $?     # 1 on macOS, 2 on Linux
 1
 \`\`\`
 
@@ -2199,7 +2241,7 @@ Some values have conventional meanings that help when you read logs:
 |---|---|
 | 0 | Success |
 | 1 | General failure |
-| 2 | Incorrect usage, such as a bad option (for many tools and bash builtins) |
+| 2 | Incorrect usage, such as a bad option (for many tools and bash builtins), or a serious error (GNU \`ls\`, \`grep\`) |
 | 126 | Found but not executable (for example, missing x bit) |
 | 127 | Command not found |
 | 128 + n | Killed by signal n (130 for Ctrl-C, 143 for SIGTERM) |
@@ -2252,6 +2294,8 @@ With \`pipefail\`, the pipeline fails if any stage fails (it reports the last no
 :::
 
 ## Try it
+
+If your prompt is zsh (the macOS default), type \`bash\` first.
 
 \`\`\`bash
 true; echo $?
@@ -2313,6 +2357,8 @@ Write \`runChain(chain)\` that returns \`{ ran: [...names of steps that ran], st
               { name: "false || echo a && echo b runs both echoes", check: `runChain([{ cmd: "false", status: 1 }, "||", { cmd: "echo a", status: 0 }, "&&", { cmd: "echo b", status: 0 }]).ran.length === 3` },
               { name: "skipped steps keep the previous status", check: `JSON.stringify(runChain([{ cmd: "lint", status: 2 }, "&&", { cmd: "test", status: 0 }, "&&", { cmd: "deploy", status: 0 }])) === JSON.stringify({ ran: ["lint"], status: 2 })` },
               { name: "A && B || C runs C when B fails", check: `runChain([{ cmd: "make", status: 0 }, "&&", { cmd: "echo built", status: 1 }, "||", { cmd: "echo failed", status: 0 }]).ran.includes("echo failed")` },
+              { name: "a skipped && step does not end the chain", check: `JSON.stringify(runChain([{ cmd: "false", status: 1 }, "&&", { cmd: "one", status: 0 }, "||", { cmd: "two", status: 0 }])) === JSON.stringify({ ran: ["false", "two"], status: 0 })` },
+              { name: "a skipped || step does not end the chain", check: `JSON.stringify(runChain([{ cmd: "true", status: 0 }, "||", { cmd: "one", status: 0 }, "&&", { cmd: "two", status: 3 }])) === JSON.stringify({ ran: ["true", "two"], status: 3 })` },
             ],
             hints: [
               "Start with the first step's status, then loop i = 1, 3, 5... where chain[i] is the operator and chain[i + 1] the next step.",
@@ -2470,8 +2516,8 @@ npm run lint || exit 1
 npm test; ./deploy.sh
 echo "pipeline complete"`,
             answerLine: 4,
-            fix: "npm test && ./deploy.sh || exit 1",
-            explain: "; runs deploy.sh regardless of npm test's status. Use && so deployment only happens after passing tests, and make the script exit non-zero otherwise.",
+            fix: "npm test || exit 1; ./deploy.sh || exit 1",
+            explain: "; runs deploy.sh whatever npm test returned. Guard each step with || exit 1, as the lines above do, so a failure stops the job.",
           },
         ],
       },
@@ -2495,15 +2541,25 @@ echo "pipeline complete"`,
 
 \`\`\`bash
 #!/usr/bin/env bash
-# rotate.sh: compress yesterday's log and start a new one
+# rotate.sh: compress the current log and start a new one
 log_dir="/srv/app/logs"
-stamp=$(date +%Y-%m-%d)
-gzip -c "$log_dir/app.log" > "$log_dir/app-$stamp.log.gz"
-: > "$log_dir/app.log"
-echo "rotated to app-$stamp.log.gz"
+stamp=$(date +%Y-%m-%dT%H%M%S)
+archive="$log_dir/app-$stamp.log.gz"
+if [ -e "$archive" ]; then
+  echo "$archive already exists" >&2
+  exit 1
+fi
+if ! gzip -c "$log_dir/app.log" > "$archive"; then
+  echo "compression failed; app.log left untouched, ignore $archive" >&2
+  exit 1
+fi
+: > "$log_dir/app.log" || exit 1
+echo "rotated to \${archive##*/}"
 \`\`\`
 
 The first line, the **shebang**, tells the kernel which interpreter to run. \`#!/usr/bin/env bash\` finds bash on \`PATH\`, which works on systems where bash is not at \`/bin/bash\`. Make the file executable once with \`chmod u+x rotate.sh\` and run it as \`./rotate.sh\`. You can also run \`bash rotate.sh\`, which ignores the shebang and the execute bit. \`: > file\` truncates a file to zero length; \`:\` is a builtin that does nothing and succeeds.
+
+The two \`if\` blocks protect the data, and the next lesson explains their syntax. The time in the name means a second run on the same day does not overwrite the first archive, and \`[ -e ]\` stops the script if the name is somehow taken. If \`gzip\` fails, for example because the disk is full, the script stops before it empties the log. Lines the application writes between compressing and emptying the log can still be lost, which is one reason production servers use a dedicated tool such as \`logrotate\`.
 
 ## Variables
 
@@ -2533,9 +2589,11 @@ After expanding an **unquoted** variable, the shell splits the result on spaces,
 
 \`\`\`bash
 file="quarterly report.txt"
-rm $file        # rm receives two arguments: quarterly, report.txt
-rm "$file"      # rm receives one argument: quarterly report.txt
+ls $file        # ls receives two arguments: quarterly, report.txt
+ls "$file"      # ls receives one argument: quarterly report.txt
 \`\`\`
+
+With \`rm\` in place of \`ls\`, the first form would try to delete two other files.
 
 The rule that prevents most bugs: **double-quote every expansion**, \`"$var"\` and \`"$(cmd)"\`, unless you specifically want splitting. \`"$@"\` expands to all of a script's arguments, each one kept intact; \`$*\` and unquoted \`$@\` re-split them.
 
@@ -2550,6 +2608,8 @@ Single quotes make everything literal, including \`$\`. Use them for fixed strin
 When a script misbehaves, run it with tracing: \`bash -x ./rotate.sh\`. Before each command, bash prints the command *after* expansion, prefixed with \`+\`. You see exactly which arguments \`gzip\` received, which is the fastest way to spot a missing quote or an empty variable. Inside a script, \`set -x\` turns tracing on from that point and \`set +x\` turns it off. Be careful in CI: tracing prints variable values, so never enable it around commands that handle secrets.
 
 ## Try it
+
+If your prompt is zsh (the macOS default), type \`bash\` first.
 
 \`\`\`bash
 cd "$(mktemp -d)"
@@ -2641,6 +2701,19 @@ else
 fi
 \`\`\`
 
+A PID file can outlive its process, so its existence proves nothing. To ask whether the process is alive, use \`kill -0\`, which sends no signal and only reports through its exit status:
+
+\`\`\`bash
+pid=$(cat /srv/app/app.pid)
+if kill -0 "$pid" 2>/dev/null; then
+  echo "running"
+else
+  echo "not running, or owned by another user"
+fi
+\`\`\`
+
+\`kill -0\` also fails when the process belongs to another user, so run this check as the service's own account, or as root, before you let a script restart anything.
+
 \`[\` is a command, so spaces around the brackets are required: \`[-f file]\` fails with "command not found". Common tests:
 
 | Test | True when |
@@ -2709,6 +2782,8 @@ for i in 1 2 3; do echo "attempt $i"; done
 :::
 
 ## Try it
+
+If your prompt is zsh (the macOS default), type \`bash\` first.
 
 \`\`\`bash
 cd "$(mktemp -d)"
@@ -2800,13 +2875,13 @@ log() {
 
 is_port_number() {
   local value=$1
-  [[ $value =~ ^[0-9]+$ ]] && (( value >= 1 && value <= 65535 ))
+  [[ $value =~ ^[1-9][0-9]{0,4}$ ]] && (( value <= 65535 ))
 }
 
 if is_port_number "$PORT"; then log "using port $PORT"; else log "bad port: $PORT"; exit 2; fi
 \`\`\`
 
-Functions take arguments the same way scripts do (\`$1\`, \`$2\`, \`"$@"\`, \`$#\`). Their "return value" is an exit status: the last command's status, or an explicit \`return N\`. To return data, print it and capture it with \`$( )\`. Declare working variables with \`local\`, otherwise they overwrite global variables of the same name. Sending log messages to stderr, as \`log\` does here, keeps stdout clean for real output.
+Functions take arguments the same way scripts do (\`$1\`, \`$2\`, \`"$@"\`, \`$#\`). Their "return value" is an exit status: the last command's status, or an explicit \`return N\`. To return data, print it and capture it with \`$( )\`. Declare working variables with \`local\`, otherwise they overwrite global variables of the same name. Sending log messages to stderr, as \`log\` does here, keeps stdout clean for real output. The pattern in \`is_port_number\` allows no leading zero, because \`(( ))\` would read \`010\` as octal 8.
 
 Larger scripts often put the top-level logic in a \`main\` function and finish with the single line \`main "$@"\`. Every function is then defined before anything runs, and the overall flow is readable in one place.
 
@@ -2826,7 +2901,7 @@ Larger scripts often put the top-level logic in a \`main\` function and finish w
 
 \`\`\`bash
 #!/usr/bin/env bash
-usage() { echo "Usage: \${0##*/} [-n] [-o OUTFILE] FILE..." >&2; }
+usage() { echo "Usage: \${0##*/} [-n] [-o OUTFILE] FILE..."; }
 
 dry_run=0
 outfile=""
@@ -2835,15 +2910,17 @@ while getopts ":no:h" opt; do
     n) dry_run=1 ;;
     o) outfile=$OPTARG ;;
     h) usage; exit 0 ;;
-    :) echo "option -$OPTARG needs a value" >&2; usage; exit 2 ;;
-    \\?) echo "unknown option -$OPTARG" >&2; usage; exit 2 ;;
+    :) echo "option -$OPTARG needs a value" >&2; usage >&2; exit 2 ;;
+    \\?) echo "unknown option -$OPTARG" >&2; usage >&2; exit 2 ;;
   esac
 done
 shift $((OPTIND - 1))           # what remains in "$@" are the operands
-[ $# -ge 1 ] || { usage; exit 2; }
+[ $# -ge 1 ] || { usage >&2; exit 2; }
 \`\`\`
 
-In the option string \`":no:h"\`, a letter followed by \`:\` takes a value, delivered in \`$OPTARG\`. The leading \`:\` turns on *silent* error reporting so your \`case\` handles errors: \`?\` for an unknown option and \`:\` for a missing value. In a real run, \`-n -o out.txt -x file1 file2\` set dry-run, set the output file, reported the unknown \`-x\` and left \`file1 file2\` as operands. Parsing stops at the first non-option argument or at \`--\`.
+In the option string \`":no:h"\`, a letter followed by \`:\` takes a value, delivered in \`$OPTARG\`. The leading \`:\` turns on *silent* error reporting so your \`case\` handles errors: \`?\` for an unknown option and \`:\` for a missing value. In a real run, \`-n -o out.txt file1 file2\` set dry-run, set the output file and left \`file1 file2\` as operands. Adding \`-x\` before \`file1\` printed \`unknown option -x\` and the usage line, and exited 2. Parsing stops at the first non-option argument or at \`--\`, so an option typed after an operand is treated as another operand.
+
+Requested help is a result, so \`-h\` prints usage to stdout. After a mistake, the same text goes to stderr with \`usage >&2\`.
 
 \`getopts\` does not handle long options like \`--dry-run\`. Many scripts add a small \`case\` loop for those, or document short options only. That is a reasonable trade-off for a portable tool.
 
@@ -2860,6 +2937,8 @@ CI systems and other scripts can then tell "fix your invocation" from "something
 :::
 
 ## Try it
+
+If your prompt is zsh (the macOS default), type \`bash\` first.
 
 Save the getopts example above as \`opts.sh\` in a sandbox, add \`echo "dry_run=$dry_run outfile=$outfile operands=$*"\` at the end, make it executable, then run:
 
@@ -2931,6 +3010,8 @@ Return \`{ opts, operands, error }\`:
               { name: "attached value", check: `parseArgs(["-nofile.txt", "a"], "no:v").opts.o === "file.txt" && parseArgs(["-nofile.txt", "a"], "no:v").opts.n === true` },
               { name: "-- ends options", check: `JSON.stringify(parseArgs(["-n", "--", "-v"], "no:v").operands) === JSON.stringify(["-v"])` },
               { name: "stops at first operand", check: `JSON.stringify(parseArgs(["a.log", "-n"], "no:v").operands) === JSON.stringify(["a.log", "-n"])` },
+              { name: "a lone - is an operand", check: `JSON.stringify(parseArgs(["-n", "-", "-v"], "no:v")) === JSON.stringify({ opts: { n: true }, operands: ["-", "-v"], error: null })` },
+              { name: "a value may start with a dash", check: `JSON.stringify(parseArgs(["-o", "-n"], "no:v")) === JSON.stringify({ opts: { o: "-n" }, operands: [], error: null })` },
               { name: "unknown option", check: `parseArgs(["-x"], "no:v").error === "unknown option -x"` },
               { name: "missing value", check: `parseArgs(["-n", "-o"], "no:v").error === "option -o needs a value"` },
             ],
@@ -3016,6 +3097,11 @@ Together they turn many silent failures into immediate, visible ones. Use \`\${V
 2. **Functions called in a condition.** \`set -e\` is ignored *throughout* such a function. In a real run, \`f() { false; echo still-here; }; if f; then echo ok; fi\` printed \`still-here\` and then \`ok\`.
 3. **local hides failures.** \`local out=$(false)\` succeeds, because the status is that of \`local\`, not of the substitution. A real run printed \`masked, status 0\`. Declare first, then assign: \`local out; out=$(false)\` does stop the script.
 
+## Where strict mode stops a healthy script
+
+- **Readers that stop early.** In \`sort -rn | head -3\`, \`head\` quits after three lines. On large input, \`sort\` is then killed by SIGPIPE, \`pipefail\` makes the pipeline return 141 (128 + 13), and \`set -e\` ends the script. A real run on a 60,000-line log did exactly that, although a short log worked. In strict-mode scripts, end with a stage that reads everything: \`sort -rn | awk 'NR <= 3'\`.
+- **No match.** \`grep\` returns 1 when nothing matches, which also counts as a failure. When no match is acceptable, write \`grep -c ERROR app.log || [ $? -eq 1 ]\`. That accepts status 1 but still stops on a real error, status 2.
+
 So \`set -e\` is a safety net, not error handling. For steps that matter, check explicitly: \`cd "$dir" || { echo "cannot cd to $dir" >&2; exit 1; }\`.
 
 ## Cleanup with mktemp and trap
@@ -3028,6 +3114,49 @@ tar -xzf "$work/release.tar.gz" -C "$work"
 \`\`\`
 
 \`mktemp -d\` creates a private, uniquely named directory, so two runs never collide and other users cannot predict the path. The \`EXIT\` trap removes it whether the script succeeds, fails under \`set -e\` or is interrupted with Ctrl-C.
+
+## Archives, and paths that do not exist yet
+
+\`tar\` creates archives with \`-c\` and lists them with \`-t\`. \`-C\` changes directory first, so the names inside the archive start at \`site/\` instead of repeating the full path:
+
+\`\`\`bash
+tar -czf site.tar.gz -C /srv/app site    # create a gzip-compressed archive of /srv/app/site
+tar -tzf site.tar.gz                     # list its contents without extracting
+\`\`\`
+
+A backup script should refuse to write inside the directory it is copying, so it needs both absolute paths *before* it creates anything. \`cd DIR && pwd\` fails when \`DIR\` does not exist yet. Instead, walk up to the nearest directory that does exist, resolve that, and append the rest:
+
+\`\`\`bash
+resolve_path() {
+  local dir=$1 rest="" base full
+  [ -n "$dir" ] || return 1              # an empty path is a mistake
+  [ "$dir" = / ] || dir=\${dir%/}        # drop one trailing slash
+  case "$dir" in /*) ;; *) dir="./$dir" ;; esac
+  while [ ! -d "$dir" ]; do
+    [ ! -L "$dir" ] || return 1          # refuse a symbolic link to something missing
+    base=$(basename -- "$dir")
+    [ "$base" != ".." ] || return 1      # refuse .. in the part that does not exist
+    rest="/$base$rest"
+    dir=$(dirname -- "$dir")
+  done
+  dir=$(cd -- "$dir" && pwd -P) || return 1   # -P also resolves symbolic links
+  full="\${dir%/}$rest"
+  printf '%s\\n' "\${full:-/}"
+}
+\`\`\`
+
+Bash switches \`set -e\` off inside \`$( )\`, so without \`|| return 1\` a directory you cannot enter would give a wrong path and status 0. Every caller must check the status too, before it uses the result:
+
+\`\`\`bash
+src=$(resolve_path "$1") || { echo "cannot resolve $1" >&2; exit 1; }
+dest=$(resolve_path "$2") || { echo "cannot resolve $2" >&2; exit 1; }
+if [[ "$dest/" == "\${src%/}/"* ]]; then
+  echo "refusing: $dest is inside $src" >&2
+  exit 1
+fi
+\`\`\`
+
+The comparison uses a trailing slash. Without it, \`/srv/site-backups\` would look as if it were inside \`/srv/site\`.
 
 ## Idempotency
 
@@ -3048,6 +3177,8 @@ The pattern is the same each time: *check the current state, change it only if i
 :::
 
 ## Try it
+
+If your prompt is zsh (the macOS default), type \`bash\` first.
 
 \`\`\`bash
 cd "$(mktemp -d)"
@@ -3074,11 +3205,11 @@ wc -l < rc
               { text: "echo 'PATH=$HOME/bin:$PATH' >> ~/.profile", category: "Not idempotent" },
               { text: "ln -sfn /srv/app/releases/42 /srv/app/current", category: "Idempotent" },
               { text: "chmod 600 ~/.ssh/config", category: "Idempotent" },
-              { text: "useradd app (with no existence check)", category: "Not idempotent" },
+              { text: "openssl rand -hex 16 > /srv/app/session.key", category: "Not idempotent" },
               { text: "grep -qxF 'vm.swappiness=10' sysctl.conf || echo 'vm.swappiness=10' >> sysctl.conf", category: "Idempotent" },
               { text: "counter=$(cat runs); echo $((counter + 1)) > runs", category: "Not idempotent" },
             ],
-            explain: "Commands that set a state (create if missing, point a link, set a mode, append only if absent) are idempotent. Appending unconditionally, creating something that then already exists, and incrementing counters change the result each time they run.",
+            explain: "Commands that set a state (create if missing, point a link, set a mode, append only if absent) are idempotent. Appending unconditionally, generating a new random key and incrementing a counter change the result each time they run.",
           },
           check: [
             {
@@ -3104,14 +3235,14 @@ wc -l < rc
               type: "single",
               prompt: "Why is `trap 'rm -rf -- \"$work\"' EXIT` placed right after `work=$(mktemp -d)`?",
               options: [
-                "trap only works when it is the second line of a script",
-                "So the directory is removed however the script ends from that point on",
+                "So it also removes files that earlier commands created elsewhere",
+                "So the directory is removed even if a later command fails",
                 "So rm runs immediately and frees the disk space early",
                 "Because mktemp requires a trap or it will refuse to run",
               ],
               answer: 1,
               feedback: [
-                "trap can appear anywhere; what matters is that it is registered before anything can fail.",
+                "The trap removes only the directory in $work. Files made elsewhere are left alone.",
                 "Correct. Registering cleanup immediately means a later failure or Ctrl-C still removes the temporary directory.",
                 "An EXIT trap runs when the shell exits, not when it is registered.",
                 "mktemp works without a trap; the trap is about cleaning up afterwards.",
@@ -3121,6 +3252,7 @@ wc -l < rc
           ],
           takeaways: [
             "Start scripts with set -euo pipefail, and know its exceptions: conditions, functions in conditions and local.",
+            "With pipefail, a reader that stops early, such as head, can end the script; finish with awk 'NR <= 3' instead.",
             "Create temporary space with mktemp -d and remove it with an EXIT trap.",
             "Make scripts idempotent: check the current state and change it only if needed.",
           ],
@@ -3165,7 +3297,7 @@ done`,
           {
             type: "fill",
             prompt: "To make expansion of an unset variable an error, and to make a pipeline fail when any stage fails, a script starts with `set -e____ pipefail`.",
-            accept: ["uo", "u -o"],
+            accept: ["uo", "u -o", "ou"],
             explain: "set -euo pipefail combines -e (errexit), -u (nounset) and -o pipefail.",
           },
           {
@@ -3175,21 +3307,21 @@ done`,
             options: [
               "Use > instead of >> so that the file is replaced by the single entry on every boot of the server",
               "grep -qxF '10.0.0.5 db.internal' /etc/hosts || echo '10.0.0.5 db.internal' >> /etc/hosts",
-              "Run the step only on boots where the system clock shows an even-numbered day of the month",
+              "grep -qxF '10.0.0.5 db.internal' /etc/hosts && echo '10.0.0.5 db.internal' >> /etc/hosts",
               "Add set -e so the script stops once the entry has already been added",
             ],
             answer: 1,
             feedback: [
               "> would erase every other entry in /etc/hosts, including localhost, on each boot.",
               "Correct. It checks for the exact line and appends only when it is missing.",
-              "This still adds duplicates, just more slowly, and is unpredictable.",
+              "&& appends only when the line is already there, so the entry is never added to a new machine and is duplicated on an old one.",
               "Appending a duplicate line succeeds, so set -e never triggers.",
             ],
             explain: "Check the current state and change it only if it differs: grep -qxF tests for the exact whole line.",
           },
           {
             type: "order",
-            prompt: "Order the parts of a robust script skeleton from top to bottom.",
+            prompt: "Order the parts of a robust script skeleton from top to bottom, so that strict mode covers everything after it and a usage error creates nothing on disk.",
             items: [
               "#!/usr/bin/env bash",
               "set -euo pipefail",
@@ -3292,6 +3424,8 @@ Non-interactive scripts read none of these by default. Keep dotfiles small and v
 :::
 
 ## Try it
+
+If your prompt is zsh (the macOS default), type \`bash\` first.
 
 \`\`\`bash
 cd "$(mktemp -d)"
@@ -3440,10 +3574,10 @@ DATABASE_URL=postgres://app:example-password@localhost:5432/app_dev
 PAYMENTS_API_KEY=example-not-a-real-key
 \`\`\`
 
-The real \`.env\` is created from the example, filled with real values, protected with \`chmod 600 .env\`, and **ignored by Git**:
+The real \`.env\` is created from the example, protected with \`chmod 600 .env\` before any real value goes in, filled in, and **ignored by Git**:
 
 \`\`\`bash
-cp .env.example .env
+cp .env.example .env && chmod 600 .env
 printf '.env\\n.venv/\\n' >> .gitignore
 \`\`\`
 
@@ -3463,6 +3597,8 @@ Commands you type are saved to a history file such as \`~/.bash_history\` or \`~
 :::
 
 ## Try it
+
+If your prompt is zsh (the macOS default), type \`bash\` first.
 
 \`\`\`bash
 cd "$(mktemp -d)"
@@ -3526,6 +3662,8 @@ def missing_keys(example_text, env_text):
               { name: "quotes removed, spaces trimmed", check: `parse_env("GREETING = \\"hello world\\"\\nNAME='ana'") == {"GREETING": "hello world", "NAME": "ana"}` },
               { name: "missing and empty keys reported, sorted", check: `missing_keys("B=\\nA=x\\nC=y", "A=1\\nC=") == ["B", "C"]` },
               { name: "nothing missing", check: `missing_keys("A=x", "A=real") == []` },
+              { name: "lines without = are skipped", check: `parse_env("garbage\\nA=1") == {"A": "1"}` },
+              { name: "only one matching pair of quotes is removed", check: `parse_env("A=\\"'x'\\"\\nB=it's'") == {"A": "'x'", "B": "it's'"}` },
             ],
             hints: [
               "line.split('=', 1) splits on the first = only, so values may contain = signs.",
@@ -3542,14 +3680,14 @@ def missing_keys(example_text, env_text):
                 "Nothing more, since the repository is private and the file is deleted",
                 "Revoke and rotate the key, then add .env to .gitignore",
                 "Add .env to .gitignore, which removes it from earlier commits",
-                "Make the repository public briefly to check the file is gone",
+                "Rewrite history without the file, then keep using the same key",
               ],
               answer: 1,
               feedback: [
                 "The key is still in the repository's history and in any clone or fork made in the last hour.",
                 "Correct. Assume the key is compromised: revoke it, issue a new one, and prevent a repeat with .gitignore.",
                 ".gitignore only affects untracked files; it never changes existing commits.",
-                "This would expose the key, which is still in history, to everyone.",
+                "Rewriting history does not reach clones or copies made in the last hour, so the key must still be treated as exposed.",
               ],
               explain: "Deleting a file does not remove it from Git history. Rotate any secret that has been committed, then prevent recurrence.",
             },
@@ -3585,7 +3723,7 @@ def missing_keys(example_text, env_text):
           id: "packages-and-services",
           title: "Package managers, dependency pinning and services",
           objectives: [
-            "Install, query and pin packages with apt, dnf and Homebrew",
+            "Install and query packages with apt, dnf and Homebrew, and pin versions where the tool supports it",
             "Explain how lockfiles make dependency installs reproducible",
             "Inspect a systemd service and its logs with systemctl and journalctl",
           ],
@@ -3608,10 +3746,10 @@ Each Linux family has its own package manager, and macOS users commonly add Home
 
 "Install jq" gives whatever version is current on the day you run it. For reproducibility, record exact versions:
 
-- **System packages**: \`apt-get install -y jq=<version>\` pins a specific version string as shown by \`apt-cache policy\`. Container base images are usually pinned by tag or digest as well.
-- **Python**: pin with \`==\` in \`requirements.txt\`, for example \`requests==2.32.3\`. Tools such as pip-tools generate a fully pinned file, including dependencies of dependencies, optionally with hashes checked by \`pip install --require-hashes\`.
+- **System packages**: \`apt-get install -y jq=<version>\` pins a specific version string as shown by \`apt-cache policy\`. With dnf, use \`dnf install -y jq-<version>\` and a version shown by \`dnf list --showduplicates jq\`. Container base images are usually pinned by tag or digest as well.
+- **Python**: pin with \`==\` in \`requirements.txt\`, for example \`requests==2.34.2\`. Tools such as pip-tools generate a fully pinned file, including dependencies of dependencies, optionally with hashes checked by \`pip install --require-hashes\`.
 - **Node.js**: \`package.json\` states acceptable ranges; \`package-lock.json\` records the exact tree that was resolved. \`npm ci\` installs exactly what the lockfile says and fails if it disagrees with \`package.json\`, which is what CI and production builds should use.
-- **Homebrew**: a \`Brewfile\` lists a machine's tools, and \`brew bundle\` installs them.
+- **Homebrew**: a \`Brewfile\` records which tools to install, not their versions. \`brew bundle\` installs whatever is current and has no lockfile, so do not rely on it for reproducible builds.
 
 Pinning does not mean never upgrading. It means upgrades happen deliberately, in a reviewed change that updates the lockfile and runs the tests, rather than silently during a deploy.
 
@@ -3656,13 +3794,15 @@ When systemd stops a service, it sends \`SIGTERM\`, waits (90 seconds by default
 
 ## Try it
 
+If your prompt is zsh (the macOS default), type \`bash\` first.
+
 On macOS or any machine without systemd, practise the package side safely:
 
 \`\`\`bash
 cd "$(mktemp -d)"
 python3 -m venv .venv && . .venv/bin/activate
 python -m pip --version
-printf 'requests==2.32.3\\n' > requirements.txt
+printf 'requests==2.34.2\\n' > requirements.txt
 cat requirements.txt
 deactivate
 \`\`\`
@@ -3682,7 +3822,7 @@ Installing from that file needs network access, so do it only if you are allowed
             items: [
               { text: "npm ci with a committed package-lock.json", category: "Reproducible" },
               { text: "npm install with no lockfile committed", category: "Can drift" },
-              { text: "requests==2.32.3 in requirements.txt, with every transitive dependency also pinned", category: "Reproducible" },
+              { text: "requests==2.34.2 in requirements.txt, with every transitive dependency also pinned", category: "Reproducible" },
               { text: "requests>=2.0 in requirements.txt", category: "Can drift" },
               { text: "apt-get install -y jq", category: "Can drift" },
               { text: "A container base image referenced by its sha256 digest", category: "Reproducible" },
@@ -3717,14 +3857,14 @@ Installing from that file needs network access, so do it only if you are allowed
                 "Running sudo systemctl daemon-reload first",
                 "Exporting the variable in your own shell before the restart",
                 "Rebooting the server, the only way unit changes take effect",
-                "Running systemctl enable, which reloads unit files on disk",
+                "Running systemctl start, which re-reads the unit file each time",
               ],
               answer: 0,
               feedback: [
                 "Correct. systemd caches unit files; daemon-reload makes it read your edit, then restart applies it.",
                 "Services do not inherit your shell's environment; systemd starts them with the environment defined in the unit.",
                 "A reboot would work, but it is unnecessary and disruptive; daemon-reload is enough.",
-                "enable controls start-up at boot; it does not apply edits to the running configuration.",
+                "start does nothing to a service that is already running, and it does not make systemd re-read an edited unit file.",
               ],
               explain: "After changing unit files, run systemctl daemon-reload so systemd re-reads them, then restart the service.",
             },
@@ -3794,6 +3934,8 @@ lsof -nP -iTCP:8765 -sTCP:LISTEN     # macOS and Linux: command, PID, address
 ss -ltnp                             # Linux: listening TCP sockets with processes
 \`\`\`
 
+Without root, these tools usually show process details only for your own processes. If the service runs as another user, use \`sudo lsof ...\` or \`sudo ss -ltnp\`. An empty \`lsof\` result without \`sudo\` does not prove that the port is free.
+
 \`-n\` and \`-P\` skip name and port lookups, so the output is fast and shows raw numbers. Seeing \`127.0.0.1:8765\` versus \`*:8765\` also tells you whether a service accepts connections only from the same machine or from the network, a frequent cause of "works locally, unreachable from outside", for example inside containers.
 
 ## Names
@@ -3813,6 +3955,8 @@ ss -ltnp                             # Linux: listening TCP sockets with process
 :::
 
 ## Try it
+
+If your prompt is zsh (the macOS default), type \`bash\` first.
 
 Start the lab server above, then work through: a 200, a 404 with and without \`-f\`, the listening process with \`lsof\`, a second server on the same port, and finally \`kill %1\` followed by curl again to see exit code 7. Write one line for each step saying which layer it tested.`,
           keyTerms: [
@@ -3948,7 +4092,7 @@ Start the lab server above, then work through: a 200, a 404 with and without \`-
           {
             type: "fill",
             prompt: "In a health-check script, add the curl option that makes HTTP 4xx and 5xx responses return a non-zero exit status: `curl ____ -sS https://example.com/health`.",
-            accept: ["-f", "--fail"],
+            accept: ["-f", "--fail", "--fail-with-body"],
             explain: "-f (--fail) makes curl exit with status 22 for HTTP error responses instead of 0.",
           },
           {
@@ -3957,11 +4101,10 @@ Start the lab server above, then work through: a 200, a 404 with and without \`-
             items: [
               "Does the host name resolve to an address?",
               "Can a TCP connection be opened to the port?",
-              "Is the service process running and listening?",
               "Does the endpoint return the expected HTTP status?",
               "Is the response body correct?",
             ],
-            explain: "Each step depends on the one before: name, connection, listener, HTTP status, content.",
+            explain: "Each step depends on the one before: name, connection, HTTP status, content. If the connection fails, check on the server whether a process is listening.",
           },
           {
             type: "single",
@@ -3998,9 +4141,11 @@ Build and test it **only inside a sandbox directory** (for example, one created 
 
 You will use almost everything in the course: pipelines with \`awk\`, \`sort\` and \`uniq\`; quoting and file names with spaces; permissions and the umask; exit codes; \`getopts\`; \`set -euo pipefail\`; \`mktemp\` and \`trap\`; and a methodical approach to testing and troubleshooting.`,
     requirements: [
+      "Usage is logkit [-n] [-o DIR] SUBCOMMAND ARG, with options before the subcommand; a missing or extra operand is a usage error (exit 2)",
       "The script starts with #!/usr/bin/env bash and set -euo pipefail, and runs under bash 3.2 (macOS) as well as bash 5 (Linux)",
-      "Options are parsed with getopts: -h prints usage and exits 0; -n enables dry run; -o DIR sets the backup destination; unknown options or a missing option value print an error and usage to stderr and exit 2",
-      "logkit report prints the total number of requests, a count per HTTP status code (ignoring malformed lines), and the top three paths by request count",
+      "Options are parsed with getopts: -h prints usage to stdout and exits 0; -n enables dry run; -o DIR sets the backup destination; unknown options or a missing option value print an error and usage to stderr and exit 2",
+      "The first line of logkit report is requests: N, the total number of requests; it then prints a count per HTTP status code (ignoring malformed lines), and the top three paths by request count",
+      "logkit report works on large logs as well as small ones, so no stage of a pipeline may stop reading early under pipefail",
       "logkit report exits 1 with a clear message on stderr when the log file is missing or unreadable",
       "logkit backup creates SOURCE-YYYYMMDDTHHMMSSZ.tar.gz (UTC timestamp) in the destination and preserves file names containing spaces",
       "logkit backup refuses, with exit status 1, to write into a destination inside the source directory, and creates nothing when it refuses",
@@ -4018,12 +4163,13 @@ You will use almost everything in the course: pipelines with \`awk\`, \`sort\` a
           "./logkit.sh -h prints usage and exits 0",
           "./logkit.sh -z report x prints an error and usage on stderr and exits 2",
           "./logkit.sh with no arguments exits 2; ./logkit.sh -o prints that -o needs a value and exits 2",
+          "./logkit.sh backup site -n exits 2, because options come before the subcommand",
         ],
       },
       {
         id: "report-command",
         title: "The report command",
-        description: "Implement report with awk, sort and uniq. Validate the input file first. Match the status code field exactly rather than searching for digits anywhere on the line, and handle a log containing malformed lines.",
+        description: "Implement report with awk, sort and uniq. Validate the input file first. Match the status code field exactly rather than searching for digits anywhere on the line, and handle a log containing malformed lines. Remember what pipefail does to sort | head on a large log.",
         checks: [
           "On the eight-line sample log from Module 2, the output shows 8 requests, 4 responses with status 200 and /index.html as the top path with 3 requests",
           "A missing log file produces an error on stderr and exit status 1",
@@ -4033,11 +4179,12 @@ You will use almost everything in the course: pipelines with \`awk\`, \`sort\` a
       {
         id: "backup-command",
         title: "The backup command with dry run and safety checks",
-        description: "Implement backup with tar. Resolve the source and destination to absolute paths without creating anything, refuse destinations inside the source, honour -n, and create the destination only when a real backup runs.",
+        description: "Implement backup with tar, using -C so the archive holds relative names. Resolve the source and destination to absolute paths without creating anything (the strict mode lesson shows how), stop with status 1 if either cannot be resolved, refuse destinations inside the source, honour -n, and create the destination only when a real backup runs.",
         checks: [
           "./logkit.sh -n -o bk backup site prints the archive name and leaves no bk directory behind",
           "./logkit.sh -o bk backup site creates exactly one .tar.gz, and tar -tzf lists a file whose name contains a space",
           "./logkit.sh -o site/inner backup site exits 1 and site/inner does not exist afterwards",
+          "With a directory you made and set to mode 000 (as a normal user, not root), ./logkit.sh -o locked/x backup site exits 1 and creates nothing",
         ],
       },
       {
@@ -4068,9 +4215,14 @@ You will use almost everything in the course: pipelines with \`awk\`, \`sort\` a
         expected: "Exit status 0. The first line is requests: 8. The status section lists 200 with a count of 4 and one each for 401, 404, 500 and 503. The top path is /index.html with 3 requests.",
       },
       {
+        name: "Report on a large log",
+        steps: "Generate 60,000 lines with distinct paths: awk 'BEGIN { for (i = 1; i <= 60000; i++) printf \"192.0.2.1 - - [16/Dec/2026:10:00:00 +0000] \\\"GET /p/%d HTTP/1.1\\\" 200 1\\n\", i }' > big.log. Then run ./logkit.sh report big.log; echo $?",
+        expected: "Exit status 0, not 141. The first line is requests: 60000, status 200 has a count of 60000, and three paths are listed.",
+      },
+      {
         name: "Usage errors",
-        steps: "Run ./logkit.sh -z report access.log, then ./logkit.sh frobnicate x, then ./logkit.sh -o, checking $? after each.",
-        expected: "Each prints an error and usage on stderr, nothing on stdout, and exits with status 2.",
+        steps: "Run ./logkit.sh -z report access.log, then ./logkit.sh frobnicate x, then ./logkit.sh -o, then ./logkit.sh backup site -n, checking $? after each.",
+        expected: "Each prints an error and usage on stderr, nothing on stdout, and exits with status 2. The last one creates no archive.",
       },
       {
         name: "Missing input",
@@ -4242,14 +4394,14 @@ You will use almost everything in the course: pipelines with \`awk\`, \`sort\` a
           "600",
           "644",
           "666",
-          "644, the usual default for new files",
+          "700",
         ],
         answer: 0,
         feedback: [
           "Correct. 077 clears every group and other bit, leaving rw for the owner.",
           "644 is the result of the common umask 022, not 077.",
           "The umask always clears bits from new files' requested modes.",
-          "644 comes from the common umask 022; 077 also removes read access for group and others.",
+          "The program did not request execute permission, and a umask never adds bits.",
         ],
         explain: "666 with 077 cleared leaves 600. A umask only removes bits.",
       },
@@ -4367,7 +4519,7 @@ find "$log_dir" -type f -name '*.log' -mtime +30 -print0 |
           "An application error would arrive as an HTTP status, exit 22 with -f.",
           "The URL uses plain http, so no TLS is involved.",
         ],
-        explain: "Exit 7 is a connection failure. Check the listener with lsof -nP -iTCP:8080 -sTCP:LISTEN or ss -ltnp, then the service state.",
+        explain: "Exit 7 is a connection failure. Check the listener with sudo lsof -nP -iTCP:8080 -sTCP:LISTEN or sudo ss -ltnp, then the service state. Without sudo you may not see a process that another user owns.",
       },
       {
         type: "short",

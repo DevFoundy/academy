@@ -14,7 +14,7 @@ This is an **Advanced** course and the culminating course of the Teaching & Faci
 
 You will practise through case studies from a secondary school, a coding bootcamp, a university statistics course, a community makerspace and a workplace upskilling programme. Every lesson has a worked example, a common-mistakes section, scenario questions that show the consequences of different facilitation choices, and a planning or reflection exercise. Module 5 includes a facilitation simulation that follows one team through a session.
 
-For the capstone you will **plan, facilitate and evaluate a complete project-based learning session** of at least about three hours of contact time with real learners (or a group of at least four volunteers), and produce a full set of design, facilitation and evaluation documents.`,
+For the capstone you will **plan, facilitate and evaluate a complete project-based learning session** of at least about three hours of contact time with real learners (or a group of at least six volunteers), and produce a full set of design, facilitation and evaluation documents.`,
   level: "advanced",
   audience: "Teachers, lecturers, bootcamp instructors, workplace trainers and community educators who already run workshops and want to lead learning through projects.",
   updated: "2026-12",
@@ -51,7 +51,7 @@ For the capstone you will **plan, facilitate and evaluate a complete project-bas
     knowledge: [
       "Experience planning and running at least one workshop, lesson or training session",
       "Familiarity with facilitating group discussion and giving feedback",
-      "Access to a group of learners, or at least four volunteers, for a session of about three hours",
+      "Access to a group of learners, or at least six volunteers, for a session of about three hours",
     ],
   },
   resources: [
@@ -105,6 +105,31 @@ For the capstone you will **plan, facilitate and evaluate a complete project-bas
       url: "https://en.wikipedia.org/wiki/Gallery_walk",
       note: "Wikipedia overview of the gallery walk format used in critique",
     },
+    {
+      title: "Project-Based Learning: A Literature Review",
+      url: "https://www.mdrc.org/work/publications/project-based-learning",
+      note: "MDRC working paper, October 2017, on what the evidence does and does not show",
+    },
+    {
+      title: "Project-Based Learning: trial in secondary schools",
+      url: "https://educationendowmentfoundation.org.uk/projects-and-evaluation/projects/project-based-learning/",
+      note: "Education Endowment Foundation summary of a randomised trial in 24 schools in England",
+    },
+    {
+      title: "Austin's Butterfly: Building Excellence in Student Work",
+      url: "https://vimeo.com/38247060",
+      note: "Video in which Ron Berger of EL Education shows how critique improved a first-grader's drawing",
+    },
+    {
+      title: "Mixed ages in sport and physical activity",
+      url: "https://sport.nspcc.org.uk/resources-and-tools/best-practice/involving-young-people-in-mixed-age-sport-or-activity/",
+      note: "NSPCC Sport guidance on safeguards when adults and under-18s take part together; written for sport in the UK",
+    },
+    {
+      title: "Social media and online communities: safeguarding",
+      url: "https://learning.nspcc.org.uk/online-safety/social-media-online-communities-safeguarding",
+      note: "NSPCC Learning guidance on how organisations communicate with children and young people online",
+    },
   ],
   glossary: [
     {
@@ -141,7 +166,7 @@ For the capstone you will **plan, facilitate and evaluate a complete project-bas
     },
     {
       term: "Team agreement",
-      definition: "A written set of norms, roles and responses to problems that a project team agrees and refers back to; sometimes called a team contract.",
+      definition: "A written set of norms, roles and responses to problems that a project team agrees and refers back to; sometimes called a team contract. If anyone in the team is under 18, the organisation, not the team, decides how members contact each other.",
     },
     {
       term: "Milestone",
@@ -182,6 +207,10 @@ For the capstone you will **plan, facilitate and evaluate a complete project-bas
     {
       term: "Risk assessment",
       definition: "A structured record of hazards, who could be harmed, how likely and serious the harm is, and the controls in place.",
+    },
+    {
+      term: "Safeguarding lead",
+      definition: "The named person in an organisation who receives and acts on concerns about the safety or welfare of children, young people or vulnerable adults.",
     },
     {
       term: "Evaluation report",
@@ -510,9 +539,11 @@ In technical teams, problem-based cases suit fast reasoning practice: a new oper
 
 ## What the evidence does and does not say
 
-Research on project-based and other inquiry approaches is mixed, and the pattern behind the mixed results is instructive. Studies of carefully designed projects, with clear goals, planned scaffolding, explicit teaching at the point of need and regular formative assessment, have reported positive results, particularly for deeper understanding, transfer and skills such as collaboration. Studies of loosely guided "discovery" projects tend to report weaker learning of core content than well-structured direct instruction. The label "PBL" predicts little. **Design and implementation quality** predict a lot.
+Research on project-based learning is encouraging but not settled. A 2017 literature review by MDRC, a US research organisation, called the evidence "promising but not proven". Some studies found positive effects in science and social studies; evidence in maths and literacy was more limited; and many studies could not rule out other causes. A randomised trial in 24 English secondary schools, run for the Education Endowment Foundation, found no clear effect on literacy or engagement. It also found a possible negative effect on literacy for pupils eligible for free school meals. Many schools dropped out, so the evaluators advise caution about these results.
 
-Two well-established ideas explain much of this:
+Design, scaffolding and prior knowledge are plausible reasons why results differ, but good design does not guarantee a gain.
+
+Two well-established ideas help explain why support matters:
 
 - **Cognitive load theory.** Working memory is limited. A novice who meets an open problem without the relevant knowledge spends most of that capacity searching and guessing, leaving little for learning.
 - **The worked-example effect**, from Sweller and colleagues. Novices often learn more from studying worked examples and then practising than from solving problems unaided. The related **expertise reversal effect** shows that as learners gain expertise, step-by-step guidance helps less and open problems become more productive.
@@ -616,20 +647,20 @@ A volunteer coding club for 11- to 14-year-olds can run a project such as "Make 
                 "Project-based learning has been shown not to work in controlled studies and is best avoided in most settings",
                 "Project-based learning reliably outperforms direct instruction for all learners, goals and subject areas",
                 "There is too little research on project-based learning to say anything useful, and the choice is a matter of taste",
-                "Outcomes depend heavily on design; well-scaffolded projects tend to do much better than loosely guided ones",
+                "Results are promising but mixed; design seems to matter, and gains are not guaranteed for every goal",
               ],
               answer: 3,
               feedback: [
-                "Well-designed projects have reported positive outcomes. Dismissing the approach overlooks the role of design quality.",
-                "No approach works for all learners and goals. Loosely guided projects often teach core content less well than direct instruction.",
-                "There is a substantial body of research. It is mixed, but it is informative about what makes projects work.",
-                "Correct. The label predicts little; the quality of the design and facilitation predicts much more.",
+                "Some studies report positive outcomes, and a trial that finds no clear effect does not show that projects never work.",
+                "No approach works for all learners and goals. Evidence in maths and literacy is more limited, and one large trial found no clear literacy gain.",
+                "There is a substantial body of research. It is mixed, but it does tell you where the evidence is stronger and weaker.",
+                "Correct. Some studies find gains, others find no clear effect, and many cannot show that the project was the cause.",
               ],
-              explain: "An honest summary is that project-based learning can work well when it is carefully designed and scaffolded, and can underperform when it is loosely guided.",
+              explain: "An honest summary is that the evidence is promising but not proven. Careful design and scaffolding are sensible, but they do not guarantee a gain.",
             },
           ],
           takeaways: [
-            "Research on PBL is mixed because design and implementation quality vary so much.",
+            "Research on PBL is promising but not proven: results are mixed, and good design does not guarantee a gain.",
             "Novices without prerequisite knowledge need explicit teaching and worked examples before, and during, a project.",
             "Use a fit checklist covering knowledge, goals, time, resources and audience before choosing a project.",
           ],
@@ -723,14 +754,14 @@ A volunteer coding club for 11- to 14-year-olds can run a project such as "Make 
           {
             type: "short",
             prompt: "A colleague says: \"PBL doesn't work. I tried it and my students learned nothing.\" In three or four sentences, give an honest response that neither dismisses their experience nor oversells PBL.",
-            modelAnswer: "Their experience is real and fits the research: projects that are loosely guided often teach core content less well than direct instruction. Results depend heavily on design, including whether learners had the prerequisite knowledge, whether there was explicit teaching at the point of need, and whether there were checkpoints, critique and reflection. I would ask what the project looked like and what learners already knew. It may be that the group needed more foundations first, or a more tightly scaffolded project, or that a different method suited those goals better.",
+            modelAnswer: "Their experience is real, and research results are mixed: some studies find gains and others find no clear effect. Several things may matter, including whether learners had the prerequisite knowledge, whether there was explicit teaching at the point of need, and whether there were checkpoints, critique and reflection. I would ask what the project looked like and what learners already knew. It may be that the group needed more foundations first, or a more tightly scaffolded project, or that a different method suited those goals better.",
             keyPoints: [
-              "Acknowledges that poorly scaffolded projects often do underperform",
-              "Explains that outcomes depend on design and implementation quality",
+              "Acknowledges that results are mixed and that projects can underperform",
+              "Says that design and implementation may matter, without promising a gain",
               "Mentions prerequisite knowledge, point-of-need teaching or formative checks as factors",
               "Allows that PBL may not have been the right fit for those learners or goals",
             ],
-            explain: "An honest response treats the evidence as conditional: PBL can work well when carefully designed and scaffolded, and is not always the right choice.",
+            explain: "An honest response treats the evidence as mixed: PBL can work well, careful design and scaffolding are sensible, and it is not always the right choice.",
           },
         ],
       },
@@ -764,7 +795,7 @@ A frame that often helps is: **"How can we, as [role], [do something] for [audie
 
 ## Worked example: refining a driving question at a community makerspace
 
-Gwen Morgan coordinates a community makerspace with a Saturday programme for adults and teenagers aged 14 and over, who attend with parental consent. The makerspace has a new partnership with Elm Court, a residential care home nearby. Gwen's learning goals are that members can use a design process (finding user needs, prototyping, testing), produce a simple part in CAD software and print or laser-cut it, and explain their design decisions to the people they designed for.
+Gwen Morgan coordinates a community makerspace with a Saturday programme for adults and teenagers aged 14 and over, who attend with parent or carer consent. Adults and under-18s share teams only because the makerspace's safeguarding policy allows it, under conditions you will see in Module 3. The makerspace has a new partnership with Elm Court, a residential care home nearby. Gwen's learning goals are that members can use a design process (finding user needs, prototyping, testing), produce a simple part in CAD software and print or laser-cut it, and explain their design decisions to the people they designed for.
 
 **Draft 1: "What is 3D printing?"** Closed and searchable. Nothing to make, no user, and the answer takes thirty seconds to look up.
 
@@ -1016,7 +1047,7 @@ In a workplace programme, a recommendation memo to a real decision-maker is ofte
             {
               type: "fill",
               prompt: "Offering teams real decisions within a frame, such as which user to design for or which feature to build, is called ____ choice.",
-              accept: ["bounded", "bounded choice", "limited", "constrained", "structured"],
+              accept: ["bounded", "bounded choice", "limited", "constrained", "structured", "framed", "guided"],
               explain: "Bounded choice keeps voice and choice meaningful while protecting alignment and time, especially in short projects.",
             },
           ],
@@ -1059,7 +1090,7 @@ You can draft criteria yourself and refine them with learners after the launch. 
 
 ## Scope for the time you have
 
-A classic school project may run for weeks. Many facilitators have a single afternoon or a few short sessions. A compressed project can still keep the core of PBL if you scope it honestly.
+A classic school project may run for weeks. Many facilitators have a single afternoon or a few short sessions. A compressed session can still keep much of the shape of PBL if you scope it honestly.
 
 | Keep, even in about three hours | Cut or shrink |
 |---|---|
@@ -1082,7 +1113,7 @@ His rough allocation is: launch and need-to-know list, 20 minutes; first analysi
 - **Writing tasks instead of goals.** "Make a chart" is a task. "Choose a chart type that fits the comparison you need to make" is a goal.
 - **Listing success skills you never teach or assess.** If collaboration is a goal, plan how you will teach and observe it, or drop it.
 - **Too many goals.** Six goals in three hours means none is learned well.
-- **Misconception: "a three-hour session can't be real PBL".** A compressed project can keep a driving question, inquiry, critique, a showing and reflection. Be honest that it is a short project with modest depth, and do not claim outcomes that need weeks.
+- **Overselling a short session.** PBLWorks describes projects that last from a week or two to a month or more, so a three-hour session is a compressed, project-based session rather than full PBL. It can keep a driving question, critique, a showing and reflection, but only a little sustained inquiry. Do not claim outcomes that need weeks.
 
 ## Real-world application
 
@@ -1149,7 +1180,7 @@ In a bootcamp, a two-day "mini-project" with two goals and one critique round ca
               prompt: "Which of these is a learning goal rather than a task?",
               options: [
                 "Present the team's findings and recommendation to the claims manager at the final showing",
-                "Explain why the median is a better summary than the mean for skewed settlement times",
+                "Explain why a median shows a typical claim better than a mean when a few take far longer",
                 "Complete the template workbook, including every calculation, before the deadline",
                 "Make a clearly labelled bar chart comparing settlement times across the regions",
               ],
@@ -1166,7 +1197,7 @@ In a bootcamp, a two-day "mini-project" with two goals and one critique round ca
           takeaways: [
             "Write two to four goals across knowledge, understanding and success skills, each with an observable verb.",
             "Write success criteria for both the product and the learning, in terms learners can check.",
-            "Short projects can keep the core of PBL if you scope honestly and cut deliberately.",
+            "A three-hour session is a compressed form of PBL: keep the core elements, cut deliberately and do not oversell it.",
           ],
         },
       ],
@@ -1288,7 +1319,7 @@ In a bootcamp, a two-day "mini-project" with two goals and one critique round ca
             "Build a run sheet for a compressed project session with timings, checkpoints and a buffer",
             "Decide in advance what to cut if the session runs late",
           ],
-          body: `A project without milestones has two speeds: drifting and panicking. Teams spend the first half exploring, the second half rushing, and the critique and revision that produce most of the learning get squeezed out. **Milestones** prevent this. Each one is a point at which a team produces a specific piece of work that you, and they, can check before moving on.
+          body: `A project without milestones has two speeds: drifting and panicking. Teams spend the first half exploring, the second half rushing, and critique and revision, where learners improve their work and their understanding, get squeezed out. **Milestones** prevent this. Each one is a point at which a team produces a specific piece of work that you, and they, can check before moving on.
 
 ## Plan backwards from the showing
 
@@ -1325,21 +1356,22 @@ The following year she is asked to run a taster version in a single three-hour w
 | 0:00 | Entry event: officer's two-minute video asking for help | Launches need-to-know list | Need-to-know list on the board |
 | 0:20 | Teams explore data, form a plan | Circulates; quick check of plans | Each team states which stop and which question |
 | 0:45 | Analysis | Mini-lesson on intervals at about 0:55 for teams who need it | Estimate with interval |
-| 1:30 | Draft briefing (one paragraph and one chart) | Conferences with each team | Draft on the wall |
+| 1:25 | Buffer, 10 minutes: finish analysis if needed, or start drafting early | Checks which teams are behind | None |
+| 1:35 | Draft briefing (one paragraph and one chart) | Conferences with each team | Draft on the wall |
 | 1:55 | Gallery critique | Times the protocol | Two feedback notes per team |
 | 2:15 | Revision | Circulates | Revised briefing |
 | 2:35 | Showing to the officer (video call) | Hosts | Each team speaks for two minutes |
 | 2:50 | Individual reflection | Collects | Reflection slips |
 
-She builds a **ten-minute buffer** by keeping the analysis block flexible, and writes a **cut list**: if teams are late at 1:30, the briefing shrinks to one chart and one sentence; if the call fails, teams present to her and she forwards the briefings. Deciding cuts before the session means she does not have to make them under pressure.
+The plan has a **ten-minute buffer** straight after the block most likely to overrun. She also writes a **cut list**: if teams are late at 1:35, the briefing shrinks to one chart and one sentence; if the call fails, teams present to her and she forwards the briefings. Deciding cuts before the session means she does not have to make them under pressure.
 
-On the day, analysis overruns by eight minutes. Amara uses the buffer and keeps critique intact. Afterwards she notes that the analysis block needs fifty minutes, not forty-five.
+On the day, analysis overruns by eight minutes. Amara uses the buffer and keeps critique intact. Afterwards she notes that the analysis block needs about fifty minutes, not forty.
 
 ## Common mistakes
 
 - **Vague milestones.** "Research phase complete" cannot be checked. Name the artefact.
 - **No buffer.** Every project overruns somewhere. A plan with no slack sacrifices critique and reflection, which come last.
-- **Cutting critique to save time.** It feels optional and is the first thing dropped. Protect it: it is where much of the learning happens.
+- **Cutting critique to save time.** It feels optional and is the first thing dropped. Protect it: it is where learners improve their work and their understanding.
 - **Misconception: "a detailed plan kills inquiry".** Milestones fix *when* work must exist, not *what* it must say. Teams keep their choices about content and approach.
 
 ## Real-world application
@@ -1389,7 +1421,7 @@ In a bootcamp sprint, milestones map naturally onto stand-ups and pull requests:
               answer: 3,
               feedback: [
                 "Teams would rush critique on incomplete drafts and present work they know is unfinished, which tends to embarrass learners in front of real managers.",
-                "Teams would present more complete but unrevised products, and the stage that produces much of the learning would be lost. Apprentices would learn that critique is optional.",
+                "Teams would present more complete but unrevised products, and the stage in which they improve their work and understanding would be lost. Apprentices would learn that critique is optional.",
                 "Postponing may disappoint the managers and risks losing the audience altogether. A shorter showing today is usually better than an uncertain one later.",
                 "Following the pre-written cut list, teams would still get feedback and a chance to improve, and the managers' time is respected. The products are smaller, but the learning cycle is intact.",
               ],
@@ -1475,7 +1507,7 @@ In session 3, one team asks about timers. Sam runs the on-demand workshop for th
 
 ## Real-world application
 
-In a workplace analytics project, an on-demand "15 minutes on lookups" session can serve the three people who hit the problem without slowing everyone else. In a university course, a planned mini-lecture on sampling can open the week when every team starts designing a survey. In open-source mentoring, a short pairing session on the project's test framework is a point-of-need mini-lesson for a mentee whose first change needs tests.`,
+In a workplace analytics project, an on-demand "15 minutes on lookups" session can serve the three people who hit the problem without slowing everyone else. In a university course, a planned mini-lecture on sampling can open the week when every team starts designing a survey. In open-source mentoring, a short pairing session on the project's test framework is a point-of-need mini-lesson for a mentee whose first change needs tests. If a mentee is under 18, do not pair one-to-one in private: run it as a group session on a channel the organisation runs and staff can see.`,
           keyTerms: [
             {
               term: "Point-of-need mini-lesson",
@@ -1587,8 +1619,8 @@ In a workplace analytics project, an on-demand "15 minutes on lookups" session c
 | Family | Typical hazards |
 |---|---|
 | Physical safety | Tools and machines, hot surfaces, trailing cables, fieldwork near roads, allergies, lone working |
-| Online safety and data | Publishing names or photos of learners, sharing personal data, unsuitable platforms, contact from strangers, insecure accounts |
-| Partners and the public | Visitors working with minors or vulnerable adults, interviews with the public, power imbalances, partners' confidential information |
+| Online safety and data | Publishing names or photos of learners, sharing personal data, unsuitable platforms, contact from strangers, private messages between adults and under-18s, insecure accounts |
+| Partners and the public | Adults and under-18s in the same team, visitors working with minors or vulnerable adults, interviews with the public, power imbalances, partners' confidential information |
 
 ## Rating and controlling
 
@@ -1600,23 +1632,26 @@ Gwen's members (Module 2) will design aids for residents of Elm Court care home.
 
 | Hazard | Who | Likelihood / severity | Controls | Remaining |
 |---|---|---|---|---|
-| Burns or fumes from the laser cutter | Members | Medium / high | Only trained, inducted members operate it; extraction on; staff present; under-16s observe only, per the makerspace's own rules | Low / high |
+| Fire, burns or toxic fumes from the laser cutter | Members | Medium / high | Only trained, inducted members operate it; never left unattended while running; suitable fire extinguisher to hand; only materials on the machine's approved list, never PVC or vinyl; extraction on; staff present; under-16s observe only, per the makerspace's own rules | Low / high |
 | Resident's details or photo shared online | Residents | Medium / medium | No photos of residents; interviews noted without names; care home approves anything published | Low / medium |
 | Members alone with residents | Residents, members | Low / high | Visits in a communal lounge, with care staff and Gwen present; visit arrangements agreed with the care home under both organisations' safeguarding policies | Low / high |
 | Prototype causes harm in use | Residents | Low / medium | Prototypes are for testing with staff present, not left with residents; materials checked as safe to handle | Low / low |
-| Teenagers' images published by the makerspace | Members | Medium / medium | Photos only with recorded consent, including parental consent for under-18s, as the makerspace's policy requires | Low / medium |
+| Teenagers' images published by the makerspace | Members | Medium / medium | Photos only with recorded consent, including parent or carer consent for under-18s, as the makerspace's policy requires | Low / medium |
+| Adults and under-18s working in the same team | Under-18 members | Medium / high | Staff supervise throughout; no adult alone with a young person; role checks and a signed code of conduct as policy requires; contact between sessions only in the makerspace's own channel, which staff can see, never one-to-one or private; parent or carer consent; everyone knows the named safeguarding lead | Low / high |
+| Under-18s going off site to the care home | Under-18 members | Low / high | Separate parent or carer consent for the visit; travel supervised by staff; emergency contacts carried | Low / high |
+| Infection carried into the home | Residents | Medium / high | Nobody who is unwell attends; the home's hygiene and outbreak rules are followed | Low / high |
 
-Two things happen while writing it. First, Gwen realises she had planned for members to visit the care home on their own in pairs to "observe a resident's day". She changes this to a supervised visit, because lone contact between members and residents was neither necessary nor appropriate. Second, the care home manager reads the draft and adds a control Gwen had not thought of: residents with dementia must have a family member or staff member present when asked for their views. Partners often know risks you do not.
+Two things happen while writing it. First, Gwen realises she had planned for members to visit the care home on their own in pairs to "observe a resident's day". She changes this to a supervised visit, because lone contact between members and residents was neither necessary nor appropriate. Second, the care home manager reads the draft and adds a control Gwen had not thought of: residents with dementia must have a family member or staff member present when asked for their views. The home also confirms that each resident has agreed to take part, or follows its own process where someone may not be able to decide, and any resident can stop at any time. Partners often know risks you do not.
 
 ## Resources and permissions checklist
 
-Alongside the assessment, list what must exist before launch: materials and quantities, devices and logins, room bookings, partner dates confirmed in writing, consent forms returned, and who covers if you are ill. A missing permission discovered on launch day can sink the whole project.
+Alongside the assessment, list what must exist before launch: materials and quantities, devices and logins, room bookings, partner dates confirmed in writing, consent forms returned, including parent or carer consent for under-18s, and who covers if you are ill. If under-18s take part, add the staff-visible channel for contact between sessions and the name of the safeguarding lead. A missing permission discovered on launch day can sink the whole project.
 
 ## Common mistakes
 
 - **Treating the assessment as paperwork.** Write it while planning, because it changes the plan, as it did for Gwen.
 - **Forgetting online and data risks.** Publishing work is part of PBL, and it is where many problems arise.
-- **Assuming partners know your rules.** Brief visitors on your safeguarding expectations and your organisation's policy, and agree them in advance.
+- **Assuming partners know your rules.** Brief visitors on your safeguarding expectations and your organisation's policy, and agree them in advance. Visitors and partners do not contact under-18s directly; messages go through staff.
 - **Misconception: "risk assessment means removing every risk".** Projects need some risk to be authentic. The aim is to reduce risks to an acceptable level and know who does what if something goes wrong.
 
 ## Real-world application
@@ -1639,14 +1674,14 @@ A bootcamp working with a charity needs controls for real data, such as anonymis
           exercise: {
             type: "reflect",
             title: "Draft a risk assessment for your project",
-            prompt: "For the project you are designing, write a risk assessment with at least five hazards, covering physical safety, online safety and data, and work with partners or the public. For each, record who could be harmed, likelihood and severity, controls and remaining risk. Then list three items on your resources and permissions checklist. Note which of your organisation's policies apply and who you would check them with.",
-            guidance: `**A strong answer** is specific to the project rather than generic, covers all three families of risk, and contains controls that change what actually happens (who supervises, what is or is not published, which tool is used by whom). It names the relevant policies, such as safeguarding, data protection, photography and consent, and a named role to check them with, without presenting any one country's law as universal. It shows the assessment changing the plan where needed.
+            prompt: "For the project you are designing, write a risk assessment with at least five hazards, covering physical safety, online safety and data, and work with partners or the public. For each, record who could be harmed, likelihood and severity, controls and remaining risk. If adults and under-18s will work together, make that one of the hazards and say how contact between sessions is controlled. Then list three items on your resources and permissions checklist. Note which of your organisation's policies apply and who you would check them with.",
+            guidance: `**A strong answer** is specific to the project rather than generic, covers all three families of risk, and contains controls that change what actually happens (who supervises, what is or is not published, which tool is used by whom). It names the relevant policies, such as safeguarding, data protection, photography and consent, and a named role to check them with, without presenting any one country's law as universal. If adults and under-18s work together, it keeps contact between sessions to a channel the organisation runs and staff can see, never one-to-one and private, with parent or carer consent and a named safeguarding lead. It shows the assessment changing the plan where needed.
 
 **Mini-rubric**
 
 | Level | Description |
 |---|---|
-| Strong | Five or more specific hazards across all three families; proportionate controls; remaining risk stated; policies and a person to check with named; at least one plan change |
+| Strong | Five or more specific hazards across all three families; proportionate controls; remaining risk stated; policies and a person to check with named; mixed-age contact controlled where it applies; at least one plan change |
 | Adequate | Five hazards, mostly physical; controls present but vague ("be careful"); policies mentioned in general |
 | Developing | Fewer than five hazards; no online or partner risks; no controls or remaining risk; no reference to policy |
 
@@ -1656,7 +1691,7 @@ A bootcamp working with a charity needs controls for real data, such as anonymis
 2. Hazards: interviewees' personal details published; photos used without consent; learners visiting interviewees' homes alone; trip hazards with recording equipment; an interviewee becoming distressed when recalling difficult events.
 3. Controls: written consent and right to withdraw; interviews in the community centre in pairs; a staff member reviews all content before publishing; signposting information ready for distress.
 4. Checklist: consent forms printed and checked by the centre manager; recorders charged and tested; publishing rights for the website confirmed.
-5. Policies: the centre's safeguarding, data-protection and photography policies, checked with the centre manager.`,
+5. Policies: the centre's safeguarding, data-protection and photography policies, checked with the centre manager. The class is adults only; if an under-18 joined, I would check with the centre's safeguarding lead first, get parent or carer consent, and allow contact between sessions only in the centre's staff-visible channel.`,
           },
           check: [
             {
@@ -1764,17 +1799,19 @@ A bootcamp working with a charity needs controls for real data, such as anonymis
             options: [
               "Who could be harmed by each hazard",
               "The likelihood and severity of each hazard",
-              "A guarantee that nothing can go wrong",
+              "A note that learners have been reminded to be careful",
               "Hazards from publishing learners' work online",
               "Specific controls and the remaining risk",
+              "The partner's word that their site is safe, in place of your own checks",
             ],
             answers: [0, 1, 3, 4],
             feedback: [
               "Correct. Knowing who is at risk shapes the controls.",
               "Correct. Rating both helps you act in proportion.",
-              "No assessment can guarantee this. The aim is acceptable, understood risk.",
+              "A reminder is not a control. It does not change who does what, or how.",
               "Correct. Online and data risks belong alongside physical ones.",
               "Correct. Controls and remaining risk are the core of the assessment.",
+              "Partners often know risks you miss, so ask them, but their assurance does not replace your own assessment.",
             ],
             explain: "A risk assessment records hazards, who is at risk, likelihood and severity, controls and remaining risk, across physical, online and partner or public risks.",
           },
@@ -1995,7 +2032,7 @@ Nadia's Year 10 class (Module 1) has just stood outside reading thermometers on 
 
 Pupils write questions alone for three minutes, then combine them in fours. One team's list reads: "Why is the tarmac so hot?", "Does shade from trees work better than shade from a sail?", "How much does a tree cost?", "Who decides what gets built?", "Do we have to write an essay?". Pooled, the class has 23 questions.
 
-Nadia sorts them with the class into the three categories. She circles four content questions in red: these will be her mini-lessons on surface temperature, evaporation, shade and how to make a fair comparison. "How much does a tree cost?" and "Who decides?" go to the site manager, whom teams will interview. "Do we have to write an essay?" she answers on the spot, as a product question: a two-page proposal and a five-minute pitch.
+Nadia sorts them with the class into the three categories. She circles four content questions in red: these will be her mini-lessons on surface temperature, evaporation, shade and how to make a fair comparison. "How much does a tree cost?" and "Who decides?" go to the site manager, whom teams will interview in class, with Nadia present. "Do we have to write an essay?" she answers on the spot, as a product question: a two-page proposal and a five-minute pitch.
 
 At the start of lesson three, pupils tick off the questions they can now answer. A new one has appeared: "Will a tree planted now even give shade in five years?" Nadia had not planned for growth rates, so she finds a short reading for the teams who want it.
 
@@ -2101,7 +2138,7 @@ In a three-hour session, the list can be a set of sticky notes on a flip chart, 
 | Learners choose | Ownership and existing trust | Friendship groups, isolated individuals, uneven skills |
 | Learners state preferences, facilitator decides | Some voice, with balance | Takes more preparation |
 
-For a first project with a group, facilitator assignment or the preference method usually works best. Consider prior knowledge, so that no team lacks someone who can get started, and avoid leaving one learner isolated by background, language or gender. For more on status and equitable participation in groups, see [Inclusive Group Learning](#/course/inclusive-group-learning).
+For a first project with a group, facilitator assignment or the preference method usually works best. Consider prior knowledge, so that no team lacks someone who can get started, and avoid leaving one learner isolated by background, language or gender. Put adults and under-18s in one team only if your organisation's safeguarding policy allows it. For more on status and equitable participation in groups, see [Inclusive Group Learning](#/course/inclusive-group-learning).
 
 ## The team agreement
 
@@ -2110,14 +2147,25 @@ A **team agreement**, sometimes called a team contract, is short and practical. 
 1. **Norms**: how we talk, listen and disagree.
 2. **Roles**: who facilitates, records, keeps time and checks quality, and when roles rotate.
 3. **Decisions**: how we decide when we disagree, such as discussion then vote, or the role-holder decides.
-4. **Communication**: where we keep work and how we contact each other between sessions.
+4. **Communication**: where we keep work and how we contact each other between sessions. If anyone in the team is under 18, the organisation decides this, not the team.
 5. **When things go wrong**: what we do if someone misses work or a deadline, in steps, ending with involving the facilitator.
 
 Teams write their own, guided by a template. Agreements that the facilitator writes are rarely followed.
 
+## When a team includes anyone under 18
+
+Safeguarding comes before team ownership. Settle these points with your organisation before teams form, and print them on the template as fixed rules:
+
+- **One channel.** Contact between sessions goes only through a channel the organisation runs and staff can see. Adults and young people never message one-to-one in private, and do not swap personal numbers or accounts. This covers facilitators, adult members, partners and guests.
+- **Consent.** A parent or carer agrees before a young person joins a mixed-age team, an out-of-school project or the channel. For ordinary class teams, follow your school's policy. If there is no suitable channel, there is no contact between sessions.
+- **A named safeguarding lead.** Everyone, including the young people, knows who this is and how to raise a concern.
+- **In the room.** Staff supervise throughout, and no adult is alone with a young person. Follow your policy on role checks and codes of conduct.
+
+The ladder changes too. A teammate does not hold the private conversation: the facilitator does, out of earshot but in sight of others.
+
 ## Worked example: team agreements in a coding bootcamp
 
-Tomás's bootcamp cohort (Module 2) is forming teams of three for the food bank project. He collects preferences: each learner names two people they would like to work with and one feature that interests them. He then forms seven teams, making sure each has at least one learner confident with databases, and that the only two learners who joined mid-course are not together in one team where they might be sidelined.
+Tomás's bootcamp cohort (Module 2), all adults, is forming teams of three for the food bank project. He collects preferences: each learner names two people they would like to work with and one feature that interests them. He then forms seven teams, making sure each has at least one learner confident with databases, and that the only two learners who joined mid-course are not together in one team where they might be sidelined.
 
 Each team gets 25 minutes and a template. Tomás models one section himself first: "Here is what 'when things go wrong' looked like on a team I worked on." Then he circulates.
 
@@ -2134,7 +2182,7 @@ In week 2, one team member misses two stand-ups. The team follows its ladder, an
 
 ## Real-world application
 
-In a three-hour session, the agreement can be four lines on an index card, agreed in ten minutes. In workplace projects, include how members will protect project time from their day jobs. In open-source mentoring, the equivalent is agreeing with a mentee how often you will check in, where questions go and what happens if either of you goes quiet.`,
+In a three-hour session, the agreement can be four lines on an index card, agreed in ten minutes. In workplace projects, include how members will protect project time from their day jobs. In open-source mentoring, the equivalent is agreeing with a mentee how often you will check in, where questions go and what happens if either of you goes quiet. If the mentee is under 18, the rules above apply: a staff-visible channel, never private one-to-one contact.`,
           keyTerms: [
             {
               term: "Team agreement",
@@ -2152,21 +2200,21 @@ In a three-hour session, the agreement can be four lines on an index card, agree
           exercise: {
             type: "reflect",
             title: "Design your team agreement template and formation plan",
-            prompt: "For your project, describe how you will form teams (size, method and what you will balance) and draft the team agreement template you will give teams. Include prompts for norms, roles, decisions, communication and a consequences ladder. Then describe how you will model it and how teams will use it during the project.",
-            guidance: `**A strong answer** justifies team size and formation by the project and group rather than by habit, names what will be balanced (prior knowledge, isolation, known conflicts), and gives a template with prompts specific enough to produce useful answers ("How will you decide if two people want different features?" rather than "Decisions:"). It includes a consequences ladder ending with the facilitator, and explains how the agreement will be used after launch, for example at conferences.
+            prompt: "For your project, describe how you will form teams (size, method and what you will balance) and draft the team agreement template you will give teams. Include prompts for norms, roles, decisions, communication and a consequences ladder. State whether anyone is under 18 and, if so, the fixed rules on contact that your template will carry. Then describe how you will model it and how teams will use it during the project.",
+            guidance: `**A strong answer** justifies team size and formation by the project and group rather than by habit, names what will be balanced (prior knowledge, isolation, known conflicts), and gives a template with prompts specific enough to produce useful answers ("How will you decide if two people want different features?" rather than "Decisions:"). It includes a consequences ladder ending with the facilitator, and explains how the agreement will be used after launch, for example at conferences. If any member is under 18, communication is a fixed rule, not a prompt: a channel the organisation runs and staff can see, no private one-to-one contact with adults, parent or carer consent as set out above and a named safeguarding lead.
 
 **Mini-rubric**
 
 | Level | Description |
 |---|---|
-| Strong | Size and method justified; balancing criteria named; all five sections with specific prompts; ladder ends with facilitator; plan for modelling and later use |
+| Strong | Size and method justified; balancing criteria named; all five sections with specific prompts; ladder ends with facilitator; fixed contact rules if anyone is under 18; plan for modelling and later use |
 | Adequate | Formation method stated; template covers most sections but with generic prompts; little about later use |
-| Developing | Teams formed by default; template missing roles or consequences; no plan to use it after launch |
+| Developing | Teams formed by default; template missing roles or consequences; a team with under-18s left to arrange its own contact; no plan to use it after launch |
 
 **Sample answer outline**
 
-1. Teams: threes, formed by preference plus my decision, balancing spreadsheet confidence and making sure no learner is the only remote participant in a team.
-2. Template prompts: "Two norms for disagreeing", "Who holds which role in each half of the session?", "If we disagree, we will…", "Our work lives in…", "If someone misses a task: step 1, step 2, step 3 (tell the facilitator)".
+1. Teams: all adults, in threes, formed by preference plus my decision, balancing spreadsheet confidence and making sure no learner is the only remote participant in a team.
+2. Template prompts: "Two norms for disagreeing", "Who holds which role in each half of the session?", "If we disagree, we will…", "Our work lives in…", "If someone misses a task: step 1, step 2, step 3 (tell the facilitator)". If an under-18 joined, "Our work lives in…" would become a fixed line naming the staff-visible channel and the safeguarding lead.
 3. Modelling: I show a completed example for a different project.
 4. Use: I ask each team "What does your agreement say?" at the midpoint conference, and we revisit it in reflection.`,
           },
@@ -2206,12 +2254,13 @@ In a three-hour session, the agreement can be four lines on an index card, agree
                 "Speed is not the reason. The step involves the facilitator because of its effect on a learner, not to save time.",
                 "Correct. Excluding or sanctioning a learner is serious, so it needs someone with responsibility for every learner's learning and wellbeing.",
               ],
-              explain: "Ladders let teams resolve most issues themselves, while ensuring that serious steps involve someone responsible for every learner.",
+              explain: "Ladders let teams resolve most issues themselves, while ensuring that serious steps involve someone responsible for every learner. With under-18s, the facilitator holds the private conversation from the start.",
             },
           ],
           takeaways: [
             "Teams of three or four, formed with some learner voice and deliberate balance, avoid many problems.",
             "Team agreements should be written by teams, cover norms, roles, decisions, communication and a consequences ladder.",
+            "If anyone is under 18, contact between sessions uses only an organisation-run, staff-visible channel, never private one-to-one messages, with parent or carer consent and a named safeguarding lead.",
             "Use the agreement during the project, especially at conferences, or it becomes paperwork.",
           ],
         },
@@ -2259,7 +2308,7 @@ In a three-hour session, the agreement can be four lines on an index card, agree
           },
           {
             type: "order",
-            prompt: "Put these launch activities in the order they should happen. In this launch, the whole class builds and sorts the need-to-know list together before teams form.",
+            prompt: "Put these launch activities in the order they should happen. In this launch, the whole class builds and sorts the need-to-know list together before teams form, and practical details wait until every team has agreed how it will work.",
             items: [
               "Entry event introducing the problem, audience and stakes",
               "Driving question displayed",
@@ -2295,21 +2344,21 @@ In a three-hour session, the agreement can be four lines on an index card, agree
             type: "fill",
             prompt: "The agreed steps a team takes when a member misses work, ending with involving the facilitator, are often called a consequences ____.",
             accept: ["ladder", "ladders", "consequences ladder"],
-            explain: "A consequences ladder lets teams handle most problems themselves, starting with a conversation, while serious steps involve the facilitator.",
+            explain: "A consequences ladder lets teams handle most problems themselves, starting with a conversation, while serious steps involve the facilitator. With under-18s, the facilitator holds the private conversation from the start.",
           },
           {
             type: "single",
             prompt: "For a first project with a new group of 20 learners, which team formation method is usually most suitable?",
             options: [
               "Learners state preferences, and the facilitator forms balanced teams of three or four so no one is isolated",
-              "One large team of 20, in which everyone is included and nobody feels left out",
+              "Four teams of five, so the facilitator has fewer teams to visit and more time for each one",
               "Learners choose freely, in any team size, so that they start with people they trust",
               "The facilitator forms teams alphabetically, which is quick and seen as neutral by learners",
             ],
             answer: 0,
             feedback: [
               "Correct. It gives learners some voice while letting you balance prior knowledge and avoid isolating anyone.",
-              "A team of 20 makes it easy for most members to disappear.",
+              "Fewer teams are easier to visit, but five or more in a team makes it easy for someone to disappear.",
               "Free choice often produces uneven teams and isolated learners, especially in a new group.",
               "Alphabetical grouping is quick but ignores skills, needs and known conflicts.",
             ],
@@ -2378,7 +2427,7 @@ Throughout, she spends little time at the front and a lot of time listening.
 
 ## Real-world application
 
-In a workplace project, the facilitator may also be the learners' manager, which makes holding back harder and stepping in feel heavier. Be explicit about which hat you are wearing. In an online cohort, use a shared board and short check-in messages to see the room. In open-source mentoring, the same judgement applies: let a mentee wrestle with a failing test they can fix, but step in early if they are about to build a whole feature on a misunderstanding of the project's architecture.`,
+In a workplace project, the facilitator may also be the learners' manager, which makes holding back harder and stepping in feel heavier. Be explicit about which hat you are wearing. In an online cohort, use a shared board and short check-in messages on the course's own platform to see the room. In open-source mentoring, the same judgement applies: let a mentee wrestle with a failing test they can fix, but step in early if they are about to build a whole feature on a misunderstanding of the project's architecture.`,
           keyTerms: [
             {
               term: "Facilitator stance",
@@ -2529,7 +2578,7 @@ The conference took six minutes. Tomás did not tell the team what was wrong; th
 
 ## Real-world application
 
-In a three-hour session with six teams, plan one short conference per team in the middle of the session, about five minutes each. In a workplace project, conferences can double as the check-in that managers want, if you share the log with the team rather than about them. In online cohorts, a short scheduled video call per team works well, with the log in a shared document.`,
+In a three-hour session with six teams, plan one short conference per team in the middle of the session, about five minutes each. In a workplace project, conferences can double as the check-in that managers want, if you share the log with the team rather than about them. In online cohorts, a short scheduled video call per team works well, with the log in a shared document. With under-18s, use your organisation's platform, let another member of staff join, and never hold the call with one young person alone.`,
           keyTerms: [
             {
               term: "Team conference",
@@ -2631,6 +2680,8 @@ Diagnosis takes questions, not guesses: "What were you trying to do just before 
 
 **Unequal contribution.** One member does little. Before assuming laziness, find out: they may be stuck, unwell, excluded or overloaded elsewhere. Use the consequences ladder from the agreement, and talk privately first.
 
+With an under-18, "privately" means out of the team's earshot but in sight of others, never behind a closed door and never by private message. Do not promise to keep secrets. If the learner tells you something that worries you, listen, record what was said, and pass it to your safeguarding lead straight away.
+
 **Disagreement about direction.** Two members want different approaches. This can be productive. Help the team use its decision rule, and if both options are defensible, suggest a quick test.
 
 If a conflict involves bullying, discrimination or a learner's safety or wellbeing, it is no longer a project-management issue: follow your organisation's procedures, and **follow your organisation's policy and the law where you work**.
@@ -2643,7 +2694,7 @@ In week 2 of Nadia's heat project, Team 3 has produced nothing for two lessons. 
 
 Nadia asks, "What does your agreement say about decisions?" They had written "we vote", but with three people and three options a vote went nowhere. She asks each member for a one-minute case. Josh's argument is that the field is where younger pupils spend breaks. Ella's is that the car park is hottest. Sami admits he just wanted to avoid an argument.
 
-Nadia asks, "What does your driving question ask you to do?" Ella reads it: make outdoor spaces cooler *for pupils*. The team decides on the field, because pupils use it, but to use the car park readings as a comparison. Nadia asks for a written plan by the end of the lesson and puts a note in her log to check on Sami, whose "both" was avoidance rather than a view. In the next conference she asks Sami to lead the measurements, and he does.
+Nadia asks, "What does your driving question ask you to do?" Ella reads it: make our school's outdoor spaces cooler during a heatwave. Nadia asks, "Cooler for whom?" The team agrees that it means the pupils who spend breaks outside. They choose the field, but decide to use the car park readings as a comparison. Nadia asks for a written plan by the end of the lesson and puts a note in her log to check on Sami, whose "both" was avoidance rather than a view. In the next conference she asks Sami to lead the measurements, and he does.
 
 ## Common mistakes
 
@@ -2687,7 +2738,7 @@ In workplace projects, conflicts often mirror workplace hierarchies: a senior co
 
 1. Moment 1: dominance by an experienced adult; rotate roles and give him a teaching role; expect the teenagers to start contributing to the design.
 2. Moment 2: the conflict is about evidence, not personalities; send the team back to their user interview notes; expect a decision based on the resident's needs.
-3. Moment 3: unequal contribution with a hidden cause; talk privately, then adjust his role; expect re-engagement.
+3. Moment 3: unequal contribution with a hidden cause; talk out of the team's earshot but in sight of the room, because he is 16, then adjust his role; expect re-engagement.
 4. Personal example: a bootcamp team that "wasn't trying". At the time I set a deadline. Now I think it was a knowledge gap: no one understood the API. I would conference and run a mini-lesson first.`,
           },
           check: [
@@ -2721,12 +2772,12 @@ In workplace projects, conflicts often mirror workplace hierarchies: a senior co
               ],
               answer: 0,
               feedback: [
-                "Correct. The cause may be a knowledge gap, exclusion, illness or pressures elsewhere; you cannot respond well until you know.",
+                "Correct. The cause may be a knowledge gap, exclusion, illness or pressures elsewhere. If the learner is under 18, talk somewhere visible to others.",
                 "This hides the problem and overloads the others.",
                 "Removal is a last resort and may harm the learner's learning and wellbeing, especially if the cause is outside their control.",
                 "Penalising before understanding can be unfair and does not solve the problem.",
               ],
-              explain: "Unequal contribution has many causes. Find out privately before deciding on a response, and follow your organisation's procedures if wellbeing is involved.",
+              explain: "Unequal contribution has many causes. Find out privately before deciding on a response, stay in sight of others if the learner is under 18, and follow your organisation's procedures if wellbeing is involved.",
             },
           ],
           takeaways: [
@@ -2741,7 +2792,7 @@ In workplace projects, conflicts often mirror workplace hierarchies: a senior co
         questions: [
           {
             type: "scenario",
-            scenario: "**Facilitation simulation, part 1 of 3.** You are facilitating a Saturday makerspace session in which teams design an everyday aid for a resident of Elm Court care home. Team Grip has three members: Aaron, a retired engineer; Maya, 15; and Jun, 16. Twenty minutes in, Aaron has already modelled a complete jar-opener in the CAD software. Maya and Jun are watching his screen and have said almost nothing. Their interview notes from the resident are unopened on the table.",
+            scenario: "**Facilitation simulation, part 1 of 3.** You are facilitating a Saturday makerspace session in which teams design an everyday aid for a resident of Elm Court care home. Team Grip has three members: Aaron, a retired engineer; Maya, 15; and Jun, 16. Staff are in the room throughout. Twenty minutes in, Aaron has already modelled a complete jar-opener in the CAD software. Maya and Jun are watching his screen and have said almost nothing. Their interview notes from the resident are unopened on the table.",
             prompt: "What do you do?",
             options: [
               "Move Aaron to another team that could use his expertise, and leave Maya and Jun to work on their own",
@@ -2760,7 +2811,7 @@ In workplace projects, conflicts often mirror workplace hierarchies: a senior co
           },
           {
             type: "scenario",
-            scenario: "**Facilitation simulation, part 2 of 3.** Later in the same session, after your conference, Maya and Jun read the interview notes. The resident, Mrs Okonkwo, said opening jars is fine because staff help, but she hates not being able to turn the pages of her large-print books, which has stopped her reading. Maya wants to switch to a page-turning aid. Aaron says the jar-opener is nearly finished and they should \"just polish it\". The discussion is getting tense.",
+            scenario: "**Facilitation simulation, part 2 of 3.** Later in the same session, after your conference, Maya and Jun read the interview notes. The resident said opening jars is fine because staff help, but she hates not being able to turn the pages of her large-print books, which has stopped her reading. Maya wants to switch to a page-turning aid. Aaron says the jar-opener is nearly finished and they should \"just polish it\". The discussion is getting tense.",
             prompt: "What do you do?",
             options: [
               "Side with Aaron, and have the team present the finished jar-opener at the end of the session",
@@ -2779,7 +2830,7 @@ In workplace projects, conflicts often mirror workplace hierarchies: a senior co
           },
           {
             type: "scenario",
-            scenario: "**Facilitation simulation, part 3 of 3.** Later still, after the team chose the page-turner, Aaron and Maya are sketching mechanisms together. Jun has drifted to the edge of the table and is on his phone. When you check in with him privately, he says quietly that he does not understand how the CAD software works and is embarrassed because Maya picked it up quickly. Gallery critique starts in 40 minutes.",
+            scenario: "**Facilitation simulation, part 3 of 3.** Later still, after the team chose the page-turner, Aaron and Maya are sketching mechanisms together. Jun has drifted to the edge of the table and is on his phone. When you check in with him away from the team but in full view of the room, he says quietly that he does not understand how the CAD software works and is embarrassed because Maya picked it up quickly. Gallery critique starts in 40 minutes.",
             prompt: "What do you do?",
             options: [
               "Give him a ten-minute guided CAD task at the side, then agree he will model a small part the team needs",
@@ -2789,12 +2840,12 @@ In workplace projects, conflicts often mirror workplace hierarchies: a senior co
             ],
             answer: 0,
             feedback: [
-              "Thanking him for telling you, then giving a short guided task with a worked example and agreeing that he will model the page-holder clip before critique, gets Jun the knowledge he is missing, privately and quickly. He returns to the team with a real contribution, is likely to re-engage, and will have something to show at critique.",
+              "Thanking him for telling you, then giving a short guided task with a worked example and agreeing that he will model the page-holder clip before critique, gets Jun the knowledge he is missing quickly, without an audience, at a side table in view of the room. He returns to the team with a real contribution, is likely to re-engage, and will have something to show at critique.",
               "The phone is a symptom. Without the missing knowledge, Jun would sit at the table embarrassed and still unable to contribute.",
               "He would stay busy, but miss one of the main learning goals, and the poster marks him as the one who could not do the real work.",
               "Disclosing his difficulty to the team without asking him may deepen his embarrassment and puts Maya in a teaching role she did not choose.",
             ],
-            explain: "Unequal contribution often hides a knowledge gap. A private conversation, a targeted point-of-need lesson and a meaningful role address the cause rather than the symptom.",
+            explain: "Unequal contribution often hides a knowledge gap. A quiet word in sight of others, a targeted point-of-need lesson and a meaningful role address the cause rather than the symptom.",
           },
           {
             type: "multi",
@@ -2881,11 +2932,18 @@ A checkpoint is only formative if something changes because of it. Decide in adv
 
 Leah's content designers (Module 4) are answering "Which of our three busiest online forms should we fix first, and how?" Her goals include interpreting a drop-off funnel, a chart showing how many people reach each step of a form.
 
-**Day 2, after the funnel mini-lesson.** She asks a hinge question. A funnel chart shows 1,000 people starting a form, 600 reaching step 2, 550 reaching step 3 and 200 finishing. "Where should the team look first?" Options: step 1 to 2 (the largest drop); step 3 to finish (the largest drop in percentage terms); step 2 to 3 (the smallest drop, so it is working well); "the finish, because 200 is low". Five of eight choose step 1 to 2. Two choose step 3 to finish, which is defensible, and they explain why. One chooses "the finish". Leah sees him for five minutes: he was reading each number as a separate count rather than as people continuing.
+**Day 2, after the funnel mini-lesson.** She asks a hinge question. A funnel chart shows 1,000 people starting a form, 600 reaching step 2, 550 reaching step 3 and 200 finishing. "Which step loses the largest share of the people who reach it?" The options are:
+
+- step 3 to finish: correct, because 350 of 550 people leave (64%);
+- step 1 to 2: compares raw counts, because 400 people is the largest number but only 40%;
+- step 2 to 3: picks the smallest loss, 50 of 600 (8%);
+- "step 1, because 1,000 is the largest number": reads each number as a separate count.
+
+Two of eight choose correctly. Five choose step 1 to 2, so Leah re-teaches counts and rates to the whole group with a new funnel. One chooses "step 1", and she sees him for five minutes.
 
 **Day 5, "explain your part" check.** In each team, Leah asks one member to explain a chart made by someone else. In one pair, the member who did not make the chart cannot say what the vertical axis measures. Leah notes it, and that pair's next step is to swap roles for the next chart.
 
-**Day 7, draft recommendation against the criteria.** Teams self-assess with the success criteria checklist before critique. Three of four teams tick "recommendation linked to evidence"; Leah's reading of the drafts agrees for two. She uses the third team's draft, with permission, as an anonymised example in a short discussion of what "linked to evidence" means.
+**Day 7, draft recommendation against the criteria.** Teams self-assess with the success criteria checklist before critique. Three of four teams tick "recommendation linked to evidence"; Leah's reading of the drafts agrees for two. The third pair agrees that she can use its draft, knowing that others may recognise it, in a short discussion of what "linked to evidence" means.
 
 Each checkpoint took five to ten minutes. Each changed what Leah did next.
 
@@ -2995,13 +3053,13 @@ In a three-hour session, one hinge question after the main mini-lesson and one "
 
 ## Three norms
 
-A widely used set of norms asks that feedback be:
+Ron Berger of EL Education, a US schools network, recommends three norms. Feedback should be:
 
 - **Kind**: about the work, not the person, and offered to help.
 - **Specific**: pointing to a particular part of the work, not "it's good" or "it's confusing".
 - **Helpful**: linked to the criteria and suggesting what might improve it.
 
-A well-known classroom example, often shared on video, shows a young pupil drawing a butterfly from a photograph through several drafts. After each draft, classmates give specific, kind critique, such as the shape of the wings or the number of segments in the pattern, and the final drawing is dramatically better than the first. It makes the point powerfully: quality grows through drafts and precise feedback, and young learners can give that feedback when they are taught how.
+In the video "Austin's Butterfly", Berger shows how Austin, a first-grader, improved a scientific drawing of a butterfly over six drafts. Classmates gave kind, specific critique, such as on the shape of the wings, and the final drawing is dramatically better than the first. It makes the point powerfully: quality grows through drafts and precise feedback, and young learners can give that feedback when they are taught how.
 
 ## Gallery critique
 
@@ -3388,6 +3446,7 @@ Guests are rarely told what to do. Brief them in advance, in writing:
 - **What to look for**, using two or three of the success criteria in plain language.
 - **What to ask**: two or three questions that make learners explain, such as "What would you do differently with more time?" or "How do you know this works for users?"
 - **How to give feedback**: a short card with "One thing that convinced me… One question I still have…".
+- **How to keep young people safe**, if any learner is under 18: guests stay in the shared space, do not swap contact details, send any later message through staff, and know who the safeguarding lead is.
 
 ## Preparing the learners
 
@@ -3521,7 +3580,7 @@ A run sheet for a showing lists times, who does what, and what happens if someth
 | Time | What happens | Who | If it goes wrong |
 |---|---|---|---|
 | Before | Room set, devices charged and tested, signage, guest list | Facilitator and a helper | Spare laptop and a printed backup of every product |
-| Arrival | Guests welcomed, briefed in two minutes, given feedback cards | Facilitator | A learner host greets late guests |
+| Arrival | Guests welcomed, briefed in two minutes, given feedback cards | Facilitator | The helper greets late guests; a learner may join in, but if under 18 only with a member of staff beside them |
 | Showing | Teams present or guests circulate | Learners | Order can be swapped if a team is not ready |
 | Questions | Guests ask; every team member answers at least one | Learners | Facilitator rephrases a question if it is unclear |
 | Close | Thanks, next steps, what happens to the products | Facilitator and partner | |
@@ -3533,15 +3592,16 @@ A run sheet for a showing lists times, who does what, and what happens if someth
 
 **A harsh or off-target guest.** A guest criticises bluntly, or asks something unfair. Step in lightly: thank them, reframe their point as a question the team can answer, or move on. Afterwards, help the team separate useful content from tone.
 
-**A learner freezes.** Give them time, then a prompt they can answer ("Tell us about the chart you made"), or let a teammate pick up and return to them. Follow up privately afterwards, and note what support they need next time.
+**A learner freezes.** Give them time, then a prompt they can answer ("Tell us about the chart you made"), or let a teammate pick up and return to them. Follow up quietly afterwards, in sight of others if the learner is under 18, and note what support they need next time.
 
-**Running late.** Use your cut list: shorten questions, not presentations, so that every team still presents.
+**Running late.** Use your cut list: shorten presentations and keep at least one question for each member, or have guests visit teams in parallel.
 
 ## Safety with the public present
 
-Members of the public at a showing are usually welcome and low-risk, but the usual principles still apply. **Follow your organisation's policy and the law where you work**, in particular on:
+Visitors change who is in the room, so plan for them. **Follow your organisation's policy and the law where you work**, in particular on:
 
-- supervision of minors and vulnerable adults throughout, and not leaving learners alone with visitors in private spaces;
+- supervision of minors and vulnerable adults throughout, and never leaving them alone with a visitor;
+- contact after the event, which goes through staff and never directly between a visitor and an under-18;
 - photography and recording, using only the consents that have been gathered;
 - what personal information learners share, such as surnames or contact details;
 - who is responsible for first aid, fire procedures and visitors signing in.
@@ -3550,13 +3610,13 @@ Members of the public at a showing are usually welcome and low-risk, but the usu
 
 Nadia's heat project (Module 4) ends with an exhibition evening: eight teams, the site manager, two governors and about thirty parents. Each team has a stand with its proposal, measurements and a model.
 
-Her run sheet assigns her role as host and a colleague as supervisor of the corridor and fire exits. Pupils sign in parents at the door, and a sign explains that photos are only of displays, not pupils, in line with the school's policy and the consents for this class.
+Her run sheet assigns her role as host and a colleague as supervisor of the corridor and fire exits. Another colleague stays at the door, where pupils sign in parents beside her, and all the stands are in one hall in view of staff. A sign explains that photos are only of displays, not pupils, in line with the school's policy and the consents for this class.
 
 At 6:20, Team 5's slideshow will not open on the school laptop. The team switches to the printed copy as planned, and Hana explains, "Our slides show the same chart, but you can see it here." A governor later says the printed version was easier to read.
 
 At 6:40, a parent tells Team 3 that shade sails "are a waste of money and never last". Josh looks crushed. Nadia steps over, thanks the parent, and asks the team, "What did your research say about how long they last, and what would that cost per year?" Sami finds the figures in their notes. The parent nods and asks a better question about maintenance.
 
-At 7:00, the site manager and governors visit each stand with the guest questions. Every pupil answers at least one. The site manager asks two teams to send him their proposals.
+At 7:00, the site manager and governors visit each stand with the guest questions. Every pupil answers at least one. The site manager asks for two teams' proposals, and Nadia sends them on herself, so that no pupil has to contact a visitor.
 
 ## Common mistakes
 
@@ -3567,7 +3627,7 @@ At 7:00, the site manager and governors visit each stand with the guest question
 
 ## Real-world application
 
-The same principles apply to a bootcamp demo day with employers, a university poster session or a workplace briefing. In online showings, assign a producer to manage the call and have screenshots ready if screen sharing fails.`,
+The same principles apply to a bootcamp demo day with employers, a university poster session or a workplace briefing. In online showings, assign a producer to manage the call and have screenshots ready if screen sharing fails. If learners are under 18, staff stay in every call and breakout room with guests.`,
           keyTerms: [
             {
               term: "Fallback",
@@ -3635,7 +3695,7 @@ The same principles apply to a bootcamp demo day with employers, a university po
           takeaways: [
             "Use a showing run sheet with roles, timings and a fallback for every product.",
             "When things go wrong, prompt and support learners rather than rescuing them.",
-            "Keep supervision, consent and personal information under your organisation's policy throughout.",
+            "Keep supervision, consent, personal information and any later contact under your organisation's policy throughout.",
           ],
         },
         {
@@ -3719,7 +3779,7 @@ In a workplace programme, ask participants to write how they will apply one tech
 
 **Sample answer outline**
 
-1. Individual (10 minutes): "Explain why the median was a better summary for settlement times, using your own chart." "Which piece of feedback changed your recommendation, and how?" "When were you stuck, and what got you moving?" "What would you change with more time?"
+1. Individual (10 minutes): "Explain why the median was a better guide to a typical settlement time, using your own chart." "Which piece of feedback changed your recommendation, and how?" "When were you stuck, and what got you moving?" "What would you change with more time?"
 2. Pairs (5 minutes): compare answers and agree one thing to do differently next project.
 3. Whole group (5 minutes): revisit the need-to-know list; mark remaining questions.
 4. Use: the first prompt counts as individual evidence of understanding; themes feed my evaluation report.`,
@@ -3844,7 +3904,7 @@ In a workplace programme, ask participants to write how they will apply one tech
           {
             type: "fill",
             prompt: "A prepared alternative, such as a printed copy or recorded demo, used if a live presentation fails, is called a ____.",
-            accept: ["fallback", "fall-back", "fall back", "backup", "back-up", "back up", "contingency"],
+            accept: ["fallback", "fall-back", "fall back", "backup", "back-up", "back up", "contingency", "fallback plan", "backup plan", "back-up plan", "contingency plan", "plan B"],
             explain: "Fallbacks let teams recover calmly from technical failures, which are common in public showings.",
           },
           {
@@ -3914,11 +3974,11 @@ A **probe** is a short question asked before the project and again after. It nee
 
 Hiroshi's three-hour project for claims handlers (Module 2) is over. The claims manager was delighted with the recommendations. Hiroshi now checks his three goals.
 
-**Goal 1, create a pivot table summarising settlement time by claim type.** Every pair produced one, and in the explain-your-part check, ten of twelve handlers could rebuild it unaided on a fresh dataset. Two could not: both had been the "presenter" in their pair while the partner worked the spreadsheet. Evidence: product, plus an individual check.
+**Goal 1, create a pivot table summarising settlement time by claim type.** Every pair produced one, and in a 15-minute follow-up the next morning, ten of twelve handlers could rebuild it unaided on a fresh dataset. (The three-hour plan had no room for this check, so he booked it separately.) Two could not: both had been the "presenter" in their pair while the partner worked the spreadsheet. Evidence: product, plus an individual check.
 
-**Goal 2, explain why an average can mislead for skewed data.** His before-probe ("Settlement times: most claims take 10 days, a few take 200. What single number would you report, and why?") had nine of twelve choosing the mean. After the project, eight of twelve explained why the median was more representative, with reference to their own data. Four still chose the mean or could not explain. Reflections matched: those four wrote about charts, not about averages. Evidence: probe and reflections agree.
+**Goal 2, explain why an average can mislead for skewed data.** His before-probe, sent out the day before ("Settlement times: most claims take 10 days, a few take 200. What single number best describes a typical claim, and why?") had nine of twelve choosing the mean. In the follow-up, eight of twelve explained why the median described a typical claim better, with reference to their own data. Four still chose the mean or could not explain. Reflections matched: those four wrote about charts, not about averages. Evidence: probe and reflections agree.
 
-**Goal 3, present a recommendation linked to evidence.** Rubric scores show five of six pairs linked their recommendation to a specific finding. The manager's feedback card confirms it.
+**Goal 3, present a recommendation linked to evidence.** Rubric scores show five of six pairs linked their recommendation to a specific finding. The manager's feedback card agrees. That is evidence about pairs, so Hiroshi also uses his notes from the questions: ten of the twelve could point to the finding behind their recommendation.
 
 Hiroshi's conclusion is careful: goals 1 and 3 were largely met; goal 2 was met for about two-thirds of the group, and his mini-lesson on averages needs work. The manager's delight was evidence of a useful product, not of goal 2.
 
@@ -3969,7 +4029,7 @@ In a bootcamp, a short unaided coding task at the end of a project is a strong i
                 category: "Engagement or satisfaction",
               },
               {
-                text: "A before-and-after probe shows a learner moved from choosing the mean to explaining why the median fits skewed data",
+                text: "A before-and-after probe shows a learner moved from choosing the mean to explaining why the median better describes a typical value in skewed data",
                 category: "Individual learning",
               },
               {
@@ -4199,8 +4259,8 @@ In workplace training, the evaluation report is often what secures funding for a
 |---|---|
 | 1. What PBL is | The project is the vehicle, not dessert; seven design elements; problem-based learning differs; fit depends on prior knowledge and design quality |
 | 2. Design | Driving questions that are open, engaging, aligned and achievable; authentic products and audiences; 2 to 4 goals; honest scoping |
-| 3. Planning | Milestones planned backwards; run sheet with buffer and cut list; point-of-need mini-lessons; risk assessment |
-| 4. Launch | Entry event that ends in questions; need-to-know list; balanced teams; team agreements with consequences ladders |
+| 3. Planning | Milestones planned backwards; run sheet with buffer and cut list; point-of-need mini-lessons; risk assessment, including adults and under-18s working together |
+| 4. Launch | Entry event that ends in questions; need-to-know list; balanced teams; team agreements with consequences ladders; staff-visible contact only if anyone is under 18 |
 | 5. Inquiry | Monitor, coach and teach; conferences with probing questions; diagnose stuck teams before responding |
 | 6. Assessment | Individual checkpoints; kind, specific, helpful critique with revision; analytic rubrics; individual accountability |
 | 7. Showing and reflection | Brief the audience; every learner explains; fallbacks; consent; individual reflection on content |
@@ -4220,6 +4280,7 @@ Can you, without notes:
 - plan milestones backwards and write a cut list?
 - name three families of risk and a specific control for each?
 - run a need-to-know process and a team agreement?
+- state the rules for contact between sessions when adults and under-18s work together?
 - run a five-step team conference and diagnose a stuck team?
 - run a gallery critique and explain why revision time is essential?
 - describe three sources of individual evidence?
@@ -4369,7 +4430,7 @@ Whatever your setting, a school, a bootcamp, a university, a makerspace or a wor
           },
           {
             type: "order",
-            prompt: "Put the sections of an evaluation report in a sensible order.",
+            prompt: "Put the sections of an evaluation report in a sensible order. This report judges the goals before it tells the story of the session.",
             items: [
               "Context: learners, setting, driving question, product and time",
               "Goals and the evidence for each",
@@ -4386,7 +4447,7 @@ Whatever your setting, a school, a bootcamp, a university, a makerspace or a wor
               "When were you stuck for longest, and what would have helped?",
               "Didn't the way work was shared in your team feel fair?",
               "Which part of the project helped you learn most, and why?",
-              "Do you have any other comments you would like to add about the project?",
+              "How did you find the project as a whole, thinking back over everything you did?",
               "Wasn't the public showing the best part of the project?",
             ],
             answers: [0,2],
@@ -4394,7 +4455,7 @@ Whatever your setting, a school, a bootcamp, a university, a makerspace or a wor
               "Correct. It reveals where scaffolding was missing.",
               "Leading; it invites agreement rather than an honest account of how work was shared. Asked neutrally, a fairness question is valuable.",
               "Correct. Specific and focused on learning.",
-              "Too open; it usually produces little.",
+              "Too general; it usually draws answers such as \"It was good\", which you cannot act on.",
               "Leading; it invites agreement rather than honest feedback.",
             ],
             explain: "Useful feedback questions are specific, non-leading and focused on learning and support. A question about fairness is valuable only when it is asked neutrally.",
@@ -4424,20 +4485,31 @@ Whatever your setting, a school, a bootcamp, a university, a makerspace or a wor
     title: "Plan, facilitate and evaluate a project-based learning session",
     brief: `This is the culminating project of the Teaching & Facilitation track. You will **plan, facilitate and evaluate a complete project-based learning session** with real learners, then show what they learned and what you would change.
 
-Your session must include at least **about three hours of contact time**. You can run it in one block (for example a Saturday morning or a workshop afternoon) or across several shorter sessions (for example three one-hour sessions over three weeks). It must contain every stage taught in this course: a driving question, an entry event and need-to-know list, teams with agreements, inquiry with at least one point-of-need mini-lesson and team conferences, a structured critique followed by revision, a public showing to at least one person from outside the group, and individual reflection.
+Your session must include at least **about three hours of contact time**. PBLWorks describes projects lasting a week or more, so call this a compressed, project-based session and do not claim outcomes that need weeks. You can run it in one block (for example a Saturday morning or a workshop afternoon) or across several shorter sessions (for example three one-hour sessions over three weeks). It must contain every stage taught in this course: a driving question, an entry event and need-to-know list, teams with agreements, inquiry with at least one point-of-need mini-lesson and team conferences, a structured critique followed by revision, a public showing to at least one person from outside the group, and individual reflection.
 
 Choose a context you know: a class, a bootcamp cohort, a university tutorial group, a club, a makerspace, a community group or colleagues in a workplace programme. Keep the project small enough to finish well in the time.
 
 ### Who to run it with
 
-The best evidence comes from **real learners** in your normal setting. If you have no class available, recruit **a group of at least four volunteers**, such as friends, colleagues or members of a community group, who are genuinely new to the topic you will teach, and run the full session with them. Brief them that you are practising facilitation, and ask them to work as real learners rather than role-play. Invite at least one outside guest, such as a colleague, neighbour or someone with a real interest in the question, as the audience for the showing.
+The best evidence comes from **real learners** in your normal setting. If you have no class available, recruit **a group of at least six adult volunteers** (three pairs, so that everyone can review two other drafts), such as friends, colleagues or members of a community group, who are genuinely new to the topic you will teach, and run the full session with them. Brief them that you are practising facilitation, and ask them to work as real learners rather than role-play. Invite at least one outside guest, such as a colleague, neighbour or someone with a real interest in the question, as the audience for the showing.
+
+### If anyone under 18 takes part
+
+Include under-18s only when you run the session through an organisation, such as a school or club, that has a safeguarding policy and agrees to the session. Do not recruit them yourself as volunteers. Before the launch, have all of these in place:
+
+- consent from a parent or carer;
+- a **named safeguarding lead**, known to every learner, helper and guest;
+- one channel for contact between sessions that the organisation runs and staff can see, with no one-to-one private contact between any adult and a young person;
+- supervision that never leaves an under-18 alone with a guest or any other adult, plus role checks and codes of conduct as the policy requires, and the organisation's agreement if adults and under-18s will share a team.
+
+If there is no such channel, have no contact between sessions.
 
 ### What you will produce
 
 1. **Project design**: learners and their prior knowledge, a fit check, the driving question (with drafts and a need-to-know test), the product and audience, two to four learning goals, and success criteria for product and learning.
 2. **Facilitation plan**: milestones planned backwards, a timed run sheet with your own actions, a buffer and a cut list, and the materials for at least one point-of-need mini-lesson and the scaffolds you will use.
 3. **Risk assessment**: hazards across physical safety, online safety and data, and partners or the public, with controls, remaining risk and the policies that apply.
-4. **Launch materials**: the entry event, your need-to-know process, a team formation plan and a team agreement template.
+4. **Launch materials**: the entry event, your need-to-know process, a team formation plan and a team agreement template, with the fixed contact rules above if anyone is under 18.
 5. **Critique protocol and rubric**: the protocol you will run, with norms, and an analytic rubric of at least four criteria at three levels, plus your individual accountability plan.
 6. **Facilitation log**: notes made during or straight after each session, including conference notes, decisions you made, timings against the run sheet and problems you handled.
 7. **Evidence of learning and feedback**: before-and-after probe responses, individual checks, reflections, product scores, learner feedback and feedback from the guest or partner, all anonymised.
@@ -4445,11 +4517,11 @@ The best evidence comes from **real learners** in your normal setting. If you ha
 
 ### Consent and privacy
 
-You are observing real people and collecting information about them. Before you start, explain to learners (or volunteers) what you are doing, what you will record and how you will use it, and ask for their consent; let them know they can decline or withdraw without consequence. Record evidence without names or identifying details: use "Learner A" or "Team 2". Do not make audio or video recordings, or take photographs, unless everyone in them has agreed. If any learner is under 18 or is someone your organisation considers vulnerable, **follow your organisation's policy and the law where you work**, obtain the permissions that policy requires (which may include parental consent), and do not record or photograph minors without them. Do not publish learners' work or images beyond the session without the required consent. If you work with an external partner or guest, brief them on your organisation's safeguarding expectations in advance.
+You are observing real people and collecting information about them. Before you start, explain to learners (or volunteers) what you are doing, what you will record and how you will use it, and ask for their consent; let them know they can decline or withdraw without consequence. Record evidence without names or identifying details: use "Learner A" or "Team 2". Say where you will store the evidence, who can see it and when you will delete it. Tell people the date after which their anonymised answers can no longer be withdrawn. Do not make audio or video recordings, or take photographs, unless everyone in them has agreed. If any learner is under 18 or is someone your organisation considers vulnerable, **follow your organisation's policy and the law where you work**, obtain the permissions that policy requires, including parent or carer consent for under-18s, and do not record or photograph minors without them. Do not publish learners' work or images beyond the session without the required consent. If you work with an external partner or guest, brief them on your organisation's safeguarding expectations in advance, including that they do not contact under-18s directly.
 
 ### Time
 
-Plan for about **900 minutes (15 hours)** in total:
+Plan for about **945 minutes (15 hours 45 minutes)** in total:
 
 - project design and fit check, about 90 minutes;
 - facilitation plan, run sheet and mini-lesson materials, about 150 minutes;
@@ -4458,6 +4530,7 @@ Plan for about **900 minutes (15 hours)** in total:
 - critique protocol, rubric and accountability plan, about 60 minutes;
 - briefing the guest or partner, about 30 minutes;
 - a dry run of the launch and critique with a colleague or friend, about 45 minutes;
+- the four colleague checks (alignment, run sheet, rubric and evidence trace), about 45 minutes;
 - running the session, at least 180 minutes of contact time plus about 30 minutes of set-up and clear-up;
 - writing up the facilitation log, about 30 minutes;
 - analysing evidence of learning and feedback, about 75 minutes;
@@ -4466,8 +4539,8 @@ Plan for about **900 minutes (15 hours)** in total:
     requirements: [
       "The project design names the learners and their prior knowledge, records a fit check, shows at least two drafts of the driving question and the result of a need-to-know test, and states two to four observable learning goals with success criteria for both the product and the learning",
       "The facilitation plan has milestones planned backwards from the showing, a timed run sheet of at least about three hours of contact time that includes your own actions, a buffer, a cut list, and materials for at least one point-of-need mini-lesson",
-      "The risk assessment covers physical safety, online safety and data, and partners or the public, with at least five hazards, specific controls, remaining risk and the relevant organisational policies named",
-      "The launch materials include an entry event, a need-to-know process, a team formation plan and a team agreement template with a consequences ladder, and the session uses all of them",
+      "The risk assessment covers physical safety, online safety and data, and partners or the public, with at least five hazards, specific controls, remaining risk and the relevant organisational policies named; if anyone under 18 takes part, it covers contact between sessions, supervision, parent or carer consent and the named safeguarding lead",
+      "The launch materials include an entry event, a need-to-know process, a team formation plan and a team agreement template with a consequences ladder, and the session uses all of them; if anyone is under 18, the template fixes contact to an organisation-run channel that staff can see, never one-to-one and private",
       "The critique protocol has steps, timings and kind, specific, helpful norms, is followed by scheduled revision, and the analytic rubric has at least four criteria at three levels, alongside an individual accountability plan with at least three sources",
       "The facilitation log and evidence set, anonymised and gathered with consent, include conference notes, a before-and-after probe, at least one other individual check, learners' reflections, learner feedback and feedback from at least one outside guest or partner",
       "The evaluation report judges each learning goal as met, partly met or not met using at least two sources of evidence, states limitations, and records at least three redesign decisions, each linked to specific evidence",
@@ -4491,6 +4564,7 @@ Plan for about **900 minutes (15 hours)** in total:
           "Each milestone names a visible deliverable that can be checked in two minutes",
           "The run sheet adds up to at least about 180 minutes of contact time and includes a buffer and a cut list that protects critique and reflection",
           "Your risk assessment has been read by someone responsible for the relevant policies in your setting, or you have recorded which policies you checked",
+          "If anyone under 18 takes part, parent or carer consent, a named safeguarding lead and a staff-visible channel are in place before the launch; if not, you have recorded that all learners are adults",
         ],
       },
       {
@@ -4519,7 +4593,7 @@ Plan for about **900 minutes (15 hours)** in total:
         description: "Organise and anonymise your evidence, triangulate it against each goal, and summarise learner and stakeholder feedback.",
         checks: [
           "For each goal you have at least two sources, including at least one individual source",
-          "You have noted at least one place where sources disagree and what that suggests",
+          "You have noted any place where sources disagree and what it suggests, or stated that you looked and found none",
           "Learner and guest feedback are summarised as themes with anonymised examples",
         ],
       },
@@ -4561,15 +4635,15 @@ Plan for about **900 minutes (15 hours)** in total:
         criterion: "Project design",
         levels: {
           excellent: "The driving question is open, engaging, aligned and achievable, with drafts and a need-to-know test showing alignment; the product and audience are authentic; goals are observable and well scoped, with checkable criteria for product and learning",
-          proficient: "The driving question is aligned and achievable; product and audience are clear; goals are mostly observable with success criteria; scope fits the time",
+          proficient: "The driving question is aligned and achievable, with at least two drafts and a need-to-know test; product and audience are clear; two to four observable goals have success criteria for product and learning; scope fits the time",
           developing: "The driving question is closed, over-broad or unaligned; goals are tasks or too many; success criteria are vague or missing",
         },
       },
       {
         criterion: "Planning and risk",
         levels: {
-          excellent: "Milestones have checkable deliverables; the run sheet includes facilitator actions, buffer and a cut list that protects critique and reflection; mini-lessons are planned at the point of need; the risk assessment covers all three families with specific controls and named policies",
-          proficient: "Milestones and run sheet are complete with a buffer; at least one mini-lesson is planned; risks cover physical and online safety with reasonable controls",
+          excellent: "Milestones have checkable deliverables; the run sheet includes facilitator actions, buffer and a cut list that protects critique and reflection; mini-lessons are planned at the point of need; the risk assessment covers all three families with specific controls and named policies, and it changed the plan",
+          proficient: "Milestones and run sheet are complete with a buffer and a cut list; at least one mini-lesson is planned; at least five risks cover physical safety, online safety and data, and partners or the public, with specific controls, remaining risk and named policies",
           developing: "Milestones are vague; no buffer or cut list; teaching is front-loaded or absent; risks are generic or missing",
         },
       },
@@ -4584,8 +4658,8 @@ Plan for about **900 minutes (15 hours)** in total:
       {
         criterion: "Assessment design",
         levels: {
-          excellent: "Critique followed a structured protocol with modelled norms and led to visible revision; the rubric has observable, goal-based descriptors tested with a colleague; individual accountability uses several sources including an unaided check",
-          proficient: "A critique protocol and revision took place; the rubric is goal-based with mostly observable descriptors; individual evidence comes from at least two sources",
+          excellent: "Critique followed a structured protocol with modelled norms and led to visible revision; the rubric has observable, goal-based descriptors tested with a colleague; individual accountability uses at least three sources, including an unaided check",
+          proficient: "A critique protocol and revision took place; the rubric is goal-based with mostly observable descriptors; individual evidence comes from at least three sources",
           developing: "Critique was unstructured or had no revision; rubric criteria are formatting items or adjectives; only a team grade was used",
         },
       },
@@ -4600,13 +4674,13 @@ Plan for about **900 minutes (15 hours)** in total:
       {
         criterion: "Ethics, consent and safety",
         levels: {
-          excellent: "Consent was sought and recorded appropriately, evidence is fully anonymised, publication and images followed policy, and the partner or guest was briefed on safeguarding expectations",
-          proficient: "Consent was sought, evidence is anonymised, and relevant policies were followed",
-          developing: "Consent or anonymisation is incomplete, or images or work were shared without the required permissions",
+          excellent: "Consent was sought and recorded appropriately, evidence is fully anonymised, publication and images followed policy, and the partner or guest was briefed on safeguarding expectations; if under-18s took part, the log shows how staff monitored the contact channel and supervision",
+          proficient: "Consent was sought, evidence is anonymised, and relevant policies were followed; if under-18s took part, contact between sessions used only a staff-visible channel run by the organisation, with parent or carer consent and a named safeguarding lead",
+          developing: "Consent or anonymisation is incomplete, or images or work were shared without the required permissions, or adults and under-18s could contact each other privately",
         },
       },
     ],
-    estimatedMinutes: 900,
+    estimatedMinutes: 945,
     stretch: [
       "Run the redesigned project with a second group and compare evidence of learning across the two runs",
       "Co-construct part of the rubric with learners after the launch, and evaluate whether it changed how they used the criteria",
@@ -4745,9 +4819,9 @@ Plan for about **900 minutes (15 hours)** in total:
           "Peer votes to exclude are unfair and potentially harmful without facilitator involvement.",
           "Penalties before understanding the cause may be unfair and do not solve the problem.",
           "Covering hides the problem and overloads others.",
-          "Correct. The cause may be a knowledge gap, exclusion or pressures elsewhere, and the right response depends on it.",
+          "Correct. The right response depends on the cause. If the learner is under 18, talk somewhere visible to others, never by private message.",
         ],
-        explain: "Diagnose unequal contribution before responding, following the team's consequences ladder and your organisation's procedures where wellbeing is involved.",
+        explain: "Diagnose unequal contribution before responding, following the team's consequences ladder and your organisation's procedures where wellbeing is involved. With under-18s, a private talk is still in sight of others, and any concern goes to the safeguarding lead.",
       },
       {
         type: "scenario",

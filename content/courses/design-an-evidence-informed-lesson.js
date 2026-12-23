@@ -356,7 +356,7 @@ No single source is enough. Research without local data cannot tell you where yo
 
 ## Weighing research quality
 
-Not all research is equally trustworthy. Cheung and Slavin (2016) found that small samples, researcher-made measures, quasi-experimental designs and short durations were all associated with larger reported effects. So an impressive result from a tiny, short study with a test written by the developers deserves caution. When the Open Science Collaboration (2015) repeated 100 published psychology studies, the replications produced weaker effects on average.
+Not all research is equally trustworthy. Cheung and Slavin (2016) found that published articles, small samples, researcher-made measures and quasi-experimental designs were all associated with larger reported effects. So an impressive result from a tiny study with a test written by the developers deserves caution. When the Open Science Collaboration (2015) repeated 100 published psychology studies, the replications produced weaker effects on average.
 
 You can protect yourself by starting from syntheses rather than single studies. Dunlosky et al. (2013) rated ten study techniques by the evidence for them. The IES practice guide by Pashler et al. (2007) rates each of its seven recommendations by strength of evidence, and the What Works Clearinghouse publishes reviews with explicit standards. These do the first round of weighing for you.
 
@@ -397,7 +397,7 @@ Each source shaped a different part of the plan. Where they agree, Tom can be mo
 ## How strong is the evidence?
 
 - **Established**: Learners often misjudge which study methods help them most, for example preferring massed over spaced practice (Kornell, 2009; Bjork et al., 2013).
-- **Established**: Small samples, researcher-made measures and short studies are associated with larger reported effects (Cheung & Slavin, 2016).
+- **Established**: Small samples and researcher-made measures are associated with larger reported effects (Cheung & Slavin, 2016).
 - **Contested**: How far replication problems apply to any particular education finding. Replications in psychology were weaker on average (Open Science Collaboration, 2015), but each finding needs checking on its own record.
 - **Unsupported**: Choosing teaching methods mainly on the basis of learners' ratings of how much they think they learned.`,
           keyTerms: [
@@ -463,23 +463,23 @@ Each source shaped a different part of the plan. Where they agree, Tom can be mo
               prompt: "A vendor reports a very large effect for its maths app, from a four-week study with 30 pupils, using a test the vendor wrote. Which response is best supported by research on study features?",
               options: [
                 "Accept it, because an effect that large is very unlikely to have arisen by chance in a study of 30 pupils",
-                "Be cautious, as small samples, short studies and developer-made tests are linked to inflated effects",
+                "Be cautious, as small samples and developer-made tests are linked to inflated effects",
                 "Reject it outright, because any study funded by the company selling the product must be false",
                 "Accept it if the pupils enjoyed the app, since enjoyment drives the effort that produces gains",
               ],
               answer: 1,
               feedback: [
-                "Large effects are exactly what small, short studies with tailored tests tend to report.",
+                "Large effects are exactly what small studies with tailored tests tend to report.",
                 "Correct: Cheung and Slavin (2016) linked each of these features to larger reported effects.",
                 "Funding is worth noting, but the study's features are a better guide than a blanket rule.",
                 "Enjoyment is evidence about experience, not about learning gains.",
               ],
-              explain: "Methodological features predict effect size. Look for larger, longer studies with independent measures before trusting a large effect.",
+              explain: "Methodological features predict effect size. Look for larger studies with independent measures before trusting a large effect.",
             },
           ],
           takeaways: [
             "Research, local data, practitioner knowledge and learner voice each answer different questions.",
-            "Prefer syntheses and well-designed studies; small, short studies with developer-made tests tend to report inflated effects.",
+            "Prefer syntheses and well-designed studies; small studies with developer-made tests tend to report inflated effects.",
             "Use learner voice for experience and barriers, and measure learning separately.",
           ],
         },
@@ -601,11 +601,11 @@ She declines the programme and adds retrieval starters to her existing sessions.
                 category: "Unsupported",
               },
               {
-                text: "Heavy media multitasking impairs people's ability to filter distractions",
-                category: "Contested",
+                text: "People use only 10% of their brains",
+                category: "Unsupported",
               },
             ],
-            explain: "Retrieval and spacing have strong, repeated support. Expanding schedules and media multitasking have mixed evidence (Karpicke & Roediger, 2007; Ophir et al., 2009). Learning styles, the learning pyramid and general benefits from brain training lack support.",
+            explain: "Retrieval and spacing have strong, repeated support. Expanding schedules have mixed evidence (Karpicke & Roediger, 2007). Learning styles, the learning pyramid, the idea that we use only 10% of our brains and general benefits from brain training lack support.",
           },
           check: [
             {
@@ -681,7 +681,7 @@ She declines the programme and adds retrieval starters to her existing sessions.
             options: [
               "Researcher-made measures",
               "Small samples",
-              "Long study durations",
+              "Unpublished reports",
               "Independent standardised tests",
               "Quasi-experimental designs",
             ],
@@ -689,11 +689,11 @@ She declines the programme and adds retrieval starters to her existing sessions.
             feedback: [
               "Yes: measures written by the researchers tended to show larger effects.",
               "Yes: small samples were associated with larger effects.",
-              "No: it was short durations that were associated with larger effects.",
+              "No: published articles showed larger effects than unpublished documents.",
               "No: independent standardised tests tend to show smaller effects.",
               "Yes: quasi-experiments were associated with larger effects than randomised designs.",
             ],
-            explain: "Small, short, quasi-experimental studies with tailored measures tend to report bigger effects, so treat such results with caution.",
+            explain: "Small, quasi-experimental studies with tailored measures tend to report bigger effects, so treat such results with caution.",
           },
           {
             type: "single",
@@ -790,14 +790,14 @@ Dev writes six items. Here is one:
 > A bag of flour rises in price from £40 to £50. What is the percentage increase?
 > A) 25%  B) 20%  C) 10%  D) 125%
 
-Each wrong answer is diagnostic. B means dividing by the new value. C means reading the £10 difference as 10%. D means reporting the ratio of new to old as the change. His fictional results for the four apprentices look like this:
+Each wrong answer is diagnostic. B means dividing by the new value. C means reading the £10 difference as 10%. D means reporting the ratio of new to old as the change. He also asks learners to show their working on items 3 and 4 and to give a reason in item 5, so he can see how far each one got. His fictional results for the four apprentices look like this:
 
 | Item | Tests | Ali | Bea | Cal | Dee |
 |---|---|---|---|---|---|
 | 1 | Find 10% of an amount | yes | yes | yes | yes |
 | 2 | Find 15% of an amount | yes | yes | no | yes |
 | 3 | Percentage increase | B | A | C | B |
-| 4 | Percentage decrease | no | yes | no | no |
+| 4 | Percentage decrease | no | no | no | no |
 | 5 | Explain which value you divide by | no | yes | no | no |
 | 6 | Reverse percentage | no | no | no | no |
 
@@ -805,9 +805,10 @@ Dev's decisions:
 
 1. Items 1 and 2: the prerequisite is mostly secure, so a two-minute retrieval starter will do, with a quick check on Cal.
 2. Item 3: two learners divide by the new value. He will build a worked example around exactly that error.
-3. Item 5: only Bea can explain the rule, so the lesson must teach *why* you divide by the original value.
-4. Item 6: nobody can do it, so he moves reverse percentages to the next lesson instead of rushing it.
-5. Bea is ahead. He plans a harder extension problem for her during guided practice.
+3. Item 4: nobody can yet, so his examples and practice must cover decreases as well as increases.
+4. Item 5: only Bea can explain the rule, so the lesson must teach *why* you divide by the original value.
+5. Item 6: nobody can do it, so he moves reverse percentages to the next lesson instead of rushing it.
+6. Bea is ahead. He plans a harder extension problem for her during guided practice.
 
 ## Real-world applications
 
@@ -1116,7 +1117,7 @@ Dev builds an alignment table for his percentage lesson.
 
 The table exposes a gap at once. Objective 2 has no activity and no assessment. Dev adds a pair activity: learners compare a correct answer with one that divides by the new value and write one sentence explaining which is right and why. He adds a matching exit-ticket item: "Sam says a phone's price rise from £200 to £250 is 20%. Explain Sam's mistake."
 
-He also checks the exit-ticket problems against the practice set. One reused numbers from a worked example, so he changes it to a new context: a gym membership rising from £25 to £30. In Module 4 he adds a fourth, transfer item, so the final exit ticket has four items.
+He also checks the exit-ticket problems against the practice set. One reused numbers from a worked example, so he replaces it with a new context. The table above shows the revised problems. In Module 4 he adds a fourth, transfer item, so the final exit ticket has four items.
 
 ## Real-world applications
 
@@ -1350,7 +1351,7 @@ Your job is to *manage* intrinsic load and *remove* extraneous load. The theory 
 Several well-tested design effects help:
 
 - **Split attention.** When learners must mentally combine a diagram with separate text, put the labels on the diagram itself (Chandler & Sweller, 1991).
-- **Redundancy.** Do not present the same information twice in a way that must be processed twice, such as reading aloud text that is on screen (Chandler & Sweller, 1991; Mayer et al., 2001).
+- **Redundancy.** Do not present the same information twice in a way that must be processed twice, such as reading aloud text that is on screen (Mayer et al., 2001).
 - **Modality and contiguity.** Narration with an animation can beat on-screen text with an animation, and related words and pictures work better placed together (Moreno & Mayer, 1999).
 - **Weeding.** Interesting but irrelevant material, or *seductive details*, reduced transfer in Mayer, Heiser and Lonn (2001).
 - **Signalling.** Highlight the essential parts, for example by arrows or headings (Mayer & Moreno, 2003).
@@ -2600,7 +2601,7 @@ Bandura (1977) described four sources of **self-efficacy**: mastery experiences,
 
 ## Raising value
 
-Asking learners to write about relevance raised interest and grades in one study. Hulleman and Harackiewicz (2009) found that asking high-school science students to write about the relevance of course material to their own lives raised interest and grades, especially for students with low expectations of success. A short prompt, such as "Write two sentences about where you could use this in your job", is cheap to include.
+In one study, Hulleman and Harackiewicz (2009) found that asking high-school science students to write about the relevance of course material to their own lives raised interest and grades, especially for students with low expectations of success. A short prompt, such as "Write two sentences about where you could use this in your job", is cheap to include.
 
 Reduce cost where you can: clear instructions, no needless public exposure and enough time.
 
@@ -2917,7 +2918,7 @@ None of these changes lowers the challenge. All of them remove barriers.
             prompt: "Which of these are autonomy-supportive moves? Select all that apply.",
             options: [
               "Explaining why a task is worth doing",
-              "Threatening a detention for incomplete work",
+              "Praising some pupils publicly to push the others into line",
               "Offering a choice of two practice texts that meet the same objective",
               "Removing all structure so learners decide everything",
               "Acknowledging that a task feels difficult",
@@ -2925,7 +2926,7 @@ None of these changes lowers the challenge. All of them remove barriers.
             answers: [0, 2, 4],
             feedback: [
               "Yes: giving reasons supports autonomy.",
-              "No: threats are controlling.",
+              "No: praise used as pressure is controlling, however friendly it sounds.",
               "Yes: meaningful choice within structure.",
               "No: autonomy support works within clear structure.",
               "Yes: acknowledging feelings is part of autonomy support.",
@@ -3053,7 +3054,7 @@ Rehearsal finds problems before learners do. Useful forms include:
 Dev rehearses his percentage lesson at his kitchen table.
 
 - **Timing.** The two worked examples take 11 minutes, not the 8 he planned. He cuts one aside about VAT and moves it to a later lesson.
-- **Doing the tasks.** Exit-ticket item 2 has two defensible answers because "price" could mean before or after a discount. He rewrites it.
+- **Doing the tasks.** A spare practice problem about a sale has two defensible answers, because "the price" could mean before or after the discount. He rewrites it.
 - **Hinge question.** His partner chooses option C because the wording "how much has it gone up" invites the £10 answer. He changes the question to ask explicitly for the percentage increase.
 - **Pre-mortem.** "The lesson failed because Cal got lost early and stopped trying." Dev adds a contingency: sit with Cal during the first guided problem.
 
@@ -3343,6 +3344,7 @@ An **exit ticket** is a short task at the end of the lesson that shows whether l
 
 - **Aligned:** two to four items that require the same kind of thinking as the objectives.
 - **Fresh:** new numbers or contexts, not items from practice.
+- **Matched:** include items parallel to chosen diagnostic items, and use the same matched set in any delayed check. Mark them the same way each time. Calculate gains on that set only, and report other items, such as transfer, separately.
 - **Slightly stretching:** include one transfer item if you can.
 - **Independent:** done alone, without notes.
 
@@ -3365,7 +3367,7 @@ Even a small lesson with volunteers involves other people's data. Good practice 
 
 ## Performance is not yet learning
 
-An exit ticket shows **performance** at the end of the lesson, when the material is fresh and cues are everywhere. That is useful, but it is not the same as durable learning. Bjork, Dunlosky and Kornell (2013) explain how performance during learning can mislead. Module 7 shows how a delayed check addresses this.
+An exit ticket shows **performance** while the material is still fresh, which is not the same as durable learning; Module 7 explains why and adds a delayed check.
 
 ## Worked example
 
@@ -3630,6 +3632,8 @@ Dev builds an item map so that his three measures are parallel:
 | Explain the base | Explain which value you divide by | Explain Sam's mistake with a phone price | Explain a colleague's error in a worked answer |
 | Transfer | None | Supplier's "50% cheaper" claim | A news claim about a fall in sales |
 
+The first three rows are the matched set. He marks them the same way each time, and only they make up the scores he compares. He reports the transfer item on its own.
+
 He gives the delayed check at the start of the next session, a week later, before any review of percentages, and notes that no one had practised the topic since.
 
 ## Real-world applications
@@ -3744,7 +3748,20 @@ He gives the delayed check at the start of the next session, a week later, befor
             "Compare immediate and delayed results to estimate what was retained",
             "Interpret small-group results honestly, without borrowing effect-size benchmarks that do not apply",
           ],
-          body: `Dev now has three sets of scores for his four apprentices, each out of 6. His success criterion is a score of at least 4, which means meeting the criteria on most items. The data are fictional, for illustration.
+          body: `Dev now has three sets of scores for his four apprentices, each out of 6. Every score counts the same three kinds of item: a percentage increase, a percentage decrease and explaining which value to divide by. Each is worth 2 marks. For a calculation, 1 mark is for finding the change and 1 for expressing it as a percentage of the original. For the explanation, 1 is for naming the original value and 1 for saying why. The transfer item is reported separately.
+
+So the diagnostic score uses only items 3 to 5 from Module 2, marked from the working and reasons learners wrote. An answer that was not fully right can still earn 1 mark:
+
+| Diagnostic item | Ali | Bea | Cal | Dee |
+|---|---|---|---|---|
+| 3. Percentage increase | 1 | 2 | 1 | 1 |
+| 4. Percentage decrease | 1 | 0 | 0 | 1 |
+| 5. Explain which value you divide by | 0 | 2 | 0 | 0 |
+| **Total out of 6** | 2 | 4 | 1 | 2 |
+
+On item 3, for example, Cal found the £10 change but wrote it as 10%, so he earned 1 mark of 2.
+
+His success criterion is a score of at least 4, for example two items fully right. The data are fictional, for illustration.
 
 | Learner | Diagnostic | Exit ticket | Delayed check |
 |---|---|---|---|
@@ -3761,7 +3778,7 @@ What can he honestly say?
 2. **Mean gain:** the total of the gains divided by the number of learners. (2 + 2 + 1 + 2) ÷ 4 = 1.75 marks.
 3. **Share meeting the criterion:** the number of learners at or above the threshold, divided by the number of learners, times 100. Three of four scored at least 4 on the delayed check, so 75%.
 
-Do the same with the exit ticket and you get a mean gain of 2.75 and 100% meeting the criterion. The difference between immediate and delayed results is itself a finding: something was lost over the week, and most was lost by Cal.
+Do the same with the exit ticket and you get a mean gain of 2.75 and 100% meeting the criterion. The difference between immediate and delayed results is itself a finding: something was lost over the week, and Cal lost the most.
 
 In code, the first calculation for one learner is a single subtraction:
 
@@ -3789,7 +3806,7 @@ What you *can* do is describe clearly, look for patterns and generate hypotheses
 
 Dev's written analysis:
 
-> All four apprentices improved from the diagnostic to the delayed check, with a mean gain of 1.75 marks out of 6. Three of four met the success criterion a week later, compared with four of four at the end of the lesson. Cal, who began lowest, retained least. The procedure for percentage increase was secure for everyone; the transfer item was missed by three of four. With no comparison group and a test I wrote myself, I cannot say how much of the gain the lesson caused. Some may reflect practice from the diagnostic itself, and Cal's low starting score means part of his rise may be regression to the mean.
+> All four apprentices improved from the diagnostic to the delayed check, with a mean gain of 1.75 marks out of 6. Three of four met the success criterion a week later, compared with four of four at the end of the lesson. One of the three, Bea, had already met it on the diagnostic. Cal, who began lowest, retained least. The procedure for percentage increase was secure for everyone; the transfer item was missed by three of four. With no comparison group and a test I wrote myself, I cannot say how much of the gain the lesson caused. Some may reflect practice from the diagnostic itself, and Cal's low starting score means part of his rise may be regression to the mean.
 
 Notice what the analysis does: it reports numbers, compares immediate with delayed, looks at items and states its limits without apologising for them.
 
@@ -3919,14 +3936,14 @@ For Dev's data, \`analyseResults([2, 4, 1, 2], [4, 6, 2, 4], 4)\` returns \`{ ga
                 "80%, though each of the five learners is worth 20 percentage points",
                 "60%, because the threshold of 6 sets the share that met the criterion",
                 "80%, and this result shows the lesson will work for any similar group",
-                "4%, and the sample is too small to say much",
+                "20%, which is the share of this group that needs more teaching",
               ],
               answer: 0,
               feedback: [
                 "Correct: 100 × 4 / 5 = 80%. With so few learners, each one moves the figure a lot.",
                 "The threshold sets who counts; the share is still four of five.",
                 "A small group's result describes that group; it doesn't generalise on its own.",
-                "Four of five is 80%, not 4%.",
+                "20% is the share who did not meet the criterion: one of five.",
               ],
               explain: "Compute the share as 100 × met ÷ n, then remember how sensitive it is with small n.",
             },
@@ -3945,7 +3962,7 @@ For Dev's data, \`analyseResults([2, 4, 1, 2], [4, 6, 2, 4], 4)\` returns \`{ ga
             "Write a specific, testable change for the next iteration",
             "Report disappointing or mixed results honestly",
           ],
-          body: `Dev's results are in. Everyone could do the procedure at the end of the lesson; three of four could a week later; three of four missed the transfer item. The lesson is over, but the work is not. Reflection is where this evidence turns into a better next lesson, or, if it goes badly, into a story that protects the original plan.
+          body: `Dev's results are in. All four met the criterion at the end of the lesson; three of four met it a week later; three of four missed the transfer item. The lesson is over, but the work is not. Reflection is where this evidence turns into a better next lesson, or, if it goes badly, into a story that protects the original plan.
 
 ## Reflection as a cycle
 
@@ -3956,7 +3973,7 @@ Zimmerman (2002) described self-regulated learning as a cycle of **forethought**
 A strong reflection keeps three things apart:
 
 1. **What happened**, in low-inference terms and numbers: "Three of four missed the transfer item on the delayed check."
-2. **Your interpretation:** "The procedure is secure, but learners don't recognise when to use it."
+2. **Your interpretation:** "Percentage increase is secure, but learners don't recognise when to use it."
 3. **Alternative explanations:** "The transfer item was harder than the others", or "Cal was absent for the lesson's final practice, so had less practice than the others."
 
 Writing alternatives forces you to ask what evidence would tell them apart. If the transfer item was simply harder, you would expect strong learners to miss it too. Bea answered it correctly, which weakens that explanation without ruling it out.
@@ -4114,10 +4131,10 @@ His testable change: "If I add a side-by-side comparison of two percentage conte
           {
             type: "single",
             prompt: "Six learners take a delayed check, and four score at or above the threshold. What percentage met the criterion, to the nearest whole number?",
-            options: ["4%", "67%", "40%", "60%"],
+            options: ["33%", "67%", "40%", "60%"],
             answer: 1,
             feedback: [
-              "This confuses a count with a percentage.",
+              "That is the share who did not meet the criterion: 2 of 6.",
               "Correct: 100 × 4 / 6 = 66.7, which rounds to 67%.",
               "40% is not 4 of 6; check the division.",
               "Check the division: 4 out of 6 is two thirds, which is more than 60%.",
@@ -4130,17 +4147,17 @@ His testable change: "If I add a side-by-side comparison of two percentage conte
             options: [
               "Regression to the mean for learners who scored unusually low",
               "The delayed check was easier than the diagnostic",
-              "The diagnostic acted as retrieval practice",
+              "Each learner was compared with their own earlier score",
               "Learning from other lessons or experience in between",
-              "The split-attention effect",
+              "The group was too small to calculate a mean gain",
             ],
-            answers: [0, 1, 2, 3],
+            answers: [0, 1, 3],
             feedback: [
               "Yes: extreme low scores tend to rise on a second measurement.",
               "Yes: unequal difficulty between forms can create or hide a gain.",
-              "Yes: taking the diagnostic can itself improve later performance.",
+              "No: that is how a gain is worked out, not a reason why scores rose.",
               "Yes: without a comparison group, outside learning can't be ruled out.",
-              "No: split attention concerns presentation format, not why a gain appears.",
+              "No: you can calculate a mean gain for any group. Small numbers limit what it tells you about others.",
             ],
             explain: "Without a comparison group, several other explanations can produce a gain.",
           },
@@ -4236,7 +4253,7 @@ Part of Dev's rationale:
 |---|---|---|---|
 | Recall practice improves delayed retention more than restudying | Roediger & Karpicke (2006); Rowland (2014) | Four-question starter from memory, with answers given straight afterwards | **Established** |
 | Worked examples help novices; guidance can become redundant for more knowledgeable learners | Paas (1992); Kalyuga et al. (2003) | Two worked examples for all; Bea skips the completion problem | **Established** |
-| Interleaving helps when problem types are easily confused | Rohrer & Taylor (2007); Brunmair & Richter (2019) | Independent practice mixes increase, decrease and percentage-of problems | **Contested**: benefit varies with material |
+| Interleaving similar maths problem types improves delayed performance | Rohrer & Taylor (2007); Rohrer et al. (2015) | Independent practice mixes increase, decrease and percentage-of problems | **Established** for this case; how widely it helps is contested (Brunmair & Richter, 2019) |
 | Comparing cases supports transfer | Gentner et al. (2003) | Side-by-side comparison of flour and sugar problems before the transfer item | **Established** |
 | Checking every learner at a turning point lets me adapt before practice | Reasoned from formative assessment research (Black & Wiliam, 1998) | Hinge question with diagnostic options and a decision rule | No label: reasoned advice, not a tested finding |
 
@@ -4738,7 +4755,7 @@ The best next step, though, is the next iteration of your own lesson.`,
 
 **Ground rules.**
 
-- **Ethics.** Explain to your learners what you are doing and why, and get their agreement before you collect anything. For anyone under 18, get a parent or guardian's consent too, and follow any rules where you teach. If you teach someone else's child, teach with a parent present or in a shared, visible space, never alone behind a closed door. Use labels such as Learner A, collect only what you need and let anyone opt out of the evaluation without affecting their teaching.
+- **Ethics.** Explain to your learners what you are doing and why, and get their agreement before you collect anything. For anyone under 18, get a parent or guardian's consent too, and follow any rules where you teach. If you teach someone else's child, teach with a parent present or in a shared, visible space, never alone behind a closed door. Use labels such as Learner A, collect only what you need and let anyone opt out of the evaluation without affecting their teaching. Store records securely and delete them when you no longer need them.
 - **Honest measurement.** The delayed check must use new items that are parallel to the diagnostic. Never reuse practice, retrieval or exit-ticket questions.
 - **Honest reporting.** A disappointing or mixed result, analysed well, can earn full marks. An evaluation that hides problems cannot.
 - **Citations.** Cite only research you have met in this track, by author and year, and describe what it found no more broadly than the course does.
@@ -4749,7 +4766,8 @@ You need only ordinary resources: paper or a document editor, something to write
       "The lesson design document has one to three observable objectives, success criteria, an alignment table and a timed sequence that includes a retrieval starter, an explanation with modelling or worked examples, a hinge question with a decision rule, guided and independent practice, planned feedback points and accessibility checks",
       "The evidence rationale has at least six entries, each with a claim, evidence from the track's sources, a specific design decision and a correct strength label, with untested design advice and local decisions stated plainly with no label",
       "The lesson is taught to at least one real learner, and evidence is collected during it: in-lesson check tallies, an exit ticket with fresh items, a timing and departure log and short learner-voice questions, all with consent and anonymised",
-      "A delayed check is given at least three days after the lesson, ideally about a week; it is parallel to the diagnostic, uses only new items, includes a transfer item, and is analysed for each learner's gain, the mean gain and the share meeting the success criterion, for both immediate and delayed results",
+      "A delayed check is given at least three days after the lesson, ideally about a week; it is parallel to the diagnostic, uses only new items and includes a transfer item",
+      "The diagnostic, exit ticket and delayed check share a matched set of parallel items, marked the same way; each learner's gain, the mean gain and the share meeting the success criterion are calculated on that set for both immediate and delayed results, and transfer is reported separately",
       "A reflective evaluation report separates evidence, interpretation and alternative explanations, states the limits of the evidence and ends with a revised plan containing one or two testable changes",
     ],
     milestones: [
@@ -4766,7 +4784,7 @@ You need only ordinary resources: paper or a document editor, something to write
       {
         id: "lesson-design-document",
         title: "Lesson design document",
-        description: "Write one to three observable objectives and their success criteria, with a contrasting pair of examples. Build an alignment table. Write a timed sequence: retrieval starter, explanation managed for cognitive load, modelling or worked examples with fading, a hinge question with diagnostic options and a decision rule, guided then independent practice, a transfer task, feedback points with time to act, and an exit ticket. Audit your materials for plain language, multiple representations and accessibility, and note where the content will reappear in later sessions. This takes about 210 minutes.",
+        description: "Write one to three observable objectives and their success criteria, with a contrasting pair of examples. Build an alignment table. Write a timed sequence: retrieval starter, explanation managed for cognitive load, modelling or worked examples with fading, a hinge question with diagnostic options and a decision rule, guided then independent practice, a transfer task, feedback points with time to act, and an exit ticket with some items parallel to chosen diagnostic items, marked the same way. Audit your materials for plain language, multiple representations and accessibility, and note where the content will reappear in later sessions. This takes about 210 minutes.",
         checks: [
           "Every objective has an activity that practises it and an assessment that shows it",
           "The hinge question's wrong options each match a named misconception, and the decision rule is written down",
@@ -4806,7 +4824,7 @@ You need only ordinary resources: paper or a document editor, something to write
       {
         id: "delayed-check-and-analysis",
         title: "Delayed check and analysis",
-        description: "Write a delayed check parallel to the diagnostic, with new items and a transfer item, and give it at least three days after the lesson, ideally about a week, under similar conditions. Note any review that happened in between. Calculate each learner's gain, the mean gain and the share meeting the success criterion for both the exit ticket and the delayed check, and look at item-level patterns. Write a short analysis that states its limits. This takes about 110 minutes.",
+        description: "Write a delayed check parallel to the diagnostic, with new items and a transfer item, and give it at least three days after the lesson, ideally about a week, under similar conditions. Note any review that happened in between. On the items matched across the diagnostic, exit ticket and delayed check, calculate each learner's gain, the mean gain and the share meeting the success criterion for both the exit ticket and the delayed check. Report transfer separately and look at item-level patterns. Write a short analysis that states its limits. This takes about 110 minutes.",
         checks: [
           "No delayed-check item repeats a practice, retrieval or exit-ticket item",
           "Calculations can be reproduced from the raw scores",
@@ -4842,7 +4860,7 @@ You need only ordinary resources: paper or a document editor, something to write
       },
       {
         name: "Reproducible analysis",
-        steps: "Recalculate each learner's gain, the mean gain and the share meeting the criterion from the raw scores, by hand or with the Module 7 function.",
+        steps: "Recalculate each learner's gain, the mean gain and the share meeting the criterion from the raw scores on the matched items, by hand or with the Module 7 function.",
         expected: "The results match the report for both the exit ticket and the delayed check.",
       },
       {
@@ -4898,6 +4916,14 @@ You need only ordinary resources: paper or a document editor, something to write
           excellent: "Evidence, interpretation and alternatives are clearly separated, disappointing results are reported candidly, and the next iteration has one or two well-reasoned, testable changes.",
           proficient: "The reflection is evidence-based and proposes sensible changes, though alternatives or testability are thin.",
           developing: "The reflection relies on impressions, omits problems, or proposes vague or wholesale changes.",
+        },
+      },
+      {
+        criterion: "Ethics and privacy",
+        levels: {
+          excellent: "Consent is explained and obtained, including a parent or guardian's for anyone under 18; only necessary data is collected, anonymised, stored securely and deleted when no longer needed; learners can opt out and safeguarding is addressed.",
+          proficient: "Consent, anonymity and any safeguarding need are in place, with minor gaps in how storage, deletion or the choice to opt out are explained.",
+          developing: "Consent is missing, learners are identifiable or a safeguarding need is ignored. Work at this level does not pass the capstone.",
         },
       },
     ],
@@ -5027,22 +5053,22 @@ You need only ordinary resources: paper or a document editor, something to write
       },
       {
         type: "scenario",
-        scenario: "A teacher replaces her end-of-term revision recap with weekly four-question retrieval starters that mix recent and older topics. After the first week, pupils say the starters feel harder and less useful than the recap.",
-        prompt: "How should she interpret this?",
+        scenario: "A trainer needs apprentices to recall a food-safety procedure at an assessment about ten weeks away. Her draft plan teaches it, repeats recall practice the next morning and then stops.",
+        prompt: "Which change to the review plan best fits the spacing research?",
         options: [
-          "Feeling harder is expected; judge it by delayed tests and keep it low-stakes with feedback",
-          "The starters are not working well, and she should go back to her end-of-term revision recap",
-          "She should switch to graded starters and record each pupil's weekly score in her own markbook",
-          "She should keep the starters but give pupils the answers to study the night before each one",
+          "Add later recall reviews, with gaps of a week or more between them",
+          "Fit several more recall reviews into the first two days, while the procedure is still fresh",
+          "Replace the next-morning recall with one long rereading session the day before the assessment",
+          "Keep the single next-morning review, since the shortest gap is always the safest choice",
         ],
         answer: 0,
         feedback: [
-          "Correct: retrieval feels harder yet improves delayed retention (Roediger & Karpicke, 2006; Bjork et al., 2013).",
-          "Perceived difficulty is not evidence of less learning. Retrieval often feels harder while improving delayed retention.",
-          "Low stakes keeps the focus on recall; grading shifts attention to the score.",
-          "Giving answers in advance turns retrieval back into rereading.",
+          "Correct: a longer retention interval calls for longer gaps (Cepeda et al., 2008), and each review still uses recall.",
+          "Packing reviews together is massed practice, which is weaker for long-term retention.",
+          "A single late reread is neither spaced nor recall practice.",
+          "Cepeda et al. (2008) found that gaps that were too short hurt more than gaps somewhat too long.",
         ],
-        explain: "Desirable difficulties feel harder; judge them by durable learning.",
+        explain: "Choose review gaps from how long learning must last: the longer the interval, the longer the gaps.",
       },
       {
         type: "single",
@@ -5064,22 +5090,22 @@ You need only ordinary resources: paper or a document editor, something to write
       },
       {
         type: "scenario",
-        scenario: "A tutor returns a learner's essay with: 'Excellent effort, you're a natural! 15/20.' The learner's next essay repeats the same weaknesses in paragraph structure.",
-        prompt: "Which change is most likely to make the feedback useful?",
+        scenario: "A teacher has 30 short explanations of a percentage change to return. Most divide by the new value. Her plan for next lesson is already full.",
+        prompt: "Which plan makes the feedback most likely to be used?",
         options: [
-          "Give one or two comments on paragraph structure with a next step, and time to revise",
-          "Give the grade only, without any comments",
-          "Write detailed comments on every paragraph, so that no weakness in the essay goes unmentioned",
-          "Add more praise to boost motivation, so the learner feels confident enough to keep improving",
+          "Write a detailed comment on every script and hand them back as pupils leave the room",
+          "Cut some planned practice so pupils hear the common error and correct their own answer",
+          "Read out the common error at the end of the lesson and ask pupils to fix it some other time",
+          "Cut some planned practice so pupils can copy the correct worked method into their books",
         ],
-        answer: 0,
+        answer: 1,
         feedback: [
-          "Correct: specific, actionable, task-focused feedback plus time to act.",
-          "A grade says nothing about what to change.",
-          "Many comments overwhelm and are less likely to be used.",
-          "Self-level praise carries little information and is the least effective level.",
+          "Long comments cost a lot of time, and pupils still have no chance to act on them.",
+          "Correct: a brief whole-class comment on a shared error, followed at once by time to act.",
+          "With no set time to act, most pupils are unlikely to go back to it.",
+          "This makes time, but copying a method doesn't ask pupils to find or correct their own error.",
         ],
-        explain: "Feedback must be usable and used.",
+        explain: "Feedback is used when pupils have time to act on it and must work on their own error, so change a full plan to make that time.",
       },
       {
         type: "multi",

@@ -1,0 +1,431 @@
+{
+ "course": "linux-command-line",
+ "reviewer": "AI review, by a reviewer separate from the one who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "full first review, then a check of the corrections by the same reviewer",
+ "scores": {
+  "technicalAccuracy": 23,
+  "educationalClarity": 18,
+  "practicalExercises": 14,
+  "assessmentQuality": 14,
+  "curriculumStructure": 9,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 5
+ },
+ "total": 92,
+ "rationale": {
+  "technicalAccuracy": "Both scripts that failed earlier now hold up when run: rotate.sh stops before losing data in every failure tried, and resolve_path refuses directories it cannot enter. Linux-only commands rest on documentation.",
+  "educationalClarity": "The caveats of strict mode, including set -e being off inside $( ), are now explained beside code that shows the remedy. The strict mode lesson has become long and dense for beginners.",
+  "practicalExercises": "Unchanged since the last check: model solutions pass and the known wrong solutions fail.",
+  "assessmentQuality": "Unchanged since the last check: keys and feedback are right; a few unlikely options remain, such as mktemp refusing to run without a trap.",
+  "curriculumStructure": "Everything the capstone needs is taught before it, though much of it arrives in one lesson.",
+  "capstoneQuality": "The path function no longer defeats the main safety rule, callers are shown how to stop, and a check with an unreadable directory tests it.",
+  "accessibilityPresentation": "Consistent formatting, and pasted comments are dealt with for macOS learners."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 79,
+   "findings": {
+    "critical": 1,
+    "major": 13,
+    "minor": 16
+   }
+  },
+  {
+   "round": "check of the corrections",
+   "total": 89,
+   "findings": {
+    "critical": 0,
+    "major": 1,
+    "minor": 2
+   }
+  },
+  {
+   "round": "second check",
+   "total": 92,
+   "findings": {
+    "critical": 0,
+    "major": 0,
+    "minor": 1
+   }
+  }
+ ],
+ "contentHash": "e0034e82f48117ce",
+ "reviewedContentHash": "8fde37e3afe91097",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "critical",
+   "where": "scripts-variables-quoting",
+   "problem": "The course's first model script destroys logs in two ordinary situations, and no later lesson corrects it. (1) Run twice in one day, the second run overwrites the archive with a compressed empty file. I ran it twice on a two-line log: the archive then held 0 bytes and app.log was 0 bytes. (2) If gzip fails (disk full, a common reason to rotate), the next line still truncates app.log. With a failing gzip the script emptied the log, printed 'rotated to ...' and exited 0. The comment also says yesterday's log although the stamp is today's date. This contradicts the course objective that scripts 'fail safely and can run twice without harm'.",
+   "status": "fixed",
+   "change": "Critical. Reproduced in the sandbox with my rewrite: two runs keep both archives, a same-second run is refused, and with a failing gzip the log is untouched and the script exits 1. Used if blocks, not the suggested || form; comment corrected; logrotate caveat added."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "course",
+   "problem": "The learner is never told to start bash before the Try it blocks, though the course names zsh as the macOS default and lists macOS Terminal as a valid setup. Interactive zsh does not treat # as a comment (INTERACTIVE_COMMENTS is not a default option: https://zsh.sourceforge.io/Doc/Release/Options.html), and this Mac's /etc/zshrc does not set it. In a zsh -i session, 'touch t1.txt  # create a file' created files named #, a, create and file; a comment with an apostrophe (as in 'jobs # list this shell's jobs') opened a quote> prompt and swallowed later lines; 'for w in $f' did not split; 'type -t ls' gave 'bad option: -t'. By the same rule 'rm -r build/   # delete a directory and everything inside it' passes every comment word to rm -r as a path. Separately, the sandbox claim is not true of every lesson: the users-groups-sudo and processes-and-signals blocks have no mktemp directory.",
+   "status": "fixed",
+   "change": "Bash-first instruction placed before the first commented block, in the introduction, and at the top of all 20 Try its. Throwaway-directory claim narrowed in both places. The zsh behaviour itself rests on the reviewer's run; I did not repeat it."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "strict-mode-and-idempotency",
+   "problem": "The lesson on strict mode's caveats omits the one that breaks the course's own recipe and capstone. With pipefail, '... | sort -rn | head -3' fails when head exits early and sort receives SIGPIPE. I ran the course's top-three-paths pipeline under set -euo pipefail on a 60,000-line log: it printed three lines, then the script died with status 141 before the next command. A capstone solution I wrote with the taught recipe passed on the 8-line sample and exited 141 on the large log. grep -c with no match (status 1) also stops a strict-mode script and is not mentioned here.",
+   "status": "fixed",
+   "change": "Reproduced: head version exits 141 on 60,000 lines, awk 'NR <= 3' exits 0. Added a subsection, a takeaway, a capstone requirement and a large-log test case. For grep used || [ $? -eq 1 ] (tested) because || true would also hide status 2."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "strict-mode-and-idempotency:exercise",
+   "problem": "The key contradicts the prompt. The prompt asks whether a second run 'leaves the system in the same state as running it once'. A second useradd exits 9, 'username or group name already in use' (https://man7.org/linux/man-pages/man8/useradd.8.html), and adds nothing, so by that definition it is Idempotent, yet it is keyed Not idempotent. The explanation says such commands 'change the result each time they run', which is also false here. The real problem is a failing second run.",
+   "status": "fixed",
+   "change": "useradd(8) confirms exit 9. Replaced the item with a command that really changes state each run (openssl rand > key file), so the course's definition of idempotent stands and the prompt is unchanged. Explanation corrected."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "packages-and-services:check:1",
+   "problem": "The feedback denies a true statement. systemctl(1) says that after creating the symlinks, enable reloads the system manager configuration 'in a way equivalent to daemon-reload' (https://man7.org/linux/man-pages/man1/systemctl.1.html). The option 'Running systemctl enable, which reloads unit files on disk' is therefore factually right and would have worked before the restart.",
+   "status": "fixed",
+   "change": "systemctl(1) confirms enable reloads the manager configuration. Option and feedback replaced."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "streams-and-redirection",
+   "problem": "On Linux, the course's target, this command returns 2, not 1. GNU ls uses 1 for minor problems and 2 when it cannot access a command-line argument (https://man7.org/linux/man-pages/man1/ls.1.html). The lesson notes only that the wording differs, although the introduction promises to say where GNU tools behave differently. exit-codes-and-chaining repeats 'ls /nope ... 1' and then says 2 means incorrect usage, so a Linux learner will misread their own correct result.",
+   "status": "fixed",
+   "change": "ls(1) confirms status 2 for a command-line argument. Corrected in both lessons and the status table."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "functions-and-arguments",
+   "problem": "The script shown cannot do this: its \\?) branch runs usage and exit 2. I ran exactly 'opts.sh -n -o out.txt -x file1 file2': it printed 'unknown option -x' and the usage line and exited 2, never reaching the shift.",
+   "status": "fixed",
+   "change": "Ran the script: with -x it exits 2. Sentence corrected."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "exit-codes-and-chaining:exercise",
+   "problem": "The tests accept a solution that stops at the first skipped step (break instead of continue). It passes all six tests but returns {ran:['false'],status:1} for false && one || two, where bash runs two. That is the very rule check:0 of this lesson asks about.",
+   "status": "fixed",
+   "change": "Added both mirror tests; the break-on-skip solution now fails."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "files-safely:exercise",
+   "problem": "The tests accept the classic wrong solution: turning the glob into a regular expression without escaping the dot. It passes all seven tests but returns true for globMatch('*.log','errorlog').",
+   "status": "fixed",
+   "change": "Added the test; the unescaped-dot solution now fails."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "users-permissions-processes:assessment:6",
+   "problem": "The model fix is the A && B || C form that this module's lesson calls a trap and whose takeaway says 'never rely on A && B || C'. It happens to work here, but it teaches learners to copy the banned pattern.",
+   "status": "fixed",
+   "change": "Fix and explanation changed to || exit 1 on each step."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "systems-and-troubleshooting:assessment:4",
+   "problem": "The keyed order and its reason are wrong for 'from the bottom up'. A TCP connection depends on a listening process, not the reverse, so a learner who puts 'Is the service process running and listening?' before 'Can a TCP connection be opened to the port?' has the dependency right and is marked wrong.",
+   "status": "fixed",
+   "change": "Listener item removed and explanation changed. Also settles the blind ruling."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "network-troubleshooting",
+   "problem": "The lesson never says that without root these tools show process details only for your own processes. For a service running as another account, which the course itself recommends, lsof prints nothing for the port and ss omits the process, so a learner will conclude that nothing is listening. Source: https://www.akamai.com/cloud/guides/lsof/ (search summary: without root, only the current user's results are returned). I could not run it on Linux.",
+   "status": "fixed",
+   "change": "lsof(8) says the limit depends on how lsof was built, so the text says 'usually'. sudo advice added in the lesson and in the final exam explanation. ss behaviour not run (no Linux)."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "packages-and-services",
+   "problem": "This is listed under 'record exact versions', and the lesson objective promises pinning with apt, dnf and Homebrew. Homebrew's documentation says brew bundle has no lockfile that can pin versions and that Homebrew does not support installing arbitrary older versions (https://docs.brew.sh/Brew-Bundle-and-Brewfile, Versions). No dnf pin is shown either.",
+   "status": "fixed",
+   "change": "docs.brew.sh confirms no lockfile and no arbitrary older versions. Text, dnf pin (dnf command reference) and objective corrected."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "Two required skills are never taught. The only tar command in the lessons is extraction (tar -xzf); creating with -c, -C to avoid absolute names, and listing with -t are absent. The only path technique taught, cd DIR && pwd, fails for a destination that does not exist yet, which is exactly the case the milestone requires. My solution had to walk up to the nearest existing parent.",
+   "status": "fixed",
+   "change": "Added a tar and path section to the strict mode lesson; resolve_path tested with missing, relative, symlinked, spaced, root and .. paths. Milestone points to it."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "users-groups-sudo",
+   "problem": "False on current macOS: /etc/passwd on the macOS machine I used has 132 account lines. What it lacks is the ordinary user account.",
+   "status": "fixed",
+   "change": "Text corrected as suggested. Counted 132 account lines on this Mac."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "find-and-xargs",
+   "problem": "A slash cannot appear in a file name either. NUL is the one byte that cannot appear in a path, which is what find prints.",
+   "status": "fixed",
+   "change": "Corrected in the lesson and the key term."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "find-and-xargs",
+   "problem": "find ignores the fractional part of the age, so -mtime +30 needs at least 31 full days (find(1), -atime: https://man7.org/linux/man-pages/man1/find.1.html). The lesson's own note that a 1 November file matches 'from early December' depends on this but does not explain it.",
+   "status": "fixed",
+   "change": "Comment corrected, rounding explained, and the exercise prompt that uses +14 now says at least 15 days."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "find-and-xargs:check:0",
+   "problem": "find prints full paths, so the first fragment is /srv/uploads/holiday, not holiday.",
+   "status": "fixed",
+   "change": "Option and feedback corrected; a shorter option than suggested was used so that its length does not give it away."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "packages-and-services",
+   "problem": "The version learners are told to pin has a published vulnerability: releases before 2.32.4 can leak .netrc credentials (CVE-2024-47081, https://nvd.nist.gov/vuln/detail/CVE-2024-47081).",
+   "status": "fixed",
+   "change": "The GitHub advisory confirms the fix is in 2.32.4; PyPI lists 2.34.2 as the latest release. Changed in all three places."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "functions-and-arguments",
+   "problem": "The model validator misbehaves on digit strings. In bash 3.2, 0080 printed 'value too great for base', 010 was accepted as octal 8, and 18446744073709551617 was accepted because it wraps to 1.",
+   "status": "fixed",
+   "change": "New pattern tested with 11 inputs, including 0080, 010 and 18446744073709551617."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "functions-and-arguments",
+   "problem": "The -h branch prints requested help to stderr with status 0, against this lesson's own rule that results go to stdout and the capstone's 'results go to stdout'. ./opts.sh -h | less would show nothing in less.",
+   "status": "fixed",
+   "change": "-h prints to stdout; all three error paths print usage to stderr. Tested."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "paths-and-navigation:exercise",
+   "problem": "The prompt and model solution disagree for ~bob/x: the prompt says replace, the solution (like a shell) does not. The tests check neither, nor a bare ~. A solution using input.replace('~', home) anywhere passes all tests and turns backup~/x into /srv/backup/home/ana/x.",
+   "status": "fixed",
+   "change": "Prompt clarified and two tests added; replace-anywhere solution now fails."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "reproducible-environments-and-secrets:exercise",
+   "problem": "No test covers this rule, or 'one pair of matching quotes'. A solution that raises ValueError on a line without = and one that uses value.strip('\"\\'') both pass all six tests.",
+   "status": "fixed",
+   "change": "Two tests added; both wrong solutions now fail."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "grep-sed-awk:exercise",
+   "problem": "The boundary is untested: a solution that accepts 9-field lines passes every test.",
+   "status": "fixed",
+   "change": "Boundary test added; the 9-field solution now fails."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "reproducible-environments-and-secrets",
+   "problem": "The order stated leaves the secrets world-readable until chmod runs, against the permissions lesson ('owner-only from the moment they are created').",
+   "status": "fixed",
+   "change": "Order corrected in the sentence and the command block."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "final:6",
+   "problem": "Two of the four options are the same answer, 644, so both can be ruled out at once and the question has only three choices.",
+   "status": "fixed",
+   "change": "Replaced with 700 and matching feedback."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "files-safely:check:1",
+   "problem": "Several wrong options are not believable, so the right one can be found without the knowledge. Others: 'Make the repository public briefly to check the file is gone', 'Run the step only on boots where the system clock shows an even-numbered day of the month', 'Ubuntu removes sudo-created files overnight', 'trap only works when it is the second line of a script'.",
+   "status": "fixed",
+   "change": "All five named distractors replaced with believable mistakes and new feedback."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "shell-and-filesystem:assessment:4",
+   "problem": "The question allows a message after ? but accepts only two wordings. ':?OUT must be set' is correct and would be rejected.",
+   "status": "fixed",
+   "change": "Prompt now says without a custom message."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "conditionals-and-loops",
+   "problem": "The opening problem is never solved. The lesson tests for the PID file but not whether the process is alive, and no lesson teaches kill -0 or an equivalent.",
+   "status": "fixed",
+   "change": "kill -0 example added, with where the PID comes from and the warning that it also fails for another user's process."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The test case fixes an output format that no requirement states, and the brief shows options after the subcommand ('logkit backup ... with -n') while every check puts them before. With the taught getopts parsing, 'logkit backup site -n' stops at backup, so -n is only an extra operand; if operands are not counted, a real backup runs instead of a dry run.",
+   "status": "fixed",
+   "change": "Usage line, extra-operand rule and requests: N added to the requirements, with a milestone check and a test step."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "major",
+   "where": "files-safely, find-and-xargs",
+   "problem": "rm -r build/, the guarded rm -rf and find -delete were live commands in bash fences",
+   "status": "fixed",
+   "change": "Commented out in text fences."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "processes-and-signals",
+   "problem": "Wrong reason given for the grep '[n]ode' trick",
+   "status": "fixed",
+   "change": "Corrected."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "functions-and-arguments:exercise",
+   "problem": "Tests accepted a solution that treats a lone - as an option, and one that refuses values starting with a dash",
+   "status": "fixed",
+   "change": "Two tests added; both wrong solutions fail."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "users-groups-sudo:exercise",
+   "problem": "Lines with more than 7 fields untested",
+   "status": "fixed",
+   "change": "Test added; wrong solution fails."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "strict-mode-and-idempotency:check:1",
+   "problem": "Key said 'however the script ends', which is false for SIGKILL",
+   "status": "fixed",
+   "change": "Option reworded; prompt unchanged."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "shell-scripting:assessment:2",
+   "problem": "Reader doubt",
+   "status": "fixed",
+   "change": "'u -o' was already accepted; 'ou' also works (tested) and is now accepted."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "shell-scripting:assessment:4",
+   "problem": "Reader doubt: mktemp could come earlier",
+   "status": "fixed",
+   "change": "Prompt now fixes the order: a usage error creates nothing on disk."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "systems-and-troubleshooting:assessment:3",
+   "problem": "Reader doubt",
+   "status": "fixed",
+   "change": "--fail-with-body now accepted."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "pipes-and-filters:check:1",
+   "problem": "Reader doubt",
+   "status": "fixed",
+   "change": "No change: -f, -F and --follow were already accepted."
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "strict-mode-and-idempotency",
+   "problem": "New fault. resolve_path returns a wrong path with status 0 when the nearest existing directory cannot be entered. Run under set -euo pipefail with a directory 'locked' of mode 000, resolve_path locked/x printed /x and resolve_path locked printed /, and the script carried on, both in an if and as d=$(resolve_path locked/x). Bash turns errexit off inside $( ), so the failed cd is ignored and dir becomes empty. The capstone milestone sends learners to this function for its 'refuse a destination inside the source' check, which would then test, and write to, the wrong place. The lesson also never says that set -e is not inherited by command substitution.",
+   "status": "fixed",
+   "change": "Confirmed and fixed with || return 1. It also refuses an empty path and a symbolic link to something missing, and anchors relative paths with ./ (CDPATH, a folder named -). Added a caller example that stops on failure, an explanation of set -e inside $( ), and a capstone milestone step and check. 17 paths tested in the sandbox, bare and inside if: missing, locked, symbolic links, spaces, / and others."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "scripts-variables-quoting",
+   "problem": "Two loose ends. A failed gzip leaves an empty or partial .gz that looks like a real archive (0 bytes in my run). And if emptying app.log fails, for example because it is read-only, the script still prints 'rotated to ...' and exits 0; the same lines would be archived again next time. No data is lost in either case.",
+   "status": "fixed",
+   "change": "Confirmed. Message now names the archive to ignore; a failed truncation exits 1 (tested with a read-only log); wording corrected."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "scripts-variables-quoting",
+   "problem": "This is a live command that by design deletes the wrong files: pasted outside a sandbox it would remove a real report.txt. The other dangerous examples are commented out in text blocks, but this one is not.",
+   "status": "fixed",
+   "change": "Both lines now use ls, with the sentence about rm."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "strict-mode-and-idempotency",
+   "problem": "The refusal is skipped when the link is written with a trailing slash, because -L 'link/' looks past the link. resolve_path dangling was refused, but resolve_path dangling/ returned a path with status 0. A later mkdir -p on that path failed in my run, so nothing was written; only a dry run would wrongly report success.",
+   "status": "fixed",
+   "change": "One trailing slash is dropped before the path is tested; checked by running the function on a dangling link with and without a slash, a real link, / and a missing folder."
+  }
+ ],
+ "needsHuman": [
+  "Destructive-command passages (commented rm -rf, rm -r, find -delete, chmod -R; live EXIT traps that run rm -rf on a mktemp directory): read, not run.",
+  "rotate.sh in scripts-variables-quoting: tested on macOS bash 3.2 only.",
+  "Linux-only commands (systemctl, ss, dnf, apt, useradd): checked against documentation, not run."
+ ],
+ "executed": [
+  "All 10 coding-exercise solutions against their tests (all pass)",
+  "Wrong solutions for resolvePath, globMatch, applyUmask, runChain, parseArgs, count_statuses, parse_passwd and parse_env; only the applyUmask one was rejected",
+  "The main sample-log pipelines, redirection, find/xargs, parameter expansion, umask, errexit and string-versus-number examples in bash 3.2 on macOS",
+  "rotate.sh run twice, and with a simulated gzip failure",
+  "The getopts script with the lesson's arguments, and is_port_number with six inputs",
+  "Lesson-style commands in an interactive zsh session",
+  "Top-three pipeline under set -euo pipefail on 60,000 lines (exit 141), and with awk NR <= 3 instead of head (exit 0)",
+  "curl status codes, exit 22, exit 7 and errno 48 against a local server",
+  "My own capstone solution: report, dry run, backup, refusal, usage error and missing file",
+  "macOS ls --help, find without a path, and sed -i errors",
+  "A count of option lengths and of correct answers per select-all question: no length giveaway, counts vary between 2 and 3"
+ ],
+ "notChecked": [
+  "Destructive examples (rm -rf, find -delete, chmod -R, trap with rm -rf) were read, not run, as the safety rules require",
+  "kill, wait and exit statuses 143 and 137: sending signals was not allowed",
+  "systemd, apt, dnf, ss, getent, journalctl and useradd: no Linux system",
+  "brew, npm, pip installs and venv: nothing may be installed",
+  "bash 5: only bash 3.2 was available",
+  "ShellCheck: not installed",
+  "Interactive job control, man, top, tail -f and read -rs",
+  "Whether the 720-minute capstone estimate is realistic: there is no learner data"
+ ]
+}

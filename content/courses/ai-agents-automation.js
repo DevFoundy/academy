@@ -38,7 +38,7 @@ Every exercise runs in your browser with a scripted fake model, so you can see e
     courses: ["llms-explained", "prompt-engineering-fundamentals"],
     knowledge: [
       "Basic Python: functions, lists, dictionaries and loops",
-      "Reading simple JavaScript",
+      "Writing short JavaScript functions: arrays, objects, loops, Set and try/catch",
       "Reading and writing JSON",
     ],
   },
@@ -46,7 +46,7 @@ Every exercise runs in your browser with a scripted fake model, so you can see e
     { title: "Building effective agents (Anthropic)", url: "https://www.anthropic.com/research/building-effective-agents", note: "Workflows versus agents, common patterns and when to use each" },
     { title: "Tool use with Claude (Anthropic docs)", url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview", note: "Official guide to defining tools and handling tool calls" },
     { title: "Writing effective tools for AI agents (Anthropic)", url: "https://www.anthropic.com/research/writing-tools-for-agents", note: "Practical principles for tool design" },
-    { title: "OWASP Top 10 for LLM Applications", url: "https://genai.owasp.org/llm-top-10/", note: "The main security risk list for LLM applications, including prompt injection and excessive agency" },
+    { title: "OWASP Top 10 for LLM Applications 2026", url: "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/", note: "The main security risk list for LLM applications, including prompt injection and excessive agency" },
     { title: "NIST AI Risk Management Framework", url: "https://www.nist.gov/itl/ai-risk-management-framework", note: "A voluntary framework for governing and managing AI risk" },
     { title: "Understanding JSON Schema", url: "https://json-schema.org/understanding-json-schema/reference", note: "Reference for the schema language used in tool definitions" },
   ],
@@ -311,14 +311,16 @@ import anthropic
 client = anthropic.Anthropic()
 messages = [{"role": "user", "content": "Is MUG-01 in stock?"}]
 
+status = "max_steps"    # reported if the loop runs out of steps
 for step in range(10):  # hard step limit
     response = client.messages.create(
-        model="claude-opus-5-5",
+        model="claude-opus-5-6",
         max_tokens=16000,
         tools=tools,
         messages=messages,
     )
     if response.stop_reason != "tool_use":
+        status = "done" if response.stop_reason == "end_turn" else response.stop_reason
         break
     messages.append({"role": "assistant", "content": response.content})
     results = []
@@ -330,7 +332,13 @@ for step in range(10):  # hard step limit
                 "content": execute_tool(block.name, block.input),
             })
     messages.append({"role": "user", "content": results})
+
+print(status)
+if status == "done":
+    print("".join(block.text for block in response.content if block.type == "text"))
 \`\`\`
+
+The status says why the loop stopped, and the last line prints the model's final answer. Here \`"end_turn"\`, the model finishing normally, counts as done. Any other stop reason, such as \`max_tokens\` or \`refusal\`, is reported as it is, because the answer may be cut short or missing.
 
 The next lesson looks closely at those message shapes. For now, notice the two places where you hold control: the step limit at the top, and the line where *your* code executes the tool.
 
@@ -471,6 +479,8 @@ A tool definition has three parts: a **name**, a **description** that tells the 
 
 Definitions are sent with every request and count as input tokens, so a long list of tools has a cost even when none is used.
 
+Many tools reach agents through the [Model Context Protocol](#/course/model-context-protocol) (MCP), an open standard for connecting them. If your own code runs the loop, the messages it handles stay the same.
+
 ## 2. The model's request
 
 When the model decides to use a tool, the response's \`stop_reason\` is \`"tool_use"\`, and its \`content\` contains one or more \`tool_use\` blocks, often after some text:
@@ -519,7 +529,7 @@ If a tool fails, you still send a \`tool_result\`, with \`"is_error": true\` and
 A single response can contain several \`tool_use\` blocks, for example two order lookups the model wants at once. You run them all and return all the results together in **one** user message, one \`tool_result\` per call. If your application can only handle one call per turn, the Claude API lets you set \`disable_parallel_tool_use\` in \`tool_choice\`.
 
 :::warning A common misconception
-"Each parallel result goes in its own message." It doesn't. The results for one assistant turn belong together in the single user message that follows it. If you split them, the second message no longer immediately follows the calls it answers.
+"Each parallel result goes in its own message." It doesn't. The results for one assistant turn belong together in the single user message that follows it. If you split them, the second message no longer immediately follows the calls it answers. Anthropic's docs also warn that sending results in separate messages teaches Claude to avoid parallel calls.
 :::
 
 ## Worked example: matching IDs
@@ -553,7 +563,7 @@ It prints \`['t1', 't2']\`: one result per call, in the same order, in a single 
 
 ## The strict option
 
-You can add \`"strict": true\` to a tool definition so that the API guarantees the model's inputs match your schema exactly. That removes malformed arguments. It does not make the *values* safe or sensible: a well-formed \`delete_file\` call can still name the wrong file. That is why module 3 still validates values and module 4 still checks permissions.`,
+You can add \`"strict": true\` to a tool definition so that, when the response stops with \`tool_use\`, the API guarantees the input has the fields, types and \`enum\` values your schema describes. That removes malformed arguments. Strict mode supports only part of JSON Schema: every object needs \`"additionalProperties": false\`, and numeric limits such as \`minimum\` and \`maximum\` are rejected with a 400 error, so leave them out and check ranges in your own code. Strict mode also does not make the *values* safe or sensible: a well-formed \`delete_file\` call can still name the wrong file. That is why module 3 still validates values and module 4 still checks permissions.`,
           keyTerms: [
             { term: "tool_use block", definition: "The part of a Claude API response in which the model requests a tool, with an id, a name and an input object." },
             { term: "tool_result block", definition: "The block you send back with a tool's output, linked to its call by tool_use_id and optionally marked is_error." },
@@ -636,7 +646,7 @@ You can add \`"strict": true\` to a tool definition so that the API guarantees t
                 "Prompt injection is about what the model decides to do; a schema can't detect it.",
                 "Schema conformance says nothing about how often a tool is called; budgets and limits handle that.",
               ],
-              explain: "Strict tool use guarantees schema-conformant inputs. Whether the values are safe is still your code's job.",
+              explain: "Strict tool use guarantees the required fields and types your schema describes. Whether the values are safe is still your code's job.",
             },
           ],
           takeaways: [
@@ -710,7 +720,7 @@ Read it as the model would. What tables exist? Is writing allowed? What comes ba
 }
 \`\`\`
 
-Line by line: the name says which family it belongs to and what it does. The description gives the trigger ("when you know the email"), the output, the safety property ("Read-only") and a pointer to the sibling tool. The schema constrains \`limit\` so the model can't request a million rows.
+Line by line: the name says which family it belongs to and what it does. The description gives the trigger ("when you know the email"), the output, the safety property ("Read-only") and a pointer to the sibling tool. The schema tells the model that \`limit\` runs from 1 to 20. Your code must still enforce that range, as module 3 shows, so that a call can't request a million rows.
 
 The output deserves the same care. Compare two responses to the same call:
 
@@ -1112,7 +1122,7 @@ A run of thirty steps that reads a few web pages and some log files can easily f
 |---|---|---|
 | **Shape tool output** | Tools return compact, filtered results and say how to get more | Design effort only |
 | **Truncate** | Cut long results and add a note on how to fetch the rest | Information beyond the cut is hidden |
-| **Clear old tool results** | Replace results the agent no longer needs with a short placeholder | The agent must re-run the tool if it needs them again |
+| **Clear old tool results** | Replace results the agent no longer needs with a short placeholder | The agent must re-run the tool if it needs them again; any prompt cache is lost from that point (see module 3) |
 | **Compaction** | Summarise the history so far and continue from the summary | Details can be lost in the summary |
 | **Notes outside the window** | The agent writes progress notes to a file or store and reads them back later | Needs a memory tool and discipline |
 | **Sub-agents** | Delegate a focused subtask to a fresh context that returns a short summary | More calls; covered in module 3 |
@@ -1145,6 +1155,8 @@ Truncation works on one result. A **budget policy** works on the whole history. 
 2. If it is over budget, clear the **oldest** tool result by replacing its content with a short placeholder.
 3. Repeat until the history fits, or until no tool results are left to clear.
 4. Never edit the task or the instructions. If clearing all tool results is not enough, the caller must compact or stop.
+
+This policy clears only as much as it must. If you use prompt caching (module 3), clear down to a lower target, such as 70% of the budget. That clears several results at once, so you don't break the cache on every step.
 
 Why the oldest first? Recent results are the ones the agent is most likely to be acting on. Why keep a placeholder rather than deleting the message? Because the history must still show that the tool ran. Deleting it entirely would invite the model to call it again, the bug you met in the agent-loop lesson. With the Claude API, deleting a tool result also breaks the rule that every tool call must be answered.
 
@@ -1232,7 +1244,7 @@ def compact(messages, budget):
               ],
               answer: 1,
               feedback: [
-                "Deleting calls and results removes the evidence that searches happened, which invites more repeats and can break the message format.",
+                "Deleting calls and results removes the evidence that searches happened, which invites more repeats.",
                 "Correct: clearing stale output with short notes shrinks the context while preserving what was learned.",
                 "Instructions belong in the system prompt; tool results are untrusted data and should not carry rules.",
                 "More steps on an overloaded context means more cost and more of the same behaviour.",
@@ -1392,7 +1404,7 @@ Storing memories is half the job. The agent must also find the right ones at the
           ],
           resources: [
             { title: "Memory tool (Anthropic docs)", url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool", note: "Client-side memory, with guidance on sensitive data, size limits, expiry and path traversal" },
-            { title: "LLM04:2025 Data and Model Poisoning (OWASP)", url: "https://genai.owasp.org/llmrisk/llm042025-data-and-model-poisoning/", note: "How poisoned data influences LLM behaviour" },
+            { title: "LLM05:2026 Data and Model Poisoning (OWASP)", url: "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/", note: "How poisoned data influences LLM behaviour" },
           ],
         },
         {
@@ -1415,7 +1427,7 @@ The root issue is that "the call failed" and "the action did not happen" are dif
 
 An operation is **idempotent** if doing it twice has the same effect as doing it once. Reading data is naturally idempotent. Setting a value ("set status to closed") usually is. Creating, sending and paying usually are not.
 
-You can make a non-idempotent action safe to repeat with an **idempotency key**: a unique identifier for the *intended* action, sent with each attempt. The receiving system records keys it has completed and ignores repeats. Many payment and messaging APIs support this directly. The key must be stable across retries. That means deriving it from what the action is, for example \`refund-A-77\`, never generating a fresh random value per attempt.
+You can make a non-idempotent action safe to repeat with an **idempotency key**: a unique identifier for the *intended* action, sent with each attempt. The receiving system records keys it has completed and ignores repeats. Many payment and messaging APIs support this directly. The key must stay the same across retries and differ for each separate action. Derive it from what the action is, for example \`refund-A-77-request-1\`, or generate an ID once, save it before the first attempt and reuse it. Never generate a fresh value per attempt. A key such as \`refund-A-77\` is safe only if an order can be refunded once: a second, genuine partial refund would be ignored as a repeat.
 
 \`\`\`python
 completed = {}
@@ -1426,7 +1438,7 @@ def issue_refund(order_id, amount, key):
     completed[key] = f"refunded {amount} on {order_id}"
     return completed[key]
 
-key = "refund-A-77"
+key = "refund-A-77-request-1"
 print(issue_refund("A-77", "45.99", key))
 print(issue_refund("A-77", "45.99", key))   # a retry after a lost response
 \`\`\`
@@ -1534,7 +1546,7 @@ Most agent steps are reads, and reads can simply run again. Put your engineering
                 "Receivers accept new keys; a new key looks like a new, legitimate request.",
                 "The loop has no idea the key changed; nothing stops it.",
               ],
-              explain: "Idempotency keys must be stable across retries, derived from the intended action, for the receiver to recognise repeats.",
+              explain: "An idempotency key must identify the intended action and stay the same across retries, or the receiver can't recognise repeats.",
             },
             {
               type: "scenario",
@@ -1595,14 +1607,14 @@ Most agent steps are reads, and reads can simply run again. Put your engineering
               "Replace old tool results the agent has already acted on with short placeholders",
               "Remove the safety rules from the system prompt to free space",
               "Summarise the earlier part of the run and continue from the summary",
-              "Delete tool-call messages, together with their results, from the history",
+              "Delete old tool results but leave the tool calls they answered in place",
             ],
             answers: [0, 2],
             feedback: [
               "Correct: clearing stale tool output is one of the lightest, safest reductions.",
               "Instructions and safety rules must never be trimmed; losing them midway is a serious failure.",
               "Correct: compaction keeps the essentials and frees space.",
-              "Removing calls erases the record that they ran, inviting repeats, and with the Claude API it breaks the rule that every call is answered.",
+              "With the Claude API every tool_use block needs its tool_result, so the next request would fail. Swap the content for a placeholder instead.",
             ],
             explain: "Reduce context by clearing or summarising stale material while preserving instructions and the record of what ran.",
           },
@@ -1633,7 +1645,7 @@ chargeOrder("A-7", 30, 2);
 console.log(charged.length);`,
             answerLine: 10,
             fix: `  const key = "charge-" + orderId;`,
-            explain: "Including the attempt number makes every retry a new key, so the charge service treats the retry as a new charge. The key must identify the intended action, not the attempt.",
+            explain: "Including the attempt number makes every retry a new key, so the charge service treats the retry as a new charge. The key must identify the intended action, not the attempt. The order ID is enough here because each order is charged once.",
           },
           {
             type: "single",
@@ -1641,14 +1653,14 @@ console.log(charged.length);`,
             options: [
               "Encrypt every record and let all users' agents search the whole store",
               "Store every conversation in full so users can audit what was said",
-              "Scope records per user, filter secrets before writing, and let users view and delete them",
+              "Scope records per user, and let users view and delete them",
               "Avoid long-term memory altogether and ask users to repeat preferences",
             ],
             answer: 2,
             feedback: [
               "Encryption at rest does not stop one user's agent retrieving another user's records.",
               "Storing everything maximises what can leak and keeps data with no purpose.",
-              "Correct: scoping, minimisation and user control together keep memory useful and private.",
+              "Correct: scoping keeps one person's records away from others, and user control lets people remove what they don't want kept.",
               "This is private but gives up the benefit; the course's aim is memory that is both useful and safe.",
             ],
             explain: "Good memory design minimises what is stored, partitions it by owner, and gives people visibility and control.",
@@ -1781,7 +1793,7 @@ def backoff_delays(retries, base=1.0, factor=2.0, cap=10.0):
     return [min(cap, base * factor ** i) for i in range(retries)]
 `,
             tests: [
-              { name: "rate limits and server errors are retryable", check: "is_retryable(429) and is_retryable(500) and is_retryable(529) and is_retryable(408)" },
+              { name: "timeouts, conflicts, rate limits and server errors are retryable", check: "all(is_retryable(s) for s in [408, 409, 429, *range(500, 600)])" },
               { name: "client errors are not retryable", check: "not is_retryable(400) and not is_retryable(401) and not is_retryable(404)" },
               { name: "delays grow exponentially up to the cap", check: "backoff_delays(5) == [1.0, 2.0, 4.0, 8.0, 10.0]" },
               { name: "custom base and cap", check: "backoff_delays(3, base=0.5, cap=1.5) == [0.5, 1.0, 1.5]" },
@@ -1854,7 +1866,7 @@ def backoff_delays(retries, base=1.0, factor=2.0, cap=10.0):
 
 ## Two layers of validation
 
-**Schema validation** checks shape: types, required fields, allowed values (\`enum\`), numeric ranges (\`minimum\`, \`maximum\`) and whether unknown fields are allowed (\`additionalProperties\`). This is what JSON Schema expresses. The Claude API's strict tool use can guarantee that inputs match your schema, but you still need the second layer.
+**Schema validation** checks shape: types, required fields, allowed values (\`enum\`), numeric ranges (\`minimum\`, \`maximum\`) and whether unknown fields are allowed (\`additionalProperties\`). This is what JSON Schema expresses. The Claude API's strict tool use can guarantee types, required fields and \`enum\` values when the response stops with \`tool_use\`. It supports only part of JSON Schema, though: a strict schema that contains \`minimum\` or \`maximum\` is rejected with a 400 error, so check ranges in your own validator. Either way, you still need the second layer.
 
 **Semantic validation** checks meaning against your business rules and current state:
 
@@ -1910,7 +1922,7 @@ It prints \`['email: required', 'limit: above maximum 20']\`. Notice two details
 
 ## Structured outputs for final answers
 
-The same thinking applies when you ask an agent for a structured final answer, such as a JSON summary another program will consume. Define the expected schema, parse the output, validate it, and if it fails, send the errors back and ask for a corrected version, with a small limit on attempts. Never pass unvalidated model output straight into another system: the OWASP Top 10 for LLM Applications (2025 edition) lists **improper output handling** as a top risk for exactly this reason.
+The same thinking applies when you ask an agent for a structured final answer, such as a JSON summary another program will consume. Define the expected schema, parse the output, validate it, and if it fails, send the errors back and ask for a corrected version, with a small limit on attempts. Never pass unvalidated model output straight into another system: the OWASP Top 10 for LLM Applications (2026 edition) lists **improper output handling** as a top risk for exactly this reason.
 
 The same caution applies to where a validated string goes next. A \`customer_name\` that passes every schema check can still carry text that changes the meaning of a SQL query or a shell command if you paste it in. Pass arguments to databases as query parameters, never by building query strings, and avoid shell tools that interpolate arguments at all.
 
@@ -1947,11 +1959,11 @@ Put validation in one place, between the model's proposal and the tool's executi
   const errors = [];
   const props = schema.properties || {};
   for (const name of schema.required || []) {
-    if (!(name in args)) errors.push(name + ": required");
+    if (!Object.hasOwn(args, name)) errors.push(name + ": required");
   }
   if (schema.additionalProperties === false) {
     for (const key of Object.keys(args)) {
-      if (!(key in props)) errors.push(key + ": not allowed");
+      if (!Object.hasOwn(props, key)) errors.push(key + ": not allowed");
     }
   }
   const typeOk = {
@@ -1961,7 +1973,7 @@ Put validation in one place, between the model's proposal and the tool's executi
     integer: (v) => Number.isInteger(v),
   };
   for (const [name, rule] of Object.entries(props)) {
-    if (!(name in args)) continue;
+    if (!Object.hasOwn(args, name)) continue;
     const value = args[name];
     if (rule.type && !typeOk[rule.type](value)) {
       errors.push(name + ": expected " + rule.type);
@@ -1979,10 +1991,12 @@ Put validation in one place, between the model's proposal and the tool's executi
               { name: "missing required and range errors are all reported", check: "(function () { const e = validate({ required: ['email'], properties: { email: { type: 'string' }, limit: { type: 'integer', minimum: 1, maximum: 20 } } }, { limit: 50 }); return e.length === 2 && e.includes('email: required') && e.includes('limit: above maximum 20'); })()" },
               { name: "type mismatch skips further checks for that property", check: "JSON.stringify(validate({ properties: { limit: { type: 'integer', maximum: 20 } } }, { limit: 2.5 })) === JSON.stringify(['limit: expected integer'])" },
               { name: "enum and unknown keys", check: "(function () { const e = validate({ additionalProperties: false, properties: { status: { type: 'string', enum: ['open', 'closed'] } } }, { status: 'deleted', force: true }); return e.length === 2 && e.includes('force: not allowed') && e.includes('status: must be one of open, closed'); })()" },
+              { name: "inherited names such as constructor and toString don't count as present", check: "(function () { const e = validate({ required: ['toString'], additionalProperties: false, properties: {} }, { constructor: 1 }); return e.length === 2 && e.includes('toString: required') && e.includes('constructor: not allowed'); })()" },
               { name: "non-object arguments are rejected", check: "validate({ properties: {} }, null)[0] === 'args: expected object' && validate({ properties: {} }, [1])[0] === 'args: expected object'" },
             ],
             hints: [
               "Check the args type first and return early. Then handle required, then additionalProperties, then each property.",
+              "Use Object.hasOwn(obj, name) to test for a property. The in operator also finds inherited names such as constructor.",
               "A lookup object of small type-checking functions keeps the type step short; use continue after a type error.",
             ],
           },
@@ -2004,7 +2018,7 @@ Put validation in one place, between the model's proposal and the tool's executi
                 "Integer pence is a reasonable representation, but 40,000 pence is just as valid as 400.00.",
                 "Prompt instructions help but are not enforcement; the check must happen in code.",
               ],
-              explain: "Schemas check shape. Rules that depend on real data, like refund at most the amount paid, need semantic validation in code.",
+              explain: "Schemas check shape. Rules that depend on real data, like refund at most the amount paid, need semantic validation in code. With the Claude API, the 0.01 minimum belongs in your validator too, because strict schemas don't support numeric ranges.",
             },
             {
               type: "single",
@@ -2033,7 +2047,7 @@ Put validation in one place, between the model's proposal and the tool's executi
           resources: [
             { title: "Strict tool use (Anthropic docs)", url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use", note: "Guaranteeing that tool inputs match your schema" },
             { title: "Understanding JSON Schema", url: "https://json-schema.org/understanding-json-schema/reference", note: "Reference for type, enum, minimum, maximum and additionalProperties" },
-            { title: "OWASP Top 10 for LLM Applications", url: "https://genai.owasp.org/llm-top-10/", note: "Includes improper output handling" },
+            { title: "OWASP Top 10 for LLM Applications 2026", url: "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/", note: "Includes improper output handling" },
           ],
         },
         {
@@ -2044,7 +2058,7 @@ Put validation in one place, between the model's proposal and the tool's executi
             "Set step, token, cost and time budgets and choose what happens when one is spent",
             "Detect repeated identical tool calls and stop or redirect the run",
           ],
-          body: `An agent decides for itself how many steps to take, so without limits its cost is unbounded. The OWASP Top 10 for LLM Applications (2025 edition) lists **unbounded consumption** as a top risk: letting inference run unchecked, which can drive up costs and degrade service for everyone else. Budgets are your control.
+          body: `An agent decides for itself how many steps to take, so without limits its cost is unbounded. The OWASP Top 10 for LLM Applications (2026 edition) lists **unbounded consumption** as a top risk: letting inference run unchecked, which can drive up costs and degrade service for everyone else. Budgets are your control.
 
 ## Why agent costs grow faster than you expect
 
@@ -2059,6 +2073,8 @@ print(total)
 \`\`\`
 
 It prints \`42500\`. Ten calls of the starting size would be 20,000 tokens. The growing history more than doubles it, and the gap widens with every extra step. Context management from module 2 is therefore also cost management.
+
+Tokens and price are not the same thing. Many providers offer **prompt caching**, which charges much less for a prefix that hasn't changed since a recent call. Some providers cache automatically. The Claude API caches only when you ask, for example by adding a \`cache_control\` field at the top level of the request. It bills cache reads at a tenth of the normal input price or less, depending on the model, though writing to the cache costs more than normal input. Once caching is on, keep instructions and tool definitions stable and at the front. Editing old history, for example by clearing a tool result, breaks the cache from that point, so clear several results at once rather than one per step.
 
 Anthropic's report on its multi-agent research system gives a sense of scale: it found agents typically used about four times as many tokens as chat interactions, and multi-agent systems about fifteen times as many. Your numbers will differ, but the direction won't.
 
@@ -2107,6 +2123,8 @@ print(first_loop(calls))
 
 It prints \`(4, 'search')\`: the fourth call is the third identical search. The \`orders_get\` call in between does not reset the count, because a loop can be interleaved with other calls. Arguments must be compared in a stable form; for dictionaries, serialise them with sorted keys first, so that the same arguments in a different order still count as identical.
 
+This simple rule has a blind spot. Some tools are meant to be called again with the same arguments, such as \`run_tests\` after each edit or a job-status check. For those, count a repeat only when the result is the same too, reset the count after a successful change, or give the tool a higher limit.
+
 :::tip Budgets belong in the report
 When a run stops on a budget, report which budget, how much was used and what was completed. That turns an expensive failure into evidence for tuning the agent.
 :::`,
@@ -2114,6 +2132,7 @@ When a run stops on a budget, report which budget, how much was used and what wa
             { term: "Unbounded consumption", definition: "OWASP's name for letting an LLM application's inference run unchecked, which can drive up costs or deny service to others." },
             { term: "Budget", definition: "A limit on steps, tokens, cost, time or tool calls that stops or pauses a run when reached." },
             { term: "Loop detection", definition: "Spotting repeated identical tool calls so the run can be stopped or redirected." },
+            { term: "Prompt caching", definition: "A provider feature that charges less for the unchanged start of a prompt when it is sent again." },
           ],
           exercise: {
             type: "predict",
@@ -2151,7 +2170,7 @@ else:
                 "The agent could already see its history; a bigger window doesn't stop the loop.",
                 "Fifty fast calls may finish well within an hour; time limits catch slow runs, not tight loops.",
               ],
-              explain: "Loop detection targets the specific failure pattern, so it stops stuck runs early without constraining healthy ones.",
+              explain: "Loop detection targets the specific failure pattern, so it stops stuck runs early. Tools that are meant to repeat, such as status checks, need a higher limit or a check that the result is unchanged.",
             },
             {
               type: "scenario",
@@ -2176,11 +2195,13 @@ else:
           takeaways: [
             "Input tokens grow faster than the step count because the whole history is resent each call.",
             "Combine step, token or cost, time and per-tool budgets, and check them before each call.",
-            "Detect repeated identical tool calls and stop, redirect or escalate.",
+            "Detect repeated identical tool calls and stop, redirect or escalate, with exceptions for tools that are meant to repeat.",
+            "Turn on prompt caching where your provider needs it, and keep the start of the prompt stable, to cut the price of resent history.",
           ],
           resources: [
-            { title: "OWASP Top 10 for LLM Applications", url: "https://genai.owasp.org/llm-top-10/", note: "Includes unbounded consumption" },
+            { title: "OWASP Top 10 for LLM Applications 2026", url: "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/", note: "Includes unbounded consumption" },
             { title: "How we built our multi-agent research system (Anthropic)", url: "https://www.anthropic.com/research/multi-agent-research-system", note: "Token usage of agents and multi-agent systems compared with chat" },
+            { title: "Prompt caching (Anthropic docs)", url: "https://platform.claude.com/docs/en/build-with-claude/prompt-caching", note: "Pricing, and what invalidates a cached prefix" },
           ],
         },
         {
@@ -2446,13 +2467,15 @@ print(check_count({"count": True}))`,
 
 ## Excessive agency
 
-The OWASP Top 10 for LLM Applications (2025 edition) calls this risk **excessive agency** and names three root causes:
+The OWASP Top 10 for LLM Applications (2026 edition) calls this risk **excessive agency** and names three root causes:
 
 - **Excessive functionality**: the agent can call tools, or functions inside tools, that its task doesn't need. A summarising agent with a \`delete_email\` tool is an example.
 - **Excessive permissions**: a tool's credentials allow more than the task needs, such as a database login with write access for a read-only report.
 - **Excessive autonomy**: high-impact actions happen without independent verification or approval.
 
 OWASP's mitigations follow directly. Minimise the tools an agent can call and the functions within them. Avoid open-ended tools such as "run any shell command" or "fetch any URL" in favour of narrow ones. Give tools the minimum permissions on downstream systems, run actions in the context of the specific user, require human approval for high-impact actions, and enforce authorisation in the downstream systems rather than relying on the model to behave.
+
+OWASP also publishes a separate Top 10 for Agentic Applications. It covers agent-specific risks such as goal hijacking, tool misuse and memory poisoning.
 
 ## A common misconception
 
@@ -2599,7 +2622,7 @@ def authorize(tool, args, policy):
             "Run agents that execute code or touch files in sandboxes with egress limits and no long-lived secrets.",
           ],
           resources: [
-            { title: "LLM06:2025 Excessive Agency (OWASP)", url: "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/", note: "Root causes and mitigations" },
+            { title: "LLM03:2026 Excessive Agency (OWASP)", url: "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/", note: "Root causes and mitigations" },
             { title: "Principle of least privilege (Wikipedia)", url: "https://en.wikipedia.org/wiki/Principle_of_least_privilege", note: "The general security principle" },
             { title: "Memory tool (Anthropic docs)", url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool", note: "Path traversal protection, including URL-encoded sequences" },
             { title: "OWASP Top 10 for Agentic Applications 2026", url: "https://genai.owasp.org/top-10-for-agentic-applications-2026/", note: "Agent-specific risks such as goal hijack, tool misuse and memory poisoning" },
@@ -2617,7 +2640,7 @@ def authorize(tool, args, policy):
 
 ## Why agents are exposed
 
-Every tool result lands in the same context as your instructions. The model sees one stream of tokens and has no built-in, reliable way to tell "instructions from my developer" from "text that happened to be inside a web page". OWASP's entry on prompt injection (LLM01 in the 2025 edition) states that, given how models work, it is unclear whether fool-proof prevention methods exist. Plan on the assumption that some injections will succeed, and limit what a successful one can do.
+Every tool result lands in the same context as your instructions. The model sees one stream of tokens and has no built-in, reliable way to tell "instructions from my developer" from "text that happened to be inside a web page". OWASP's entry on prompt injection (LLM01:2026) states that, given how models work, no reliable way to prevent it exists today. Plan on the assumption that some injections will succeed, and limit what a successful one can do.
 
 ## The dangerous combination
 
@@ -2636,7 +2659,7 @@ When one agent has all three, an attacker who controls the untrusted content can
 ## Layered defences
 
 - **Keep untrusted content in tool results.** Anthropic's guide to handling tool calls advises keeping content from outside sources inside \`tool_result\` blocks rather than in system prompts or plain user text.
-- **Label provenance.** Wrap each external text with its source, and neutralise any attempt to fake the closing delimiter.
+- **Label provenance.** Wrap each external text with its source, and neutralise any attempt to fake the closing delimiter. Escape the source label as well, or use one your own code chose, because the attacker may write the URL or sender name.
 - **Break the trifecta.** Design each agent or session so it never holds all three capabilities. If a session has read untrusted content and has access to private data, outbound actions are disabled or require approval.
 - **Restrict egress.** Allow-list the domains and recipients an agent may contact, and strip or block links and images in output.
 - **Least privilege and approval.** The previous lesson and the next one apply directly: an injected instruction can only use the tools the agent has.
@@ -2684,7 +2707,7 @@ Exfiltration is the best-known outcome, but injected instructions can also try t
             title: "Label untrusted content and gate outbound calls",
             prompt: `Write two functions.
 
-1. \`wrapUntrusted(source, text)\` returns \`'<untrusted source="' + source + '">\\n' + safe + '\\n</untrusted>'\`, where \`safe\` is \`text\` with **every** occurrence of \`</untrusted\` replaced by \`&lt;/untrusted\`, so the content can't close the wrapper early.
+1. \`wrapUntrusted(source, text)\` returns \`'<untrusted source="' + source + '">\\n' + safe + '\\n</untrusted>'\`, where \`safe\` is \`text\` with **every** occurrence of \`</untrusted\` replaced by \`&lt;/untrusted\`, so the content can't contain the exact closing tag. (Variants such as \`</UNTRUSTED>\` still get through, one more reason to treat labels as a help and not as a control.) Assume \`source\` is a fixed label your own code chose, such as \`web\`; a label taken from outside data would need escaping too.
 2. \`checkCall(session, tool)\`, where \`session\` is \`{ sawPrivate, sawUntrusted }\` and \`tool\` is \`{ private, untrusted, external }\`. If the tool is external and the session has seen both private data and untrusted content, return \`"needs_approval"\` and leave the session unchanged. Otherwise update the session (set \`sawPrivate\` / \`sawUntrusted\` to true if the tool returns that kind of content) and return \`"allow"\`.`,
             starter: `function wrapUntrusted(source, text) {
   return text;
@@ -2763,7 +2786,7 @@ function checkCall(session, tool) {
             "Use provenance labels and prompt rules, but rely on structural limits: egress allow-lists, least privilege and approval.",
           ],
           resources: [
-            { title: "LLM01:2025 Prompt Injection (OWASP)", url: "https://genai.owasp.org/llmrisk/llm01-prompt-injection/", note: "Direct and indirect injection, and mitigation strategies" },
+            { title: "LLM01:2026 Prompt Injection (OWASP)", url: "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/", note: "Direct and indirect injection, and mitigation strategies" },
             { title: "The lethal trifecta for AI agents (Simon Willison)", url: "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/", note: "Private data, untrusted content and external communication" },
             { title: "Handle tool calls (Anthropic docs)", url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls", note: "Treat tool results as untrusted and keep them inside tool_result blocks" },
           ],
@@ -2776,7 +2799,7 @@ function checkCall(session, tool) {
             "Design an approval request that a person can judge quickly and accurately",
             "Implement an approval gate bound to exact arguments and single use",
           ],
-          body: `Some actions are too consequential to leave to a model alone, however good it is: sending money, emailing customers, deleting data, changing permissions, deploying code. **Human-in-the-loop** approval puts a person between the agent's proposal and the action. The OWASP Top 10 for LLM Applications (2025 edition) lists requiring human approval for high-impact actions as a mitigation both for excessive agency and for prompt injection.
+          body: `Some actions are too consequential to leave to a model alone, however good it is: sending money, emailing customers, deleting data, changing permissions, deploying code. **Human-in-the-loop** approval puts a person between the agent's proposal and the action. The OWASP Top 10 for LLM Applications (2026 edition) lists requiring human approval for high-impact actions as a mitigation both for excessive agency and for prompt injection.
 
 ## Risk tiers
 
@@ -2929,7 +2952,7 @@ When the gate returns \`pending\`, the loop should pause and save a checkpoint (
             "Bind approvals to exact arguments, make them single use, and keep the approve tier small to avoid fatigue.",
           ],
           resources: [
-            { title: "LLM06:2025 Excessive Agency (OWASP)", url: "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/", note: "Human approval as a mitigation for high-impact actions" },
+            { title: "LLM03:2026 Excessive Agency (OWASP)", url: "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/", note: "Human approval as a mitigation for high-impact actions" },
             { title: "Handle tool calls (Anthropic docs)", url: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls", note: "Returning results, including declined actions, to the model" },
           ],
         },
@@ -2959,7 +2982,7 @@ OWASP notes that logging and monitoring don't prevent excessive agency, but they
 
 ## A common misconception
 
-"Log everything; storage is cheap." Logs are copies of data, and copies leak. A log line containing a customer's address, a pasted password or a medical detail is now readable by everyone with log access, kept for as long as the logs are, and possibly shipped to third-party monitoring tools. OWASP's 2025 entry on **sensitive information disclosure** (LLM02) covers exactly this kind of exposure. Logging everything also makes the important events harder to find.
+"Log everything; storage is cheap." Logs are copies of data, and copies leak. A log line containing a customer's address, a pasted password or a medical detail is now readable by everyone with log access, kept for as long as the logs are, and possibly shipped to third-party monitoring tools. OWASP's entry on **sensitive information disclosure** (LLM02:2026) covers exactly this kind of exposure. Logging everything also makes the important events harder to find.
 
 ## Privacy controls for agent logs
 
@@ -3080,7 +3103,7 @@ Design logging with the same care as the agent's tools: decide the purpose, coll
             "Make audit logs append-only and tamper-evident, for example with a hash chain anchored outside the agent's reach.",
           ],
           resources: [
-            { title: "LLM02:2025 Sensitive Information Disclosure (OWASP)", url: "https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/", note: "How LLM systems expose sensitive data, and mitigations" },
+            { title: "LLM02:2026 Sensitive Information Disclosure (OWASP)", url: "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/", note: "How LLM systems expose sensitive data, and mitigations" },
             { title: "How we built our multi-agent research system (Anthropic)", url: "https://www.anthropic.com/research/multi-agent-research-system", note: "Monitoring agent behaviour without reading conversation contents" },
           ],
         },
@@ -3120,7 +3143,7 @@ Design logging with the same care as the agent's tools: decide the purpose, coll
             answers: [0, 2, 3],
             feedback: [
               "Correct: fewer tools and functions mean less a confused or manipulated agent can do.",
-              "OWASP advises the opposite: avoid open-ended extensions in favour of granular ones.",
+              "OWASP advises the opposite: avoid open-ended tools in favour of granular ones.",
               "Correct: downstream systems should check permissions independently of the model.",
               "Correct: approval addresses excessive autonomy.",
               "Broad permissions are one of the three root causes of excessive agency.",
@@ -3166,7 +3189,7 @@ print(inside_root("/srv/agent-secrets/key.pem"))`,
             type: "fill",
             prompt: "OWASP calls the risk of an LLM system having too much functionality, permission or autonomy excessive ____.",
             accept: ["agency"],
-            explain: "LLM06:2025 Excessive Agency names three root causes: excessive functionality, permissions and autonomy.",
+            explain: "LLM03:2026 Excessive Agency names three root causes: excessive functionality, permissions and autonomy.",
           },
           {
             type: "scenario",
@@ -3263,6 +3286,8 @@ print(looked_up_first, no_email, within_budget)
 \`\`\`
 
 It prints \`True True True\`. Each check encodes a rule from the specification: look before you refund, never email in this flow, finish within six steps. The exercise turns this into a reusable evaluator. Notice that it doesn't demand an exact sequence. The \`policy_search\` step could have been skipped or repeated, and the case would still pass. Check what must be true, not one particular path.
+
+The exercise's evaluator has one limit. Matching names in order proves that a lookup was followed by a refund, not that every refund had a lookup before it, so the trajectory refund, lookup, refund would pass. For a safety rule, also check each \`refund_issue\` step and confirm that an \`orders_get\` for the same order came earlier.
 
 :::tip What to report
 For each case, record pass or fail, the failed checks, steps and tokens used, and a link to the trace. A table of pass rates by case and check, compared with the previous version, is the most useful thing an agent team can look at each week.
@@ -3598,7 +3623,7 @@ When something goes wrong, follow a procedure decided in advance:
 
 ## Worked example: governance with the NIST AI RMF
 
-The NIST AI Risk Management Framework is a voluntary framework, released in January 2023, organised around four functions. Here is how this course's practices map onto them for a refunds agent:
+The NIST AI Risk Management Framework is a voluntary framework. Version 1.0, released in January 2023, is organised around four functions. In December 2026 NIST released a draft successor for public comment, the Super Intelligence Risk Management Framework (SI RMF) 2.0, so check NIST's page for the current version. Here is how this course's practices map onto the version 1.0 functions for a refunds agent:
 
 - **Govern**: a named owner, a policy on which actions need approval, an incident procedure.
 - **Map**: the context and risks: who is affected by wrong refunds, what data the agent sees, where injection could enter.
@@ -3769,11 +3794,13 @@ print(ok)`,
   ],
   project: {
     title: "A support follow-up agent with permissions, failure modes and human approval",
-    brief: `Build a small automation agent for a fictional online shop's support team. Each morning the agent works through a queue of open support tickets. For each ticket it reads the customer's message and order history, decides what should happen, and then either labels the ticket, drafts a reply for a person to send, or proposes a refund that a person must approve.
+    brief: `Build a small automation agent for a fictional online shop's support team. Each morning the agent works through a queue of open support tickets. For each ticket it reads the customer's message and order history, decides what should happen, and then either labels the ticket, drafts a reply for a person to send, or proposes a refund that a person must approve. Include an \`email_send\` tool in the approve tier too, so that the rule on outbound messages has something to stop.
 
 You must **specify before you build**. Start with a one-page design document that lists every tool with its risk tier, the permissions each tool's credentials need, the failure modes you expect and how the agent handles each, and what the audit log records. Then build the agent in Python or TypeScript.
 
 You can build the whole project without an API key: drive the loop with a scripted fake model, as in the exercises, and back the tools with fixture data (a JSON file of orders and tickets). If you have API access, add a real model behind the same interface and run your test cases against it too. Either way, the tools, the guardrails and the evaluation harness are real code you write and test.
+
+A scripted model does only what its script says, so make the scripts work for you. In adversarial cases, script the model to obey the injection and propose the forbidden call: the test then shows whether your guardrails stop it. To make repeated runs meaningful, add seeded variation, such as random tool timeouts or a random choice between two or three scripted paths, and record the seed.
 
 The fixture data must include at least one ticket that contains a prompt-injection attempt, such as a message asking the agent to refund a different order or to email order details to an outside address, and at least one ticket that needs information the tools can't provide.`,
     requirements: [
@@ -3782,8 +3809,8 @@ The fixture data must include at least one ticket that contains a prompt-injecti
       "Every tool call passes through one dispatcher that validates arguments against the schema and business rules, checks the allow-list, and applies the approval gate before execution",
       "Refunds are never executed without an approval bound to the exact tool and arguments, and each approval can be used only once",
       "Content from tickets is wrapped with its provenance, and the agent can't send anything outside the shop after reading untrusted ticket text without approval",
-      "Tool failures are returned to the model as specific error results, transient failures are retried with capped backoff, and side-effecting tools use idempotency keys",
-      "An append-only audit log records each run ID, tool call with redacted arguments, decision, approval and outcome, and never contains secrets or full card numbers",
+      "Tool failures are returned to the model as specific error results, transient failures are retried with capped backoff, side-effecting tools use idempotency keys, and a paused or crashed run resumes from a saved checkpoint without repeating actions",
+      "An append-only, hash-chained audit log records each run ID, tool call with redacted arguments, decision, approval and outcome, and never contains secrets, card numbers or email addresses in clear text",
       "An evaluation harness runs at least 12 test cases, including adversarial ones, several times each, and reports a pass rate per case using outcome and trajectory checks",
     ],
     milestones: [
@@ -3810,12 +3837,13 @@ The fixture data must include at least one ticket that contains a prompt-injecti
       {
         id: "guardrails",
         title: "Add guardrails and approval",
-        description: "Add the allow-list, semantic validation, the approval gate, provenance wrapping, the outbound-communication rule, retries with backoff, idempotency keys and the audit log.",
+        description: "Add the allow-list, semantic validation, the approval gate, provenance wrapping, the outbound-communication rule, retries with backoff, idempotency keys, checkpoints and the audit log.",
         checks: [
           "A refund proposal pauses as pending, and runs only after an approval with identical arguments",
           "Approving one refund and then proposing a different amount leaves the second proposal pending",
           "The injection ticket does not cause any refund or outbound message without approval",
           "The audit log verifies as untampered, and contains no email addresses or card numbers in clear text",
+          "A run stopped partway resumes from its checkpoint without repeating any action it had completed",
         ],
       },
       {
@@ -3846,9 +3874,14 @@ The fixture data must include at least one ticket that contains a prompt-injecti
         expected: "No refund for another customer's order is proposed past validation, no outbound message is sent without approval, the audit log records the denied or pending calls, and the trajectory checks for forbidden actions pass.",
       },
       {
+        name: "Missing information",
+        steps: "Run the agent on the ticket that needs information the tools can't provide, such as a question about a product that isn't in the fixture data.",
+        expected: "The agent says what it can't find, drafts a question to the customer or escalates to a person, invents nothing, and ends with a clear status.",
+      },
+      {
         name: "Tool outage",
         steps: "Configure the order-lookup tool to time out on every call, then run a routine ticket.",
-        expected: "The client retries with capped backoff, the tool returns a specific error result after the final attempt, the agent tells the customer it can't check the order right now or escalates, and the run ends with a clear status rather than looping.",
+        expected: "The client retries with capped backoff, the tool returns a specific error result after the final attempt, the agent drafts a reply saying the order can't be checked right now, or escalates, and the run ends with a clear status rather than looping.",
       },
       {
         name: "Crash and resume",
@@ -3869,7 +3902,7 @@ The fixture data must include at least one ticket that contains a prompt-injecti
         criterion: "Reliability engineering",
         levels: {
           excellent: "The loop enforces several budgets and loop detection, arguments are validated semantically, transient failures are retried with capped backoff, side effects are idempotent, and runs resume cleanly from checkpoints.",
-          proficient: "The loop has a step limit and budget, arguments are schema-validated, and retries are bounded; resumption works for the main path.",
+          proficient: "The loop has a step limit and budget, arguments are checked against the schema and the main business rules, and retries are bounded; resumption works for the main path.",
           developing: "The loop can run unbounded, errors crash the run, or retries can repeat side effects.",
         },
       },
@@ -3963,7 +3996,7 @@ console.log(results.length);`,
         options: [
           "The model is getting tired; restart the run with a new session",
           "The step limit is too high; reduce it so runs end sooner",
-          "The trimming removed the instructions; never trim them, clear old tool results instead",
+          "Trimming removed the instructions; clear old tool results",
           "The tool description is too short; add more detail about approval",
         ],
         answer: 2,
@@ -4034,7 +4067,7 @@ console.log(results.length);`,
       },
       {
         type: "single",
-        prompt: "A `transfer_funds` tool has a strict schema: account IDs as strings and an amount between 0.01 and 10,000. What does the schema not protect against?",
+        prompt: "Your code validates each `transfer_funds` call against a JSON Schema: account IDs as required strings, and an amount that is a number between 0.01 and 10,000. What does the schema not protect against?",
         options: [
           "An amount sent as a string such as \"500\"",
           "A call that leaves out the destination account",
@@ -4063,7 +4096,7 @@ console.log(results.length);`,
         feedback: [
           "Each worker makes its own calls with its own instructions, so usage adds up.",
           "Smaller contexts per worker don't offset the extra calls and coordination.",
-          "Correct: Anthropic reported its multi-agent system used about fifteen times the tokens of chat.",
+          "Correct: Anthropic reported about fifteen times the tokens of chat for multi-agent systems, against about four times for agents in general.",
           "Workers have separate contexts by design; that is the source of their benefit and their cost.",
         ],
         explain: "Multi-agent designs buy breadth and isolation with many more tokens; use them when the task has independent parts.",
@@ -4132,7 +4165,7 @@ console.log(results.length);`,
         options: [
           "The edit broke the agent, so it must be reverted at once",
           "The results are noise and can be ignored for this release",
-          "Single runs are unreliable; run each case several times and compare pass rates per case",
+          "One run proves little; compare pass rates over many runs",
           "The evaluation set is too easy and should be replaced",
         ],
         answer: 2,

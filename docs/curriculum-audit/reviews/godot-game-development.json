@@ -1,0 +1,378 @@
+{
+ "course": "godot-game-development",
+ "reviewer": "AI review, by a reviewer separate from the one who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "full first review, then a check of the corrections by the same reviewer",
+ "scores": {
+  "technicalAccuracy": 24,
+  "educationalClarity": 18,
+  "practicalExercises": 13,
+  "assessmentQuality": 14,
+  "curriculumStructure": 9,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 5
+ },
+ "total": 92,
+ "rationale": {
+  "technicalAccuracy": "Scene change order, deferred exit, pool, state machine, key events, tile code and now both sliders agree with 4.8-stable source or reference. No GDScript was run, as there is no Godot on this machine.",
+  "educationalClarity": "Clear prose, with conditions stated where learners meet them. The two Settings autoload examples use different method names.",
+  "practicalExercises": "16 lessons have the learner build something, with observable checks, and the gaps found in five tasks are closed. The accessibility task still relies on save methods the learner must write or rename.",
+  "assessmentQuality": "No wrong key found. Symptoms match their code, and select-all questions now vary between two, three and four right answers.",
+  "curriculumStructure": "Sensible sequence from nodes to export, with volume and saved bindings now taught before the project needs them. Audio beyond volume stays brief.",
+  "capstoneQuality": "Testable requirements, strong test cases and a usable rubric. Volume, text size, tiles and gamepads now all have a taught route.",
+  "accessibilityPresentation": "Clean formatting, accurate key labels and screen-reader claims, and a correct account of reduced motion."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 75,
+   "findings": {
+    "critical": 1,
+    "major": 12,
+    "minor": 11
+   }
+  },
+  {
+   "round": "check of the corrections",
+   "total": 89,
+   "findings": {
+    "critical": 0,
+    "major": 1,
+    "minor": 5
+   }
+  },
+  {
+   "round": "second check",
+   "total": 92,
+   "findings": {
+    "critical": 0,
+    "major": 0,
+    "minor": 1
+   }
+  }
+ ],
+ "contentHash": "62d81ead31eaf446",
+ "reviewedContentHash": "1fbc933d898e8edb",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "critical",
+   "where": "scene-management-and-autoloads:check:0",
+   "problem": "The second fix offered crashes in the same way as the bug. This handler is in the outgoing scene, and change_scene_to_file() has already removed that scene, so get_tree() returns null and `get_tree().scene_changed` fails. The question's own explanation says get_tree() returns null there. The class reference shows the await pattern with the comment 'This code should be inside an autoload' (https://docs.godotengine.org/en/stable/classes/class_scenetree.html, scene_changed and change_scene_to_node). Even with the tree cached, the outgoing node is freed before it could resume. The keyed line (4) is right.",
+   "status": "fixed",
+   "change": "Replaced the crashing fix with 'read the name in _ready(), or do the change and the await in an autoload'; extended the explanation. scene_tree.cpp change_scene_to_node() calls root->remove_child(current_scene) at once, and the docs example says 'inside an autoload'. Key unchanged. Handler renamed _on_continue_pressed so a second, physics-callback fault is not in the snippet. Read in Godot 4.8 docs or 4.8-stable source; no GDScript was run."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "scene-management-and-autoloads",
+   "problem": "Omits the condition that makes this work: the code must be in an autoload. Two sentences earlier the lesson says get_tree() is null on the outgoing scene, so a learner who follows this from a level script gets a null error. Source: https://docs.godotengine.org/en/stable/classes/class_scenetree.html ('This code should be inside an autoload').",
+   "status": "fixed",
+   "change": "Lesson now says to make the change and await scene_changed from an autoload, and why. Same condition added to signals-state-and-scenes:assessment:0. The order (load, remove, free, add, signal) is now stated and matches scene_tree.cpp. Read in Godot 4.8 docs or 4.8-stable source; no GDScript was run."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "scene-management-and-autoloads",
+   "problem": "The exit is an Area2D, so in the capstone finish_level() is reached from body_entered and calls change_scene_to_file(), which removes the gate immediately, during the physics callback. Godot 4.8 then prints 'Removing a CollisionObject node during a physics callback is not allowed and will cause undesired behavior. Remove with call_deferred() instead.' (https://raw.githubusercontent.com/godotengine/godot/4.8-stable/scene/2d/physics/collision_object_2d.cpp). No lesson warns of this. The authors' own reference project works round it: level.gd line 109 uses `Game.complete_level.call_deferred(elapsed)` with a comment saying why. Also, the timing is wrong: the level ends when the player enters the gate, not when it opens.",
+   "status": "fixed",
+   "change": "Lesson, a new common mistake, the final model answer and the capstone plan now use call_deferred() when the player enters the exit. collision_object_2d.cpp line 100 prints the error; deferred calls flush after PhysicsServer2D.flush_queries (main.cpp, scene_tree.cpp). Read in Godot 4.8 docs or 4.8-stable source; no GDScript was run."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "debugging-and-performance",
+   "problem": "The call has no effect. When a node becomes ready, Godot turns processing back on if its script overrides _process: node.cpp, NOTIFICATION_READY, `if (GDVIRTUAL_IS_OVERRIDDEN(_process)) { set_process(true); }` (https://raw.githubusercontent.com/godotengine/godot/4.8-stable/scene/main/node.cpp); also https://docs.godotengine.org/en/stable/classes/class_node.html, set_process note. So all 32 idle sparks run _process from the start, in the example meant to teach saving work.",
+   "status": "fixed",
+   "change": "set_process(false) moved after add_child(), with a comment. node.cpp NOTIFICATION_READY sets processing on before calling _ready. Rule added to the _process lesson too. Read in Godot 4.8 docs or 4.8-stable source; no GDScript was run."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "movement-collision-animation:assessment:1",
+   "problem": "The code produces the opposite symptom. Without delta, 980 px/s is added every tick, so the character falls about 60 times too hard (modelled: about 7,600 px in half a second against 127 px). The explanation itself says 'about 60 times too much'. Nothing here makes a fall slow.",
+   "status": "fixed",
+   "change": "Prompt now describes slamming down and tiny jumps: 980 px/s added per tick against a 430 px/s jump."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "state-machines-and-resources:check:0",
+   "problem": "The damage code shown cannot do this. It runs only on the wisp that was hit, so only that wisp reaches queue_free(). The others share the lowered max_health but nothing checks it until they are hit (modelled with five wisps: one dies, four stay alive).",
+   "status": "fixed",
+   "change": "Scenario changed: max_health 3, three wisps hit once each, third dies on its first hit. By hand, 3-1-1-1=0 on the third hit. Check prompt unchanged."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "final:6",
+   "problem": "The buggy condition reverses direction on every tick while there is ground ahead, so on solid floor the enemy jitters in place (modelled at 60 px/s: it stays within 1 px) and never reaches a ledge. The stated symptom does not match the code.",
+   "status": "fixed",
+   "change": "Prompt now says the enemy jitters on the spot; explanation says why."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "state-machines-and-resources",
+   "problem": "The model state machine has two faults. (1) HURT sets velocity to (-120, -200) and its branch applies no gravity, so the character rises at a constant 200 px/s for 0.6 s (120 px) instead of being knocked back in an arc. (2) _change_state() has no RUN entry action, so entering RUN falls to `_:` and plays \"idle\". No transition to RUN is shown either; it could only be inside _ground_movement(), which the lesson does not print. The text calls the pattern robust.",
+   "status": "fixed",
+   "change": "Gravity added in HURT, RUN/IDLE chosen on the ground, RUN entry action added, and the two unprinted movement functions explained. Read in Godot 4.8 docs or 4.8-stable source; no GDScript was run."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "input-actions-and-events",
+   "problem": "Shows the wrong key name on non-QWERTY keyboards, because physical_keycode names the position on a US layout: an AZERTY player who presses A sees Q. The class reference gives DisplayServer.keyboard_get_label_from_physical() for a readable name. The function also stores the raw event, while the reference says 'Event mappings should have only one of the keycode, physical_keycode or unicode set' and that keycode is compared first, so the physical binding the lesson recommends is lost. The accessibility lesson repeats the label advice. Source: https://docs.godotengine.org/en/stable/classes/class_inputeventkey.html.",
+   "status": "fixed",
+   "change": "Rebind example stores a clean event with only physical_keycode and shows keyboard_get_label_from_physical(). input_event.cpp compares keycode first. Noted that the label method is only implemented on Windows, macOS and Linux (base class logs an error and returns the US key). Accessibility bullet matched. Read in Godot 4.8 docs or 4.8-stable source; no GDScript was run."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "saving-settings-and-progress",
+   "problem": "The capstone needs two things the course never teaches. (1) A working volume setting: no lesson mentions AudioServer, audio buses or AudioStreamPlayer; master_volume is only saved and loaded. (2) Saved key bindings: the input lesson says 'Module 5 does with `ConfigFile`', but this lesson never saves or restores a binding. Both are capstone requirements and test cases.",
+   "status": "fixed",
+   "change": "Added a section on applying volume with AudioServer.set_bus_volume_linear() and on saving and restoring changed key bindings. Pattern follows the authors' reference project. Read in Godot 4.8 docs or 4.8-stable source; no GDScript was run. The first correction settled only part of this. The rest was filed again as a round 2 finding and settled there."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "This conflicts with the requirement for three TileMapLayer levels. The lesson's TileSet needs an atlas texture, and the lesson only says to use 'a small tile sheet if you have one'. The authors' reference project gets round this with Image.create_empty, ImageTexture and a TileSetAtlasSource built in code (level.gd lines 71-94), none of which is taught. So the course never shows how to get a tile texture under the brief's own rule, and the first milestone needs one.",
+   "status": "fixed",
+   "change": "Brief allows one home-made tile PNG or a tile built in code; TileMapLayer lesson has the code, adapted from the authors' reference project. Read in Godot 4.8 docs or 4.8-stable source; no GDScript was run."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "course",
+   "problem": "None of the 18 lesson exercises asks the learner to build or run anything in Godot: 7 predict, 4 classify, 3 match, 2 order, 2 reflect. Lessons say 'build it in your own project' but give no task, expected result or self-check. The objectives say 'Implement', 'Build' and 'Export', and the first graded building is a 12-requirement capstone.",
+   "status": "fixed",
+   "change": "Added 'Build it' tasks with observable checks to 16 of 18 lessons. The setup lesson already has one as its worked example; the GDScript syntax lesson has none."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "course",
+   "problem": "All 13 select-all questions have exactly three right answers out of five. After a few, a learner can stop judging each option and just pick three.",
+   "status": "fixed",
+   "change": "Nine of 13 select-all questions changed. Right-answer counts are now 2 (five questions), 3 (four) and 4 (four). Prompts unchanged; feedback and explanations updated; positions of right options varied."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "input-actions-and-events",
+   "problem": "True only for event callbacks. The course reads jump with Input.is_action_just_pressed(), which set_input_as_handled() does not affect: 'This does not affect the methods in Input' (https://docs.godotengine.org/en/stable/classes/class_viewport.html). The feedback in gdscript-loop-and-input:assessment:1 says so too.",
+   "status": "fixed",
+   "change": "Text now says no later event callback reacts, and polling is unaffected. Same fix in gdscript-loop-and-input:assessment:4."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "signals-state-and-scenes:assessment:3",
+   "problem": "Out of date. The 4.8 editor writes a UID: editor_autoload_settings.cpp uses `\"*\" + ResourceUID::get_singleton()->path_to_uid(p_path)` (https://raw.githubusercontent.com/godotengine/godot/4.8-stable/editor/settings/editor_autoload_settings.cpp). A learner who opens project.godot will see Game=\"*uid://...\". The res:// form still loads, so the key stands. The lesson body has the same statement.",
+   "status": "fixed",
+   "change": "Explanation and lesson say the path may be res:// or uid://. editor_autoload_settings.cpp line 808 writes the UID. Read in Godot 4.8 docs or 4.8-stable source; no GDScript was run."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "process-physics-and-delta",
+   "problem": "create_timer() has process_always = true by default (https://docs.godotengine.org/en/stable/classes/class_scenetree.html), so it keeps counting while the game is paused. Neither this lesson nor the pause lesson says so, and the capstone test expects everything to freeze.",
+   "status": "fixed",
+   "change": "Both the timer lesson and the pause lesson now say create_timer() ignores pause unless given false. Read in Godot 4.8 docs or 4.8-stable source; no GDScript was run."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "saving-settings-and-progress",
+   "problem": "Overstated. Only invalid JSON or a non-dictionary is caught. Valid JSON with a wrong value type, such as {\"meadow\": \"abc\"}, gets through and then fails at `var previous: float = best_times.get(level_id, INF)`. load_settings() likewise assigns values without a type check, though the lesson and the rubric ask for type checks.",
+   "status": "fixed",
+   "change": "Claim narrowed to invalid JSON; type checks added to record_time() and load_settings()."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "scene-management-and-autoloads",
+   "problem": "The text describes the child only as a black ColorRect and the comment gives the tree as 'CanvasLayer > ColorRect'. A learner who keeps the default node name gets a null node.",
+   "status": "fixed",
+   "change": "Comment names the child: ColorRect named Fade."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "animation-in-godot",
+   "problem": "The early return also skips the looping 'glow' animation, which the text does not say. The accessibility lesson then claims 'only the flare is skipped'.",
+   "status": "fixed",
+   "change": "Both lessons now say reduced motion skips the flare and the looping glow."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "final:3",
+   "problem": "Twelve frames of `position.y -= 8` is always 96 px, whatever the frame rate. What changes is how long the rise takes. Heights differ only if a separate time-based gravity acts, which the question does not mention.",
+   "status": "fixed",
+   "change": "Scenario now says the jump rises faster on some computers."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Learners are told to compare with something they are given no link to or way to open.",
+   "status": "fixed",
+   "change": "Sentence deleted: learners cannot open the reference."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Ten hours looks low for a beginner: 12 requirements, three levels, full key remapping, persistence, an accessibility pass and an export. The authors' reference has 10 scenes and 825 lines of GDScript, and no earlier exercise produces reusable code. This is a judgement, not a measurement.",
+   "status": "fixed",
+   "change": "Raised to 1200. This is a judgement, not a measurement."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "get_tree().quit() is never shown in any lesson. A gamepad is also needed to pass the first milestone's check, but it is missing from the prerequisites and there is no alternative.",
+   "status": "fixed",
+   "change": "get_tree().quit() added to the menus lesson; milestone gives a route without a gamepad."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "state-machines-and-resources:check:2",
+   "problem": "Accepts 'class name' with a space, which is not valid GDScript.",
+   "status": "fixed",
+   "change": "'class name' removed from accepted answers. The scorer does not turn a space into an underscore."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "characterbody2d-movement:check:1",
+   "problem": "Blind reader: answer depended on the sign of jump_speed",
+   "status": "fixed",
+   "change": "Options now use the number 430, so only -430 is right. Prompt unchanged."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "gdscript-loop-and-input:assessment:1",
+   "problem": "Used velocity.y = jump_speed, against the course's sign convention",
+   "status": "fixed",
+   "change": "Now -jump_speed."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "movement-collision-animation:assessment:4",
+   "problem": "Blind reader: colour change and signal could be in either order",
+   "status": "fixed",
+   "change": "Merged them into one item and split the tween, so each step depends on the one before."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "signals-state-and-scenes:assessment:0",
+   "problem": "Blind reader: loading before removal was not stated",
+   "status": "fixed",
+   "change": "Engine source confirms the key; the lesson now states it."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "none",
+   "where": "characterbody2d-movement:check:2",
+   "problem": "Blind reader: answer form",
+   "status": "fixed",
+   "change": "No change: scoring ignores case and all three forms are accepted."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "note",
+   "where": "course",
+   "problem": "No Godot on this Mac",
+   "status": "fixed",
+   "change": "No GDScript was run. Changed code was checked only against the 4.8 class reference and 4.8-stable source, and should be run once in Godot 4.8."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "docs/course-production/.../scripts/game.gd",
+   "problem": "Reference project still shows key names with as_text_physical_keycode()",
+   "status": "fixed",
+   "change": "Outside this task's files; not changed."
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "ui-saving-and-levels/saving-settings-and-progress (also polish-debug-and-ship/accessibility-in-godot and the project settings milestone)",
+   "problem": "A new slider in Godot runs from 0 to 100 in steps of 1, and no lesson says to change that. The volume here must be 0.0 to 1.0. Showing the default 0.8 rounds it to 1, and dragging to 50 passes 50.0 to set_bus_volume_linear(), a boost of about 34 dB with no limit in AudioServer. That can be painfully loud. The saved 50 is then clamped to 1.0 on the next run, so the task's check that the volume comes back fails. The text size slider has the same gap: its largest value is 100, which no menu will fit.",
+   "status": "fixed",
+   "change": "Volume and text size sliders now set min, max and step, then the saved value, then connect. The volume handler is shown, a loaded text size is clamped, and the saving task checks it. slider/range defaults are 0 to 100, step 1; set_bus_volume_linear() has no upper limit. Checked in 4.8 docs or 4.8-stable source; no GDScript was run."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "gdscript-loop-and-input/input-actions-and-events, Build it",
+   "problem": "The rebind button keeps keyboard focus after it is used. Space and Enter trigger ui_accept, so if jump was on Space, testing the old key presses the button again. It returns to 'Press a key...' and the next key replaces the new binding.",
+   "status": "fixed",
+   "change": "Task now starts jump on a letter key and says why. release_focus() was not used because it would strand keyboard and gamepad users. Checked in 4.8 docs or 4.8-stable source; no GDScript was run."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "gdscript-loop-and-input/process-physics-and-delta, Build it",
+   "problem": "In 4.8, application/run/max_fps is not marked as a basic setting, so the Project Settings page hides it until Advanced Settings is on. The learner opens the right page and does not find it.",
+   "status": "fixed",
+   "change": "Task now turns on Advanced Settings first. main.cpp registers max_fps without marking it basic. Checked in 4.8 docs or 4.8-stable source; no GDScript was run."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "polish-debug-and-ship/debugging-and-performance, Build it",
+   "problem": "A spark that has faded to transparent stays transparent when the pool reuses it. After 32 sparks the effect is invisible, yet both listed checks still pass.",
+   "status": "fixed",
+   "change": "start() now resets modulate.a, and a check compares the 40th spark with the first. Checked in 4.8 docs or 4.8-stable source; no GDScript was run."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "movement-collision-animation/animation-in-godot, Build it",
+   "problem": "The lesson explains how to key a property but never how to make an animation loop. Animations do not loop by default, so the glow plays once and stops.",
+   "status": "fixed",
+   "change": "Added a sentence on the Animation Looping button. animation.h defaults to LOOP_NONE. Checked in 4.8 docs or 4.8-stable source; no GDScript was run."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "polish-debug-and-ship/exporting-and-next-steps, Build it",
+   "problem": "On a Mac the export is refused until the preset has a bundle identifier, which starts empty. The lesson does not mention it. The export dialog does report the problem.",
+   "status": "fixed",
+   "change": "Added the Bundle Identifier step. The macOS export plugin's default is empty and marked required. Checked in 4.8 docs or 4.8-stable source; no GDScript was run."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "polish-debug-and-ship/accessibility-in-godot and ui-saving-and-levels/saving-settings-and-progress",
+   "problem": "Both lessons now use an autoload named Settings, but Module 5 defines save_settings() and load_settings(), while Module 6 calls save_to_disk() and load_from_disk(), which no lesson defines. A learner who extends the Module 5 autoload gets a missing-function error.",
+   "status": "fixed",
+   "change": "Module 6 and its assessment now call save_settings() and load_settings(), the names Module 5 defines, and the lesson says to save and load each new value."
+  }
+ ],
+ "executed": [
+  "No GDScript was run: no stock Godot binary is on this Mac. /opt/homebrew/bin/godot and the Homebrew Caskroom entry both point to /Applications/Godot.app, which no longer exists; the export template folder is empty. A Steam game built with Godot is installed, but its executable was not used.",
+  "Python models, through sbx: cooldown exercise (4, true), mask bits (10), final:6 buggy and fixed walking, shared max_health with five wisps, HURT rise, and gravity with and without delta.",
+  "Script counts of question types and right answers per select-all question.",
+  "Read against the 4.8 docs or 4.8-stable source: SceneTree, Node, InputEventKey, Viewport, JSON, DisplayServer, ProjectSettings accessibility setting, input event order, editor main screens, export templates, Web export, node.cpp, scene_tree.cpp, collision_object_2d.cpp, editor_autoload_settings.cpp. 4.8-stable is dated 10 December 2026.",
+  "Fetched the 4.8 class pages and checked that 148 methods, properties, signals and constants used in the course exist on the class named (none missing). Also read the stated behaviour of ConfigFile.get_value without a default, AnimatedSprite2D.play on the current animation, RayCast2D defaults, the empty-cell source ID, the on-screen enabler target, Tween binding, TileMap deprecation, default 2D gravity and physics tick settings.",
+  "Checked the site code: options and classify items are shuffled with a seed when shown (src/core/scoring.js lines 100-120), so the key being second in 33 of 46 single-answer questions in the source is not a fault.",
+  "Read parts of the authors' reference capstone to see which untaught APIs it needs."
+ ],
+ "notChecked": [
+  "Real engine behaviour and exact error text, because no GDScript could be run. The findings on set_process, scene changes and the physics callback rest on 4.8 source and docs, not on a run.",
+  "macOS shortcuts: the shortcut page address I tried returned 404, so these were judged from knowledge.",
+  "Editor steps, Web and desktop exports, and screen-reader behaviour, which need the editor window or devices.",
+  "Whether the live site gives learners the reference capstone somewhere outside the lessons file."
+ ]
+}

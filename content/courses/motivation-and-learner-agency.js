@@ -114,6 +114,61 @@ The capstone asks you to diagnose motivation in a real learner group, or in your
       url: "https://doi.org/10.1126/science.1177067",
       note: "The utility-value writing study behind one of the capstone's evidence-based activities",
     },
+    {
+      title: "Locke & Latham (2002), Building a practically useful theory of goal setting and task motivation",
+      url: "https://doi.org/10.1037/0003-066X.57.9.705",
+      note: "The goal-setting review, including task complexity and learning goals",
+    },
+    {
+      title: "Lepper, Greene & Nisbett (1973), Undermining children's intrinsic interest with extrinsic reward",
+      url: "https://doi.org/10.1037/h0035519",
+      note: "The classic overjustification field experiment",
+    },
+    {
+      title: "Patall, Cooper & Robinson (2008), The effects of choice on intrinsic motivation and related outcomes",
+      url: "https://doi.org/10.1037/0033-2909.134.2.270",
+      note: "The meta-analysis on choice, including small choices and age",
+    },
+    {
+      title: "Scheibehenne, Greifeneder & Todd (2010), Can there ever be too many options?",
+      url: "https://doi.org/10.1086/651235",
+      note: "The meta-analysis that tests whether too many options put people off",
+    },
+    {
+      title: "Ames (1992), Classrooms: goals, structures, and student motivation",
+      url: "https://doi.org/10.1037/0022-0663.84.3.261",
+      note: "Mastery and performance goal structures",
+    },
+    {
+      title: "Kerr (1975), On the folly of rewarding A, while hoping for B",
+      url: "https://doi.org/10.2307/255378",
+      note: "Why the exact reward rule matters",
+    },
+    {
+      title: "Dignath & Büttner (2008), Components of fostering self-regulated learning among students",
+      url: "https://doi.org/10.1007/s11409-008-9029-x",
+      note: "A meta-analysis of self-regulation teaching at primary and secondary school",
+    },
+    {
+      title: "Hacker et al. (2000), Test prediction and performance in a classroom context",
+      url: "https://doi.org/10.1037/0022-0663.92.1.160",
+      note: "Calibration of students' score predictions on a real course",
+    },
+    {
+      title: "Kruger & Dunning (1999), Unskilled and unaware of it",
+      url: "https://doi.org/10.1037/0022-3514.77.6.1121",
+      note: "The original study behind the popular effect",
+    },
+    {
+      title: "Mueller & Dweck (1998), Praise for intelligence can undermine children's motivation and performance",
+      url: "https://doi.org/10.1037/0022-3514.75.1.33",
+      note: "The trait-praise and effort-praise experiments",
+    },
+    {
+      title: "Yeager et al. (2019), A national experiment reveals where a growth mindset improves achievement",
+      url: "https://doi.org/10.1038/s41586-019-1466-y",
+      note: "A large randomised growth mindset study",
+    },
   ],
   glossary: [
     {
@@ -681,17 +736,23 @@ Two pieces of advice in this lesson are reasoned design advice, not tested findi
             explain: "Bandura's four sources are mastery experiences, vicarious experience, verbal persuasion and physiological or emotional states.",
           },
           {
-            type: "order",
-            prompt: "Order these kinds of motivation from least to most self-determined, as described in self-determination theory.",
-            items: [
-              "Amotivation",
+            type: "scenario",
+            scenario: "Imagine an adult learning Spanish with an app who says: \"Nobody checks whether I practise, and I don't enjoy it. But I'd be ashamed of myself if I missed a day.\"",
+            prompt: "Which kind of motivation does this reason show?",
+            options: [
               "External regulation",
-              "Introjected regulation",
               "Identified regulation",
-              "Integrated regulation",
+              "Introjected regulation",
               "Intrinsic motivation",
             ],
-            explain: "The continuum runs from no motivation, through controlled forms (external, introjected) to autonomous forms (identified, integrated), ending with intrinsic motivation.",
+            answer: 2,
+            feedback: [
+              "Nobody else is checking, rewarding or punishing. The pressure comes from inside.",
+              "The learner does not say that Spanish matters for something they care about, only that missing a day would bring shame.",
+              "Correct: the learner acts to avoid shame, which is pressure from inside rather than a reason they endorse.",
+              "The learner says they do not enjoy the practice.",
+            ],
+            explain: "Introjected regulation is driven by feelings such as guilt or shame. It is still a controlled form of motivation, even though nobody else is applying the pressure.",
           },
           {
             type: "single",
@@ -750,7 +811,7 @@ Two pieces of advice in this lesson are reasoned design advice, not tested findi
 
 ## The classic study
 
-Lepper, Greene and Nisbett (1973) worked with preschool children and an activity they could freely choose: drawing. Some children were told in advance that they would get a reward for drawing. Others got no reward, or got a reward unexpectedly afterwards. Later, during free play, the children who had expected a reward chose to draw less than children in the other two groups.
+Lepper, Greene and Nisbett (1973) worked with preschool children who already showed interest in drawing, an activity they could freely choose. Some children were told in advance that they would get a reward for drawing. Others got no reward, or got a reward unexpectedly afterwards. Later, during free play, the children who had expected a reward chose to draw less than children in the other two groups.
 
 This pattern is called the **overjustification effect**: an expected reward for an activity can reduce later interest in doing it freely. One explanation, in line with self-determination theory, is that the reward changes how the activity feels, from "I draw because I like it" to "I draw to get the prize". When the prize goes, so does the reason.
 
@@ -763,9 +824,11 @@ Deci, Koestner and Ryan (1999) carried out a meta-analysis, a study that pools t
 - **Expected, tangible rewards that depend on doing the task** tended to undermine free-choice intrinsic motivation.
 - **Positive verbal feedback** tended to enhance it.
 
+Age and wording matter. In the same analysis, tangible rewards tended to be more harmful for children than for college students, and praise tended to help children less. In studies the authors review, praise worded to control ("you should keep up the good work") led to less intrinsic motivation than praise without that pressure.
+
 So "rewards" is not one thing. A promised prize for doing an activity and a sincere comment on what a learner did well push in different directions.
 
-The size and generality of the undermining effect has been debated. It also follows from the logic of the effect that it concerns intrinsic interest: for a task that nobody would choose freely, there is little interest to undermine. That is why the popular slogan "rewards always backfire" is labelled **Unsupported**: the course's own evidence shows rewards that do not backfire. What is genuinely **Contested** is how large and general the undermining effect of expected, tangible rewards is. Cameron and Pierce (1994), for example, found it minimal.
+The effect concerns intrinsic interest, so a task nobody would choose freely has little to undermine. The slogan "rewards always backfire" is labelled **Unsupported**, because unexpected rewards and positive feedback did not undermine interest. How large and general the effect of expected, tangible rewards is remains **Contested**. Cameron and Pierce (1994), for example, found it minimal.
 
 ## Reward systems reward what they measure
 
@@ -865,7 +928,7 @@ console.log(ranked[0].name + " " + ranked[0].points);`,
               answer: 1,
               feedback: [
                 "The meta-analysis distinguished kinds of reward; it did not find that all of them undermine.",
-                "Correct: the meta-analysis linked undermining to expected, tangible, task-contingent rewards, while positive verbal feedback tended to help.",
+                "Correct: the meta-analysis linked undermining to expected, tangible, task-contingent rewards, while positive verbal feedback tended to help, less so for children and not if worded to control.",
                 "Positive verbal feedback tended to enhance intrinsic motivation, so stopping it does make a difference.",
                 "It was the other way round: expected, tangible rewards were the kind most linked to undermining, and positive verbal feedback tended to help.",
               ],
@@ -898,7 +961,7 @@ Locke and Latham (2002) drew together goal-setting research into a practical the
 
 Why might specific goals help? They direct attention to what matters, make progress visible and make it clear when to keep going. "Do your best" lets you stop whenever the work feels hard enough.
 
-A reasoned caution for learning, not a tested finding: when someone is still acquiring a new skill, a goal about learning the method ("find two ways to solve this kind of problem") may suit them better than a demanding output target. Keep goals specific, but match them to the learner's stage.
+Task complexity matters too (Locke and Latham, 2002). When someone is still learning how to do a task, a hard outcome target can get in the way. A specific, challenging learning goal ("find two ways to solve this kind of problem") has been found to work better (Winters and Latham, 1996). Keep goals specific, and match them to the learner's stage.
 
 ## Mastery and performance goal structures
 
@@ -944,9 +1007,8 @@ Three weeks later, more beginners stay to the end. Ms Lindqvist knows one club i
 ## How strong is the evidence?
 
 - **Established**: Specific, challenging goals usually lead to higher performance than vague "do your best" goals, given commitment, feedback and ability (Locke and Latham, 2002).
-- **Established**: Classroom practices shape whether learners experience a mastery or a performance goal structure, as Ames (1992) described.
-
-The caution about learning goals for people still acquiring a skill is reasoned design advice, not a tested finding, so treat it as a prompt to think rather than a rule.`,
+- **Established**: On a task that is complex for the learner, a specific, challenging learning goal can work better than a hard outcome target (Winters and Latham, 1996, reported in Locke and Latham, 2002).
+- **Established**: Classroom practices shape whether learners experience a mastery or a performance goal structure, as Ames (1992) described.`,
           keyTerms: [
             {
               term: "Goal specificity",
@@ -1465,7 +1527,7 @@ Hacker, Bol, Horgan and Rakow (2000) asked students on a real course to predict 
 
 ## Kruger and Dunning, and the popular version
 
-Kruger and Dunning (1999) found that the lowest performers overestimated how well they had done compared with others. This became the popular "Dunning–Kruger effect", often drawn as a curve claiming that beginners are supremely confident and experts are full of doubt. The popular version goes further than the data, and parts of the pattern may be statistical artefacts. The careful, classroom-level point is the one from Hacker and colleagues: lower performers tended to overestimate, so a learner's prediction alone is a poor guide.
+Kruger and Dunning (1999) found that the lowest performers overestimated how well they had done compared with others. The top performers tended to underestimate their standing. This became the popular "Dunning–Kruger effect", often drawn as a curve claiming that beginners are supremely confident and experts are full of doubt. The popular version goes further than the data, and parts of the pattern may be statistical artefacts. The careful, classroom-level point is the one from Hacker and colleagues: lower performers tended to overestimate, so a learner's prediction alone is a poor guide.
 
 ## Improving calibration
 
@@ -1609,14 +1671,14 @@ function calibrationLabel(bias) {
                 "Read through the notes a fourth time, slowly and carefully, until she feels completely sure she knows them",
                 "Trust her feeling of being ready over any practice test, and go to bed early tonight",
                 "Close her notes, answer practice questions from memory, and use the results to decide what to study",
-                "Accept that her overconfidence is a fixed trait that no amount of practice or feedback is going to change",
+                "Rewrite her notes as a shorter, colour-coded summary, then judge how ready she feels once it is finished",
               ],
               answer: 2,
               feedback: [
                 "Rereading builds more fluency, which is what is misleading her.",
                 "Her past predictions were inflated, so her feeling is not a reliable guide.",
                 "Correct: retrieval gives evidence about what she knows, replacing a fluency-based feeling.",
-                "Calibration can improve when learners compare predictions with evidence.",
+                "A summary may feel fluent too. It gives no test of what she can recall without the notes.",
               ],
               explain: "Rereading makes notes feel familiar, which learners misread as knowing them. Testing from memory shows what she can actually recall.",
             },
@@ -1650,7 +1712,7 @@ function calibrationLabel(bias) {
           title: "Meaningful choice and autonomy support",
           objectives: [
             "Explain what autonomy support is and how it differs from leaving learners alone",
-            "Distinguish meaningful choices from trivial ones",
+            "Judge which choices to offer, including small ones",
             "Design choices within a structure that keeps learners able to succeed",
           ],
           body: `"Give learners choice and they'll be motivated." It sounds like the obvious lesson from self-determination theory. Yet anyone who has handed a class a completely open project, "research anything you like", has seen some learners thrive and many stall. Choice can support autonomy. It can also overwhelm.
@@ -1664,21 +1726,23 @@ In self-determination theory (Ryan and Deci, 2000), autonomy means endorsing wha
 - **Acknowledging feelings:** "I know this section is repetitive" lands better than pretending it isn't.
 - **Using informational rather than controlling language:** "Here's what will help you improve" rather than "You must, or else."
 
-## Meaningful choice versus trivial choice
+## Which choices to offer
 
-Not all choices are equal. Choosing the colour of your poster rarely changes how you feel about the work. Choosing which case study to analyse, which problem to tackle first or how to show your understanding can, because the choice links the task to something you care about.
+You might expect only weighty choices to matter. The research is less tidy. A meta-analysis by Patall, Cooper and Robinson (2008) found that offering choice tended to raise intrinsic motivation. The effect was stronger for choices that did not change the learning itself, such as small decorative ones, and stronger for children than for adults. Choices that connect to goals, such as which case study to analyse or how to show your understanding, are still worth offering. Do not dismiss small ones.
 
-A useful test: does the choice let the learner make the task more relevant, more manageable or more their own? If not, it is decoration.
+A useful design question: does the choice let the learner make the task more relevant, more manageable or more their own? This is a way to pick choices, not proof that other choices do nothing.
 
 ## When choice and freedom backfire
 
-There are good reasons to expect too much choice, or freedom without structure, to backfire. This is reasoned design advice, not a tested finding:
+Can too many options put people off? Tests give mixed results. In experiments by Iyengar and Lepper (2000), people offered 6 options were more likely to buy a product or take up an optional essay than people offered 24 or 30, and the essays were better. But a meta-analysis by Scheibehenne, Greifeneder and Todd (2010) found an average effect close to zero, with large differences between studies.
+
+So a long menu will not always backfire. These reasons to be careful are design advice, not tested findings:
 
 - **Choosing has a cost.** Each decision takes time and effort. In expectancy–value terms, a long menu of options raises cost before any learning has happened.
 - **Novices lack the knowledge to choose well.** A beginner may not know which project is realistic, and a project that collapses threatens their sense of competence.
 - **No structure, no progress.** Without clear steps, learners may flounder, and floundering erodes self-efficacy.
 
-Research on guidance points the same way. Kirschner, Sweller and Clark (2006) argued that minimally guided instruction is less effective for novices. Hmelo-Silver, Duncan and Chinn (2007) replied that well-designed problem-based and inquiry learning is in fact heavily scaffolded. Alfieri and colleagues (2011) found that unassisted discovery tended to be less effective than explicit instruction, while guided discovery tended to be more effective. The common thread is structure: choice works best inside a frame that keeps learners able to succeed.
+Research on guidance, which is a related question rather than a study of choice, points the same way about structure. Kirschner, Sweller and Clark (2006) argued that minimally guided instruction is less effective for novices. Hmelo-Silver, Duncan and Chinn (2007) replied that well-designed problem-based and inquiry learning is in fact heavily scaffolded. Alfieri and colleagues (2011) found that unassisted discovery tended to be less effective than explicit instruction, while guided discovery tended to be more effective. The common thread is structure: choice works best inside a frame that keeps learners able to succeed.
 
 ## Worked example
 
@@ -1702,15 +1766,15 @@ Learners still choose their business and sector, so the work stays their own. Th
 
 - **"More choice always means more motivation."** Choosing has costs, and novices may lack the knowledge to choose well.
 - **"Structure is the opposite of autonomy."** Autonomy support often works best inside clear structure with a good rationale.
-- **"Any choice counts."** Trivial choices rarely change how learners feel about the work.
+- **"A small choice can never matter."** In Patall and colleagues' analysis, choices that did not change the learning still tended to raise intrinsic motivation.
 
 ## How strong is the evidence?
 
 - **Established**: Self-determination theory treats autonomy as a basic need, and autonomy means endorsement rather than the absence of structure (Ryan and Deci, 2000).
+- **Established**: Across many experiments, offering choice tended to raise intrinsic motivation, including small choices, and more so for children than adults (Patall, Cooper and Robinson, 2008).
 - **Established**: Unassisted discovery tended to be less effective than explicit instruction, while guided discovery tended to be more effective (Alfieri et al., 2011).
 - **Contested**: How much guidance novices need. Kirschner, Sweller and Clark (2006) argued that minimal guidance does not work for novices, and Hmelo-Silver, Duncan and Chinn (2007) replied that good inquiry learning is heavily scaffolded.
-
-The caution that too much choice can demotivate learners is reasoned design advice, not a tested finding, so treat it as a caution rather than a rule.`,
+- **Contested**: That offering more options demotivates people. Iyengar and Lepper (2000) found this in three experiments, but a later meta-analysis found an average effect close to zero (Scheibehenne et al., 2010). Treat it as a caution, not a rule.`,
           keyTerms: [
             {
               term: "Autonomy support",
@@ -1801,7 +1865,7 @@ The caution that too much choice can demotivate learners is reasoned design advi
           ],
           takeaways: [
             "Autonomy support means rationales, meaningful choices, acknowledged feelings and informational language.",
-            "Meaningful choices change relevance, manageability or ownership; trivial choices are decoration.",
+            "Choices that change relevance, manageability or ownership are worth offering, and research suggests small choices can raise motivation too.",
             "Choice works best inside a structure that keeps learners able to succeed, especially for novices.",
           ],
         },
@@ -1873,7 +1937,7 @@ The caution that too much choice can demotivate learners is reasoned design advi
               "Parts of the pattern may be statistical artefacts, but that is not the same as entirely false.",
               "The original finding was narrower, and the popular version is contested.",
               "Correct: Kruger and Dunning found the lowest performers overestimated relative performance, but popular claims go further, and parts may be artefacts.",
-              "This is part of the popular overreach, not the original finding.",
+              "The original study did find that top performers underestimated their relative standing, but it does not follow that experts are always underconfident or that only beginners' self-assessments are worth collecting.",
             ],
             explain: "Self-assessments are most useful when learners compare them with evidence, such as a practice test, which builds calibration.",
           },
@@ -1948,7 +2012,7 @@ Imagine Ms Novak, a further-education tutor, whose accounting group has three le
 
 **Amir:** confidence 1, usefulness 5, cost 2. He says, "I've always been bad with numbers." Diagnosis: **expectancy**. Support: a fresh start on a task he can complete with a worked example beside him, and a chat with a second-year learner who began with similar worries.
 
-**Beth:** confidence 4, usefulness 2, cost 2. She asks, "When will I ever use depreciation?" Diagnosis: **value**. Support: a utility-value writing task. Hulleman and Harackiewicz (2009) found that asking students to write about how course material relates to their own lives raised interest and grades, especially for students with low expectations of success. Beth's expectancy is already high, so she may gain less than others would, but the task is cheap and targets her problem. She writes a paragraph on how depreciation applies to the van her family's business uses.
+**Beth:** confidence 4, usefulness 2, cost 2. She asks, "When will I ever use depreciation?" Diagnosis: **value**. Support: a utility-value writing task. Hulleman and Harackiewicz (2009) found that asking students to write about how course material relates to their own lives raised interest and grades for students with low expectations of success. The study did not show the same benefit for students who already expected to do well. Beth's expectancy is high, so treat this as a cheap trial that targets her problem and needs checking, not a proven fix. She writes a paragraph on how depreciation applies to the van her family's business uses.
 
 **Carla:** confidence 4, usefulness 5, cost 5. She works two jobs and studies late at night. Diagnosis: **cost**. Support: Ms Novak marks which tasks are essential each week and which are optional, and moves one deadline from Monday to Thursday.
 
@@ -1969,7 +2033,7 @@ A week later, Ms Novak checks the same signs: attendance, tasks started and fini
 ## How strong is the evidence?
 
 - **Established**: Mastery experiences are usually the strongest source of self-efficacy (Bandura, 1977), which supports designing early, genuine success.
-- **Established**: Utility-value writing raised interest and grades in high school science, especially for students with low expectations of success (Hulleman and Harackiewicz, 2009).
+- **Established**: Utility-value writing raised interest and grades in high school science for students with low expectations of success; the study did not show the same benefit for students who already expected to do well (Hulleman and Harackiewicz, 2009).
 
 The survey items in this lesson draw on established frameworks but are not a validated instrument. Treating each diagnosis as a hypothesis to test is reasoned advice, not a tested finding.`,
           keyTerms: [
@@ -2137,7 +2201,7 @@ Imagine Nadia, a learning designer, reviewing a client's draft "motivation strat
 ## How strong is the evidence?
 
 - **Established**: Mastery experiences are usually the strongest source of self-efficacy (Bandura, 1977), which counts against "motivation must come first".
-- **Established**: Positive verbal feedback tended to enhance intrinsic motivation, and expected, tangible, task-contingent rewards tended to undermine it (Deci, Koestner and Ryan, 1999).
+- **Established**: Positive verbal feedback tended to enhance intrinsic motivation, and expected, tangible, task-contingent rewards tended to undermine it. Praise tended to help children less than college students, and tangible rewards tended to harm children more (Deci, Koestner and Ryan, 1999).
 - **Contested**: How much praise wording matters in everyday classrooms, based on Mueller and Dweck (1998) and a replication that found little or no effect (Li & Bates, 2019).
 - **Unsupported**: That digital natives learn in a fundamentally different way, and that gamification reliably fixes engagement.`,
           keyTerms: [
@@ -2186,14 +2250,14 @@ Imagine Nadia, a learning designer, reviewing a client's draft "motivation strat
               options: [
                 "The badges prove the learners are intrinsically motivated, so learning will follow in time",
                 "The learners are digital natives, so they learn in ways that tests don't measure",
-                "Gamification always works, so the tests must be measuring the wrong things",
+                "The badges are building a habit, so test scores will catch up once the streaks have run for longer",
                 "The system rewards opening the app rather than learning, so it gets streaks instead of progress",
               ],
               answer: 3,
               feedback: [
                 "Badges show the reward is being collected, not why learners act.",
                 "The digital natives claim is unsupported and doesn't explain flat scores.",
-                "There is no good evidence that gamification always works.",
+                "A habit of opening the app is not practice of the material, so waiting is unlikely to be enough.",
                 "Correct: this is Kerr's (1975) point, rewarding A (opening the app) while hoping for B (learning).",
               ],
               explain: "Check what a game element actually rewards. Rewarding demonstrated recall, not app openings, would align the system with learning.",
@@ -2238,9 +2302,9 @@ The big idea of the course is that "motivation" is not one quantity. It is a set
 
 **Module 1** gave you three lenses. Expectancy–value theory (Wigfield and Eccles, 2000) asks: can I do it, is it worth it, and what will it cost me? Self-determination theory (Ryan and Deci, 2000) asks whether a setting supports autonomy, competence and relatedness, and shows that extrinsic motivation ranges from controlled to self-endorsed. Self-efficacy (Bandura, 1977) is a task-specific belief in your own capability, built most strongly through mastery experiences.
 
-**Module 2** tested popular levers against those lenses. Expected, tangible rewards for doing a task tended to undermine free-choice interest, while positive verbal feedback tended to help, so the "rewards always backfire" claim is unsupported, while the size of the undermining effect is contested. Reward systems often reward the wrong thing (Kerr, 1975). Specific, challenging goals usually beat "do your best", given commitment, feedback and ability, and classroom practices create mastery or performance goal structures. Growth mindset intervention effects are small at best, and whether they are reliably above zero, and for whom, is contested.
+**Module 2** tested popular levers against those lenses. Expected, tangible rewards for doing a task tended to undermine free-choice interest, while positive verbal feedback tended to help. So the "rewards always backfire" claim is unsupported, although how large the undermining effect is remains contested. Reward systems often reward the wrong thing (Kerr, 1975). Specific, challenging goals usually beat "do your best", given commitment, feedback and ability, and classroom practices create mastery or performance goal structures. Growth mindset intervention effects are small at best, and whether they are reliably above zero, and for whom, is contested.
 
-**Module 3** moved from motivation to agency. The self-regulated learning cycle (forethought, performance, self-reflection) can be taught. Learners' judgements of their own knowledge are often off, especially for lower performers, and calibration improves when predictions are compared with evidence. Choice supports autonomy when it is meaningful and sits inside a structure that keeps learners able to succeed.
+**Module 3** moved from motivation to agency. The self-regulated learning cycle (forethought, performance, self-reflection) can be taught. Learners' judgements of their own knowledge are often off, especially for lower performers, and calibration improves when predictions are compared with evidence. Choice tends to support intrinsic motivation, and it works best inside a structure that keeps learners able to succeed.
 
 **Module 4** turned all of this into practice: diagnose before you act, remember that success can build motivation, and label claims honestly.
 
@@ -2278,6 +2342,8 @@ Use retrieval, not rereading. Answer each prompt from memory first, then check t
 | 3 | In about a week | Answer all prompts again without checking first |
 | 4 | In 2–3 weeks | Explain the diagnostic routine aloud from memory |
 | 5 | In about a month | Diagnose a new learner case using the table |
+
+**Check your calculation.** Read this only after you have answered the calibration prompt in the Module 3 list above. The differences are 2, 0 and 3, so the bias is about 1.7 points, which is overconfident.
 
 ## Recommended next courses
 
@@ -2322,14 +2388,14 @@ In related tracks, browse [Education & Learning Design](#/courses?school=educati
               options: [
                 "Add the leaderboard and use it to show everyone who is taking the training seriously",
                 "Add the prize for the fastest finisher and expect it to get every member of staff through the training sooner and more keenly",
-                "Treat motivation as a fixed trait that no change to the training design can affect",
+                "Shorten the training and add more interesting videos, on the assumption that boredom is the problem",
                 "Find out whether the problem is expectancy, value, cost, competence, autonomy or belonging before choosing a support",
               ],
               answer: 3,
               feedback: [
                 "Public comparison signals a performance goal structure and may discourage those near the bottom.",
                 "Expected, tangible rewards can undermine interest and may reward the wrong behaviour, such as rushing.",
-                "Motivation is not fixed. The course has shown many supports that can help once you know the problem.",
+                "This picks a fix before finding out what is wrong. Boredom is only one of several possible problems.",
                 "Correct: diagnose first. A prize for speed may reward rushing, and a leaderboard signals a performance goal structure.",
               ],
               explain: "\"Hates the training\" could mean low value, high cost or low competence. Each needs a different support, and a prize for speed rewards rushing rather than learning.",
@@ -2401,19 +2467,19 @@ In related tracks, browse [Education & Learning Design](#/courses?school=educati
             type: "single",
             prompt: "What did Hulleman and Harackiewicz (2009) find about utility-value writing in high school science?",
             options: [
-              "Writing about the material's relevance to one's own life raised interest and grades, especially for students with low expectations",
+              "Writing about the material's relevance to one's own life raised interest and grades for students with low expectations",
               "It helped only students who already had high expectations of success, and did nothing for those with low ones",
               "It had no measurable effect on students' interest in science or on their grades in the course",
               "It raised students' interest in science but lowered their grades on the course content",
             ],
             answer: 0,
             feedback: [
-              "Correct: interest and grades rose, especially for students with low expectations of success.",
-              "The benefit was especially for students with low expectations, not high ones.",
+              "Correct: interest and grades rose for students with low expectations of success.",
+              "The reported benefit was for students with low expectations, not high ones.",
               "The study did find effects on interest and grades.",
-              "Grades did not fall: both interest and grades rose, especially for students with low expectations.",
+              "Grades did not fall: both interest and grades rose for students with low expectations.",
             ],
-            explain: "Utility-value writing is a cheap, evidence-based support for value problems, and it seems to help most where expectancy is low.",
+            explain: "Utility-value writing is a cheap support for value problems. The 2009 study showed gains for students with low expectations, not the same benefit for students who already expected to do well.",
           },
           {
             type: "order",
@@ -2451,7 +2517,7 @@ In related tracks, browse [Education & Learning Design](#/courses?school=educati
             type: "fill",
             prompt: "Asking learners to write about how course material relates to their own lives is called a ____-value intervention.",
             accept: ["utility"],
-            explain: "Utility value is how useful a task is for the learner's own goals. Hulleman and Harackiewicz (2009) found that this kind of writing raised interest and grades.",
+            explain: "Utility value is how useful a task is for the learner's own goals. Hulleman and Harackiewicz (2009) found that this kind of writing raised interest and grades for students with low expectations of success.",
           },
         ],
       },
@@ -2466,7 +2532,9 @@ In related tracks, browse [Education & Learning Design](#/courses?school=educati
 
 You will gather evidence with short survey or interview items that you write yourself, diagnose the main motivation problem using expectancy–value theory and self-determination theory, design three to five supports, try at least one of them for a week, and reflect honestly on what happened.
 
-One evidence-based activity worth considering is **utility-value writing**: learners write a short paragraph on how the course material relates to their own lives. Hulleman and Harackiewicz (2009) found that this raised interest and grades in high school science, especially for students with low expectations of success. You can use it if your diagnosis points to a value problem, but you don't have to.
+One evidence-based activity worth considering is **utility-value writing**: learners write a short paragraph on how the course material relates to their own lives. Hulleman and Harackiewicz (2009) found that this raised interest and grades in high school science for students with low expectations of success. The study did not show the same benefit for students who already expected to do well. You can use it if your diagnosis points to a value problem, but you don't have to.
+
+You will label each support. **Established** means good research backs the claim and this course cites no serious evidence against it. If the label rests on one named study, it covers what that study found, not every setting. **Contested** means researchers disagree about it. **Unsupported** means the evidence does not back it. **Reasoned advice (not directly tested)** means it follows from a theory or from careful reasoning, but no study cited here tested it.
 
 :::warning Ethics and consent
 If you collect information from other people, tell them what it is for, make taking part voluntary, and do not record names or sensitive personal details. Keep responses anonymous and store them securely. If your learners are under 18 or you work in a school or company, follow your organisation's rules on surveys, and ask before you start.
@@ -2476,8 +2544,8 @@ A one-week trial cannot prove that a support works. Treat it as an honest first 
     requirements: [
       "An evidence instrument of 6 to 10 items that you wrote, covering expectancy, at least two components of task value including cost, and at least two of the three basic needs from self-determination theory, plus at least one open question",
       "Evidence from at least two sources (for example survey responses plus short conversations, attendance or task-completion records), gathered with consent and stored without names",
-      "A written diagnosis that names the main problem in expectancy–value and SDT terms, points to specific evidence for each claim, and states one alternative explanation",
-      "Three to five supports, each linked to a diagnosed problem and labelled Established, Contested or Unsupported according to the evidence behind it, with none relying on the myths from Module 4",
+      "A written diagnosis that names the main problem in expectancy–value terms, SDT terms or both, whichever the evidence supports, points to specific evidence for each claim, and states one alternative explanation",
+      "Three to five supports, each linked to a diagnosed problem and labelled Established, Contested, Unsupported or Reasoned advice (not directly tested) according to the evidence behind it, with none relying on the myths from Module 4",
       "A one-week trial of at least one support, with a simple daily or per-session log and a before-and-after comparison on the same indicators",
       "A reflection of 300 to 500 words on what happened, what the evidence does and does not show, and what you would change next",
     ],
@@ -2514,7 +2582,7 @@ A one-week trial cannot prove that a support works. Treat it as an honest first 
       {
         id: "diagnose",
         title: "Diagnose the main problem",
-        description: "Using the diagnostic table from Module 4, decide whether the main problem is expectancy, value, cost, competence, autonomy or belonging, and describe it in expectancy–value and SDT terms. Point to the evidence behind each claim, and write down one alternative explanation that your evidence cannot yet rule out. This takes about 25 minutes.",
+        description: "Using the diagnostic table from Module 4, decide whether the main problem is expectancy, value, cost, competence, autonomy or belonging, and describe it in expectancy–value terms, SDT terms or both, whichever the evidence supports. Point to the evidence behind each claim, and write down one alternative explanation that your evidence cannot yet rule out. This takes about 25 minutes.",
         checks: [
           "The diagnosis names a main problem and uses the course's terms accurately",
           "Each claim points to specific evidence",
@@ -2524,7 +2592,7 @@ A one-week trial cannot prove that a support works. Treat it as an honest first 
       {
         id: "design-supports",
         title: "Design three to five supports",
-        description: "Design three to five supports that target your diagnosis, such as reducing a cost, designing an early success, adding a rationale and a meaningful choice, changing a performance cue to a mastery cue, or a utility-value writing task. For each, note the problem it targets and label the evidence behind it as Established, Contested or Unsupported. Choose at least one to trial, and decide which indicators you will compare before and after. This takes about 30 minutes.",
+        description: "Design three to five supports that target your diagnosis, such as reducing a cost, designing an early success, adding a rationale and a meaningful choice, changing a performance cue to a mastery cue, or a utility-value writing task. For each, note the problem it targets and label the evidence behind it as Established, Contested, Unsupported or Reasoned advice (not directly tested). Choose at least one to trial, and decide which indicators you will compare before and after. This takes about 30 minutes.",
         checks: [
           "Each support is linked to a specific diagnosed problem",
           "Each support carries an evidence label with a one-line justification",
@@ -2579,9 +2647,17 @@ A one-week trial cannot prove that a support works. Treat it as an honest first 
         },
       },
       {
+        criterion: "Evidence gathering and ethics",
+        levels: {
+          excellent: "At least two sources, including a second kind of evidence that tests the first; consent is recorded, taking part was voluntary and no names or sensitive details are stored.",
+          proficient: "Two sources are gathered with consent and stored without names.",
+          developing: "Only one source is used, or consent or anonymity is missing.",
+        },
+      },
+      {
         criterion: "Diagnosis",
         levels: {
-          excellent: "Names a main problem precisely in expectancy–value and SDT terms, ties every claim to evidence and weighs a credible alternative explanation.",
+          excellent: "Names a main problem precisely in expectancy–value or SDT terms as the evidence supports, ties every claim to evidence and weighs a credible alternative explanation.",
           proficient: "Names a plausible main problem using course terms, with evidence for most claims.",
           developing: "Relies on labels such as \"unmotivated\" or on hunches without evidence.",
         },
@@ -2638,7 +2714,7 @@ A one-week trial cannot prove that a support works. Treat it as an honest first 
           "She mentions no time, effort or emotional cost.",
           "Nothing she says suggests she feels left out.",
         ],
-        explain: "Expectancy–value theory separates \"can I?\" from \"is it worth it?\". Hulleman and Harackiewicz (2009) found utility-value writing raised interest and grades, especially for students with low expectations, so its benefit for her may be smaller, but it targets the right problem.",
+        explain: "Expectancy–value theory separates \"can I?\" from \"is it worth it?\". Hulleman and Harackiewicz (2009) found utility-value writing raised interest and grades for students with low expectations. It did not show the same benefit for students like her, so treat it as a cheap trial that targets the right problem.",
       },
       {
         type: "multi",
@@ -2660,22 +2736,22 @@ A one-week trial cannot prove that a support works. Treat it as an honest first 
       },
       {
         type: "scenario",
-        scenario: "Imagine an employer that wants new staff to feel capable of using a complex booking system. The trainer can choose one approach for the first session.",
-        prompt: "Which approach is likely to build self-efficacy most?",
+        scenario: "Imagine new staff learning a complex booking system. On a 1 to 5 scale they rate confidence 2, usefulness 5 and cost 4. Their only practice is during busy shifts, and after one failed attempt several say the system is not for people like them.",
+        prompt: "Which first change best targets both weak points?",
         options: [
-          "Tell staff repeatedly that the system is easy and that they will soon get the hang of it all",
-          "Have each person make a simple real booking with help nearby, then a slightly harder one",
-          "Show a video of the system's designer completing bookings at speed, so staff see what is possible",
-          "Hand out a 40-page manual for staff to read from cover to cover before they first use the system",
+          "Move practice to a quiet slot and give staff the full manual to work through before they touch the system",
+          "Set a quiet slot where each person makes one simple real booking with help, then a slightly harder one",
+          "Book a quiet slot where an expert completes bookings at full speed, so that staff see it can be done",
+          "Keep practice on shift and have a colleague praise and reassure each person after every attempt",
         ],
         answer: 1,
         feedback: [
-          "Being told it's easy gives staff no mastery experience of their own.",
-          "Correct: genuine, graded success is a mastery experience, usually the strongest source.",
-          "Watching someone else use the system gives staff no mastery experience of their own.",
-          "Reading a manual gives no experience of success.",
+          "This lowers cost, but reading gives no experience of succeeding with the system.",
+          "Correct: the quiet slot lowers cost, and graded real success builds expectancy.",
+          "Watching an expert lowers cost a little but gives staff no success of their own.",
+          "Encouragement is usually a weaker source than success, and the busy shift still raises cost.",
         ],
-        explain: "Bandura (1977) identified mastery experiences as usually the strongest source of self-efficacy.",
+        explain: "Confidence is low and cost is high, while usefulness is fine. Mastery experiences are usually the strongest source of self-efficacy (Bandura, 1977), and protected time reduces cost.",
       },
       {
         type: "scenario",
@@ -2689,7 +2765,7 @@ A one-week trial cannot prove that a support works. Treat it as an honest first 
         ],
         answer: 1,
         feedback: [
-          "Children who already love reading have their own reasons to read; a promised reward is not needed.",
+          "Version B promises no reward, so the overjustification risk does not apply to it. Informational conversation tended, if anything, to support interest.",
           "Correct: expected, tangible, task-contingent rewards were the kind linked to undermining, though the effect's size is debated.",
           "Expected, tangible rewards carry exactly this risk for children who already enjoy an activity.",
           "Positive, informational conversation is closer to verbal feedback, which tended to enhance intrinsic motivation.",
@@ -2697,22 +2773,23 @@ A one-week trial cannot prove that a support works. Treat it as an honest first 
         explain: "The overjustification effect is linked to expected rewards, and children who already love reading have intrinsic interest that could be undermined. Version A may also reward short books (Kerr, 1975).",
       },
       {
-        type: "single",
-        prompt: "A manager tells a trainee: \"Just do your best on the sales reports this month.\" Which change best applies Locke and Latham (2002)?",
+        type: "scenario",
+        scenario: "Imagine a new analyst who has never written a sales report. Her manager sets a target of three error-free reports a day. She accepts it and works hard, but keeps trying random layouts and her reports stay poor.",
+        prompt: "Which change best applies Locke and Latham (2002)?",
         options: [
-          "Announce a prize for the top performer on the sales reports this month",
-          "Agree a specific, challenging target the trainee accepts, within their ability, with weekly feedback",
-          "Keep the goal vague and let the trainee settle in at their own pace this month",
-          "Set a target double what the best person in the team achieves, to stretch the trainee as far as possible",
+          "Raise the target to four reports a day, so that the greater challenge draws more effort from her",
+          "Set a goal to learn and test two ways of structuring a report, with feedback, before output targets",
+          "Replace the target with \"do your best\", since specific goals do not suit people who are new to a task",
+          "Keep the output target and offer a prize for meeting it, so that she becomes more committed to it",
         ],
         answer: 1,
         feedback: [
-          "A competitive prize adds a performance cue but no specific goal or feedback.",
-          "Correct: specific, challenging goals with commitment, feedback and ability usually beat \"do your best\".",
-          "Vague goals are what the research suggests work less well.",
-          "A target far beyond ability tends to frustrate.",
+          "She already works hard. More output pressure does not teach her how to do the task.",
+          "Correct: the task is complex for her, so a specific, challenging learning goal fits better than an outcome target.",
+          "The goal can stay specific. It should be about learning the method, not vague.",
+          "She has already accepted the target. The missing piece is knowing how to do the task.",
         ],
-        explain: "Locke and Latham found specific, challenging goals usually lead to higher performance than \"do your best\", given commitment, feedback and ability.",
+        explain: "Task complexity is a moderator of goal effects. Winters and Latham (1996), reported by Locke and Latham, found learning goals helped where outcome goals did not.",
       },
       {
         type: "scenario",
@@ -2735,22 +2812,22 @@ A one-week trial cannot prove that a support works. Treat it as an honest first 
       },
       {
         type: "scenario",
-        scenario: "Imagine Mo, who plans revision carefully and reflects after each test, but during study sessions he rereads his notes until they feel familiar and then stops.",
+        scenario: "Imagine Mo, who quizzes himself from memory as he works and, after each test, writes down what went wrong and why. Each evening, though, he opens whichever book is on top of the pile and stops when he feels tired, so the topics he wrote down rarely get studied.",
         prompt: "What is the most useful advice for Mo?",
         options: [
-          "Test himself from memory during sessions, and use the gaps to decide what to study",
-          "Stop reflecting after his tests and spend that time rereading all of his notes instead",
-          "Plan each session in more detail, with a fixed time for every topic he needs to cover",
-          "Keep rereading until his notes feel familiar enough to count as proof that he has learnt them",
+          "Use his notes to choose a topic and a goal before each session starts",
+          "Quiz himself more often in each session, so that he finds more gaps as he works",
+          "Write a longer analysis after each test, covering every mark that he lost",
+          "Study for longer each evening, so that he gets through more of the pile",
         ],
         answer: 0,
         feedback: [
-          "Correct: his performance-phase monitoring relies on fluency, which learners often misread as learning.",
-          "His reflection is a strength of his self-regulation.",
-          "His planning is already careful.",
-          "Familiarity is the fluency that misleads his monitoring.",
+          "Correct: he skips forethought, so what he learns from each test never shapes his next session.",
+          "He already monitors his learning well during sessions.",
+          "His reflection is already careful. The gap is that it doesn't lead to a plan.",
+          "More time without a plan still leaves the topics he needs to chance.",
         ],
-        explain: "In Zimmerman's (2002) cycle, monitoring happens during performance. Bjork, Dunlosky and Kornell (2013) describe how fluency is misread as learning, so self-testing gives better evidence.",
+        explain: "In Zimmerman's (2002) cycle, forethought means analysing the task, setting goals and planning strategies. Conclusions from self-reflection should feed the next forethought phase, and Mo's stop before they reach it.",
       },
       {
         type: "fill",
@@ -2760,22 +2837,22 @@ A one-week trial cannot prove that a support works. Treat it as an honest first 
       },
       {
         type: "scenario",
-        scenario: "Imagine an evening class of adult beginners who are told: \"For your final project, do absolutely anything you like, in any format. See you in six weeks.\" Many stall.",
-        prompt: "Which redesign best combines autonomy support with structure?",
+        scenario: "Imagine an evening class of adult beginners told to do any final project they like, in any format. Many stall. Their tutor has read that even small choices can raise intrinsic motivation.",
+        prompt: "Which redesign best uses that finding while protecting competence?",
         options: [
-          "The same open brief, with a penalty for anyone who submits after the six-week deadline",
-          "A short menu of project options or a pitched idea, a clear rationale, and two checkpoints with feedback",
-          "A longer list of fifty possible project ideas in different formats, so every learner can find one that suits them",
-          "One compulsory project for everyone, with no choice and nothing for anyone to decide",
+          "Keep the open brief and add small choices too, such as the cover, font, file type and submission day",
+          "Set a shared frame with checkpoints, then offer two or three options inside it, including small ones",
+          "Drop all small choices as decoration and set one compulsory project with clear checkpoints",
+          "Offer a list of fifty project ideas in many formats, so that each learner can find one that fits",
         ],
         answer: 1,
         feedback: [
-          "A penalty adds control without giving novices a way to succeed.",
-          "Correct: meaningful, limited choice inside a clear frame keeps learners able to succeed.",
-          "More options raise the cost of choosing for beginners.",
-          "This removes autonomy rather than structuring it.",
+          "Small choices do not give beginners the structure they are missing.",
+          "Correct: a few choices keep ownership, and the frame and checkpoints keep beginners able to succeed.",
+          "Research on choice does not support treating small choices as worthless, and this removes autonomy.",
+          "A very long menu raises the cost of choosing, especially for beginners.",
         ],
-        explain: "Autonomy means endorsement, not the absence of structure. A short menu inside a clear frame keeps beginners able to succeed while the work stays their own.",
+        explain: "Patall and colleagues (2008) found choice tended to raise intrinsic motivation, including small choices. That does not remove the need for structure for novices.",
       },
       {
         type: "scenario",
@@ -2815,22 +2892,23 @@ A one-week trial cannot prove that a support works. Treat it as an honest first 
         explain: "Separate what a study found from slogans built on it. The meta-analysis finding is established and the size of praise effects is contested; blanket claims about rewards, gamification, praise and digital natives are unsupported.",
       },
       {
-        type: "single",
-        prompt: "A tutor says, \"I'll wait until my struggling learners are motivated before I give them anything challenging.\" What does this course suggest?",
+        type: "scenario",
+        scenario: "Imagine a learner with these quiz results out of 20. Predicted: 8, 9 and 8. Actual: 14, 15 and 16. She rates confidence 1 and usefulness 5, and she turns down harder tasks.",
+        prompt: "What do the figures suggest, and what should you do?",
         options: [
-          "Offer a cash reward first, so these learners are keen before any challenging task is introduced",
-          "Give the hardest task first to test their commitment and show who is ready to be stretched",
-          "Waiting is right, so this tutor should hold back challenge until the learners feel motivated",
-          "Design an early, genuine success now: mastery experiences build self-efficacy, so success can build motivation",
+          "She is overconfident; have her reread her notes before each quiz and make fewer predictions",
+          "She is underconfident; show her predictions beside her scores, then offer a slightly harder task",
+          "Her main problem is value; ask her to write about how the quiz material relates to her own life",
+          "Her scores are high enough; tell her often that she is clever and leave her tasks as they are",
         ],
-        answer: 3,
+        answer: 1,
         feedback: [
-          "An expected, tangible reward has known risks and does not address low expectancy.",
-          "A task far beyond their ability is more likely to confirm low expectancy.",
-          "\"Motivation must come first\" is unsupported as a strict rule; early success can build motivation.",
-          "Correct: reasoning from Bandura (1977), success can feed motivation rather than only follow it.",
+          "Her predictions are well below her scores, which is the opposite of overconfidence.",
+          "Correct: her average bias is negative, and her own record of success is evidence that can build self-efficacy.",
+          "She rates usefulness 5, so value is not the weak point.",
+          "Trait praise is not the fix. She needs evidence about what she can do and a next step.",
         ],
-        explain: "Motivation and achievement can feed each other. A well-designed first success gives learners evidence that they can do the work.",
+        explain: "Predicted minus actual is -6, -6 and -8, an average of about -6.7. Calibration feedback plus a new mastery experience targets low expectancy.",
       },
     ],
   },

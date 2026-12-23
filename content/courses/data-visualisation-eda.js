@@ -12,7 +12,7 @@ This course follows one analysis from start to finish. You frame a question, loa
 
 The second half is about charts and communication: choosing a chart for the question, encodings and baselines, colour and accessibility, spotting misleading charts, matplotlib's figure model, small multiples, protecting people in published aggregates, and writing an EDA report with its limitations stated plainly.
 
-Examples use scikit-learn's bundled wine and diabetes datasets, Anscombe's published quartet and small generated datasets, so nothing needs downloading and nothing needs more than a laptop. Code blocks are marked as either demonstrated (run, with their real output shown) or illustrative. Exercises run in your browser using only Python's standard library, plus a few inline SVG chart exercises.`,
+Examples use scikit-learn's bundled wine and diabetes datasets, Anscombe's published quartet and small generated datasets, so there is no data to download and nothing needs more than a laptop. Code blocks are marked as either demonstrated (run, with their real output shown) or illustrative. Exercises run in your browser using only Python's standard library, plus a few inline SVG chart exercises. Short "Try it locally" tasks let you practise pandas and matplotlib on your own machine before the capstone, which needs both.`,
   school: "cs",
   track: "Data Science",
   level: "intermediate",
@@ -42,7 +42,7 @@ Examples use scikit-learn's bundled wine and diabetes datasets, Anscombe's publi
     knowledge: [
       "Comfortable writing Python functions, loops, lists and dictionaries",
       "Basic arithmetic with averages and percentages",
-      "Optional: a local Python 3 install with pandas and matplotlib, to run the demonstrated examples yourself",
+      "For the capstone: a local Python 3 install with pandas, NumPy, matplotlib and scikit-learn (optional before that, to run the demonstrated examples and the \"Try it locally\" tasks)",
     ],
   },
   resources: [
@@ -114,7 +114,7 @@ A course team asks: "Are evening learners less successful?" Here is that request
 1. **Question (exploratory):** Among learners active this term, does the share of started lessons that are completed differ between sessions that begin before 12:00 and sessions that begin after 18:00?
 2. **Unit:** a study session. Each learner's sessions will also be summarised so that a few very active learners cannot dominate.
 3. **Measure:** completion rate = completed lessons / started lessons, per group.
-4. **Comparison:** morning sessions against evening sessions, with an uncertainty interval rather than a bare difference.
+4. **Comparison:** morning sessions against evening sessions, with an uncertainty interval rather than a bare difference. Because one learner logs many sessions, the interval must treat learners, not sessions, as the independent unit (Module 3 shows why).
 5. **Out of scope:** whether studying in the evening *causes* lower completion. A difference here is a lead for an experiment, not a finding about cause.
 6. **What would change my mind:** if the difference disappears once we compare within each course, it is probably a course-mix effect, not a time-of-day effect.
 
@@ -156,14 +156,14 @@ Every later step in this course depends on the plan. Cleaning decisions depend o
                 "Report it as an association and propose an experiment",
                 "State that dark mode improves completion by 12 per cent",
                 "Conclude that dark mode has no real effect on completion at all",
-                "Say dark mode helps most learners",
+                "Say dark mode probably improves completion for most",
               ],
               answer: 0,
               feedback: [
                 "Correct. EDA can report the association and propose an experiment; the people who choose dark mode may differ in other ways.",
                 "This is the causal claim the data cannot support: learners chose dark mode themselves, so other differences could explain the gap.",
                 "Nothing in an observational comparison shows the effect is zero either; the honest statement is about association.",
-                "Softening the claim to \"most learners\" still asserts cause, which an observational comparison cannot establish.",
+                "Adding \"probably\" and \"most\" softens the claim but still asserts cause, which an observational comparison cannot establish.",
               ],
               explain: "Observational EDA supports statements about association. Claims about what an intervention would do need an experiment or a design built for causal inference.",
             },
@@ -174,14 +174,14 @@ Every later step in this course depends on the plan. Cleaning decisions depend o
                 "Take the mean of session length across all of the rows",
                 "Summarise per learner, then across learners",
                 "Delete every learner who logged more than 20 sessions",
-                "Report the single longest session of every learner",
+                "Take the median of session length across all rows",
               ],
               answer: 1,
               feedback: [
                 "Averaging rows weights each learner by how many sessions they logged, so the very active learners dominate the answer.",
                 "Correct. Changing the unit of analysis to the learner gives each person equal weight in a question about the typical learner.",
                 "Deleting real, active learners throws away valid data and changes the population you describe.",
-                "Each learner's maximum describes their extreme session, not their typical one.",
+                "The median resists very long sessions, but every row still counts once, so the most active learners dominate the answer.",
               ],
               explain: "The question is about learners, so the learner should be the unit. Aggregate sessions to one value per learner, then summarise those values.",
             },
@@ -251,7 +251,7 @@ Use these instead:
 
 ## Text columns in pandas 3
 
-From pandas 3, text columns read from a file use a dedicated string type, shown as \`str\` in \`dtypes\`, rather than the general \`object\` type older tutorials show. Numeric code such as \`.mean()\` will fail on a text column, which is useful: it tells you a column you expected to be numeric was not parsed as numbers. Check \`dtypes\` before computing anything.
+From pandas 3, text columns read from a file use a dedicated string type, shown as \`str\` in \`dtypes\`, rather than the general \`object\` type older tutorials show. Some numeric code, such as \`.mean()\`, fails on a text column, which is a useful warning that the column was not parsed as numbers. Do not rely on it: \`.sum()\` joins the strings and \`.max()\` compares them alphabetically, both without an error. Check \`dtypes\` before computing anything.
 
 ## What to write down
 
@@ -259,6 +259,10 @@ Inspection results belong in your analysis notes, not just on your screen. A sho
 
 :::note Without pandas
 The exercises in this course run in your browser with only Python's standard library. The same inspection routine works there with the \`csv\` module: count rows, collect column names and count empty cells. The questions are the same, whatever tool you use.
+:::
+
+:::example Try it locally
+The capstone uses pandas on your own machine, so it is worth practising now. Install pandas, NumPy, matplotlib and scikit-learn, and run the example above. Then print how many different cultivars appear in \`df.head(59)\` and in \`df.sample(59, random_state=0)\`. You should get 1 for the first rows and 3 for the random sample.
 :::`,
           keyTerms: [
             { term: "DataFrame", definition: "pandas' two-dimensional table with labelled rows and columns." },
@@ -355,16 +359,16 @@ print(profile(SESSIONS))
               prompt: "In pandas 3, `df.dtypes` shows `str` for a column called `price` that you expected to hold numbers. What does this most likely tell you?",
               options: [
                 "Prices are stored as text, probably from some cells that are not valid numbers",
-                "pandas 3 always stores numbers as str until you call describe()",
+                "Prices are numbers, but some empty cells turned the column to text",
                 "The column is fine; str is pandas 3's name for float64",
-                "The CSV file is corrupt and must be downloaded again",
+                "Prices are a mix of whole numbers and decimal numbers",
               ],
               answer: 0,
               feedback: [
                 "Correct. A stray value such as \"unknown\" or \"12,50\" makes pandas read the whole column as text; find those cells before computing.",
-                "Numeric columns are parsed as numbers when every value parses; describe() does not change types.",
+                "Empty cells alone don't do this: a numeric column with gaps is read as float64, with NaN in the gaps.",
                 "str is the string dtype; numeric columns show float64 or int64.",
-                "One unparseable value does not make the file corrupt; it is a cleaning task.",
+                "A mix of whole numbers and decimals is read as float64. A text dtype means at least one cell could not be read as a number.",
               ],
               explain: "A text dtype on an expected numeric column is a sign of unparseable values. Locate them with pd.to_numeric(..., errors=\"coerce\") and inspect the rows that become missing.",
             },
@@ -421,13 +425,14 @@ Another misconception is that "public" means "fine to use for anything". Forum p
 
 **Data minimisation** means collecting and keeping only what the question needs. It is also good analysis practice: fewer columns, fewer mistakes, less to protect.
 
-Take the plan from the first lesson, comparing morning and evening completion rates. You need a session start time, lessons started and completed, and a course identifier. You do not need names, email addresses or precise locations. A full date of birth is not needed either; if age might matter, an age band will do. If those fields arrive in an export anyway, drop or coarsen them at the very first step of your script, before any analysis, and say so in your notes.
+Take the plan from the first lesson, comparing morning and evening completion rates. You need a session start time, lessons started and completed, a course identifier and a pseudonymous learner ID, so that sessions can be summarised per learner. You do not need names, email addresses or precise locations. A full date of birth is not needed either; if age might matter, an age band will do. If those fields arrive in an export anyway, drop or coarsen them at the very first step of your script, before any analysis, and say so in your notes.
 
 | Field in the export | Needed for the question? | Action |
 |---|---|---|
 | Session start time | Yes | Keep |
 | Lessons started / completed | Yes | Keep |
 | Course ID | Yes (to check course mix) | Keep |
+| Pseudonymous learner ID | Yes (to group sessions by learner) | Keep |
 | Email address | No | Drop |
 | Date of birth | Not as is | Coarsen to an age band, or drop |
 | GPS coordinates | No | Drop |
@@ -463,16 +468,16 @@ If you cannot answer the provenance questions, say so in your report. "Origin of
               type: "single",
               prompt: "A team surveys current subscribers to learn why customers cancel. They receive 20,000 replies. What is the main limitation?",
               options: [
-                "20,000 replies is too few for any conclusion",
+                "Happier subscribers may be likelier to reply",
                 "The people who cancelled are not in the survey",
-                "Survey data cannot be analysed with pandas",
+                "Some subscribers may have sent more than one reply",
                 "The replies need to be weighted by subscription length",
               ],
               answer: 1,
               feedback: [
-                "20,000 is plenty for precise estimates; the problem is who those replies come from, not how many there are.",
+                "That could tilt the replies, but the larger gap is that nobody who cancelled was asked at all, even if every subscriber replied.",
                 "Correct. This is selection bias: the population of interest (people who cancelled) is excluded by how the data was collected.",
-                "The tool is irrelevant; the collection method is what limits the conclusions.",
+                "Repeat replies are worth checking, but removing them still leaves a survey of current subscribers only.",
                 "Weighting can adjust for known imbalances among respondents, but it cannot recover people who were never asked.",
               ],
               explain: "More rows do not fix selection bias. Collection decides which population the data can describe.",
@@ -484,16 +489,16 @@ If you cannot answer the provenance questions, say so in your report. "Origin of
                 "Who collected the data and by what method",
                 "The period the data covers",
                 "What the people in it were told about its use",
-                "The colour scheme you plan for charts",
+                "The cleaning rules you plan to add next",
                 "Filters or merges applied before you received it",
-                "Your favourite summary statistic",
+                "The summary statistics you intend to report",
               ],
               answers: [0, 1, 2, 4],
               feedback: [
                 "Correct: the collector and method decide what biases to expect.",
                 "Correct: the coverage period limits which times your conclusions describe.",
                 "Correct: consent and stated purpose decide which uses are fair.",
-                "Chart styling is a design choice, not part of where the data came from.",
+                "Your planned cleaning belongs in the script and its log. Provenance covers what happened before the data reached you.",
                 "Correct: earlier processing can silently remove rows or change values.",
                 "Your choice of statistic is part of the analysis, not the data's history.",
               ],
@@ -625,17 +630,17 @@ print(sample_ids(IDS, 3, seed=42))
               scenario: "Two analysts run the same seeded script on the same export and get different bootstrap intervals. The script loads rows with a database query that has no ORDER BY, then resamples them with a fixed seed.",
               prompt: "What is the most likely cause?",
               options: [
-                "The seed value is too small a number to give reliable results",
+                "The script draws too few resamples for a steady result",
                 "The rows arrived in a different order each time",
                 "Bootstrap intervals can never be reproduced exactly",
-                "One analyst has a faster computer",
+                "One analyst ran the script twice in the same session",
               ],
               answer: 1,
               feedback: [
-                "Any integer works as a seed; its size has nothing to do with reproducibility.",
+                "Few resamples make an interval rougher, but the same seed and the same row order would still give both analysts the same one.",
                 "Correct. A seed fixes the random positions, not the rows at those positions; sort on a stable key first.",
                 "Seeded resampling over identically ordered input gives identical intervals every time.",
-                "Speed does not change which random numbers a seeded generator produces.",
+                "The script sets its fixed seed on every run, so a second run starts the same random sequence again.",
               ],
               explain: "Seeds fix the random sequence. Without a stable input order, that sequence is applied to different rows. Sort the input on a key before sampling.",
             },
@@ -711,7 +716,7 @@ print(sample_ids(IDS, 3, seed=42))
           },
           {
             type: "debug",
-            prompt: "This script should draw the same reproducible sample of learners on every run. Click the line that breaks reproducibility.",
+            prompt: "This script should draw the same reproducible sample of learners on every run. The loaded IDs contain repeats, so building a set is correct and must stay as it is. Click the line that has to change to make the sample reproducible.",
             language: "python",
             code: `import random
 
@@ -721,11 +726,11 @@ chosen = rng.sample(list(learners), 50)
 print(sorted(chosen)[:5])`,
             answerLine: 5,
             fix: "chosen = rng.sample(sorted(learners), 50)",
-            explain: "Iterating over a set of strings does not give a stable order across runs, so the seeded sample picks different learners. Sort before sampling.",
+            explain: "The set removes repeats but has no stable order across runs, so list(learners) hands the seeded sampler a different order each time. Sorting the set at the point of sampling fixes it.",
           },
           {
             type: "multi",
-            prompt: "An export for a morning-versus-evening completion analysis contains these fields. Which should the script drop or coarsen before analysis? Select all that apply.",
+            prompt: "An export for a morning-versus-evening completion analysis contains these fields. Which ones identify people and are not needed for this comparison, so the script should drop or coarsen them first? Select all that apply.",
             options: [
               "Home postcode",
               "Session start time",
@@ -750,15 +755,15 @@ print(sorted(chosen)[:5])`,
             prompt: "You run `df.describe()` on a table and the column `rating` does not appear in the output. Which explanation is most likely?",
             options: [
               "The rating column was parsed as text, not numbers",
-              "describe() only shows the first ten columns",
-              "The column has no missing values",
+              "describe() skips columns with missing values",
+              "Every rating has the same value",
               "describe() leaves out every column that stores integers",
             ],
             answer: 0,
             feedback: [
               "Correct. By default describe() summarises numeric columns; a text dtype suggests unparseable values such as \"unknown\".",
-              "describe() includes every numeric column; long outputs may be truncated on screen, but not by a ten-column rule.",
-              "Complete columns are summarised like any other; missing values do not decide inclusion.",
+              "Missing values lower the count that describe() reports, but a numeric column still appears.",
+              "A numeric column with one repeated value is still summarised, with a standard deviation of zero.",
               "Integer columns are numeric and appear in describe() output.",
             ],
             explain: "describe() summarises numeric columns unless you pass include=\"all\". A missing expected column usually means it was parsed as text.",
@@ -786,7 +791,7 @@ print(sorted(chosen)[:5])`,
 Statisticians describe three missingness mechanisms. The names are awkward, but the ideas are simple.
 
 - **MCAR (missing completely at random):** whether a value is missing has nothing to do with any data. A sync bug that loses a random 30% of records is MCAR. Dropping incomplete rows loses precision but does not bias averages.
-- **MAR (missing at random):** missingness depends on *other observed* columns. If the mobile app fails to record session length far more often than the laptop app, the missingness depends on device, which you can see. Averages over the remaining rows are biased, but you can correct for it using the observed column.
+- **MAR (missing at random):** missingness depends on *other observed* columns. If the mobile app fails to record session length far more often than the laptop app, the missingness depends on device, which you can see. If that column is also related to the value, as when mobile sessions are shorter, averages over the remaining rows are biased, but you can correct for it using the observed column.
 - **MNAR (missing not at random):** missingness depends on the *missing value itself*. If long sessions are more likely to crash before they are saved, the longest sessions are the ones that vanish. No column in the data tells you how much is lost, so no mechanical fix is reliable.
 
 ## A simulation
@@ -939,14 +944,14 @@ print(missing_share_by(SESSIONS, "device", "minutes"))
               type: "single",
               prompt: "You fill 400 missing session lengths with the column median and then compute a 95% interval for the mean. What problem does the filling introduce?",
               options: [
-                "The mean of the column becomes undefined",
+                "The mean is pulled up by long sessions",
                 "The interval comes out too narrow",
                 "The column's median shifts towards its mean",
                 "The interval comes out too wide, with extra noise",
               ],
               answer: 1,
               feedback: [
-                "The mean is still computable; the problem is what the added values do to the spread.",
+                "Long sessions affect the mean with or without the filling. The added central values, if anything, give them less weight.",
                 "Correct. Hundreds of identical central values shrink the standard deviation and make the result look more certain than it is.",
                 "Filling with the median leaves the median where it was; it does not convert it into the mean.",
                 "Median filling adds identical values at the centre, which reduces spread rather than adding noise.",
@@ -1025,7 +1030,11 @@ After mapping, check for labels you did not expect. A rule that sends every unkn
 
 ## Categories and privacy
 
-Free-text categories sometimes contain personal data: a "notes" field with a phone number, or a "device name" such as "Priya's laptop". When normalising labels, you may find these. Remove them, keep a count of how many you removed, and tell whoever owns the data collection, because the form is collecting something it should not.`,
+Free-text categories sometimes contain personal data: a "notes" field with a phone number, or a "device name" such as "Priya's laptop". When normalising labels, you may find these. Remove them, keep a count of how many you removed, and tell whoever owns the data collection, because the form is collecting something it should not.
+
+:::example Try it locally
+Extend the example with pandas. Fill in the two durations that \`to_numeric\` could not parse but that have a unit, so the column holds 45, 90, 30, a missing value, 20 and 12 minutes. Print the column's mean and its missing count. You should get 39.4 and 1.
+:::`,
           keyTerms: [
             { term: "Type coercion", definition: "Converting values to another type; errors=\"coerce\" turns unparseable values into missing ones." },
             { term: "Normalisation (of labels)", definition: "Making equivalent category labels identical, for example by trimming spaces, lower-casing and mapping synonyms." },
@@ -1042,7 +1051,7 @@ Free-text categories sometimes contain personal data: a "notes" field with a pho
    - \`"45"\` (a bare number) is minutes: \`45.0\`
    - \`"20 min"\` is minutes: \`20.0\`
    - \`"1.5 h"\` is hours: \`90.0\`
-   - anything else, such as \`"n/a"\` or \`""\`, returns \`None\`
+   - anything else, such as \`"n/a"\`, \`"nan"\` or \`""\`, returns \`None\`
 
 Strip spaces and lower-case the text first.`,
             starter: `SYNONYMS = {"phone": "mobile", "cell": "mobile", "notebook": "laptop"}
@@ -1057,7 +1066,9 @@ def to_minutes(text):
 
 print(clean_device(" Phone"), to_minutes("1.5 h"))
 `,
-            solution: `SYNONYMS = {"phone": "mobile", "cell": "mobile", "notebook": "laptop"}
+            solution: `import math
+
+SYNONYMS = {"phone": "mobile", "cell": "mobile", "notebook": "laptop"}
 
 def clean_device(label):
     cleaned = label.strip().lower()
@@ -1072,9 +1083,10 @@ def to_minutes(text):
         value = value[:-1].strip()
         factor = 60.0
     try:
-        return float(value) * factor
+        number = float(value)
     except ValueError:
         return None
+    return number * factor if math.isfinite(number) else None
 
 print(clean_device(" Phone"), to_minutes("1.5 h"))
 `,
@@ -1084,10 +1096,11 @@ print(clean_device(" Phone"), to_minutes("1.5 h"))
               { name: "bare numbers are minutes", check: "to_minutes('45') == 45.0" },
               { name: "converts minutes and hours", check: "to_minutes('20 min') == 20.0 and to_minutes(' 1.5 H ') == 90.0" },
               { name: "unparseable values become None", check: "to_minutes('n/a') is None and to_minutes('') is None" },
+              { name: "the text nan becomes None", check: "to_minutes('nan') is None and to_minutes('NaN min') is None" },
             ],
             hints: [
               "dict.get(key, default) returns the default when the key is not a synonym.",
-              "Check the unit suffix, remove it, then try float() inside try/except ValueError.",
+              "Check the unit suffix, remove it, then try float() inside try/except ValueError. float(\"nan\") succeeds, so also check math.isfinite().",
             ],
           },
           check: [
@@ -1114,17 +1127,17 @@ print(clean_device(" Phone"), to_minutes("1.5 h"))
               scenario: "A country column contains \"UK\", \"U.K.\", \"United Kingdom\", \"Ukraine\" and \"uk \". A colleague proposes fuzzy string matching to merge similar labels automatically.",
               prompt: "What is the main risk of that approach?",
               options: [
-                "Fuzzy matching is too slow for a column of country names",
+                "It needs a full list of correct country names first",
                 "It may merge different countries",
                 "It cannot handle trailing spaces such as \"uk \"",
-                "It will produce more categories than before",
+                "It may leave \"UK\" and \"U.K.\" as two labels",
               ],
               answer: 1,
               feedback: [
-                "Speed is not the concern for a few hundred distinct labels; correctness is.",
+                "It can group similar labels without one. With or without a list, two names that look alike can be merged wrongly.",
                 "Correct. \"UK\" and \"Ukraine\" share letters; an explicit, reviewable mapping avoids merging different countries.",
                 "Trailing spaces are trivial to strip; the deeper problem is merging distinct values.",
-                "Merging reduces the number of categories; the risk is merging the wrong ones.",
+                "A missed match stays visible in the list of labels, so you can fix it. A wrong merge hides one country inside another.",
               ],
               explain: "Use explicit mappings that a reviewer can read line by line, and stop or warn on unseen labels.",
             },
@@ -1307,15 +1320,15 @@ print(find_problems(ROWS))
               options: [
                 "duplicated() also counts the first occurrence as a duplicate",
                 "Identical rows may be separate real attempts",
-                "Dropping rows changes the column types",
-                "pandas refuses to drop more than 100 rows at once",
+                "Dropping them leaves gaps in the index",
+                "drop_duplicates() removes every copy, including the first",
               ],
               answer: 1,
               feedback: [
                 "By default duplicated() marks only later occurrences, keeping the first.",
                 "Correct. Without a key, identical rows may be separate real events, so dropping them deletes real data.",
-                "Removing rows does not change column types.",
-                "There is no such limit in pandas.",
+                "Gaps in the index are harmless, and reset_index() closes them. The risk is losing real attempts.",
+                "By default drop_duplicates() keeps the first copy; it removes all of them only with keep=False.",
               ],
               explain: "Define the key that should be unique for your unit of analysis before deciding that identical rows are duplicates.",
             },
@@ -1396,7 +1409,11 @@ Three learners times three weeks gives 9 rows. The \`week\` column was cleaned f
 
 ## Doing it by hand
 
-Reshaping is not magic. Wide to long is a loop: for each row, for each measurement column, emit one record with the identifier, the column's variable value and the cell. The exercise asks you to write it with plain Python, which is a good way to see why the identifier columns must be carried along on every output row.`,
+Reshaping is not magic. Wide to long is a loop: for each row, for each measurement column, emit one record with the identifier, the column's variable value and the cell. The exercise asks you to write it with plain Python, which is a good way to see why the identifier columns must be carried along on every output row.
+
+:::example Try it locally
+Build a wide DataFrame with columns \`learner\`, \`mon\` and \`tue\`: b1 studied 20 and 30 minutes, b2 studied 40 and 70. Use \`melt\` to get one row per learner per day, then print its shape and the mean minutes per day. You should get \`(4, 3)\`, 30.0 for mon and 50.0 for tue. Then \`pivot\` it back to one row per learner.
+:::`,
           keyTerms: [
             { term: "Tidy data", definition: "Each variable a column, each observation a row, each type of observational unit a table." },
             { term: "Wide format", definition: "One row per entity with repeated measurements spread across columns." },
@@ -1457,14 +1474,14 @@ for record in to_long(WIDE, "learner", "week_"):
               options: [
                 "Columns school, year, maths, reading",
                 "Columns school, subject, year and score",
-                "Columns school and one combined text column such as \"maths_2023=71\"",
+                "Columns school, test (such as \"maths_2023\") and score",
                 "One table per subject, each with year columns kept wide",
               ],
               answer: 1,
               feedback: [
                 "Year is now a column, but subject is still spread across two columns, so one chart comparing subjects needs extra reshaping.",
                 "Correct. Subject and year are both variables hidden in the headers; the score is the measured value.",
-                "Packing two variables and a value into one text cell is the opposite of tidy.",
+                "This is long, but subject and year are still joined in one column, so you would have to split them before comparing either.",
                 "Splitting by subject leaves year spread across columns in each table.",
               ],
               explain: "Variables hidden in column names (subject, year) become columns; each row is one school, subject and year with its score.",
@@ -1534,7 +1551,7 @@ for record in to_long(WIDE, "learner", "week_"):
             prompt: "The IQR rule flags 9 very large purchase amounts. Which are sound next steps? Select all that apply.",
             options: [
               "Check whether each amount is possible given how purchases work",
-              "Delete all nine rows straight away before anyone sees the summary averages",
+              "Delete all nine rows and record in the log that the rule flagged them",
               "Look for known causes such as test accounts or unit mix-ups",
               "Compare the key summary with and without the flagged rows",
               "Replace the nine values with the column median",
@@ -1542,7 +1559,7 @@ for record in to_long(WIDE, "learner", "week_"):
             answers: [0, 2, 3],
             feedback: [
               "Correct: impossible values are errors; possible ones may be real and important.",
-              "Deleting without investigation can remove the most important rows and hides the decision.",
+              "The log records the deletion, but the rule only says the values are unusual. Without a check, real purchases may be lost.",
               "Correct: a known cause turns an outlier into a fixable error or a justified exclusion.",
               "Correct: if conclusions depend on a few rows, the report must say so.",
               "Replacing values with the median invents data and understates the real spread.",
@@ -1556,14 +1573,14 @@ for record in to_long(WIDE, "learner", "week_"):
               "One row per person, with separate columns for mon, tue, wed and so on",
               "One row per person per day, with columns person, day, steps",
               "One row per day, with one column per person",
-              "One text cell per person that lists all seven of their daily step totals",
+              "One table for each day of the week, with the columns person and steps",
             ],
             answer: 1,
             feedback: [
               "Day is a variable hidden in the column names, so grouping by day needs a loop over columns.",
               "Correct. Day is a column, each observation is a row, and groupby(\"day\") answers the question directly.",
               "Person becomes hidden in the column names instead, which is still wide.",
-              "Packing many values into one cell is the least usable layout of all.",
+              "Day is now hidden in the table names, so you would have to combine seven tables before grouping by day.",
             ],
             explain: "Tidy data has one observation (person-day) per row and each variable (person, day, steps) as a column.",
           },
@@ -1779,7 +1796,7 @@ The misconception is that a histogram is a neutral picture of the data. It is no
 
 ## Bins change the story
 
-The bundled diabetes dataset records body mass index (BMI) and other measurements for 442 patients. Here is BMI binned three different ways, then with deliberate 2-unit bins, followed by a saved matplotlib histogram.
+The bundled diabetes dataset records body mass index (BMI) and other measurements for 442 patients. Pass \`scaled=False\` to get the original units: by default \`load_diabetes\` returns centred and scaled values, so BMI would run from about -0.09 to 0.17. Here is BMI binned three different ways, then with deliberate 2-unit bins, followed by a saved matplotlib histogram.
 
 \`\`\`python
 # Demonstrated (Python 3.13, numpy 2.5, matplotlib 3.11, scikit-learn 1.10)
@@ -1817,7 +1834,7 @@ edges 18 to 42 instead: 441
 13 bars; Body mass index (kg/m²)
 \`\`\`
 
-With 4 bins, one bar holds 200 patients and the shape is hidden: you can tell only that values are lower-heavy. With 40 bins, bars hold at most 32 patients, three bins are empty, and the chart looks spiky, with gaps that come from small counts rather than anything real about BMI. Twelve bins sit in between.
+With 4 bins, one bar holds 200 patients and the shape is hidden: you can tell only that most values lie in the lower half of the range. With 40 bins, bars hold at most 32 patients, three bins are empty, and the chart looks spiky, with gaps that come from small counts rather than anything real about BMI. Twelve bins sit in between.
 
 The 2-unit bins starting at 18 give round, explainable edges. The counts rise to a peak of 92 patients in the 24-26 bin, then fall away with a long right tail: only 6 patients have a BMI of 38 or above, spread across the last three bins. The saved chart, \`bmi_hist.png\`, has 13 bars, one per bin, and its x-axis is labelled with the variable and unit. That tail is the most important shape fact, and it is visible at this width but blurred at 4 bins.
 
@@ -1895,15 +1912,15 @@ print(bin_counts(BMI, 18, 4, 6))
               options: [
                 "Report the clusters: more bins always means more detail",
                 "Redraw with a few sensible widths and check whether the clusters persist",
-                "Switch to a pie chart of the 150 bins",
-                "Remove the bins that contain zero values",
+                "Smooth the 150-bin chart with a density curve and report the peaks that remain",
+                "Keep the 150 bins but plot proportions instead of counts",
               ],
               answer: 1,
               feedback: [
                 "With about two values per bin, the spikes are mostly sampling noise rather than detail.",
                 "Correct. A feature that appears at only one narrow width is likely noise; one that persists across widths may be real.",
-                "A pie chart of many slices is far harder to read and still depends on the same bins.",
-                "Removing empty bins distorts the axis and hides where the data is sparse.",
+                "One smoothing setting is as much a choice as one bin width; compare several before reporting a peak.",
+                "Proportions change the numbers on the axis, not the shape. The same gaps and spikes would remain.",
               ],
               explain: "Bin width is a choice. Very narrow bins show noise; compare several widths before reporting a shape feature.",
             },
@@ -1912,14 +1929,14 @@ print(bin_counts(BMI, 18, 4, 6))
               prompt: "You histogram 442 values with `np.histogram(values, bins=np.arange(18, 44, 2))` and the counts add up to 441. What happened?",
               options: [
                 "One value above 42 sits outside the last edge and was not counted",
-                "NumPy drops one value at random to make bins even",
+                "Two values were identical, and np.histogram counts repeats once",
                 "One value was exactly 18, and the left edge is excluded",
                 "One value was missing and NumPy filled it with zero",
               ],
               answer: 0,
               feedback: [
                 "Correct. np.arange(18, 44, 2) stops at 42, and values outside the outer edges are silently ignored.",
-                "NumPy never drops values at random; it ignores only values outside the given edges.",
+                "Every repeat is counted; a histogram counts values, not distinct values.",
                 "The left edge of each bin is included, so a value of 18 lands in the first bin.",
                 "NumPy does not fill missing values with zero; a NaN would not be counted at all, but the edge explanation fits this case.",
               ],
@@ -1979,7 +1996,7 @@ All four share a mean, a correlation of about 0.82 and the same fitted line. Plo
 
 ## 2. Simpson's paradox
 
-A relationship in combined data can reverse inside every subgroup. This generated example uses the morning-versus-evening question from Module 1.
+A relationship in combined data can reverse inside every subgroup. This generated example uses the morning-versus-evening question from Module 1. \`started\` and \`completed\` count lessons, not sessions.
 
 \`\`\`python
 # Demonstrated (Python 3.13, pandas 3.1)
@@ -2006,11 +2023,11 @@ advanced evening  0.45
 {'evening': 0.53, 'morning': 0.72}
 \`\`\`
 
-Within each course, evening sessions complete *more* often (0.85 against 0.80; 0.45 against 0.40). Overall, evening looks far worse (0.53 against 0.72). The reason is the mix: most evening sessions are in the hard advanced course. This is **Simpson's paradox**, and it is why the Module 1 plan said "check within each course". Neither the overall nor the per-course view is automatically right; you need to know which comparison answers your question, and you should show both.
+Within each course, lessons started in the evening are completed *more* often (0.85 against 0.80; 0.45 against 0.40). Overall, evening looks far worse (0.53 against 0.72). The reason is the mix: most lessons started in the evening are in the hard advanced course. This is **Simpson's paradox**, and it is why the Module 1 plan said to compare within each course. Neither the overall nor the per-course view is automatically right; you need to know which comparison answers your question, and you should show both.
 
 ## 3. Multiple comparisons as overfitting
 
-The third trap is the subtlest. If you compute many correlations and report the "significant" ones, some will be pure chance. Here are 20 columns of random noise with 30 rows each, so every true correlation is zero.
+The third trap is the subtlest. If you compute many correlations and report the "significant" ones, some will be pure chance. A **p-value** is the probability of seeing a correlation at least this strong if there were really no relationship. By convention, results with p < 0.05 are often called "significant". Here are 20 columns of random noise with 30 rows each, so every true correlation is zero.
 
 \`\`\`python
 # Demonstrated (Python 3.13, numpy 2.5, scipy)
@@ -2047,6 +2064,7 @@ Finally, the familiar warning, which the Simpson example already illustrated: a 
             { term: "Pearson correlation (r)", definition: "Measures how well a straight line fits two numeric variables, from -1 to 1." },
             { term: "Anscombe's quartet", definition: "Four datasets with the same summary statistics and very different plots." },
             { term: "Simpson's paradox", definition: "A trend in combined data that reverses within every subgroup." },
+            { term: "p-value", definition: "The probability of a result at least as extreme as the one observed if there were no real effect." },
             { term: "Bonferroni correction", definition: "Dividing a significance threshold by the number of tests to limit false positives." },
           ],
           exercise: {
@@ -2111,14 +2129,14 @@ print(round(pearson(X1, Y1), 3), round(pearson(X4, Y4), 3))
                 "The programme lowers pass rates, just as the overall figure shows",
                 "Simpson's paradox: school mix drives the overall comparison",
                 "The within-school figures must contain a calculation error",
-                "Correlation cannot be computed for pass rates",
+                "The two weakest schools should be left out of the comparison",
               ],
               answer: 1,
               feedback: [
                 "The overall gap comes from where participants are concentrated, not from the programme itself.",
                 "Correct. Participants are concentrated in low-pass schools, which drags their overall rate down even though they do better within each school.",
                 "Both views can be correct arithmetic; the reversal comes from unequal group mixes.",
-                "Pass rates can be compared and correlated; the issue is aggregation across schools.",
+                "That would drop most of the participants; compare within each school instead of removing schools.",
               ],
               explain: "When group mix differs, combined and within-group comparisons can disagree. Show both and decide which answers the question.",
             },
@@ -2127,16 +2145,16 @@ print(round(pearson(X1, Y1), 3), round(pearson(X4, Y4), 3))
               prompt: "An analyst correlates 40 survey questions with course satisfaction and reports the 3 with p < 0.05 as \"key drivers\". What is the main problem?",
               options: [
                 "With 40 tests, about 2 would pass at p < 0.05 by chance alone",
-                "p-values can only be computed for 10 or fewer questions",
-                "Correlation requires at least 1,000 respondents",
-                "Three drivers is too few for a report",
+                "The threshold should be p < 0.1 for a survey of this kind",
+                "The 3 questions may be correlated with each other",
+                "Survey answers need a rank correlation instead",
               ],
               answer: 0,
               feedback: [
                 "Correct. Searching 40 relationships at the 5% level expects about 2 false positives, so the 3 hits are weak evidence without correction or fresh data.",
-                "There is no such limit; the issue is how the results are interpreted after many tests.",
-                "Correlation can be computed for small samples; precision is lower, but that is not the main problem here.",
-                "The count of findings is not the issue; their reliability is.",
+                "A looser threshold would let through even more chance results. The issue is how many tests were run.",
+                "They may overlap, but that matters only if the results are real. First ask how many hits chance alone would give.",
+                "A rank correlation can suit ordered answers, but 40 of those tests would produce false positives too.",
               ],
               explain: "Many tests guarantee some false positives. Correct for multiple comparisons or confirm on new data before calling anything a driver.",
             },
@@ -2204,7 +2222,7 @@ with 8 per group: [0.2, 114.5]
 
 The 99 patients with BMI of 30 or more have a mean progression score 78.9 points higher than the other 343. The bootstrap interval runs from 63.0 to 95.0: the gap is clearly positive, and its size is plausibly anywhere in that range. Each group is resampled separately, which keeps the group sizes fixed as they were in the data.
 
-The last line repeats the exercise with only 8 patients per group. The interval widens to roughly 0 to 115: with so little data, the true gap could be close to nothing or larger than the full-data estimate. The point estimate alone would hide that completely.
+The last line repeats the exercise with only the first 8 patients in each group. That is a shortcut to keep the example brief; in real work draw a random subsample, because first rows are not a fair sample. The interval widens to roughly 0 to 115: with so little data, the true gap could be close to nothing or larger than the full-data estimate. The point estimate alone would hide that completely.
 
 ## What the interval does and does not mean
 
@@ -2213,6 +2231,7 @@ The misconception to avoid is "the interval shows that 95% of patients fall in t
 Some further limits:
 
 - The bootstrap assumes your sample represents the population. It cannot fix selection bias from Module 1 or MNAR missingness from Module 2. It measures sampling variation only.
+- It assumes the rows you resample are independent. If one learner contributes many sessions, those sessions resemble each other, and resampling sessions usually gives an interval that is far too narrow. Resample the independent unit instead: draw whole learners with replacement, or summarise to one value per learner first and bootstrap those values. If the same learner appears in both groups, as in morning against evening sessions, do not resample the groups separately. Draw learners once per resample and take all their sessions, or bootstrap each learner's own difference if every learner is in both groups.
 - It works poorly with very small samples, and for statistics driven by a few extreme values, such as the maximum.
 - An interval excluding zero is not proof of cause. Patients with high BMI differ in age, blood pressure and more.
 - Seed the generator so the interval is reproducible, and report the number of resamples. With 5,000 resamples, rerunning with a different seed moves the endpoints only slightly.
@@ -2283,14 +2302,14 @@ print(statistics.fmean(EVENING), bootstrap_ci(EVENING, 2000, seed=1))
                 "The range containing 95% of individual evening sessions",
                 "Uncertainty about the average, given the sample",
                 "The probability that evening learners study longer than morning learners",
-                "The range of averages across all future cohorts with certainty",
+                "The range that the average of the next cohort will fall within",
               ],
               answer: 1,
               feedback: [
                 "Individual sessions spread much more widely; the interval is about the mean, not about individual values.",
                 "Correct. It approximates how much the sample mean would vary across samples like this one.",
                 "The interval concerns one group's mean, not a comparison with another group.",
-                "Nothing is certain about future cohorts, and the bootstrap only reflects sampling variation in this data.",
+                "The next cohort may differ in ways this sample can't show. The bootstrap only reflects sampling variation in this data.",
               ],
               explain: "A bootstrap interval for a mean describes sampling uncertainty in that mean, not the spread of individuals.",
             },
@@ -2302,14 +2321,14 @@ print(statistics.fmean(EVENING), bootstrap_ci(EVENING, 2000, seed=1))
                 "Random sampling variation in the mean difference",
                 "That volunteers may differ from other learners",
                 "The number of resamples used",
-                "Whether the generator was seeded",
+                "The size of the sample in each format",
               ],
               answer: 1,
               feedback: [
                 "Sampling variation is exactly what the bootstrap does quantify.",
                 "Correct. The bootstrap resamples the volunteers you have; it cannot correct for who chose to take part.",
                 "The resample count affects precision of the interval estimate, which the method handles; it is not an unaddressed bias.",
-                "Seeding affects reproducibility, not the validity of the interval.",
+                "Sample size is reflected in the interval: smaller samples give wider ones.",
               ],
               explain: "The bootstrap measures sampling variation only. Selection bias and missingness bias remain and must be reported separately.",
             },
@@ -2317,7 +2336,7 @@ print(statistics.fmean(EVENING), bootstrap_ci(EVENING, 2000, seed=1))
           takeaways: [
             "Report group differences with an interval and sample sizes, never a bare point estimate.",
             "The bootstrap resamples with replacement to approximate sampling variation; seed it and report the resample count.",
-            "Intervals describe uncertainty in a statistic, not the spread of individuals, and cannot fix biased collection.",
+            "Intervals describe uncertainty in a statistic, not the spread of individuals, and cannot fix biased collection. Resample the independent unit, such as the learner, not repeated rows from the same person.",
           ],
           resources: [
             { title: "Bootstrapping (statistics)", url: "https://en.wikipedia.org/wiki/Bootstrapping_(statistics)", note: "Overview of the method and its assumptions" },
@@ -2332,17 +2351,17 @@ print(statistics.fmean(EVENING), bootstrap_ci(EVENING, 2000, seed=1))
             type: "single",
             prompt: "House prices in a town have a mean of 410,000 and a median of 290,000. What does the gap tell you?",
             options: [
-              "The distribution is right-skewed by a minority of expensive houses",
-              "Someone has made an arithmetic error",
+              "The distribution is right-skewed",
+              "Half of the houses cost over 410,000",
               "Most houses cost about 410,000",
-              "The distribution is symmetric",
+              "The distribution is left-skewed",
             ],
             answer: 0,
             feedback: [
               "Correct. A few very high prices pull the mean above the median.",
-              "Both numbers can be right; a large gap is typical of skewed data.",
+              "The median is the halfway point, so half cost over 290,000. Fewer than half cost more than the mean here.",
               "The median shows half the houses cost under 290,000, so 410,000 is not typical.",
-              "In a symmetric distribution the mean and median are close.",
+              "A long left tail would pull the mean below the median, not above it.",
             ],
             explain: "A mean far above the median signals a long right tail. Report both and describe the shape.",
           },
@@ -2354,7 +2373,7 @@ print(statistics.fmean(EVENING), bootstrap_ci(EVENING, 2000, seed=1))
               "A correlation of 0.82 guarantees a straight-line relationship",
               "A single point can create most of a correlation",
               "Plotting the data is needed before summarising a relationship",
-              "Pearson's r is useless and should never be reported",
+              "Removing outliers first makes the plot unnecessary",
             ],
             answers: [0, 2, 3],
             feedback: [
@@ -2362,7 +2381,7 @@ print(statistics.fmean(EVENING), bootstrap_ci(EVENING, 2000, seed=1))
               "Set II is a curve with the same r, so a high r does not establish a straight line.",
               "Correct: in set IV one point at x = 19 creates the correlation.",
               "Correct: that is the quartet's purpose.",
-              "r is useful alongside a plot; the lesson is not to rely on it alone.",
+              "Set II is a smooth curve with no outlier to remove, so only a plot shows that a line is the wrong model.",
             ],
             explain: "Summary statistics compress away shape. Plot first, then summarise, and watch for influential points.",
           },
@@ -2394,14 +2413,14 @@ for _ in range(5000):
               "Roll out the best variant: p < 0.05 is significant",
               "Treat the 4 as hypotheses and test the best in a new experiment",
               "Report all 60 results as equally uninformative and stop",
-              "Lower the threshold to p < 0.1 to find more winners",
+              "Check the 4 again on the same logs with a bootstrap",
             ],
             answer: 1,
             feedback: [
               "With 60 tests, about 3 would pass at the 5% level by chance, so 4 hits are weak evidence.",
               "Correct. Findings from a search are leads; a fresh, planned test confirms or rejects them.",
               "The search is still useful for choosing what to test next.",
-              "Loosening the threshold adds more false positives, not more evidence.",
+              "The same logs hold the same chance patterns, so a second method can't confirm them. New data can.",
             ],
             explain: "Selecting the best of many comparisons overfits the sample. Confirm on new data with a pre-planned test.",
           },
@@ -2517,16 +2536,16 @@ Notice what the chart does not show: the spread within each cultivar. Means of 1
               scenario: "A report shows the share of learners in 9 countries as a pie chart. Four slices are between 9% and 12%, and readers keep asking which is largest.",
               prompt: "What would answer their question best?",
               options: [
-                "A 3D pie chart",
+                "A bubble chart with one circle per country",
                 "A horizontal bar chart sorted by share",
-                "A pie chart with each slice in a brighter colour",
+                "A single stacked bar with a segment per country",
                 "A donut chart with the total in the middle of the ring",
               ],
               answer: 1,
               feedback: [
-                "3D perspective distorts angles and areas further, making similar slices even harder to compare.",
+                "Circles show values by area, which is read less accurately than length, so shares of 9% and 12% would still look alike.",
                 "Correct. Lengths from a common baseline make small differences visible, and sorting shows the ranking at once.",
-                "Colour does not help compare angles; brighter colours can even make slices look larger.",
+                "This uses length, but only the first segment starts at the baseline, so the four close shares are still hard to compare.",
                 "A donut still asks readers to compare arc lengths, which is no easier than angles.",
               ],
               explain: "Position and length are read more accurately than angle or area. Sorted bars suit comparisons among many similar values.",
@@ -2535,14 +2554,14 @@ Notice what the chart does not show: the spread within each cultivar. Means of 1
               type: "single",
               prompt: "Your question is whether alcohol content can separate the three wine cultivars. Which chart answers it better than bars of mean alcohol?",
               options: [
-                "A pie chart of mean alcohol per cultivar",
+                "A bar chart of median alcohol per cultivar",
                 "Box plots of alcohol per cultivar",
                 "A line chart of alcohol in row order",
                 "A single histogram of alcohol for all wines combined",
               ],
               answer: 1,
               feedback: [
-                "A pie of means hides the within-group spread, which is exactly what separation depends on.",
+                "A median is still one number per group, so it hides the within-group spread that separation depends on.",
                 "Correct. Separation depends on how much the distributions overlap, which box plots and histograms show.",
                 "Row order is arbitrary here (the file is sorted by class), so a line through it implies a sequence that does not exist.",
                 "Combining the groups removes the comparison the question is about.",
@@ -2711,14 +2730,14 @@ Redraw it honestly:
               options: [
                 "Yes, every chart axis must start at zero",
                 "No, not for a labelled line chart",
-                "Yes, but only if the chart is printed",
+                "Yes, because a short axis exaggerates small changes",
                 "No, axes should always start at the minimum value",
               ],
               answer: 1,
               feedback: [
                 "The zero rule applies to bars and areas, whose length or area carries the value.",
                 "Correct. A line encodes values by position; starting at zero would flatten clinically important changes into a straight line.",
-                "The medium does not change how a line encodes values.",
+                "A change of about one degree matters clinically, so a labelled 36 to 38 range shows it at a fair size.",
                 "Starting exactly at the minimum is not a rule either; choose a range that shows the variation honestly and label it.",
               ],
               explain: "Bars need zero; lines need a range that shows real variation without exaggerating it, with clear labels.",
@@ -2731,14 +2750,14 @@ Redraw it honestly:
                 "The two lines ought to be drawn in clearly different colours",
                 "The apparent link depends on how the two axes were scaled",
                 "Revenue should be shown in thousands rather than in millions",
-                "Tickets cannot be plotted as a line",
+                "Both series should be smoothed before they are plotted",
               ],
               answer: 1,
               feedback: [
                 "Colour helps tell the lines apart, but it does not address whether the alignment is real.",
                 "Correct. With independent axes, a designer can make almost any two rising series overlap; use aligned panels instead.",
                 "Changing units on one axis is exactly the kind of choice that moves the lines around.",
-                "Tickets over time can be a line; the issue is the shared plotting area with two scales.",
+                "Smoothing removes small bumps, but how well the lines match would still depend on the two scales.",
               ],
               explain: "Dual axes let scale choices create apparent relationships. Prefer separate panels with a shared time axis.",
             },
@@ -2889,7 +2908,9 @@ A chart image or SVG needs a text alternative for screen reader users. For inlin
               { description: "Mobile's value is labelled 71%", selector: "svg text", text: "71%" },
               { description: "Tablet's value is labelled 78%", selector: "svg text", text: "78%" },
               { description: "Laptop's value is labelled 86%", selector: "svg text", text: "86%" },
-              { description: "Each device is named", selector: "svg text", min: 6 },
+              { description: "Mobile is named", selector: "svg text", text: "Mobile" },
+              { description: "Tablet is named", selector: "svg text", text: "Tablet" },
+              { description: "Laptop is named", selector: "svg text", text: "Laptop" },
               { description: "The colour-only legend is removed", selector: "g.legend", min: 0, max: 0 },
             ],
             hints: [
@@ -2924,14 +2945,14 @@ A chart image or SVG needs a text alternative for screen reader users. For inlin
                 "Use a brighter red and a brighter green",
                 "Add text labels or marker shapes",
                 "Add a legend explaining which colour is which",
-                "Switch the chart background to dark grey",
+                "Use blue and orange in place of red and green",
               ],
               answer: 1,
               feedback: [
                 "Brighter hues may still be indistinguishable for people with red-green colour vision deficiency.",
                 "Correct. A second cue means status no longer depends on colour perception at all.",
                 "A legend still relies on matching colours, which is the problem.",
-                "A darker background does not create a difference between the two statuses.",
+                "This pair is easier for many people to tell apart, but the status would still depend on colour alone.",
               ],
               explain: "WCAG requires that colour is not the only means of conveying information. Add text or shape cues.",
             },
@@ -3007,7 +3028,7 @@ The last line shows a second trick. A **cumulative** chart (running total) of th
 
 **Before:** a bar chart titled "Mobile learners are falling behind" shows completion of 0.82 for laptop and 0.79 for mobile, with the y-axis starting at 0.78. The mobile bar looks a quarter the height of the laptop bar. There is no sample size and no interval.
 
-**After:** the bars start at zero, so they differ by about 4% in length, matching the data. Each bar has its value printed at the end and the number of learners beneath it ("n = 412" and "n = 57"). A bootstrap interval is drawn on each bar, and the intervals overlap substantially. The title now reads "Completion is similar on laptop and mobile; the mobile sample is small". Same data, opposite impression, and the second one is honest.
+**After:** the bars start at zero, so they differ by about 4% in length, matching the data. Each bar has its value printed at the end and the number of learners beneath it ("n = 412" and "n = 57"). A bootstrap interval is drawn on each bar, and the intervals overlap substantially. The title now reads "No clear difference in completion between laptop and mobile; the mobile sample is too small to say more". Same data, very different impression, and the second one is honest. Notice that it does not claim the two are the same: overlapping intervals from a small sample cannot show that.
 
 The misconception to correct is "a chart is honest if every number in it is correct". Honesty is about the impression a reasonable reader takes away.
 
@@ -3048,16 +3069,16 @@ Before you publish a chart, ask:
               scenario: "A quarterly report shows a running total of app downloads rising steeply every month, under the title \"Downloads are booming\". Monthly downloads have fallen for five consecutive months.",
               prompt: "What is the most honest fix?",
               options: [
-                "Keep the chart but make the line thinner and lighter in colour",
+                "Keep the chart but add a footnote with the latest monthly figure",
                 "Plot monthly downloads, and retitle to describe the decline",
-                "Add a second running total for competitors",
+                "Start the running total's axis at zero",
                 "Switch the running total to a logarithmic axis",
               ],
               answer: 1,
               feedback: [
-                "Line thickness does not change the impression that downloads are accelerating.",
+                "Few readers check a footnote; the title and the rising line would still say downloads are booming.",
                 "Correct. The monthly rate answers whether downloads are growing, and the title should state what the data shows.",
-                "Another running total keeps the same problem and adds clutter.",
+                "A running total drawn from zero still rises every month while monthly downloads fall.",
                 "A log axis on a running total still hides the falling monthly rate.",
               ],
               explain: "Running totals rise whenever each period is positive. Plot the rate when the question is about growth.",
@@ -3066,17 +3087,17 @@ Before you publish a chart, ask:
               type: "single",
               prompt: "A chart of complaints by region shows raw counts. The largest region has five times as many customers as the smallest. What is missing?",
               options: [
-                "A 3D effect that conveys the much larger scale of the biggest region",
+                "Each region's share of all complaints, shown as a percentage",
                 "Complaints per customer, with each region's customer count",
-                "A brighter colour for whichever region has the most complaints",
-                "Region names in alphabetical order",
+                "A line marking the average number of complaints across regions",
+                "The change in each region's complaints since last year",
               ],
               answer: 1,
               feedback: [
-                "3D effects distort sizes further rather than adjusting for group size.",
+                "A share of the total is still driven by region size: the largest region would lead even with a low complaint rate.",
                 "Correct. Rates make regions of different sizes comparable, and the counts show how reliable each rate is.",
-                "Highlighting the biggest count still compares groups of very different size unfairly.",
-                "Ordering does not fix the comparison of counts across unequal groups.",
+                "An average of raw counts still compares groups of very different size unfairly.",
+                "A trend adds context, but it does not adjust for how many customers each region has.",
               ],
               explain: "When groups differ in size, compare rates and show the group sizes.",
             },
@@ -3106,15 +3127,15 @@ Before you publish a chart, ask:
             prompt: "Which design fits best?",
             options: [
               "A line chart with one directly labelled line per platform",
-              "Three pie charts, one for each six-month period",
-              "A stacked 3D area chart with a colour legend",
+              "Grouped bars, with three bars for each of 18 months",
+              "A stacked area chart with one band per platform",
               "A table of 78 weekly values for each of the three platforms",
             ],
             answer: 0,
             feedback: [
               "Correct. Change over time is read from line position and slope, and direct labels avoid matching colours to a legend.",
-              "Pies compare parts of a whole at three moments and hide the week-to-week trend.",
-              "Stacking makes the upper series hard to read, 3D distorts heights and a colour legend adds lookup effort.",
+              "To follow one platform, readers must jump across 18 groups of bars. A line shows each trend directly.",
+              "Only the bottom band has a level baseline, so growth in the other two platforms is hard to read.",
               "A long table holds the data but makes growth hard to see; it is a useful appendix, not the main view.",
             ],
             explain: "Time trends: line charts. Direct labels and a shared axis make comparison across platforms quick and accessible.",
@@ -3127,8 +3148,8 @@ Before you publish a chart, ask:
               "Printing each bar's value as text next to the bar",
               "Replacing text labels with a colour legend",
               "Giving bars at least 3:1 contrast with the background",
-              "Using red and green as the only difference between two groups",
-              "Adding a 3D perspective so bars stand out",
+              "Telling groups apart by colour alone, in a colour-blind-safe pair",
+              "Showing each value only when a mouse hovers",
             ],
             answers: [0, 1, 3],
             feedback: [
@@ -3136,10 +3157,10 @@ Before you publish a chart, ask:
               "Correct: direct labels convey values without relying on colour or estimation.",
               "A legend forces colour matching, which excludes readers who cannot tell the colours apart.",
               "Correct: WCAG's non-text contrast guidance asks for 3:1 for graphical objects.",
-              "Red-green is the most common colour vision deficiency; colour alone fails WCAG.",
-              "3D effects distort bar heights and add visual noise without adding information.",
+              "A safer pair of colours helps, but colour is still the only cue, and colour alone fails WCAG.",
+              "A value that appears only on hover is out of reach for people who use a keyboard or a touch screen.",
             ],
-            explain: "Text alternatives, direct labels and sufficient contrast make charts usable by more people; colour-only cues and 3D effects do the opposite.",
+            explain: "Text alternatives, direct labels and sufficient contrast make charts usable by more people; colour-only cues and hover-only values do the opposite.",
           },
           {
             type: "debug",
@@ -3161,14 +3182,14 @@ fig.savefig("completion.png")`,
             options: [
               "For a bar chart that compares the completion rates of five different courses this term",
               "When values span several orders of magnitude, or the question is about growth rates",
-              "Whenever a chart looks too flat",
+              "When a line rises slowly and readers might miss the change",
               "When the data contains zeros and negative numbers",
             ],
             answer: 1,
             feedback: [
               "Bars need a zero baseline, which a log axis cannot show.",
               "Correct. Log axes spread out wide-ranging values and show constant percentage growth as a straight line.",
-              "Changing the scale to make a chart look more dramatic is a distortion, not a reason.",
+              "A log axis will not make a small rise clearer. Use a labelled linear range that shows the variation fairly.",
               "Zero and negative values cannot be placed on a log axis.",
             ],
             explain: "Use log scales for wide ranges and relative change, label them clearly, and never for bars.",
@@ -3282,7 +3303,11 @@ Two details in the output are worth knowing:
 
 ## What the title should say
 
-Notice the title is a finding, "Higher BMI goes with higher progression scores", not a description such as "BMI vs progression". It is also carefully worded: "goes with" claims association, not cause. Your chart titles should be claims your EDA actually supports.`,
+Notice the title is a finding, "Higher BMI goes with higher progression scores", not a description such as "BMI vs progression". It is also carefully worded: "goes with" claims association, not cause. Your chart titles should be claims your EDA actually supports.
+
+:::example Try it locally
+Write your own script that plots alcohol (x) against proline (y) from the wine dataset, using \`fig, ax = plt.subplots()\`. Label both axes, give the chart a title that states what you see, and save it as a PNG. Then print \`len(ax.collections[0].get_offsets())\`. You should get 178, one point per wine.
+:::`,
           keyTerms: [
             { term: "Figure", definition: "Matplotlib's whole canvas, which holds one or more Axes and is what gets saved." },
             { term: "Axes", definition: "One plotting area with its own axes, ticks, labels and data." },
@@ -3327,17 +3352,17 @@ print(axes.shape, len(fig.axes))`,
               type: "single",
               prompt: "A script that saves charts fails on a server with an error about no display being available. What is the simplest fix?",
               options: [
-                "Install a desktop environment on the server",
+                "Save the charts as SVG files instead of PNG",
                 "Use matplotlib.use(\"Agg\")",
-                "Replace savefig with plt.show()",
-                "Reduce the figure's dpi to 72",
+                "Remove every plt.show() call",
+                "Close each figure with plt.close(fig) before saving it",
               ],
               answer: 1,
               feedback: [
-                "A desktop is unnecessary for producing image files.",
+                "The file format is not the cause: the backend asks for a display before anything is saved.",
                 "Correct. Selecting the Agg backend before plotting renders straight to files with no display needed.",
-                "plt.show() needs a display even more than savefig does, and saves nothing.",
-                "Resolution has nothing to do with whether a display is available.",
+                "A script that only saves files doesn't need plt.show(), but a window-based backend can still fail when a figure is created.",
+                "Closing figures frees memory, but it does not change the backend that is asking for a display.",
               ],
               explain: "For file output in scripts, use the Agg backend so charts render without a screen.",
             },
@@ -3426,7 +3451,11 @@ A **dashboard** is a small set of charts that someone checks repeatedly. The dif
 
 ## Computing shared limits yourself
 
-Plotting libraries compute shared limits for you, but the logic is simple and worth knowing: take the minimum and maximum across every group, then round outward to a tidy step so tick labels are readable. The exercise builds exactly that, plus the grid shape for a given number of panels.`,
+Plotting libraries compute shared limits for you, but the logic is simple and worth knowing: take the minimum and maximum across every group, then round outward to a tidy step so tick labels are readable. The exercise builds exactly that, plus the grid shape for a given number of panels.
+
+:::example Try it locally
+Change the worked example to plot alcohol against proline, one panel per cultivar with shared axes. Put each group's size and correlation in its title. The within-cultivar correlations should be 0.36, 0.04 and -0.09, while the pooled one is 0.64. Write one sentence explaining the gap.
+:::`,
           keyTerms: [
             { term: "Small multiples", definition: "A grid of identical small charts, one per group, sharing axes." },
             { term: "Shared axes", definition: "Panels using the same axis limits, so positions are comparable across panels." },
@@ -3591,7 +3620,12 @@ course totals: {'Advanced': 19, 'Intro': 51}
 recovered Intro 16-17: 2
 \`\`\`
 
-Two cells were suppressed. But if the report also publishes course totals, which it very likely does somewhere, a reader can subtract: 51 - 31 - 18 = 2. The suppression achieved nothing. This is a **differencing** attack, and the fix is **complementary suppression**: when a row (or column) contains exactly one suppressed cell, also suppress the next smallest cell in it, so the hidden value cannot be recovered from the total. For Intro, that means also suppressing 18; for Advanced, also suppressing 7.
+Two cells were suppressed. But if the report also publishes course totals, which it very likely does somewhere, a reader can subtract: 51 - 31 - 18 = 2. The suppression achieved nothing. This is a **differencing** attack, and the fix is **complementary suppression**: when a row (or column) contains exactly one suppressed cell, also suppress the next smallest cell in it, so the hidden value can no longer be found by simple subtraction from the total. For Intro, that means also suppressing 18; for Advanced, also suppressing 7.
+
+This rule is a first step, not a guarantee.
+
+- **Use one neutral symbol**, such as "c" for confidential, for small and extra cells alike. Writing "<5" for a count of 18 would be false, and different symbols would show which cell is the small one. If small cells are shown as "<5", two that sum to 8 must both be 4; a shared symbol removes that leak.
+- **Check what the total still reveals.** Hidden cells that sum to 0 must all be 0, whatever the symbol. A reader who knows your rule can sometimes work out other tight cases too. When that happens, merge categories or withhold the total.
 
 Complementary suppression across both rows and columns of a larger table gets complicated quickly, and checking it by hand is error-prone. Statistical agencies use dedicated tools for it. For EDA charts, the simpler options below often work better.
 
@@ -3614,7 +3648,7 @@ These techniques reduce risk; they do not guarantee anonymity. Stronger, formal 
           keyTerms: [
             { term: "Small-cell suppression", definition: "Hiding counts below a threshold before publication." },
             { term: "Differencing", definition: "Recovering a hidden value by subtracting published values from a published total." },
-            { term: "Complementary suppression", definition: "Hiding additional cells so that suppressed values cannot be recovered from totals." },
+            { term: "Complementary suppression", definition: "Hiding additional cells so that suppressed values cannot be found by simple subtraction from totals." },
           ],
           exercise: {
             type: "code",
@@ -3625,9 +3659,11 @@ These techniques reduce risk; they do not guarantee anonymity. Stronger, formal 
 Return a **new** table where:
 
 1. Every count below \`k\` becomes \`None\`.
-2. Then, in any row with **exactly one** \`None\`, the smallest remaining count in that row also becomes \`None\` (complementary suppression), so the hidden value cannot be recovered from the row total.
+2. Then, in any row with **exactly one** \`None\`, the smallest remaining count in that row also becomes \`None\` (complementary suppression), so the hidden value can no longer be found by simple subtraction from the row total.
 
-Do not change the input. You only need to handle rows, not columns.`,
+Do not change the input. You only need to handle rows, not columns.
+
+This simple rule does not catch every case. For example, if all the hidden cells in a row are 0, the row total still reveals them.`,
             starter: `FAILED = {
     "Intro": {"16-17": 2, "18-24": 31, "25+": 18},
     "Advanced": {"16-17": 0, "18-24": 12, "25+": 7},
@@ -3664,7 +3700,7 @@ print(suppress(FAILED, 5))
               { name: "suppresses small cells and their complement", check: "suppress(FAILED, 5)['Intro'] == {'16-17': None, '18-24': 31, '25+': None}" },
               { name: "zero counts are suppressed too", check: "suppress(FAILED, 5)['Advanced'] == {'16-17': None, '18-24': 12, '25+': None}" },
               { name: "rows with no small cells are unchanged", check: "suppress(FAILED, 5)['Short'] == {'16-17': 9, '18-24': 14, '25+': 6}" },
-              { name: "two small cells need no complement", check: "suppress({'r': {'a': 1, 'b': 2, 'c': 40}}, 5) == {'r': {'a': None, 'b': None, 'c': 40}}" },
+              { name: "the rule adds no complement when two cells are already hidden", check: "suppress({'r': {'a': 1, 'b': 2, 'c': 40}}, 5) == {'r': {'a': None, 'b': None, 'c': 40}}" },
               { name: "input is not modified", check: "FAILED['Intro']['16-17'] == 2" },
             ],
             hints: [
@@ -3680,15 +3716,15 @@ print(suppress(FAILED, 5))
               options: [
                 "No risk: the cell is already hidden",
                 "The total reveals it by subtraction; hide another cell or merge bands",
-                "The real risk is that readers dislike the \"<5\" marker; write \"small\" in its place",
-                "Publish the exact count with the learners' initials removed",
+                "The \"<5\" marker gives too much away; print a plain dash in its place",
+                "The age bands identify people; rename them as groups A to E",
               ],
               answer: 1,
               feedback: [
                 "With a total and all other cells visible, subtraction reveals the hidden value.",
                 "Correct. Complementary suppression or coarser categories stop the differencing.",
-                "The wording of the marker does not stop subtraction from the total.",
-                "Exact small counts are the disclosure risk, with or without initials.",
+                "A dash says less but does not stop subtraction: the total minus the visible cells still gives the exact count.",
+                "Renamed bands would show the same counts, and the total would still give away the hidden one.",
               ],
               explain: "One suppressed cell plus a published total is no protection. Suppress a complement or aggregate further.",
             },
@@ -3696,16 +3732,16 @@ print(suppress(FAILED, 5))
               type: "single",
               prompt: "You need to show whether failure rates differ by age. Some course-by-age cells have fewer than 5 learners. Which option protects people while still answering the question?",
               options: [
-                "Publish the full course-by-age table and trust readers",
+                "Publish the table with a note asking for confidentiality",
                 "Chart failure rate by age band across all courses, with n per band",
-                "Publish the table but sort it so small cells are at the bottom",
+                "Publish the table with the course names replaced by codes",
                 "Replace small counts with random numbers",
               ],
               answer: 1,
               feedback: [
-                "Small cells plus readers' outside knowledge can identify individuals.",
+                "A note changes nothing in the table: small cells plus readers' outside knowledge can still identify individuals.",
                 "Correct. Dropping the course dimension answers the age question with large groups and no small cells.",
-                "Sorting does not hide anything.",
+                "Readers can often work out which code is which course, and the small cells are still there.",
                 "Random replacement corrupts the data without a stated method and still invites misreading.",
               ],
               explain: "Aggregate to the level the question needs. Fewer dimensions often remove small cells entirely.",
@@ -3713,7 +3749,7 @@ print(suppress(FAILED, 5))
           ],
           takeaways: [
             "Aggregates can identify people when groups are small and readers have outside knowledge.",
-            "Suppress small cells and their complements, or the hidden values can be recovered from totals.",
+            "Suppress small cells and their complements, mark both with one symbol, then check what the totals still reveal.",
             "Aggregate only to the level the question needs, and state your suppression rules.",
           ],
           resources: [
@@ -3803,10 +3839,12 @@ Lead with the answer. Put the most important finding, with its uncertainty and i
 
 > "Evening learners do worse. Completion is 0.53 in the evening versus 0.72 in the morning, so we should move all live sessions to mornings. Mobile users also engage less."
 
-Rewrite it as a short report section with an observation (with numbers and group sizes), a labelled interpretation, at least two specific limitations and one testable hypothesis. Use what you learned about Simpson's paradox, uncertainty and missingness.`,
+Rewrite it as a short report section with an observation (with numbers and group sizes), a labelled interpretation, at least two specific limitations and one testable hypothesis. Use what you learned about Simpson's paradox, uncertainty and missingness.
+
+The figures come from the Simpson's paradox example in Module 3. Lessons completed / started: intro morning 640/800, intro evening 170/200, advanced morning 80/200, advanced evening 360/800.`,
             guidance: `A strong answer:
 
-- reports the overall rates **and** the within-course rates (evening is higher within each course: 0.85 vs 0.80 and 0.45 vs 0.40), with the number of sessions behind each;
+- reports the overall rates **and** the within-course rates (evening is higher within each course: 0.85 vs 0.80 and 0.45 vs 0.40), with the number of started lessons behind each;
 - labels the course-mix explanation as an interpretation, not a fact;
 - names specific limitations: evening sessions are concentrated in the advanced course; the comparison is observational; any missing session data and its assumed mechanism; how many comparisons were explored;
 - replaces "Mobile users also engage less" with a defined measure and numbers, or removes it if no evidence was shown;
@@ -3878,14 +3916,14 @@ Rewrite it as a short report section with an observation (with numbers and group
             prompt: "What should the analyst do?",
             options: [
               "Publish it as planned: there are no names anywhere on the chart",
-              "Publish it with the points coloured by each person's job title",
-              "Drop the scatter and publish only a team-level summary, or merge the team into a larger group first",
+              "Publish it with the salary axis unlabelled, to show the pattern",
+              "Publish only a team summary, or merge the team into a larger group",
               "Publish it with jittered points, moving each dot slightly at random",
             ],
             answer: 2,
             feedback: [
               "Colleagues know each other's years of service, so each point identifies a person and reveals their salary.",
-              "Colouring by job title adds another identifying attribute and makes matching points to people easier.",
+              "Years of service still show who each point is, so everyone could see which colleagues are paid more than others.",
               "Correct. With six people, any point-level chart is effectively a salary table; aggregate to a level that protects individuals.",
               "Small jitter leaves points close enough to identify, and the salary scale is still readable.",
             ],
@@ -3963,17 +4001,17 @@ Rewrite it as a short report section with an observation (with numbers and group
             type: "single",
             prompt: "A weekly dashboard for course managers has 40 panels. Managers say they only look at two of them. What is the best redesign step?",
             options: [
-              "Add colour to the 38 unused panels to draw attention to them",
+              "Move the two used panels to the top and keep the rest below",
               "List the decisions managers make weekly and keep panels that inform them",
               "Split the 40 panels across four tabs",
-              "Increase the dashboard refresh rate",
+              "Train managers to read all 40 panels",
             ],
             answer: 1,
             feedback: [
-              "Drawing attention to unused panels does not make them useful.",
+              "This makes the two easier to find, but 38 panels that inform no decision would still clutter the page.",
               "Correct. Dashboards should start from recurring questions and decisions, not from every available metric.",
               "Tabs hide the clutter without removing it; the panels still answer no one's question.",
-              "Fresher data does not help if the panels are not relevant.",
+              "Training does not make a panel relevant. Start from the decisions that managers make.",
             ],
             explain: "Design dashboards from the questions people check repeatedly; remove panels that never change a decision.",
           },
@@ -3983,18 +4021,18 @@ Rewrite it as a short report section with an observation (with numbers and group
   ],
   project: {
     title: "An honest exploratory report on a bundled dataset",
-    brief: `You are the analyst a team asks before anyone builds a model. Choose **one** of scikit-learn's bundled datasets (\`load_wine\`, \`load_diabetes\` or \`load_breast_cancer\`) or generate your own dataset with a seeded NumPy generator, and write an exploratory report that a colleague could rerun, check and build on.
+    brief: `You are the analyst a team asks before anyone builds a model. Choose **one** of scikit-learn's bundled datasets (\`load_wine\`, \`load_diabetes\` with \`scaled=False\`, or \`load_breast_cancer\`) or generate your own dataset with a seeded NumPy generator, and write an exploratory report that a colleague could rerun, check and build on.
 
 Your report answers two or three exploratory questions that you write down before you start. It must contain a cleaning log, at least five honest charts, comparisons with uncertainty, a privacy check on anything you would publish, and a limitations section. Because the bundled datasets are already clean, you will **inject realistic problems first** with a seeded script (for example: remove 15% of one column under a MAR mechanism, add duplicate rows, write some values in a different unit, add inconsistent category labels) and then detect and fix them as if you had received the data that way. This lets you check your cleaning against the truth.
 
-Everything runs on a laptop with Python, pandas, NumPy and matplotlib. Nothing is downloaded.`,
+Everything runs on a laptop with Python, pandas, NumPy, matplotlib and scikit-learn installed. There is no data to download.`,
     requirements: [
       "A written question log with 2-3 exploratory questions, each with its unit of analysis, population, measure and what result would weaken it",
-      "A provenance note for the dataset, citing its scikit-learn documentation page, and a data-minimisation note",
+      "A provenance note for the dataset, citing its scikit-learn documentation page (or, for a generated dataset, the generating code and seed), and a data-minimisation note",
       "A single script that runs top to bottom, prints a data fingerprint and library versions, and seeds every random step",
       "A seeded problem-injection step and a cleaning log listing each rule, why it was applied and how many values it changed",
       "At least five saved charts, each with labelled axes and units, a title stating a finding, and an honest scale",
-      "At least one group comparison reported with a seeded bootstrap interval and group sizes",
+      "At least one group comparison reported with a seeded bootstrap interval and group sizes, resampling the independent unit if any person or item has several rows",
       "A check of at least one relationship within subgroups as well as pooled",
       "A published summary table with small cells suppressed (including complements) at a stated threshold",
       "A limitations section with at least four specific limitations and a hypotheses-for-modelling section",
@@ -4071,8 +4109,8 @@ Everything runs on a laptop with Python, pandas, NumPy and matplotlib. Nothing i
       },
       {
         name: "Small-cell check",
-        steps: "Inspect every published table and recompute each row total from the visible cells.",
-        expected: "No suppressed value can be recovered by subtraction, and no visible count is below the stated threshold.",
+        steps: "Inspect every published table. For each row or column that has hidden cells and a published total, subtract the visible cells from the total.",
+        expected: "No visible count is below the stated threshold, and no published total leaves exactly one hidden cell or hidden cells that sum to 0. Where the rule alone left such a case, categories are merged or the total is withheld.",
       },
       {
         name: "Chart review",
@@ -4085,7 +4123,7 @@ Everything runs on a laptop with Python, pandas, NumPy and matplotlib. Nothing i
         criterion: "Question framing and provenance",
         levels: {
           excellent: "Questions are precise and pre-registered in the log, with unit, population, measure and disconfirming results; provenance and minimisation are documented and justified.",
-          proficient: "Questions are clear with a defined unit and measure; provenance is recorded.",
+          proficient: "Questions state a unit, population, measure and disconfirming result, though some are loosely worded; provenance and minimisation are recorded briefly.",
           developing: "Questions are vague or written after the analysis; provenance is missing or generic.",
         },
       },
@@ -4093,7 +4131,7 @@ Everything runs on a laptop with Python, pandas, NumPy and matplotlib. Nothing i
         criterion: "Cleaning and reproducibility",
         levels: {
           excellent: "Every cleaning rule is in code with counts, missingness mechanisms are argued, and the script reruns exactly from a fresh session.",
-          proficient: "Cleaning is scripted and logged; the analysis reruns with minor manual steps.",
+          proficient: "Cleaning is scripted and logged, and the script reruns from top to bottom with the same numbers; the reasons given for some rules or missingness mechanisms are thin.",
           developing: "Cleaning is partly manual or unlogged; results cannot be reproduced reliably.",
         },
       },
@@ -4101,7 +4139,7 @@ Everything runs on a laptop with Python, pandas, NumPy and matplotlib. Nothing i
         criterion: "Statistical honesty",
         levels: {
           excellent: "Robust summaries match the questions, comparisons carry intervals and sample sizes, subgroup and pooled views are both shown, and multiple comparisons are acknowledged.",
-          proficient: "Summaries and comparisons are appropriate, with intervals on the main comparison.",
+          proficient: "Summaries are appropriate, the main comparison has an interval and group sizes, and one relationship is checked within subgroups as well as pooled.",
           developing: "Point estimates only, or causal claims from observational comparisons.",
         },
       },
@@ -4109,7 +4147,7 @@ Everything runs on a laptop with Python, pandas, NumPy and matplotlib. Nothing i
         criterion: "Chart design and accessibility",
         levels: {
           excellent: "Five or more charts with appropriate types, honest scales, direct labels, accessible colour and finding-based titles; verified in code.",
-          proficient: "Five charts with correct scales and labels; minor issues with colour or titles.",
+          proficient: "Five charts with honest scales, labelled axes and finding-based titles, none relying on colour alone; some chart types or annotations could be clearer.",
           developing: "Fewer than five charts, or charts with truncated bars, colour-only encodings or unlabelled axes.",
         },
       },
@@ -4117,7 +4155,7 @@ Everything runs on a laptop with Python, pandas, NumPy and matplotlib. Nothing i
         criterion: "Privacy and limitations",
         levels: {
           excellent: "Published tables apply suppression with complements at a stated threshold; limitations are specific and linked to concrete hypotheses for modelling.",
-          proficient: "Small cells are suppressed; limitations are specific.",
+          proficient: "Small cells and their complements are suppressed at a stated threshold; four limitations are specific, but their links to the hypotheses are loose.",
           developing: "Small cells are published, or limitations are generic.",
         },
       },
@@ -4222,14 +4260,14 @@ Everything runs on a laptop with Python, pandas, NumPy and matplotlib. Nothing i
         options: [
           "The groups differ by 6 points, and that is the figure the report should give",
           "The data is consistent with no difference and with a large one; more data is needed to say which",
-          "There is a 95% chance that the true difference between the groups is exactly 6 points",
+          "There is no real difference between the two groups: the interval includes zero",
           "The second group is better: its mean is higher than the first group's in this sample",
         ],
         answer: 1,
         feedback: [
           "The point estimate alone hides that the interval includes zero.",
           "Correct. With 8 per group, the interval is wide and includes zero, so the sign of the difference is uncertain.",
-          "The interval describes a range of plausible values, not a probability for one exact value.",
+          "Including zero means that no difference is possible, not that it is proven. A difference of 10 points also fits the data.",
           "The interval includes negative values, so even the direction is uncertain.",
         ],
         explain: "Report differences with intervals. A wide interval that includes zero means the data cannot settle the direction.",
@@ -4241,15 +4279,15 @@ Everything runs on a laptop with Python, pandas, NumPy and matplotlib. Nothing i
         options: [
           "Simpson's paradox in the combined training data",
           "Multiple comparisons across 25 slices",
-          "A truncated bar axis in the press release chart",
-          "Small-cell suppression",
+          "A point estimate reported without an interval",
+          "Selection bias in who was trained",
         ],
         answer: 1,
         feedback: [
           "Simpson's paradox is about a reversal between combined and subgroup data, not about searching many subgroups.",
           "Correct. One striking subgroup out of 25 is expected by chance; the result is a hypothesis to test on new data.",
-          "Axis choice is unrelated to how the subgroup was found.",
-          "Suppression protects privacy; it is not the problem here.",
+          "An interval would help, but the best of 25 slices can look convincing by chance even with one.",
+          "Nothing here says how people were chosen for training. The clue is one striking result picked from 25 searches.",
         ],
         explain: "The more slices you search, the more likely a chance pattern appears. Treat it as a hypothesis and confirm it.",
       },
@@ -4293,14 +4331,14 @@ print(len(flagged), "values flagged")`,
           "Label each line directly at its end, and vary line style as well as colour",
           "Make the legend larger and move it closer to the lines it describes",
           "Use four shades of red, giving the courses a related family look",
-          "Switch to a 3D line chart with a deeper perspective for each course",
+          "Thicken all four lines and darken their colours by the same amount",
         ],
         answer: 0,
         feedback: [
           "Correct. Direct labels and a second visual cue mean readers do not depend on telling colours apart.",
           "A larger legend still requires matching colours, which is the problem.",
           "Shades of one hue are even harder to tell apart for categorical groups.",
-          "3D adds distortion and makes lines harder to read.",
+          "The colours would still be close in lightness, so readers would still struggle to match a line to its course.",
         ],
         explain: "Never rely on colour alone. Direct labels plus a second cue (line style, markers) make charts readable for everyone.",
       },
@@ -4332,14 +4370,14 @@ print(len(flagged), "values flagged")`,
         options: [
           "Five scatter plots in a row with shared axes, one per course",
           "One scatter plot of all five courses, each drawn in its own colour",
-          "A pie chart of the average quiz score in each course",
+          "A bar chart of the average quiz score in each course",
           "A table of the five within-course correlation coefficients",
         ],
         answer: 0,
         feedback: [
           "Correct. Small multiples with shared axes let readers compare the pattern across courses by position.",
           "Five overlapping colours are hard to separate, and differences between courses get lost.",
-          "A pie of averages hides the relationship entirely.",
+          "Averages compare the courses with each other but leave out study time, so the relationship is missing.",
           "Correlations alone hide shape, as Anscombe's quartet shows.",
         ],
         explain: "To compare a pattern across groups, use small multiples with shared axes.",
@@ -4349,23 +4387,23 @@ print(len(flagged), "values flagged")`,
         scenario: "A published chart shows quiz failure counts by course and by gender. In one course, one gender has 2 learners, and the course total is shown in the same chart.",
         prompt: "Which approach best protects those learners while answering a question about gender differences overall?",
         options: [
-          "Keep the chart unchanged but draw the small bar in a much lighter colour",
+          "Keep the chart but replace that course's name with a code letter",
           "Show the chart without the course total",
           "Chart rates by gender across all courses, with n and suppression",
-          "Add a footnote stating that nobody in the small group can be identified",
+          "Keep the chart but show failure percentages for that course, not counts",
         ],
         answer: 2,
         feedback: [
-          "Colour does not hide the count; the bar is still readable.",
+          "Readers can often work out which course it is, and the count for the group of 2 is still there.",
           "Other published tables may still include the total, which enables differencing.",
           "Correct. Aggregating to the level the question needs removes the small cells, and suppression covers any that remain.",
-          "A footnote asserting safety does not make the learners less identifiable.",
+          "With 2 learners, 0%, 50% or 100% gives the count away at once.",
         ],
         explain: "Aggregate to the level the question needs and suppress small cells and their complements.",
       },
       {
         type: "order",
-        prompt: "Put the steps for producing a verified matplotlib chart in a script in order.",
+        prompt: "Put the steps for producing a verified matplotlib chart in a script in order. Plot the data before you label it.",
         items: [
           "Select the Agg backend",
           "Create the figure and axes with plt.subplots",

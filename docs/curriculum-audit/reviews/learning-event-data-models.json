@@ -1,0 +1,198 @@
+{
+ "course": "learning-event-data-models",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 25,
+  "educationalClarity": 20,
+  "practicalExercises": 15,
+  "assessmentQuality": 15,
+  "curriculumStructure": 10,
+  "capstoneQuality": 10,
+  "accessibilityPresentation": 5
+ },
+ "total": 100,
+ "rationale": {
+  "technicalAccuracy": "Ran the minimise solution on the new allowlist: all canonical result and context fields kept, email and ip dropped. Schema parses with 8 declared required names; 65/65 solution checks pass.",
+  "educationalClarity": "SQL lesson now introduces all three tables before using them.",
+  "practicalExercises": "Allowlist now keeps the fields later metrics need, each with a stated purpose.",
+  "assessmentQuality": "The distractor is no longer absolute; key and feedback remain correct.",
+  "curriculumStructure": "Logical build from events to schemas, standards, storage and metrics; nothing material.",
+  "capstoneQuality": "Graded learner and instructor fields are now specified, with a consistent xAPI mapping.",
+  "accessibilityPresentation": "Clean, consistent formatting."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 83,
+   "findings": {
+    "critical": 0,
+    "major": 9,
+    "minor": 5
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 95
+  },
+  {
+   "round": "check of the corrections",
+   "total": 100
+  }
+ ],
+ "contentHash": "8a02f9731f84a93e",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "json-schema-for-events",
+   "problem": "The course's own canonical quiz_submitted 1.0 event (lesson anatomy-of-a-learning-event) has a top-level context object. This schema declares no context property and sets additionalProperties false, so that event is rejected. The envelope listed under 'Sharing an envelope' also omits context, although lesson 2.1 and the capstone require it.",
+   "status": "fixed",
+   "change": "Added context to the schema properties and the envelope sentence."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "versioning-and-schema-evolution",
+   "problem": "Lesson json-schema-for-events pins \"schemaVersion\": { \"enum\": [\"1.0\"] }. A 1.1 schema written the same way (enum [\"1.1\"]) rejects every 1.0 event, so no minor bump is backwards compatible by the course's own definition, and the exercise's checker would report enum:schemaVersion:1.0. The course never says the enum must accumulate versions.",
+   "status": "fixed",
+   "change": "Added rule that minor versions accept earlier minors, with ingestion keys."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "versioning-and-schema-evolution",
+   "problem": "Contradicts the table, key term and check:0. Making an optional property required is forwards compatible (old consumers handle the new events), so by this sentence it would not be breaking, yet the lesson calls it breaking.",
+   "status": "fixed",
+   "change": "Redefined breaking change."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "versioning-and-schema-evolution",
+   "problem": "The course's quiz_submitted 1.0 (lessons 2.1 and 3.1) stores raw marks in result.score/maxScore. Running this upcaster on such an event returns result {score: undefined, maxScore: 100, scoreIsPercentage: true}: the real marks are destroyed (run in Node).",
+   "status": "fixed",
+   "change": "Upcaster now applies only to a legacy_quiz_score type."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "idempotency-and-deduplication",
+   "problem": "Against the learning_events table of the previous lesson, this INSERT omits schema_version and received_at, both NOT NULL without a default. SQLite raises 'NOT NULL constraint failed: learning_events.schema_version' and stores nothing (run).",
+   "status": "fixed",
+   "change": "Added both columns."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "deriving-metrics-in-sql",
+   "problem": "The query groups by actor_id only and has no quiz filter, so it mixes all quizzes, including practice quizzes: the exact bug metrics-and-governance:assessment:0 asks learners to find. The course defines both metrics for the final quiz.",
+   "status": "fixed",
+   "change": "Group by actor and course; stated the final-quiz-only assumption."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "deriving-metrics-in-sql",
+   "problem": "The lesson says the definitions 'carry over exactly', but active days is defined over lesson_completed, quiz_submitted and item_answered. This query reads only quiz_events (missing lesson completions) with no event_type filter. The completion query likewise implements only the lessons half, not the passing final-quiz attempt.",
+   "status": "fixed",
+   "change": "Query uses learning_events with the three types; added note on the passing-attempt half."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "metrics-and-governance:assessment:2",
+   "problem": "The keyed answer is false. A session span is not an upper bound on study time: study before the first event or after the last one is unobserved, as lesson why-time-on-task-misleads and this option's own feedback say.",
+   "status": "fixed",
+   "change": "Reworded options; feedback order and key unchanged."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "append-only-event-tables",
+   "problem": "The only trigger shown is BEFORE UPDATE. With it in place, DELETE still succeeds and INSERT OR REPLACE overwrites an existing row (run in SQLite). A learner copying it does not have an append-only table.",
+   "status": "fixed",
+   "change": "Added delete trigger, pragma and explanation, including the retention process."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "versioning-and-schema-evolution",
+   "problem": "Widening a type (integer to number, or adding \"null\" to the allowed types) keeps every stored event valid. The exercise solution also flags these.",
+   "status": "fixed",
+   "change": "Table row says usually no, with the checker's stricter rule."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "data-minimisation-by-design",
+   "problem": "ALLOW omits schemaVersion and context, which lessons 2.1 and 3.x require. Applied at ingestion it would strip them.",
+   "status": "fixed",
+   "change": "Added both to ALLOW and the raw event."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "building-a-subset-validator:exercise",
+   "problem": "`in` follows the prototype chain: \"constructor\" in {id:...} is true, so a property named constructor or toString slips past additionalProperties false (run). The lesson code and minimise use the same operator for membership.",
+   "status": "fixed",
+   "change": "Object.hasOwn in validator lesson code, solutions, minimise and hints."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "deriving-learner-metrics-in-js",
+   "problem": "The exercise, example and SQL never apply voids, so none implements the definition.",
+   "status": "fixed",
+   "change": "Stated that voided attempts are already removed, in the SQL lesson and exercise prompt."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Five or more schemas, validator, 10+ tests, converter for three types, SQL store with four metrics, a full data dictionary and a written justification are unlikely to fit 6 hours. assignment_graded also needs an instructor actor and a grading verb, neither taught (the $defs actor allows learners only).",
+   "status": "fixed",
+   "change": "estimatedMinutes 600; added milestone check naming instructor actor and the ADL scored verb."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "data-minimisation-by-design",
+   "problem": "The allowlist offered for quiz_submitted still drops result.success, result.durationSeconds and context.source from the course's canonical event. The completion metric needs result.success, and this lesson's own table relies on app version in place of the user-agent string.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "json-schema-for-events",
+   "problem": "context is now declared and listed as part of the shared envelope, but it is not required, so an event with no context passes although lesson 2.1 and the capstone treat it as part of every event.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "deriving-metrics-in-sql",
+   "problem": "The lesson now queries three tables: quiz_events, lesson_events (never defined) and learning_events (the corrected active-days query).",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "metrics-and-governance:assessment:2",
+   "problem": "The key is the only hedged option; the three distractors are absolute ('only', 'at all', 'exact'), so it can be picked without the lesson.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The check says to allow an instructor actor but nothing says where the graded learner is recorded or what the instructor id pattern is, so per-learner grades and the xAPI statement cannot be attributed from this guidance.",
+   "status": "fixed"
+  }
+ ],
+ "couldNotVerify": [
+  "xAPI and Caliper lessons are unchanged and were not rechecked",
+  "SQL exercises were not run"
+ ]
+}

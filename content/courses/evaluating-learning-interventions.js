@@ -67,12 +67,17 @@ The final modules are practical. You design a small evaluation for your own sett
     {
       title: "Cheung & Slavin (2016), How methodological features affect effect sizes in education",
       url: "https://doi.org/10.3102/0013189X16656615",
-      note: "Shows how sample size, measure type, design and duration shape the effect sizes that studies report",
+      note: "Shows how publication type, sample size, measure type and design shape the effect sizes that studies report",
     },
     {
       title: "Simpson (2017), The misdirection of public policy: comparing and combining standardised effect sizes",
       url: "https://doi.org/10.1080/02680939.2017.1280183",
       note: "A sharp argument for why effect sizes from different studies cannot simply be ranked or averaged",
+    },
+    {
+      title: "Hedges & Hedberg (2007), Intraclass correlation values for planning group-randomized trials in education",
+      url: "https://doi.org/10.3102/0162373707299706",
+      note: "A source of ICC values for achievement outcomes when you plan a trial that allocates whole schools",
     },
     {
       title: "Lortie-Forgues & Inglis (2019), Rigorous large-scale educational RCTs are often uninformative",
@@ -521,7 +526,7 @@ The model has been criticised, and you should hold it loosely. The levels are no
 
 There are good reasons to distrust reaction data as a measure of learning. Learners' sense of how well they are learning is often wrong. Bjork, Dunlosky and Kornell (2013) reviewed evidence that learners misread fluency during study as learning, and that "desirable difficulties" such as spacing and retrieval feel harder but produce more durable learning.
 
-Two studies show this directly. In Roediger and Karpicke (2006), students who restudied a passage were more confident than students who practised recall, yet the recall group did better after two days and after a week. In Kornell and Bjork (2008), interleaving paintings by different artists improved learners' ability to classify new paintings, yet most participants believed blocking had helped more.
+Two studies show this directly. In Roediger and Karpicke (2006), students who restudied a passage were more confident than students who practised recall, yet the recall group did better a week later. In Kornell and Bjork (2008), interleaving paintings by different artists improved learners' ability to classify new paintings, yet most participants believed blocking had helped more.
 
 The implication is uncomfortable. A session built on effective but effortful methods may score *lower* on satisfaction than a fluent, entertaining one that teaches less. If you judge by reaction alone, you can systematically reward the wrong design.
 
@@ -621,14 +626,14 @@ He also decides how to read them. The four-week learning test matters more than 
               prompt: "A school wants to know whether a coaching programme will change teachers' classroom practice. Following Guskey (2002), why is an end-of-session attitude survey a weak indicator?",
               options: [
                 "Attitude surveys take too long to administer and analyse to be worth running at the end of a session",
-                "Teachers always answer attitude surveys dishonestly, so no result from one can ever be believed",
-                "Teachers' attitudes are fixed by their experience and never change at any point after initial training",
+                "Teachers tend to give the answers they think trainers want, so early ratings mostly reflect politeness",
+                "Attitudes settle during initial training, so a single session is unlikely to move them much later",
                 "Beliefs often shift after teachers see pupils improve, so early attitudes may not predict practice",
               ],
               answer: 3,
               feedback: [
                 "Surveys are quick to run. Their weakness is what they can tell you, not how long they take.",
-                "There is no reason to assume dishonesty. The issue is the timing of belief change, not honesty.",
+                "Politeness can colour ratings, but Guskey's point is about timing: beliefs often change only after teachers see pupils improve.",
                 "Guskey's point is that beliefs do change, but often after outcomes improve.",
                 "Correct: Guskey argued belief change often follows seeing improved pupil results, so early enthusiasm or scepticism is a poor guide to later change.",
               ],
@@ -695,7 +700,7 @@ He also decides how to read them. The four-week learning test matters more than 
             prompt: "A trainer switches from lecture-and-summary to retrieval-based activities. Satisfaction ratings fall slightly. What should she do next?",
             options: [
               "Make the retrieval activities easier until ratings recover, so participants stay engaged with the new approach",
-              "Ignore all feedback from participants in future, since their ratings tell her nothing about learning",
+              "Keep the change and stop collecting ratings, since participants are poor judges of their own learning",
               "Check a delayed learning measure before deciding, since effortful methods can feel less effective",
               "Switch back immediately, because satisfaction is the best indicator of learning",
             ],
@@ -722,7 +727,7 @@ He also decides how to read them. The four-week learning test matters more than 
               "The scheme worked, because nine sessions per pupil were delivered and attended",
               "The scheme was not adequately tested, so the result says little about the tutoring model",
               "The reading test was not sensitive enough to pick up the gains tutoring produces",
-              "Tutoring does not improve reading, since even nine sessions produced no gain at all",
+              "The tutoring model is weak, because pupils who had nine sessions should still show some gain",
             ],
             answer: 1,
             feedback: [
@@ -866,15 +871,15 @@ Moving from 9 to 3 points didn't come from new data. It came from asking what th
               scenario: "A fictional sixth-form college reports that students who used its new online revision platform scored on average half a grade higher than students who did not. Use was optional.",
               prompt: "What is the strongest reason to doubt that the platform caused the difference?",
               options: [
-                "The college should have used a different exam, because one exam cannot capture revision gains",
-                "Online revision platforms cannot affect exam results, because exams test understanding built in class",
+                "One end-of-year exam is too distant from revision activity to show what the platform changed",
+                "Usage logs were not checked, so users may not have spent enough time on it for any effect to appear",
                 "Half a grade is too small a difference to matter for students' futures",
                 "Students who chose to use it may have been more motivated or higher-attaining already",
               ],
               answer: 3,
               feedback: [
                 "The exam is not the problem. The comparison group is.",
-                "There is no reason to rule this out in principle. The question is whether this comparison shows it.",
+                "Dose is worth recording, but even heavy use would not show what these students would have scored without the platform.",
                 "Half a grade could matter a great deal. The issue is whether the platform caused it.",
                 "Correct: optional use invites selection bias. Motivation or prior attainment could explain the gap even if the platform did nothing.",
               ],
@@ -884,10 +889,10 @@ Moving from 9 to 3 points didn't come from new data. It came from asking what th
               type: "single",
               prompt: "Why does random allocation give a more credible counterfactual than matching on prior attainment?",
               options: [
-                "It always produces larger effects, because it removes the noise that hides real benefits",
+                "It tends to produce larger effects, because chance allocation removes noise that hides benefits",
                 "It balances unmeasured factors, such as motivation, on average, as well as measured ones",
                 "It removes the need for a pre-test, since the groups start out equal by design",
-                "It guarantees that the two groups are identical in every way, measured or unmeasured",
+                "It makes the two groups match on each characteristic, so later differences must be causal",
               ],
               answer: 1,
               feedback: [
@@ -942,8 +947,8 @@ Clustering has a cost. Learners in the same class share a teacher and a timetabl
 Imagine a fictional trust with 16 primary schools testing a structured oral-language programme for Reception classes. The programme is delivered by class teachers to whole classes.
 
 1. **Unit.** Randomising children within a class would be unworkable, because the teacher delivers to everyone. Randomising classes within schools risks contamination, because teachers share planning. The trust randomises **schools**: 8 to the programme, 8 to continue as usual.
-2. **Allocation.** The 16 schools are paired by size and prior results, then one school in each pair is chosen by coin toss. Pairing reduces chance imbalance with so few clusters.
-3. **Pre-test.** All children take a short language assessment in September.
+2. **Pre-test.** All children take a short language assessment in September, before any school knows its group.
+3. **Allocation.** The 16 schools are paired by size and prior results, then one school in each pair is chosen by coin toss. Pairing reduces chance imbalance with so few clusters.
 4. **Delivery and monitoring.** Programme schools record sessions delivered. Control schools are asked not to use the materials, and are offered them the following year as a **waitlist** control.
 5. **Post-test.** In July, assessors who don't know which schools had the programme give the same type of assessment.
 6. **Analysis.** All children are analysed in their allocated group (intention-to-treat). The analysis accounts for children being clustered in schools and adjusts for the September scores.
@@ -1006,14 +1011,14 @@ With only 16 schools, the trust also accepts that the estimate will be imprecise
               prompt: "What is the main problem with this plan?",
               options: [
                 "Thirty pupils is too few for a mean to be calculated for the tutored group",
-                "Attendance has no bearing on the effect of tutoring, so dropping non-attenders changes nothing",
+                "Dropping non-attenders is fair, because pupils who missed sessions never received the tutoring",
                 "Regular attenders are self-selected, so the comparison is no longer protected by randomisation",
                 "Control pupils should also be dropped at random to make the groups equal in size",
               ],
               answer: 2,
               feedback: [
                 "A mean can be calculated from thirty pupils. The issue is bias, not arithmetic.",
-                "Attendance probably does affect the benefit received. That is exactly why selecting on it creates bias.",
+                "It sounds fair, but it keeps only the keener tutored pupils while the control group keeps everyone.",
                 "Correct: pupils who attend regularly probably differ in motivation or circumstances, so comparing them with the whole control group is biased.",
                 "Dropping control pupils at random would not fix the problem, because the treated subgroup is still self-selected.",
               ],
@@ -1024,7 +1029,7 @@ With only 16 schools, the trust also accepts that the estimate will be imprecise
               prompt: "A new whole-class questioning technique is to be trialled. Why would randomising individual pupils within classes be a poor choice?",
               options: [
                 "Randomising individual pupils makes a post-test unnecessary, because allocation alone shows the effect",
-                "Pupils cannot be randomised for ethical reasons, because every child is entitled to the same teaching",
+                "Randomising pupils within one class is ethically harder to justify than randomising whole classes",
                 "Individual randomisation always needs more pupils than cluster randomisation",
                 "The technique is used with the whole class, so the pupils in both groups would experience it",
               ],
@@ -1160,7 +1165,7 @@ console.log(treatedChange - comparisonChange);`,
               type: "single",
               prompt: "A support programme goes to all pupils scoring below 40 on a screening test. Why does comparing pupils who scored 38 or 39 with those who scored 40 or 41 give a credible estimate?",
               options: [
-                "It includes every pupil in the school, so the estimate applies to the whole population",
+                "The screening test assigns support by a fixed rule, so the estimate applies to pupils at any score",
                 "Pupils near the cut-off are the ones who benefit most from any programme, so effects are easy to see",
                 "Pupils just either side of the cut-off are very similar, so allocation there is close to random",
                 "It avoids the need to measure outcomes later, because the screening test has already sorted the pupils",
@@ -1308,7 +1313,7 @@ Neither is right in general. The choice depends on the question. If you want to 
 
 A **researcher-made measure** is designed by the people evaluating the intervention, often to match its content closely. A **standardised measure** is developed independently, with established procedures and norms, and was not designed around any one programme.
 
-Cheung and Slavin (2016) examined how features of studies relate to the effect sizes they report. They found that researcher-made measures, along with small samples, quasi-experimental designs and short durations, are associated with larger reported effect sizes. Researcher-made tests are not dishonest; they are often closely aligned to what was taught, and they may also be designed, consciously or not, around the intervention's strengths.
+Cheung and Slavin (2016) examined how features of studies relate to the effect sizes they report. They found that researcher-made measures, along with small samples, quasi-experimental designs and publication in journals, are associated with larger reported effect sizes. Researcher-made tests are not dishonest; they are often closely aligned to what was taught, and they may also be designed, consciously or not, around the intervention's strengths.
 
 The practical lesson is to read the outcome measure before you read the effect size. A big effect on a test the programme developers wrote is not the same claim as a big effect on an independent standardised test.
 
@@ -1426,8 +1431,8 @@ She also schedules the independent test six weeks after the programme ends, to c
               options: [
                 "Five measures are too few for a proper evaluation, which should cover every possible outcome",
                 "Choosing the outcome after seeing results inflates the chance of a spurious positive finding",
-                "Multiple outcomes are never allowed in an evaluation, because they make the findings too confusing",
-                "The largest effect is always on the most valid measure",
+                "An evaluation should have a single outcome, so the other four should not have been collected",
+                "The measure with the largest effect is the one most sensitive to learning, so it should lead",
               ],
               answer: 1,
               feedback: [
@@ -1561,14 +1566,14 @@ Without these steps, marker disagreement would have added noise that could hide 
               scenario: "A fictional evaluation uses a 6-item quiz as its outcome. The intervention group scores slightly higher, but the difference is very uncertain. A colleague suggests a 30-item test covering the same content.",
               prompt: "Why might the longer test help?",
               options: [
-                "Longer tests always produce larger effects, as pupils have more chances to show gains",
-                "A longer test is automatically more valid for any purpose, whatever its content",
+                "Longer tests produce larger raw gains, which in turn give the intervention a larger effect size",
+                "A longer test covers more material, so it is a more valid measure of what was taught",
                 "The intervention group will try harder on a longer test, making its advantage clearer",
                 "More items reduce the influence of each item's random error, so the scores are more reliable",
               ],
               answer: 3,
               feedback: [
-                "A more reliable test can make a standardised effect look larger by reducing noise, but there is no guarantee either way.",
+                "More items raise the raw points and the SD together, so a bigger raw gain does not mean a bigger effect size. A longer test helps by reducing random error.",
                 "Length improves reliability, but validity depends on whether the content suits the purpose.",
                 "Nothing suggests different effort between groups.",
                 "Correct: with more items, random quirks average out, reducing noise and improving precision.",
@@ -1701,7 +1706,7 @@ If Ms Ruiz had tested only the intervention group, she would have reported +8 an
               options: [
                 "The college should have selected the highest scorers instead, because their gains are easier to measure",
                 "Twelve points is too large a gain to be believable after only one term of support",
-                "A parallel version of the test should never be used, because the two versions cannot be fairly compared",
+                "A parallel version was used in December, so the two scores cannot be compared for the same students",
                 "Students picked for very low scores tend to score higher on retest anyway: regression to the mean",
               ],
               answer: 3,
@@ -1709,7 +1714,7 @@ If Ms Ruiz had tested only the intervention group, she would have reported +8 an
                 "Selecting high scorers would create the same problem in reverse.",
                 "Large gains are entirely possible. The question is how much the support class caused.",
                 "Parallel versions are often sensible, to avoid practice on identical items. They do not remove regression to the mean.",
-                "Correct: selection on low scores guarantees some rise on retest. Without a comparison group selected the same way, the 12 points overstate the effect.",
+                "Correct: selection on low scores makes a rise on retest likely even with no support. Without a comparison group selected the same way, the 12 points probably overstate the effect.",
               ],
               explain: "Regression to the mean inflates one-group evaluations of programmes for low scorers. Randomly splitting eligible students into immediate and waitlist groups would separate the effect from the regression.",
             },
@@ -2069,8 +2074,8 @@ Kraft (2020) proposed benchmarks based on what causal education studies actually
 | Effect size | Kraft's label |
 |---|---|
 | Under 0.05 SD | Small |
-| 0.05 to 0.20 SD | Medium |
-| Over 0.20 SD | Large |
+| 0.05 to under 0.20 SD | Medium |
+| 0.20 SD or more | Large |
 
 Notice the scope. These benchmarks apply to well-designed causal studies, such as randomised trials, using standardised achievement tests. They do not apply to a quasi-experiment with a researcher-made quiz, where much larger effects are common for the reasons Cheung and Slavin (2016) identified.
 
@@ -2102,7 +2107,7 @@ Imagine Priya, who chairs a fictional trust's curriculum committee. She is shown
 | C: memory strategy course | Matched comparison, 2 schools | Course team's own quiz | 0.85 | £40 |
 
 1. **C first.** Its 0.85 is the largest, but it comes from a weak design and a researcher-made measure. Kraft's benchmarks don't apply, and the effect is not comparable with A or B.
-2. **A and B.** Both are randomised with standardised outcomes, so Kraft's benchmarks apply. A is "medium" (0.05 to 0.20) and B is "large" (over 0.20).
+2. **A and B.** Both are randomised with standardised outcomes, so Kraft's benchmarks apply. A is "medium" (0.05 to under 0.20) and B is "large" (0.20 or more).
 3. **Cost.** B costs 100 times as much per pupil as A. Even if both effects were exactly right, B's gain per pound is far lower.
 4. **Decision framing.** Priya asks which outcome matters more to the trust, how many pupils each could reach within budget, and whether C could be tested properly before anyone relies on it.
 
@@ -2114,7 +2119,7 @@ Imagine Priya, who chairs a fictional trust's curriculum committee. She is shown
 
 ## Common misconceptions
 
-- **"Below 0.2 means it doesn't work."** For causal studies with standardised outcomes, effects of 0.05 to 0.20 are typical of worthwhile interventions.
+- **"Below 0.2 means it doesn't work."** For causal studies with standardised outcomes, effects from 0.05 to just under 0.20 are typical of worthwhile interventions.
 - **"A league table of effect sizes tells you what works best."** Effects depend on samples, measures and comparisons, so ranking them can mislead.
 - **"Bigger effects are always better buys."** Cost and scalability can reverse the ranking.
 
@@ -2144,18 +2149,18 @@ Imagine Priya, who chairs a fictional trust's curriculum committee. She is shown
             prompt: "Classify each fictional result using Kraft's (2020) benchmarks for causal studies with standardised achievement outcomes. If the benchmarks do not apply, choose that category.",
             categories: [
               "Small (under 0.05)",
-              "Medium (0.05 to 0.20)",
-              "Large (over 0.20)",
+              "Medium (0.05 to under 0.20)",
+              "Large (0.20 or more)",
               "Benchmarks do not apply",
             ],
             items: [
               {
                 text: "School-randomised trial, national reading test, effect 0.12",
-                category: "Medium (0.05 to 0.20)",
+                category: "Medium (0.05 to under 0.20)",
               },
               {
                 text: "Pupil-randomised trial, standardised maths test, effect 0.31",
-                category: "Large (over 0.20)",
+                category: "Large (0.20 or more)",
               },
               {
                 text: "Large randomised trial, standardised science test, effect 0.02",
@@ -2167,14 +2172,14 @@ Imagine Priya, who chairs a fictional trust's curriculum committee. She is shown
               },
               {
                 text: "Randomised trial, standardised writing assessment, effect 0.07",
-                category: "Medium (0.05 to 0.20)",
+                category: "Medium (0.05 to under 0.20)",
               },
               {
                 text: "Before-and-after study with no comparison group, programme's own test, effect 1.1",
                 category: "Benchmarks do not apply",
               },
             ],
-            explain: "Kraft's benchmarks are for causal studies with standardised achievement outcomes. Within that scope, under 0.05 is small, 0.05 to 0.20 medium and over 0.20 large. Results from weak designs or researcher-made tests fall outside that scope and cannot be judged against it.",
+            explain: "Kraft's benchmarks are for causal studies with standardised achievement outcomes. Within that scope, under 0.05 is small, 0.05 to under 0.20 is medium and 0.20 or more is large. Results from weak designs or researcher-made tests fall outside that scope and cannot be judged against it.",
           },
           check: [
             {
@@ -2185,7 +2190,7 @@ Imagine Priya, who chairs a fictional trust's curriculum committee. She is shown
                 "The board member is right: effects under 0.2 are too small to justify any spending",
                 "The effect is large, because finding it across 60 schools makes it more impressive",
                 "By Kraft's benchmarks for causal studies, 0.10 is a medium effect, and at £8 may be good value",
-                "Effect sizes from a single trial cannot be interpreted without a meta-analysis to compare against",
+                "An effect of 0.10 is small on Cohen's scale, so it only matters if later trials find it larger",
               ],
               answer: 2,
               feedback: [
@@ -2201,23 +2206,23 @@ Imagine Priya, who chairs a fictional trust's curriculum committee. She is shown
               prompt: "Why might ranking interventions by their average effect size across many studies mislead?",
               options: [
                 "Effect sizes depend on samples, measures, comparisons and designs, which differ between studies",
-                "Averages can never be used in education research, because every school and every class is different",
+                "Each average pools different schools and classes, so sampling error alone can reorder the table",
                 "Larger effects are always found in older studies, so newer interventions look weaker than they are",
-                "Effect sizes are always calculated incorrectly, so any ranking based on them is bound to be wrong",
+                "Each meta-analysis uses its own formula, so converting them all to Hedges' g would fix the ranking",
               ],
               answer: 0,
               feedback: [
                 "Correct: this is Simpson's (2017) argument. Differences in study features, not just in interventions, drive effect sizes.",
                 "Averages can be useful with care. The issue is averaging unlike quantities.",
                 "Nothing in the lesson supports this claim.",
-                "The calculations can be correct. The problem is comparability.",
+                "A common formula does not make different samples, measures or comparisons alike.",
               ],
               explain: "An effect size describes a study as much as an intervention, so cross-study rankings need great caution.",
             },
           ],
           takeaways: [
             "Cohen's 0.2, 0.5 and 0.8 were rough defaults, not standards for judging education interventions.",
-            "For causal studies with standardised achievement outcomes, Kraft treats under 0.05 as small, 0.05 to 0.20 as medium and over 0.20 as large, always weighed with cost and scalability.",
+            "For causal studies with standardised achievement outcomes, Kraft treats under 0.05 as small, 0.05 to under 0.20 as medium and 0.20 or more as large, always weighed with cost and scalability.",
             "Effect sizes from different samples, measures and designs are not directly comparable.",
           ],
         },
@@ -2266,6 +2271,8 @@ Here z₍α/2₎ = 1.96 for 5% two-sided significance and z₍β₎ = 0.84 for 8
 | 0.20 | 392 |
 | 0.10 | 1,568 |
 | 0.05 | 6,272 |
+
+For cluster designs, multiply by the **design effect**, \`1 + (m − 1) × ICC\`. Here m is the number of learners per cluster, and ICC (intraclass correlation) is the share of outcome variance that lies between clusters. With m = 25 and ICC = 0.15 (illustrative), the design effect is 4.6, so 392 per group becomes about 1,804. Take the ICC for your own study from published values for a similar outcome and setting. Hedges and Hedberg (2007), listed in this course's resources, compiled ICCs of academic achievement for planning trials that allocate whole schools.
 
 Recall from the previous lesson that well-run school trials with standardised outcomes often find effects between 0.05 and 0.20. Detecting effects of that size reliably takes hundreds to thousands of learners per group, *before* allowing for clustering, which raises the numbers considerably. Lortie-Forgues and Inglis (2019) found that many large, rigorous educational trials produced small effects with wide confidence intervals, so they could not tell whether the interventions worked. Module 6 returns to why.
 
@@ -2317,7 +2324,7 @@ Imagine Tom, a head of maths at a fictional school, who plans to trial a homewor
             type: "code",
             language: "javascript",
             title: "How many learners do you need?",
-            prompt: `Write two functions. All numbers in the tests are fictional planning values.
+            prompt: `Write three functions. All numbers in the tests are fictional planning values.
 
 1. \`nPerGroup(d)\` returns the approximate number of learners needed **per group** to detect an effect of size \`d\` with 80% power at 5% two-sided significance:
 
@@ -2325,7 +2332,9 @@ Imagine Tom, a head of maths at a fictional school, who plans to trial a homewor
 
    Use the constants \`Z_ALPHA = 1.96\` and \`Z_BETA = 0.84\` from the starter. If \`d\` is negative, use its absolute value. **Round up** to the next whole number with \`Math.ceil\`, because you cannot recruit part of a learner.
 
-2. \`withAttrition(n, rate)\` returns how many learners to recruit per group if a proportion \`rate\` (for example 0.15 for 15%) is expected to leave before the post-test: \`n / (1 − rate)\`, rounded up with \`Math.ceil\`.`,
+2. \`withAttrition(n, rate)\` returns how many learners to recruit per group if a proportion \`rate\` (for example 0.15 for 15%) is expected to leave before the post-test: \`n / (1 − rate)\`, rounded up with \`Math.ceil\`.
+
+3. \`withClustering(n, m, icc)\` returns how many learners are needed per group if whole classes or schools are allocated, with \`m\` learners in each: \`n × (1 + (m − 1) × icc)\`, rounded up with \`Math.ceil\`.`,
             starter: `const Z_ALPHA = 1.96; // 5% two-sided significance
 const Z_BETA = 0.84;  // 80% power
 
@@ -2334,6 +2343,10 @@ function nPerGroup(d) {
 }
 
 function withAttrition(n, rate) {
+  return undefined;
+}
+
+function withClustering(n, m, icc) {
   return undefined;
 }
 `,
@@ -2347,6 +2360,10 @@ function nPerGroup(d) {
 
 function withAttrition(n, rate) {
   return Math.ceil(n / (1 - rate));
+}
+
+function withClustering(n, m, icc) {
+  return Math.ceil(n * (1 + (m - 1) * icc));
 }
 `,
             tests: [
@@ -2370,11 +2387,20 @@ function withAttrition(n, rate) {
                 name: "63 per group with 15% expected attrition means recruiting 75",
                 check: "withAttrition(63, 0.15) === 75",
               },
+              {
+                name: "392 per group in classes of 25 with ICC 0.15 becomes 1,804",
+                check: "withClustering(392, 25, 0.15) === 1804",
+              },
+              {
+                name: "63 per group in classes of 20 with ICC 0.10 becomes 183",
+                check: "withClustering(63, 20, 0.10) === 183",
+              },
             ],
             hints: [
               "Math.pow(x, 2) or x * x squares a number.",
               "For d = 0.5: (1.96 + 0.84) / 0.5 = 5.6, 5.6² = 31.36, × 2 = 62.72, rounded up to 63.",
               "For attrition: 63 / 0.85 ≈ 74.1, rounded up to 75.",
+              "For clustering, work out the design effect first. With m = 20 and ICC = 0.10 it is 1 + 19 × 0.10 = 2.9.",
             ],
           },
           check: [
@@ -2384,14 +2410,14 @@ function withAttrition(n, rate) {
               prompt: "What is wrong with the conclusion?",
               options: [
                 "The interval fits no effect and a large benefit, so the study is inconclusive, not negative",
-                "Confidence intervals for an effect cannot include negative values, so the interval is wrong",
+                "The interval reaches below zero, so the programme is as likely to harm learners as to help them",
                 "The effect of 0.30 proves the intervention worked, because it is above zero",
                 "Nothing is wrong: a non-significant result proves the intervention did not work",
               ],
               answer: 0,
               feedback: [
                 "Correct: the study was too small to distinguish no effect from a sizeable one. That is absence of evidence, not evidence of absence.",
-                "Intervals for d can include negative values, which would indicate harm.",
+                "Harm remains possible, but most of the interval is positive, so the two are not equally supported.",
                 "The point estimate alone ignores the very wide uncertainty.",
                 "Non-significance in an underpowered study does not show that there is no effect.",
               ],
@@ -2413,7 +2439,7 @@ function withAttrition(n, rate) {
           ],
           takeaways: [
             "Every effect size has sampling uncertainty; read the confidence interval, not just the point estimate.",
-            "Sample size per group for 80% power is roughly 2 × ((1.96 + 0.84)/d)², so small effects need very large samples.",
+            "Sample size per group for 80% power is roughly 2 × ((1.96 + 0.84)/d)², so small effects need very large samples. For cluster designs, multiply by the design effect.",
             "An underpowered study's null result is absence of evidence, not evidence of absence.",
           ],
         },
@@ -2455,8 +2481,8 @@ function withAttrition(n, rate) {
             answer: 1,
             feedback: [
               "The result can be interpreted against benchmarks for this kind of study.",
-              "Correct: 0.05 to 0.20 is medium on Kraft's benchmarks, and cost should be weighed alongside size.",
-              "Kraft's large category starts above 0.20.",
+              "Correct: 0.05 to under 0.20 is medium on Kraft's benchmarks, and cost should be weighed alongside size.",
+              "Kraft's large category starts at 0.20.",
               "Cohen's labels were rough defaults and set an unrealistic bar for school trials.",
             ],
             explain: "Kraft's benchmarks suit causal studies with standardised achievement outcomes, and he stresses cost and scalability as well as size.",
@@ -2469,6 +2495,7 @@ function withAttrition(n, rate) {
               "One used a researcher-made test and the other a standardised test",
               "Both studies reported Hedges' g, to two decimals, with intervals",
               "One compared with no teaching, the other with a strong alternative",
+              "Both studies had about 120 learners in each of their two groups",
             ],
             answers: [0, 1, 3],
             feedback: [
@@ -2476,6 +2503,7 @@ function withAttrition(n, rate) {
               "Correct: measure type strongly affects effect size (Cheung & Slavin, 2016).",
               "Reporting the same statistic in the same way helps comparability; it doesn't harm it.",
               "Correct: the comparison condition changes what the difference means.",
+              "Similar sample sizes give similar precision, which makes comparison easier.",
             ],
             explain: "Simpson (2017) argues that differences in samples, measures and comparisons make standardised effects from different studies hard to compare.",
           },
@@ -2567,7 +2595,7 @@ Imagine you are reading a fictional report on a tablet-based maths app in eight 
 ## How strong is the evidence?
 
 - Selection, differential attrition and contamination can bias estimates of an intervention's effect, and the direction of bias can often be reasoned about from the design. This is design logic rather than a single finding.
-- **Established**: Studies with quasi-experimental designs, small samples, short durations and researcher-made measures tend to report larger effects (Cheung & Slavin, 2016).
+- **Established**: Studies with quasi-experimental designs, small samples and researcher-made measures tend to report larger effects, as do published articles (Cheung & Slavin, 2016).
 - **Contested**: The Hawthorne effect. Reanalyses of the original studies dispute the classic interpretation, and evidence on how large and general such effects are is mixed.
 - How large and common novelty effects are in educational interventions is not well established. The concern is reasonable, but its size in any particular study is usually unknown, which is why longer follow-up matters.`,
           keyTerms: [
@@ -2810,14 +2838,14 @@ Imagine a fictional meta-analysis of a "peer explanation" strategy with six stud
               prompt: "Why does publication bias tend to inflate the average effect in a meta-analysis?",
               options: [
                 "Journals routinely ask authors to inflate their effect sizes before they will accept a paper",
-                "Meta-analysts only include studies with negative results, to avoid looking biased",
+                "Meta-analyses weight each study equally, so small studies with large effects are counted twice",
                 "Published studies always use larger samples than unpublished ones, which produces larger effects",
                 "Positive, significant results are more likely to be published, which means lucky large effects are over-represented",
               ],
               answer: 3,
               feedback: [
                 "There is no such practice. The bias comes from which studies are published, not from altering numbers.",
-                "The reverse problem is the concern.",
+                "Meta-analyses usually give larger studies more weight. The concern here is which studies are available to include.",
                 "Small published studies are common, and they are where the bias shows most.",
                 "Correct: if null and negative results stay in the file drawer, the visible evidence is skewed upwards.",
               ],
@@ -2926,7 +2954,7 @@ The summaries made his shortlist better. They didn't make the decision for him.
               scenario: "A fictional head reads that an approach has a high average impact estimate in an evidence summary and plans to buy the first commercial programme she finds that claims to use that approach.",
               prompt: "What is the main weakness in this plan?",
               options: [
-                "Commercial programmes are always ineffective, because their makers have a stake in the results",
+                "A commercial programme usually beats the average for its approach, because it is better resourced",
                 "Evidence summaries are never useful for decisions, because their averages come from other people's schools",
                 "An approach-level average does not show that a given programme works, or will work in her school",
                 "She should choose the approach with the lowest cost regardless of evidence",
@@ -2945,14 +2973,14 @@ The summaries made his shortlist better. They didn't make the decision for him.
               prompt: "What does the What Works Clearinghouse add when it applies evidence standards to studies?",
               options: [
                 "It converts every study's effect into months of progress so that schools can compare them",
-                "It guarantees that any programme it reviews will work in every school that adopts it",
+                "It ranks programmes by their largest reported effect, so the strongest results come first",
                 "It checks whether each study's design can support a causal conclusion before counting it",
                 "It replaces the need for local evaluation, because its reviews already cover every setting",
               ],
               answer: 2,
               feedback: [
                 "That is not what evidence standards do.",
-                "No review can guarantee effects in every setting.",
+                "The largest reported effect often comes from a small or weak study, so it is a poor basis for ranking.",
                 "Correct: evidence standards filter out studies whose designs cannot support causal claims.",
                 "Local evaluation still tells you what happens in your context.",
               ],
@@ -3037,14 +3065,14 @@ The summaries made his shortlist better. They didn't make the decision for him.
             options: [
               "Adopt only the approach with the single highest estimate, to focus the schools' effort",
               "Use it to shortlist, then check programme evidence, cost and fit and evaluate locally",
-              "Adopt all three immediately, because the summary has already done the evaluation",
+              "Adopt the approach with the best average per pound, using the summary's cost ratings",
               "Ignore the summary and pick approaches teachers enjoy",
             ],
             answer: 1,
             feedback: [
               "Ranking by average impact can mislead because the averages are not directly comparable (Simpson, 2017).",
               "Correct: approach-level averages are a starting point; decisions need programme evidence, cost and local fit.",
-              "Summaries can't tell you the effect of a particular programme in your schools.",
+              "Cost helps with shortlisting, but an average cannot tell you how a particular programme will do in your schools.",
               "Teacher enjoyment matters for take-up, but discarding evidence loses valuable information.",
             ],
             explain: "Evidence summaries inform decisions; they do not make them.",
@@ -3331,14 +3359,14 @@ console.log(costPerTenth);`,
               prompt: "What is wrong with calling it free?",
               options: [
                 "The scheme should be costed only by the number of pupils, which is 24 in this case",
-                "Mentoring schemes are always expensive, because trained external mentors have to be hired and paid",
+                "Only extra spending counts, so the cost is whatever the school paid for training and materials",
                 "Nothing: no money changes hands, so the cost of the scheme really is zero",
                 "The 360 staff hours have an opportunity cost: they could have gone on planning or marking",
               ],
               answer: 3,
               feedback: [
                 "Cost per pupil comes after you count all ingredients, not instead of it.",
-                "Staff, not hired mentors, run this scheme. The point is not that mentoring is expensive, but that its cost must be counted.",
+                "A cash budget misses staff time, which the school could have used for something else.",
                 "Unpaid time is still a cost because something else is given up.",
                 "Correct: 12 × 30 = 360 hours of staff time is a real resource, even if it isn't invoiced.",
               ],
@@ -3526,15 +3554,15 @@ Imagine a fictional tutoring programme. A pilot in four schools, run by the desi
               "Adherence: whether the intended activities were carried out",
               "Dose: how many sessions learners actually received",
               "Effect size: how much learners' outcomes improved",
-              "Cost: how much the programme spent per learner",
+              "Responsiveness: how far learners engaged with sessions",
             ],
-            answers: [0, 1, 2],
+            answers: [0, 1, 2, 4],
             feedback: [
               "Correct: a session can follow the plan and still be delivered poorly.",
               "Correct: adherence checks whether core activities happened.",
               "Correct: dose is often the most revealing fidelity measure.",
               "Effect size is an outcome, not a dimension of fidelity.",
-              "Cost matters for the decision, but it describes resources, not whether the programme was delivered as intended.",
+              "Correct: a session can be delivered as planned and still fail to engage the learners.",
             ],
             explain: "Fidelity describes delivery: adherence, dose, quality and participant responsiveness. Outcomes are measured separately.",
           },
@@ -3599,12 +3627,12 @@ Imagine a fictional tutoring programme. A pilot in four schools, run by the desi
             type: "order",
             prompt: "Order these fictional options from most to least cost-effective, using cost per 0.1 SD.",
             items: [
-              "£10 per pupil, effect 0.05 (£20 per 0.1 SD)",
-              "£90 per pupil, effect 0.15 (£60 per 0.1 SD)",
-              "£300 per pupil, effect 0.30 (£100 per 0.1 SD)",
-              "£400 per pupil, effect 0.20 (£200 per 0.1 SD)",
+              "£10 per pupil, effect 0.05",
+              "£90 per pupil, effect 0.15",
+              "£300 per pupil, effect 0.30",
+              "£400 per pupil, effect 0.20",
             ],
-            explain: "Divide cost per pupil by the number of tenths of an SD gained. The cheapest option is most cost-effective despite the smallest effect, and the largest effect is not the best value.",
+            explain: "Divide cost per pupil by the number of tenths of an SD gained: 10 / 0.5 = £20, 90 / 1.5 = £60, 300 / 3 = £100 and 400 / 2 = £200 per 0.1 SD. The cheapest option is most cost-effective despite the smallest effect, and the largest effect is not the best value.",
           },
         ],
       },
@@ -3862,7 +3890,7 @@ Imagine Mr Patel, a fictional Year 8 maths teacher, who plans to compare two hom
               scenario: "A fictional college lecturer plans to evaluate a new feedback method with her own students and publish the results. She proposes to collect consent herself during a tutorial.",
               prompt: "What is the main ethical concern, and the best fix?",
               options: [
-                "Consent is unnecessary for any evaluation of teaching, because improving her own teaching is part of her job",
+                "Consent is covered by enrolment, because evaluating her own teaching is a normal part of her job",
                 "The main concern is low take-up; she should offer extra marks to students who agree to take part",
                 "Students may not feel free to refuse her; an independent colleague should collect consent",
                 "There is no concern, because students are adults who can decide for themselves and say no to staff",
@@ -4066,14 +4094,14 @@ function cohensDFromScores(treated, control) {
               scenario: "A fictional report says: \"Our intervention had an effect of d = 0.65. It works.\" It gives no group sizes, no confidence interval and no information about missing learners.",
               prompt: "What should the reader ask for first?",
               options: [
-                "A list of every learner's name, so the results can be checked against school records",
+                "A p-value, so readers can tell whether the difference between the two groups is real",
                 "Group sizes, the confidence interval and missing learners in each group",
                 "Nothing more: an effect of d = 0.65 is large enough to be convincing on its own",
                 "The effect size to three decimal places, so its exact size is clear to readers",
               ],
               answer: 1,
               feedback: [
-                "Names are unnecessary and would breach data protection.",
+                "A p-value alone does not show the size of the effect, its precision or who is missing.",
                 "Correct: without these, the reader can't judge precision or possible bias.",
                 "An effect size alone, without n or an interval, can come from a tiny, biased study.",
                 "More decimal places don't help judge credibility.",
@@ -4193,7 +4221,7 @@ function cohensDFromScores(treated, control) {
           },
           {
             type: "order",
-            prompt: "Order these sections as they would appear in a short evaluation report.",
+            prompt: "Order these sections as they appear in the report structure suggested in the Analysis and reporting lesson.",
             items: [
               "Question and the decision it informs",
               "Design, allocation and participant flow",
@@ -4231,7 +4259,7 @@ Three primary schools in a fictional town, Brookside, pilot a small-group readin
 
 **Logic model.** TA training and timetabled sessions (inputs) → structured sessions with phonics review, guided reading and comprehension questions (activities) → sessions delivered (outputs) → better decoding and fluency (short-term outcome) → higher reading comprehension (long-term outcome).
 
-**Design.** The schools would not randomise, so 40 tutored pupils were matched with 40 pupils from neighbouring classes on autumn reading score, age and disadvantage. This is a **matched comparison**, with a difference-in-differences style analysis of gains.
+**Design.** Staff nominated the 40 pupils to be tutored. Because the schools would not randomise, each was then matched with a pupil from a neighbouring class on autumn reading score, age and disadvantage. This is a **matched comparison**, with a difference-in-differences style analysis of gains.
 
 **Measures.** Primary outcome: a standardised reading test, scored as standard scores where the national average is 100 and the national SD is 15. Secondary outcome: the programme's own phonics check.
 
@@ -4303,11 +4331,11 @@ Here is the analysis, step by step.
           ],
           exercise: {
             type: "predict",
-            title: "Recompute the case-study effect",
+            title: "Apply the analysis to a second pilot",
             language: "javascript",
-            prompt: "This code uses the case study's synthetic summary data. What does it print?",
-            code: `const tutored = { n: 36, preSD: 8.0, gain: 5.5 };
-const comparison = { n: 38, preSD: 8.4, gain: 2.8 };
+            prompt: "Harbourside, a second fictional pilot, used the same reading test and the same analysis as Brookside. This code uses its synthetic summary data. What does it print?",
+            code: `const tutored = { n: 21, preSD: 6.0, gain: 5.0 };
+const comparison = { n: 21, preSD: 8.0, gain: 2.0 };
 
 const pooledPreSD = Math.sqrt(
   ((tutored.n - 1) * tutored.preSD ** 2 + (comparison.n - 1) * comparison.preSD ** 2) /
@@ -4315,8 +4343,8 @@ const pooledPreSD = Math.sqrt(
 );
 const effect = (tutored.gain - comparison.gain) / pooledPreSD;
 console.log(effect.toFixed(2));`,
-            accept: ["0.33"],
-            explain: "The pooled pre-test SD is about 8.21 and the difference in gains is 2.7 points, so the effect is 2.7 / 8.21 ≈ 0.33. Remember it is one of several defensible standardisers: dividing by the national SD of 15 gives 0.18.",
+            accept: ["0.42"],
+            explain: "With equal groups, the pooled pre-test SD is √((6² + 8²) / 2) ≈ 7.07. The difference in gains is 3 points, so the effect is 3 / 7.07 ≈ 0.42. Remember it is one of several defensible standardisers: dividing by the national SD of 15 gives 0.20.",
           },
           check: [
             {
@@ -4411,7 +4439,7 @@ The trust's working group reasons as follows:
 2. **Prior evidence.** Tutoring delivered by paraprofessionals in school time has strong external support, which makes a positive effect plausible.
 3. **Cost and reversibility.** £86 per pupil is moderate, and the programme can be stopped at the end of any term.
 4. **Errors.** Stopping now risks abandoning a well-supported approach on the basis of an imprecise pilot. Scaling without a better test risks spending on something that may not work as delivered here.
-5. **Decision.** Continue and extend to six schools next year, using a **randomised waitlist** among eligible pupils, with the same primary outcome and a pre-written decision rule. With about 120 pupils per group, the study could detect effects of around 0.36 with 80% power, a little better with pre-test adjustment. The group accepts that this is still imprecise, and plans to judge the result alongside the external tutoring evidence.
+5. **Decision.** Continue and extend to six schools next year, using a **randomised waitlist** among eligible pupils, with the same primary outcome and a pre-written decision rule. The six schools have about 240 eligible pupils between them, so with about 120 pupils per group, the study could detect effects of around 0.36 with 80% power, a little better with pre-test adjustment. The group accepts that this is still imprecise, and plans to judge the result alongside the external tutoring evidence.
 6. **Delivery fix.** Because sessions averaged 18 rather than 20 minutes, schools will protect a fixed timetable slot.
 
 The decision is neither "it works" nor "it doesn't". It is "the best available evidence justifies continuing, and the next phase is designed to learn more".
@@ -4488,14 +4516,14 @@ The decision is neither "it works" nor "it doesn't". It is "the best available e
               options: [
                 "Continue the cheap, reversible routine, given strong external support, and evaluate it better next year",
                 "Stop the routine immediately, because the interval includes zero, so it may well be doing nothing at all",
-                "Declare that it works and extend it to every year group, because d is positive",
+                "Extend it to each year group now, because the external evidence makes local data unnecessary",
                 "Wait several years for certainty before deciding anything about the routine's future",
               ],
               answer: 0,
               feedback: [
                 "Correct: low cost, easy reversal and strong prior evidence justify continuing, while a better evaluation reduces uncertainty.",
                 "An inconclusive result is not evidence of no effect, especially with a strong prior.",
-                "A positive point estimate with this much uncertainty does not establish an effect.",
+                "Strong external evidence supports continuing, but it does not show the routine works as delivered here.",
                 "Waiting is itself a decision, and certainty may never come.",
               ],
               explain: "Weigh the interval, prior evidence, cost and reversibility together.",
@@ -4627,7 +4655,7 @@ Answer each prompt from memory first, then check the relevant lesson. Retrieval 
               options: [
                 "The satisfaction score is too low to count, and 20 students is too many to track well",
                 "Satisfaction is not evidence of learning, and the one-group gain has no comparison group",
-                "Mock grades are never a valid outcome, and satisfaction always predicts later learning",
+                "Mock grades are too close to the course to count, so satisfaction is the fairer outcome",
                 "There are no issues: high satisfaction and improvement together prove the course worked",
               ],
               answer: 1,
@@ -4813,7 +4841,7 @@ Then write a report of about 1,500 to 2,500 words for the college's curriculum c
     requirements: [
       "A logic model for your own intervention with inputs, activities, outputs, short-term and long-term outcomes, and the assumptions behind each link",
       "Evaluation questions covering impact, implementation and cost, each naming population, comparison, outcome and the decision it informs",
-      "A design with a justified counterfactual, one pre-specified primary outcome, a sample size estimate using n ≈ 2 × ((1.96 + 0.84)/d)², and an ethics and data plan",
+      "A design with a justified counterfactual, one pre-specified primary outcome, a sample size estimate using n ≈ 2 × ((1.96 + 0.84)/d)² (for a cluster design, multiplied by the design effect 1 + (m − 1) × ICC, stating the ICC assumed), and an ethics and data plan",
       "Correct descriptive statistics, Cohen's d, Hedges' g and an approximate 95% confidence interval for the Northgate primary analysis, plus the pre-specified sensitivity analysis",
       "A decision-oriented report that states the effect with its uncertainty, reports participant flow, explains threats to validity and their likely direction, and makes a justified recommendation",
     ],
@@ -4841,10 +4869,10 @@ Then write a report of about 1,500 to 2,500 words for the college's curriculum c
       {
         id: "measures-and-analysis-plan",
         title: "Measures, sample size and analysis plan",
-        description: "Specify one primary outcome and up to two secondary outcomes, saying whether each is proximal or distal and researcher-made or standardised, and when it will be measured. Describe how you will check reliability. Estimate the sample size per group for a realistic effect using n ≈ 2 × ((1.96 + 0.84)/d)², adjust it for expected attrition, and state whether the study is a pilot or a test of impact. Write the analysis plan and decision rules before looking at any data. This takes about 120 minutes.",
+        description: "Specify one primary outcome and up to two secondary outcomes, saying whether each is proximal or distal and researcher-made or standardised, and when it will be measured. Describe how you will check reliability. Estimate the sample size per group for a realistic effect using n ≈ 2 × ((1.96 + 0.84)/d)², multiply it by the design effect if you allocate whole classes or schools, adjust it for expected attrition, and state whether the study is a pilot or a test of impact. Write the analysis plan and decision rules before looking at any data. This takes about 120 minutes.",
         checks: [
           "Exactly one primary outcome is named in advance",
-          "The sample size calculation is shown and rounded up correctly",
+          "The sample size calculation is shown and rounded up correctly, and a cluster design includes the design effect with the ICC assumed",
           "Decision rules state what will happen for positive, null and poorly implemented results",
         ],
       },
@@ -4861,11 +4889,11 @@ Then write a report of about 1,500 to 2,500 words for the college's curriculum c
       {
         id: "sensitivity-and-uncertainty",
         title: "Sensitivity analysis and uncertainty",
-        description: "Compute the pre-specified sensitivity analysis: the difference in mean gains divided by the pooled pre-test SD, with its approximate interval. Explain why it differs from the primary estimate, and why dividing by the SD of gain scores would give a much larger, non-comparable number. Estimate how many learners per group a future trial would need to detect an effect the size of the primary estimate, allowing for attrition like Northgate's. Compute the cost per learner and the cost per 0.1 SD, and say why that ratio is fragile here. This takes about 120 minutes.",
+        description: "Compute the pre-specified sensitivity analysis: the difference in mean gains divided by the pooled pre-test SD, with its approximate interval. Explain why it differs from the primary estimate, and why dividing by the SD of gain scores would give a much larger, non-comparable number. Estimate how many learners per group a future trial would need to detect an effect the size of the primary estimate, allowing for attrition like Northgate's. If your trial would allocate whole classes, also multiply by the design effect and state the ICC you assume. Compute the cost per learner and the cost per 0.1 SD, and say why that ratio is fragile here. This takes about 120 minutes.",
         checks: [
           "The sensitivity estimate and its interval are reported",
           "The difference between standardisers is explained with reference to Simpson (2017)",
-          "A future sample size is calculated and adjusted for attrition",
+          "A future sample size is calculated and adjusted for attrition, and for clustering if whole classes would be allocated",
         ],
       },
       {
@@ -4903,7 +4931,7 @@ Then write a report of about 1,500 to 2,500 words for the college's curriculum c
       {
         name: "Next-step sample size and conclusion",
         steps: "Use n ≈ 2 × ((1.96 + 0.84)/d)² with d = 0.35, adjust for about 1 in 13 learners leaving, and state the conclusion.",
-        expected: "About 128 learners per group, or about 139 to allow for attrition. The conclusion states that the pilot is promising but inconclusive, and recommends a larger randomised evaluation, ideally with an independently written or standardised test and blind marking.",
+        expected: "About 128 learners per group, or about 139 to allow for attrition, if learners are allocated individually. The conclusion states that the pilot is promising but inconclusive, and recommends a larger randomised evaluation, ideally with an independently written or standardised test and blind marking.",
       },
     ],
     rubric: [
@@ -4963,15 +4991,15 @@ Then write a report of about 1,500 to 2,500 words for the college's curriculum c
         scenario: "A fictional head of sixth form reports: \"Since we introduced mentoring, the pass rate rose from 78% to 85%, and students rated the mentors 4.8 out of 5.\"",
         prompt: "Which two gaps most weaken this as evidence of impact?",
         options: [
-          "Mentoring cannot affect pass rates at all, and student ratings of mentors are always inflated",
-          "There are no gaps: a seven-point rise plus high satisfaction proves that mentoring had an impact",
+          "The pass rate is too distant from mentoring to move, and the ratings came from too few students",
+          "The year groups may differ in size, and the ratings were collected before the exam results",
           "The pass rate should have been reported as a decimal, and the rating scale is too short",
           "There is no comparison for what would have happened anyway, and satisfaction is not evidence of learning",
         ],
         answer: 3,
         feedback: [
-          "Mentoring could affect pass rates; the problem is the evidence, not the possibility.",
-          "Neither piece of evidence estimates what would have happened without mentoring.",
+          "Pass rates and sample size are worth checking, but the claim fails first for lack of a comparison.",
+          "These are minor next to the missing comparison, and satisfaction would not show learning whenever it was collected.",
           "Presentation format does not address whether mentoring caused the change.",
           "Correct: the claim lacks a counterfactual and treats reaction as if it were an outcome.",
         ],
@@ -4983,7 +5011,7 @@ Then write a report of about 1,500 to 2,500 words for the college's curriculum c
         options: [
           "Marker disagreement adds random error, widening uncertainty and making a real effect harder to detect",
           "Disagreement doesn't matter, because only group means are compared and errors cancel out",
-          "The marks cannot be valid for any purpose, so the evaluation must be abandoned",
+          "The essay measures the wrong construct, so it should be swapped for a multiple-choice test",
           "Random marking error will inflate the effect size, making the intervention look more effective than it is",
         ],
         answer: 0,
@@ -4997,22 +5025,22 @@ Then write a report of about 1,500 to 2,500 words for the college's curriculum c
       },
       {
         type: "scenario",
-        scenario: "Over three years before a new curriculum, a fictional trust's adopting schools and comparison schools both rose by about 1 point a year. In the adoption year, adopting schools rose 5 points and comparison schools rose 2.",
-        prompt: "What is the difference-in-differences estimate, and is it credible?",
+        scenario: "Before a new curriculum, a fictional trust's adopting schools had been rising by 3 points a year and its comparison schools by 1 point a year. In the adoption year, adopting schools rose 6 points and comparison schools rose 2.",
+        prompt: "If the earlier gap in trends would have continued, what effect is left for the curriculum?",
         options: [
-          "3 points, and reasonably credible because pre-trends were parallel",
-          "7 points, the sum of both changes",
-          "5 points, because that is how much adopting schools improved",
-          "3 points, but not credible because difference-in-differences never works",
+          "About 2 points: the 4-point difference in changes, less the 2-point gap the old trends predict",
+          "About 4 points: subtracting the comparison change already removes the difference in earlier trends",
+          "About 5 points: the adopting schools' 6-point rise, less the comparison schools' usual 1 point",
+          "About 3 points: the adopting schools' 6-point rise, less their own usual 3 points a year",
         ],
         answer: 0,
         feedback: [
-          "Correct: 5 − 2 = 3, and parallel pre-trends support the key assumption.",
-          "Adding the changes has no meaning.",
-          "That ignores what would have happened anyway.",
-          "The design can be credible when its assumption is plausible, as here.",
+          "Correct: 6 − 2 = 4, but the old trends already predict a gap of 3 − 1 = 2, leaving about 2. That rests on an assumption you cannot test.",
+          "A simple difference-in-differences assumes parallel trends. Here they were not parallel, so 4 includes part of the old gap.",
+          "This uses the comparison schools' past rather than their adoption year, and ignores the adopting schools' faster trend.",
+          "This ignores the comparison schools, which rose 1 point more than usual that year, so some change affected everyone.",
         ],
-        explain: "Module 2: subtract the comparison change, and check parallel trends before the intervention.",
+        explain: "Module 2: check pre-trends first. When they diverge, the simple estimate is biased, and any trend adjustment is an assumption to state.",
       },
       {
         type: "scenario",
@@ -5035,35 +5063,35 @@ Then write a report of about 1,500 to 2,500 words for the college's curriculum c
       },
       {
         type: "scenario",
-        scenario: "A fictional school selects the 15 pupils with the lowest spring writing scores for a summer booster. In September they average 10 points higher. No comparison group was used.",
-        prompt: "What is the most important reason to doubt that the booster caused the full 10 points?",
+        scenario: "A fictional school takes the 30 pupils with the lowest spring writing scores and randomly gives 15 of them a summer booster. In September the booster group averages 10 points higher than in spring, and the other 15 average 7 points higher.",
+        prompt: "What is the best estimate of what the booster added?",
         options: [
-          "September tests are always easier, because pupils return rested and teachers set gentler first papers",
-          "Pupils selected for very low scores tend to score higher on retest anyway: regression to the mean",
-          "Fifteen pupils is too many for a single booster group to give each pupil enough attention",
-          "Writing cannot be improved over a summer, because skills fade during the long holidays",
+          "About 10 points, because random allocation means the booster group's whole rise is causal",
+          "About 3 points, because the other group shows what such pupils gain without the booster",
+          "About 17 points, because both groups were low scorers and their rises should be combined",
+          "No estimate is possible, because a rise in both groups means regression to the mean explains all of it",
         ],
         answer: 1,
         feedback: [
-          "Nothing suggests the test changed.",
-          "Correct: selection on low scores guarantees some rise; a same-selection comparison group is needed.",
-          "Group size is not the issue.",
-          "It can be improved; the question is how much this booster caused.",
+          "Randomisation makes the groups comparable. The causal estimate is the difference between them, not one group's rise.",
+          "Correct: 10 − 7 = 3. Both groups share regression to the mean and ordinary summer change, so subtracting removes them on average. With 15 per group it is very imprecise.",
+          "Adding the rises has no meaning: the second group is the counterfactual and is subtracted.",
+          "Both groups can rise for shared reasons while the booster still adds something: the gap between them estimates it.",
         ],
-        explain: "Module 3: regression to the mean inflates one-group evaluations of programmes for low scorers.",
+        explain: "Module 3: a comparison group selected the same way shows how much of the rise would have happened anyway.",
       },
       {
         type: "single",
         prompt: "Why are effects measured on researcher-made tests not directly comparable with effects on standardised tests?",
         options: [
-          "Researcher-made tests are always unreliable, because they are not trialled on large samples first",
-          "Standardised tests cannot detect any effects of a single intervention, because they are too broad",
-          "Researcher-made tests always use a different scale from 0 to 100",
+          "Researcher-made tests are usually less reliable, and unreliability inflates the effects they show",
+          "Standardised tests are too broad to register the effect of any one classroom intervention",
+          "Researcher-made tests are scored on their own scales, which cannot be converted to a common unit",
           "Researcher-made tests are usually aligned to the intervention, so they often show larger effects",
         ],
         answer: 3,
         feedback: [
-          "They can be reliable; the issue is alignment and inflation.",
+          "They can be reliable, and random error tends to shrink standardised effects. The issue is alignment.",
           "Standardised tests detect effects, though usually smaller ones.",
           "Scale is irrelevant once effects are standardised; the issue is what is measured.",
           "Correct: this is the pattern Cheung and Slavin (2016) report.",
@@ -5088,7 +5116,7 @@ Then write a report of about 1,500 to 2,500 words for the college's curriculum c
         ],
         answer: 0,
         feedback: [
-          "Correct: 0.05 to 0.20 is medium for causal studies with standardised achievement outcomes, and cost strengthens the case.",
+          "Correct: 0.05 to under 0.20 is medium for causal studies with standardised achievement outcomes, and cost strengthens the case.",
           "The interval is fine to interpret.",
           "Excluding zero concerns certainty, not size.",
           "Cohen's labels were rough defaults, not benchmarks for school trials.",
@@ -5116,42 +5144,42 @@ Then write a report of about 1,500 to 2,500 words for the college's curriculum c
       },
       {
         type: "scenario",
-        scenario: "A fictional meta-analysis reports an average effect of 0.7 for a teaching strategy. Most included studies had fewer than 50 pupils, and the largest studies showed effects below 0.1.",
-        prompt: "What should you conclude?",
+        scenario: "A fictional meta-analysis of a strategy reports 0.44 overall: 0.55 across 30 studies using researcher-made tests and 0.12 across 10 studies using standardised tests. Your school will judge success by a national exam.",
+        prompt: "Which figure is the better starting expectation?",
         options: [
-          "The average is probably inflated by small-study and publication bias; the large studies are a better guide",
-          "The strategy has a large effect, because an average of 0.7 across many studies is hard to dismiss",
-          "The large studies must have been poorly run, which is why their effects fell below 0.1",
-          "Meta-analyses can never be trusted, because combining many different studies always distorts the overall result",
+          "About 0.12, because those studies used the kind of outcome your school will judge success by",
+          "About 0.44, because the overall figure draws on all 40 studies and so is the most precise guide",
+          "About 0.55, because that subgroup has three times as many studies behind it as the other",
+          "About 0.34, because the midpoint of the two subgroup figures balances both kinds of test",
         ],
         answer: 0,
         feedback: [
-          "Correct: large effects concentrated in small studies are a warning sign of bias.",
-          "The average is dominated by small, noisy studies.",
-          "Smaller effects in larger studies are the usual pattern, not evidence of poor running.",
-          "Meta-analyses are valuable when you look behind the average.",
+          "Correct: match the evidence to your outcome. Still check the size and quality of those 10 studies.",
+          "More studies can narrow the interval around an average that answers a different question.",
+          "The number of studies does not make researcher-made tests behave like a national exam.",
+          "A midpoint has no basis. It still gives half its weight to an outcome unlike yours.",
         ],
-        explain: "Module 5: check how effects vary with study size and quality before trusting a pooled average.",
+        explain: "Module 5: a pooled average mixes outcome types, so look at the subgroup closest to the decision you face.",
       },
       {
         type: "multi",
         prompt: "Which of these would you expect to inflate an intervention's estimated effect? Select all that apply.",
         options: [
-          "The weakest pupils drop out of the intervention group but not the comparison group",
+          "The weakest pupils drop out of the comparison group but not the intervention group",
           "A two-week study with an exciting new tool and no follow-up",
           "Comparison teachers borrow the intervention's materials",
           "Teachers who volunteered are compared with teachers who did not",
           "Analysing every pupil in the group they were allocated to",
         ],
-        answers: [0, 1, 3],
+        answers: [1, 3],
         feedback: [
-          "Correct: losing weaker pupils from one group flatters its average.",
+          "Losing its weakest pupils flatters the comparison group's average, so the estimate shrinks. It would be inflated if they left the intervention group.",
           "Correct: novelty can boost short-term results.",
           "Contamination usually shrinks the measured difference, so it deflates rather than inflates.",
           "Correct: volunteers often differ in ways that also improve outcomes.",
           "Intention-to-treat analysis keeps the randomised comparison intact. If anything it gives a smaller estimate than analysing only attenders.",
         ],
-        explain: "Module 5: reason about the direction of each threat. Attrition, novelty and volunteer comparisons flatter the intervention; contamination and intention-to-treat analysis do not.",
+        explain: "Module 5: reason about the direction of each threat. Novelty and volunteer comparisons flatter the intervention; contamination and intention-to-treat analysis do not. Attrition can push either way, depending on who leaves which group.",
       },
       {
         type: "scenario",
@@ -5159,37 +5187,37 @@ Then write a report of about 1,500 to 2,500 words for the college's curriculum c
         prompt: "Which effect size is most defensible for comparison with trials that standardise on the national SD?",
         options: [
           "0.20, using the national SD, because the local sample is narrower and gain-score SDs are not comparable",
-          "0.50, using the local SD, because a local standardiser is always the correct choice",
+          "0.50, using the local SD, because it describes the spread of the pupils who actually took part",
           "1.00, using the gain-score SD, because gains are what the intervention actually changed",
-          "None, because effect sizes cannot be computed from differences in gains, only from post-test means",
+          "0.33, adding the sample and gain-score SDs, because that uses both sources of information",
         ],
         answer: 0,
         feedback: [
           "Correct: 3 / 15 = 0.20 matches the comparison trials' standardiser. The local 0.50 is still worth reporting, clearly labelled.",
           "3 / 6 = 0.50 is a legitimate local figure, but a selected sample's smaller SD makes it larger than a nationally standardised effect.",
           "3 / 3 = 1.00 uses a much smaller SD, so it is inflated and not comparable.",
-          "Gains can be standardised; the question is which SD to use.",
+          "3 / (6 + 3) mixes two standardisers and matches no recognised effect size.",
         ],
         explain: "Module 8: the standardiser changes the effect size, so match it to the comparison you want to make (Simpson, 2017).",
       },
       {
         type: "scenario",
-        scenario: "Programme P costs £40 per pupil with an effect of 0.10. Programme Q costs £400 per pupil with an effect of 0.25. Both are fictional and were evaluated with comparable randomised designs and standardised tests.",
-        prompt: "Which statement is correct?",
+        scenario: "A fictional school has £8,000 to spend. Programme P costs £40 per pupil with an effect of 0.10. Programme Q costs £160 per pupil with an effect of 0.25. Both are fictional, comparably evaluated, and 200 pupils could benefit.",
+        prompt: "Which gives the larger total gain (pupils reached × effect), and what else should you weigh?",
         options: [
-          "Both cost £40 per 0.1 SD, because Q's extra cost buys a proportionally larger effect",
-          "Cost-effectiveness cannot be compared without knowing pupils' names",
-          "P costs £40 and Q £160 per 0.1 SD, which means P is more cost-effective despite its smaller effect",
-          "Q is more cost-effective, because its effect is two and a half times as large as P's",
+          "Q, with a total of 25, because each funded pupil gains more; also check how long the gain lasts",
+          "Neither, as both total 20, because Q's larger effect offsets its cost; also check staff workload",
+          "P, with a total of 20 against 12.5; also ask whether some pupils need the larger gain Q offers",
+          "P, with a total of 20 against 5; also ask whether Q's higher price signals better delivery",
         ],
         answer: 2,
         feedback: [
-          "Q's ratio is four times P's.",
-          "Names are irrelevant; cost and comparable effects are what matter.",
-          "Correct: £40 / 1 = £40 and £400 / 2.5 = £160.",
-          "A larger effect at ten times the cost can be worse value.",
+          "£8,000 buys Q for 50 pupils, not 100, so its total is 50 × 0.25 = 12.5.",
+          "Q would have to reach 80 pupils to total 20, and £8,000 buys 50 places.",
+          "Correct: £40 buys 200 places (200 × 0.10 = 20) and £160 buys 50 (50 × 0.25 = 12.5). Who most needs the gain still matters.",
+          "Q reaches 50 pupils, giving 12.5, not 5. Price is not evidence of better delivery.",
         ],
-        explain: "Module 6: cost per 0.1 SD can reverse rankings based on effect size alone.",
+        explain: "Module 6: turn a budget into places, then multiply by the effect. This assumes effects hold at this scale, and it does not settle who should be served.",
       },
       {
         type: "fill",

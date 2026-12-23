@@ -26,6 +26,8 @@ h4 { font-size: var(--step-1); letter-spacing: -0.01em; }
 p { margin: 0 0 1em; }
 h1 em, h2 em { font-style: normal; }
 code, kbd, pre { font-family: var(--font-mono); font-size: 0.92em; }
+/* A long web address or identifier wraps instead of widening the page on a phone. */
+main { overflow-wrap: break-word; }
 :not(pre) > code { background: var(--panel); border: 1px solid var(--line); border-radius: 3px; padding: 0.05em 0.35em; font-size: 0.88em; overflow-wrap: anywhere; }
 hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
 

@@ -5,9 +5,9 @@ export default {
   title: "Unity Game Development with C#",
   subtitle: "Build, tune and ship a complete 3D game in Unity 6.7 LTS",
   summary: "Learn Unity the way working teams use it: components and prefabs, the MonoBehaviour lifecycle, the Input System, physics, scenes, ScriptableObjects, Animator, UI Toolkit, accessibility, profiling, testing and builds, ending with an original 3D delivery game you build yourself.",
-  description: `This course teaches you to build games in **Unity 6.7 LTS (editor 6000.7.0f1)** with C#. It is pinned to that version and to the packages it ships with: **Input System 6.7.0**, **UI Toolkit** (built in) and **uGUI 2.7.0**. Unity renamed several APIs in the Unity 6 cycle, for example \`Rigidbody.velocity\` became \`linearVelocity\` and \`FindObjectOfType\` gave way to \`FindAnyObjectByType\`, so tutorials written for older versions often teach names that now produce warnings or errors. Every API in this course was checked against the official Unity 6000.7 Manual, Scripting API and Input System 6.7 documentation, and every C# example was compiled against the real 6000.7.0f1 engine assemblies. Compiling proves the names and signatures exist; it cannot prove how a scene behaves at runtime, so each lesson tells you what to watch for when you press Play.
+  description: `This course teaches you to build games in **Unity 6.7 LTS (editor 6000.7.0f1)** with C#. It is pinned to that version and to the packages it ships with: **Input System 6.7.0**, **UI Toolkit** (built in) and **uGUI 2.7.0**. Unity renamed several APIs in the Unity 6 cycle, for example \`Rigidbody.velocity\` became \`linearVelocity\` and \`FindObjectOfType\` gave way to \`FindAnyObjectByType\`, so tutorials written for older versions often teach names that now produce warnings or errors. Every API in this course was checked against the official Unity 6000.7 Manual, Scripting API and Input System 6.7 documentation, and the C# examples were first compiled against the real 6000.7.0f1 engine assemblies. Several were corrected in December 2026; those versions were checked against the documentation but not compiled again. Even a clean compile cannot prove how a scene behaves at runtime, so each lesson tells you what to watch for when you press Play.
 
-You will work through six modules: the editor, GameObjects, components and prefabs; the MonoBehaviour lifecycle and C# features Unity relies on; the Input System and physics; scenes, ScriptableObjects and saving; animation and UI; level design and accessibility; and finally performance, debugging, testing and builds. Each lesson has a worked example built around an original game idea, a common-mistakes section, an exercise (ordering, matching, classifying, predicting or reflecting, because the Academy cannot run C# in the browser) and a short knowledge check.
+You will work through six modules: Unity foundations (the editor, GameObjects, prefabs, the MonoBehaviour lifecycle and C#); the Input System and physics; scenes, ScriptableObjects and saving; animation and UI; level design and accessibility; and finally performance, debugging, testing and builds. Each lesson has a worked example built around an original game idea, a common-mistakes section, a short task to do in Unity with a result you can see, an exercise on this page (ordering, matching, classifying, predicting or reflecting, because the Academy cannot run C# in the browser) and a short knowledge check.
 
 Game design theory, such as why fixed timesteps matter, how to structure a state machine, or how to pace a level, belongs to the companion course [Game Design and Gameplay Programming](#/course/game-design-gameplay-programming). This course recaps those ideas in a sentence or two and focuses on how to do them in Unity.
 
@@ -140,6 +140,10 @@ The capstone is **Parcel Drift**, a small 3D game of your own: you pilot a hover
     {
       term: "Fixed timestep",
       definition: "The constant interval at which physics and FixedUpdate run, set by Time.fixedDeltaTime.",
+    },
+    {
+      term: "Domain reload",
+      definition: "The Editor reloading all C# code, which resets static fields. Unity 6.7 does not do it on entering Play mode by default.",
     },
     {
       term: "Input Action",
@@ -301,6 +305,12 @@ Prefabs can also contain other prefabs (**nested prefabs**). A \`HarbourBlock\` 
 
 Keep a predictable folder structure from the first day, for example \`Assets/Scripts\`, \`Assets/Prefabs\`, \`Assets/Scenes\`, \`Assets/Materials\` and \`Assets/Data\`. Name prefabs as nouns (\`DropZone\`, \`StreetLamp_Broken\`) and keep one MonoBehaviour per file. Unity does not require this structure, but a teammate (or you in two months) will find things faster.
 
+:::tip Try it in Unity
+Make a prefab with \`BeaconMarker\` on it and place three instances. On one instance, set \`degreesPerSecond\` to 300. Then open the prefab and change its value to 45.
+
+**Pass:** two beacons slow down, the third keeps spinning at 300, and its value is bold in the Inspector.
+:::
+
 ## Common mistakes
 
 - **Tuning in Play mode and losing the values.** Everything changed during Play mode reverts. Note your values or copy the component before you stop.
@@ -433,7 +443,28 @@ A reliable rule: **in \`Awake\`, touch only yourself; in \`Start\`, you may touc
 
 ## Every frame: Update and LateUpdate
 
-**\`Update\`** runs once per rendered frame. Read input, run timers and move non-physics objects here. **\`LateUpdate\`** runs after every object's \`Update\` has finished, which is why the Scripting API recommends it for a follow camera: the target has already moved this frame.
+**\`Update\`** runs once per rendered frame. Read input, run timers and move non-physics objects here. **\`LateUpdate\`** runs after every object's \`Update\` has finished, which is why the Scripting API recommends it for a follow camera: the target has already moved this frame. The capstone needs a camera like this one:
+
+\`\`\`csharp
+using UnityEngine;
+
+// On an empty CameraRig object, not a child of the courier. Make the Camera a child of the rig.
+public class FollowCamera : MonoBehaviour
+{
+    [SerializeField] Transform target;
+    [SerializeField] Vector3 offset = new Vector3(0f, 4f, -8f);
+    [SerializeField] float followSpeed = 8f;
+
+    void LateUpdate()
+    {
+        // Turn the offset with the target's heading, so the camera stays behind it.
+        Vector3 wanted = target.position + Quaternion.Euler(0f, target.eulerAngles.y, 0f) * offset;
+        float blend = 1f - Mathf.Exp(-followSpeed * Time.deltaTime);
+        transform.position = Vector3.Lerp(transform.position, wanted, blend);
+        transform.LookAt(target);
+    }
+}
+\`\`\`
 
 Frames are not equally long. A frame can take 7 ms on a fast machine and 30 ms on a slow one. **\`Time.deltaTime\`** is the duration of the last frame in seconds. Multiply any per-second rate by it so that movement is the same speed at any frame rate:
 
@@ -502,6 +533,12 @@ public class HarbourBeacon : MonoBehaviour
 \`\`\`
 
 On entering Play mode the Console shows \`Awake\`, \`OnEnable\`, \`Start\`. Unticking the component logs \`OnDisable\` and stops \`Update\`. Ticking it again logs \`OnEnable\` but **not** \`Start\` or \`Awake\`, because those run only once per instance. Stopping Play mode logs \`OnDisable\` then \`OnDestroy\`. (Reading \`.material\` creates a per-object copy of the material, which is fine for one beacon; Module 6 covers why it matters for hundreds.)
+:::
+
+:::tip Try it in Unity
+Add a \`LateUpdate\` to \`HarbourBeacon\` that logs a message only the first time it runs. Press Play, untick the component for two seconds, then tick it again.
+
+**Pass:** the new message appears once, after \`Start\`. The physics-step messages stop while the component is unticked and carry on afterwards.
 :::
 
 ## Common mistakes
@@ -753,8 +790,38 @@ public class HarbourGate : MonoBehaviour
 
 Which should you use? Coroutines are simple, stop automatically with their GameObject and work everywhere. \`Awaitable\` reads more naturally for long sequences, can return values (\`Awaitable<T>\`) and composes with other async APIs, but it does **not** stop when the object is disabled, so you must pass a cancellation token such as \`destroyCancellationToken\`.
 
+## Static state survives between Play sessions
+
+A \`static\` field belongs to the class, not to an object. In Unity 6.7 the Editor does not reload your code when you press Play, unless you change that setting. [Unity's Manual](https://docs.unity.com/en-us/engine/6000.7/manual/programming-environment/code-reload-serialization/code-reload/code-reloading-editor/domain-reloading) explains the effect: static fields keep their values, and static events keep their handlers, from one Play session to the next. A score can start at its old value, or a handler can run twice. A build starts clean, so you see the fault only in the Editor.
+
+Mark such a field and Unity resets it each time you enter Play mode:
+
+\`\`\`csharp
+using Unity.Scripting.LifecycleManagement;
+using UnityEngine;
+
+// partial lets Unity add the generated reset code to this class.
+public partial class SessionCounter : MonoBehaviour
+{
+    [AutoStaticsCleanup] static int runs = 0;
+
+    void Start()
+    {
+        runs++;
+        Debug.Log($"Runs: {runs}");
+    }
+}
+\`\`\`
+
+:::tip Try it in Unity
+Put \`SessionCounter\` on an object and press Play twice. Then remove the \`[AutoStaticsCleanup]\` attribute and press Play twice more.
+
+**Pass:** with the attribute, the Console shows \`Runs: 1\` every time. Without it, the second session shows \`Runs: 2\`.
+:::
+
 ## Common mistakes
 
+- **Trusting a static field to start fresh.** In the Editor it keeps its value from the last Play session. Reset it with \`[AutoStaticsCleanup]\` or your own code.
 - **Making everything \`public\`.** Use \`[SerializeField] private\` for tuning values and properties for read access.
 - **Expecting a property to appear in the Inspector.** Unity serializes fields. Use \`[field: SerializeField]\` on an auto-property if you want both.
 - **Changing a default in code and expecting scenes to update.** Serialized values override code defaults for existing objects.
@@ -777,6 +844,10 @@ Which should you use? Coroutines are simple, stop automatically with their GameO
             {
               term: "UnityEvent",
               definition: "A serialized event whose listeners can be assigned in the Inspector.",
+            },
+            {
+              term: "Domain reload",
+              definition: "The Editor reloading all C# code, which resets static fields; off by default on entering Play mode in 6.7.",
             },
           ],
           exercise: {
@@ -988,7 +1059,7 @@ Every action has an **action type**:
 | Action type | Use it for | Example |
 |---|---|---|
 | Value | Continuous input with a changing value | Move (stick or WASD), Look |
-| Button | On/off controls with press and release | Sprint, Pause, Interact |
+| Button | On/off controls with press and release | Sprint, Pause, Jump |
 | Pass Through | Like Value, but with no phase tracking or conflict resolution | Raw input from several devices at once |
 
 ## Project-wide actions
@@ -1015,6 +1086,8 @@ For a single-player game, direct references are the simplest choice. Reach for P
 
 **Callbacks** let the action call you when its phase changes: \`started\` (the control began actuating), \`performed\` (the interaction completed, for a plain button this is the press) and \`canceled\` (released or interrupted). Callbacks suit one-off events such as pausing; polling suits continuous values such as movement.
 
+Watch out for one default: the \`Interact\` action has a **Hold** interaction, so its \`performed\` callback runs only after the key has been held. For something that should happen on a tap, make your own Button action with no interactions.
+
 :::example Worked example: a courier that polls movement and listens for a horn
 The courier reads \`Move\` every frame and stores it, applies it in \`FixedUpdate\`, and sounds a horn through a callback.
 
@@ -1025,8 +1098,9 @@ using UnityEngine.InputSystem;
 public class CourierControls : MonoBehaviour
 {
     [SerializeField] InputActionReference moveAction;   // Player/Move (Value, Vector2)
-    [SerializeField] InputActionReference hornAction;   // Player/Interact or a custom Button action
+    [SerializeField] InputActionReference hornAction;   // a custom Button action named Horn, with no interactions
     [SerializeField] float acceleration = 20f;
+    [SerializeField] float turnAcceleration = 6f;
 
     Rigidbody body;
     Vector2 move;
@@ -1052,8 +1126,9 @@ public class CourierControls : MonoBehaviour
 
     void FixedUpdate()
     {
-        Vector3 direction = new Vector3(move.x, 0f, move.y);
-        body.AddForce(direction * acceleration, ForceMode.Acceleration);
+        // Up and down push along the way the craft faces. Left and right turn it.
+        body.AddForce(transform.forward * (move.y * acceleration), ForceMode.Acceleration);
+        body.AddTorque(Vector3.up * (move.x * turnAcceleration), ForceMode.Acceleration);
     }
 
     void OnHorn(InputAction.CallbackContext context)
@@ -1063,6 +1138,8 @@ public class CourierControls : MonoBehaviour
 }
 \`\`\`
 
+On the courier's Rigidbody, open **Constraints** and freeze rotation on X and Z so it stays upright. Raise **Angular Damping** until it stops turning soon after you let go.
+
 Because the script refers to actions, not keys, the same code works with a keyboard, a gamepad, and any binding the player chooses in a rebinding menu (Module 5). The disable step is deliberately absent for \`moveAction\`: the actions are project-wide and shared, so one script switching them off would break every other script that reads them.
 :::
 
@@ -1070,11 +1147,17 @@ Because the script refers to actions, not keys, the same code works with a keybo
 
 A **control scheme** groups bindings by device, such as "Keyboard&Mouse" and "Gamepad". Schemes matter for rebinding (you rebind the keyboard binding and the gamepad binding separately) and for PlayerInput, which switches schemes automatically when the player picks up a different device.
 
+:::tip Try it in Unity
+Create a \`Horn\` Button action with no interactions and assign it to \`hornAction\`. Test it, then assign \`Player/Interact\` instead.
+
+**Pass:** a quick tap logs the horn with \`Horn\`. With \`Interact\`, only holding the key logs it.
+:::
+
 ## Common mistakes
 
 - **Mixing the old and new systems.** \`Input.GetAxis\` belongs to the legacy Input Manager. Set Active Input Handling to the Input System package and use actions throughout.
 - **Reading a disabled action.** Actions from a non-project-wide asset start disabled and return default values. Call \`Enable()\` in \`OnEnable\`.
-- **Reading the wrong value type.** \`ReadValue<float>()\` on a \`Vector2\` action throws an exception. Match the control type.
+- **Reading the wrong value type.** \`ReadValue<float>()\` on a \`Vector2\` action throws an exception while the control is in use. At rest it returns a default value, so the mistake can hide. Match the control type.
 - **Forgetting to unsubscribe from \`performed\`.** A destroyed object's handler can still be called. Mirror every \`+=\` with \`-=\`.
 - **Checking \`WasPressedThisFrame()\` in \`FixedUpdate\`.** It is a per-frame query, so presses can be missed or seen twice. Poll in \`Update\`.
 - **Disabling shared actions.** If several scripts read project-wide actions, switch whole maps deliberately in one place (for example a pause controller) rather than from each script.`,
@@ -1150,7 +1233,7 @@ A **control scheme** groups bindings by device, such as "Keyboard&Mouse" and "Ga
             },
             {
               type: "scenario",
-              scenario: "The Move action is a Value action with control type Vector2. A script calls `moveAction.action.ReadValue<float>()` and the Console fills with an InvalidOperationException every frame.",
+              scenario: "The Move action is a Value action with control type Vector2. A script calls `moveAction.action.ReadValue<float>()` and the Console fills with an InvalidOperationException on every frame in which the player steers.",
               prompt: "What is the fix?",
               options: [
                 "Read it with ReadValue<Vector2>() instead",
@@ -1165,7 +1248,7 @@ A **control scheme** groups bindings by device, such as "Keyboard&Mouse" and "Ga
                 "A Button action would not give a 2D direction for steering.",
                 "The timing does not change the value type, so the error would remain.",
               ],
-              explain: "ReadValue<T> must use the value type of the action's controls. A Vector2 action has to be read as Vector2.",
+              explain: "ReadValue<T> must use the value type of the action's controls. A Vector2 action has to be read as Vector2. The exception appears only while the action is in use; at rest ReadValue returns the default value, so the mistake can hide until someone steers.",
             },
             {
               type: "code",
@@ -1272,7 +1355,7 @@ public class SpeedBump : MonoBehaviour
 }
 \`\`\`
 
-Save the two components in separate files, \`TollGate.cs\` and \`SpeedBump.cs\`, each with the \`using\` lines it needs. Drive the courier through the gate: \`OnTriggerEnter\` fires once on entry and the courier passes straight through. Drive into the bump fast: the courier is stopped or deflected and \`OnCollisionEnter\` reports the impact speed. Remove the courier's Rigidbody and neither message fires, because only static colliders would be involved.
+Save the two components in separate files, \`TollGate.cs\` and \`SpeedBump.cs\`, each with the \`using\` lines it needs. Drive the courier through the gate: \`OnTriggerEnter\` fires and the courier passes straight through. It fires once for each courier collider that enters, so this gate assumes the courier has one collider. With two, the courier would pay twice; count how many of its colliders are inside and charge only when that count rises from zero. Drive into the bump fast: the courier is stopped or deflected and \`OnCollisionEnter\` reports the impact speed. Remove the courier's Rigidbody and neither message fires, because only static colliders would be involved.
 :::
 
 The message methods are called on scripts attached to the GameObjects involved in the contact, so put them on the gate and the bump, or on the courier if the courier should react. A body's compound colliders (colliders on child objects) report through the Rigidbody's GameObject, which is why \`attachedRigidbody\` is the reliable way to identify "who touched me".
@@ -1280,6 +1363,12 @@ The message methods are called on scripts attached to the GameObjects involved i
 ## Fast objects and tunnelling
 
 A small fast object can move far enough in one physics step to pass through a thin wall without ever overlapping it. Set the Rigidbody's **Collision Detection** to **Continuous** or **Continuous Dynamic** for fast player-controlled bodies, and keep walls reasonably thick.
+
+:::tip Try it in Unity
+Build the toll gate and drive the courier through it. Then add a second Box Collider on a child of the courier and drive through again.
+
+**Pass:** the first run collects 5 and the second collects 10. Now change the script so that both runs collect 5.
+:::
 
 ## Common mistakes
 
@@ -1423,7 +1512,7 @@ Always set a sensible \`maxDistance\`; an infinite ray tests the whole scene. Re
 To see a ray while debugging, draw it in the Scene view with \`Debug.DrawRay(origin, direction * length, color)\`. It is only visible in the Scene view (and in the Game view with Gizmos enabled), never in builds.
 
 :::example Worked example: hovering with a raycast spring
-The hover-courier floats by casting a ray straight down each physics step and pushing up harder the closer it is to the ground, like a spring with a damper.
+The hover-courier floats by casting a ray straight down each physics step and pushing up harder the closer it is to the ground, like a spring with a damper. The spring also pulls the courier back down when it is a little too high.
 
 \`\`\`csharp
 using UnityEngine;
@@ -1457,7 +1546,7 @@ public class HoverSpring : MonoBehaviour
 }
 \`\`\`
 
-With gravity on, the courier settles where the spring force balances gravity, slightly below \`hoverHeight\`. The damping term stops it bouncing forever. Put the town's streets and rooftops on a \`Ground\` layer and select only that layer in \`groundMask\`, so the ray ignores the courier's own collider, other couriers and the drop zones.
+With gravity on, the courier settles where the spring force balances gravity, slightly below \`hoverHeight\`. The damping term stops it bouncing forever. Between \`hoverHeight\` and the end of the ray the lift is negative, which holds the courier to the road but also shortens jumps. For floatier ramps, add the force only when \`lift > 0f\`. Put the town's streets and rooftops on a \`Ground\` layer and select only that layer in \`groundMask\`, so the ray ignores the courier's own collider, other couriers and the drop zones.
 :::
 
 Two details make this ray reliable. First, the Scripting API notes that a raycast does not detect a collider when the ray starts inside it, so a ray from the courier's centre does not report the courier's own collider. It would still hit any *other* collider on the courier, such as a bumper on a child object below the centre, which is why the mask also leaves out the \`Courier\` layer. Second, the same rule causes a classic bug in ground checks: if a ray starts at a character's feet and the feet have sunk slightly into the floor, the ray begins inside the ground collider and reports nothing. Start ground rays a little above the lowest point.
@@ -1476,6 +1565,12 @@ Trade-offs compared with a Rigidbody:
 | Contacts | Collision and trigger messages | \`OnControllerColliderHit\` plus trigger messages |
 
 Use a Rigidbody for vehicles, balls and anything that should feel physical, like the hover-courier. Use a CharacterController for platformer or first-person characters that need precise, predictable control. Unity also offers a separate Character Controller package with more features, but the built-in component is enough for most small games.
+
+:::tip Try it in Unity
+Put a trigger box 0.5 units tall, on a \`DropZones\` layer, in the path of the hovering courier. Add \`DropZones\` to \`groundMask\` and change \`Ignore\` to \`Collide\`. Test, then put both settings back.
+
+**Pass:** with the wrong settings the courier rises over the box. With the right ones its height does not change.
+:::
 
 ## Common mistakes
 
@@ -1520,7 +1615,7 @@ Use a Rigidbody for vehicles, balls and anything that should feel physical, like
           check: [
             {
               type: "scenario",
-              scenario: "The courier's hover ray sometimes reports the ground 0.3 units away when the courier is clearly floating 1.2 units above the street. It happens only while the courier is inside a drop zone, which is a large trigger volume on the DropZones layer.",
+              scenario: "The courier's hover ray sometimes reports the ground 0.3 units away when the courier is clearly floating 1.2 units above the street. It happens only while the courier floats over a drop zone, whose trigger volume is 0.9 units tall and on the DropZones layer.",
               prompt: "Which change fixes this most directly?",
               options: [
                 "Move the hover code from FixedUpdate into Update",
@@ -1535,7 +1630,7 @@ Use a Rigidbody for vehicles, balls and anything that should feel physical, like
                 "Correct: the ray is hitting the trigger volume, so stop it from considering triggers or that layer.",
                 "Solid drop zones would block the courier instead of detecting it.",
               ],
-              explain: "Raycasts can hit trigger colliders depending on the query setting. QueryTriggerInteraction.Ignore, or a LayerMask without DropZones, makes the ground probe see only the ground.",
+              explain: "Raycasts can hit trigger colliders depending on the query setting. QueryTriggerInteraction.Ignore, or a LayerMask without DropZones, makes the ground probe see only the ground. Here the ray starts above the zone and hits its top; a ray that started inside the zone would not report it.",
             },
             {
               type: "single",
@@ -1589,7 +1684,7 @@ Use a Rigidbody for vehicles, balls and anything that should feel physical, like
           {
             type: "debug",
             language: "text",
-            prompt: "This probe should only hit colliders on the Ground layer, but it behaves as if it uses the wrong layers. Click the line with the bug.",
+            prompt: "This probe should only hit colliders on the Ground layer, but it behaves as if it uses the wrong layers. `groundLayerIndex` is meant to hold the layer's index. Click the line that misuses it.",
             code: `using UnityEngine;
 
 public class GroundProbe : MonoBehaviour
@@ -1598,13 +1693,13 @@ public class GroundProbe : MonoBehaviour
 
     public bool IsOverGround()
     {
-        int groundLayer = LayerMask.NameToLayer("Ground");
-        return Physics.Raycast(transform.position, Vector3.down, reach, groundLayer);
+        int groundLayerIndex = LayerMask.NameToLayer("Ground");
+        return Physics.Raycast(transform.position, Vector3.down, reach, groundLayerIndex);
     }
 }`,
             answerLine: 10,
-            fix: "        return Physics.Raycast(transform.position, Vector3.down, reach, 1 << groundLayer);",
-            explain: "NameToLayer returns a layer index (for example 6), but Raycast expects a bit mask. Passing 6 means layers 1 and 2 (binary 110). Shift the bit with 1 << groundLayer, or use LayerMask.GetMask(\"Ground\").",
+            fix: "        return Physics.Raycast(transform.position, Vector3.down, reach, 1 << groundLayerIndex);",
+            explain: "NameToLayer returns a layer index (for example 6), but Raycast expects a bit mask. Passing 6 means layers 1 and 2 (binary 110). Turn the index into a mask with 1 << groundLayerIndex.",
           },
           {
             type: "multi",
@@ -1723,6 +1818,8 @@ public class MusicPlayer : MonoBehaviour
 }
 \`\`\`
 
+A static field such as \`instance\` also survives between Play sessions in the Editor (Module 1). This guard still works, because Unity treats a destroyed object as equal to \`null\`.
+
 ## The bootstrap pattern
 
 An alternative that avoids most \`DontDestroyOnLoad\` problems is a **bootstrap scene**. It is first in the Build Profile's scene list, contains your persistent systems (game flow, settings, save service, audio), and **stays loaded for the whole session**. Content scenes such as the main menu and levels are loaded **additively** on top of it and swapped one at a time.
@@ -1761,7 +1858,10 @@ public class RouteFlow : MonoBehaviour
         try
         {
             if (!string.IsNullOrEmpty(currentContent))
+            {
                 await SceneManager.UnloadSceneAsync(currentContent);
+                currentContent = null;   // it is gone, even if the next load fails
+            }
 
             AsyncOperation load = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
             while (!load.isDone)
@@ -1781,10 +1881,16 @@ public class RouteFlow : MonoBehaviour
 }
 \`\`\`
 
-The \`loading\` flag ignores double clicks on a level button; without it, two loads could overlap and leave two levels open. In the Build Profile, the scene list order is \`Bootstrap\`, \`MainMenu\`, \`Level1\`, \`Level2\`, \`Level3\`, so a build always starts in the bootstrap scene.
+The \`loading\` flag ignores double clicks on a level button; without it, two loads could overlap and leave two levels open. Clearing \`currentContent\` matters when a scene name is wrong: the load throws, and without that line the next request would try to unload a scene that has already gone. In the Build Profile, the scene list order is \`Bootstrap\`, \`MainMenu\`, \`Level1\`, \`Level2\`, \`Level3\`, so a build always starts in the bootstrap scene.
 :::
 
 You can open several scenes in the editor at once too: drag a second scene into the Hierarchy to edit them together, which mirrors additive loading at runtime.
+
+:::tip Try it in Unity
+Set up \`Bootstrap\`, a menu and one level with \`RouteFlow\`. Load the level, then ask for a misspelt scene name, then load the level again.
+
+**Pass:** the Hierarchy shows \`Bootstrap\` plus one content scene, the misspelt name logs an exception, and the last load still works.
+:::
 
 ## Common mistakes
 
@@ -1924,7 +2030,7 @@ public class MessageChannel : ScriptableObject
 
 A drop zone in \`Level2\` raises \`Announcements\` with "Delivered to zone B"; a caption label in the HUD scene listens to the same \`Announcements\` asset. You can add a sound player or an analytics logger later without touching the drop zone.
 
-Two cautions: channels make data flow less visible (search for the asset's usages when debugging), and an event's subscribers stay subscribed until they unsubscribe, so the \`OnEnable\`/\`OnDisable\` pairing from Module 1 matters even more.
+Two cautions: channels make data flow less visible (search for the asset's usages when debugging), and an event's subscribers stay subscribed until they unsubscribe, so the \`OnEnable\`/\`OnDisable\` pairing from Module 1 matters even more. In the Editor, a handler left on a channel asset can even survive into the next Play session.
 
 ## C# events or channels?
 
@@ -1973,6 +2079,12 @@ The pause button calls \`TryChange(RouteState.Paused)\`. If the player presses i
 :::
 
 The capstone uses exactly this split: plain C# classes for rules (\`GameStateMachine\`, \`DeliveryTimer\`, \`ScoreCalculator\`), ScriptableObjects for authored data (\`LevelData\`) and channels (\`StringEventChannel\`), and thin MonoBehaviours that connect them to the scene.
+
+:::tip Try it in Unity
+Create two \`RouteData\` assets. Write a MonoBehaviour that copies \`TimeLimit\` into its own field in \`Start\` and counts that field down.
+
+**Pass:** the field falls in the Inspector while you play, and both assets still have their original values after you stop.
+:::
 
 ## Common mistakes
 
@@ -2032,7 +2144,7 @@ The capstone uses exactly this split: plain C# classes for rules (\`GameStateMac
           check: [
             {
               type: "scenario",
-              scenario: "A designer plays Level 1 in the editor. Afterwards, the `TimeLimit` value on the Level 1 asset reads 0 instead of 90, and every later playtest ends immediately. The countdown script subtracts `Time.deltaTime` from a field on the level's ScriptableObject.",
+              scenario: "A designer plays Level 1 in the editor. Afterwards, the `TimeLimit` value on the Level 1 asset has dropped from 90 to about 0, and every later playtest ends immediately. The countdown script subtracts `Time.deltaTime` from a field on the level's ScriptableObject.",
               prompt: "What should change?",
               options: [
                 "Duplicate the asset before every playtest session",
@@ -2134,35 +2246,94 @@ public class CourierSave
 public static class CourierSaveFile
 {
     static string FilePath => Path.Combine(Application.persistentDataPath, "courier-save.json");
+    static string BackupPath => FilePath + ".bak";
 
-    public static void Save(CourierSave data)
+    // False when Load found a file that must not be overwritten.
+    public static bool CanSave { get; private set; } = true;
+
+    // Returns false when nothing was saved, so the caller can tell the player.
+    public static bool Save(CourierSave data)
     {
+        if (!CanSave) return false;
         string temp = FilePath + ".tmp";
-        File.WriteAllText(temp, JsonUtility.ToJson(data, true));
-        File.Copy(temp, FilePath, true);   // replace the real file only after a complete write
-        File.Delete(temp);
+        try
+        {
+            File.WriteAllText(temp, JsonUtility.ToJson(data, true));
+            // Swap the finished file in. The previous save becomes the backup.
+            if (File.Exists(FilePath)) File.Replace(temp, FilePath, BackupPath);
+            else File.Move(temp, FilePath);
+            return true;
+        }
+        catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+        {
+            Debug.LogWarning($"Could not save: {e.Message}");
+            return false;
+        }
     }
 
     public static CourierSave Load()
     {
-        if (!File.Exists(FilePath)) return new CourierSave();
+        CanSave = true;
+        return Read(FilePath) ?? Read(BackupPath) ?? new CourierSave();
+    }
+
+    // Returns null when this path holds no save we can use.
+    static CourierSave Read(string path)
+    {
+        if (!File.Exists(path)) return null;
         try
         {
-            CourierSave data = JsonUtility.FromJson<CourierSave>(File.ReadAllText(FilePath));
-            if (data == null || data.version > CourierSave.CurrentVersion) return new CourierSave();
-            data.bests ??= new List<RouteBest>();
-            return data;
+            CourierSave data = JsonUtility.FromJson<CourierSave>(File.ReadAllText(path));
+            if (data != null && data.version > CourierSave.CurrentVersion)
+            {
+                CanSave = false;   // written by a newer version of the game
+                return null;
+            }
+            if (data != null)
+            {
+                data.bests ??= new List<RouteBest>();
+                return data;
+            }
+        }
+        catch (Exception e) when (e is IOException || e is UnauthorizedAccessException)
+        {
+            CanSave = false;       // the file may be fine but locked
+            Debug.LogWarning($"Could not open {path}: {e.Message}");
+            return null;
         }
         catch (Exception e)
         {
-            Debug.LogWarning($"Save file unreadable, starting fresh: {e.Message}");
-            return new CourierSave();
+            Debug.LogWarning($"Damaged save {path}: {e.Message}");
+        }
+        MoveAside(path);
+        return null;
+    }
+
+    static void MoveAside(string path)
+    {
+        try
+        {
+            File.Copy(path, path + ".damaged", true);
+            File.Delete(path);
+        }
+        catch (Exception e)
+        {
+            CanSave = false;
+            Debug.LogWarning($"Could not move {path}: {e.Message}");
         }
     }
 }
 \`\`\`
 
-Three defensive choices make this robust. Writing to a temporary file first means a crash mid-write leaves the previous save intact. Loading treats a missing file, an empty file, malformed JSON and a file from a *newer* version of the game as "start fresh" instead of crashing. The \`version\` field lets a future update recognise version 1 files and migrate them, for example by converting old scores. The Scripting API does not document which exception type malformed JSON produces, so the loader catches broadly at this one boundary where untrusted text enters the game.
+Five defensive choices make this robust:
+
+- **Write, then swap.** A crash while writing damages only the temporary file. \`File.Replace\` then swaps the finished file in and keeps the previous save as a backup. Copying the temporary file over the save would not be safe, because a crash halfway through the copy would damage your only good save.
+- **Fall back.** \`Load\` tries the backup if the main file is missing or damaged, and starts fresh only if neither works.
+- **Never save over a file you could not read.** A damaged file is moved aside. If the file is locked or comes from a *newer* version of the game, it stays where it is and \`CanSave\` turns false. Check \`CanSave\` after loading and tell the player that progress will not be saved.
+- **Report a failed save.** The disk can be full, or another program can lock the file. \`Save\` then returns false instead of throwing, so the code after it, such as the results screen, still runs. Show "Progress was not saved" and try again at the next checkpoint.
+- **Store a version.** The \`version\` field lets a future update recognise version 1 files and migrate them, for example by converting old scores.
+
+The Scripting API does not document which exception type malformed JSON produces, so the loader catches broadly at this one boundary where untrusted text enters the game. Test the swap on every platform you ship, including the Web.
 :::
 
 ## When to save
@@ -2173,6 +2344,12 @@ Save at natural checkpoints: when a level ends, when settings are closed, and wh
 
 Notice that \`CourierSave\` is a plain class, not a MonoBehaviour. Game code updates it (\`TryRecord\` in the capstone), and a save service writes it. That separation means you can test the save logic without a scene, and change how it is stored (a file today, a cloud service later) without touching gameplay.
 
+:::tip Try it in Unity
+Save twice with different scores. Open \`courier-save.json\`, replace its contents with \`{not json\`, and call \`Load\`.
+
+**Pass:** the Console shows a warning, the scores from the first save come back, and a \`.damaged\` file sits beside the save.
+:::
+
 ## Common mistakes
 
 - **Expecting properties to be saved.** JsonUtility only writes fields. A \`public int Score { get; set; }\` is silently skipped.
@@ -2180,6 +2357,7 @@ Notice that \`CourierSave\` is a plain class, not a MonoBehaviour. Game code upd
 - **Passing a list or array straight to \`ToJson\`.** Wrap it in a class with a list field.
 - **Writing to \`Application.dataPath\`.** Use \`persistentDataPath\`.
 - **Crashing on a bad file.** Handle missing, empty and malformed files, and files from newer versions.
+- **Starting fresh, then saving over the old file.** The next checkpoint destroys progress that might have been recovered. Move the file aside or stop saving.
 - **Putting progress in PlayerPrefs.** Keep PlayerPrefs for small preferences; it is unencrypted and not meant for structured data.
 - **No version number.** Without one, a format change in an update can make every existing save unreadable.`,
           keyTerms: [
@@ -2278,7 +2456,7 @@ public class RecordDemo : MonoBehaviour
           takeaways: [
             "Write saves to Application.persistentDataPath; keep PlayerPrefs for small settings.",
             "JsonUtility writes serializable fields only, needs [Serializable] on plain classes, and cannot take arrays directly.",
-            "Write to a temporary file first and treat missing, malformed and newer-version files as a fresh start.",
+            "Write to a temporary file, swap it in and keep a backup; never save over a file you could not read.",
             "Store a version number so future builds can migrate old saves.",
           ],
         },
@@ -2307,7 +2485,7 @@ public class RecordDemo : MonoBehaviour
           {
             type: "debug",
             language: "text",
-            prompt: "After one playtest in the editor, every route's time limit asset reads 0 and the timer never counts down. Click the line with the bug.",
+            prompt: "After one playtest in the editor, the route's time limit asset holds a lower value than the designer set, and the timer never counts down. Click the line with the bug.",
             code: `using UnityEngine;
 
 public class RouteTimer : MonoBehaviour
@@ -2347,18 +2525,18 @@ public class RouteTimer : MonoBehaviour
             prompt: "Which pair of changes prevents both the corruption and the crash?",
             options: [
               "Save every frame so the file is always recent, and wrap Update in try/catch",
-              "Write to a temporary file then replace the real one, and load inside try/catch with a fresh-save fallback",
+              "Write to a temporary file, swap it in and keep a backup, then load inside try/catch with fallbacks",
               "Store the save in PlayerPrefs instead, which cannot be corrupted",
               "Compress the JSON so it writes in less time, and delete the save file whenever loading fails for any reason",
             ],
             answer: 1,
             feedback: [
               "Saving every frame makes interrupted writes more likely, not less.",
-              "Correct: the real file is replaced only after a complete write, and bad input never crashes the loader.",
+              "Correct: a crash while writing damages only the temporary file, and the loader can use the backup or start fresh.",
               "PlayerPrefs is for small settings and gives no such guarantee.",
               "Faster writes shrink the window but do not remove it, and deleting progress on any error is harsh.",
             ],
-            explain: "Writing to a temporary file and replacing the real one only after the write completes keeps the last good save intact. Defensive loading turns any unreadable file into a safe fresh start.",
+            explain: "The save is written to a temporary file and swapped in only when it is complete, and the previous save is kept as a backup. Defensive loading then turns an unreadable file into a fall back to the backup, or a fresh start, instead of a crash.",
           },
           {
             type: "code",
@@ -2407,7 +2585,7 @@ You edit controllers in the **Animator window**. The **default state**, shown in
 
 ## Parameters: how scripts talk to the Animator
 
-Scripts never pick states directly. They set **parameters**, and transitions react to them. The Manual lists four types:
+Scripts usually do not pick states directly, although \`Animator.Play\` and \`Animator.CrossFade\` can. They set **parameters**, and transitions react to them. The Manual lists four types:
 
 | Type | Use | Script call |
 |---|---|---|
@@ -2435,7 +2613,7 @@ A **blend tree** is a special state that mixes several clips by parameter value 
 An **Animation Event** calls a method at a specific time in a clip. The method must be on a script attached to the same GameObject as the Animator, and it may take at most one parameter (a float, int, string, object reference or \`AnimationEvent\`). Events are useful for syncing sounds or effects to frames, such as playing a "thunk" exactly when the drop zone's lid closes.
 
 :::example Worked example: driving the courier's Animator
-The courier controller has a 1D blend tree on \`Speed\` (idle to cruise), a \`Bumped\` trigger that plays a short wobble from Any State, and an animation event on the wobble clip.
+The courier controller has a 1D blend tree on \`Speed\` (idle to cruise), a \`Bumped\` trigger that plays a short wobble from Any State, and an animation event on the wobble clip. The courier has two objects: a root with the Rigidbody and \`CourierAnimation\`, and a child called \`Model\` with the Animator and \`WobbleEvents\`. Drag \`Model\` into the \`animator\` field.
 
 \`\`\`csharp
 using UnityEngine;
@@ -2448,7 +2626,6 @@ public class CourierAnimation : MonoBehaviour
 
     [SerializeField] Animator animator;
     [SerializeField] float topSpeed = 12f;
-    [SerializeField] AudioSource wobbleSound;
 
     Rigidbody body;
 
@@ -2467,11 +2644,19 @@ public class CourierAnimation : MonoBehaviour
     {
         if (collision.relativeVelocity.magnitude > 4f) animator.SetTrigger(BumpedId);
     }
+}
+
+// On the Model child, beside the Animator.
+public class WobbleEvents : MonoBehaviour
+{
+    [SerializeField] AudioSource wobbleSound;
 
     // Called by an Animation Event placed on the wobble clip's first frame.
     public void PlayWobbleSound() => wobbleSound.Play();
 }
 \`\`\`
+
+Save the two components in separate files, \`CourierAnimation.cs\` and \`WobbleEvents.cs\`, each with the \`using\` lines it needs. The event method needs its own script because an Animation Event looks only on the Animator's GameObject, and the Animator is on the child so that it does not fight the physics engine for the root.
 
 Because the courier is moved by physics, the script reads the Rigidbody's velocity and turns it into a 0 to 1 value for the blend tree. The damped \`SetFloat\` overload smooths jittery physics values so the blend does not flicker. In the controller, the Any State to Wobble transition uses the \`Bumped\` condition with Has Exit Time unticked, so the wobble starts on the same frame as the hit.
 :::
@@ -2505,9 +2690,15 @@ public class PopIn : MonoBehaviour
 
 Use an Animator for anything with several states, blending or artist-authored clips. Use code tweens for one-shot, programmatic effects. In both cases, respect a **reduced motion** setting by shortening or skipping non-essential movement (Module 5).
 
+:::tip Try it in Unity
+Set up the root and \`Model\` objects and add the Animation Event. Drive into a wall, then move \`WobbleEvents\` to the root and try again.
+
+**Pass:** the sound plays when the script is beside the Animator. On the root it does not, and the Console reports an event with no receiver.
+:::
+
 ## Common mistakes
 
-- **Typos in parameter names.** \`SetTrigger("bumped")\` silently does nothing if the parameter is \`Bumped\`. Use hashed constants.
+- **Typos in parameter names.** \`SetTrigger("bumped")\` changes nothing if the parameter is \`Bumped\`. Look for a Console warning that the parameter does not exist, and use hashed constants.
 - **Has Exit Time left on for reactions.** The animation waits for the clip to finish before responding.
 - **Triggers that fire later.** A trigger set while no transition can use it stays set until consumed, so the reaction may play unexpectedly later. Call \`ResetTrigger\` when the moment has passed.
 - **Animating a physics object's root position.** If clips write the position of a dynamic Rigidbody's own Transform, the Animator and the physics engine both try to move it. Keep the Rigidbody on the root and animate a child model instead.
@@ -2552,14 +2743,14 @@ Use an Animator for anything with several states, blending or artist-authored cl
                 "Transition Duration is too short",
                 "The Bumped parameter should be an Int",
                 "Has Exit Time is ticked",
-                "The Animator is updating in the wrong scene",
+                "The Bumped trigger is being reset too early",
               ],
               answer: 2,
               feedback: [
                 "A short cross-fade would make it snappier, not later.",
                 "A Trigger is the right type for a one-off event.",
                 "Correct: with Has Exit Time ticked the transition cannot fire until the current state reaches its exit time.",
-                "Scenes do not affect Animator timing.",
+                "A trigger that is reset too early would lose the wobble, not delay it.",
               ],
               explain: "For reactions to gameplay events, untick Has Exit Time so the transition fires as soon as its conditions are met.",
             },
@@ -2608,7 +2799,7 @@ Unity's own comparison table for 6.7 lists features each system supports. The on
 - **Runtime data binding**, the **UI Test Framework** and **on-device profiling** are available for UI Toolkit, not uGUI.
 - **Scalable SDF text**, **world-space UI** and a flexible layout engine.
 
-uGUI still has strengths the table records: **custom navigation order** (UI Toolkit lacks it), lit UI in world space, 3D GameObjects inside the UI, and serialized On Click events wired in the Inspector. It also has a decade of tutorials. If your game needs heavily diegetic 3D UI or per-element navigation maps, uGUI is a reasonable choice. For flat HUDs and menus that must scale and restyle cleanly, UI Toolkit is the better fit.
+uGUI still has strengths the table records: a built-in **custom navigation order** (in UI Toolkit you write a short callback instead, shown in the next lesson), lit UI in world space, 3D GameObjects inside the UI, and serialized On Click events wired in the Inspector. It also has a decade of tutorials. If your game needs heavily diegetic 3D UI, or designers must set navigation in the Inspector, uGUI is a reasonable choice. For flat HUDs and menus that must scale and restyle cleanly, UI Toolkit is the better fit.
 
 ## The pieces
 
@@ -2624,7 +2815,20 @@ A Panel Renderer does **not** build its visual tree in \`Awake\` or \`OnEnable\`
 Inside the callback, query elements with \`root.Q<T>("name")\`, which returns the first match or \`null\`.
 
 :::example Worked example: a delivery HUD
-\`Hud.uxml\` contains a timer label, a parcel counter and a hidden caption label. The controller keeps them up to date.
+\`Hud.uxml\` contains a timer label, a parcel counter and a hidden caption label:
+
+\`\`\`xml
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Hud.uss" />
+    <ui:VisualElement name="hud-root">
+        <ui:Label name="timer-label" class="hud-label" text="1:30" />
+        <ui:Label name="parcel-label" class="hud-label" text="Parcels 0/3" />
+        <ui:Label name="caption-label" class="hud-label" style="display: none;" />
+    </ui:VisualElement>
+</ui:UXML>
+\`\`\`
+
+The controller keeps the labels up to date. The names in its queries must match the UXML exactly.
 
 \`\`\`csharp
 using UnityEngine;
@@ -2640,6 +2844,7 @@ public class DeliveryHud : MonoBehaviour
     Label timerLabel, parcelLabel;
     float secondsLeft = 90f;
     int delivered, required = 3;
+    int shownSeconds = -1;
 
     void Awake()
     {
@@ -2655,6 +2860,7 @@ public class DeliveryHud : MonoBehaviour
         uiVersion = version;
         timerLabel = root.Q<Label>("timer-label");
         parcelLabel = root.Q<Label>("parcel-label");
+        shownSeconds = -1;                  // new label: fill it in on the next Update
         RefreshParcels();
     }
 
@@ -2669,8 +2875,11 @@ public class DeliveryHud : MonoBehaviour
         secondsLeft = Mathf.Max(0f, secondsLeft - Time.deltaTime);
         if (timerLabel == null) return;     // UI not ready yet
 
-        bool low = secondsLeft <= lowTimeSeconds;
         int whole = Mathf.CeilToInt(secondsLeft);
+        if (whole == shownSeconds) return;  // same second as last frame: keep the text
+        shownSeconds = whole;
+
+        bool low = whole <= lowTimeSeconds;
         timerLabel.text = (low ? "LOW " : "") + $"{whole / 60}:{whole % 60:00}";
         timerLabel.EnableInClassList("timer--low", low);
     }
@@ -2682,7 +2891,9 @@ public class DeliveryHud : MonoBehaviour
 }
 \`\`\`
 
-The matching USS:
+Building a string creates garbage, so the code does it only when the number on screen changes, about once a second instead of every frame. Module 6 shows how to measure this.
+
+The matching USS, in \`Hud.uss\`:
 
 \`\`\`css
 .hud-label { color: rgb(240, 240, 240); -unity-font-style: bold; }
@@ -2698,6 +2909,12 @@ Low time is signalled three ways: the "LOW" text, the colour and the scale pulse
 Because \`font-size\` is inherited, a text-size setting can set one value on the root element, for example \`root.style.fontSize = 20 * scale\`, and every label that does not set its own size follows. Avoid fixed pixel sizes on individual labels, and give containers room to grow (flex layout, no fixed heights around text) so larger text does not clip.
 
 USS transitions start when a style value changes after the first frame, whether from a pseudo-class such as \`:hover\`, a class added in C#, or an inline style. The Manual warns that a transition defined only on the \`:hover\` rule will not play when the pointer leaves; define it on the base rule.
+
+:::tip Try it in Unity
+Build \`Hud.uxml\`, \`Hud.uss\` and \`DeliveryHud\`. Press Play, open **Window > Analysis > Profiler** and look at \`DeliveryHud.Update\` in the CPU Usage Hierarchy.
+
+**Pass:** GC Alloc is 0 B on most frames, with a small amount about once a second. "LOW" appears for the last ten seconds.
+:::
 
 ## Common mistakes
 
@@ -2740,7 +2957,7 @@ USS transitions start when a style value changes after the first frame, whether 
                 category: "UI Toolkit only",
               },
               {
-                text: "Custom navigation order between controls",
+                text: "A built-in setting for custom navigation order",
                 category: "uGUI only",
               },
               {
@@ -2756,7 +2973,7 @@ USS transitions start when a style value changes after the first frame, whether 
                 category: "Both",
               },
             ],
-            explain: "The comparison table marks USS transitions and runtime data binding as UI Toolkit features, custom navigation order and 3D GameObjects in the UI hierarchy as uGUI features, and Input System support and world-space rendering as available in both.",
+            explain: "The comparison table marks USS transitions and runtime data binding as UI Toolkit features, custom navigation order and 3D GameObjects in the UI hierarchy as uGUI features, and Input System support and world-space rendering as available in both. In UI Toolkit you can still change navigation, but with your own code.",
           },
           check: [
             {
@@ -2802,7 +3019,7 @@ public class ParcelCounter : MonoBehaviour
             },
           ],
           takeaways: [
-            "UI Toolkit suits scalable, restylable HUDs and menus; uGUI keeps strengths such as custom navigation order.",
+            "UI Toolkit suits scalable, restylable HUDs and menus; uGUI keeps strengths such as navigation order set in the Inspector.",
             "In Unity 6.7 use the Panel Renderer; the UI Document component is obsolete.",
             "Query elements in the UI reload callback and skip repeat calls with the version number.",
             "Signal state with text, shape or motion as well as colour, and define transitions on the base rule.",
@@ -2849,10 +3066,31 @@ Focus rules from the Manual:
 - **\`tabIndex\`** orders Tab navigation. A negative value removes the element from Tab navigation.
 - Style the \`:focus\` pseudo-class so the focused element is obvious. A thick border or background change is better than a subtle tint.
 
-Directional navigation between buttons follows the layout, so arrange menus in a clear column or grid. UI Toolkit does not offer a custom navigation order the way uGUI's Navigation options do, which is another reason to keep menu layouts simple.
+Directional navigation between buttons follows the layout, so arrange menus in a clear column or grid. UI Toolkit has no per-element navigation setting in the Inspector like uGUI's Navigation options, but you can redirect a move in code. The Manual's approach is a \`NavigationMoveEvent\` callback:
+
+\`\`\`csharp
+// Pressing right on wheelTop jumps to wheelRight, wherever it is on screen.
+wheelTop.RegisterCallback<NavigationMoveEvent>(evt =>
+{
+    if (evt.direction != NavigationMoveEvent.Direction.Right) return;
+    wheelRight.Focus();
+    evt.StopPropagation();
+    wheelTop.focusController.IgnoreEvent(evt);   // skip the default move
+});
+\`\`\`
 
 :::example Worked example: a pause menu
-\`PauseMenu.uxml\` has a panel named \`pause-panel\` (hidden by default with \`display: none\`) containing Resume, Settings and Quit buttons.
+\`PauseMenu.uxml\` has a panel named \`pause-panel\`, hidden by default, with two buttons and one setting:
+
+\`\`\`xml
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:VisualElement name="pause-panel" style="display: none;">
+        <ui:Button name="resume-button" text="Resume" />
+        <ui:Toggle name="reduced-motion" label="Reduce motion" />
+        <ui:Button name="quit-button" text="Quit" />
+    </ui:VisualElement>
+</ui:UXML>
+\`\`\`
 
 \`\`\`csharp
 using UnityEngine;
@@ -2881,7 +3119,16 @@ public class PauseMenu : MonoBehaviour
 
     void OnEnable() => pauseAction.action.performed += OnPause;
 
-    void OnDisable() => pauseAction.action.performed -= OnPause;
+    void OnDisable()
+    {
+        pauseAction.action.performed -= OnPause;
+        if (!paused) return;
+        // Leaving while paused: restore time and input, or the next scene starts frozen.
+        paused = false;
+        Time.timeScale = 1f;
+        InputSystem.actions.FindActionMap("Player").Enable();
+        if (panel != null) panel.style.display = DisplayStyle.None;
+    }
 
     void OnUIReload(PanelRenderer renderer, VisualElement root, int version)
     {
@@ -2920,13 +3167,30 @@ Note that \`pauseAction\` here should not be in the Player map, or disabling the
 
 ## Menus beyond pause
 
+Settings controls report changes through a callback. Add this inside \`OnUIReload\`, where \`settings\` is your own settings object (Module 5):
+
+\`\`\`csharp
+Toggle reduced = root.Q<Toggle>("reduced-motion");
+reduced.SetValueWithoutNotify(settings.reducedMotion);   // show the saved value first
+reduced.RegisterValueChangedCallback(evt => settings.reducedMotion = evt.newValue);
+\`\`\`
+
+A \`Slider\` works the same way with a \`float\`.
+
 The same pattern serves the main menu, settings and results screens: one panel visible at a time, a defined first focus, Cancel goes back one level, and focus returns to the button that opened a sub-panel when it closes. Test every screen with the keyboard only, then with a gamepad only, before calling it done.
+
+:::tip Try it in Unity
+Open and close the pause menu without touching the mouse. Then, while the game is paused, untick the \`PauseMenu\` component in the Inspector.
+
+**Pass:** Resume is focused each time the menu opens. Unticking the component closes the menu and the game starts moving again.
+:::
 
 ## Common mistakes
 
 - **No initial focus.** Keyboard and gamepad players open the menu and nothing is selected. Call \`Focus()\` on open.
 - **Hiding with opacity.** A transparent panel is still in the layout, so its buttons may still be reachable. Use \`display: none\`.
 - **Disabling the map that contains Pause.** The player can never unpause.
+- **Leaving while paused.** Time scale 0 carries into the next scene. Set it back to 1 when the menu is disabled.
 - **One key, two actions.** If Escape is bound to Pause and Cancel, guard against both firing in one frame.
 - **Menu animations using \`deltaTime\`.** At time scale 0 they freeze. Use unscaled time.
 - **Adding a uGUI EventSystem by habit.** It changes how UI Toolkit receives input. Only add one if the scene also has uGUI.
@@ -3075,25 +3339,25 @@ public class BadgePop : MonoBehaviour
           {
             type: "scenario",
             scenario: "Your team is choosing a UI system for a new game. It needs a pause menu and HUD that restyle for a large-text option, and a radial weapon wheel whose buttons must jump in a custom, non-grid order when the stick moves.",
-            prompt: "Which reasoning best matches Unity 6.7's comparison table?",
+            prompt: "Which plan best fits what Unity 6.7 offers?",
             options: [
-              "UI Toolkit for the HUD; plan for uGUI-only custom navigation",
+              "UI Toolkit for both, with NavigationMoveEvent code for the wheel",
               "Use uGUI for everything, because UI Toolkit cannot run in builds",
-              "Use UI Toolkit everywhere, because it supports every uGUI feature",
+              "UI Toolkit for both, setting each button's next target in the Inspector",
               "Neither system supports gamepads, so build the wheel with OnGUI",
             ],
             answer: 0,
             feedback: [
-              "Correct: global styling favours UI Toolkit, while custom navigation order is listed only for uGUI.",
+              "Correct: global styling suits the large-text option, and a callback can redirect each move.",
               "UI Toolkit is a runtime UI system and works in builds.",
-              "The table shows features only uGUI has, including custom navigation order.",
+              "UI Toolkit has no such Inspector setting. That is a uGUI feature; in UI Toolkit you redirect moves in code.",
               "Both systems support the Input System; IMGUI is not recommended for game UI.",
             ],
-            explain: "Reading the comparison table feature by feature leads to an informed choice: UI Toolkit's global styles help scaling, while uGUI offers custom navigation order.",
+            explain: "UI Toolkit's global styles make the large-text option simple. It has no built-in navigation order setting, but a NavigationMoveEvent callback can send focus to any button, so the wheel does not need a second UI system.",
           },
           {
             type: "order",
-            prompt: "Order what happens when the player presses Pause during a route in a well-built game.",
+            prompt: "Order what happens when the player presses Pause, following the lesson's PauseMenu code with a state machine added in front.",
             items: [
               "The Pause action's performed callback runs",
               "The state machine moves from Playing to Paused",
@@ -3220,6 +3484,12 @@ Walls and floors go on separate tilemaps so only the wall tilemap needs a Tilema
 ## Playtesting a greybox
 
 Greyboxes exist to be played. Watch someone else play without helping. Note where they hesitate, where they crash, and where they look for the next drop zone. Time each route over several runs and set the timer so a first attempt is tight but possible. Change one thing at a time, and keep a short log of what you changed and why.
+
+:::tip Try it in Unity
+Build a test gallery with three street widths and two ramps. Drive each one five times at cruise speed.
+
+**Pass:** you have written down one width and one ramp angle that the courier cleared all five times.
+:::
 
 ## Common mistakes
 
@@ -3402,6 +3672,12 @@ Rebinding can create conflicts, such as two actions on the same key. Decide on a
 
 The Input System package includes a **Rebinding UI** sample you can import from the Package Manager to compare against your own implementation.
 
+:::tip Try it in Unity
+Build one \`RebindButton\` for the keyboard binding of Sprint and call \`LoadSaved\` at startup. Rebind it, stop Play mode and play again. Then start a rebind and close the menu without pressing a key.
+
+**Pass:** the new key still works in the second session, and the next key you press after closing the menu changes nothing.
+:::
+
 ## Common mistakes
 
 - **Starting a rebind on an enabled action.** It throws. Disable first.
@@ -3431,11 +3707,11 @@ The Input System package includes a **Rebinding UI** sample you can import from 
             prompt: "Put the steps of rebinding one binding of the Sprint action in order.",
             items: [
               "Find the index of the binding to change",
-              "Disable the Sprint action",
+              "With the index known, disable the Sprint action",
               "Call PerformInteractiveRebinding with the binding index and attach OnComplete and OnCancel",
               "Call Start and wait for the player's input",
               "In OnComplete, dispose of the operation and enable the action again",
-              "Save the overrides with SaveBindingOverridesAsJson",
+              "With the action enabled again, save the overrides with SaveBindingOverridesAsJson",
             ],
             explain: "The Input System manual's procedure: look up the binding index, disable the action (an enabled action throws), create the operation with completion and cancel handlers, start it, then dispose of it and re-enable the action when it ends. Saving afterwards makes the change persist.",
           },
@@ -3531,16 +3807,17 @@ public class AssistSettings
 
 public class ShakeOnBump : MonoBehaviour
 {
-    [SerializeField] Transform cameraRig;
+    // An empty object between the follow rig and the Camera. Only this object shakes.
+    [SerializeField] Transform shakeOffset;
     [SerializeField] float strength = 0.3f;
     [SerializeField] float duration = 0.2f;
 
-    public AssistSettings Settings { get; set; } = new AssistSettings();
+    [field: SerializeField] public AssistSettings Settings { get; set; } = new AssistSettings();
 
     Vector3 restPosition;
     float shakeUntil;
 
-    void Awake() => restPosition = cameraRig.localPosition;
+    void Awake() => restPosition = shakeOffset.localPosition;
 
     public void Bump()
     {
@@ -3552,7 +3829,9 @@ public class ShakeOnBump : MonoBehaviour
 
     void LateUpdate()
     {
-        cameraRig.localPosition = Time.time < shakeUntil
+        // Time.time stands still during a pause, so check for the pause as well.
+        bool shaking = Time.time < shakeUntil && Time.timeScale > 0f && !Settings.reducedMotion;
+        shakeOffset.localPosition = shaking
             ? restPosition + (Vector3)(UnityEngine.Random.insideUnitCircle * strength)
             : restPosition;
     }
@@ -3561,7 +3840,7 @@ public class ShakeOnBump : MonoBehaviour
 }
 \`\`\`
 
-Save the component as \`ShakeOnBump.cs\` and the plain settings class as \`AssistSettings.cs\`. The setting is read at the moment it matters, so changing it in the pause menu takes effect immediately. The clamp guards against bad values from an edited save file. The shake runs in \`LateUpdate\` so it is applied after other scripts have moved the rig.
+Save the component as \`ShakeOnBump.cs\` and the plain settings class as \`AssistSettings.cs\`. The setting is read at the moment it matters, so changing it in the pause menu takes effect immediately. The clamp guards against bad values from an edited save file. Set up three nested objects: the follow rig (Module 1), then an empty \`ShakeOffset\`, then the Camera. The script changes only the local position of \`ShakeOffset\`, so the shake is added to the follow movement instead of replacing it. The shake stops at once when the game pauses or the player turns on reduced motion.
 :::
 
 ## Screen readers: what Unity 6.7 provides
@@ -3575,6 +3854,14 @@ UI Toolkit in 6.7 also has an **experimental** project setting, **Generate Acces
 Separately, \`AccessibilitySettings\` exposes the device's preferences, such as \`fontScale\` and \`isClosedCaptioningEnabled\`, but the Scripting API lists it as supported only on **Android and iOS**. On desktop, provide your own in-game settings.
 
 The capstone does not implement screen reader support; it is listed as a stretch goal.
+
+:::tip Try it in Unity
+Give the courier script a \`[SerializeField] ShakeOnBump shake;\` field, assign it in the Inspector, and call \`shake.Bump()\` from \`OnCollisionEnter\`. Set \`duration\` to 5 for this test, so there is time to pause.
+
+Bump into a wall and keep driving. Bump again and pause during the shake. Then resume, turn on \`reducedMotion\` in the Inspector and bump a third time. Set \`duration\` back to 0.2 afterwards.
+
+**Pass:** the camera keeps following while it shakes, holds still during the pause, and does not shake at all with reduced motion on.
+:::
 
 ## Common mistakes
 
@@ -3684,7 +3971,7 @@ The capstone does not implement screen reader support; it is listed as a stretch
           {
             type: "debug",
             language: "text",
-            prompt: "Pressing the Rebind button logs an InvalidOperationException and nothing is rebound. Click the line where the fix belongs.",
+            prompt: "Pressing the Rebind button logs an InvalidOperationException and nothing is rebound. Click the line that throws it.",
             code: `using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -3731,14 +4018,14 @@ public class SprintRebind : MonoBehaviour
             options: [
               "Narrator reads the settings panel automatically from the UXML",
               "Nothing, because Windows is not a supported platform",
-              "Unity blocks the settings panel until the hierarchy updates",
+              "Narrator goes quiet, because Unity removes covered nodes",
               "It still announces the hidden menu buttons",
             ],
             answer: 3,
             feedback: [
               "The module does not derive the hierarchy from the UI; you must update it.",
               "Narrator on Windows is a supported combination.",
-              "Unity does not block UI based on the hierarchy.",
+              "Unity does not remove nodes for you; they stay until your code changes them.",
               "Correct: the module has no awareness of the UI, so stale nodes remain.",
             ],
             explain: "The Manual states the module has no awareness of the scene or UI hierarchy; you must keep accessibility data in sync with what is visible.",
@@ -3907,7 +4194,13 @@ The **Frame Debugger** (**Window > Analysis > Frame Debugger**) steps through ev
 
 - **SRP Batcher** (URP, HDRP and custom SRPs; not the Built-in Render Pipeline): reduces the CPU cost of draw calls for materials that use the same shader variant. You can use many materials, as long as they share shader variants.
 - **Static batching**: combines static meshes that share a material into larger buffers. It supports Mesh Renderers only, not Skinned Mesh Renderers.
-- **GPU instancing**: draws many copies of the same mesh and material in one draw call, ideal for repeated props such as street lamps. Materials expose an **Enable GPU Instancing** option where supported.
+- **GPU instancing**: draws many copies of the same mesh and material in one draw call, such as street lamps. Materials expose an **Enable GPU Instancing** option where supported. In URP and HDRP the SRP Batcher is on by default, and the Manual says instancing works only if you disable the SRP Batcher or make those objects incompatible with it. Ticking the option alone changes nothing there. Keep the SRP Batcher unless the Profiler shows that instancing is faster.
+
+:::tip Try it in Unity
+Call \`Show\` once a second. Record the GC Alloc of a delivery frame with the pool, then with a plain \`Instantiate\` and \`Destroy\`.
+
+**Pass:** you have both numbers written down, and after the first few popups the pooled number is lower.
+:::
 
 ## Common mistakes
 
@@ -4011,7 +4304,7 @@ The **Frame Debugger** (**Window > Analysis > Frame Debugger**) steps through ev
             "Measure first: the CPU Usage Hierarchy shows Time ms and GC Alloc per frame.",
             "Confirm findings in a development build on the target device.",
             "Cache objects and pool short-lived instances to remove per-frame allocations.",
-            "Use the Frame Debugger to see draw calls, and the SRP Batcher, static batching or GPU instancing to reduce their cost.",
+            "Use the Frame Debugger to see draw calls, and reduce their cost with the SRP Batcher or static batching; in URP and HDRP, GPU instancing works only without the SRP Batcher.",
           ],
         },
         {
@@ -4074,7 +4367,13 @@ Logs and breakpoints find a bug once. **Tests** check it forever. Unity's **Test
 - **Edit Mode tests** run in the Editor without entering Play mode. They are ideal for plain C# logic: scoring, timers, state machines, save data. The Manual states that their assembly definition must reference \`nunit.framework.dll\` and target only the Editor platform.
 - **Play Mode tests** can run in Play mode or in a Player and can test MonoBehaviours, physics and scenes, at the cost of being slower.
 
-To set up Edit Mode tests, create a test assembly with **Assets > Create > Testing > Test Assembly Folder**, which generates a folder with a correctly configured \`.asmdef\`. That assembly must also reference your game's own assembly definition so the tests can see your code. Open **Window > General > Test Runner** to run tests and see results.
+In a new project your scripts go into a built-in assembly that a test assembly cannot reference, so give the game its own **assembly definition** first:
+
+1. Select \`Assets/Scripts\` and choose **Assets > Create > Scripting > Assembly Definition**. Name it \`ParcelDrift\`.
+2. In its Inspector, add \`Unity.InputSystem\` to the assembly definition references and press **Apply**. Without it, scripts that use the Input System stop compiling. Add any other package your scripts use.
+3. Select \`Assets\` and choose **Assets > Create > Testing > Test Assembly Folder**. This makes a folder with a configured \`.asmdef\`.
+4. In the test assembly's Inspector, add \`ParcelDrift\` to the references, check that Editor is the only platform and press **Apply**.
+5. Open **Window > General > Test Runner** to run tests and see results.
 
 This is why the course keeps rules in plain C# classes (Module 3): code with no scene dependency can be tested in milliseconds.
 
@@ -4123,6 +4422,12 @@ Each test follows **arrange, act, assert**. The float comparison passes a tolera
 :::
 
 A good routine when you find a bug in logic code: write a failing test that reproduces it, fix the code, watch the test pass, and keep the test.
+
+:::tip Try it in Unity
+Follow the five setup steps. Write one test for a rule in your game, break the rule on purpose, and then fix it.
+
+**Pass:** the test goes red and then green in the Test Runner, and the game still compiles and runs.
+:::
 
 ## Common mistakes
 
@@ -4295,6 +4600,12 @@ The capstone asks you to build **Parcel Drift**, the hover-courier delivery game
 - [Godot Game Development](#/course/godot-game-development) builds complete 2D games in the open-source Godot engine with GDScript, a useful comparison once you know Unity's component model.
 - [Three.js and Interactive 3D Web Development](#/course/threejs-interactive-3d-web) is a route into browser-native 3D if the Web build made you curious about the platform.
 
+:::tip Try it in Unity
+Create a desktop build profile with its own Scene List that leaves out one level. Tick **Development Build**, build it and try to open that level.
+
+**Pass:** the build starts in the first listed scene, and opening the missing level reports an exception. Add the level, rebuild, and it loads.
+:::
+
 ## Common mistakes
 
 - **The wrong first scene.** A build that starts in a level skips the bootstrap systems.
@@ -4387,7 +4698,7 @@ The capstone asks you to build **Parcel Drift**, the hover-courier delivery game
           {
             type: "debug",
             language: "text",
-            prompt: "This pooled bullet sometimes appears already moving sideways when fired. Click the line where the missing reset belongs.",
+            prompt: "This pooled bullet flies the right way the first time, but the wrong way when it is reused. One line only works if the bullet starts at rest. Click it.",
             code: `using UnityEngine;
 using UnityEngine.Pool;
 
@@ -4436,14 +4747,14 @@ public class Bullet : MonoBehaviour
               "The Web profile is active instead of Windows",
               "Development Build is turned off",
               "The Scene List is missing Bootstrap and MainMenu, or has Level1 first",
-              "The Profiler was not connected",
+              "Bootstrap and MainMenu were not open in the Editor when the build was made",
             ],
             answer: 2,
             feedback: [
               "The platform does not change which scene starts first.",
               "Release builds still load scenes normally.",
               "Correct: the first listed scene starts the build, and unlisted scenes cannot be loaded.",
-              "The Profiler has no effect on scene loading.",
+              "A scene does not have to be open. Unity builds the scenes in the list.",
             ],
             explain: "Unity starts a build in the first scene of the Scene List, and LoadSceneAsync throws for scenes that are not in the list.",
           },
@@ -4472,15 +4783,15 @@ public class Bullet : MonoBehaviour
   ],
   project: {
     title: "Parcel Drift: a hover-courier delivery game",
-    brief: "Build Parcel Drift, a small original 3D game in Unity 6.7 LTS. The player pilots a hover-courier through a greyboxed town and delivers parcels to drop zones before a route timer runs out. Each delivery adds a little time and scores points; bumping into scenery costs points. The game has a main menu, three levels of rising difficulty, a HUD with captions, pause and settings menus, rebindable controls, accessibility options and best scores saved as JSON. A reference implementation with every C# script, UXML and USS file, an Edit Mode test suite and step-by-step Unity 6.7 setup instructions is provided in the course repository under docs/course-production/game-development/capstones/unity-game-development-csharp. Its scripts were compile-checked against the Unity 6.7 (6000.7.0f1) assemblies but the game was not played in the editor, so treat it as a guide to compare against, not as a finished product to copy. Build your own version, test it in the editor and on your target platform, and document what you changed.",
+    brief: "Build Parcel Drift, a small original 3D game in Unity 6.7 LTS. The player pilots a hover-courier through a greyboxed town and delivers parcels to drop zones before a route timer runs out. Each delivery adds a little time and scores points; bumping into scenery costs points. The game has a main menu, three levels of rising difficulty, a HUD with captions, pause and settings menus, rebindable controls, accessibility options and best scores saved as JSON. A reference implementation with every C# script, UXML and USS file, an Edit Mode test suite and step-by-step Unity 6.7 setup instructions is provided in the course repository under docs/course-production/game-development/capstones/unity-game-development-csharp. Its scripts were compile-checked against the Unity 6.7 (6000.7.0f1) assemblies but the game was not played in the editor, so treat it as a guide to compare against, not as a finished product to copy. Three files, SaveService.cs, HudController.cs and LogicTests.cs, were edited after that check to match these lessons and have not been compiled since. Build your own version, test it in the editor and on your target platform, and document what you changed. Allow about 45 hours if you reuse the lesson code; each milestone suggests its share. A first Unity project may take 60. The Academy cannot list more than 40 hours for a project, so the time shown for this one is too low.",
     requirements: [
       "Use Unity 6.7 LTS with the Input System package and project-wide actions; gameplay scripts read named actions (Move, Sprint, Pause), never specific keys.",
-      "The courier is a Rigidbody moved with forces in FixedUpdate using the Unity 6 property names (linearVelocity, linearDamping), hovers using a raycast with a LayerMask that ignores triggers, and counts bumps from OnCollisionEnter.",
+      "The courier is a Rigidbody moved with forces in FixedUpdate using the Unity 6 property names (linearVelocity, linearDamping), hovers using a raycast with a LayerMask that ignores triggers, and counts bumps from OnCollisionEnter. It turns with torque, pushes along its own forward direction, and a camera moved in LateUpdate follows it.",
       "Drop zones are trigger colliders on their own layer, with the Layer Collision Matrix configured so only the courier can trigger them; each zone shows its state with a shape as well as a colour.",
       "A Bootstrap scene is first in the Build Profile's Scene List, stays loaded, and swaps MainMenu and three level scenes additively with LoadSceneAsync, calling SetActiveScene after each load.",
       "Level definitions (scene, base time, parcels, bonus seconds, star thresholds) are ScriptableObject assets; runtime values never write into them.",
       "A game state machine with explicit allowed transitions drives Boot, MainMenu, Loading, Playing, Paused, LevelComplete and LevelFailed, and pausing uses Time.timeScale.",
-      "Best scores per level are saved as versioned JSON in Application.persistentDataPath with a write-then-replace pattern, and missing, empty, malformed or newer-version files load as a fresh save without crashing.",
+      "Best scores per level are saved as versioned JSON in Application.persistentDataPath by writing a temporary file, swapping it in and keeping a backup. Missing, empty or malformed files fall back to the backup or a fresh save without crashing, and a damaged or newer-version file is never overwritten.",
       "The HUD and menus use UI Toolkit with Panel Renderer components; every screen is fully usable with keyboard only, gamepad only and mouse, with a visible focus style and an initial focused button.",
       "At least one Animator Controller with parameters and transitions gives delivery or courier feedback, and at least one short effect uses a code tween or USS transition.",
       "Settings include interactive rebinding of individual bindings (including composite parts) saved and loaded across restarts, text scaling, captions, shape cues, reduced motion and a difficulty option that changes the route timer.",
@@ -4491,9 +4802,10 @@ public class Bullet : MonoBehaviour
       {
         id: "foundations-and-movement",
         title: "Project, input and a hovering courier",
-        description: "Create the Unity 6.7 project, add Move, Sprint and Pause to the project-wide actions, and build a courier prefab that hovers and steers on a greybox street.",
+        description: "Create the Unity 6.7 project, add Move, Sprint and Pause to the project-wide actions, build a courier prefab that hovers and steers on a greybox street, and add a camera that follows it. Allow about 7 hours.",
         checks: [
           "Play mode shows the courier hovering at a steady height over Ground-layer geometry",
+          "The camera follows the courier through turns in LateUpdate without judder",
           "Steering and boosting work with keyboard and gamepad through actions, not key codes",
           "The Console shows no errors and no obsolete-API warnings",
         ],
@@ -4501,7 +4813,7 @@ public class Bullet : MonoBehaviour
       {
         id: "deliveries-and-rules",
         title: "Drop zones, timer and scoring",
-        description: "Add trigger drop zones with shape and colour states, a plain C# DeliveryTimer and ScoreCalculator, and a LevelSession that ends the route on completion or timeout.",
+        description: "Add trigger drop zones with shape and colour states, a plain C# DeliveryTimer and ScoreCalculator, and a LevelSession that ends the route on completion or timeout. Allow about 7 hours.",
         checks: [
           "Entering a zone delivers once and changes its icon as well as its colour",
           "The timer counts down, gains bonus time per delivery and ends the route at zero exactly once",
@@ -4511,7 +4823,7 @@ public class Bullet : MonoBehaviour
       {
         id: "scenes-data-and-saves",
         title: "Bootstrap flow, level data and saves",
-        description: "Create Bootstrap, MainMenu and three level scenes, LevelData and LevelCatalog assets, the GameStateMachine and the JSON save service.",
+        description: "Create Bootstrap, MainMenu and three level scenes, LevelData and LevelCatalog assets, the GameStateMachine and the JSON save service. Allow about 7 hours.",
         checks: [
           "Playing from Bootstrap opens the menu, starts each level and returns to the menu without duplicate systems",
           "Best scores survive quitting and restarting",
@@ -4521,7 +4833,7 @@ public class Bullet : MonoBehaviour
       {
         id: "ui-and-feedback",
         title: "HUD, menus and animation feedback",
-        description: "Build the UI Toolkit HUD, pause menu, results panel and main menu on Panel Renderers, and add Animator and tween feedback for deliveries and bumps.",
+        description: "Build the UI Toolkit HUD, pause menu, results panel and main menu on Panel Renderers, and add Animator and tween feedback for deliveries and bumps. Allow about 8 hours.",
         checks: [
           "Every screen can be completed with keyboard only and with gamepad only",
           "Pausing stops the courier and timer, and Resume, Cancel and Pause behave predictably",
@@ -4531,7 +4843,7 @@ public class Bullet : MonoBehaviour
       {
         id: "levels-and-accessibility",
         title: "Three levels, rebinding and accessibility options",
-        description: "Greybox three levels from tested metrics with rising difficulty, then add the settings panel with rebinding, text scale, captions, shape cues, reduced motion and difficulty.",
+        description: "Greybox three levels from tested metrics with rising difficulty, then add the settings panel with rebinding, text scale, captions, shape cues, reduced motion and difficulty. Allow about 12 hours.",
         checks: [
           "Each level introduces or develops one idea and every zone is visible from at least one approach",
           "Rebinding a single key and a composite part works, persists after restart and can be reset",
@@ -4541,7 +4853,7 @@ public class Bullet : MonoBehaviour
       {
         id: "performance-and-build",
         title: "Profiling, tests and a release build",
-        description: "Pool delivery popups, profile the busiest level, make the full Edit Mode suite pass, and produce a desktop release build (and optionally a Web build) from a Build Profile.",
+        description: "Pool delivery popups, profile the busiest level, make the full Edit Mode suite pass, and produce a desktop release build (and optionally a Web build) from a Build Profile. Allow about 4 hours.",
         checks: [
           "The CPU Usage Hierarchy shows no per-frame GC Alloc during normal driving",
           "All Edit Mode tests pass",
@@ -4572,8 +4884,8 @@ public class Bullet : MonoBehaviour
       },
       {
         name: "Corrupted save",
-        steps: "Quit the game, replace the contents of parcel-drift-save.json in persistentDataPath with the text {not json, then start the game.",
-        expected: "The game starts normally with no best scores and no exception; completing a level writes a valid save file again.",
+        steps: "Set a new best score at least twice, so that a backup exists. Quit the game, replace the contents of parcel-drift-save.json in persistentDataPath with the text {not json, then start the game. Set another best score so that both files exist again, quit, damage the save and its backup, and start again.",
+        expected: "The game starts without an exception both times: first with the scores from the backup, then with no best scores. The damaged file is kept under another name, and completing a level writes a valid save file again.",
       },
       {
         name: "Accessibility options",
@@ -4636,10 +4948,10 @@ public class Bullet : MonoBehaviour
         },
       },
     ],
-    estimatedMinutes: 600,
+    estimatedMinutes: 2400,
     stretch: [
       "Add screen reader support for the menus with Unity's Accessibility module: build an AccessibilityHierarchy with labelled, role-tagged nodes, keep it in sync with open panels, and test it with Narrator or VoiceOver.",
-      "Add a camera that follows the courier smoothly in LateUpdate, with a reduced-motion variant that removes sway.",
+      "Give the follow camera a reduced-motion variant that removes sway and smoothing.",
       "Add a ghost replay of the player's best run using recorded positions.",
       "Write Play Mode tests that load a level and check that a drop zone delivers when the courier enters it.",
       "Publish a Web build on a static host and compare its loading and save behaviour with the desktop build.",
@@ -4771,21 +5083,21 @@ public class BoostMeter : MonoBehaviour
       },
       {
         type: "single",
-        prompt: "After LoadSceneAsync(\"Level2\", LoadSceneMode.Additive) completes, newly instantiated parcels keep appearing in the Bootstrap scene. What is missing?",
+        prompt: "A level script in a Bootstrap-based game calls LoadSceneAsync(\"Results\") with no second argument. The results appear, but the music and the save service are gone. What fixes this?",
         options: [
-          "A call to DontDestroyOnLoad on each parcel",
-          "Changing the load mode to Single",
-          "SceneManager.SetActiveScene for Level2",
-          "Setting allowSceneActivation to false",
+          "Pass the Results scene to DontDestroyOnLoad before loading",
+          "Move Results to the top of the Scene List",
+          "Load it with LoadSceneMode.Additive and unload the old level",
+          "Set allowSceneActivation to false until the music has finished",
         ],
         answer: 2,
         feedback: [
-          "That would make parcels survive scene changes, the opposite of what is needed.",
-          "Single would unload Bootstrap and its persistent systems.",
-          "Correct: new objects go into the active scene, which is still Bootstrap after an additive load.",
-          "That would hold the load at 90% instead of fixing where objects spawn.",
+          "DontDestroyOnLoad takes an object, not a scene, and the lost systems were in Bootstrap.",
+          "The order of the list decides which scene a build starts in, not which scenes stay open.",
+          "Correct: the default mode is Single, which closes every open scene, including Bootstrap.",
+          "That only delays the switch. Bootstrap would still be closed when it happens.",
         ],
-        explain: "An additive load does not change the active scene. Call SetActiveScene so runtime spawns belong to the level.",
+        explain: "With no second argument, LoadSceneAsync uses LoadSceneMode.Single and closes every open scene. Loading additively keeps Bootstrap and its systems, and you unload the old level yourself.",
       },
       {
         type: "multi",
@@ -4809,22 +5121,22 @@ public class BoostMeter : MonoBehaviour
       },
       {
         type: "scenario",
-        scenario: "Designers edit the LevelData assets during playtests. After Play mode, one asset's parcelsRequired is 0, because LevelSession decrements it as parcels are delivered.",
+        scenario: "The HUD's caption script subscribes to the Announcements channel in OnEnable and has no OnDisable. After the HUD object has been switched off and on twice, each delivery shows its caption three times.",
         prompt: "What is the right fix?",
         options: [
-          "Count in LevelSession; keep the asset read-only",
-          "Make parcelsRequired a property so it is not saved",
-          "Duplicate the asset at runtime with Instantiate every time",
-          "Reset the asset in OnApplicationQuit",
+          "Unsubscribe from the channel in the script's OnDisable",
+          "Subscribe in Update, so there is only ever one handler",
+          "Give the drop zone a direct reference to the caption script",
+          "Raise the channel once per level instead of once per delivery",
         ],
         answer: 0,
         feedback: [
-          "Correct: authored data stays read-only and runtime state lives in the session.",
-          "Designers would lose the ability to edit the value.",
-          "Possible, but it treats the symptom; runtime state belongs in the session.",
-          "Resetting hides the bug and fails if quitting is skipped.",
+          "Correct: each subscription is then removed before the next one is added.",
+          "That would add another handler every frame.",
+          "That ties a level scene to the HUD and leaves the extra handlers in place.",
+          "Players would lose the captions for every other delivery.",
         ],
-        explain: "Changes to ScriptableObject assets in Play mode persist in the editor, and builds cannot save them. Keep runtime state out of data assets.",
+        explain: "OnEnable runs every time the object is switched on, so it added the same handler three times. Pair each += in OnEnable with a -= in OnDisable.",
       },
       {
         type: "single",
@@ -4849,11 +5161,11 @@ public class BoostMeter : MonoBehaviour
         prompt: "Order the steps of a safe interactive rebind of one composite part.",
         items: [
           "Find the binding index of the composite's Up part",
-          "Disable the action",
+          "With the index known, disable the action",
           "Call PerformInteractiveRebinding with that index, attaching OnComplete and OnCancel",
           "Start the operation and wait for input",
           "Dispose of the operation and enable the action again",
-          "Save the overrides with SaveBindingOverridesAsJson",
+          "With the action enabled again, save the overrides with SaveBindingOverridesAsJson",
         ],
         explain: "Composites are rebound part by part. The action must be disabled before the operation starts, the operation must be disposed when it ends, and saving makes the change persist.",
       },
@@ -4926,26 +5238,26 @@ public class ScoreLabel : MonoBehaviour
       },
       {
         type: "single",
-        prompt: "A new custom Web build profile has no Scene List added. Which scene does the build start in?",
+        prompt: "Your Web build profile has its own Scene List with Bootstrap, MainMenu and Level1. The global scene list also has Level2. What happens when a player of the Web build starts Level2?",
         options: [
-          "The first scene in the global scene list",
-          "The scene open when you pressed Build",
-          "An empty scene generated by Unity",
-          "The scene with the most GameObjects",
+          "The load fails, because Level2 is not in this build",
+          "Level2 loads, because the global list fills any gaps",
+          "Level2 downloads from the server when it is first needed",
+          "Level1 opens again, because it is last in the profile's list",
         ],
         answer: 0,
         feedback: [
-          "Correct: without its own Scene List the profile uses the global list, and the first scene starts the build.",
-          "The open scene is not used unless it is in the list.",
-          "Unity does not generate a starting scene.",
-          "Scene contents do not affect order.",
+          "Correct: a profile with its own Scene List builds only the scenes in that list.",
+          "The global list is used only when the profile has no Scene List of its own.",
+          "Unity does not fetch a scene that was left out of the build.",
+          "Unity does not swap in another scene. The load throws instead.",
         ],
-        explain: "Build profiles use the global scene list unless you add a Scene List to them, and builds start in the first listed scene.",
+        explain: "Adding a Scene List to a profile replaces the global list for that profile. Level2 is not in the build, so LoadSceneAsync throws. Add Level2 to the profile's own list.",
       },
       {
         type: "short",
         prompt: "A playtester reports a stutter every few seconds on the busiest level. Describe how you would investigate and fix it with the tools from this course.",
-        modelAnswer: "Reproduce it and record with the Profiler (Window > Analysis > Profiler). Select a spike frame and sort the CPU Usage Hierarchy by Time ms and GC Alloc to find the expensive or allocating code; add ProfilerMarkers if a method is too coarse. If the spike lines up with GC work from per-frame allocations, remove them by caching (for example only updating UI text when values change) and pooling short-lived objects with ObjectPool<T>. If rendering is the cost, inspect draw calls with the Frame Debugger and use SRP Batcher-friendly materials, static batching or GPU instancing. Change one thing at a time, profile again, and confirm the fix in a development build on the target device.",
+        modelAnswer: "Reproduce it and record with the Profiler (Window > Analysis > Profiler). Select a spike frame and sort the CPU Usage Hierarchy by Time ms and GC Alloc to find the expensive or allocating code; add ProfilerMarkers if a method is too coarse. If the spike lines up with GC work from per-frame allocations, remove them by caching (for example only updating UI text when values change) and pooling short-lived objects with ObjectPool<T>. If rendering is the cost, inspect draw calls with the Frame Debugger and use SRP Batcher-friendly materials or static batching (in URP and HDRP, GPU instancing works only where the SRP Batcher is disabled). Change one thing at a time, profile again, and confirm the fix in a development build on the target device.",
         keyPoints: [
           "Profile and inspect the spike frame in the CPU Usage Hierarchy",
           "Use Time ms and GC Alloc to find the cause",

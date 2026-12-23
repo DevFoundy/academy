@@ -1,0 +1,175 @@
+{
+ "course": "algorithms-data-structures",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 24,
+  "educationalClarity": 20,
+  "practicalExercises": 15,
+  "assessmentQuality": 15,
+  "curriculumStructure": 10,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 5
+ },
+ "total": 98,
+ "rationale": {
+  "technicalAccuracy": "DFS and amortised statements are fixed; one table row in binary search over-generalises.",
+  "educationalClarity": "Raised: the explanation now agrees with the amortised bound.",
+  "practicalExercises": "Unchanged.",
+  "assessmentQuality": "Raised: the named lambdas are now accepted.",
+  "curriculumStructure": "Unchanged.",
+  "capstoneQuality": "Raised: a heap report was added and its test case verified by running it; one milestone check assumes one heap method.",
+  "accessibilityPresentation": "Unchanged."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 88,
+   "findings": {
+    "critical": 1,
+    "major": 1,
+    "minor": 6
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 95
+  },
+  {
+   "round": "check of the corrections",
+   "total": 98
+  }
+ ],
+ "contentHash": "8592c5c20d746499",
+ "reviewedContentHash": "0af12bf179dc9bc4",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "critical",
+   "where": "arrays-and-python-lists",
+   "problem": "False bound. With doubling from capacity 1, 17 appends copy 1+2+4+8+16 = 31 references (more than 17) and total work is 48 (more than 2n = 34). Confirmed by simulation; 33 appends: 63 copies, 96 total. The correct bounds are copies < 2n and total < 3n.",
+   "status": "fixed",
+   "change": "Bounds now copies < 2n, total < 3n."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "binary-search-trees",
+   "problem": "The in_order code shown directly below (and required by the exercise solution) builds a new list at every node with `in_order(root.left) + [root.key] + in_order(root.right)`, so elements are copied once per ancestor: O(n h), which is O(n^2) on the chain-shaped tree this lesson warns about (500,500 element copies for n = 1,000). The course itself teaches that list-building steps cost time.",
+   "status": "fixed",
+   "change": "Lesson and exercise solution use a shared-list helper; explanation and hint updated."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "heaps-and-priority-queues:exercise",
+   "problem": "Several exercise restrictions are not enforced, so the tests pass without doing the task: heap_pop as `return heapq.heappop(heap)`; reverse_in_place as `items.reverse()` (prompt in cases-and-space forbids it); merge as `return sorted(left + right)` (stable, passes the tie test and the value tests, although the prompt forbids sorted()).",
+   "status": "fixed",
+   "change": "reverse: spy list; merge: items that reject same-side comparisons (the suggested comparison-count limit would not catch sorted()); heap: list subclass must see item writes."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "measuring-fairly",
+   "problem": "The set-based function in the lesson's own benchmark, and the capstone's fast version, take well under 1 ms at every suggested size (measured about 0.06 ms at 1,000 and 0.5-0.7 ms at 8,000), so learners following the sizes get the noisy ratios this sentence warns about.",
+   "status": "fixed",
+   "change": "Lesson and capstone ask for 100,000 to 800,000 too."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "sorting:assessment:2",
+   "problem": "Only four lambda parameter names are accepted; correct answers such as `lambda item: len(item)` or `lambda a: len(a)` are marked wrong.",
+   "status": "fixed",
+   "change": "Added accepted forms."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "quicksort-and-pythons-sort",
+   "problem": "The objective is to explain quicksort's partition step, but in-place partitioning is only asserted, never shown or practised; learners see only the list-comprehension version.",
+   "status": "fixed",
+   "change": "Added Lomuto function, trace and output (run by examples audit)."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "breadth-first-and-depth-first-search",
+   "problem": "Cycle detection, connected components and task ordering are listed and then assessed as DFS uses (final:10 explain), but none is shown; the dfs function given only returns the visited set, which cannot detect a directed cycle or produce a task order.",
+   "status": "fixed",
+   "change": "Added components note and a cycle-detecting task_order example."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The capstone is essentially the measuring-fairly worked example (nested loops against a set) with counting added. It does not assess sorting, binary search, recursion, trees or graphs, which are most of the course objectives.",
+   "status": "fixed",
+   "change": "find_duplicates_sorted is now required: brief, requirements, existing milestones, tests, rubric, stretch, course overview. No milestone ids added or changed."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "breadth-first-and-depth-first-search",
+   "problem": "The added text does not say this cycle rule is for directed graphs. The course's graphs are often undirected, stored as two-way adjacency lists; there, the parent is still in progress when seen again, so the rule reports a cycle on every edge.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "arrays-and-python-lists:check:2",
+   "problem": "The corrected paragraph says copies are fewer than 2n and that 17 appends copy 31, more than the number of appends. This explanation still suggests copies are always fewer than appends.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "sorting:assessment:2",
+   "problem": "Correct lambdas with other parameter names, such as lambda string: len(string) or lambda fruit: len(fruit), are still marked wrong.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "With three versions required, \"the other\" no longer refers to anything definite.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The capstone now covers nested loops, hashing and sorting, but still assesses no recursion, trees, heaps, binary search or graphs, which are a large share of the objectives.",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "binary-search-in-code",
+   "problem": "For hi = mid the range does shrink once, to a single item, and only then stops shrinking.",
+   "status": "fixed",
+   "change": "Table row now says the range stops shrinking at one or two items."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "project milestone fast-version",
+   "problem": "A valid heapify-and-pop-k solution meets the requirement but costs O(d + k log d), so this check would ask for a wrong statement.",
+   "status": "fixed",
+   "change": "The check gives the cost for nlargest or a heap of k, and for heapify and pop k."
+  },
+  {
+   "round": "blind answers",
+   "severity": "minor",
+   "where": "thinking-about-efficiency:assessment:4",
+   "problem": "'The line that makes it crash' could mean the line that raises the error.",
+   "status": "fixed",
+   "change": "The prompt now asks for the line that contains the mistake."
+  }
+ ],
+ "couldNotVerify": [
+  "The quoted benchmark ratios and the 161-vertex lazy-Dijkstra count were not rerun"
+ ]
+}

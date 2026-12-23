@@ -7,7 +7,7 @@ export default {
   summary: "Learn how source code becomes a running program: lexing, parsing, scope and type checking, interpreters, bytecode virtual machines, optimisation and garbage collection, by building one small language end to end in Python.",
   description: `Every time you run a Python script or open a web page, a language implementation reads text and turns it into work the processor can do. This course opens that machinery up. You will learn how a lexer cuts text into tokens, how a parser recovers structure from a grammar, how scopes and types give a program meaning, and how an interpreter, a bytecode compiler and a virtual machine actually execute it.
 
-The course is built around one running example: **Kite**, a small language with variables, arithmetic, comparisons, \`if\`, \`while\`, functions and \`print\`. Each lesson adds a working piece, with real Python or JavaScript you can run, so you watch a complete pipeline grow. Along the way you meet the theory that makes it reliable (regular languages, finite automata, context-free grammars, data-flow analysis) and the engineering choices made by CPython, V8 and the JVM.
+The course is built around one running example: **Kite**, a small language with variables, arithmetic, comparisons, \`if\`, \`while\`, functions and \`print\`. The lexer, parser, checkers, interpreter, compiler and virtual machine are real Python you can run, and they all share one tree format, so each stage accepts what the one before it produces. Some exercises use JavaScript to practise the same ideas. Along the way you meet the theory that makes it reliable (regular languages, finite automata, context-free grammars, data-flow analysis) and the engineering choices made by CPython, V8 and the JVM.
 
 In the capstone you build Kite end to end: a lexer, a recursive-descent parser, static checks, a tree-walking interpreter, and a bytecode compiler with a stack virtual machine that must agree with the interpreter on every test program.`,
   school: "cs",
@@ -473,6 +473,10 @@ def token_kind(text):
               },
               { name: "an identifier cannot start with a digit", check: "token_kind(\"9lives\") is None" },
               {
+                name: "every keyword counts, and ! alone is not an operator",
+                check: "token_kind(\"!\") is None and all(token_kind(w) == \"KEYWORD\" for w in [\"fn\", \"if\", \"else\", \"return\", \"print\"])",
+              },
+              {
                 name: "operators, including two-character ones",
                 check: "token_kind(\">=\") == \"OP\" and token_kind(\"*\") == \"OP\" and token_kind(\"=>\") is None and token_kind(\"\") is None",
               },
@@ -801,7 +805,7 @@ DELTA = {
 ACCEPTING = {"S1", "S3"}
 
 def char_class(ch):
-    if ch.isdigit():
+    if ch in "0123456789":
         return "digit"
     return "dot" if ch == "." else "other"
 
@@ -937,8 +941,8 @@ The subset construction converts any NFA into an equivalent DFA, so both recogni
             title: "Lex Kite with maximal munch",
             prompt: `Write \`lex(src)\` that returns a list of \`(kind, text)\` tuples for Kite source. No \`EOF\` token is needed.
 
-- Digits form \`("NUMBER", text)\`.
-- Words (letter or \`_\`, then letters, digits or \`_\`) form \`("IDENT", word)\`, unless the word is a keyword in \`KEYWORDS\`, which gives \`(word.upper(), word)\`.
+- Digits \`0\` to \`9\` form \`("NUMBER", text)\`.
+- Words (a letter or \`_\`, then letters, digits or \`_\`; letters are \`a\` to \`z\` and \`A\` to \`Z\`) form \`("IDENT", word)\`, unless the word is a keyword in \`KEYWORDS\`, which gives \`(word.upper(), word)\`.
 - \`==\`, \`!=\`, \`<=\`, \`>=\` are single tokens; their kind is the operator text. Any other character in \`ONE_CHAR\` is a one-character token the same way.
 - Skip spaces, tabs, newlines and comments from \`#\` to the end of the line.
 - Any other character becomes \`("ERROR", ch)\`, and lexing continues.`,
@@ -954,6 +958,8 @@ def lex(src):
             solution: `KEYWORDS = {"let", "fn", "if", "else", "while", "return", "print", "true", "false"}
 TWO_CHAR = {"==", "!=", "<=", ">="}
 ONE_CHAR = set("+-*/%(){},;=<>")
+DIGITS = set("0123456789")
+LETTERS = set("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_")
 
 def lex(src):
     tokens, i = [], 0
@@ -964,15 +970,15 @@ def lex(src):
         elif ch == "#":
             while i < len(src) and src[i] != "\\n":
                 i += 1
-        elif ch.isdigit():
+        elif ch in DIGITS:
             j = i
-            while j < len(src) and src[j].isdigit():
+            while j < len(src) and src[j] in DIGITS:
                 j += 1
             tokens.append(("NUMBER", src[i:j]))
             i = j
-        elif ch.isalpha() or ch == "_":
+        elif ch in LETTERS:
             j = i
-            while j < len(src) and (src[j].isalnum() or src[j] == "_"):
+            while j < len(src) and (src[j] in LETTERS or src[j] in DIGITS):
                 j += 1
             word = src[i:j]
             tokens.append((word.upper(), word) if word in KEYWORDS else ("IDENT", word))
@@ -1008,6 +1014,18 @@ def lex(src):
               {
                 name: "bad characters become ERROR tokens",
                 check: "lex(\"a @ 7\") == [(\"IDENT\", \"a\"), (\"ERROR\", \"@\"), (\"NUMBER\", \"7\")]",
+              },
+              {
+                name: "other letters and digits are ERROR tokens",
+                check: "lex(\"x² é\") == [(\"IDENT\", \"x\"), (\"ERROR\", \"²\"), (\"ERROR\", \"é\")]",
+              },
+              {
+                name: "digits and underscores in names, tabs, and !=",
+                check: "lex(\"_x2\\t!= y_1\") == [(\"IDENT\", \"_x2\"), (\"!=\", \"!=\"), (\"IDENT\", \"y_1\")]",
+              },
+              {
+                name: "operators without spaces around them",
+                check: "lex(\"a>=1\") == [(\"IDENT\", \"a\"), (\">=\", \">=\"), (\"NUMBER\", \"1\")]",
               },
               { name: "empty input gives no tokens", check: "lex(\"\") == []" },
             ],
@@ -1077,12 +1095,15 @@ Kite's kinds are \`NUMBER\`, \`IDENT\`, one kind per keyword (\`LET\`, \`WHILE\`
 The lexer keeps an index into the source and looks at the current character to decide what kind of token starts there:
 
 \`\`\`python
+import string
 from collections import namedtuple
 
 Token = namedtuple("Token", "kind text line col")
 KEYWORDS = {"let", "fn", "if", "else", "while", "return", "print", "true", "false"}
 TWO_CHAR = {"==", "!=", "<=", ">="}
 ONE_CHAR = set("+-*/%(){},;=<>")
+DIGITS = set("0123456789")
+LETTERS = set(string.ascii_letters + "_")
 
 def lex(src):
     tokens, i, line, line_start = [], 0, 1, 0
@@ -1095,15 +1116,15 @@ def lex(src):
         elif ch == "#":                       # comment: skip to end of line
             while i < len(src) and src[i] != "\\n":
                 i += 1
-        elif ch.isdigit():
+        elif ch in DIGITS:
             j = i
-            while j < len(src) and src[j].isdigit():
+            while j < len(src) and src[j] in DIGITS:
                 j += 1
             tokens.append(Token("NUMBER", src[i:j], line, col))
             i = j
-        elif ch.isalpha() or ch == "_":
+        elif ch in LETTERS:
             j = i
-            while j < len(src) and (src[j].isalnum() or src[j] == "_"):
+            while j < len(src) and (src[j] in LETTERS or src[j] in DIGITS):
                 j += 1
             word = src[i:j]
             kind = word.upper() if word in KEYWORDS else "IDENT"
@@ -1143,6 +1164,8 @@ for t in lex("if (x<=10) { y = x; }  # done\\nprint y;"):
 2 8 ; ';'
 2 9 EOF ''
 \`\`\`
+
+The digit and letter sets are written out because Python's \`str.isdigit()\` also accepts characters such as \`²\`, which \`int()\` cannot convert.
 
 ## Maximal munch
 
@@ -1216,15 +1239,15 @@ The hand-written lexer costs more code than a regex table, but you control every
             options: [
               "Every NFA has an equivalent DFA",
               "A DFA can recognise balanced parentheses of any depth",
-              "Thompson's construction builds an NFA with ε-moves",
+              "Thompson's construction builds a DFA directly",
               "The subset construction can need exponentially many states",
               "An NFA can recognise some non-regular languages",
             ],
-            answers: [0, 2, 3],
+            answers: [0, 3],
             feedback: [
               "True: the subset construction produces one.",
               "False: that needs unbounded memory, and a DFA has a fixed number of states.",
-              "True: fragments are glued together with ε (epsilon) transitions.",
+              "False: it builds an NFA with ε-moves; the subset construction then turns that into a DFA.",
               "True: up to 2^m DFA states for an m-state NFA.",
               "False: NFAs recognise exactly the regular languages, the same as DFAs.",
             ],
@@ -1239,7 +1262,7 @@ The hand-written lexer costs more code than a regex table, but you control every
           {
             type: "code",
             language: "python",
-            prompt: "Complete the DFA simulation loop so it looks up the next state using the character's class.",
+            prompt: "The helper `char_class` returns the class of one character. Complete the DFA simulation loop so it looks up the next state.",
             code: `def accepts(text):
     state = "S0"
     for ch in text:
@@ -1400,8 +1423,21 @@ statement ::= "let" IDENT "=" expr ";"
             | "while" "(" expr ")" block
             | "fn" IDENT "(" [ IDENT { "," IDENT } ] ")" block
             | "return" expr ";"
+            | block
             | expr ";"
 block     ::= "{" { statement } "}"
+\`\`\`
+
+Kite's full expression grammar adds comparisons above the arithmetic, and unary minus and calls below it. The rule called \`expr\` in the arithmetic grammar is \`sum\` here:
+
+\`\`\`text
+expr    ::= compare { ("==" | "!=") compare }
+compare ::= sum { ("<" | "<=" | ">" | ">=") sum }
+sum     ::= term { ("+" | "-") term }
+term    ::= unary { ("*" | "/" | "%") unary }
+unary   ::= "-" unary | call
+call    ::= factor { "(" [ expr { "," expr } ] ")" }
+factor  ::= NUMBER | "true" | "false" | IDENT | "(" expr ")"
 \`\`\`
 
 Every EBNF grammar can be rewritten in plain BNF with extra helper nonterminals, so EBNF adds convenience, not power. Python's own grammar, published in the language reference, is written in a similar extended notation.
@@ -1738,7 +1774,7 @@ term   ::= factor { ("*" | "/") factor }
 factor ::= NUMBER | "(" expr ")"
 \`\`\`
 
-Return nested tuples \`(op, left, right)\` with integers at the leaves, and make \`+ - * /\` left-associative. For example \`parse("1 + 2 * 3")\` returns \`("+", 1, ("*", 2, 3))\`. Raise \`SyntaxError\` if a token is missing or left over. \`tokenize\` and the helper \`raises_syntax_error\` are provided.`,
+Return Kite's tree nodes, without line numbers: \`("num", n)\` for a number and \`("bin", op, left, right)\` for an operation. Make \`+ - * /\` left-associative. For example \`parse("1 + 2")\` returns \`("bin", "+", ("num", 1), ("num", 2))\`. Raise \`SyntaxError\` if a token is missing or left over. \`tokenize\` and the helper \`raises_syntax_error\` are provided.`,
             starter: `import re
 
 def tokenize(text):
@@ -1781,20 +1817,20 @@ def parse(text):
         node = term()
         while peek() in ("+", "-"):
             op = advance()
-            node = (op, node, term())
+            node = ("bin", op, node, term())
         return node
 
     def term():
         node = factor()
         while peek() in ("*", "/"):
             op = advance()
-            node = (op, node, factor())
+            node = ("bin", op, node, factor())
         return node
 
     def factor():
         tok = advance()
         if tok.isdigit():
-            return int(tok)
+            return ("num", int(tok))
         if tok == "(":
             node = expr()
             if advance() != ")":
@@ -1817,29 +1853,29 @@ def raises_syntax_error(text):
             tests: [
               {
                 name: "multiplication binds tighter",
-                check: "parse(\"1 + 2 * 3\") == (\"+\", 1, (\"*\", 2, 3))",
+                check: "parse(\"1 + 2 * 3\") == (\"bin\", \"+\", (\"num\", 1), (\"bin\", \"*\", (\"num\", 2), (\"num\", 3)))",
               },
               {
                 name: "subtraction is left-associative",
-                check: "parse(\"10 - 4 - 3\") == (\"-\", (\"-\", 10, 4), 3)",
+                check: "parse(\"10 - 4 - 3\") == (\"bin\", \"-\", (\"bin\", \"-\", (\"num\", 10), (\"num\", 4)), (\"num\", 3))",
               },
               {
                 name: "brackets override precedence",
-                check: "parse(\"(1 + 2) * 3\") == (\"*\", (\"+\", 1, 2), 3)",
+                check: "parse(\"(1 + 2) * 3\") == (\"bin\", \"*\", (\"bin\", \"+\", (\"num\", 1), (\"num\", 2)), (\"num\", 3))",
               },
-              { name: "a single number is a leaf", check: "parse(\"42\") == 42" },
+              { name: "a single number is a leaf", check: "parse(\"42\") == (\"num\", 42)" },
               {
                 name: "mixed levels",
-                check: "parse(\"8 / 4 / 2 + 6 * (1 - 1)\") == (\"+\", (\"/\", (\"/\", 8, 4), 2), (\"*\", 6, (\"-\", 1, 1)))",
+                check: "parse(\"8 / 4 / 2 + 6 * (1 - 1)\") == (\"bin\", \"+\", (\"bin\", \"/\", (\"bin\", \"/\", (\"num\", 8), (\"num\", 4)), (\"num\", 2)), (\"bin\", \"*\", (\"num\", 6), (\"bin\", \"-\", (\"num\", 1), (\"num\", 1))))",
               },
               {
                 name: "missing and extra tokens are errors",
-                check: "raises_syntax_error(\"1 +\") and raises_syntax_error(\"(1 + 2\") and raises_syntax_error(\"1 2\")",
+                check: "raises_syntax_error(\"1 +\") and raises_syntax_error(\"(1 + 2\") and raises_syntax_error(\"(1 2\") and raises_syntax_error(\"1 2\") and raises_syntax_error(\"1 + )\")",
               },
             ],
             hints: [
               "Write peek() and advance() helpers; use nonlocal pos inside advance so it can move the position.",
-              "In expr, loop while peek() is + or -, and build node = (op, node, term()) so the old tree becomes the left child.",
+              "In expr, loop while peek() is + or -, and build node = (\"bin\", op, node, term()) so the old tree becomes the left child.",
               "After the top-level expr returns, any token still left over means the input was malformed.",
             ],
           },
@@ -1870,14 +1906,14 @@ def raises_syntax_error(text):
                 "Switch to a bottom-up parser",
                 "Add panic-mode recovery at ; and }",
                 "Give the lexer more lookahead",
-                "Report errors without line numbers",
+                "Stop parsing at the end of each function",
               ],
               answer: 1,
               feedback: [
                 "Bottom-up parsers also need an explicit recovery strategy; the parsing direction does not fix this.",
                 "Correct: after an error the parser skips to a synchronisation point and keeps parsing, so it can report many errors per run.",
                 "Syntax errors are found by the parser; lexer lookahead does not help it continue.",
-                "That would make each message less useful and would not reveal more errors per run.",
+                "The parser would still give up at the first error it meets, so the later ones would stay hidden.",
               ],
               explain: "Panic mode trades some accuracy (an error can cause a spurious follow-on message) for reporting many errors in one run.",
             },
@@ -1899,26 +1935,30 @@ term   ::= factor { ("*" | "/") factor }
 factor ::= NUMBER | IDENT | "(" expr ")"
 \`\`\`
 
-Each rule becomes a function. A terminal becomes "check the current token and advance". A \`{ ... }\` becomes a \`while\` loop. A \`|\` becomes an \`if\` that looks at the current token to choose. Here is a complete parser for expressions plus \`let\` and \`print\` statements, with error reporting and recovery:
+Each rule becomes a function. A terminal becomes "check the current token and advance". A \`{ ... }\` becomes a \`while\` loop. A \`|\` becomes an \`if\` that looks at the current token to choose. Here is a parser for arithmetic plus \`let\` and \`print\` statements, with error reporting and recovery. Its \`lex\` is a short stand-in for the one you wrote in Lesson 4 and returns the same tokens:
 
 \`\`\`python
 import re
+from collections import namedtuple
 
-def tokenize(src):
-    out = []
-    for line_no, line in enumerate(src.splitlines(), start=1):
-        for text in re.findall(r"\\d+|\\w+|[-+*/()=;]", line):
-            if text.isdigit():
-                kind = "NUMBER"
-            elif text in ("let", "print"):
+Token = namedtuple("Token", "kind text line col")
+KEYWORDS = {"let", "fn", "if", "else", "while", "return", "print", "true", "false"}
+PATTERN = re.compile(r"(?P<NUMBER>[0-9]+)|(?P<IDENT>[A-Za-z_][A-Za-z0-9_]*)"
+                     r"|(?P<OP>[=!<>]=|[-+*/%(){},;=<>])"
+                     r"|(?P<SKIP>[ \\t\\r]+|#[^\\n]*)|(?P<NEWLINE>\\n)|(?P<ERROR>.)")
+
+def lex(src):                      # stands in for Lesson 4's lex: same tokens
+    tokens, line, line_start = [], 1, 0
+    for m in PATTERN.finditer(src):
+        kind, text, col = m.lastgroup, m.group(), m.start() - line_start + 1
+        if kind == "NEWLINE":
+            line, line_start = line + 1, m.end()
+        elif kind != "SKIP":
+            if kind == "OP" or text in KEYWORDS:
                 kind = text.upper()
-            elif text.isidentifier():
-                kind = "IDENT"
-            else:
-                kind = text
-            out.append((kind, text, line_no))
-    out.append(("EOF", "", line_no))
-    return out
+            tokens.append(Token(kind, text, line, col))
+    tokens.append(Token("EOF", "", line, len(src) - line_start + 1))
+    return tokens
 
 class Parser:
     def __init__(self, tokens):
@@ -1932,15 +1972,19 @@ class Parser:
         self.pos += 1
         return tok
 
-    def expect(self, kind):
+    def fail(self, wanted):
         tok = self.peek()
-        if tok[0] != kind:
-            raise SyntaxError(f"line {tok[2]}: expected '{kind}' but found '{tok[1] or 'end'}'")
+        raise SyntaxError(f"Syntax error on line {tok.line}: "
+                          f"expected {wanted} but found '{tok.text or 'end'}'")
+
+    def expect(self, kind):
+        if self.peek().kind != kind:
+            self.fail(f"'{kind}'")
         return self.advance()
 
     def program(self):
         stmts = []
-        while self.peek()[0] != "EOF":
+        while self.peek().kind != "EOF":
             try:
                 stmts.append(self.statement())
             except SyntaxError as err:
@@ -1949,73 +1993,75 @@ class Parser:
         return stmts
 
     def synchronize(self):         # panic mode: skip to just after the next ;
-        while self.peek()[0] not in (";", "EOF"):
+        while self.peek().kind not in (";", "EOF"):
             self.advance()
-        if self.peek()[0] == ";":
+        if self.peek().kind == ";":
             self.advance()
 
     def statement(self):
-        if self.peek()[0] == "LET":
+        line = self.peek().line
+        if self.peek().kind == "LET":
             self.advance()
-            name = self.expect("IDENT")[1]
+            name = self.expect("IDENT").text
             self.expect("=")
             value = self.expr()
             self.expect(";")
-            return ("let", name, value)
+            return ("let", name, value, line)
         self.expect("PRINT")
         value = self.expr()
         self.expect(";")
-        return ("print", value)
+        return ("print", value, line)
 
     def expr(self):
         node = self.term()
-        while self.peek()[0] in ("+", "-"):
-            op = self.advance()[0]
-            node = (op, node, self.term())     # old tree becomes the LEFT child
+        while self.peek().kind in ("+", "-"):
+            op = self.advance()                    # old tree becomes the LEFT child
+            node = ("bin", op.kind, node, self.term(), op.line)
         return node
 
     def term(self):
         node = self.factor()
-        while self.peek()[0] in ("*", "/"):
-            op = self.advance()[0]
-            node = (op, node, self.factor())
+        while self.peek().kind in ("*", "/"):
+            op = self.advance()
+            node = ("bin", op.kind, node, self.factor(), op.line)
         return node
 
     def factor(self):
         tok = self.peek()
-        if tok[0] == "NUMBER":
+        if tok.kind == "NUMBER":
             self.advance()
-            return int(tok[1])
-        if tok[0] == "IDENT":
+            return ("num", int(tok.text), tok.line)
+        if tok.kind == "IDENT":
             self.advance()
-            return tok[1]
-        if tok[0] == "(":
+            return ("var", tok.text, tok.line)
+        if tok.kind == "(":
             self.advance()
             node = self.expr()
             self.expect(")")
             return node
-        raise SyntaxError(f"line {tok[2]}: expected an expression but found '{tok[1] or 'end'}'")
+        self.fail("an expression")
 
-SOURCE = """let x = 2 * (3 + 4);
-print x - 1 - 2;
+SOURCE = """let x = 2 * 7;
+print x - 1;
 let = 5;
 print (x + ;
-print x * x;"""
+print x;"""
 
-p = Parser(tokenize(SOURCE))
+p = Parser(lex(SOURCE))
 for stmt in p.program():
     print(stmt)
-for err in p.errors:
-    print("error", err)
+print("\\n".join(p.errors))
 \`\`\`
 
 \`\`\`output
-('let', 'x', ('*', 2, ('+', 3, 4)))
-('print', ('-', ('-', 'x', 1), 2))
-('print', ('*', 'x', 'x'))
-error line 3: expected 'IDENT' but found '='
-error line 4: expected an expression but found ';'
+('let', 'x', ('bin', '*', ('num', 2, 1), ('num', 7, 1), 1), 1)
+('print', ('bin', '-', ('var', 'x', 2), ('num', 1, 2), 2), 2)
+('print', ('var', 'x', 5), 5)
+Syntax error on line 3: expected 'IDENT' but found '='
+Syntax error on line 4: expected an expression but found ';'
 \`\`\`
+
+Every node is a tuple. Its first element names the kind of node, and its last is the source line, so later stages can report errors. All of Kite's later stages use this format.
 
 The program contains two mistakes, and the parser reports both and still returns the three good statements. That is **panic-mode recovery**: after an error, skip tokens until a **synchronisation point** (here \`;\`), then carry on as if a fresh statement starts. Without recovery, a compiler would stop at the first mistake, and you would fix errors one compile at a time.
 
@@ -2034,20 +2080,131 @@ For each alternative, the **FIRST set** is the set of tokens that can begin it:
  statement -> print ...   { PRINT }
 \`\`\`
 
-If the FIRST sets of a nonterminal's alternatives do not overlap, one token always decides. Kite's full grammar has one spot where they do overlap: both \`x = 1;\` (assignment) and \`x(1);\` (an expression statement) start with \`IDENT\`. The capstone parser handles it by peeking at the token *after* the identifier, so that rule needs two tokens of lookahead.
+If the FIRST sets of a nonterminal's alternatives do not overlap, one token always decides. Kite's full grammar has one spot where they do overlap: both \`x = 1;\` (assignment) and \`x(1);\` (an expression statement) start with \`IDENT\`. The full parser below handles it by peeking at the token *after* the identifier, so that rule needs two tokens of lookahead.
 
-The **FOLLOW set** matters for optional parts. After \`if (...) { ... }\`, the parser must decide whether an \`else\` block follows. It checks whether the next token is \`ELSE\`; if not, it chooses the empty alternative. That is safe because \`ELSE\` cannot legally begin whatever comes after an \`if\` statement.
+The **FOLLOW set** of a nonterminal is the set of tokens that can come straight after it. It matters for optional parts. After \`if (...) { ... }\`, the parser must decide whether an \`else\` block follows. It checks whether the next token is \`ELSE\`; if not, it chooses the empty alternative. That is safe because \`ELSE\` cannot legally begin whatever comes after an \`if\` statement.
+
+## The rest of Kite
+
+The full grammar from Lesson 5 needs more functions of the same kinds. This class extends the parser above. Each precedence level calls the next one down, so \`level\` holds the shared loop:
+
+\`\`\`text
+class KiteParser(Parser):
+    def level(self, ops, operand):         # one precedence level, left-associative
+        node = operand()
+        while self.peek().kind in ops:
+            op = self.advance()
+            node = ("bin", op.kind, node, operand(), op.line)
+        return node
+
+    def expr(self):    return self.level(("==", "!="), self.compare)
+    def compare(self): return self.level(("<", "<=", ">", ">="), self.sum)
+    def sum(self):     return self.level(("+", "-"), self.term)
+    def term(self):    return self.level(("*", "/", "%"), self.unary)
+
+    def unary(self):
+        if self.peek().kind != "-":
+            return self.call()
+        line = self.advance().line
+        return ("neg", self.unary(), line)
+
+    def call(self):
+        node = self.factor()
+        while self.peek().kind == "(":     # f(1), and also f(1)(2)
+            line = self.peek().line
+            node = ("call", node, self.listed(self.expr), line)
+        return node
+
+    def factor(self):
+        tok = self.peek()
+        if tok.kind in ("TRUE", "FALSE"):
+            self.advance()
+            return ("bool", tok.kind == "TRUE", tok.line)
+        return super().factor()
+
+    def listed(self, item):                # "(" [ item { "," item } ] ")"
+        self.expect("(")
+        items = []
+        if self.peek().kind != ")":
+            items.append(item())
+            while self.peek().kind == ",":
+                self.advance()
+                items.append(item())
+        self.expect(")")
+        return items
+
+    def block(self):                       # a block is a plain list of statements
+        self.expect("{")
+        stmts = []
+        while self.peek().kind not in ("}", "EOF"):
+            stmts.append(self.statement())
+        self.expect("}")
+        return stmts
+
+    def condition(self):
+        self.expect("(")
+        node = self.expr()
+        self.expect(")")
+        return node
+
+    def statement(self):
+        kind, line = self.peek().kind, self.peek().line
+        if kind in ("LET", "PRINT"):
+            return super().statement()
+        if kind == "{":
+            return ("block", self.block(), line)
+        if kind in ("IF", "WHILE", "FN", "RETURN"):
+            self.advance()
+        if kind == "WHILE":
+            return ("while", self.condition(), self.block(), line)
+        if kind == "IF":
+            cond, then, other = self.condition(), self.block(), []
+            if self.peek().kind == "ELSE":
+                self.advance()
+                other = self.block()
+            return ("if", cond, then, other, line)
+        if kind == "FN":
+            name = self.expect("IDENT").text
+            params = self.listed(lambda: self.expect("IDENT").text)
+            return ("fn", name, params, self.block(), line)
+        if kind == "IDENT" and self.tokens[self.pos + 1].kind == "=":   # 2 tokens
+            name = self.advance().text
+            self.advance()
+            node = ("assign", name, self.expr(), line)
+        else:
+            node = ("return" if kind == "RETURN" else "expr", self.expr(), line)
+        self.expect(";")
+        return node
+
+SOURCE = """fn square(n) { return n * n; }
+total = total + square(-2);
+if (total % 2 == 0) { print true; }"""
+
+p = KiteParser(lex(SOURCE))
+for stmt in p.program():
+    print(stmt)
+\`\`\`
+
+Placed after the first program in one file, it adds these lines to the output:
+
+\`\`\`output
+('fn', 'square', ['n'], [('return', ('bin', '*', ('var', 'n', 1), ('var', 'n', 1), 1), 1)], 1)
+('assign', 'total', ('bin', '+', ('var', 'total', 2), ('call', ('var', 'square', 2), [('neg', ('num', 2, 2), 2)], 2), 2), 2)
+('if', ('bin', '==', ('bin', '%', ('var', 'total', 3), ('num', 2, 3), 3), ('num', 0, 3), 3), [('print', ('bool', True, 3), 3)], [], 3)
+\`\`\`
+
+A block becomes a plain list of statements, and an \`if\` without an \`else\` gets the empty list \`[]\`. Recovery still skips only to the next \`;\`, so an error inside a block can cause a false second error at the \`}\` and lose good code after it. That is why the project reports only the first syntax error.
 
 ## Worked example
 
-Parse \`print (1 + 2) * x;\` and watch the call stack.
+Parse \`print (1 + 2) * x;\` with the first parser and watch the call stack. Trees are written in the short form \`(op left right)\`.
 
 1. \`statement\` sees \`PRINT\`, consumes it, calls \`expr\`.
 2. \`expr\` calls \`term\`, which calls \`factor\`.
-3. \`factor\` sees \`(\`, consumes it, and calls \`expr\` again: the recursion that handles nesting. That inner \`expr\` parses \`1 + 2\` into \`('+', 1, 2)\`. \`factor\` then expects and consumes \`)\`.
-4. Back in \`term\`, the next token is \`*\`. It consumes it, calls \`factor\`, which returns \`'x'\`. The term becomes \`('*', ('+', 1, 2), 'x')\`.
+3. \`factor\` sees \`(\`, consumes it, and calls \`expr\` again: the recursion that handles nesting. That inner \`expr\` parses \`1 + 2\` into \`(+ 1 2)\`. \`factor\` then expects and consumes \`)\`.
+4. Back in \`term\`, the next token is \`*\`. It consumes it, calls \`factor\`, which returns the node for \`x\`. The term becomes \`(* (+ 1 2) x)\`.
 5. \`term\` sees \`;\`, which is not \`*\` or \`/\`, and returns. \`expr\` sees \`;\`, not \`+\` or \`-\`, and returns.
-6. \`statement\` expects \`;\` and returns \`('print', ('*', ('+', 1, 2), 'x'))\`.
+6. \`statement\` expects \`;\` and returns a \`print\` node holding that tree.
 
 The deepest the call stack got was \`statement\`, \`expr\`, \`term\`, \`factor\`, \`expr\`, \`term\`, \`factor\`: seven frames for one level of brackets.
 
@@ -2057,7 +2214,7 @@ An LL(1) recursive-descent parser never backtracks. Each decision is made from t
 
 ## Writing useful error messages
 
-The parser knows exactly what it was looking for when it failed, and that knowledge makes good messages. In \`expect\`, the wanted token kind and the token actually found go straight into the message, with the found token's line. A message such as "line 3: expected 'IDENT' but found '='" tells the programmer where to look and what to type. Generic messages like "syntax error" force them to guess. Clang is well known for investing heavily in this: precise positions, the offending source line, and suggestions for likely fixes.
+The parser knows exactly what it was looking for when it failed, and that knowledge makes good messages. In \`expect\`, the wanted token kind and the token actually found go straight into the message, with the found token's line. A message such as "Syntax error on line 3: expected 'IDENT' but found '='" tells the programmer where to look and what to type. Generic messages like "syntax error" force them to guess. Clang is well known for investing heavily in this: precise positions, the offending source line, and suggestions for likely fixes.
 
 ## Costs and trade-offs
 
@@ -2152,6 +2309,7 @@ function parse(src) {
               { name: "left associativity", check: "parse(\"10 - 4 - 3\") === \"(- (- 10 4) 3)\"" },
               { name: "right associativity for ^", check: "parse(\"2 ^ 3 ^ 2\") === \"(^ 2 (^ 3 2))\"" },
               { name: "brackets", check: "parse(\"(1 + 2) * 3\") === \"(* (+ 1 2) 3)\"" },
+              { name: "brackets after an operator", check: "parse(\"2 * (1 + 3)\") === \"(* 2 (+ 1 3))\"" },
               { name: "a lone operand", check: "parse(\"7\") === \"7\"" },
               {
                 name: "mixed expression",
@@ -2374,7 +2532,7 @@ A common production design mixes them: recursive descent for statements, where k
     node = self.term()
     while self.peek()[0] in ("+", "-"):
         op = self.advance()[0]
-        node = (op, ____, self.term())
+        node = ("bin", op, ____, self.term())
     return node`,
             accept: ["node"],
             explain: "The tree built so far becomes the left child of the new operator, which makes the result lean left.",
@@ -2387,17 +2545,17 @@ A common production design mixes them: recursive descent for statements, where k
     node = self.term()
     while self.peek()[0] in ("+", "-"):
         op = self.advance()[0]
-        node = (op, node, self.factor())
+        node = ("bin", op, node, self.factor())
     return node
 
 def term(self):
     node = self.factor()
     while self.peek()[0] in ("*", "/"):
         op = self.advance()[0]
-        node = (op, node, self.factor())
+        node = ("bin", op, node, self.factor())
     return node`,
             answerLine: 5,
-            fix: "        node = (op, node, self.term())",
+            fix: "        node = (\"bin\", op, node, self.term())",
             explain: "The right operand of + must be a term, so that 2 * 3 is parsed as a unit. Calling factor stops at 2 and leaves * unconsumed.",
           },
           {
@@ -2504,6 +2662,10 @@ def evaluate(node, env):
                 check: "evaluate((\"bin\", \"==\", (\"bool\", False), (\"bin\", \">\", (\"num\", 1), (\"num\", 2))), {}) is True",
               },
               {
+                name: "the remaining operators",
+                check: "[evaluate((\"bin\", op, (\"num\", 5), (\"num\", 3)), {}) for op in (\"-\", \"<\", \">=\", \"!=\")] == [2, False, True, True]",
+              },
+              {
                 name: "nested negation and modulo",
                 check: "evaluate((\"bin\", \"%\", (\"neg\", (\"neg\", (\"num\", 17))), (\"num\", 5)), {}) == 2",
               },
@@ -2606,14 +2768,17 @@ Kite uses tuples whose first element names the kind of node:
  ("bin", op, left, right)          ("while", cond, block)
  ("call", callee, [args])          ("fn", name, [params], block)
                                    ("return", expr)
-                                   ("block", [statements])
+                                   ("expr", expr)     a call used alone
+                                   ("block", block)   a bare { ... }
+
+ block = a plain list of statements, [] when empty
 \`\`\`
 
-The capstone version adds a line number to each node so later stages can report errors. Tuples are compact and quick to compare in tests. The alternative is a class per node type with named fields, which reads better (\`node.left\` instead of \`node[2]\`) and lets tools check field names. Python's own \`ast\` module uses classes: \`ast.BinOp\` has fields \`left\`, \`op\` and \`right\`, and every node records \`lineno\` and \`col_offset\`.
+The Lesson 7 parser also puts the line number at the end of every node, so \`node[-1]\` is always the line. Trees written by hand in these lessons usually leave it out. Code that reads the other parts by position works on both. Tuples are compact and quick to compare in tests. The alternative is a class per node type with named fields, which reads better (\`node.left\` instead of \`node[2]\`) and lets tools check field names. Python's own \`ast\` module uses classes: \`ast.BinOp\` has fields \`left\`, \`op\` and \`right\`, and every node records \`lineno\` and \`col_offset\`.
 
 ## Working with an AST
 
-Almost every later stage is a recursive function over the tree: look at the node's kind, handle its children, combine the results. Here are three such functions, plus Python's own AST turned back into source:
+Almost every later stage is a recursive function over the tree: look at the node's kind, handle its children, combine the results. Here are three such functions for arithmetic, plus Python's own AST turned back into source:
 
 \`\`\`python
 import ast
@@ -2779,8 +2944,16 @@ Statements are \`("let", name, expr)\`, \`("assign", name, expr)\`, \`("print", 
                 check: "undefined_names([(\"let\", \"z\", (\"bin\", \"+\", (\"var\", \"z\"), (\"num\", 1)))]) == [\"z\"]",
               },
               {
+                name: "an undeclared assignment is reported first and declares nothing",
+                check: "undefined_names([(\"assign\", \"c\", (\"var\", \"d\")), (\"print\", (\"var\", \"c\"))]) == [\"c\", \"d\", \"c\"]",
+              },
+              {
                 name: "outer names are visible; undeclared assignment is reported",
                 check: "undefined_names([(\"let\", \"a\", (\"num\", 1)), (\"block\", [(\"print\", (\"var\", \"a\")), (\"assign\", \"b\", (\"var\", \"a\"))])]) == [\"b\"]",
+              },
+              {
+                name: "assigning to a declared name is fine, also from an inner block",
+                check: "undefined_names([(\"let\", \"a\", (\"num\", 1)), (\"assign\", \"a\", (\"num\", 2)), (\"block\", [(\"block\", [(\"assign\", \"a\", (\"num\", 3))])])]) == []",
               },
               {
                 name: "shadowing reads the outer variable in the initializer",
@@ -2923,7 +3096,84 @@ The second number in each result is the number of **hops**: how many parent link
 
 ## Symbol tables at compile time
 
-A compiler does not want to discover undefined names at run time. Before running anything, a **resolver** walks the AST with a **symbol table**, a stack of sets (or dicts) that mirrors the scopes. Entering a block pushes a new table; leaving it pops. Each declaration is added to the top table; each use is looked up from the top down. A name not found anywhere is reported as an error before the program runs. The resolver can also record, for each use, how many scopes out the declaration lives. The interpreter can then jump straight to the right environment instead of searching.
+A compiler does not want to discover undefined names at run time. Before running anything, a **resolver** walks the AST with a **symbol table**, a stack of sets (or dicts) that mirrors the scopes. Entering a block pushes a new table; leaving it pops. Each declaration is added to the top table; each use is looked up from the top down. A name not found anywhere is reported as an error before the program runs. The resolver can also record, for each use, how many scopes out the declaration lives. The interpreter can then jump straight to the right environment instead of searching. That is safe only if the resolver first collects every declaration in a scope: a \`let\` that comes later in the scope can change which variable a function finds, as described below.
+
+This resolver covers every Kite node and reports errors with their lines. A function's name is declared before its body, so the body can call it, and its parameters share one scope with the body:
+
+\`\`\`python
+def check_names(program):
+    errors, scopes, functions = [], [set()], []
+
+    def use(name, line, problem):
+        if not any(name in scope for scope in scopes):
+            errors.append(f"error: line {line}: {problem} '{name}'")
+
+    def check_expr(e):
+        kind = e[0]
+        if kind == "var":
+            use(e[1], e[-1], "undefined variable")
+        elif kind == "neg":
+            check_expr(e[1])
+        elif kind == "bin":
+            check_expr(e[2])
+            check_expr(e[3])
+        elif kind == "call":
+            for part in [e[1]] + e[2]:
+                check_expr(part)
+        elif kind not in ("num", "bool"):
+            raise ValueError("unknown node " + kind)
+
+    def check_block(stmts, names=()):
+        scopes.append(set(names))
+        for s in stmts:
+            check_stmt(s)
+        scopes.pop()
+
+    def check_stmt(s):
+        kind = s[0]
+        if kind == "let":
+            check_expr(s[2])                # the initializer first, then the name
+            scopes[-1].add(s[1])
+        elif kind == "assign":
+            use(s[1], s[-1], "assignment to undeclared variable")
+            check_expr(s[2])
+        elif kind == "fn":
+            scopes[-1].add(s[1])            # the name first, so the body can call it
+            functions.append(s[1])
+            check_block(s[3], s[2])         # parameters share the body's scope
+            functions.pop()
+        elif kind == "return" and not functions:
+            errors.append(f"error: line {s[-1]}: return outside a function")
+        elif kind in ("print", "expr", "return"):
+            check_expr(s[1])
+        elif kind == "block":
+            check_block(s[1])
+        elif kind in ("if", "while"):
+            check_expr(s[1])
+            for body in s[2:-1]:            # two blocks for if, one for while
+                check_block(body)
+        else:
+            raise ValueError("unknown node " + kind)
+
+    for stmt in program:
+        check_stmt(stmt)
+    return errors
+
+# let a = 1;  print a + b;  c = 3;     (one statement per line)
+program = [
+    ("let", "a", ("num", 1, 1), 1),
+    ("print", ("bin", "+", ("var", "a", 2), ("var", "b", 2), 2), 2),
+    ("assign", "c", ("num", 3, 3), 3),
+]
+print("\\n".join(check_names(program)))
+\`\`\`
+
+\`\`\`output
+error: line 2: undefined variable 'b'
+error: line 3: assignment to undeclared variable 'c'
+\`\`\`
+
+It checks names in source order, so a function body may use only its own name and names declared above it. In one case the text above the function does not settle which variable is meant. A Kite function looks names up when its body runs. If its scope has since declared a new variable that shadows an outer one, the function sees the new variable. Lesson 12 shows an example.
 
 Python makes this compile-time decision too, and you can see it. The compiler decides, per function, which names are local. Any name *assigned* anywhere in the function body is local for the *whole* function:
 
@@ -3083,8 +3333,16 @@ function fails(expr, env) {
                 check: "fails([\"bin\", \"==\", [\"num\", 1], [\"bool\", true]], {}) && fails([\"var\", \"y\"], {})",
               },
               {
+                name: "comparisons and logical operators check both operands",
+                check: "fails([\"bin\", \"<\", [\"bool\", true], [\"num\", 1]], {}) && fails([\"bin\", \">=\", [\"num\", 1], [\"bool\", true]], {}) && fails([\"bin\", \"and\", [\"bool\", true], [\"num\", 1]], {})",
+              },
+              {
                 name: "logical operators need bools",
                 check: "typeOf([\"bin\", \"and\", [\"bin\", \"<\", [\"num\", 1], [\"num\", 2]], [\"bool\", true]], {}) === \"bool\" && fails([\"bin\", \"or\", [\"num\", 1], [\"bool\", true]], {})",
+              },
+              {
+                name: "every operator accepts valid operands",
+                check: "[\"+\", \"-\", \"*\", \"/\"].every((op) => typeOf([\"bin\", op, [\"num\", 6], [\"num\", 2]], {}) === \"int\") && [\"<\", \"<=\", \">\", \">=\", \"==\", \"!=\"].every((op) => typeOf([\"bin\", op, [\"num\", 6], [\"num\", 2]], {}) === \"bool\") && [\"and\", \"or\"].every((op) => typeOf([\"bin\", op, [\"bool\", true], [\"bool\", false]], {}) === \"bool\")",
               },
             ],
             hints: [
@@ -3164,6 +3422,9 @@ The checker walks the AST **bottom-up**: it works out the types of the children 
 ARITH = {"+", "-", "*", "/", "%"}
 COMPARE = {"<", "<=", ">", ">="}
 
+def fits(wanted, *types):            # "error" fits anything: that mistake is reported already
+    return all(t in (wanted, "error") for t in types)
+
 def type_of(e, env):
     kind = e[0]
     if kind == "num":
@@ -3171,43 +3432,58 @@ def type_of(e, env):
     if kind == "bool":
         return "bool"
     if kind == "var":
+        if e[1] not in env:
+            raise TypeError(f"undefined variable '{e[1]}'")
         return env[e[1]]
     if kind == "neg":
-        if type_of(e[1], env) != "int":
+        if not fits("int", type_of(e[1], env)):
             raise TypeError("operand of - must be int")
         return "int"
+    if kind != "bin":
+        raise ValueError("unknown node " + kind)
     op, left, right = e[1], type_of(e[2], env), type_of(e[3], env)
     if op in ARITH or op in COMPARE:
-        if left != "int" or right != "int":
+        if not fits("int", left, right):
             raise TypeError(f"cannot apply {op} to {left} and {right}")
         return "int" if op in ARITH else "bool"
-    if left != right:                       # == and !=
+    if not fits(left, right) and left != "error":       # == and !=
         raise TypeError(f"cannot compare {left} with {right}")
     return "bool"
 
-def check_program(stmts):
-    env, errors = {}, []
-    for line, stmt in enumerate(stmts, start=1):
+def check_block(stmts, env, errors):
+    for stmt in stmts:
+        kind = stmt[0]
         try:
-            if stmt[0] == "let":
+            if kind == "let":
                 env[stmt[1]] = type_of(stmt[2], env)
-            elif stmt[0] == "print":
+            elif kind == "assign":
+                old, new = type_of(("var", stmt[1]), env), type_of(stmt[2], env)
+                if not fits(old, new) and old != "error":
+                    raise TypeError(f"cannot assign {new} to {old} variable '{stmt[1]}'")
+            elif kind in ("print", "expr"):
                 type_of(stmt[1], env)
-            elif stmt[0] == "while":
-                if type_of(stmt[1], env) != "bool":
-                    raise TypeError("while condition must be bool")
+            elif kind in ("if", "while"):
+                if not fits("bool", type_of(stmt[1], env)):
+                    raise TypeError(f"{kind} condition must be bool")
+            elif kind != "block":
+                raise ValueError("unknown node " + kind)
         except TypeError as err:
-            errors.append(f"line {line}: {err}")
-    return env, errors
+            errors.append(f"line {stmt[-1]}: {err}")
+            if kind == "let":
+                env[stmt[1]] = "error"
+        blocks = {"block": stmt[1:2], "while": stmt[2:3], "if": stmt[2:4]}
+        for block in blocks.get(kind, ()):
+            check_block(block, dict(env), errors)       # a copy: inner lets stay inside
 
-program = [
-    ("let", "x", ("num", 4)),
-    ("let", "ok", ("bin", "<", ("bin", "*", ("var", "x"), ("num", 2)), ("num", 10))),
-    ("print", ("bin", "+", ("var", "x"), ("var", "ok"))),
-    ("while", ("var", "x"), ("block", [])),
-    ("print", ("bin", "==", ("var", "ok"), ("bool", False))),
+program = [                          # each statement ends with its line number
+    ("let", "x", ("num", 4), 1),
+    ("let", "ok", ("bin", "<", ("bin", "*", ("var", "x"), ("num", 2)), ("num", 10)), 2),
+    ("print", ("bin", "+", ("var", "x"), ("var", "ok")), 3),
+    ("while", ("var", "x"), [("print", ("neg", ("var", "ok")), 5)], 4),
+    ("print", ("bin", "==", ("var", "ok"), ("bool", False)), 7),
 ]
-env, errors = check_program(program)
+env, errors = {}, []
+check_block(program, env, errors)
 print(env)
 print("\\n".join(errors))
 \`\`\`
@@ -3216,9 +3492,12 @@ print("\\n".join(errors))
 {'x': 'int', 'ok': 'bool'}
 line 3: cannot apply + to int and bool
 line 4: while condition must be bool
+line 5: operand of - must be int
 \`\`\`
 
-Two errors are found without running a single line. Line 4 would be legal at run time in Kite (any nonzero number is "truthy"), but this checker chooses to be stricter.
+Three errors are found without running a single line. When a \`let\` fails, its name gets the type \`"error"\`, which fits anything, so one mistake gives one message. The checker leaves out functions, because Kite's syntax has no way to state parameter types.
+
+Line 4 would be legal at run time in Kite (any nonzero number is "truthy"), but this checker chooses to be stricter.
 
 ## Worked example
 
@@ -3411,6 +3690,10 @@ def run(program):
                 check: "run([(\"let\", \"n\", (\"num\", 3)), (\"while\", (\"bin\", \"<\", (\"num\", 0), (\"var\", \"n\")), [(\"print\", (\"var\", \"n\")), (\"assign\", \"n\", (\"bin\", \"-\", (\"var\", \"n\"), (\"num\", 1)))]), (\"print\", (\"var\", \"n\"))]) == [3, 2, 1, 0]",
               },
               {
+                name: "each pass round a loop gets a fresh scope",
+                check: "run([(\"let\", \"x\", (\"num\", 1)), (\"let\", \"n\", (\"num\", 0)), (\"while\", (\"bin\", \"<\", (\"var\", \"n\"), (\"num\", 2)), [(\"let\", \"y\", (\"var\", \"x\")), (\"let\", \"x\", (\"num\", 9)), (\"print\", (\"var\", \"y\")), (\"assign\", \"n\", (\"bin\", \"+\", (\"var\", \"n\"), (\"num\", 1)))]), (\"print\", (\"var\", \"x\"))]) == [1, 1, 1]",
+              },
+              {
                 name: "a false if with an empty else does nothing",
                 check: "run([(\"if\", (\"bool\", False), [(\"print\", (\"num\", 1))], [])]) == []",
               },
@@ -3485,16 +3768,24 @@ A Kite function declaration does not run the body. It creates a **function value
 
 Calling the function creates a new environment for the parameters whose parent is the closure's saved environment, *not* the caller's. That single choice is what makes scope lexical. A \`return\` statement must jump out of any depth of nested loops and blocks; the simplest way in Python is to raise an exception that the call site catches.
 
+This interpreter runs every tree the Lesson 7 parser builds. Its \`find\` is Lesson 10's lookup, returning the environment that holds the name:
+
 \`\`\`python
+import operator
+
 class Environment:
     def __init__(self, parent=None):
         self.values, self.parent = {}, parent
-    def find(self, name):
+
+    def define(self, name, value):
+        self.values[name] = value
+
+    def find(self, name):                          # the environment that holds name
         env = self
-        while name not in env.values:
+        while env is not None and name not in env.values:
             env = env.parent
-            if env is None:
-                raise NameError(name)
+        if env is None:
+            raise NameError(name)
         return env
 
 class Function:
@@ -3505,20 +3796,39 @@ class Return(Exception):
     def __init__(self, value):
         self.value = value
 
-OPS = {"+": lambda a, b: a + b, "-": lambda a, b: a - b, "*": lambda a, b: a * b,
-       "<": lambda a, b: a < b, "<=": lambda a, b: a <= b, "==": lambda a, b: a == b}
+class KiteError(Exception):
+    def __init__(self, line, problem):
+        super().__init__(f"Runtime error on line {line}: {problem}")
+
+OPS = {"+": operator.add, "-": operator.sub, "*": operator.mul,
+       "/": operator.floordiv, "%": operator.mod, "==": operator.eq, "!=": operator.ne,
+       "<": operator.lt, "<=": operator.le, ">": operator.gt, ">=": operator.ge}
+
+def apply_op(op, a, b, line):
+    if op in ("/", "%") and b == 0:
+        raise KiteError(line, "division by zero")
+    return OPS[op](a, b)
+
+def show(value):
+    return {True: "true", False: "false"}[value] if isinstance(value, bool) else str(value)
 
 def evaluate(e, env):
     kind = e[0]
-    if kind == "num":
+    if kind in ("num", "bool"):
         return e[1]
     if kind == "var":
         return env.find(e[1]).values[e[1]]
+    if kind == "neg":
+        return -evaluate(e[1], env)
     if kind == "bin":
-        return OPS[e[1]](evaluate(e[2], env), evaluate(e[3], env))
+        return apply_op(e[1], evaluate(e[2], env), evaluate(e[3], env), e[-1])
     if kind == "call":
         fn = evaluate(e[1], env)
         args = [evaluate(a, env) for a in e[2]]
+        if not isinstance(fn, Function):
+            raise KiteError(e[-1], "not a function")
+        if len(args) != len(fn.params):
+            raise KiteError(e[-1], f"expected {len(fn.params)} argument(s) but got {len(args)}")
         local = Environment(fn.closure)            # parent = definition env
         local.values.update(zip(fn.params, args))
         try:
@@ -3527,26 +3837,37 @@ def evaluate(e, env):
         except Return as r:
             return r.value
         return 0
+    raise ValueError("unknown node " + kind)
+
+def run_block(stmts, env):
+    inner = Environment(env)                       # a fresh scope every time
+    for s in stmts:
+        execute(s, inner)
 
 def execute(s, env):
     kind = s[0]
     if kind == "let":
-        env.values[s[1]] = evaluate(s[2], env)
+        env.define(s[1], evaluate(s[2], env))
     elif kind == "assign":
-        env.find(s[1]).values[s[1]] = evaluate(s[2], env)
+        value = evaluate(s[2], env)
+        env.find(s[1]).values[s[1]] = value
     elif kind == "print":
-        print(evaluate(s[1], env))
+        print(show(evaluate(s[1], env)))
     elif kind == "expr":
         evaluate(s[1], env)
+    elif kind == "block":
+        run_block(s[1], env)
     elif kind == "if":
-        branch = s[2] if evaluate(s[1], env) else s[3]
-        inner = Environment(env)
-        for t in branch:
-            execute(t, inner)
+        run_block(s[2] if evaluate(s[1], env) else s[3], env)
+    elif kind == "while":
+        while evaluate(s[1], env):
+            run_block(s[2], env)
     elif kind == "fn":
-        env.values[s[1]] = Function(s[2], s[3], env)
+        env.define(s[1], Function(s[2], s[3], env))
     elif kind == "return":
         raise Return(evaluate(s[1], env))
+    else:
+        raise ValueError("unknown node " + kind)
 
 def var(n): return ("var", n)
 def num(v): return ("num", v)
@@ -3574,19 +3895,36 @@ program = [
     ("expr", ("call", var("a"), [])),
     ("print", ("call", var("a"), [])),
     ("print", ("call", var("b"), [])),
+    ("print", ("bin", "/", num(1), num(0), 11), 11),     # with its line numbers
 ]
 glob = Environment()
-for stmt in program:
-    execute(stmt, glob)
+try:
+    for stmt in program:
+        execute(stmt, glob)
+except KiteError as err:
+    print(err)
 \`\`\`
 
 \`\`\`output
 120
 3
 1
+Runtime error on line 11: division by zero
 \`\`\`
 
-\`fact(5)\` prints 120 through ordinary recursion: each call gets its own environment holding its own \`n\`. The counters are more interesting. Each call to \`make_counter\` creates a new environment holding a new \`count\`, and the \`next\` function returned from that call keeps a pointer to it. \`a\` has been called three times, so its \`count\` is 3. \`b\` has its own \`count\`, untouched until now, so it prints 1.
+\`fact(5)\` prints 120 through ordinary recursion: each call gets its own environment holding its own \`n\`. The counters are more interesting. Each call to \`make_counter\` creates a new environment holding a new \`count\`, and the \`next\` function returned from that call keeps a pointer to it. \`a\` has been called three times, so its \`count\` is 3. \`b\` has its own \`count\`, untouched until now, so it prints 1. The last statement carries line numbers, as parsed trees do, so its error can name line 11.
+
+A function also sees variables added to its environment after it was defined. Here only the outer \`x\` exists when \`show\` is defined, but the block has its own \`x\` by the time of the second call:
+
+\`\`\`text
+let x = 1;
+{
+  fn show() { print x; }
+  show();                    prints 1
+  let x = 2;
+  show();                    prints 2
+}
+\`\`\`
 
 ## Worked example
 
@@ -3631,7 +3969,7 @@ Writing an interpreter forces decisions that a grammar never mentions. What does
 - **Speed**: every node visit is a Python function call plus a chain of \`if kind == ...\` tests, and every variable read walks the environment chain. Tree-walkers are typically the slowest design. Lesson 14 compiles the same AST to bytecode to cut that overhead.
 - **Memory**: closures keep whole environments alive. E1 above survives as long as \`a\` does, along with anything else E1 holds. Module 5 shows how a garbage collector decides when such environments can be freed.
 - **Host stack**: each Kite call uses several Python frames, and CPython limits recursion depth (\`sys.getrecursionlimit()\` is 1000 by default). A deeply recursive Kite program will hit that limit long before it would in a VM that keeps its own call stack.
-- **Simplicity** is the payoff: the interpreter above is under 80 lines, and its structure mirrors the language definition closely, which makes it an excellent reference for testing faster implementations.`,
+- **Simplicity** is the payoff: the interpreter above is about 100 lines, and its structure mirrors the language definition closely, which makes it an excellent reference for testing faster implementations.`,
         },
       ],
       assessment: {
@@ -3652,7 +3990,7 @@ Writing an interpreter forces decisions that a grammar never mentions. What does
               "Correct: the initializer is resolved before the new total is declared, so it refers to the outer one.",
               "That only happens when no outer total exists; here one does.",
               "The let creates a new inner variable; the outer one is shadowed, not shared.",
-              "Kite allows shadowing in inner blocks; only redeclaring in the same scope is an error.",
+              "Kite allows shadowing: a let in an inner block creates a new variable and hides the outer one.",
             ],
             explain: "Checking the initializer before declaring the name makes `let x = x + 1;` read the outer x when one exists.",
           },
@@ -3664,15 +4002,15 @@ Writing an interpreter forces decisions that a grammar never mentions. What does
               "The bracket tokens around a + 1",
               "The variable names a and b",
               "The integer value 1",
-              "A node for the trailing ;",
+              "A node for the addition",
             ],
-            answers: [0, 2, 3],
+            answers: [0, 2, 3, 4],
             feedback: [
               "Kept: it is the operation at the root of the expression.",
               "Dropped: grouping is recorded by placing + under *.",
               "Kept: later stages need to resolve them.",
               "Kept: converted from the token text \"1\" into the number 1.",
-              "Dropped: the statement node itself marks where the statement ends.",
+              "Kept: it is a meaningful operation, placed under the multiplication.",
             ],
             explain: "An AST keeps operations, names and values, and drops punctuation whose job ended with parsing.",
           },
@@ -3793,7 +4131,7 @@ Leaves produce no code: \`("var", "x")\` gives \`([], "x")\` and \`("num", 5)\` 
             return str(e[1])
         if e[0] == "var":
             return e[1]
-        _, op, left, right = e
+        op, left, right = e[1:4]
         a = lower(left)
         b = lower(right)
         counter[0] += 1
@@ -3900,7 +4238,9 @@ def lower(expr, code, counter):
         return str(expr[1])
     if expr[0] == "var":
         return expr[1]
-    _, op, left, right = expr
+    if expr[0] != "bin":
+        raise ValueError("unknown node " + expr[0])
+    op, left, right = expr[1:4]
     a = lower(left, code, counter)
     b = lower(right, code, counter)
     counter[0] += 1
@@ -4193,15 +4533,22 @@ Kite's VM keeps an **operand stack**. Instructions take their inputs from the to
  instruction        effect on the stack           other effect
  CONST v            ... -> ... v
  LOAD name          ... -> ... value              read a variable
- STORE name         ... value -> ...              write a variable
+ DEFINE name        ... value -> ...              create it in the innermost scope
+ STORE name         ... value -> ...              update an existing variable
  BINARY op          ... a b -> ... (a op b)
+ NEG                ... a -> ... (-a)
  PRINT              ... value -> ...              print the value
+ POP                ... value -> ...              discard the value
+ PUSH_SCOPE         unchanged                     open a scope
+ POP_SCOPE          unchanged                     close the innermost scope
  JUMP addr          unchanged                     ip = addr
  JUMP_IF_FALSE addr ... cond -> ...               if not cond: ip = addr
  HALT               unchanged                     stop
 \`\`\`
 
 The **instruction pointer** (\`ip\`) holds the index of the next instruction. Most instructions just let it move on by one; jumps overwrite it.
+
+\`let\` compiles to \`DEFINE\` and assignment to \`STORE\`. They differ inside a block: \`let x = 5;\` must leave an outer \`x\` alone, while \`x = 5;\` must change it.
 
 ## Compiling an AST
 
@@ -4210,46 +4557,77 @@ The compiler mirrors the evaluator, but instead of computing values it emits ins
 Control flow needs addresses that are not known yet. When the compiler emits the \`JUMP_IF_FALSE\` at the top of a \`while\` loop, it does not yet know where the loop ends. It emits the jump with a placeholder, remembers its index, compiles the body, and then **backpatches** the jump with the real address.
 
 \`\`\`python
-def compile_program(stmts):
+import operator
+
+def compile_program(stmts, ending=(("HALT",),)):   # Lesson 15 uses another ending
     code = []
 
     def expr(e):
-        if e[0] == "num":
+        kind = e[0]
+        if kind in ("num", "bool"):
             code.append(("CONST", e[1]))
-        elif e[0] == "var":
+        elif kind == "var":
             code.append(("LOAD", e[1]))
-        else:                                   # ("bin", op, left, right)
+        elif kind == "neg":
+            expr(e[1])
+            code.append(("NEG",))
+        elif kind == "bin":
             expr(e[2])
             expr(e[3])
-            code.append(("BINARY", e[1]))
+            code.append(("BINARY", e[1], e[-1]))      # e[-1]: line, for run-time errors
+        else:
+            raise ValueError("unknown node " + kind)
+
+    def block(stmts):
+        scoped = any(s[0] in ("let", "fn") for s in stmts)
+        if scoped:
+            code.append(("PUSH_SCOPE",))
+        for s in stmts:
+            stmt(s)
+        if scoped:
+            code.append(("POP_SCOPE",))
 
     def stmt(s):
-        if s[0] in ("let", "assign"):
+        kind = s[0]
+        if kind in ("let", "assign"):
             expr(s[2])
-            code.append(("STORE", s[1]))
-        elif s[0] == "print":
+            code.append(("DEFINE" if kind == "let" else "STORE", s[1]))
+        elif kind in ("print", "expr"):
             expr(s[1])
-            code.append(("PRINT",))
-        elif s[0] == "while":
+            code.append(("PRINT",) if kind == "print" else ("POP",))
+        elif kind == "block":
+            block(s[1])
+        elif kind == "while":
             top = len(code)
             expr(s[1])
             jump_out = len(code)
             code.append(("JUMP_IF_FALSE", None))      # placeholder
-            for inner in s[2]:
-                stmt(inner)
+            block(s[2])
             code.append(("JUMP", top))
             code[jump_out] = ("JUMP_IF_FALSE", len(code))  # backpatch
+        elif kind == "if":
+            expr(s[1])
+            to_else = len(code)
+            code.append(("JUMP_IF_FALSE", None))
+            block(s[2])
+            to_end = len(code)
+            code.append(("JUMP", None))
+            code[to_else] = ("JUMP_IF_FALSE", len(code))
+            block(s[3])
+            code[to_end] = ("JUMP", len(code))
+        else:
+            raise ValueError("unknown node " + kind)
 
     for s in stmts:
         stmt(s)
-    code.append(("HALT",))
-    return code
+    return code + list(ending)
 
-BINARY = {"+": lambda a, b: a + b, "-": lambda a, b: a - b,
-          "*": lambda a, b: a * b, "<": lambda a, b: a < b}
+BINARY = {"+": operator.add, "-": operator.sub, "*": operator.mul,
+          "/": operator.floordiv, "%": operator.mod, "==": operator.eq, "!=": operator.ne,
+          "<": operator.lt, "<=": operator.le, ">": operator.gt, ">=": operator.ge}
 
 def run(code):
-    stack, variables, ip, steps = [], {}, 0, 0
+    stack, scopes, ip, steps = [], [{}], 0, 0
     while True:
         op = code[ip]
         ip += 1
@@ -4257,16 +4635,28 @@ def run(code):
         name = op[0]
         if name == "CONST":
             stack.append(op[1])
-        elif name == "LOAD":
-            stack.append(variables[op[1]])
-        elif name == "STORE":
-            variables[op[1]] = stack.pop()
+        elif name == "DEFINE":
+            scopes[-1][op[1]] = stack.pop()
+        elif name in ("LOAD", "STORE"):               # innermost scope that has the name
+            scope = next(s for s in reversed(scopes) if op[1] in s)
+            if name == "LOAD":
+                stack.append(scope[op[1]])
+            else:
+                scope[op[1]] = stack.pop()
+        elif name == "NEG":
+            stack.append(-stack.pop())
         elif name == "BINARY":
             b = stack.pop()
             a = stack.pop()
             stack.append(BINARY[op[1]](a, b))
         elif name == "PRINT":
             print(stack.pop())
+        elif name == "POP":
+            stack.pop()
+        elif name == "PUSH_SCOPE":
+            scopes.append({})
+        elif name == "POP_SCOPE":
+            scopes.pop()
         elif name == "JUMP":
             ip = op[1]
         elif name == "JUMP_IF_FALSE":
@@ -4286,15 +4676,15 @@ program = [
 ]
 code = compile_program(program)
 for addr, op in enumerate(code):
-    print(f"{addr:2}  {' '.join(str(x) for x in op)}")
+    print(f"{addr:2}  {' '.join(str(x) for x in op[:2])}")
 print("steps:", run(code))
 \`\`\`
 
 \`\`\`output
  0  CONST 0
- 1  STORE i
+ 1  DEFINE i
  2  CONST 0
- 3  STORE s
+ 3  DEFINE s
  4  LOAD i
  5  CONST 3
  6  BINARY <
@@ -4315,7 +4705,7 @@ print("steps:", run(code))
 steps: 50
 \`\`\`
 
-The loop, test and body together, is compiled once into addresses 4 to 16, but executed three times. The VM never looks at the AST again.
+The loop, test and body together, is compiled once into addresses 4 to 16, but executed three times. The VM never looks at the AST again. This body declares nothing, so the compiler left out the scope instructions. To stay short, this VM has no functions, no \`true\`/\`false\` printing and no line numbers in its errors; Lesson 15 adds them.
 
 ## Compiling if and else
 
@@ -4331,7 +4721,7 @@ An \`if\` with an \`else\` needs two forward jumps, both backpatched. The condit
  end:                     <---+
 \`\`\`
 
-Exactly one branch runs, and each branch is compiled once. The capstone compiler uses this pattern, plus \`PUSH_SCOPE\` and \`POP_SCOPE\` instructions so that a block's \`let\` variables disappear when the block ends.
+Exactly one branch runs, and each branch is compiled once. That is the \`if\` case in the compiler above. A block that declares names is wrapped in \`PUSH_SCOPE\` and \`POP_SCOPE\`, so its \`let\` variables disappear when it ends.
 
 Real bytecode is packed more tightly than a list of tuples. Since Python 3.6, CPython's bytecode is built from fixed two-byte units, an opcode byte and an argument byte, with an extra prefix instruction when an argument does not fit in one byte. Fixed-size units make fetching and decoding cheap.
 
@@ -4367,7 +4757,7 @@ No processor executes bytecode directly. Every bytecode instruction is carried o
 - **Compilation** is one O(n) pass over the AST, done once, however many times the code then runs.
 - **Dispatch overhead** is paid on every executed instruction. The 50 steps above each pass through the \`if\`/\`elif\` chain; real VMs use a jump table or "computed goto" so dispatch costs a single indirect branch. CPython's evaluation loop can use computed gotos when the C compiler supports them.
 - **Stack versus naming**: stack bytecode is compact (no operand names for temporaries) and very easy to generate, but needs extra instructions to shuffle values. Lesson 16 compares register-based VMs.
-- **Variables by name**: this VM stores variables in a dict keyed by name. Real VMs resolve local names to numbered slots at compile time, as CPython does with \`LOAD_FAST\`, which makes each variable access an array index.`,
+- **Variables by name**: this VM stores variables in dicts keyed by name. Real VMs resolve local names to numbered slots at compile time, as CPython does with \`LOAD_FAST\`, which makes each variable access an array index.`,
         },
         {
           id: "stack-frames",
@@ -4434,7 +4824,7 @@ answer 3`,
                 "fact(1) returns without calling fact(0), so there is no eighth frame.",
                 "Recursion keeps every unfinished caller's frame, so the stack grows with depth.",
               ],
-              explain: "fact(n) is active n times at the deepest point (n down to 1), plus the frame of the caller.",
+              explain: "The lesson's fact stops at n <= 1, so fact(n) is active n times at the deepest point (n down to 1), plus the frame of the caller.",
             },
             {
               type: "single",
@@ -4455,7 +4845,7 @@ answer 3`,
             "Recursion uses stack space proportional to its depth, which is why deep recursion hits limits such as Python's default of 1000.",
             "Calling conventions fix where arguments and results go; tail-call elimination lets some calls reuse their frame.",
           ],
-          body: `The VM in the last lesson had one set of variables and no functions. Real programs call functions, which call other functions, which may call themselves. Each active call needs its own parameters, its own local variables and a note of where to continue when it finishes. That bundle is a **stack frame**, and the frames of all active calls form the **call stack**.
+          body: `The VM in the last lesson had no functions. Real programs call functions, which call other functions, which may call themselves. Each active call needs its own parameters, its own local variables and a note of where to continue when it finishes. That bundle is a **stack frame**, and the frames of all active calls form the **call stack**.
 
 ## What a frame holds
 
@@ -4484,7 +4874,7 @@ A frame is pushed when a function is called and popped when it returns. Whether 
 
 ## Calls in a bytecode VM
 
-Here is the Kite VM extended with \`CALL\` and \`RETURN\`. \`CALL\` pops the arguments, pushes a new frame whose instruction pointer starts at 0, and lets the loop continue there. \`RETURN\` pops the frame; the result stays on the operand stack for the caller, whose saved instruction pointer says where to carry on.
+Here is a small VM with \`CALL\` and \`RETURN\`. To keep the trace short, its bytecode names the function directly and each frame has a flat dict of locals. \`CALL\` pops the arguments, pushes a new frame whose instruction pointer starts at 0, and lets the loop continue there. \`RETURN\` pops the frame; the result stays on the operand stack for the caller, whose saved instruction pointer says where to carry on.
 
 \`\`\`python
 FACT = [
@@ -4546,9 +4936,127 @@ printed 6
 
 The deepest point has four frames: \`main\` and three \`fact\` calls. Each call's \`n\` lives in its own \`locals\` dict, so the inner calls never disturb the outer ones.
 
+## Function values and closures
+
+Kite functions are values: \`return next;\` hands one back, and it must remember its scope. So \`CALL\` cannot look a name up in a table. Three more cases complete Lesson 14's compiler. Put them before the final \`else\` of \`expr\` and \`stmt\`:
+
+\`\`\`text
+elif kind == "call":                      # goes in expr
+    expr(e[1])                            # the function value itself
+    for arg in e[2]:
+        expr(arg)
+    code.append(("CALL", len(e[2]), e[-1]))
+elif kind == "return":                    # goes in stmt
+    expr(s[1])
+    code.append(("RETURN",))
+elif kind == "fn":                        # goes in stmt
+    body = compile_program(s[3], [("CONST", 0), ("RETURN",)])
+    code.append(("CLOSURE", s[2], body))
+    code.append(("DEFINE", s[1]))
+\`\`\`
+
+Every body ends with \`CONST 0\`, \`RETURN\`, so a function that reaches its end returns 0. A call pushes the function value, then the arguments. In the full VM, a frame holds an environment instead of a flat dict, and \`CLOSURE\` saves the current one:
+
+\`\`\`python
+import operator
+
+class Environment:                         # as in Lesson 12
+    def __init__(self, parent=None):
+        self.values, self.parent = {}, parent
+
+    def find(self, name):
+        env = self
+        while name not in env.values:
+            env = env.parent
+        return env
+
+class KiteError(Exception):
+    def __init__(self, line, problem):
+        super().__init__(f"Runtime error on line {line}: {problem}")
+
+BINARY = {"+": operator.add, "-": operator.sub, "*": operator.mul,
+          "/": operator.floordiv, "%": operator.mod, "==": operator.eq, "!=": operator.ne,
+          "<": operator.lt, "<=": operator.le, ">": operator.gt, ">=": operator.ge}
+
+def show(value):
+    return {True: "true", False: "false"}[value] if isinstance(value, bool) else str(value)
+
+def run(code):
+    stack = []
+    frames = [{"code": code, "ip": 0, "env": Environment()}]
+    while True:
+        frame = frames[-1]
+        env = frame["env"]
+        op = frame["code"][frame["ip"]]
+        frame["ip"] += 1
+        kind = op[0]
+        if kind == "CONST":
+            stack.append(op[1])
+        elif kind == "LOAD":
+            stack.append(env.find(op[1]).values[op[1]])
+        elif kind == "STORE":
+            env.find(op[1]).values[op[1]] = stack.pop()
+        elif kind == "DEFINE":
+            env.values[op[1]] = stack.pop()
+        elif kind == "PUSH_SCOPE":
+            frame["env"] = Environment(env)
+        elif kind == "POP_SCOPE":
+            frame["env"] = env.parent
+        elif kind == "NEG":
+            stack.append(-stack.pop())
+        elif kind == "BINARY":
+            b, a = stack.pop(), stack.pop()
+            if op[1] in ("/", "%") and b == 0:
+                raise KiteError(op[2], "division by zero")
+            stack.append(BINARY[op[1]](a, b))
+        elif kind == "PRINT":
+            print(show(stack.pop()))
+        elif kind == "POP":
+            stack.pop()
+        elif kind == "JUMP":
+            frame["ip"] = op[1]
+        elif kind == "JUMP_IF_FALSE":
+            if not stack.pop():
+                frame["ip"] = op[1]
+        elif kind == "CLOSURE":
+            stack.append(("function", op[1], op[2], env))    # params, code, closure
+        elif kind == "CALL":
+            args = [stack.pop() for _ in range(op[1])][::-1]
+            fn = stack.pop()
+            if not isinstance(fn, tuple):
+                raise KiteError(op[2], "not a function")
+            _, params, body, closure = fn
+            if len(args) != len(params):
+                raise KiteError(op[2], f"expected {len(params)} argument(s) but got {len(args)}")
+            local = Environment(closure)                     # parent = definition env
+            local.values.update(zip(params, args))
+            frames.append({"code": body, "ip": 0, "env": local})
+        elif kind == "RETURN":
+            frames.pop()                                     # drops its open scopes too
+        elif kind == "HALT":
+            return
+
+NEXT = [("LOAD", "count"), ("CONST", 1), ("BINARY", "+", 4), ("STORE", "count"),
+        ("LOAD", "count"), ("RETURN",), ("CONST", 0), ("RETURN",)]
+MAKE_COUNTER = [("CONST", 0), ("DEFINE", "count"),
+                ("CLOSURE", [], NEXT), ("DEFINE", "next"),
+                ("LOAD", "next"), ("RETURN",), ("CONST", 0), ("RETURN",)]
+MAIN = [("CLOSURE", [], MAKE_COUNTER), ("DEFINE", "make_counter"),
+        ("LOAD", "make_counter"), ("CALL", 0, 9), ("DEFINE", "c"),
+        ("LOAD", "c"), ("CALL", 0, 10), ("POP",),
+        ("LOAD", "c"), ("CALL", 0, 11), ("PRINT",), ("HALT",)]
+run(MAIN)
+\`\`\`
+
+\`\`\`output
+2
+\`\`\`
+
+This is the bytecode for Lesson 12's \`make_counter\`, called twice. With the parts joined in one file, \`run(compile_program(KiteParser(lex(source)).program()))\` builds the same instructions from the source and prints the same 2. The new frame's environment has the *closure's* environment as its parent, never the caller's, so both calls update the same \`count\`. \`POP\` discards the unused result of \`c();\`. \`RETURN\` works from inside nested blocks too: the open scopes belong to the frame and go with it.
+
 ## Worked example
 
-Trace \`fact(3)\` through the frames.
+Trace \`fact(3)\` through the first VM's frames.
 
 1. \`main\` pushes 3 and executes \`CALL fact 1\`. Frame 2 starts with \`n = 3\`. \`n <= 1\` is false, so it jumps to address 6, pushes \`n\` (3), then computes \`n - 1\` = 2 and calls \`fact\` again. Frame 3 starts with \`n = 2\`.
 2. The same happens again: frame 4 starts with \`n = 1\`.
@@ -4821,14 +5329,14 @@ Registers hold *values that are still needed*, not variables. Once a variable is
               "Generate fewer, larger instructions",
               "Add more temporaries to the IR",
               "Store variables in a dict by name",
-              "Lex the source more carefully",
+              "Run constant folding on the source",
             ],
             answer: 0,
             feedback: [
               "Correct: fewer dispatches for the same work, as register-based or superinstruction designs aim for.",
               "Temporaries are an IR detail; they do not reduce the number of instructions dispatched at run time.",
               "Name lookups add work per variable access; slot indexes are faster.",
-              "Lexing happens once before running; it does not affect the dispatch loop.",
+              "Folding removes an instruction only where every operand is a constant; the rest are dispatched as before.",
             ],
             explain: "Dispatch overhead is paid per executed instruction, so doing more work per instruction reduces it.",
           },
@@ -4854,7 +5362,7 @@ Registers hold *values that are still needed*, not variables. Once a variable is
           },
           {
             type: "fill",
-            prompt: "The Lesson 14 program executes 50 VM instructions when its loop runs while `i < 3`. If the limit is changed to `i < 5`, it executes ____ instructions.",
+            prompt: "A compiled loop costs 13 VM instructions per pass. The code before it costs 4, its last, failing test costs 4 and the code after it costs 3. Counting `i` up from 0 while `i < 3`, the program executes 50 instructions. If the limit is changed to `i < 5`, it executes ____ instructions.",
             accept: ["76"],
             explain: "Setup 4 + five passes of 13 + the final test 4 + the ending 3 = 76, which the VM's step counter confirms.",
           },
@@ -4904,6 +5412,24 @@ Registers hold *values that are still needed*, not variables. Once a variable is
             ],
             explain: "Spilling keeps the program correct and costs extra loads and stores.",
           },
+          {
+            type: "single",
+            prompt: "A faulty Kite VM ignores the environment that `CLOSURE` saved. Its `CALL` links each new environment to the caller's instead. Which program fails on it?",
+            options: [
+              "fn f(n) { return n + 1; } print f(1);",
+              "let x = 1; fn f() { return x; } print f();",
+              "fn f() { let k = 5; fn g() { return k; } return g(); } print f();",
+              "fn f() { let k = 5; fn g() { return k; } return g; } print f()();",
+            ],
+            answer: 3,
+            feedback: [
+              "n is a parameter, so it is in the new environment itself and the parent link is never followed.",
+              "The caller is the global scope, which holds x, so the wrong link happens to lead to the right place.",
+              "g is called while f is still running, so the caller's environment is the one that holds k.",
+              "Correct: f has returned when g runs. The caller is the global scope, which has no k.",
+            ],
+            explain: "A function that outlives the call that made it needs the saved environment, because no active frame leads to its variables.",
+          },
         ],
       },
     },
@@ -4946,32 +5472,39 @@ Registers hold *values that are still needed*, not variables. Once a variable is
             type: "code",
             language: "python",
             title: "A constant-folding pass",
-            prompt: `Write \`fold(expr)\` for Kite expression ASTs: \`("num", n)\`, \`("var", name)\`, \`("neg", e)\` and \`("bin", op, left, right)\` with \`op\` in \`+ - * / %\`.
+            prompt: `Write \`fold(expr)\` for Kite expression ASTs: \`("num", n)\`, \`("bool", b)\`, \`("var", name)\`, \`("neg", e)\`, \`("call", callee, args)\` and \`("bin", op, left, right)\`, where \`op\` is one of \`+ - * / % < <= > >= == !=\`.
 
-- Fold children first, then fold this node if its operands are now all \`num\` nodes. \`/\` is integer division rounding down, like \`//\`.
+- Fold children first, including a call's callee and arguments. Then fold this node if its operands are now all \`num\` nodes. \`/\` is integer division rounding down, like \`//\`.
+- Arithmetic folds to a \`num\` node and a comparison to a \`bool\` node.
 - Leave any \`/\` or \`%\` by zero unfolded (with its folded children), so the error still happens at run time.
-- Do not apply algebra to variables: \`x * 0\` stays as it is.`,
+- Do not apply algebra to variables: \`x * 0\` stays as it is.
+- Parsed nodes have their line number as an extra last element. If a node has one, the node you return in its place must have it too.`,
             starter: `def fold(expr):
     # Fold the children, then this node
     return expr
 `,
-            solution: `OPS = {"+": lambda a, b: a + b, "-": lambda a, b: a - b, "*": lambda a, b: a * b,
-       "/": lambda a, b: a // b, "%": lambda a, b: a % b}
+            solution: `import operator
+
+OPS = {"+": operator.add, "-": operator.sub, "*": operator.mul,
+       "/": operator.floordiv, "%": operator.mod, "==": operator.eq, "!=": operator.ne,
+       "<": operator.lt, "<=": operator.le, ">": operator.gt, ">=": operator.ge}
 
 def fold(expr):
     kind = expr[0]
     if kind == "neg":
-        inner = fold(expr[1])
+        inner, line = fold(expr[1]), expr[2:]
         if inner[0] == "num":
-            return ("num", -inner[1])
-        return ("neg", inner)
+            return ("num", -inner[1]) + line
+        return ("neg", inner) + line
+    if kind == "call":
+        return ("call", fold(expr[1]), [fold(a) for a in expr[2]]) + expr[3:]
     if kind == "bin":
-        op, left, right = expr[1], fold(expr[2]), fold(expr[3])
-        if left[0] == "num" and right[0] == "num":
-            if op in ("/", "%") and right[1] == 0:
-                return ("bin", op, left, right)
-            return ("num", OPS[op](left[1], right[1]))
-        return ("bin", op, left, right)
+        op, left, right, line = expr[1], fold(expr[2]), fold(expr[3]), expr[4:]
+        by_zero = op in ("/", "%") and right[1] == 0
+        if left[0] == "num" and right[0] == "num" and not by_zero:
+            value = OPS[op](left[1], right[1])
+            return ("bool" if isinstance(value, bool) else "num", value) + line
+        return ("bin", op, left, right) + line
     return expr
 `,
             tests: [
@@ -4996,14 +5529,38 @@ def fold(expr):
                 check: "fold((\"bin\", \"/\", (\"num\", 1), (\"bin\", \"-\", (\"num\", 2), (\"num\", 2)))) == (\"bin\", \"/\", (\"num\", 1), (\"num\", 0))",
               },
               {
+                name: "remainder by zero is left for run time",
+                check: "fold((\"bin\", \"%\", (\"num\", 7), (\"num\", 0))) == (\"bin\", \"%\", (\"num\", 7), (\"num\", 0))",
+              },
+              {
+                name: "comparisons fold to bool nodes",
+                check: "fold((\"bin\", \"<\", (\"bin\", \"+\", (\"num\", 1), (\"num\", 2)), (\"num\", 4))) == (\"bool\", True) and fold((\"bin\", \"==\", (\"num\", 1), (\"num\", 2))) == (\"bool\", False)",
+              },
+              {
+                name: "call arguments are folded",
+                check: "fold((\"call\", (\"var\", \"f\"), [(\"bin\", \"*\", (\"num\", 2), (\"num\", 3)), (\"var\", \"x\")])) == (\"call\", (\"var\", \"f\"), [(\"num\", 6), (\"var\", \"x\")])",
+              },
+              {
+                name: "line numbers are kept",
+                check: "fold((\"bin\", \"+\", (\"num\", 1, 4), (\"num\", 2, 4), 4)) == (\"num\", 3, 4) and fold((\"bin\", \"/\", (\"num\", 1, 5), (\"bin\", \"-\", (\"num\", 2, 6), (\"num\", 2, 6), 6), 5)) == (\"bin\", \"/\", (\"num\", 1, 5), (\"num\", 0, 6), 5) and fold((\"neg\", (\"var\", \"x\", 7), 7)) == (\"neg\", (\"var\", \"x\", 7), 7)",
+              },
+              {
                 name: "variables are never folded",
                 check: "fold((\"bin\", \"*\", (\"var\", \"x\"), (\"num\", 0))) == (\"bin\", \"*\", (\"var\", \"x\"), (\"num\", 0))",
+              },
+              {
+                name: "a constant on the left of a variable changes nothing",
+                check: "fold((\"bin\", \"*\", (\"num\", 2), (\"var\", \"x\"))) == (\"bin\", \"*\", (\"num\", 2), (\"var\", \"x\"))",
+              },
+              {
+                name: "constants under a minus sign are folded",
+                check: "fold((\"neg\", (\"bin\", \"+\", (\"var\", \"x\"), (\"bin\", \"*\", (\"num\", 2), (\"num\", 3))))) == (\"neg\", (\"bin\", \"+\", (\"var\", \"x\"), (\"num\", 6)))",
               },
             ],
             hints: [
               "Recurse first: fold the left and right children, then look at what came back.",
-              "Only when both folded children are (\"num\", value) can you compute the result.",
-              "Check for / or % with a zero right operand before computing, and return the node with its folded children instead.",
+              "Only when both folded children are num nodes can you compute the result. isinstance(value, bool) tells you whether to build a bool node.",
+              "Check for / or % with a zero right operand before computing, and return the node with its folded children instead. For lines, add expr[4:] to the new bin node: it is () when there is no line.",
             ],
           },
           check: [
@@ -5102,8 +5659,8 @@ def eliminate_common(code):
             seen[key] = dest
     return out
 
-def eliminate_dead(code):
-    needed, out = set(), []
+def eliminate_dead(code, live_out):
+    needed, out = set(live_out), []     # live_out: names read after this block
     for dest, op, a, b in reversed(code):
         if op == "print" or dest in needed:
             out.append((dest, op, a, b))
@@ -5111,9 +5668,9 @@ def eliminate_dead(code):
             needed |= {v for v in (a, b) if isinstance(v, str)}
     return out[::-1]
 
-def optimise(code):
+def optimise(code, live_out=frozenset()):
     while True:
-        new = eliminate_dead(eliminate_common(propagate_and_fold(code)))
+        new = eliminate_dead(eliminate_common(propagate_and_fold(code)), live_out)
         if new == code:
             return code
         code = new
@@ -5144,6 +5701,8 @@ print(len(block), "instructions ->", len(result))
 
 Seven instructions became three, and the program prints the same value for every \`x\`.
 
+A block must keep every variable that a later block may read. Here the block is the whole program, so \`live_out\` is empty. For a block inside a larger program, leaving it empty would delete code that is still needed. Lesson 18 computes the right set.
+
 ## Worked example
 
 Follow the first round of passes on the block above.
@@ -5158,6 +5717,24 @@ The interplay matters: CSE created a copy, propagation removed its use, and DCE 
 :::warning Misconception: "Dead-code elimination deletes every statement whose result is unused"
 It may only delete code with no observable effect. \`print x;\` has no result but must stay. A call such as \`log(x)\` must stay too, unless the compiler can prove the function has no side effects. Folding has the same rule: Kite's \`1 / 0\` must not be folded into a compile-time crash, because the program might never reach it. The capstone folder leaves such expressions for run time.
 :::
+
+## Folding Kite's tree
+
+Constant folding also works directly on the AST, before any IR exists. The exercise folds one expression. This function applies it to a whole program, and every node keeps its line number, so a division left for run time can still report where it is:
+
+\`\`\`python
+EXPRESSIONS = {"num", "bool", "var", "neg", "bin", "call"}
+
+def fold_tree(part):
+    """Fold every expression in a statement, a block or a whole program."""
+    if isinstance(part, list):
+        return [fold_tree(p) for p in part]
+    if not isinstance(part, tuple):
+        return part                              # a name or a line number
+    if part[0] in EXPRESSIONS:
+        return fold(part)                        # fold is this lesson's exercise
+    return tuple(fold_tree(p) for p in part)
+\`\`\`
 
 ## Peephole optimisation
 
@@ -5249,6 +5826,10 @@ Use the equations \`out[B] = union of in[S] for S in succ[B]\` and \`in[B] = use
               {
                 name: "the lesson's loop: live out",
                 check: "liveness({\"B0\": (set(), {\"i\", \"s\"}), \"B1\": ({\"i\", \"n\"}, {\"t1\"}), \"B2\": ({\"s\", \"i\"}, {\"s\", \"i\"}), \"B3\": ({\"s\"}, set())}, {\"B0\": [\"B1\"], \"B1\": [\"B2\", \"B3\"], \"B2\": [\"B1\"], \"B3\": []})[1][\"B2\"] == {\"i\", \"n\", \"s\"}",
+              },
+              {
+                name: "keeps going until nothing changes",
+                check: "liveness({b: ({\"A\": {\"x\"}, \"F\": {\"y\"}}.get(b, set()), set()) for b in \"ABCDEF\"}, {\"A\": [\"D\"], \"D\": [\"A\", \"B\"], \"B\": [\"D\", \"E\"], \"E\": [\"B\", \"C\"], \"C\": [\"E\", \"F\"], \"F\": [\"C\"]})[0] == {b: {\"x\", \"y\"} for b in \"ABCDEF\"}",
               },
               {
                 name: "a value needed only around a loop back-edge",
@@ -5383,7 +5964,7 @@ B2 in ['i', 'n', 's'] out ['i', 'n', 's']
 B3 in ['s'] out []
 \`\`\`
 
-The analysis settled after two rounds of updates, and a third round confirmed that nothing changes. The results say useful things: \`n\` is live on entry to the whole program (\`in[B0]\`), which means it is read before being assigned, so it must come from outside, or it is a bug. \`t1\` is never live outside B1, so it can live in a register only briefly.
+The analysis settled after two rounds of updates, and a third round confirmed that nothing changes. The results say useful things: \`n\` is live on entry to the whole program (\`in[B0]\`), which means it is read before being assigned, so it must come from outside, or it is a bug. \`t1\` is never live outside B1, so it can live in a register only briefly. And \`out[B]\` is the \`live_out\` that Lesson 17's \`optimise\` needs to clean up one block of a larger program safely.
 
 ## Worked example
 
@@ -5714,14 +6295,14 @@ A collector frees *unreachable* objects. If your program keeps a reference it no
                 "Deoptimises and continues",
                 "Converts the string to an integer",
                 "Throws a type error",
-                "Crashes the tab",
+                "Stays in the interpreter for good",
               ],
               answer: 0,
               feedback: [
                 "Correct: a guard fails, the engine rebuilds the slower tier's state and keeps running correctly.",
                 "The engine must follow JavaScript's rules for the operation; it cannot change the value to suit its guess.",
                 "Passing a string is legal JavaScript; only the engine's speculation was wrong.",
-                "Speculation is protected by guards precisely so that wrong guesses only cost speed.",
+                "Falling back is usually temporary: the engine records the new types and may optimise the function again.",
               ],
               explain: "Speculation with deoptimisation keeps the program correct while letting the common case run fast.",
             },
@@ -5872,22 +6453,22 @@ A JIT pays for compilation while the program runs, warms up slowly, and uses mem
           },
           {
             type: "fill",
-            prompt: "In the lesson's liveness example, the variable that is live on entry to the very first block, and so must come from outside, is ____.",
+            prompt: "In `i = 0; s = 0; while (i < n) { s = s + i; i = i + 1; } print s;`, the one variable that is live on entry to the very first block, and so must come from outside, is ____.",
             accept: ["n"],
             explain: "in[B0] = {n}: n is read in the loop test before the program ever assigns it.",
           },
           {
             type: "code",
             language: "python",
-            prompt: "Complete the liveness equation for a block's live-in set.",
+            prompt: "A block's three sets are held in `use`, `defs` and `out`. Complete the liveness equation for its live-in set.",
             code: "new_in = use | (out - ____)",
-            accept: ["defs", "def", "defs[b]", "def_set"],
+            accept: ["defs"],
             explain: "in[B] = use[B] ∪ (out[B] − def[B]): definitions kill liveness flowing back from later blocks.",
           },
           {
             type: "debug",
             language: "python",
-            prompt: "This mark phase never finishes on heaps that contain cycles. Click the faulty line.",
+            prompt: "This mark phase never finishes on heaps that contain cycles, because one test does not check enough. Click the faulty line.",
             code: `def mark(heap, roots):
     marked, work = set(), list(roots)
     while work:
@@ -5921,7 +6502,7 @@ A JIT pays for compilation while the program runs, warms up slowly, and uses mem
     questions: [
       {
         type: "single",
-        prompt: "Which stage of a Kite implementation reports `let 9x = 1;` as an error?",
+        prompt: "Which stage of the Kite pipeline from this course reports `let 9x = 1;` as an error?",
         options: [
           "The lexer, because 9x is not a token",
           "The parser",
@@ -5964,15 +6545,15 @@ A JIT pays for compilation while the program runs, warms up slowly, and uses mem
           "Make the - rule left-recursive only",
           "Allow brackets around every expression",
           "Give the lexer longer lookahead",
-          "Rewrite the - rule as E ::= E \"-\" T",
+          "Rewrite the - rule as E ::= T \"-\" E",
         ],
-        answers: [0, 1, 4],
+        answers: [0, 1],
         feedback: [
           "Needed: a separate level for * gives it higher precedence than -.",
           "Needed: left recursion on one side only fixes associativity so 10 - 4 - 3 groups left.",
           "Brackets let users force grouping but do not remove the ambiguity of unbracketed input.",
           "The ambiguity is in the grammar, not the tokens, so the lexer cannot fix it.",
-          "Needed: this is how left recursion and layering combine, with T standing for the * level.",
+          "This leaves one tree per string, but it groups 10 - 4 - 3 as 10 - (4 - 3), which is not the usual meaning.",
         ],
         explain: "Layering fixes precedence and one-sided recursion fixes associativity; together they leave one tree per string.",
       },
@@ -6055,7 +6636,7 @@ BINARY *`,
     frames.append({"name": op[1], "code": code, "ip": 0, "locals": new_locals})`,
         answerLine: 4,
         fix: "    new_locals = {}",
-        explain: "Each call needs its own locals. Reusing the caller's dict means the inner call overwrites the caller's n, so when the caller resumes it multiplies by the wrong value.",
+        explain: "Each call needs its own locals. Reusing the caller's dict means the inner call overwrites the caller's n, so any code that reads n after the call, such as fact(n - 1) * n, gets the wrong value.",
       },
       {
         type: "single",
@@ -6134,25 +6715,61 @@ BINARY *`,
     title: "Build a complete small language",
     brief: `Build a full implementation of **Kite** in Python, from source text to two independent execution engines that must agree.
 
-Kite has integers, \`true\`/\`false\`, \`let\` declarations, assignment, \`print\`, \`if\`/\`else\`, \`while\`, functions declared with \`fn\` (which are closures and may be recursive), \`return\`, \`#\` comments, and the operators \`== != < <= > >= + - * / %\` with the usual precedence, all left-associative, plus unary minus. \`/\` is integer division rounding down, like Python's \`//\`. \`false\` and \`0\` count as false in conditions. Blocks \`{ ... }\` open a new scope. A function without a \`return\` returns 0.
+Kite has integers, \`true\`/\`false\`, \`let\` declarations, assignment, \`print\`, \`if\`/\`else\`, \`while\`, functions declared with \`fn\` (which are closures and may be recursive), \`return\`, \`#\` comments, and the operators \`== != < <= > >= + - * / %\` all left-associative, plus unary minus. This is the whole grammar, as in Lesson 5:
+
+\`\`\`text
+program   ::= { statement }
+statement ::= "let" IDENT "=" expr ";" | IDENT "=" expr ";" | "print" expr ";"
+            | "if" "(" expr ")" block [ "else" block ]
+            | "while" "(" expr ")" block
+            | "fn" IDENT "(" [ IDENT { "," IDENT } ] ")" block
+            | "return" expr ";" | block | expr ";"
+block     ::= "{" { statement } "}"
+expr      ::= compare { ("==" | "!=") compare }
+compare   ::= sum { ("<" | "<=" | ">" | ">=") sum }
+sum       ::= term { ("+" | "-") term }
+term      ::= unary { ("*" | "/" | "%") unary }
+unary     ::= "-" unary | call
+call      ::= factor { "(" [ expr { "," expr } ] ")" }
+factor    ::= NUMBER | "true" | "false" | IDENT | "(" expr ")"
+\`\`\`
+
+**Language rules**
+
+- \`/\` and \`%\` round down, like Python's \`//\` and \`%\`. \`false\` and \`0\` count as false in conditions, and everything else as true.
+- \`true\` and \`false\` act as 1 and 0 in arithmetic and comparisons, so \`1 + true\` is 2 and \`true == 1\` is true.
+- A block opens a new scope. A function's parameters share one scope with its body. A second \`let\` or \`fn\` of the same name in one scope replaces the value.
+- A function body may use only its own name, its parameters and locals, and names declared above it. So two functions cannot call each other.
+- A function looks each name up when its body runs, starting from the scope it was written in. So a \`let\` or \`fn\` that comes later in that scope can hide an outer name from then on: \`let x = 1; { fn show() { print x; } let x = 2; show(); }\` prints 2.
+- A function that ends without a \`return\` returns 0. A \`return\` outside a function is a static error, and the checker does not look at its expression.
+- A call evaluates the function first, then its arguments from left to right, and then checks that it can make the call.
+- An unexpected character is reported where the parser meets it, as the token it found. At the end of the file, the token found is \`end\`.
+- Both engines must handle calls nested 100 deep. Python's default recursion limit can stop the interpreter sooner, so raise it there with \`sys.setrecursionlimit(10000)\`.
+- Not covered, so your engines may differ: calls nested more than 100 deep, and printing, comparing or calculating with a function value.
 
 Your implementation reads a program and prints each \`print\` value on its own line (\`true\`/\`false\` for booleans). Errors use these exact formats, and output printed before a run-time error stays printed:
 
 \`\`\`text
 error: line 2: undefined variable 'b'                 (static check, nothing runs)
 error: line 3: assignment to undeclared variable 'c'  (static check)
+error: line 4: return outside a function              (static check)
 Syntax error on line 2: expected ';' but found 'print'
+Syntax error on line 2: expected an expression but found ';'
 Runtime error on line 3: division by zero
+Runtime error on line 3: not a function
+Runtime error on line 3: expected 2 argument(s) but got 1
 \`\`\`
 
-The pipeline is: lexer, recursive-descent parser producing a tuple AST with line numbers, a static checker for undeclared names, an optional constant-folding pass, and then **either** a tree-walking interpreter **or** a compiler to stack bytecode run by a VM. Both engines, with and without folding, must produce identical output for every test program. Treat the interpreter as the reference: it is the simplest to get right, so every disagreement is a bug to investigate in the VM.`,
+The pipeline is: lexer, recursive-descent parser producing a tuple AST with line numbers, a static checker for undeclared names, an optional constant-folding pass, and then **either** a tree-walking interpreter **or** a compiler to stack bytecode run by a VM. The pieces from the lessons share one tree format, so they join: \`lex\` (Lesson 4), \`KiteParser\` (7), \`check_names\` (10), the interpreter (12), \`fold\` and \`fold_tree\` (17), the compiler (14, with the three cases from 15) and the full VM (15). Use them as your reference, and write and test your own version of each stage. The folder counts one fold for every operator node it replaces with a constant.
+
+Both engines, with and without folding, must produce identical output for every test program. Treat the interpreter as the reference: it is the simplest to get right, so every disagreement is a bug to investigate in the VM.`,
     requirements: [
       "A hand-written lexer produces tokens with kind, text and line number, applies maximal munch to two-character operators, skips whitespace and # comments, and reports unexpected characters as syntax errors with their line",
       "A recursive-descent parser builds a tuple AST for every statement and expression form, encodes precedence and left associativity correctly, and reports the first syntax error as \"Syntax error on line N: expected 'X' but found 'Y'\"",
-      "A static checker walks the AST with a stack of scopes and reports every use of an undeclared variable and every assignment to an undeclared variable, in source order, before anything runs",
-      "A tree-walking interpreter supports block scope, shadowing, recursion and closures, and reports division by zero as a runtime error with its line",
+      "A static checker walks the AST with a stack of scopes and reports every use of an undeclared variable, every assignment to an undeclared variable and every return outside a function, in source order, before anything runs",
+      "A tree-walking interpreter supports block scope, shadowing, recursion and closures, and reports division by zero, calls to non-functions and wrong argument counts as runtime errors with their line",
       "A bytecode compiler emits stack instructions (with backpatched jumps, scope push/pop and function objects), and a VM with its own frame stack runs them with output identical to the interpreter",
-      "A constant-folding pass replaces constant subexpressions with their values, never folds a division or remainder by zero, and does not change any program's output",
+      "A constant-folding pass replaces constant subexpressions with their values, never folds a division or remainder by zero, keeps each node's line number, and does not change any program's output",
       "An automated test suite runs every test program through all four configurations (interpreter or VM, with or without folding) and fails on any difference from the expected output",
     ],
     milestones: [
@@ -6275,6 +6892,23 @@ print y;
         expected: "Prints `7`, `2`, `1`: the inner `let y` shadows the outer one only inside the else block.",
       },
       {
+        name: "A function passed as a value sees a later let",
+        steps: `Run:
+
+\`\`\`text
+fn twice(f, n) { return f(f(n)); }
+let k = 1;
+{
+  fn add(n) { return n + k; }
+  print twice(add, 5);
+  let k = 10;
+  print twice(add, 5);
+}
+print k;
+\`\`\``,
+        expected: "Prints `7`, `25`, `1`: after the inner `let k`, `add` finds that `k` first.",
+      },
+      {
         name: "Static check for undeclared names",
         steps: `Run:
 
@@ -6296,6 +6930,22 @@ print 10 / z;
 print 2;
 \`\`\``,
         expected: "Prints `1`, then `Runtime error on line 3: division by zero`, and never prints `2`.",
+      },
+      {
+        name: "Early return and a wrong argument count",
+        steps: `Run:
+
+\`\`\`text
+fn find(n) {
+  while (true) {
+    if (n * n > 50) { let found = n; return found; }
+    n = n + 1;
+  }
+}
+print find(1);
+print find(1, 2);
+\`\`\``,
+        expected: "Prints `8`, then `Runtime error on line 8: expected 1 argument(s) but got 2`.",
       },
       {
         name: "Syntax error position",
@@ -6339,7 +6989,7 @@ print 10 / (5 - 5);
       {
         criterion: "Engine agreement: compiler and VM",
         levels: {
-          excellent: "The VM matches the interpreter on every program, including error messages and partial output, and jumps are backpatched cleanly.",
+          excellent: "The VM matches the interpreter on every program the language rules cover, including error messages and partial output, and jumps are backpatched cleanly.",
           proficient: "The VM matches on all successful programs but differs in a detail of error reporting.",
           developing: "The VM fails on functions, scopes or loops, or its output differs from the interpreter on test programs.",
         },
@@ -6364,7 +7014,7 @@ print 10 / (5 - 5);
     estimatedMinutes: 780,
     stretch: [
       "Add dead-branch elimination: when folding turns an if condition into a constant, keep only the branch that can run, and show the bytecode shrinking",
-      "Resolve local variables to frame slots at compile time and replace the VM's name lookups with indexed loads, then count how many dictionary lookups disappear",
+      "Resolve local variables to frame slots at compile time and replace the VM's name lookups with indexed loads, then count how many dictionary lookups disappear. A later let that hides an outer name must still behave as the language rules say",
       "Add a step counter to both engines and compare how many evaluate calls the interpreter makes with how many instructions the VM executes for the same programs",
     ],
   },

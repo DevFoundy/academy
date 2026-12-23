@@ -8,9 +8,9 @@ export default {
     "Learn to design software systems the way working architects do: state quality goals as measurable scenarios, estimate load, choose architectural styles and data strategies, build in reliability, run systems in production and record decisions others can review.",
   description: `Architecture is the set of decisions that are expensive to change later: how a system is split, where its data lives, how its parts talk and how it fails. This course teaches you to make those decisions deliberately, to put numbers on them and to explain them to the people who will live with them.
 
-Each module starts from a concrete problem, such as a checkout that slows to a crawl during a sale, a cache that serves stale prices or a payment charged twice after a retry. You then learn the idea behind the fix, work through an example and look honestly at the trade-offs, including when *not* to use the technique. Reliability mechanisms such as retries with jitter, circuit breakers, rate limiters and idempotent handlers are built as small, runnable JavaScript programs with an injected clock, so you can test them without waiting for real time to pass.
+Each module starts from a concrete problem, such as a checkout that slows to a crawl during a sale, a cache that serves stale prices or a payment charged twice after a retry. You then learn the idea behind the fix, work through an example and look honestly at the trade-offs, including when *not* to use the technique. Reliability mechanisms such as retries with jitter, circuit breakers, rate limiters and idempotent handlers are shown as small, runnable JavaScript programs, and you build several of them yourself. Those that depend on time take an injected clock, so you can test them without waiting for real time to pass.
 
-The course ends with a design package for a system of your choice: quality-attribute scenarios, a capacity estimate, C4 diagrams, architecture decision records, a failure-mode analysis, a tested prototype of one reliability mechanism, and notes from a design review with a peer.`,
+The course ends with a design package for a system of your choice: quality-attribute scenarios, a capacity estimate, C4 diagrams, architecture decision records, a failure-mode analysis, a security and release view, a tested prototype of one reliability mechanism, and notes from a design review, with a peer or on your own.`,
   school: "cs",
   track: "Software Engineering",
   level: "advanced",
@@ -26,7 +26,7 @@ The course ends with a design package for a system of your choice: quality-attri
     "Estimate traffic, storage and bandwidth from stated assumptions",
     "Choose between monolith, microservices and event-driven styles and justify the choice",
     "Design data storage with replication, partitioning and caching trade-offs in mind",
-    "Build reliability mechanisms: retries with jitter, idempotency, circuit breakers and rate limiters",
+    "Build reliability mechanisms: retries with jitter, idempotent consumers, rate limiters and outbox relays",
     "Define SLIs, SLOs and error budgets and lead a blameless incident review",
     "Record decisions as ADRs and communicate structure with C4 diagrams",
   ],
@@ -35,7 +35,7 @@ The course ends with a design package for a system of your choice: quality-attri
     "Produce back-of-the-envelope capacity estimates and availability calculations you can defend",
     "Compare layered, modular monolith, microservice and event-driven styles for a given team and problem",
     "Apply replication, partitioning, consistency models and caching to match real access patterns",
-    "Implement and test timeouts, retries, idempotency keys, circuit breakers, rate limiters, outboxes and sagas",
+    "Implement retries with jitter, idempotent consumers, rate limiters and an outbox relay, and explain how timeouts, circuit breakers and sagas behave when calls fail",
     "Operate systems with observability, SLOs, structured incident response and blameless postmortems",
     "Document, review and evolve an architecture with ADRs, C4 diagrams and fitness functions",
   ],
@@ -262,6 +262,8 @@ When one request crosses several components, the end-to-end target must be split
 
 The payment provider gets the biggest share because you cannot make it faster. Budgets make trade-offs visible: if the stock check needs 300 ms, something else must shrink or the work must move off the critical path, for example into an asynchronous step after the order is accepted.
 
+Treat the sum as a planning guide, not a proof, because percentiles do not add up. If each of four hops is independently slow for 1% of requests, almost 4% of requests meet at least one slow hop. Always measure the end-to-end p99 as well as each hop.
+
 ## Availability arithmetic
 
 **Availability** is the fraction of time, or of requests, in which the system works. Engineers talk in "nines". Each extra nine cuts allowed downtime by ten:
@@ -372,7 +374,7 @@ console.log((total * 100).toFixed(2) + "%");`,
           ],
           takeaways: [
             "Turn vague goals into scenarios with a stimulus, environment and measurable response.",
-            "Use percentiles for latency and split end-to-end targets into per-hop budgets with headroom.",
+            "Use percentiles for latency, split end-to-end targets into per-hop budgets with headroom, and still measure the whole path.",
             "Serial dependencies multiply availability down; independent redundancy multiplies failure probability down.",
           ],
         },
@@ -444,7 +446,7 @@ The numbers tell a clear story. Fewer than 300 page views per second at peak is 
 
 **Bandwidth** is rate times size. If each page view downloads 500 KB at peak, 278 views/s means about 139 MB/s leaving your servers, most of it photos. That is a strong reason to serve images from a CDN rather than from the application.
 
-**Little's law** links throughput and latency: the average number of requests in the system equals the arrival rate times the average time each spends inside. At 278 requests/s with 200 ms per request, about 278 × 0.2 ≈ 56 requests are in flight at once. That number sizes connection pools and worker counts. If latency doubles during an incident, concurrency doubles too, which is how a slow dependency exhausts a connection pool.
+**Little's law** links throughput and latency: the average number of requests in the system equals the arrival rate times the average time each spends inside. This estimate treats one page view as one request to the application; if a page makes five API calls, multiply the rate by five. At 278 requests/s with 200 ms per request, about 278 × 0.2 ≈ 56 requests are in flight at once. That number sizes connection pools and worker counts. If latency doubles during an incident, concurrency doubles too, which is how a slow dependency exhausts a connection pool.
 
 ## Common mistakes
 
@@ -959,7 +961,7 @@ Two shapes cover most needs:
 - A **work queue** spreads tasks across competing workers. Each message is handled by one of them. Use it for jobs such as resizing images or sending one email.
 - **Publish/subscribe** delivers a copy of each event to every subscriber. Use it when several independent parts react to the same fact, such as an order being placed.
 
-Messages decouple *time* as well as code: if the loyalty service is down for ten minutes, its messages wait and are processed when it returns. Checkout never noticed.
+Messages decouple *time* as well as code: if the loyalty service is down for ten minutes and its subscription is durable, its messages wait and are processed when it returns. Checkout never noticed. Check this setting, because some publish/subscribe systems drop messages for subscribers that are offline.
 
 ## Choreography or orchestration
 
@@ -973,7 +975,7 @@ When a process has several steps across services, there are two ways to coordina
 | Good for | Simple fan-out side effects | Multi-step flows with compensation |
 | Risk | Hard to see or change the whole flow | Orchestrator becomes a bottleneck or a god service |
 
-Choreography suits "when an order is placed, several things happen". Orchestration suits "reserve stock, then take payment, then book a courier, and undo earlier steps if a later one fails". You will build that second kind in the module on reliability.
+Choreography suits "when an order is placed, several things happen". Orchestration suits "reserve stock, then take payment, then book a courier, and undo earlier steps if a later one fails". You will work through that second kind, called a saga, in the module on reliability.
 
 ## At-least-once delivery
 
@@ -1013,6 +1015,8 @@ In a real system the processed-ID set lives in the database, and the insert into
 ## Ordering
 
 Brokers usually preserve order only within a partition or key, not globally. If "address changed" and "order shipped" for the same customer must be processed in order, route both by customer ID so they land in the same ordered stream. Design consumers to cope with events for *different* keys arriving in any order.
+
+A late duplicate can also overwrite newer data, even when the handler only sets a value: "set A", "set B", then a second copy of "set A" leaves the old value in place. Carry a version number in the event and ignore anything older than what you have stored.
 
 ## When not to use it
 
@@ -1198,12 +1202,12 @@ Failed messages that keep failing should not block the queue forever. After a fe
           {
             type: "short",
             prompt: "A colleague says: \"Our broker is reliable, so our consumers don't need to handle duplicates.\" Explain why this is wrong and what you would do.",
-            modelAnswer: "Reliable brokers usually guarantee at-least-once delivery. If a consumer does the work but crashes or times out before acknowledging, the broker redelivers the message, so duplicates are part of normal operation. Make consumers idempotent, for example by storing processed message IDs in the same transaction as the effect, or by making the operation naturally idempotent, such as setting a value instead of incrementing it.",
+            modelAnswer: "Reliable brokers usually guarantee at-least-once delivery. If a consumer does the work but crashes or times out before acknowledging, the broker redelivers the message, so duplicates are part of normal operation. Make consumers idempotent, for example by storing processed message IDs in the same transaction as the effect, or by making the operation naturally idempotent, such as setting a value instead of incrementing it, with a version check so that a late duplicate cannot overwrite newer data.",
             keyPoints: [
               "At-least-once delivery means redelivery after a missed acknowledgement",
               "A crash between doing work and acknowledging produces a duplicate",
               "Consumers must be idempotent",
-              "Record processed IDs atomically with the effect, or use naturally idempotent operations",
+              "Record processed IDs atomically with the effect, or use naturally idempotent operations that ignore older versions",
             ],
           },
         ],
@@ -1450,6 +1454,16 @@ The **CAP theorem**, conjectured by Eric Brewer and later proved formally, is of
 
 Most systems mix choices per operation. A ticket sale needs strong consistency so two people cannot buy one seat; a "likes" counter can be eventually consistent.
 
+## Failover, quorums and recovery
+
+When a leader fails, a follower must take over. This **failover** has two dangers. With asynchronous replication, the new leader may be missing the last few writes. And if the old leader was only slow, two nodes may both accept writes, a state called *split brain*. Reliable systems let a majority of nodes elect one leader, and they reject writes from an old one.
+
+Some systems have no single leader and use **quorums** instead. With N copies, a write waits for W of them and a read asks R of them. When R + W > N, such as N = 3, W = 2 and R = 2, every read reaches at least one copy that has the latest completed write. That overlap alone does not guarantee linearizability, because concurrent or half-finished writes still need rules.
+
+Two targets say how much a disaster may cost. The **recovery point objective (RPO)** is the most data you accept losing, measured in time. The **recovery time objective (RTO)** is how long restoring service may take. A copy in a second region survives the loss of the first, but it is usually asynchronous, so its RPO is above zero.
+
+Replicas do not replace backups. An accidental \`DELETE\` reaches every replica within moments. Keep backups, and practise restoring them.
+
 ## When not to partition
 
 Partitioning makes cross-partition queries, transactions and rebalancing hard. Exhaust simpler options first: indexes, a bigger machine, read replicas, caching and archiving old data. Your estimate will tell you whether you are anywhere near one node's limits.`,
@@ -1458,6 +1472,8 @@ Partitioning makes cross-partition queries, transactions and rebalancing hard. E
             { term: "Read-your-writes", definition: "A guarantee that a user always sees their own most recent writes." },
             { term: "Hot key", definition: "A single key that receives a disproportionate share of traffic, overloading its partition." },
             { term: "PACELC", definition: "If partitioned, trade availability against consistency; else trade latency against consistency." },
+            { term: "Quorum", definition: "The number of copies that must take part in a read or a write; when R + W > N, reads and writes overlap." },
+            { term: "RPO and RTO", definition: "Recovery point objective: the most data, in time, you accept losing. Recovery time objective: how long restoring service may take." },
           ],
           exercise: {
             type: "code",
@@ -1549,6 +1565,7 @@ Hashes are given as numbers so you can focus on the lookup.`,
             "Asynchronous replicas lag; provide read-your-writes where users notice it.",
             "Hash partitioning spreads load; consistent hashing limits data movement when nodes change.",
             "CAP is about behaviour during a partition; PACELC adds the latency cost in normal operation.",
+            "Failover can lose recent writes, and replicas do not replace tested backups; set an RPO and an RTO.",
           ],
         },
         {
@@ -1861,11 +1878,13 @@ Choose timeouts from data, not habit:
 - Make sure it fits the **caller's** budget. If the user-facing request has 800 ms left, a 10-second timeout on an inner call is meaningless.
 - Propagate a **deadline** through the chain. Each hop passes along how much time remains, so work stops when nobody is waiting for the answer any more.
 
+In JavaScript, \`fetch(url, { signal: AbortSignal.timeout(800) })\` stops waiting after 800 ms. It cannot tell you whether the server went on to finish the work.
+
 ## Retries
 
 Retries turn brief, transient failures into successes. They also multiply load at exactly the moment a dependency is struggling. Rules for safe retries:
 
-1. **Retry only transient errors**: timeouts, connection resets, 503 responses. Never retry a 400 Bad Request; it will fail the same way.
+1. **Retry only transient errors**: timeouts, connection resets, 503 responses, and 429 responses after the wait given in their \`Retry-After\` header. Never retry a 400 Bad Request; it will fail the same way.
 2. **Retry only idempotent operations**, or make the operation idempotent first (see below).
 3. **Limit attempts**, typically to two or three, and retry at **one layer** only. If three layers each try three times, the bottom service can receive 3 × 3 × 3 = 27 attempts for one user click.
 4. **Back off exponentially with jitter.** Waiting 100 ms, 200 ms, 400 ms gives the dependency room to recover. Adding randomness stops thousands of clients from retrying in lockstep.
@@ -1930,7 +1949,7 @@ console.log("cards charged: " + charges);
 // cards charged: 1
 \`\`\`
 
-In production, the key and its result live in a database with a unique constraint on the key. The server inserts an "in progress" record *before* charging, so two concurrent attempts with the same key cannot both proceed, and it keeps keys for a stated period, such as 24 hours.
+In production, the key and its result live in a database with a unique constraint on the customer and key together, so one customer can never receive another's stored response. The server inserts an "in progress" record *before* charging, so two concurrent attempts with the same key cannot both proceed, and it keeps keys for a stated period, such as 24 hours. Pass a key on to the payment provider too. If your server crashes after charging, it can then repeat the call safely and complete the record.
 
 ## When not to retry
 
@@ -1979,6 +1998,7 @@ In production, the key and its result live in a database with a unique constrain
               { name: "applies jitter to the exponential ceiling", check: "backoffDelays(3, 100, 10000, () => 0.5).join(',') === '50,100,200'" },
               { name: "caps the ceiling", check: "backoffDelays(6, 100, 1000, () => 0.5).join(',') === '50,100,200,400,500,500'" },
               { name: "a zero draw gives zero delay", check: "backoffDelays(3, 100, 1000, () => 0).every((d) => d === 0)" },
+              { name: "draws a new random number for each attempt", check: "(() => { const r = [0.5, 0.25, 0]; let i = 0; return backoffDelays(3, 100, 10000, () => r[i++]).join(',') === '50,50,0'; })()" },
             ],
             hints: [
               "Compute the ceiling with Math.min(capMs, baseMs * Math.pow(2, i)).",
@@ -2029,9 +2049,9 @@ In production, the key and its result live in a database with a unique constrain
           id: "failure-isolation",
           title: "Failure isolation: circuit breakers, bulkheads and rate limits",
           objectives: [
-            "Implement a circuit breaker as a state machine with an injected clock",
+            "Trace a circuit breaker through its states and say what a production version adds",
             "Use bulkheads and back-pressure to stop failures spreading",
-            "Explain how a token bucket limits request rates",
+            "Build a token-bucket rate limiter and test it with an injected clock",
           ],
           body: `## One slow dependency, total outage
 
@@ -2102,6 +2122,8 @@ console.log(breaker.call(reviews) + " | " + breaker.state());
 // ok reviews | closed
 \`\`\`
 
+This model is synchronous so that you can follow each state change. A real remote call returns a promise, so \`call\` must be an \`async\` function that uses \`const value = await fn()\`. Without the \`await\`, a rejected promise would count as a success and the breaker would never open. While a trial is in flight, reject other calls, so that only one request probes the recovering dependency.
+
 The search page should treat "rejected" as "show the page without reviews". A breaker is only useful if the caller has a **fallback**: cached data, a default, or a reduced page.
 
 Choose breaker settings from data, not guesses. If a dependency normally fails 0.5% of calls, a threshold of five consecutive failures almost never trips by chance, yet trips within seconds of a real outage at high traffic. For busy calls, many teams use a failure *rate* over a sliding window, such as 50% of the last 100 calls, instead of a consecutive count. Set the cooldown near the dependency's typical recovery time, as seen in past incidents.
@@ -2122,6 +2144,28 @@ A **rate limiter** caps how many requests a client may make. The **token bucket*
 - Each request takes one token. If the bucket is empty, the request is rejected or delayed.
 
 Capacity allows short bursts; the refill rate sets the long-run average. A bucket with capacity 10 and 5 tokens per second lets a client send 10 requests at once, then about 5 per second after that. You will build one in the exercise.
+
+## Testing without waiting
+
+An injected clock lets a test move time forward itself. Node.js has a built-in test runner, so you need no extra packages. If you export your limiter from \`token-bucket.mjs\`, this file, \`token-bucket.test.mjs\`, tests it:
+
+\`\`\`javascript
+import test from "node:test";
+import assert from "node:assert/strict";
+import { makeTokenBucket } from "./token-bucket.mjs";
+
+test("rejects when empty, then admits after a refill", () => {
+  let now = 0;
+  const bucket = makeTokenBucket(2, 1, { now: () => now });
+  assert.equal(bucket.tryTake(), true);
+  assert.equal(bucket.tryTake(), true);
+  assert.equal(bucket.tryTake(), false);
+  now = 1000;
+  assert.equal(bucket.tryTake(), true);
+});
+\`\`\`
+
+Run \`node --test\` in that folder. It finds files whose names end in \`.test.mjs\` and reports each pass or failure. The capstone prototype needs tests like this one.
 
 ## When not to use them
 
@@ -2316,9 +2360,11 @@ console.log(runSaga(steps));
 // compensated
 \`\`\`
 
+This small runner is synchronous and assumes that a step which throws did nothing. Over a network that is not safe: if \`charge card\` times out, the charge may have gone through. A real orchestrator awaits each step. When an outcome is unknown, it retries with the same idempotency key until it knows the answer, or it also runs the failed step's compensation, which must then be harmless when there is nothing to undo.
+
 Compensation runs in reverse order. Compensations are not invisible rollbacks: a refund appears on the customer's statement, and an email may already have gone out. Design them as real business actions, make them idempotent, and make them retryable, because a compensation can fail too.
 
-Order steps to reduce compensation pain. Put steps that are easy to undo, such as a stock reservation, before steps that are hard to undo, such as charging a card, and put steps that cannot be undone, such as dispatching a parcel, last.
+Order steps to reduce compensation pain. Put steps that are easy to undo, such as a stock reservation, before steps that are hard to undo, such as charging a card, and put steps that cannot be undone, such as dispatching a parcel, last. By this rule, a real shop might book the courier before charging the card, because a failed booking would then need no refund.
 
 ## Exactly once, really
 
@@ -2340,18 +2386,52 @@ Vendors sometimes advertise "exactly-once delivery". Over an unreliable network,
             { term: "Effectively-once processing", definition: "At-least-once delivery combined with idempotent handling so duplicates have no extra effect." },
           ],
           exercise: {
-            type: "order",
-            title: "Order a checkout saga",
-            prompt: "A checkout saga must reserve stock, charge the card, book a courier and dispatch the parcel. Booking the courier fails. Put the events in the order a well-designed orchestrator produces them, starting with the first forward step.",
-            items: [
-              "Reserve stock for the order",
-              "Charge the customer's card",
-              "Attempt to book a courier, which fails",
-              "Refund the card charge",
-              "Release the stock reservation",
-              "Mark the order as cancelled and notify the customer",
+            type: "code",
+            language: "javascript",
+            title: "Build an outbox relay",
+            prompt: `Write \`relayOnce(rows, publish, markSent)\`, one polling pass of an outbox relay. \`rows\` is an array of outbox rows, oldest first, each with \`id\` and \`sent\`.
+
+- Skip rows whose \`sent\` is already \`true\`.
+- For each other row, in order, call \`publish(row)\` and then \`markSent(row)\`.
+- If either call throws, stop the pass, so that later events do not overtake this one. The row stays unsent and the next pass tries it again.
+- Return how many rows were both published and marked in this pass.
+
+The starter marks each row before publishing it. Think about what happens to an event if the broker is down at that moment.`,
+            starter: `function relayOnce(rows, publish, markSent) {
+  let done = 0;
+  for (const row of rows) {
+    if (row.sent) continue;
+    markSent(row);
+    publish(row);
+    done++;
+  }
+  return done;
+}`,
+            solution: `function relayOnce(rows, publish, markSent) {
+  let done = 0;
+  for (const row of rows) {
+    if (row.sent) continue;
+    try {
+      publish(row);
+      markSent(row);
+    } catch (e) {
+      return done;
+    }
+    done++;
+  }
+  return done;
+}`,
+            tests: [
+              { name: "publishes unsent rows in order and marks them", check: "(() => { const rows = [{ id: 'a', sent: true }, { id: 'b', sent: false }, { id: 'c', sent: false }]; const log = []; const n = relayOnce(rows, (r) => log.push(r.id), (r) => { r.sent = true; }); return n === 2 && log.join(',') === 'b,c' && rows.every((r) => r.sent); })()" },
+              { name: "a failed publish leaves the row unsent and stops the pass", check: "(() => { const rows = [{ id: 'a', sent: false }, { id: 'b', sent: false }]; const log = []; const n = relayOnce(rows, (r) => { if (r.id === 'a') throw new Error('broker down'); log.push(r.id); }, (r) => { r.sent = true; }); return n === 0 && log.length === 0 && !rows[0].sent && !rows[1].sent; })()" },
+              { name: "the next pass publishes what the last one could not", check: "(() => { const rows = [{ id: 'a', sent: false }]; let up = false; const log = []; const publish = (r) => { if (!up) throw new Error('broker down'); log.push(r.id); }; const mark = (r) => { r.sent = true; }; relayOnce(rows, publish, mark); up = true; return relayOnce(rows, publish, mark) === 1 && log.join(',') === 'a' && rows[0].sent; })()" },
+              { name: "a failed mark also stops the pass", check: "(() => { const log = []; const n = relayOnce([{ id: 'a', sent: false }, { id: 'b', sent: false }], (r) => log.push(r.id), () => { throw new Error('crash'); }); return n === 0 && log.join(',') === 'a'; })()" },
+              { name: "a crash between publishing and marking causes a second delivery", check: "(() => { const rows = [{ id: 'a', sent: false }]; let crash = true; const log = []; const publish = (r) => log.push(r.id); const mark = (r) => { if (crash) throw new Error('crash'); r.sent = true; }; const first = relayOnce(rows, publish, mark); crash = false; return first === 0 && relayOnce(rows, publish, mark) === 1 && log.join(',') === 'a,a'; })()" },
             ],
-            explain: "Forward steps run from easiest to hardest to undo. When the courier booking fails, compensations run in reverse order of completion: refund first, then release stock. The parcel was never dispatched, so nothing irreversible happened. Finally, the saga records its outcome and informs the customer.",
+            hints: [
+              "Publish first and mark second. A crash between the two then repeats an event instead of losing it.",
+              "Put both calls in one try block and return done from the catch block.",
+            ],
           },
           check: [
             {
@@ -2457,7 +2537,7 @@ Vendors sometimes advertise "exactly-once delivery". Over an unreliable network,
           },
           {
             type: "multi",
-            prompt: "An order service saves orders and then publishes OrderPlaced in a separate call. Which outcomes are possible?",
+            prompt: "An order service saves an order and publishes OrderPlaced as two separate operations, with no shared transaction and no outbox. Depending on which it does first, which outcomes are possible?",
             options: [
               "Order saved but event never published",
               "Event published for an order whose save rolled back",
@@ -2466,8 +2546,8 @@ Vendors sometimes advertise "exactly-once delivery". Over an unreliable network,
             ],
             answers: [0, 1],
             feedback: [
-              "Correct. A broker outage after the commit loses the event.",
-              "Correct. Publishing before or during a transaction that later fails invents an event.",
+              "Correct. If it saves first, a broker outage after the commit loses the event.",
+              "Correct. If it publishes first and the save then fails, the event describes an order that does not exist.",
               "Without a shared transaction, nothing ties the two outcomes together.",
               "Brokers have no ability to roll back another system's database.",
             ],
@@ -2490,6 +2570,19 @@ Vendors sometimes advertise "exactly-once delivery". Over an unreliable network,
               "The trial succeeds and the breaker closes",
             ],
             explain: "Closed, open after the threshold, fail fast for the cooldown, half-open trial, then closed again on success.",
+          },
+          {
+            type: "order",
+            prompt: "A checkout saga must reserve stock, charge the card, book a courier and dispatch the parcel. Booking the courier fails. Put the events in the order a well-designed orchestrator produces them.",
+            items: [
+              "Reserve stock for the order",
+              "Charge the customer's card",
+              "Attempt to book a courier, which fails",
+              "Refund the card charge",
+              "Release the stock reservation",
+              "Mark the order as cancelled and notify the customer",
+            ],
+            explain: "The forward steps run in the order the prompt gives. When the courier booking fails, compensations run in reverse order of completion: refund first, then release stock. Finally, the saga records its outcome and informs the customer.",
           },
         ],
       },
@@ -2522,6 +2615,8 @@ A podcast app's operations dashboard shows every server healthy: CPU at 40%, mem
 | Traces | A tree of timed spans showing one request's path across services | Finding where time went in a distributed call | Needs context propagation through every hop |
 
 They work together. An alert on a **metric** says errors are up. A **trace** of a failing request shows the payments span timing out. The **logs** for that span show the exact error from the provider.
+
+OpenTelemetry is a widely used, vendor-neutral standard for producing all three. Busy systems keep only a sample of their traces; if yours does, make sure that failed and slow requests are kept.
 
 For services that handle requests, a good starting set of metrics is the four golden signals described in Google's SRE book: **latency**, **traffic**, **errors** and **saturation** (how full the most constrained resource is).
 
@@ -2704,11 +2799,11 @@ Under pressure, people change things at random. Work like a scientist instead:
 
 For the marketplace: hypothesis A, a new release slowed payments; hypothesis B, the provider is degraded; hypothesis C, a connection pool is exhausted. The release went out at 15:00, hours before the errors, which weakens A. Traces show the provider span itself taking 3 seconds, while pool metrics are flat, which points to B.
 
-Beware of clocks. Timestamps from different machines can disagree by milliseconds or more, so do not infer causality from log order across hosts alone. Spans within one trace, or causal IDs, are more reliable.
+Beware of clocks. Timestamps from different machines can disagree by milliseconds or more, so do not infer causality from log order across hosts alone. The parent-child links between spans in a trace are more reliable, because they record which call caused which, whatever the clocks say.
 
 ## Responding to the incident
 
-**Mitigate first, understand later.** Restore service, then find the root cause. Mitigations include rolling back a release, failing over, turning off a feature, or shedding load. Here, the team routes card payments to a secondary provider while the primary is degraded.
+**Mitigate first, understand later.** Restore service, then find the root cause. Mitigations include rolling back a release, failing over, turning off a feature, or shedding load. Here, the team routes new card payments to a secondary provider while the primary is degraded. Checkouts that already timed out are not simply sent again: the primary may have charged them, and the secondary does not know its idempotency keys. Those orders wait until the primary's record has been checked.
 
 Clear roles stop chaos:
 
@@ -2739,7 +2834,7 @@ After the incident, write a **postmortem**: a summary of the impact, a timeline,
               "Declare an incident and assign an incident commander",
               "Scope the impact: which users, endpoints and regions",
               "Build a timeline of recent changes and form hypotheses",
-              "Apply a mitigation, such as routing payments to a secondary provider",
+              "Apply a mitigation, such as routing new payments to a secondary provider",
               "Confirm the SLI has recovered and close the incident",
               "Write a blameless postmortem with owned action items",
             ],
@@ -2799,7 +2894,7 @@ After the incident, write a **postmortem**: a summary of the impact, a timeline,
           ],
           body: `## A webhook that trusted too much
 
-A subscription service accepts payment webhooks from its card processor at \`/webhooks/payments\`. The handler marks subscriptions as paid when it receives a "payment succeeded" event. Nobody checked the signature on the webhook, because "only the processor knows the URL". A curious customer found the URL in a browser extension's traffic, sent a crafted request and gave themselves a year of premium access. The code was correct; the architecture had a **trust boundary** that nobody had drawn.
+A subscription service accepts payment webhooks from its card processor at \`/webhooks/payments\`. The handler marks subscriptions as paid when it receives a "payment succeeded" event. Nobody checked the signature on the webhook, because "only the processor knows the URL". A curious customer found the URL in a public help article, sent a crafted request and gave themselves a year of premium access. The code was correct; the architecture had a **trust boundary** that nobody had drawn.
 
 ## Trust boundaries
 
@@ -2810,14 +2905,16 @@ A **trust boundary** is any point where data or control passes from a less trust
    ======= boundary 1: TLS, auth, rate limits =======
   [ API gateway ]
    ======= boundary 2: service identity ============
-  [ orders ] [ billing ] [ webhooks ] <-- [ processor ]
+  [ orders ] [ billing ] [ webhooks ] <=| boundary 4 |= [ processor ]
    ======= boundary 3: least-privilege credentials ==
   [ databases ] [ object storage ]
 \`\`\`
 
+Boundary 4 is the one that nobody had drawn: the card processor is outside your system, so its webhooks need a signature check.
+
 At every boundary, ask:
 
-- **Who is calling?** Authenticate users with sessions or tokens, services with service identities such as mutual TLS or signed tokens, and webhooks with signatures or shared secrets.
+- **Who is calling?** Authenticate users with sessions or tokens, services with service identities such as mutual TLS or signed tokens, and webhooks with signatures or shared secrets. For webhooks, also reject old timestamps and event IDs you have already processed, because a valid signed request can be captured and replayed.
 - **What may they do?** Authorise each action, not just each login.
 - **Is the input valid?** Validate and constrain data on the trusted side of the boundary. Never rely on the client to have done it.
 
@@ -2843,7 +2940,7 @@ How you release changes is also architecture: it decides how much damage a bad r
 | Blue/green | Run a full new environment, switch traffic at once | Switch back instantly | Double capacity during release | All users at once after the switch |
 | Canary | Send a small share of traffic, such as 1–5%, to the new version, compare SLIs, then widen | Route the canary share back | Moderate; needs good metrics | Only the canary share sees a bad release |
 
-A canary is only as good as its comparison. Define in advance which SLIs decide promotion, such as error rate and p99 latency against the current version, and promote automatically or stop automatically. Rolling and canary releases mean two versions run at once, so database schema changes must stay compatible with both, typically by expanding the schema first and contracting it later. That technique, and **feature flags** for separating deployment from release, are covered in [Refactoring and Legacy Code](#/course/refactoring-legacy-code).
+A canary is only as good as its comparison. Define in advance which SLIs decide promotion, such as error rate and p99 latency against the current version, and promote automatically or stop automatically. Include a signal that can see the failure you fear. A wrong price returns quickly with status 200, so a pricing release must also compare its prices with the old version's. Assign the canary by user, not by request. If 2% of requests are picked at random, a customer who makes ten has about an 18% chance of meeting the new version, and may see two prices. Rolling and canary releases mean two versions run at once, so database schema changes must stay compatible with both, typically by expanding the schema first and contracting it later. That technique, and **feature flags** for separating deployment from release, are covered in [Refactoring and Legacy Code](#/course/refactoring-legacy-code).
 
 ## When not to use them
 
@@ -2881,18 +2978,18 @@ A canary is only as good as its comparison. Define in advance which SLIs decide 
               prompt: "Which release strategy fits best?",
               options: [
                 "Blue/green, switching all traffic at once",
-                "A 2% canary, promoted on error rate and p99",
+                "A 2% canary, promoted on price checks and errors",
                 "A rolling release across all instances in one minute",
                 "Deploying straight to production on Friday evening",
               ],
               answer: 1,
               feedback: [
                 "Blue/green rolls back fast but exposes every customer at the moment of the switch.",
-                "Correct. 2% of 3,000 requests a minute is 60 a minute, enough to compare SLIs with limited exposure.",
+                "Correct. Only about 60 requests a minute are exposed, and comparing prices with the old engine catches wrong prices that error rate alone would miss.",
                 "A fast rolling release exposes everyone within a minute, with little time to detect a problem.",
                 "Timing aside, this has no mechanism to limit exposure.",
               ],
-              explain: "Canary releases limit exposure while there is enough traffic to compare SLIs between versions.",
+              explain: "A canary limits exposure while there is enough traffic to compare versions. The comparison must include a signal that can see the failure you fear, here the prices themselves.",
             },
             {
               type: "single",
@@ -2932,14 +3029,14 @@ A canary is only as good as its comparison. Define in advance which SLIs decide 
             prompt: "What is the burn rate, and what does it suggest?",
             options: [
               "0.5x: the budget is being spent slowly, no action needed",
-              "5x: about six days of budget left at this rate",
+              "5x: a full 30-day budget would last about six days",
               "50x: the whole month's error budget has already been used up entirely",
               "1x: exactly on target for the month",
             ],
             answer: 1,
             feedback: [
               "The burn rate divides the error rate by the allowed rate, 0.5% / 0.1%, giving 5, not 0.5.",
-              "Correct. 0.5% / 0.1% = 5, and 30 days / 5 = 6 days of budget at this rate.",
+              "Correct. 0.5% / 0.1% = 5, and 30 days / 5 = 6 days for a full budget.",
               "That would need a 5% error rate.",
               "A burn rate of 1 would be a 0.1% error rate.",
             ],
@@ -3009,7 +3106,7 @@ A canary is only as good as its comparison. Define in advance which SLIs decide 
             answer: 1,
             feedback: [
               "A secret URL is not authentication; it leaks through logs and traffic.",
-              "Correct. Signature checks authenticate the caller at the trust boundary.",
+              "Correct. Signature checks authenticate the caller at the trust boundary. Rejecting old or repeated events then stops replays.",
               "Rate limits slow abuse but still accept forged updates.",
               "Logging helps investigation but does not prevent forged updates.",
             ],
@@ -3111,18 +3208,20 @@ Most teams get the most value from the first two. A context diagram for the orde
 And its containers:
 
 \`\`\`text
-  +-----------+  HTTPS/JSON  +--------------+  SQL
-  | Web app   |------------->| Orders API   |------+
-  | React     |              | Node.js      |      v
-  +-----------+              +--------------+  +---------+
-                                    ^          | Orders  |
-  +-----------+  consumes    +------+-------+  | DB (PG) |
-  | Warehouse |<-------------| Outbox relay |<-+---------+
-  | service   |  via broker  | Node.js      |  reads outbox
-  +-----------+              +--------------+
+  +-----------+ places orders +--------------+ reads and    +------------+
+  | Web app   |-------------->| Orders API   |------------->| Orders DB  |
+  | React     | HTTPS/JSON    | Node.js      | writes, SQL  | PostgreSQL |
+  +-----------+               +--------------+              +------------+
+                                                                  ^
+                                                polls outbox, SQL |
+  +-----------+ delivers      +--------------+ publishes    +------------+
+  | Warehouse |<--------------| Order events |<-------------| Outbox     |
+  | service   | OrderPlaced,  | RabbitMQ     | OrderPlaced, | relay      |
+  | Node.js   | AMQP          |              | AMQP         | Node.js    |
+  +-----------+               +--------------+              +------------+
 \`\`\`
 
-Every box has a name, a technology and, in a fuller version, a one-line responsibility. Every arrow says what flows and how. A legend explains any shapes or colours.
+Every box has a name, a technology and, in a fuller version, a one-line responsibility. Every arrow says what flows and how. The people and external systems from the context diagram are left out here to save space; a full container diagram keeps them. A legend explains any shapes or colours.
 
 ## Keeping documentation alive
 
@@ -3146,7 +3245,7 @@ Documentation rots when it lives far from the code and nobody owns it. Practical
           exercise: {
             type: "reflect",
             title: "Write an ADR you wish existed",
-            prompt: "Choose a decision from a system you know, or the cache-aside choice for the electronics shop from the caching lesson. Write a complete ADR: title, status, context with concrete facts, at least two rejected options, the decision, and at least two negative consequences. Add a \"revisit if\" line.",
+            prompt: "Choose a decision from a system you know, or the cache-aside choice for the electronics shop from the caching lesson. Write a complete ADR: title, status, context with concrete facts, at least two rejected options, the decision, and at least two negative consequences. Add a \"revisit if\" line. Then draw a container diagram in text for the part of the system the decision affects.",
             guidance: `A strong ADR:
 
 - has a specific title that states the decision, not the topic ("Cache product descriptions for 10 minutes; never cache prices"), not "Caching";
@@ -3154,7 +3253,8 @@ Documentation rots when it lives far from the code and nobody owns it. Practical
 - lists rejected options fairly, so a reader can see they were real candidates;
 - states negative consequences honestly, such as staleness windows or extra operational work;
 - includes a falsifiable "revisit if" condition tied to a metric or assumption;
-- fits on one screen.`,
+- fits on one screen;
+- comes with a diagram that shows the affected containers, with a technology in every box and a label on every arrow.`,
           },
           check: [
             {
@@ -3249,6 +3349,8 @@ for (const p of problems) console.log("  " + p);
 // fitness: FAIL
 //   orders: 95 ms > 80 ms
 \`\`\`
+
+Passing every hop does not prove that the whole path is fast enough, because percentiles do not add up. The same load test must also check the end-to-end p99 against the 800 ms target.
 
 Note that a missing measurement is a failure too. A check that silently passes when data is absent gives false confidence.
 
@@ -3380,18 +3482,19 @@ Assume 20,000 people arrive in the first minute of a big on-sale, each making ab
 
 ## 3. Key decisions
 
-**Seat state in the relational database with conditional updates.** A hold succeeds only if the seat is free or its hold has expired, in one atomic statement:
+**Seat state in the relational database with conditional updates.** A hold succeeds only if the seat is unsold and is free, has an expired hold or is already held by the same buyer, in one atomic statement:
 
 \`\`\`sql
 UPDATE seats
-SET held_by = :buyer, hold_expires = :now + interval '10 minutes'
+SET held_by = :buyer, hold_expires = now() + interval '10 minutes'
 WHERE event_id = :event AND seat = :seat
   AND sold = false
-  AND (held_by IS NULL OR hold_expires < :now);
--- 1 row updated: hold granted. 0 rows: someone else has it.
+  AND (held_by IS NULL OR held_by = :buyer OR hold_expires < now());
+-- 1 row updated: hold granted or renewed.
+-- 0 rows: sold, or held by someone else.
 \`\`\`
 
-The database's row-level atomicity enforces the correctness scenario. A cache or eventually consistent store would not. Here is similar logic as a small model with an injected clock (the model also lets a buyer renew their own hold, which the SQL above refuses), the kind of prototype that belongs in a design package:
+The database's row-level atomicity enforces the correctness scenario, and using the database's clock means all application servers agree on when a hold ends. A cache or eventually consistent store would not. A buyer who repeats a request renews their own hold, so a retry after a lost reply is safe. In production, also cap the total time one buyer can hold a seat, or repeated requests could keep it off sale for ever. Here is the same logic as a small model with an injected clock, the kind of prototype that belongs in a design package:
 
 \`\`\`javascript
 function makeSeats(clock, holdMs) {
@@ -3426,6 +3529,33 @@ console.log("ben confirms B7: " + seats.confirm("B7", "ben"));
 // ben confirms B7: true
 \`\`\`
 
+The decision is recorded as a short ADR:
+
+\`\`\`text
+ADR-0003: Hold seats with a conditional update in PostgreSQL
+
+Status: Accepted
+
+Context
+- Two buyers must never both hold or buy one seat.
+- A big on-sale sends about 3,300 requests/s for a few
+  minutes, many of them for the same few seats.
+
+Options considered
+1. Hold seats in a shared cache with a TTL.
+2. Lock the seat row until payment finishes.
+3. One conditional UPDATE per hold.
+
+Decision
+Option 3. The database decides who owns each seat.
+
+Consequences
++ Exactly one buyer wins, with no extra store to run.
+- Popular rows are contended, so we need a waiting room.
+- If the database is down, nobody can hold or buy a seat.
+Revisit if: hold p95 exceeds 500 ms at on-sale peak.
+\`\`\`
+
 **A waiting room for big on-sales.** A token-bucket admission gate lets buyers into the seat map at a rate the database comfortably handles, showing everyone else their place in line. Back-pressure is honest; timeouts are not.
 
 **Cached event pages, uncached seat state.** Event descriptions are cached for minutes. Seat availability is read from the database, or from a cache with a TTL of a second or two, with the conditional update as the final arbiter.
@@ -3434,14 +3564,54 @@ console.log("ben confirms B7: " + seats.confirm("B7", "ben"));
 
 **Offline door scanning.** Scanners download signed ticket lists before doors open and sync scans later.
 
-## 4. Failure modes
+**Trust boundaries and releases.** Buyers sign in, and the API lets them pay only for their own holds. Each scanner's credentials cover one venue. Only the API holds payment credentials. New versions go out as a 5% canary, never during a big on-sale, and roll back if hold errors rise or a seat is sold twice.
 
-| Failure | Detection | Mitigation |
-|---|---|---|
-| Payment provider slow | Payment span p99, breaker state | Circuit breaker; extend holds while payment is pending |
-| On-sale overload | Admission queue length, hold p95 | Waiting room rate; shed seat-map refreshes |
-| Relay stops | Outbox backlog age | Alert on age; emails resend idempotently |
-| Venue Wi-Fi fails | Scanner sync lag | Offline signed lists |
+Together, the decisions give this container diagram. Each API instance keeps event pages in its own memory, so that cache is part of the API and not a separate container:
+
+\`\`\`text
+  +----------+ asks to enter, HTTPS   +--------------+
+  | Web app  |----------------------->| Waiting room |
+  | React    |<-----------------------| Node.js      |
+  +----------+ admission token        +--------------+
+       |
+       | browses, holds, pays: HTTPS with token
+       v
+  +----------+ reads and writes, SQL  +--------------+
+  | API      |----------------------->| Stagedoor DB |
+  | Node.js  |                        | PostgreSQL   |
+  +----------+                        +--------------+
+    ^      |                                 ^
+    |      | charges, HTTPS                  | polls outbox, SQL
+    |      v                                 |
+    |  [Payment provider]             +--------------+
+    |                                 | Relay        |
+    | gets ticket lists,              | Node.js      |
+    | syncs scans, HTTPS              +--------------+
+    |                                        |
+  +-------------+                            | publishes
+  | Scanner app |                            | TicketsSold, AMQP
+  | Kotlin      |                            v
+  +-------------+                     +--------------+
+                                      | Events       |
+  +--------------+ delivers           | RabbitMQ     |
+  | Email worker |<-------------------|              |
+  | Node.js      | TicketsSold, AMQP  +--------------+
+  +--------------+
+         | sends tickets, HTTPS
+         v
+  [Email provider]
+\`\`\`
+
+## 4. SLO and failure modes
+
+The performance scenario becomes an SLO: over 30 days, 95% of valid hold requests made during on-sales complete within 500 ms. A quick "seat taken" answer counts as good. With 400,000 such requests, the error budget is 5%, or 20,000 slow or failed requests.
+
+| Failure | Impact | Detection | Mitigation |
+|---|---|---|---|
+| Payment provider slow | Buyers wait and may lose their hold | Payment span p99, breaker state | Circuit breaker; extend holds while payment is pending |
+| On-sale overload | Holds are slow or fail for everyone | Admission queue length, hold p95 | Waiting room rate; shed seat-map refreshes |
+| Relay stops | Ticket emails arrive late | Outbox backlog age | Alert on age; emails resend idempotently |
+| Venue Wi-Fi fails | Scans cannot reach the API | Scanner sync lag | Offline signed lists |
 
 ## 5. The design review
 
@@ -3451,7 +3621,7 @@ A design review exists to find problems while they are cheap. Run it deliberatel
 2. **Send them the document two days ahead**, with the scenarios, estimate, diagrams and ADRs. State the specific questions you want answered.
 3. **Lead with the riskiest decisions**, not a tour of every box.
 4. **Reviewers ask about assumptions and failure**, not style: "What happens if the hold expires during payment?" "Where does the 20,000 figure come from?"
-5. **Record outcomes**: changes agreed, open questions with owners, and dissent. Turn significant changes into new or revised ADRs.
+5. **Record outcomes**: changes agreed, open questions with owners, and dissent. Record significant changes as new ADRs, or revise an ADR that is still Proposed.
 
 In Stagedoor's review, an operations engineer asked what happens when a hold expires while the payment provider is still processing. The answer was that the buyer could be charged after the seat had gone to someone else. The team added a "payment pending" state that extends the hold and recorded it as a new ADR. That one question justified the meeting.
 
@@ -3468,13 +3638,14 @@ In Stagedoor's review, an operations engineer asked what happens when a hold exp
           exercise: {
             type: "reflect",
             title: "Review the Stagedoor design",
-            prompt: "Act as a reviewer of the Stagedoor design. Write at least five questions you would raise, covering at least three different concerns (for example correctness, capacity, security, operations and cost). For the two questions you consider most important, propose a change to the design and say which ADR it would create or supersede.",
+            prompt: "Act as a reviewer of the Stagedoor design. Write at least five questions you would raise, covering at least three different concerns (for example correctness, capacity, security, operations and cost). For the two questions you consider most important, propose a change to the design and say which ADR it would create or supersede. Then choose two trust boundaries in the container diagram and state, for each, how callers are authenticated and authorised, which data is sensitive and which credentials are used.",
             guidance: `A strong review:
 
 - asks about assumptions and failure rather than naming or style, such as "How was the 20,000-arrivals figure derived?" or "What happens if the outbox relay is down during an on-sale?";
 - covers several concerns: correctness of seat ownership, capacity at peak, security of the offline ticket lists, operations and cost;
 - prioritises: the most important questions threaten the top scenario (never selling a seat twice) or the business;
 - proposes concrete changes, such as a "payment pending" state or per-event admission rates, and names the decision record that would capture them;
+- names two real boundaries, such as buyer to API and scanner to API, and gives the authentication, authorisation, sensitive data and credentials for each;
 - is written in a constructive tone that the author could act on.`,
           },
           check: [
@@ -3518,7 +3689,7 @@ In Stagedoor's review, an operations engineer asked what happens when a hold exp
           ],
           takeaways: [
             "Let the top quality scenario drive the hardest decision; for ticketing, that is never selling a seat twice.",
-            "A design package combines scenarios, estimates, diagrams, ADRs, failure modes and a tested prototype.",
+            "A design package combines scenarios, estimates, diagrams, ADRs, SLOs, trust boundaries, failure modes and a tested prototype.",
             "Design reviews find problems while they are cheap, if the document is read early and outcomes are recorded.",
           ],
         },
@@ -3597,7 +3768,7 @@ In Stagedoor's review, an operations engineer asked what happens when a hold exp
               "Circulate the design with specific questions two days ahead",
               "Discuss the riskiest decisions first",
               "Record agreed changes, open questions with owners and dissent",
-              "Update or add ADRs to reflect the outcome",
+              "Add or supersede ADRs to reflect the outcome",
             ],
             explain: "The right reviewers and early preparation come first; the meeting focuses on risk; outcomes are recorded and turned into decision records.",
           },
@@ -3628,9 +3799,10 @@ Work through the course modules in order: the milestones line up with them. Keep
       "A C4 system context diagram and a container diagram in text, consistent with each other and with the estimate",
       "At least four ADRs using a status/context/decision/consequences format, each naming the options rejected",
       "A failure-mode analysis listing at least six failure modes with detection, impact and mitigation for each",
-      "A runnable prototype of one reliability mechanism (for example an idempotent payment handler, a token-bucket rate limiter or a circuit breaker) with an injected clock and at least five passing automated tests",
+      "A runnable prototype of one reliability mechanism (for example an idempotent payment handler whose keys expire after 24 hours, a token-bucket rate limiter or a circuit breaker) with an injected clock and at least five passing automated tests",
       "SLIs and SLOs for the two most important user journeys, with the error budget computed for a 30-day window",
-      "Notes from a design review with at least one peer, listing the questions raised and the changes you made in response",
+      "Notes from a design review with at least one peer, listing the questions raised and the changes you made in response. If you have no peer, leave the package for two days, then review it yourself as an operations engineer and again as a security engineer, and record the questions from each",
+      "A trust-boundary view of the container diagram that states, for each boundary, how callers are authenticated and authorised, which data is sensitive and which credentials each service holds, plus the release and rollback strategy",
     ],
     milestones: [
       {
@@ -3666,20 +3838,21 @@ Work through the course modules in order: the milestones line up with them. Keep
       {
         id: "operations-and-failure",
         title: "Operations and failure modes",
-        description: "Define SLIs, SLOs and the failure-mode analysis.",
+        description: "Define SLIs, SLOs, the failure-mode analysis, the trust boundaries and the release strategy.",
         checks: [
           "Each SLO has a window and an error budget expressed in minutes or failed requests",
           "Every failure mode has a detection signal that maps to an SLI, metric or log",
           "At least one failure mode is a correlated failure, such as a shared dependency or bad deploy",
+          "Every trust boundary states how callers are authenticated and authorised, and the release strategy names the signal that triggers a rollback",
         ],
       },
       {
         id: "review-and-revise",
         title: "Design review and revision",
-        description: "Run a design review with a peer and update the package.",
+        description: "Run a design review with a peer, or the two-role self-review from the requirements, and update the package.",
         checks: [
           "Review notes list at least five questions or concerns raised",
-          "At least one ADR was added or changed as a result of the review",
+          "At least one ADR was added, superseded, or revised while still Proposed, as a result of the review",
           "The README links every artefact and explains how to run the prototype",
         ],
       },
@@ -3737,11 +3910,11 @@ Work through the course modules in order: the milestones line up with them. Keep
         },
       },
       {
-        criterion: "Operability",
+        criterion: "Operability and security",
         levels: {
-          excellent: "SLOs, budgets and the failure-mode analysis are consistent and actionable, including correlated failures.",
-          proficient: "SLOs and failure modes exist but some mitigations or detections are generic.",
-          developing: "No error budget, or failure modes lack detection and mitigation.",
+          excellent: "SLOs, budgets and the failure-mode analysis are consistent and actionable, including correlated failures; every trust boundary has authentication, authorisation and least-privilege credentials, and releases have a clear rollback signal.",
+          proficient: "SLOs, failure modes, trust boundaries and a release strategy exist, but some mitigations, detections or access rules are generic.",
+          developing: "No error budget, failure modes lack detection and mitigation, or trust boundaries or the release strategy are missing.",
         },
       },
       {
@@ -3749,7 +3922,7 @@ Work through the course modules in order: the milestones line up with them. Keep
         levels: {
           excellent: "Diagrams follow C4 levels, the package reads well to an outsider, and review feedback visibly changed the design.",
           proficient: "Diagrams and documents are clear; review notes exist with limited changes.",
-          developing: "Diagrams mix levels or are missing, and no review took place.",
+          developing: "Diagrams mix levels or are missing, or there are no notes from a peer review or self-review.",
         },
       },
     ],
@@ -3769,14 +3942,14 @@ Work through the course modules in order: the milestones line up with them. Keep
         prompt: "What is the most realistic way forward?",
         options: [
           "Keep the design; retries will lift the provider to 99.95%",
-          "Accept orders while the provider is down and charge them asynchronously, or lower the SLO",
+          "Take the provider off the request path, or lower the SLO",
           "Add a second database replica to raise checkout availability",
           "Measure availability only during business hours",
         ],
         answer: 1,
         feedback: [
           "Retries help with brief blips, but cannot hide hours of provider outage per month.",
-          "Correct. A serial dependency caps availability, so either take it off the critical path or change the target.",
+          "Correct. A serial dependency caps availability, so either take it off the request path, for example by accepting orders and charging later, or change the target.",
           "The database is not the limiting dependency here; the provider is.",
           "Changing the measurement window hides the problem without helping users.",
         ],
@@ -3812,7 +3985,7 @@ Work through the course modules in order: the milestones line up with them. Keep
         options: [
           "Store processed message IDs in the same transaction as the effect",
           "Write results with an upsert keyed by the event ID",
-          "Use operations that set values instead of incrementing them",
+          "Set values with a version check that ignores older events",
           "Acknowledge each message before starting to process it",
           "Trust the broker's delivery setting to prevent all duplicates",
         ],
@@ -3820,11 +3993,11 @@ Work through the course modules in order: the milestones line up with them. Keep
         feedback: [
           "Correct. An atomic record of processed IDs makes redelivery harmless.",
           "Correct. Writing again with the same key leaves the same final state.",
-          "Correct. Setting a value is naturally idempotent.",
+          "Correct. Setting a value is idempotent, and the version check stops a late duplicate from overwriting newer data.",
           "Acknowledging early turns a crash into a lost message rather than a duplicate.",
           "Duplicates can still reach the consumer, for example after a missed acknowledgement.",
         ],
-        explain: "Idempotent processing, through atomic dedupe records, keyed upserts or naturally idempotent operations, is what makes at-least-once delivery safe.",
+        explain: "Idempotent processing, through atomic dedupe records, keyed upserts or versioned writes that ignore older events, is what makes at-least-once delivery safe.",
       },
       {
         type: "scenario",
@@ -3832,7 +4005,7 @@ Work through the course modules in order: the milestones line up with them. Keep
         prompt: "Which pairing of operation and consistency need is right?",
         options: [
           "Likes need strong consistency; seat purchases can be eventual",
-          "Seats need strong consistency; likes can be eventual; profiles need read-your-writes",
+          "Seats: strong; likes: eventual; profiles: read-your-writes",
           "All three need strong consistency for correctness",
           "None needs more than eventual consistency",
         ],
@@ -3903,7 +4076,7 @@ Work through the course modules in order: the milestones line up with them. Keep
         scenario: "An on-call engineer is paged at 03:00 several times a week for \"CPU above 85%\" on search servers. Search users report no problems on those nights.",
         prompt: "What change would improve the alerting most?",
         options: [
-          "Raise the CPU threshold to 95%",
+          "Raise the CPU alert threshold on search servers from 85% to 95%",
           "Page on SLO burn rate for search, and ticket on resource trends",
           "Add more CPU until the alert stops firing",
           "Silence alerts between midnight and 06:00",

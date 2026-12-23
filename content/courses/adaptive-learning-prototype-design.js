@@ -817,7 +817,7 @@ They tag each authored item with the KCs it needs. Before building anything adap
 
 ## Checking coverage in code
 
-Domain models drift. Authors add items, rename skills and leave typos. A simple check catches two common problems: skills with too few items, and items tagged with skills that are not in the skill list.
+Domain models drift. Authors add items, rename skills and leave typos. The data below contains two common problems: a skill with too few items, and an item tagged with a skill that is not in the skill list. You will write the check for both in the exercise.
 
 \`\`\`javascript
 const skills = ["frac-add-like", "frac-equivalent", "frac-meaning"];
@@ -1159,7 +1159,7 @@ Curriculum maps and standards documents often contain implied prerequisites, suc
 | add-05 | 0 | 1 |
 | eq-02 | 1 | 0 |
 
-Item \`add-04\` ("Calculate 1/4 + 1/6") requires both skills: you must find equivalent fractions with a common denominator, then add. Item \`add-05\` ("Calculate 3/10 + 1/5. The rewrite 1/5 = 2/10 is shown, so you only add 3/10 + 2/10") was written to isolate the adding step: because the equivalent fraction is given, it does not require \`frac-equivalent\`.
+Item \`add-04\` ("Calculate 1/4 + 1/6") requires both skills: you must find equivalent fractions with a common denominator, then add. Item \`add-05\` ("To add 1/6 + 3/8, which common denominator would you use? Give the smallest.") was written to isolate the step that is specific to unlike-denominator addition, choosing a common denominator. It asks for no equivalent fractions and no sum, so it does not require \`frac-equivalent\`.
 
 In code, the Q-matrix is easy to build from item tags, and it is worth building explicitly, because it is what the learner model reads:
 
@@ -1820,17 +1820,17 @@ function falseMasteryRate(g, n, maxAttempts, learners, seed) {
             type: "multi",
             prompt: "Which of these do N-in-a-row and rolling-accuracy rules ignore? Select all that apply.",
             options: [
-              "Slips by learners who know the skill",
+              "Whether a wrong answer was a slip",
               "Whether the latest answer was correct",
-              "The order of recent answers",
+              "The number of recent correct answers",
               "Item difficulty",
               "Uncertainty in the decision",
             ],
             answers: [0, 3, 4],
             feedback: [
-              "Correct: a slip resets a streak and lowers accuracy like real ignorance.",
+              "Correct: a slip resets a streak and lowers accuracy just as real ignorance does, so the rules cannot tell them apart.",
               "Both rules react to the latest answer: it extends or resets a streak and enters the accuracy window.",
-              "Both rules do use recency: the streak looks at the latest run and the window at the latest W answers.",
+              "Both rules count them: the streak counts the current run and the window counts the share of the latest W answers.",
               "Correct: easy and hard items count the same.",
               "Correct: both give a yes or no with no measure of confidence.",
             ],
@@ -2493,8 +2493,8 @@ function fitGuessSlip(sequences, pL0, pT) {
             language: "javascript",
             prompt: "Complete the posterior after an incorrect answer.",
             code: "const post = (pL * pS) / (pL * pS + (1 - pL) * ____);",
-            accept: ["(1 - pG)", "(1-pG)", "1 - pG", "1-pG"],
-            explain: "An incorrect answer from an unlearned learner happens when they do not guess correctly, with probability 1 − G.",
+            accept: ["(1 - pG)", "(1-pG)"],
+            explain: "An incorrect answer from an unlearned learner happens when they do not guess correctly, with probability 1 − G. The brackets are required because * binds more tightly than -.",
           },
           {
             type: "debug",
@@ -3500,7 +3500,7 @@ The lapse restarts the intervals, but the card keeps its lowered EF, so future i
 
 ## What the ease factor buys you
 
-Unlike Leitner boxes, SM-2 learns something about each item: easy items drift towards larger EF and longer gaps, difficult ones towards the 1.3 floor. The cost is that it depends on **self-graded** quality, which learners use inconsistently, and that its constants were chosen for one person's flashcard practice in 1990. Newer schedulers fit memory models to review data instead.
+Unlike Leitner boxes, SM-2 learns something about each item: easy items drift towards larger EF and longer gaps, difficult ones towards the 1.3 floor. The cost is that it depends on **self-graded** quality, which learners use inconsistently, and that its constants were chosen for one person's flashcard practice in the late 1980s. Newer schedulers fit memory models to review data instead.
 
 :::warning Common mistake
 Forgetting the 1.3 floor. Without it, a card graded 3 repeatedly drives EF down until intervals stop growing, or even shrink, so the card is reviewed almost every day forever.
@@ -3789,9 +3789,16 @@ Teachers trust policies they can predict. A short list of ordered rules, each pr
             explain: "For n > 2 the interval is the previous interval times EF: 6 × 2.5 = 15.",
           },
           {
-            type: "order",
-            prompt: "A Leitner card starts in box 1 on day 0 and is answered correct, correct, correct on its due days. Put the due days it is given in order (schedule 1, 2, 4, 8, 16).",
-            items: ["Day 2 (now in box 2)", "Day 6 (now in box 3)", "Day 14 (now in box 4)"],
+            type: "single",
+            prompt: "A Leitner card starts in box 1 on day 0 and is answered correct, correct, correct on its due days (schedule 1, 2, 4, 8, 16). When is it next due?",
+            options: ["Day 8", "Day 12", "Day 14", "Day 16"],
+            answer: 2,
+            feedback: [
+              "8 is the length of the latest gap, not the due day. That gap starts on day 6.",
+              "This adds 4 and 8 but leaves out the first gap of 2 days.",
+              "Correct: day 0 + 2 = 2, then day 2 + 4 = 6, then day 6 + 8 = 14.",
+              "16 is the gap for box 5, which the card has not reached, and it is not counted from day 0.",
+            ],
             explain: "Day 0 + 2 = 2 (box 2); day 2 + 4 = 6 (box 3); day 6 + 8 = 14 (box 4).",
           },
           {
@@ -4307,14 +4314,14 @@ function eloStep(learner, item, correct, alpha, beta) {
               scenario: "A team proposes initialising each new learner's ability from the average ability of previous learners in the same postcode, to \"start them at the right level\".",
               prompt: "What is the strongest objection?",
               options: [
-                "It gives individuals a group average, so identical answers get different practice, and it uses personal data the decision does not need",
-                "Averages cannot be computed for small postcodes",
-                "Postcodes change too often",
-                "It would make the Elo step size too large",
+                "It gives individuals a group average and uses unneeded personal data",
+                "Averages cannot be computed reliably for postcodes with few learners",
+                "Learners move house, so the postcode on record may be out of date",
+                "It would make the Elo step size too large for the first few answers",
               ],
               answer: 0,
               feedback: [
-                "Correct: it is unfair to individuals, risks self-fulfilling low expectations and breaks data minimisation.",
+                "Correct: two learners with identical answers would get different practice. It also risks self-fulfilling low expectations and breaks data minimisation.",
                 "Small groups are a technical detail; the approach is wrong even with large groups.",
                 "Data freshness is a minor issue compared with fairness.",
                 "Step size and prior are separate choices.",
@@ -4383,10 +4390,10 @@ function eloStep(learner, item, correct, alpha, beta) {
             scenario: "A product team wants to randomise two mastery thresholds across schools for a full term and publish the results. They say parental consent is unnecessary because the terms of service mention \"improving our services\".",
             prompt: "What is the best response?",
             options: [
-              "Proceed, but only tell teachers afterwards",
-              "Proceed, because the terms of service cover it",
-              "Treat it as research: seek ethics review, school agreement and appropriate consent, and set stopping rules",
-              "Cancel all experimentation permanently",
+              "Proceed, but tell teachers and parents only once the term is over, so the results are not affected",
+              "Proceed, because parents accepted the terms of service and both thresholds seem reasonable",
+              "Treat it as research: seek ethics review, school agreement and consent, and set stopping rules",
+              "Cancel it, and rule out any future experiment that gives learners different versions",
             ],
             answer: 2,
             feedback: [
@@ -4982,7 +4989,7 @@ function summarise(results) {
                 check: "(() => { const P = {pL0:0.3,pT:0.1,pG:0.2,pS:0.1}; const rng = mulberry32(77); const r = [runAdaptive(P,P,0.95,30,rng), runAdaptive(P,P,0.95,30,rng), runAdaptive(P,P,0.95,30,rng)]; return JSON.stringify(r.map(x => x.items)) === JSON.stringify([9,21,20]) && r.every(x => x.trulyKnown === true); })()",
               },
               {
-                name: "summary for 200 matched learners, seed 3",
+                name: "summary for 200 learners from the matching world, seed 3",
                 check: "(() => { const P = {pL0:0.3,pT:0.1,pG:0.2,pS:0.1}; const rng = mulberry32(3); const res = []; for (let i = 0; i < 200; i++) res.push(runAdaptive(P,P,0.95,30,rng)); const s = summarise(res); return Math.abs(s.meanItems - 9.865) < 1e-9 && Math.abs(s.trulyKnown - 0.91) < 1e-9; })()",
               },
               {
@@ -4991,7 +4998,7 @@ function summarise(results) {
               },
               {
                 name: "underestimated guessing lowers the share truly learned",
-                check: "(() => { const M = {pL0:0.3,pT:0.1,pG:0.2,pS:0.1}; const T = {pL0:0.3,pT:0.1,pG:0.35,pS:0.1}; const run = (tp) => { const rng = mulberry32(1); const r = []; for (let i = 0; i < 500; i++) r.push(runAdaptive(tp,M,0.95,30,rng)); return summarise(r); }; return run(T).trulyKnown < run(M).trulyKnown; })()",
+                check: "(() => { const M = {pL0:0.3,pT:0.1,pG:0.2,pS:0.1}; const T = {pL0:0.3,pT:0.1,pG:0.35,pS:0.1}; const run = (tp) => { const r = []; for (let i = 0; i < 500; i++) r.push(runAdaptive(tp,M,0.95,30,mulberry32(1 * 100003 + i))); return summarise(r); }; return run(T).trulyKnown < run(M).trulyKnown; })()",
               },
             ],
             hints: [
@@ -5418,7 +5425,9 @@ No name, no email, no free-text answers, no device fingerprint. The mapping from
 Collecting extra signals "in case they improve the model later", such as fine-grained mouse movements or time spent per keystroke. Beyond the privacy cost, these signals are easily confounded by device, disability and environment, and they shift the system towards surveillance. Start with the minimum, and add a data item only when you can state the decision it improves and you have checked that adding it is justified.
 :::
 
-The full treatment of lawful bases, retention and analytics privacy is in [Privacy-Aware Learning Analytics](#/course/privacy-aware-learning-analytics).`,
+The full treatment of lawful bases, retention and analytics privacy is in [Privacy-Aware Learning Analytics](#/course/privacy-aware-learning-analytics).
+
+**Check the law that applies to you.** In the EU, [the AI Act](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) (Annex III point 3(b)) classes as high-risk AI systems intended to evaluate learning outcomes, including when those outcomes steer the learning process, in educational and vocational training institutions at all levels. Article 6(3) has narrow exceptions, but none covers a system that profiles people, which a learner model may well do. Whether a simple rule-based engine counts as an AI system at all is a legal question. The high-risk obligations for Annex III systems apply from 2 December 2027, a date set by the amending [Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj). In the UK, check services likely to be used by children against the ICO Age appropriate design code. Get compliance advice before a pilot.`,
           keyTerms: [
             {
               term: "Open learner model",
@@ -5729,7 +5738,8 @@ A teacher override is an event. The decision service checks for an active overri
   "skill": "frac-add-unlike",
   "reason": "teacher-override",
   "overrideBy": "teacher-007",
-  "policyVersion": "blend-v3"
+  "policyVersion": "blend-v3",
+  "paramsVersion": "bkt-2026-11-a"
 }
 \`\`\`
 
@@ -5770,10 +5780,10 @@ Logging decisions without versions. When parameters are refitted next month, a l
             type: "code",
             language: "javascript",
             title: "Idempotent ingestion and an auditable decision",
-            prompt: `A store looks like \`{ seenEventIds: [], mastery: {}, overrides: {}, log: [], policyVersion }\`. Implement:
+            prompt: `A store looks like \`{ seenEventIds: [], mastery: {}, estimateVersions: {}, overrides: {}, log: [], policyVersion, paramsVersion }\`. Implement:
 
-1. \`ingestEvent(store, event, update)\`: if \`event.eventId\` is already in \`store.seenEventIds\`, return \`false\` and change nothing. Otherwise record the id, set \`store.mastery[event.learnerId][event.skill]\` to \`update(current, event.correct)\` (current defaults to \`0.3\`, creating the learner's object if needed) and return \`true\`.
-2. \`decide(store, learnerId, policy)\`: if \`store.overrides[learnerId]\` exists, the decision is \`{ skill: override.skill, reason: "teacher-override", by: override.teacherId }\`. Otherwise it is \`{ skill: policy(store.mastery[learnerId] || {}), reason: "policy" }\`. Append \`{ seq, learnerId, skill, reason, policyVersion }\` to \`store.log\`, where \`seq\` is the new length of the log, and return the decision.`,
+1. \`ingestEvent(store, event, update)\`: if \`event.eventId\` is already in \`store.seenEventIds\`, return \`false\` and change nothing. Otherwise record the id, set \`store.mastery[event.learnerId][event.skill]\` to \`update(current, event.correct)\` (current defaults to \`0.3\`, creating the learner's object if needed), record \`store.paramsVersion\` in \`store.estimateVersions[event.learnerId + "/" + event.skill]\` and return \`true\`.
+2. \`decide(store, learnerId, policy)\`: if \`store.overrides[learnerId]\` exists, the decision is \`{ skill: override.skill, reason: "teacher-override", by: override.teacherId }\`. Otherwise it is \`{ skill: policy(store.mastery[learnerId] || {}), reason: "policy" }\`. Append \`{ seq, learnerId, skill, reason, by, inputs, policyVersion, paramsVersion }\` to \`store.log\` and return the decision. \`seq\` is the new length of the log, \`by\` is the teacher id for an override (otherwise \`undefined\`), and \`inputs\` is a copy of the learner's mastery object, so later updates cannot change the entry.`,
             starter: `function ingestEvent(store, event, update) {
   const m = store.mastery[event.learnerId] || {};
   m[event.skill] = update(m[event.skill] ?? 0.3, event.correct);
@@ -5791,6 +5801,7 @@ function decide(store, learnerId, policy) {
   const current = m[event.skill] ?? 0.3;
   m[event.skill] = update(current, event.correct);
   store.mastery[event.learnerId] = m;
+  store.estimateVersions[event.learnerId + "/" + event.skill] = store.paramsVersion;
   return true;
 }
 
@@ -5804,22 +5815,25 @@ function decide(store, learnerId, policy) {
     learnerId,
     skill: decision.skill,
     reason: decision.reason,
+    by: decision.by,
+    inputs: { ...(store.mastery[learnerId] || {}) },
     policyVersion: store.policyVersion,
+    paramsVersion: store.paramsVersion,
   });
   return decision;
 }`,
             tests: [
               {
                 name: "duplicate events are ignored",
-                check: "(() => { const s = {seenEventIds:[],mastery:{},overrides:{},log:[],policyVersion:'v1'}; const up = (p, c) => c ? p + 0.1 : p - 0.1; const e = {eventId:'e1',learnerId:'l1',skill:'k',correct:true}; const a = ingestEvent(s, e, up); const b = ingestEvent(s, e, up); return a === true && b === false && Math.abs(s.mastery.l1.k - 0.4) < 1e-9; })()",
+                check: "(() => { const s = {seenEventIds:[],mastery:{},estimateVersions:{},overrides:{},log:[],policyVersion:'v1',paramsVersion:'p1'}; const up = (p, c) => c ? p + 0.1 : p - 0.1; const e = {eventId:'e1',learnerId:'l1',skill:'k',correct:true}; const a = ingestEvent(s, e, up); const b = ingestEvent(s, e, up); return a === true && b === false && Math.abs(s.mastery.l1.k - 0.4) < 1e-9 && s.estimateVersions['l1/k'] === 'p1'; })()",
               },
               {
-                name: "policy decision is logged with version and sequence",
-                check: "(() => { const s = {seenEventIds:[],mastery:{l1:{k:0.5}},overrides:{},log:[],policyVersion:'blend-v3'}; const d = decide(s, 'l1', () => 'frac-add-like'); return d.reason === 'policy' && d.skill === 'frac-add-like' && s.log.length === 1 && s.log[0].seq === 1 && s.log[0].policyVersion === 'blend-v3'; })()",
+                name: "policy decision is logged with inputs, versions and sequence",
+                check: "(() => { const s = {seenEventIds:[],mastery:{l1:{k:0.5}},estimateVersions:{},overrides:{},log:[],policyVersion:'blend-v3',paramsVersion:'bkt-2026-11-a'}; const d = decide(s, 'l1', () => 'frac-add-like'); s.mastery.l1.k = 0.9; return d.reason === 'policy' && d.skill === 'frac-add-like' && s.log.length === 1 && s.log[0].seq === 1 && s.log[0].policyVersion === 'blend-v3' && s.log[0].paramsVersion === 'bkt-2026-11-a' && s.log[0].inputs.k === 0.5; })()",
               },
               {
                 name: "teacher override takes precedence and is logged",
-                check: "(() => { const s = {seenEventIds:[],mastery:{},overrides:{l2:{skill:'frac-add-unlike',teacherId:'teacher-007'}},log:[{seq:1,learnerId:'l1',skill:'x',reason:'policy',policyVersion:'v'}],policyVersion:'v'}; const d = decide(s, 'l2', () => 'other'); return d.skill === 'frac-add-unlike' && d.reason === 'teacher-override' && d.by === 'teacher-007' && s.log.length === 2 && s.log[1].seq === 2 && s.log[0].skill === 'x'; })()",
+                check: "(() => { const s = {seenEventIds:[],mastery:{},overrides:{l2:{skill:'frac-add-unlike',teacherId:'teacher-007'}},log:[{seq:1,learnerId:'l1',skill:'x',reason:'policy',policyVersion:'v'}],policyVersion:'v',paramsVersion:'p',estimateVersions:{}}; const d = decide(s, 'l2', () => 'other'); return d.skill === 'frac-add-unlike' && d.reason === 'teacher-override' && d.by === 'teacher-007' && s.log.length === 2 && s.log[1].seq === 2 && s.log[1].by === 'teacher-007' && s.log[1].paramsVersion === 'p' && s.log[0].skill === 'x'; })()",
               },
             ],
             hints: [
@@ -6073,12 +6087,12 @@ You will deliver:
 6. A **responsible-AI and fairness review**: subgroup calibration audit on synthetic groups, feedback-loop analysis, data inventory with minimisation decisions, experiment and override policy, and (if you use an LLM for hints) your guardrails.
 7. A **design document** (about 1,500 to 2,500 words) explaining your choices, results, limits and what a pilot would need to test.`,
     requirements: [
-      "The domain model has 5 to 8 KCs, an acyclic prerequisite graph and a Q-matrix for at least 30 items; a validation script reports cycles, empty Q-matrix rows, undefined skill tags and KCs with fewer than 3 items, and the final model passes it",
+      "The domain model has 5 to 8 KCs, an acyclic prerequisite graph and a Q-matrix for at least 30 items; a validation script reports cycles, empty Q-matrix rows, undefined skill tags and KCs with fewer than 3 items or with no single-skill item, and the final model passes it with every KC having at least one single-skill item.",
       "The learner model (BKT or Elo) has unit tests that check at least six hand-calculated values with a stated tolerance, plus at least two property tests",
       "A plausibility gate rejects BKT parameters with guess or slip above 0.5 or guess plus slip of at least 1 (or, for Elo, documents and tests its step-size rule), and is run on every parameter set used",
       "The next-item policy respects prerequisites, uses mastery estimates, is deterministic for a given state, and returns a reason string and policy version with every decision",
       "The simulation uses a seeded PRNG, compares the adaptive policy with a fixed sequence on the same synthetic populations (one generator per learner, so both policies see identical starting states), reports mean items and share truly learned across at least 5 seeds, and includes at least two misspecified worlds",
-      "Every decision is appended to a decision log with learner id, skill or item, reason, and policy and parameter versions; teacher overrides take precedence and are logged",
+      "Every decision is appended to a decision log with learner id, skill or item, the inputs used, reason, and policy and parameter versions; teacher overrides take precedence and are logged",
       "The responsible-AI review includes a per-group calibration audit on synthetic groups with a minimum group size, a data inventory marking each item as needed or not collected, and a statement of what the simulation cannot show",
     ],
     milestones: [
@@ -6162,7 +6176,7 @@ You will deliver:
       {
         name: "Reproducible simulation",
         steps: "Run the policy comparison twice with the same seeds.",
-        expected: "Both runs produce identical tables; a different seed produces slightly different numbers within the reported range.",
+        expected: "Both runs produce identical tables; a different seed produces slightly different numbers, close to the reported range.",
       },
     ],
     rubric: [
@@ -6292,9 +6306,9 @@ You will deliver:
       },
       {
         type: "fill",
-        prompt: "A pure guesser on true/false items is often declared mastered by a 3-in-a-row rule because their probability of a correct answer is ____ (as a decimal).",
-        accept: ["0.5", ".5"],
-        explain: "With two options, a guesser is right half the time, so short runs of correct answers are common.",
+        prompt: "A pure guesser answers true/false items under a 3-in-a-row mastery rule. The probability that they are declared mastered after exactly three items is ____ (as a decimal).",
+        accept: ["0.125", ".125"],
+        explain: "Each guess is right with probability 0.5, so three in a row has probability 0.5 × 0.5 × 0.5 = 0.125. Over 20 items there are many chances for such a run, so the false mastery rate climbs to about 0.79.",
       },
       {
         type: "single",
@@ -6415,19 +6429,21 @@ You will deliver:
         options: [
           "An append-only decision log with policy and parameter versions",
           "Code-enforced checks that block LLM hints containing the answer",
-          "Keystroke logging to detect disengagement",
+          "Learners' birth dates, stored in case a later model needs them",
           "Per-group calibration auditing with a minimum group size",
           "Recorded, scoped teacher overrides that take precedence over the policy",
+          "Automatic promotion past a skill once its estimate is high, with teachers told afterwards",
         ],
         answers: [0, 1, 3, 4],
         feedback: [
           "Correct: auditability depends on versioned, append-only records.",
           "Correct: guardrails belong in code with fallbacks.",
-          "Invasive monitoring is not needed for skill estimation and should not be collected.",
+          "\"In case\" is not a purpose. Data minimisation means collecting only what the current model needs.",
           "Correct: fairness must be measured.",
           "Correct: human control is essential.",
+          "Telling teachers afterwards gives them no control. A high estimate can be wrong, so teachers must be able to hold or reverse the move.",
         ],
-        explain: "Human control, fairness auditing, guardrails and auditability belong in the design; invasive monitoring does not.",
+        explain: "Human control, fairness auditing, guardrails, data minimisation and auditability belong in the design. Speculative data collection and decisions that teachers can't change do not.",
       },
     ],
   },

@@ -1,0 +1,160 @@
+{
+ "course": "healthy-participation-metrics",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 25,
+  "educationalClarity": 20,
+  "practicalExercises": 15,
+  "assessmentQuality": 15,
+  "curriculumStructure": 10,
+  "capstoneQuality": 10,
+  "accessibilityPresentation": 5
+ },
+ "total": 100,
+ "rationale": {
+  "technicalAccuracy": "Arithmetic rechecked on full reread (rates, censoring, cohort table, truncated axes, suppression, the new mentoring item) is correct.",
+  "educationalClarity": "The logic-model lesson now separates an activity metric from the model's Activities column.",
+  "practicalExercises": "Coding extensions and no-code routes have checkable answers; nothing material found.",
+  "assessmentQuality": "The final assessment now uses a new self-selection case (13 of 20 against 10 of 20) with correct key and feedback.",
+  "curriculumStructure": "Nine modules run from purpose to action; nothing material found.",
+  "capstoneQuality": "The ethics check now covers analysis of existing records as well as new collection.",
+  "accessibilityPresentation": "Tables, templates and chart guidance are clear; nothing material found."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 86,
+   "findings": {
+    "critical": 0,
+    "major": 5,
+    "minor": 6
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 97
+  },
+  {
+   "round": "check of the corrections",
+   "total": 100
+  }
+ ],
+ "contentHash": "1e19c1257bf89071",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "logic-models",
+   "problem": "Contradicts outcomes-not-activity, whose table lists attendance as Activity and whose classify exercise marks 'Attendance at the weekly study session' wrong unless sorted as Activity ('Attendance is activity, even though it is a useful sign of reach'). The same lesson also says 'At the **output** stage you check delivery: did the sessions happen, and who came?'. A learner is told both.",
+   "status": "fixed",
+   "change": "Both logic-models sentences now call attendance activity"
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "The course description and every coding exercise promise the course can be completed without programming, but capstone part 6 requires the learner's own JavaScript functions. A no-code learner cannot meet the brief.",
+   "status": "fixed",
+   "change": "Spreadsheet/hand route added in brief part 6, analysis milestone and stretch goal"
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "acting-on-evidence:assessment:4",
+   "problem": "Estimating each option's cost and weighing evidence and member views about each option are independent; either order is sensible, yet only cost-first is accepted. I answered evidence-first blind and was marked wrong.",
+   "status": "fixed",
+   "change": "Merged into one order item; explain updated"
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "course",
+   "problem": "Many distractors across checks, assessments and final are self-evidently wrong (also 'Offer extra credit to every student who completes the form', 'Publish a leaderboard of the most active members and add streaks to the platform', 'Because small communities are not allowed to collect more than a few kinds of data'). Answering blind, before reading any lesson, I matched 113 of 114 keys, so the questions barely separate learners who took the course from those who did not.",
+   "status": "fixed",
+   "change": "Replaced about 24 weak distractors and feedback with partly-correct practitioner errors; blind match rate not re-measured"
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "final:12",
+   "problem": "Same five-rung task as the uncertainty-small-numbers exercise with only the numbers changed; final:2, final:5, final:6, final:10, final:11 and final:13 likewise restate earlier checks or exercises (final:5 is defining-indicators:check:0, final:6 is aggregation-thresholds:check:0). The final mostly tests recognition of seen items rather than transfer.",
+   "status": "fixed",
+   "change": "Rewrote final 2, 5, 6, 10, 11, 12, 13 as new two-idea scenarios (order items 12, 13 became scenarios)"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "defining-indicators",
+   "problem": "The indicator uses a four-week window, so anyone who joined up to four weeks before the export is censored, not only the last fortnight. The corrected figure (12 of 24) is right only if nobody joined two to four weeks before, which is never said, and a learner may take two weeks as the cut-off.",
+   "status": "fixed",
+   "change": "Changed fortnight to four weeks; 12 of 24 still holds"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "distributions-survivorship",
+   "problem": "False for the data 0, 0, 1, 1, 1, 2, 2, 3, 5, 40: exactly five of ten answered one or two, which is not most.",
+   "status": "fixed",
+   "change": "most -> half"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "burnout-and-overload",
+   "problem": "The lesson cites the WHO ICD-11 description but omits its stated limit: the WHO page it links says burn-out refers specifically to the occupational context and should not be applied to describe experiences in other areas of life.",
+   "status": "fixed",
+   "change": "Added the limit to the lesson"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "course",
+   "problem": "Not true for three of the six: the suppression no-code data (12, 3, 9, 6) differs from the starter (12, 3, 7, 9); the distribution route uses 2, 0, 1, 40, 3, 1 against a ten-value starter; the concentration route has 12 answers against a 10-item log.",
+   "status": "fixed",
+   "change": "same -> small synthetic data"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "analysing-participation:assessment:3",
+   "problem": "Code grading only strips whitespace and trailing semicolons (src/core/scoring.js normalizeCode), so the correct '(a - b)' is rejected, although final:9 accepts its parenthesised form.",
+   "status": "fixed",
+   "change": "Added (a - b) and (a-b)"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Requirement 7 also needs a cohort retention table and a concentration measure. A real community cannot produce multi-period cohorts from two weeks of new collection, and the brief never says existing attendance or forum records may be used.",
+   "status": "fixed",
+   "change": "Pilot milestone allows existing records with notice and pseudonymisation"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:12",
+   "problem": "The rewritten item reuses the study-pod scenario and the same 9 of 12 against 7 of 12 figures as uncertainty-small-numbers:check:0 and the lesson's people-to-flip and Arjun examples, so it still tests recall of a seen case, which was the fault being corrected.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "logic-models",
+   "problem": "This uses 'activity' in the metric sense from the first lesson, but the same logic-models lesson defines Activities as 'What do we do?' and Outputs as 'What do we deliver, and to whom?'. A learner building the capstone logic model cannot tell which column attendance goes in.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Existing records were collected before the plan was written, but the data-ethics milestone checks that the threshold, access tiers and deletion date are written down before any data is collected. A learner who takes the permitted route cannot pass that check as worded.",
+   "status": "fixed"
+  }
+ ],
+ "couldNotVerify": [
+  "External sources (WHO burn-out statement, Berkeley 1973 admissions, Samaritans guidance) were checked from memory, not opened.",
+  "JavaScript exercises were run in the previous round and not changed since; they were not rerun."
+ ]
+}

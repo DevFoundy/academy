@@ -40,7 +40,7 @@ In the capstone you **design and run a peer instruction sequence** of at least f
   objectives: [
     "Explain the mechanisms by which peer discussion can improve understanding and identify the conditions under which it fails",
     "Run a complete Peer Instruction cycle, including a silent individual vote, peer discussion, a revote and an explanation of why wrong answers are wrong",
-    "Interpret first and second vote distributions and justify a next step for each, treating any percentage bands as judgement rather than fixed rules",
+    "Interpret first and second vote distributions and justify a next step for each, treating percentage bands as a guide informed by research rather than as fixed rules",
     "Write at least four ConcepTests with distractors mapped to named misconceptions, and revise them using pilot evidence",
     "Select a structured peer format (think-pair-share, jigsaw, peer review or pair programming) that matches a learning goal, and plan its roles and timing",
     "Plan grouping and listening-in strategies that reduce status effects and make more learners' reasoning audible",
@@ -59,6 +59,26 @@ In the capstone you **design and run a peer instruction sequence** of at least f
       title: "Peer instruction (Wikipedia)",
       url: "https://en.wikipedia.org/wiki/Peer_instruction",
       note: "Overview of the method developed by Eric Mazur and its typical cycle",
+    },
+    {
+      title: "Peer Instruction: Ten years of experience and results (Crouch and Mazur, 2001)",
+      url: "https://doi.org/10.1119/1.1374249",
+      note: "Source of the 35% to 70% finding on when discussion helps most, from Harvard physics lectures",
+    },
+    {
+      title: "Why Peer Discussion Improves Student Performance on In-Class Concept Questions (Smith and colleagues, 2009)",
+      url: "https://doi.org/10.1126/science.1165919",
+      note: "A genetics course study: understanding improved even in groups where nobody first knew the answer",
+    },
+    {
+      title: "Does Displaying the Class Results Affect Student Discussion during Peer Instruction? (Perez and colleagues, 2010)",
+      url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2879379/",
+      note: "Free full text: seeing the class votes first made students more likely to switch to the most common answer",
+    },
+    {
+      title: "Do Jigsaw classrooms improve learning outcomes? Five experiments and an internal meta-analysis (Stanczak and colleagues, 2022)",
+      url: "https://hal.science/hal-03441734",
+      note: "Five experiments with sixth-grade pupils that found no average learning gain from jigsaws",
     },
     {
       title: "Concept inventory (Wikipedia)",
@@ -217,7 +237,7 @@ The last row is easy to underrate. In a room of 30, a whole-class question gives
 
 ## What peers cannot add
 
-Peers cannot supply knowledge that nobody in the conversation has. If both partners hold the same misconception, discussion can make them more confident in it. Peers also do not automatically follow the best argument: they may follow the most confident voice. Lesson 2 looks at these failures. For now, note that every mechanism in the table depends on two things: learners have **something to reason with**, and they have **a reason to listen** to each other.
+Peers cannot supply facts or conventions that nobody in the conversation has met. They can sometimes reason their way to an idea that none of them held at first. In a university genetics course, discussion improved understanding even in groups where nobody began with the right answer (Smith and colleagues, 2009). That is a research finding from one course, not a guarantee: two people who share a misconception can also make each other more certain of it. Peers also do not automatically follow the best argument: they may follow the most confident voice. Lesson 2 looks at these failures. For now, note that every mechanism in the table depends on two things: learners have **something to reason with**, and they have **a reason to listen** to each other.
 
 ## Worked example: percentages in an adult numeracy class
 
@@ -309,7 +329,7 @@ A team lead onboarding three new engineers can use the same moves. Instead of wa
                 "Peer discussion is used successfully with learners of all ages. Explaining and checking may get the right words repeated, but it skips the reasoning that discussion could have exposed.",
                 "More time with the same setup gives pairs longer to agree with each other. Without a conflict between answers, extra minutes rarely change minds.",
                 "The question is far from easy for most learners, because the misconception is widespread. A harder question would add load without fixing the setup problem.",
-                "This is the most likely cause. Without commitment, pairs agree with whoever speaks first, so there is no visible disagreement to resolve. With a silent vote first, you would see the split and could pair learners who disagree, which makes reasoning necessary.",
+                "This is the most likely cause. Without commitment, pairs agree with whoever speaks first, so there is no visible disagreement to resolve. A silent vote first shows you what each learner thinks. If answers split, you can pair learners who disagree. If nearly everyone chose the heavy ball, you know to give a hint or a demonstration before discussion.",
               ],
               explain: "Committing to an answer before talking creates the stake and the visible disagreement that make peer discussion productive. Without it, pairs tend to converge on the first or most confident answer.",
             },
@@ -319,17 +339,17 @@ A team lead onboarding three new engineers can use the same moves. Instead of wa
               options: [
                 "Putting reasoning into words exposes gaps that stay hidden while thinking silently",
                 "Partners who agree quickly confirm each other, and that shared confidence makes the idea stick",
-                "Discussion supplies correct knowledge even when nobody in the pair has it",
+                "Discussion makes an explanation from the teacher unnecessary, since pairs can correct each other",
                 "Many learners explain their reasoning at the same time instead of one at a time",
               ],
               answers: [0, 3],
               feedback: [
                 "Yes. Explaining aloud is one of the main ways learners discover that their reasoning has a hole in it.",
                 "No. Quick agreement can lock in a shared error. Confidence is not understanding, and fast consensus is a warning sign rather than a mechanism of learning.",
-                "No. If both partners share a misconception, discussion can strengthen it. Peers can only work with what someone in the conversation brings.",
+                "No. Some learners stay wrong, and others switch for weak reasons, so your explanation still matters after a good discussion.",
                 "Yes. Pair discussion multiplies the number of people explaining at once compared with whole-class question and answer.",
               ],
-              explain: "Peer discussion works through commitment, explanation, conflict between answers, near-peer explaining and scale. It cannot create knowledge that nobody present has, and quick agreement is not itself a way of learning.",
+              explain: "Peer discussion works through commitment, explanation, conflict between answers, near-peer explaining and scale. It does not replace your explanation, and quick agreement is not itself a way of learning.",
             },
           ],
           takeaways: [
@@ -381,10 +401,10 @@ Malik runs a 90-minute security awareness session for 36 staff at a logistics co
 
 **Redesign.**
 
-1. He shows one link that uses https but has a misspelled company domain, and asks: "Is this link safe to click? A: yes, it has the padlock; B: no, check the domain; C: can't tell without opening it." Everyone votes on a phone poll before any talk.
+1. He shows one link that uses https but has a misspelled company domain, and asks: "Is this link safe to click? A: yes, it starts with https; B: no, check the domain; C: can't tell without opening it." Everyone votes on a phone poll before any talk.
 2. Discussion happens in pairs at each table: "Find someone who voted differently. Give a reason, not a rule."
-3. After the revote, he explains that the padlock means the connection is encrypted, not that the site is trustworthy. Attackers can get certificates for their own lookalike domains.
-4. He asks two random people to say in their own words what the padlock does and does not tell you.
+3. After the revote, he explains that https, which some browsers show as a padlock, means the connection is encrypted, not that the site is trustworthy. In 2023 Google announced that Chrome would replace its padlock because people misread it in this way. Attackers can get certificates for their own lookalike domains.
+4. He asks two random people to say in their own words what https does and does not tell you.
 
 ## Common mistakes
 
@@ -782,7 +802,7 @@ A volunteer leading a library's digital skills sessions might decide that "what 
 | 8. Explanation | Learners share reasoning; you explain why the right answer is right and why each wrong answer is tempting | Learners who switched for weak reasons, or stayed wrong, keep the faulty reasoning |
 | 9. Follow-up (optional) | A second question on the same idea in a new context | You do not know whether understanding transfers beyond one question |
 
-Steps 3 and 4 are the ones most often squeezed, yet they are what make the discussion worth having.
+Steps 3 and 4 are easy to squeeze, yet they are what make the discussion worth having. Timings in this course, such as a minute or two to think, are common practice, not research findings.
 
 ## Worked example: Newton's third law in a first-year lecture
 
@@ -884,7 +904,7 @@ The same cycle works in a 15-person workshop and a 300-seat lecture. A mentor ru
           ],
           takeaways: [
             "The cycle is short input, ConcepTest, silent thinking, individual vote, decision, peer discussion, revote and explanation, with an optional follow-up question.",
-            "Silent thinking and the individual vote are the steps most often squeezed and the ones that make discussion worthwhile.",
+            "Silent thinking and the individual vote are easy to squeeze, and they are the steps that make discussion worthwhile.",
             "Explain why popular wrong answers are tempting, not just which answer is right.",
           ],
         },
@@ -906,7 +926,7 @@ The same cycle works in a 15-person workshop and a 300-seat lecture. A mentor ru
 | Fingers | Hold up one to four fingers against your chest on a count | No materials at all | Hard to count in a large room; may be difficult for some learners physically |
 | Mini-whiteboards | Learners write a letter, a number or a short answer | Allows short written answers as well as letters | Slower; needs pens and boards |
 | Hands up for each option | You read the options and people raise hands | Familiar | Sequential, so people watch others and copy; later options get inflated; avoid it |
-| Response systems and online polls | Learners answer on a device or phone | Anonymous, exact counts, records kept automatically | Setup time, device access, connection problems; covered for online sessions in the Online Classroom Facilitation course |
+| Response systems and online polls | Learners answer on a device or phone | Exact counts, records kept automatically; can be anonymous if set up that way | Names may be recorded; setup time, device access, connection problems; covered for online sessions in the Online Classroom Facilitation course |
 | Sticky dots | Learners place a dot by an option on a wall chart | Works in workshops with movement | Not simultaneous, and others' dots are visible |
 
 ## Simultaneous reveal
@@ -918,13 +938,13 @@ Whatever the method, use a **simultaneous reveal**. Ask everyone to decide first
 There is a trade-off.
 
 - **Visible votes** (cards, fingers) let learners see who chose differently, which makes "find someone with a different answer" easy. They also expose each person's choice, which some learners find uncomfortable, especially when they think they might be wrong.
-- **Anonymous votes** (most polls) remove that pressure and give honest data, but learners cannot easily find someone who disagreed.
+- **Anonymous votes** (polls with the anonymous setting switched on) remove that pressure and make honest answers easier, but learners cannot easily find someone who disagreed. Hidden from classmates is not the same as anonymous. Check the settings and the downloaded report before you tell learners a vote is anonymous.
 
 A common compromise is cards held close to the chest so that only you can see clearly, followed by "Turn to your neighbour and compare". Pairs then discover disagreements themselves.
 
 ## Show the result before discussion?
 
-This is a judgement call. Saying "the room is split" tells learners that a disagreement is worth discussing. Showing that most people chose one option, however, may lead some to switch to it without reasoning. Many instructors describe the spread in words ("I can see a real split") and keep the chart until after the revote.
+This is a judgement call. Saying "the room is split" tells learners that a disagreement is worth discussing. Showing that most people chose one option, however, may lead some to switch to it without reasoning. There is a finding behind this: in a university biology course, students who saw a bar graph of the votes before discussion were 30% more likely to switch from a less common answer to the most common one than students who did not (Perez and colleagues, 2010). A practical habit is to describe the spread in words ("I can see a real split") and keep the chart until after the revote. That wording is a convention; the study tested only the graph.
 
 ## Worked example: dissolving sugar in a Year 8 chemistry class
 
@@ -970,7 +990,7 @@ A workplace trainer can keep a set of laminated A to D cards in their kit bag fo
             pairs: [
               [
                 "A lecture with 250 students and a reliable response system, where you want exact counts to compare across years",
-                "An anonymous response system or online poll",
+                "A response system or online poll",
               ],
               [
                 "A community workshop in a church hall with no screen, no Wi-Fi and a box of stationery",
@@ -986,10 +1006,10 @@ A workplace trainer can keep a set of laminated A to D cards in their kit bag fo
               ],
               [
                 "A sensitive topic in staff training where people may be embarrassed to be seen choosing a wrong answer",
-                "An anonymous poll on phones, with results shown only after the revote",
+                "A phone poll with its anonymous setting on, and results shown only after the revote",
               ],
             ],
-            explain: "Response systems suit large groups and record-keeping. Cards need preparation but no power or connection. Fingers need nothing. Mini-whiteboards allow short written answers. When embarrassment is a risk, anonymity protects honest answers, and holding back the chart avoids nudging people towards the majority.",
+            explain: "Response systems suit large groups and record-keeping. Cards need preparation but no power or connection. Fingers need nothing. Mini-whiteboards allow short written answers. When embarrassment is a risk, anonymity protects honest answers, provided you have checked that the poll does not record names, and holding back the chart avoids nudging people towards the majority.",
           },
           check: [
             {
@@ -1023,7 +1043,7 @@ A workplace trainer can keep a set of laminated A to D cards in their kit bag fo
               answers: [2, 3],
               feedback: [
                 "No. Rushing the count makes the vote reflect speed, not considered answers. Silent thinking time before the reveal is what you want.",
-                "No. Showing that one answer is most popular can lead people to switch to it without reasoning. Many instructors describe the split in words and keep the counts until after the revote.",
+                "No. Showing that one answer is most popular can lead people to switch to it without reasoning. A common habit is to describe the split in words and keep the counts until after the revote.",
                 "Yes. This reduces copying and social pressure while still letting you see the answers.",
                 "Yes. Letters make the cards usable by people with colour vision differences and are easier to read from a distance.",
               ],
@@ -1048,17 +1068,17 @@ A workplace trainer can keep a set of laminated A to D cards in their kit bag fo
 
 ## Rules of thumb for the first vote
 
-Practitioners of Peer Instruction commonly use rules of thumb like the ones below. The bands are **illustrative judgement, not research results**. Treat them as a starting point and adjust for your group, your question and the time you have.
+The middle band below comes from a **research finding**. In a semester of physics lectures at Harvard, discussion raised the number of correct answers substantially when about 35% to 70% of first answers were right, and the gain was largest near 50% (Crouch and Mazur, 2001). That is one setting. Using those figures as cut-offs, and matching a next step to each band, is a **convention**: sensible advice, not a tested rule. Adjust for your group, your question and the time you have.
 
 | First vote | What it suggests | A sensible next step |
 |---|---|---|
-| Very few correct (for example, under about a third) | Too few people hold the correct reasoning to carry it into discussion | Reteach the idea briefly or give a hint, perhaps with a simpler question, then vote again |
-| A middle range (for example, from about a third to about two-thirds) | Enough people are right, and enough disagree, for discussion to be productive | Peer discussion, then revote |
-| Most correct (for example, more than about two-thirds) | Most people already understand | Ask someone to explain briefly, address the minority's reasoning, and move on |
+| Very few correct (under about 35%) | Pairs may not get far without help, or the question may be ambiguous | Reteach the idea briefly or give a hint, perhaps with a simpler question, then vote again |
+| A middle range (about 35% to 70%) | Enough people are right, and enough disagree, for discussion to be productive | Peer discussion, then revote |
+| Most correct (more than about 70%) | Most people can already answer, so discussion adds little | Ask someone to explain briefly, address the minority's reasoning, and move on |
 
 ## Read the shape, not just the score
 
-The same number correct can mean very different things.
+The same number correct can mean very different things. The readings below are practical judgement, not research findings.
 
 - **A two-way split** between the correct answer and one distractor is ideal for discussion. Almost every pair with different answers will be arguing about the same misconception.
 - **Answers spread across every option** often means widespread guessing or an ambiguous question. Check the wording before you run discussion.
@@ -1084,7 +1104,7 @@ Amara, the bootcamp instructor from Module 1, runs three ConcepTests with 24 lea
 
 **Question 2: pushing to an array declared with const.** First vote: correct ("it works and logs [1, 2, 3]") 11, "it throws an error" 12, other 1. A two-way split in the middle range. She runs three minutes of discussion. Revote: correct 21, "error" 3. In the explanation she names the misconception: "const stops you reassigning the name, not changing the array the name points to."
 
-**Question 3: the order of console.log calls around setTimeout with a delay of 0.** First vote: correct 4, other answers 8, 7 and 5. Very few correct and spread across every option. Discussion would mostly be guessing, so she does not run it. She draws the call stack and the queue, walks through a short example, and then asks a new question on the same idea. This time 15 of 24 are right, so she runs discussion.
+**Question 3: the order of console.log calls around setTimeout with a delay of 0.** First vote: correct 4, other answers 8, 7 and 5. Very few correct and spread across every option. Discussion could easily turn into guessing, so she holds it back. She draws the call stack and the queue, walks through a short example, and then asks a new question on the same idea. This time 15 of 24 are right, so she runs discussion.
 
 :::tip Write the counts down
 A tally on paper or a saved poll lets you compare the same question with next term's group and see which distractors are doing their job. It is also the raw material for this course's capstone.
@@ -1092,8 +1112,8 @@ A tally on paper or a saved poll lets you compare the same question with next te
 
 ## Common mistakes
 
-- **Treating the bands as rules.** In Grace's numeracy class (Module 1), only 4 of 14 were right, but the vote was essentially a two-way split and discussion worked. A first vote of 50% spread evenly across four options might not be worth discussing.
-- **Running discussion after a near-unanimous wrong answer.** If almost nobody is right, pairs have no correct reasoning to work with.
+- **Treating the bands as rules.** In Grace's numeracy class (Module 1), only 4 of 14 were right, but the vote was essentially a two-way split and discussion worked. A first vote of 40% correct, with the rest scattered evenly over three wrong options, might need a wording check before you discuss it.
+- **Running discussion after a near-unanimous wrong answer.** If almost nobody is right, fewer pairs will reason their way to the answer without help, so a hint or short reteach first is usually the better use of time.
 - **Misconception: "A high revote proves learning."** Revotes can rise because people defer to confident partners. Listen in, and use a follow-up question in a new context.
 - **Not recording counts.** Without records you cannot improve questions or notice patterns over time.
 
@@ -1111,7 +1131,7 @@ These judgements apply whether you read 300 clicker responses or six sets of fin
             },
             {
               term: "Rule of thumb",
-              definition: "A practical guideline based on experience, used as a starting point for judgement rather than as a fixed rule.",
+              definition: "A practical guideline, based on experience and sometimes on research, used as a starting point for judgement rather than as a fixed rule.",
             },
           ],
           exercise: {
@@ -1149,7 +1169,7 @@ These judgements apply whether you read 300 clicker responses or six sets of fin
                 category: "Brief explanation and move on",
               },
             ],
-            explain: "With very few correct, whether the wrong answers are spread out (guessing) or concentrated on one option (a strong misconception), there is little correct reasoning for pairs to draw on, so reteach or hint first. Middle-range votes with a clear disagreement, especially a two-way split, are where discussion pays off. When most people are right, a brief explanation and a word about the minority's reasoning is the best use of time. These are judgements, not fixed thresholds: with A 17 and B 10, you might also choose a brief explanation if time is short, but there is enough disagreement for discussion to be worthwhile.",
+            explain: "With very few correct, whether the wrong answers are spread out (guessing) or concentrated on one option (a strong misconception), fewer pairs are likely to reach the right reasoning without help, so reteach or hint first. Middle-range votes with a clear disagreement, especially a two-way split, are where discussion pays off. When most people are right, a brief explanation and a word about the minority's reasoning is the best use of time. These bands are a guide, not fixed thresholds: with A 17 and B 10, you might also choose a brief explanation if time is short, but there is enough disagreement for discussion to be worthwhile.",
           },
           check: [
             {
@@ -1158,7 +1178,7 @@ These judgements apply whether you read 300 clicker responses or six sets of fin
               prompt: "What is the best next step?",
               options: [
                 "Ask the three students who were right to explain the answer to the whole group",
-                "Hold discussion, since answers are scattered; revisit the median, then vote on a parallel question",
+                "Put discussion off, since answers are scattered; revisit the median, then vote on a parallel question",
                 "Run peer discussion straight away, because any disagreement in the room is good material for discussion",
                 "Reveal that the answer is the mean, explain why, and move on to the next topic to keep the session on schedule",
               ],
@@ -1166,7 +1186,7 @@ These judgements apply whether you read 300 clicker responses or six sets of fin
               feedback: [
                 "Three students explaining to fifteen others is a mini-lecture from peers who may not explain clearly. It also puts them on the spot and does not check whether the rest can now reason it through.",
                 "Very few are right and answers are spread across every option, which suggests guessing or a gap in the basics. A short reteach gives everyone something to reason with, and the parallel question shows whether discussion is now worth running.",
-                "With only three correct and the rest spread out, most pairs will not contain anyone with the correct reasoning. Discussion is likely to be guessing, and a confident wrong answer could spread.",
+                "With only three correct and the rest spread out, most pairs will not contain anyone with the correct reasoning. Some pairs might still reason it out, but without a hint many are likely to guess, and a confident wrong answer could spread.",
                 "Telling the answer skips the reasoning. Most students would not know why the median does not change at all, and the next question on the same idea would probably go the same way.",
               ],
               explain: "When few are correct and answers are spread across every option, reteach or give a hint and vote again on a parallel question before running discussion.",
@@ -1191,7 +1211,7 @@ These judgements apply whether you read 300 clicker responses or six sets of fin
             },
           ],
           takeaways: [
-            "As a rule of thumb, very low correct suggests reteaching first, a middle range suggests discussion, and very high suggests a brief explanation; the bands are judgement, not research thresholds.",
+            "As a rule of thumb, very low correct suggests reteaching first, a middle range suggests discussion, and very high suggests a brief explanation; the middle band draws on research from Harvard physics lectures, but using it as a cut-off is a convention.",
             "The shape of the distribution matters as much as the number correct.",
             "Read the revote for what changed and what survived, and aim the explanation at the surviving misconception.",
           ],
@@ -1274,15 +1294,15 @@ These judgements apply whether you read 300 clicker responses or six sets of fin
           {
             type: "fill",
             prompt: "A routine in which everyone shows their answer at the same moment, so that nobody can copy, is called a simultaneous ____.",
-            accept: ["reveal", "simultaneous reveal", "reveal routine"],
+            accept: ["reveal", "simultaneous reveal", "reveal routine", "vote", "simultaneous vote", "response"],
             explain: "A simultaneous reveal prevents people from adjusting their answer after seeing others'.",
           },
           {
             type: "short",
             prompt: "A colleague says: \"If fewer than 30% get it right you must reteach, and if more than 70% get it right you must move on. That's what the research says.\" How would you respond, in two or three sentences?",
-            modelAnswer: "Bands like these are useful rules of thumb from practice, not fixed research thresholds, and the right decision depends on the group, the question and the time available. The shape of the distribution matters too: a two-way split with 30% correct may still be worth discussing, while 50% spread evenly across all options may signal guessing or an ambiguous question.",
+            modelAnswer: "Research from Harvard physics lectures did find that discussion helped most when roughly 35% to 70% were right at first, but that is a guide from one setting, not a rule about what you must do. The right decision also depends on the group, the time and the shape of the vote. A two-way split with 30% correct may still be worth discussing, while 40% correct with the rest scattered evenly over three wrong options may signal guessing or an ambiguous question.",
             keyPoints: [
-              "The bands are rules of thumb or judgement, not research findings",
+              "The bands draw on research from particular courses but are guides, not rules that say you must do something",
               "The decision also depends on the shape of the distribution, the group and the time",
               "Gives an example where the bands would mislead",
             ],
@@ -1387,7 +1407,7 @@ The same criteria work outside programming. A driving instructor's theory sessio
                 category: "Ready to use",
               },
               {
-                text: "\"A loop runs for i in range(1, 10). How many times does its body run?\" with options 9, 10 and 11",
+                text: "\"A loop runs for i in range(1, 10). How many times does its body run?\" with options 8, 9 and 10",
                 category: "Ready to use",
               },
               {
@@ -1415,7 +1435,7 @@ The same criteria work outside programming. A driving instructor's theory sessio
                 category: "Needs rework",
               },
             ],
-            explain: "The ready questions each target one concept, need reasoning, and have wrong answers that real learners choose for understandable reasons: the belief that a thrown ball carries an upward force, counting both ends of a range, confusing a thesis with a topic, and expecting sample size not to matter. The others need rework: one is recall, one is a long calculation, one is a trick that tests attention to a typo, and one uses \"all of the above\" and \"none of the above\", which invite elimination instead of reasoning.",
+            explain: "The ready questions each target one concept, need reasoning, and have wrong answers that real learners choose for understandable reasons: the belief that a thrown ball carries an upward force, miscounting the ends of a range, confusing a thesis with a topic, and expecting sample size not to matter. The others need rework: one is recall, one is a long calculation, one is a trick that tests attention to a typo, and one uses \"all of the above\" and \"none of the above\", which invite elimination instead of reasoning.",
           },
           check: [
             {
@@ -1493,7 +1513,7 @@ For every ConcepTest, write a **misconception map**: each option, the reasoning 
 
 | Subject and question | Correct answer | Distractors and the misconceptions behind them |
 |---|---|---|
-| Programming: how many times does a loop over range(1, 10) run? | 9 | 10: counts both ends, as if the range included 10. 11: adds one "to be safe" after counting both ends |
+| Programming: how many times does a loop over range(1, 10) run? | 9 | 10: counts both ends, as if the range included 10. 8: leaves out both ends, counting only 2 to 9 |
 | Physics: which forces act on a ball at the top of its upward path? | Gravity only (ignoring air resistance) | "No forces, because it has stopped": confuses zero speed with zero force. "Gravity and a decreasing upward force": believes motion needs a force in its direction |
 | Writing: which sentence is an arguable thesis? | "School uniforms do more to hide inequality than to reduce it." | "This essay will discuss school uniforms": confuses topic with claim. "Many schools in the UK require uniforms": a fact, not an arguable claim |
 
@@ -1667,7 +1687,7 @@ Tomás mentors new contributors to an open-source project. Each month he runs a 
 
 **Second run.** The next cohort votes A 2, B 3, C 1, D 0. Discussion is now about where commits live, which is the concept he wants.
 
-**Version 3.** D attracted nobody, so he looks at what newcomers actually ask in the project's chat. Several believe that committing on the main branch publishes the change. He replaces D with "Yes, if you committed on the main branch." In the third cohort, that option attracts two votes, and the discussion that follows is exactly about the gap between local and remote repositories.
+**Version 3.** D attracted nobody. One run of six people is weak evidence, so before changing it he checks what newcomers actually ask in the project's chat. Several believe that committing on the main branch publishes the change. He replaces D with "Yes, if you committed on the main branch." In the third cohort, that option attracts two votes, and the discussion that follows is exactly about the gap between local and remote repositories.
 
 He records each version, the counts and a one-line note in a revision log.
 
@@ -1845,8 +1865,7 @@ Any teacher who reuses questions can build a bank this way: a school department 
               "Ask the question in open form and collect learners' answers",
               "Group the answers by the reasoning behind them",
               "Turn the largest groups of wrong reasoning into distractors, in learners' words",
-              "Write a misconception map for every option",
-              "Check that no distractor could be defended as correct",
+              "Write a misconception map for every option, and check that no distractor could be defended as correct",
               "Pilot the question and record counts and what you hear",
             ],
             explain: "Open answers give you real misconceptions; grouping shows which are common; the biggest groups become distractors; the map makes your design explicit; the defensibility check removes ambiguity; and the pilot tests the question in practice.",
@@ -1854,7 +1873,7 @@ Any teacher who reuses questions can build a bank this way: a school department 
           {
             type: "fill",
             prompt: "A wrong option that almost nobody chooses, and so gives you no information, is called a ____ distractor.",
-            accept: ["dead", "dead distractor", "filler", "non-functioning", "non-functional", "nonfunctional"],
+            accept: ["dead", "dead distractor", "filler", "non-functioning", "non-functional", "nonfunctional", "implausible", "weak"],
             explain: "Dead distractors should be replaced with real misconceptions or removed.",
           },
           {
@@ -1891,7 +1910,7 @@ Any teacher who reuses questions can build a bank this way: a school department 
             "Choose between think-pair-share and a ConcepTest vote for a given question",
             "Select a variant of think-pair-share to suit a goal",
           ],
-          body: `Think-pair-share is the most widely used structured peer format, and the most often shortened into "turn to your partner". Each of its three stages does a job, and each can be designed well or badly.
+          body: `Think-pair-share, developed by Frank Lyman at the University of Maryland, is a widely used structured peer format. It is often shortened into "turn to your partner". Each of its three stages does a job, and each can be designed well or badly.
 
 ## The three stages
 
@@ -1961,8 +1980,7 @@ A team lead running a retrospective can use write-pair-share: everyone writes th
               "Pose the question and say there will be two minutes of silent writing",
               "Learners write their factor and one reason",
               "Tell pairs their task: read each answer aloud, then agree on which reason is stronger",
-              "Pairs discuss while the tutor listens in and notes contrasting answers",
-              "Announce that two pairs will be asked to share their partner's reason",
+              "Pairs discuss while the tutor listens in, notes contrasting answers and, before time is up, warns that two pairs will share their partner's reason",
               "Call on the chosen pairs and record their ideas on the board",
               "Ask the whole group which recorded reason would matter most for a low-income household",
             ],
@@ -2061,7 +2079,7 @@ In a jigsaw, an error in one expert's understanding goes straight to everyone in
 - **No individual check.** Learners attend closely to their own piece and drift during the others. A task that needs every piece makes listening worthwhile.
 - **Teach-back as reading notes aloud.** Ask experts to give an example and finish with a check question for their group.
 - **Uneven pieces.** If one piece is much harder or longer, its experts struggle and the timings break down. Balance the pieces or give the hard one more support.
-- **Misconception: "A jigsaw saves time because learners teach each other."** It usually takes longer than you explaining four ideas. Its value is in interdependence, active processing and every learner having a reason to explain, not in speed.
+- **Misconception: "A jigsaw saves time because learners teach each other."** It usually takes longer than you explaining four ideas. What it offers is interdependence and a reason for every learner to explain, not speed. Better test results are not a safe assumption either: five experiments with sixth-grade pupils found no average learning gain compared with individual work or usual teaching (Stanczak and colleagues, 2022). Use the individual check to see whether yours worked.
 
 ## Where this applies
 
@@ -2194,7 +2212,7 @@ In **pair programming**, two people work on one task at one computer, or one sha
 | Driver | Types; handles the current line; says what they are doing | Working alone while the navigator watches |
 | Navigator | Reviews each line; thinks about the next step and the overall goal; spots errors; suggests tests | Dictating keystrokes, or sitting back as a spectator |
 
-Partners **switch roles regularly**, for example every 10 to 15 minutes or at each completed step, so that both people both type and think ahead.
+Partners **switch roles regularly**, for example every 10 to 15 minutes or at each completed step (a common convention, not a tested interval), so that both people both type and think ahead.
 
 ## Worked example: pairing in a coding bootcamp
 
@@ -2427,7 +2445,7 @@ Open-source projects use criteria-based review in their pull request templates. 
 | Fours | Several perspectives; suits jigsaws and larger tasks | Domination and social loafing become easier |
 | Five or more | Useful for some project work | Most members become listeners in a discussion |
 
-For a ConcepTest, pairs are usually best. Larger groups make sense when the task genuinely needs several people.
+For a ConcepTest, pairs are the usual default. That is a convention based on giving everyone airtime, not a measured best size. Larger groups make sense when the task genuinely needs several people.
 
 ## Ways of forming groups
 
@@ -2452,7 +2470,7 @@ Sana leads a Saturday coding club for 18 young people aged 10 to 16, in a librar
 1. **For ConcepTests, she uses pairs formed by vote.** After each finger vote, she says, "Find someone near you who showed a different number." If everyone near someone agrees, that person joins the nearest pair to make a three.
 2. **For the 30-minute project, she designs threes in advance.** She mixes experience without creating wide gaps: each three has one learner who has attended for over a term and two newer ones, but she avoids putting a 16-year-old expert with two 10-year-olds in their first session, where the gap would likely turn discussion into one person telling the others what to do.
 3. **She keeps two learners who argued last week apart**, and quietly makes sure the club's one new member is with a friendly, patient regular.
-4. **She plans for change.** Two learners arrive late. She has left one three with space so that a latecomer can join, and the other forms a pair with a volunteer helper's support.
+4. **She plans for change.** Two more learners arrive late. She has picked two threes that could each take one more, so each latecomer makes a four, and a volunteer helper checks in on both groups in the main room.
 
 By the end of the session, every learner has talked in a pair at least three times and worked in a designed group once.
 
@@ -2740,7 +2758,7 @@ Peer Instruction relies on the best reasoning winning. If status wins instead, a
 | Structure | How it helps |
 |---|---|
 | Individual vote first | Everyone has a committed position before anyone speaks |
-| Structured turns | "The person who chose the less popular answer explains first" or "Each partner explains before either responds" |
+| Structured turns | "Each partner explains for one minute, without interruption. Before you reply, say your partner's reason back to them" |
 | Reason-giving norms | "We change our minds for reasons, not for people" |
 | Random reporters | Anyone may be asked to explain, so everyone needs to understand |
 | Rotating roles | Recorder, explainer and checker change hands |
@@ -2758,9 +2776,9 @@ In Dr Lindqvist's tutorial of 24, she notices that Jun, who speaks quietly and h
 
 For the next ConcepTest, she changes three things:
 
-1. **Structured turns.** "If you voted differently, the person whose answer was less popular in the room explains first, for one minute, without interruption."
+1. **Structured turns.** "Each partner explains for one minute, without interruption. Before you reply, say your partner's reason back to them. The person whose first name comes later in the alphabet starts." Restating makes sure each reason is heard, not just given time. The rule is neutral, so it doesn't reveal which answer was less popular. Next time, the other partner starts.
 2. **A norm, said aloud.** "Change your mind only if you hear a reason you can't answer."
-3. **Assigning competence in the explanation.** Having heard Jun's trace while listening in, she asks, "Jun, can you show the step where you tracked the variable? That was the key move." Jun shows it, and Dr Lindqvist names why it matters.
+3. **Assigning competence in the explanation.** Having heard Jun's trace while listening in, she asks her quietly whether she would be happy to share it. Jun agrees, so in the explanation Dr Lindqvist asks, "Jun, can you show the step where you tracked the variable? That was the key move." Jun shows it, and Dr Lindqvist names why it matters. If Jun had said no, she would have described the step herself, and credited Jun only if Jun was comfortable with that.
 
 Over the next weeks, other students begin to ask Jun how she approached problems.
 
@@ -2822,7 +2840,7 @@ For each moment:
 **Sample answer outline**
 
 - Moment 1: run discussion in pairs formed by vote, because there are clear camps rather than guessing; note "line chart" as the misconception to address.
-- Moment 2: say to the pair, "Each of you give your reason in turn, starting with whoever chose the less popular answer"; the analyst speaks; the manager has to respond to a reason.
+- Moment 2: say to the pair, "I'd like to hear both reasons, one at a time, without interruption", and invite the analyst to go first; the manager then has to respond to a reason.
 - Moment 3: explain that line charts imply an ordered sequence such as time, which budget categories do not have; ask the analyst, after checking with her, to share her point about comparing lengths; expect the four remaining line-chart voters to recognise the argument.`,
           },
           check: [
@@ -2958,7 +2976,7 @@ For each moment:
           {
             type: "short",
             prompt: "Explain in two or three sentences why giving every learner equal speaking time does not, on its own, solve status problems in peer discussion, and name one structure that helps.",
-            modelAnswer: "Equal time is not equal hearing: when a low-status learner makes a point, peers may ignore it, while the same point from a high-status learner is adopted. Structures such as an individual vote before discussion, structured turns where the less popular answer is explained first, a norm of changing your mind only for reasons, or assigning competence to a specific contribution help make reasoning, not standing, decide the outcome.",
+            modelAnswer: "Equal time is not equal hearing: when a low-status learner makes a point, peers may ignore it, while the same point from a high-status learner is adopted. Structures such as an individual vote before discussion, structured turns where each partner explains without interruption and the other restates the reason before replying, a norm of changing your mind only for reasons, or assigning competence to a specific contribution help make reasoning, not standing, decide the outcome.",
             keyPoints: [
               "Equal airtime does not mean equal influence or equal hearing",
               "Peers judge contributions partly by the speaker's status",
@@ -3055,7 +3073,7 @@ In workplace training, an individual scenario question at the end of a module sh
             categories: ["One person dominates", "Confident wrong answer spreads", "Social loafing"],
             items: [
               {
-                text: "The partner whose answer was less popular explains first, for one minute, uninterrupted",
+                text: "Each partner explains for one minute, uninterrupted, before either responds",
                 category: "One person dominates",
               },
               {
@@ -3148,7 +3166,7 @@ In workplace training, an individual scenario question at the end of a module sh
 | Forming pairs quickly | Neighbours, with "if you agree, find someone in the row in front or behind who disagrees" |
 | Listening in | Sample a few pairs in each zone; if you have teaching assistants, give each a zone and ask them to bring back one quotation |
 | Noise and stopping | Agree a stop signal in the first session, such as a raised hand or a countdown on screen |
-| Honest answers | Anonymous polls reduce the pressure of being seen to be wrong in front of hundreds |
+| Honest answers | Polls set to be anonymous reduce the pressure of being seen to be wrong in front of hundreds |
 
 ## Synchronous online sessions
 
@@ -3283,7 +3301,7 @@ A company rolling out training across offices can run the asynchronous version t
 You are ready to move on if you can:
 
 - explain why the individual vote comes before discussion, and what is lost without it;
-- read a first vote by both number correct and shape, and justify a next step, treating bands as judgement;
+- read a first vote by both number correct and shape, and justify a next step, treating the bands as a guide, not a rule;
 - write a ConcepTest whose every distractor maps to a named misconception, and say how you would pilot it;
 - choose between a ConcepTest, think-pair-share, jigsaw, peer review and pair programming for a given goal;
 - name three signs of status at work in a pair and two structures that counter it;
@@ -3301,7 +3319,7 @@ Amara, the bootcamp instructor you met in Modules 1 and 2, uses the course to pl
 
 ## Spaced revision plan
 
-Spreading revision over time tends to help you remember more than one long session does.
+Spreading revision over time tends to help you remember more than one long session does. That is a well-supported finding; the exact gaps below are only a convenient schedule.
 
 | When | What to do (about 15 minutes) |
 |---|---|
@@ -3524,7 +3542,7 @@ Your submission has five parts:
 
 1. **Design pack.** The topic, the learners, the evidence for the misconceptions you are targeting, and at least four ConcepTests, each with a misconception map linking every option to the reasoning behind it.
 2. **Session plan.** Where each ConcepTest sits, your voting method, how you will form pairs, what you will listen for, and the accountability measures you will use.
-3. **Vote and decision record.** For every ConcepTest: first-vote counts, the decision you took (reteach or hint, peer discussion, or brief explanation and move on) and why, revote counts wherever you ran a revote, and two or three anonymous notes of reasoning you heard.
+3. **Vote and decision record.** For every ConcepTest: first-vote counts, the decision you took (reteach or hint, peer discussion, or brief explanation and move on) and why, revote counts wherever you ran a revote, and, wherever you ran discussion, at least two anonymous notes of reasoning you heard.
 4. **Reflective analysis.** What the evidence shows about each question and about your facilitation, including what you would do differently.
 5. **Revised questions.** A revised version of at least two ConcepTests, with each change linked to specific evidence, recorded in a revision log.
 
@@ -3538,7 +3556,7 @@ With a small group, adapt the method rather than pretending it is a large class:
 - You may not be able to pair everyone with someone who chose differently. Use fixed pairs, and if both partners agree, ask one of them to argue for the strongest distractor, then note in your record that you did this.
 - Record what people said as carefully as the counts. In small groups, reasons are your richest evidence.
 
-A decision to give a brief explanation and move on, without a revote, is a valid outcome for a ConcepTest if the first vote justified it. Record it and explain why.
+At least two of your ConcepTests must go through the full cycle, with discussion and a revote. For the others, a decision to give a brief explanation and move on, without a revote, is a valid outcome if the first vote justified it. Record it and explain why. If first votes are too high for two full cycles, use a harder question from your pack or run another session.
 
 ### Consent and privacy
 
@@ -3551,9 +3569,9 @@ Plan for about **300 minutes** in total: choosing the topic and gathering eviden
       "The design pack names the learners, gives evidence for each targeted misconception, and contains at least four ConcepTests that each target one concept and need reasoning rather than recall",
       "Every ConcepTest has a misconception map in which each distractor is linked to a specific line of reasoning, written in learner language",
       "The session plan states the voting method (with a simultaneous reveal), the pairing approach, what you will listen for, and at least one individual accountability measure",
-      "For every ConcepTest, the record gives first-vote counts, the decision taken and the reason for it, and revote counts wherever a revote was run; counts are anonymous",
-      "The record includes at least two anonymous notes of reasoning heard during discussion or explanation, and consent was obtained as described in the brief",
-      "The reflective analysis interprets each ConcepTest's results, including at least one question that did not work as intended, and evaluates your own facilitation decisions",
+      "For every ConcepTest, the record gives first-vote counts, the decision taken and the reason for it, and revote counts wherever a revote was run; at least two ConcepTests went through the full cycle, with discussion and a revote; counts are anonymous",
+      "Wherever you ran discussion, the record includes at least two anonymous notes of reasoning you heard, and consent was obtained as described in the brief",
+      "The reflective analysis interprets each ConcepTest's results, including the question that worked least well and why, and evaluates your own facilitation decisions",
       "At least two ConcepTests are revised, with each change linked to specific vote or discussion evidence and recorded in a revision log",
     ],
     milestones: [
@@ -3595,6 +3613,7 @@ Plan for about **300 minutes** in total: choosing the topic and gathering eviden
           "Consent was obtained and the record contains no names or identifying details",
           "Every ConcepTest has first-vote counts and a recorded decision with a reason",
           "Every ConcepTest where you ran discussion has revote counts",
+          "At least two ConcepTests went through the full cycle, with discussion and a revote",
         ],
       },
       {
@@ -3650,16 +3669,16 @@ Plan for about **300 minutes** in total: choosing the topic and gathering eviden
       {
         criterion: "Vote and decision record",
         levels: {
-          excellent: "Complete anonymous counts for every question, every decision justified by number, shape and reasons heard, and revote counts wherever discussion ran",
+          excellent: "Complete anonymous counts for every question, every decision justified by number, shape and reasons heard, at least two full cycles, and revote counts wherever discussion ran",
           proficient: "Counts and decisions are recorded, but some reasons rely on percentages alone or are brief",
-          developing: "Counts or decisions are missing, or decisions are not explained",
+          developing: "Counts or decisions are missing, decisions are not explained, or fewer than two full cycles were run",
         },
       },
       {
         criterion: "Reflective analysis",
         levels: {
-          excellent: "Interprets each question's results, identifies at least one that did not work and why, and evaluates own facilitation honestly with specific changes",
-          proficient: "Interprets results sensibly but stays general about facilitation or about what did not work",
+          excellent: "Interprets each question's results, identifies the weakest question and why, and evaluates own facilitation honestly with specific changes",
+          proficient: "Interprets results sensibly but stays general about facilitation or about why the weakest question was weak",
           developing: "Describes what happened without interpreting it, or attributes all problems to the learners",
         },
       },
@@ -3715,10 +3734,10 @@ Plan for about **300 minutes** in total: choosing the topic and gathering eviden
         feedback: [
           "A full reteach is out of proportion when most students already understand and the error is concentrated on one idea.",
           "Moving on without comment leaves 22 students with a specific misconception you could have addressed in a minute.",
-          "Discussion would help some B voters, but with most of the room already right, it is a costly use of time, and consistency is not a reason in itself. As a rule of thumb, a high first vote suggests a brief explanation, although this is judgement, not a fixed threshold.",
+          "Discussion would help some B voters, but with most of the room already right, it is a costly use of time, and consistency is not a reason in itself. As a rule of thumb, a high first vote suggests a brief explanation, although this is a guide, not a fixed threshold.",
           "Most students are right, and the wrong answers concentrate on B. A brief explanation from you that names why B is tempting and where it fails uses the time well and still helps the 22 who chose it, without asking a 'correct' student to lecture the room. A quick follow-up question checks the result.",
         ],
-        explain: "When most are right, a brief explanation that addresses the main distractor is usually the best use of time. Treat the bands as judgement and read the shape of the distribution.",
+        explain: "When most are right, a brief explanation that addresses the main distractor is usually the best use of time. Treat the bands as a guide and read the shape of the distribution.",
       },
       {
         type: "scenario",
@@ -3764,18 +3783,18 @@ Plan for about **300 minutes** in total: choosing the topic and gathering eviden
         prompt: "What is the most useful thing to do?",
         options: [
           "Leave it, since adults can manage their own discussions and his experience is genuinely useful",
-          "Let the less popular answer explain first next time, and publicly credit a partner's specific point",
+          "Give each partner an uninterrupted turn next time, and publicly credit a partner's specific point",
           "Ask the IT professional privately to hold back in future discussions so that others can speak",
           "Pair the IT professional with the facilitator from now on",
         ],
         answer: 1,
         feedback: [
           "Status effects work regardless of age. Leaving it means correct answers keep being abandoned.",
-          "Structured turns, where the partner whose answer was less popular explains first, uninterrupted, make sure his partners' reasoning is heard before his. Assigning competence publicly to a specific correct point you heard, after checking the partner is happy to share, raises the standing of reasoning that was being overlooked.",
+          "Structured turns, where each partner explains without interruption before either responds, make sure his partners' reasoning is heard before the pair settles on an answer. Assigning competence publicly to a specific correct point you heard, after checking the partner is happy to share, raises the standing of reasoning that was being overlooked.",
           "Silencing him loses his genuine expertise and may feel humiliating, while doing nothing to change how others' reasoning is heard.",
           "This removes him from peer discussion entirely and turns his participation into one-to-one tutoring.",
         ],
-        explain: "When status decides outcomes, change the structure of who speaks first and raise the standing of overlooked reasoning.",
+        explain: "When status decides outcomes, change the structure so that both partners are heard, and raise the standing of overlooked reasoning.",
       },
       {
         type: "scenario",

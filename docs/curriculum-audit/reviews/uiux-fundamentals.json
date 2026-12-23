@@ -1,0 +1,232 @@
+{
+ "course": "uiux-fundamentals",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 25,
+  "educationalClarity": 20,
+  "practicalExercises": 14,
+  "assessmentQuality": 14,
+  "curriculumStructure": 10,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 5
+ },
+ "total": 97,
+ "rationale": {
+  "technicalAccuracy": "The rewritten 2.5.8 row now matches the W3C text; no inaccuracy left.",
+  "educationalClarity": "Raised: the table row and the reflect task are now clear.",
+  "practicalExercises": "Raised: the cancellation task is well guided; some matching pairs still give themselves away by wording.",
+  "assessmentQuality": "Raised: eight distractors replaced with matching feedback; one final option is still implausible.",
+  "curriculumStructure": "Raised: capstone route and milestones now agree.",
+  "capstoneQuality": "Raised: design-tool or HTML route is aligned throughout; alt text is graded but never asked for in the mock-up route.",
+  "accessibilityPresentation": "Unchanged."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 81,
+   "findings": {
+    "critical": 0,
+    "major": 6,
+    "minor": 9
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 88
+  },
+  {
+   "round": "check of the corrections",
+   "total": 97
+  }
+ ],
+ "contentHash": "7601160f76aa3021",
+ "reviewedContentHash": "3e11425a2fa62db5",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "hierarchy-type-spacing",
+   "problem": "False. ch is the width of '0', which is wider than the average character in proportional fonts. Measured from font advance widths on English prose (ignoring kerning and wrapping), 65ch holds about 74 (Trebuchet), 80 (Arial, Verdana, Times) and 90 (Georgia) characters: past the lesson's own 45-75 guideline and often past the 80 of WCAG 1.4.8. The following sentence repeats that it 'is close enough'.",
+   "status": "fixed",
+   "change": "55ch and corrected explanation."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "final:9",
+   "problem": "The premise does not happen. HTML-AAM accessible name computation for text and email inputs: with no label and no title, 'use the value of the control's placeholder attribute', so this field is announced as 'Email'. Learners would conclude that placeholder-only fields have no accessible name.",
+   "status": "fixed",
+   "change": "Removed placeholder; explanation reworded."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "accessibility-essentials",
+   "problem": "The reduced-motion snippet shortens duration but does not set animation-iteration-count. An infinite animation (spinner, pulse, blink) then restarts every 0.01ms and can render as random flicker, in the section that warns about flashing and motion.",
+   "status": "fixed",
+   "change": "Added animation-iteration-count: 1 !important."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "forms-and-microcopy:exercise",
+   "problem": "The prompt says only 'each radio has its own label'. Wrapping each radio in its label (<label><input type=\"radio\" ...> Silent study</label>) is valid and accessible, but this selector finds no label[for] and rejects it.",
+   "status": "fixed",
+   "change": "Prompt now requires id plus label for."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "flows-and-wireframes",
+   "problem": "Stated objective is never demonstrated or practised. The lesson describes wireframes in prose but shows no example, and its only exercise orders six step names. No exercise asks for a wireframe or a flow before the capstone, which then requires annotated wireframes for every screen.",
+   "status": "fixed",
+   "change": "Added annotated text wireframe; replaced the order exercise with a reflect exercise (one exercise per lesson)."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "A static mock-up is allowed, but the requirements, milestone checks and test cases demand programmatically linked labels, keyboard-only completion, visible focus, 320px reflow and error recovery, which a picture cannot meet. A working interactive HTML version needs scripting the course does not teach.",
+   "status": "fixed",
+   "change": "Requires static or richer HTML prototype; brief, requirement, milestone and error test case updated."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "consistency-design-tokens",
+   "problem": "Outdated. The Design Tokens Community Group published its first stable specification, 2025.10, on 28 October 2025 (w3.org/community/design-tokens/2025/10/28/). It is a Community Group report, not a W3C Standard.",
+   "status": "fixed",
+   "change": "Sentence updated."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "ux-foundations:assessment:1",
+   "problem": "For 'how many have ever used the system', the system's own records give the count directly; a survey is self-reported and subject to the non-response bias the lesson warns about. The priority is backwards.",
+   "status": "fixed",
+   "change": "Records-first option, feedback and two distractors rewritten."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "visual-design:assessment:4",
+   "problem": "'Click the line that uses the wrong token' has a second defensible answer: this line uses a primitive token directly in a component, against the lesson's semantic-layer rule.",
+   "status": "fixed",
+   "change": "Line now uses --space-stack-m."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "accessibility-and-testing:assessment:1",
+   "problem": "Accepts only en, en-GB and en-US. en-AU, en-CA, en-IN and other valid English tags are rejected.",
+   "status": "fixed",
+   "change": "Added en-AU, en-CA, en-IE, en-IN, en-NZ, en-ZA."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "user-research-methods",
+   "problem": "Offered as the neutral rewrite, but it is a hypothetical, while the lesson says to ask about specific past behaviour.",
+   "status": "fixed",
+   "change": "Replaced hypothetical question."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "colour-and-contrast:exercise",
+   "problem": "The predict exercise asks for the ratio of #767676, which the lesson has already worked out twice (4.54:1), so nothing is predicted or calculated.",
+   "status": "fixed",
+   "change": "Predict code, accept list and explanation updated."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "accessibility-essentials",
+   "problem": "2.5.8 also excepts targets with an equivalent control, user-agent default controls and essential presentations. The capstone test case then fails, for example, unstyled native radio buttons.",
+   "status": "fixed",
+   "change": "Exceptions added to table, check explanation, requirement and test case."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "affordances-feedback-states",
+   "problem": "No method is given. Setting the disabled attribute on the focused button commonly drops keyboard focus to the page, which hurts the users this section is about.",
+   "status": "fixed",
+   "change": "aria-disabled advice added; related check option, feedback and final feedback reworded."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "forms-and-microcopy",
+   "problem": "visually-hidden is not built into HTML and its CSS is never given, so a learner copying this shows the text 'Error:' or does not know how to hide it.",
+   "status": "fixed",
+   "change": "Added the visually-hidden rule and explanation."
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "project",
+   "problem": "The capstone now requires every learner to build a multi-page HTML prototype with type, spacing and colour tokens, a visible focus style and 320px reflow. The course is for beginners, its prerequisites say reading HTML is \"helpful but not required for most lessons\", and no lesson teaches building a page, linking a stylesheet or CSS layout. A design learner who passed every lesson may be unable to start this milestone.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "This stretch goal is now almost entirely the base requirement, since an HTML prototype with named tokens is mandatory.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "accessibility-essentials",
+   "problem": "The appended exceptions leave a broken list in the table cell (\"unless spaced ..., or inside a sentence, left at ..., ..., or essential\").",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "flows-and-wireframes",
+   "problem": "The new example and exercise cover wireframes, but no exercise asks the learner to draw a flow before the capstone, so this objective is only demonstrated and checked by one multi-select.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:0",
+   "problem": "Many assessment distractors are implausible (blaming users, hobbies, absurd claims), so keys can be picked without course knowledge, here and in several checks.",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The accessibility rubric grades alt text, but the mock-up notes never ask for it or for how status messages are announced.",
+   "status": "fixed",
+   "change": "Added alt text and announced status messages to the mock-up notes."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "final:0",
+   "problem": "The option is implausible and can be ruled out without course knowledge.",
+   "status": "fixed",
+   "change": "Replaced the implausible option with the support-problem misreading and rewrote its feedback."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "affordances-feedback-states exercise",
+   "problem": "Pairs can be matched by shared wording (loading, in progress) without design judgement.",
+   "status": "fixed",
+   "change": "The five designs now describe what is on screen, without naming the state."
+  }
+ ],
+ "couldNotVerify": [
+  "Design Tokens 2025.10 publication date checked against my knowledge only, not re-fetched.",
+  "HTML exercise solutions checked by reading against their selectors, not run in the course grader."
+ ]
+}

@@ -1,0 +1,456 @@
+{
+ "course": "docker-containerisation",
+ "reviewer": "AI review, by a reviewer separate from the one who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "full first review, then a check of the corrections by the same reviewer",
+ "scores": {
+  "technicalAccuracy": 24,
+  "educationalClarity": 18,
+  "practicalExercises": 14,
+  "assessmentQuality": 14,
+  "curriculumStructure": 9,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 5
+ },
+ "total": 93,
+ "rationale": {
+  "technicalAccuracy": "No false statement found in this round; the test stage, the cache flag and Postgres rotation all match the documentation. One cleanup command misbehaves at a terminal.",
+  "educationalClarity": "The secrets lesson now keeps the folder out of the build context, says why, and shows how to prove it. The audit script is dense for this level, but it is explained.",
+  "practicalExercises": "All 13 solutions pass, differently written correct ones pass, and every wrong version from the first review that breaks a stated rule now fails.",
+  "assessmentQuality": "Keys are right, select-all counts vary from two to four, and the order question has one answer. A few weak distractors remain.",
+  "curriculumStructure": "Good progression; the Makefile, retry code and Compose hardening now support the capstone.",
+  "capstoneQuality": "The .dockerignore requirement, milestone check and Secrets audit now cover the secrets folder and deleted files, and the test stage is taught.",
+  "accessibilityPresentation": "Clean structure; no formatting faults found in the changed text."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 80,
+   "findings": {
+    "critical": 1,
+    "major": 9,
+    "minor": 29
+   }
+  },
+  {
+   "round": "check of the corrections",
+   "total": 89,
+   "findings": {
+    "critical": 0,
+    "major": 1,
+    "minor": 2
+   }
+  },
+  {
+   "round": "second check",
+   "total": 93,
+   "findings": {
+    "critical": 0,
+    "major": 0,
+    "minor": 1
+   }
+  }
+ ],
+ "contentHash": "95e15828eb9ab6cc",
+ "reviewedContentHash": "e3c54a49563576ee",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "critical",
+   "where": "volumes-and-bind-mounts",
+   "problem": "False, and a learner would rely on it to protect secrets. Docker's page says tmpfs data \"may be written to a swap file, and thereby persisted to the filesystem\" (https://docs.docker.com/engine/storage/tmpfs/). The same claim is in the lesson table (\"sensitive temporary files that must never hit disk\") and is graded as correct in the exercise item \"decrypted session files that must never touch disk\".",
+   "status": "fixed",
+   "change": "Docker's tmpfs page says the data may be written to a swap file. Table, body, key term, exercise item and explanation corrected; swap warning added."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "dockerfile-instructions",
+   "problem": "Dockerfiles have no end-of-line comments: a # that is not at the start of a line is an argument (https://docs.docker.com/reference/dockerfile/, Format). BuildKit's parseJSON calls json.Unmarshal on the whole remainder (https://raw.githubusercontent.com/moby/buildkit/master/frontend/dockerfile/parser/line_parsers.go), so the trailing text makes it invalid JSON and the line falls back to shell form. The example of exec form is therefore shell form, and copied as shown it runs /bin/sh -c '[\"node\", ...' and fails with command not found. Read from source; not built, as Docker is absent.",
+   "status": "fixed",
+   "change": "Dockerfile reference: a # anywhere but line start is an argument; BuildKit parseJSON unmarshals the whole remainder. Comments moved above the instructions and the rule stated."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "multi-stage-and-base-images",
+   "problem": "All three FROM lines in this block have trailing comments. They are parsed as extra arguments, and BuildKit rejects them with \"FROM requires either one or three arguments\" (https://raw.githubusercontent.com/moby/buildkit/master/frontend/dockerfile/instructions/parse.go, parseBuildStageName). Any of the lines fails the build if copied.",
+   "status": "fixed",
+   "change": "BuildKit parseBuildStageName rejects anything but one or three arguments. Comments moved to their own lines; script confirms no trailing # comment remains in a Dockerfile block."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "troubleshooting-and-cleanup",
+   "problem": "Wrong for the usual case, where the app is PID 1. Docker's reference says a PID 1 process \"ignores any signal with the default action\", so it \"doesn't terminate on SIGINT or SIGTERM unless it's coded to do so\" (https://docs.docker.com/reference/cli/docker/container/run/). An app without a handler therefore runs until SIGKILL and exits 137, as the course's own Try it in container-lifecycle shows. The PID 1 rule is never stated anywhere, so learners are led to think exec form alone fixes a 10-second stop.",
+   "status": "fixed",
+   "change": "docker run reference: PID 1 ignores signals with the default action. Row 143, lifecycle body, takeaways and one explanation corrected; --init added to the first server example, which has no handler."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "final:13",
+   "problem": "Two correct orders, one accepted. Tagging and logging in are independent, and publishing-to-a-registry itself shows docker login before docker tag. A learner who follows the lesson is marked wrong.",
+   "status": "fixed",
+   "change": "Tag and login steps merged; explanation says why the remaining order is forced."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "secrets-config-and-dependencies",
+   "problem": "Leaves out the failure learners will hit. A file-based Compose secret is a bind mount that keeps the host file's owner and mode, and uid, gid and mode settings \"are silently ignored\" (https://docs.docker.com/reference/compose-file/container-spec/, secrets long syntax). On a Linux host, a 0600 secrets file owned by UID 1000 is unreadable to the UID 10001 user taught in container-security. The capstone requires both a numeric non-root user and this secret, so it walks into an unexplained permission denied.",
+   "status": "fixed",
+   "change": "Compose container-spec: file secrets are bind mounts and uid/gid/mode are ignored. Warning added, hazard added to the capstone. The reviewer's alternative (environment-sourced secret) was not recommended for the capstone: current Compose source (pkg/compose/secrets.go) rejects it with read_only: true, which the capstone requires. The lesson says so."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "secrets-config-and-dependencies:exercise",
+   "problem": "Tests accept wrong linters. Run in the sandbox, these all pass 6/6: checking only PASSWORD and TOKEN; flagging an empty value; treating the destination as a source; checking only the first pair on an ENV line.",
+   "status": "fixed",
+   "change": "Four tests added; all four wrong linters now fail."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "container-lifecycle:exercise",
+   "problem": "Tests omit many stated rules. These wrong versions pass 6/6: stop or kill on a created container returns exited; rm on a created container returns error; rm -f returns error unless running.",
+   "status": "fixed",
+   "change": "Tests added; the three wrong versions now fail."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "course",
+   "problem": "All nine select-all questions have exactly three correct options (counted by script). After two or three, a learner can answer by counting.",
+   "status": "fixed",
+   "change": "Select-all questions now have 2, 3 or 4 right answers (2 with two, 5 with three, 2 with four). Options, keys and feedback checked by script."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "build-context-and-dockerignore:exercise",
+   "problem": "Wrong versions pass 8/8: trailing slash not stripped; literal characters not escaped, so .env also matches xenv; ** not crossing directories when it is last or mid-pattern.",
+   "status": "fixed",
+   "change": "Tests added for trailing slash, literal dot and ** mid-pattern; wrong versions fail. The suggested src/**.py test was left out: the prompt doesn't define ** joined to other characters."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "first-docker-run:exercise",
+   "problem": "Setting protocol to \"udp\" whenever there is a slash passes 5/5; /tcp is never tested.",
+   "status": "fixed",
+   "change": "/tcp test added; wrong version fails."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "images-containers-registries:exercise",
+   "problem": "The bare localhost rule is untested: dropping it passes 7/7. So does leaving docker.io/nginx without library/.",
+   "status": "fixed",
+   "change": "Tests for bare localhost and docker.io/nginx added; wrong versions fail."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "layer-caching:exercise",
+   "problem": "Checking only the first source passes 6/6, although the lesson's npm example copies two files.",
+   "status": "fixed",
+   "change": "Two-source COPY test added; wrong version fails."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "dev-and-prod-overrides:exercise",
+   "problem": "Replacing labels, replacing expose, and mutating base.volumes each pass 6/6.",
+   "status": "fixed",
+   "change": "Tests for labels, expose and base.volumes added; wrong versions fail."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "health-restarts-and-resources:exercise",
+   "problem": "Two wrong versions pass 7/7: unless-stopped never restarting on an ordinary exit, and on-failure:N starting on daemon restart.",
+   "status": "fixed",
+   "change": "Tests for unless-stopped and on-failure:3 added; wrong versions fail."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "configuration-and-environment:exercise",
+   "problem": "This isn't a rule in the lesson, and Docker doesn't do it: only leading whitespace on the line is trimmed, and `NAME =value` is an error, \"variable 'NAME ' contains whitespaces\" (https://raw.githubusercontent.com/docker/cli/master/pkg/kvfile/kvfile.go). Also untested: stripping the value, and not skipping an indented comment, both pass 6/6.",
+   "status": "fixed",
+   "change": "kvfile.go confirms only leading whitespace is trimmed and names with spaces are rejected. Prompt, solution and tests corrected."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "healthchecks-and-startup-order",
+   "problem": "On first initialisation the image starts a temporary server that listens only on the Unix socket (listen_addresses='', https://raw.githubusercontent.com/docker-library/postgres/master/16/bookworm/docker-entrypoint.sh). pg_isready without -h uses that socket, so it can report healthy before the real server accepts TCP connections. That is the race the lesson sets out to remove. Docker's own examples have the same weakness. From source; not run.",
+   "status": "fixed",
+   "change": "Postgres entrypoint confirms a socket-only temporary server. -h 127.0.0.1 added in the lesson and the module question, with the reason."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "healthchecks-and-startup-order",
+   "problem": "\"The stack above\" has no name: key, so the container takes the folder's name, and orders-db-1 exists only if the folder is called orders. It also has build: . with no Dockerfile given.",
+   "status": "fixed",
+   "change": "name: orders added; Try it now replaces api's build with an image. 'api is only created' changed to 'only starts'."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "dev-and-prod-overrides",
+   "problem": "Leaves out the documented way to do it: the !reset and !override YAML tags (https://docs.docker.com/reference/compose-file/merge/).",
+   "status": "fixed",
+   "change": "!reset and !override added from the merge reference, also in the related check feedback."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "dev-and-prod-overrides:check:1",
+   "problem": "Misleading: the top-level include element loads other Compose files (https://docs.docker.com/reference/compose-file/include/).",
+   "status": "fixed",
+   "change": "Feedback corrected; include exists."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "health-restarts-and-resources",
+   "problem": "With --memory set and --memory-swap unset, a container can also use the same amount again as swap if the host has swap (https://docs.docker.com/engine/containers/resource_constraints/). The 32 MiB demo may therefore run past 32 MiB in total.",
+   "status": "fixed",
+   "change": "Resource constraints page confirms the swap rule. Text corrected; the demo now sets --memory-swap 32m and its result is worded 'typically'."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "first-docker-run",
+   "problem": "Says nothing of the host firewall: Docker's published ports bypass ufw rules (https://docs.docker.com/engine/network/packet-filtering-firewalls/). A learner on Ubuntu would assume ufw protects them.",
+   "status": "fixed",
+   "change": "ufw warning added; confirmed on Docker's firewall page."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "first-docker-run",
+   "problem": "Out of date: Compose v5 was released in 2025 (https://docs.docker.com/compose/intro/history/), so a new install prints a 5.x version.",
+   "status": "fixed",
+   "change": "Comment now says v2 or v5; confirmed on the Compose history page."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "first-docker-run",
+   "problem": "Doesn't mention that Docker Desktop needs a paid subscription for professional use in larger organisations and government (https://docs.docker.com/subscription-billing/desktop-license/). The audience is working developers.",
+   "status": "fixed",
+   "change": "Licence sentence and link added; confirmed on Docker's licence page."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "publishing-to-a-registry",
+   "problem": "The official image now lists only the 3.x line (https://raw.githubusercontent.com/docker-library/official-images/master/library/registry). alpine:3.20, used in the same block, reached end of life on 2026-04-01 (https://endoflife.date/api/alpine-linux.json).",
+   "status": "fixed",
+   "change": "registry:3 and alpine:3.24, confirmed in the official-images library files and the endoflife.date data. Fallback added for a busy port 5000."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "publishing-to-a-registry",
+   "problem": "GitHub Packages accepts only personal access tokens (classic) (https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry). GitHub steers people to fine-grained tokens, which fail here.",
+   "status": "fixed",
+   "change": "GitHub docs: classic tokens only. Comment corrected; new packages are private by default, also added."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "publishing-to-a-registry",
+   "problem": "No build command in the lesson passes VERSION or REVISION, so images built as shown are labelled dev and unknown.",
+   "status": "fixed",
+   "change": "Build command with both arguments added; tag commands now use that image."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "publishing-to-a-registry:exercise",
+   "problem": "Releasing 1.4.3 after 2.0.0 would move latest back to the 1.x line. The scheme doesn't mention it.",
+   "status": "fixed",
+   "change": "Rule about patching an older line added to the lesson; exercise says to assume the newest release."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "container-lifecycle:exercise",
+   "problem": "The reference solution returns \"error\" for restart on a created container, a case the prompt never states. Docker allows it: containerRestart stops the container only if it is running, then starts it (https://raw.githubusercontent.com/moby/moby/master/daemon/restart.go). The lesson table has the same gap.",
+   "status": "fixed",
+   "change": "moby restart.go stops only a running container, then starts it. Table, prompt, solution and tests corrected."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "compose-fundamentals:exercise",
+   "problem": "A depth-first topological sort that visits names alphabetically passes 5/5 but breaks this rule: for {\"a\": [\"z\"], \"b\": [], \"z\": []} it gives z, a, b, and the reference gives b, z, a.",
+   "status": "fixed",
+   "change": "Test added; the depth-first version now fails."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "publishing-to-a-registry:exercise",
+   "problem": "Detecting pre-releases with version.includes(\"rc\") passes 4/4, so 2.0.0-beta.1 would move latest.",
+   "status": "fixed",
+   "change": "2.0.0-beta.1 test added; the 'rc' version fails."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "container-security",
+   "problem": "True of --privileged, the socket and a / mount, but overstated for --network host and --pid host, which each remove one kind of isolation. The exercise explanation repeats it (\"host namespaces ... hand the container control of the host\").",
+   "status": "fixed",
+   "change": "Body and exercise explanation now separate host control from loss of one isolation layer."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "container-security",
+   "problem": "In a lesson on least privilege, this gives the app user ownership of its own code, so a compromised app can rewrite it unless --read-only is also set.",
+   "status": "fixed",
+   "change": "COPY . . with root ownership, with the reason."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "multi-stage-and-base-images",
+   "problem": "Node 22 is in maintenance and ends on 2027-04-30, four months away; 24 is supported to April 2028 and 26 is the active LTS (https://raw.githubusercontent.com/nodejs/Release/main/schedule.json). postgres:16.4 is offered as a model pin, but 16.16 is current (https://endoflife.date/api/postgresql.json).",
+   "status": "fixed",
+   "change": "node:26-slim (active LTS per the Node schedule), postgres:16.16 and python:3.12.16-slim-bookworm; all listed in official-images."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "container-lifecycle",
+   "problem": "The states table and exercise leave out paused and restarting, which docker ps shows, although the objective is to describe the container states.",
+   "status": "fixed",
+   "change": "paused and restarting added from the docker ps status table."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "volumes-and-bind-mounts",
+   "problem": "The third item is \"Never 'fix' it with chmod -R 777\", which is not a fix.",
+   "status": "fixed",
+   "change": "Two-item list; chmod warning moved below it."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "troubleshooting-and-cleanup:check:0",
+   "problem": "One of several options nobody would pick. Others: \"Reinstall Docker\" (container-lifecycle:check:0), \"automatically deleted every hour\" (container-lifecycle:check:1), \"Switch the image to Alpine, which ignores permissions\" (volumes-and-bind-mounts:check:1).",
+   "status": "fixed",
+   "change": "The four named options replaced by believable mistakes with new feedback."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "The capstone grades work the course doesn't teach: make is never shown here; connection retry with backoff is urged but has no code; the Compose form of read_only, tmpfs and cap_drop is only named in one sentence. The file-secret and non-root permission clash is also unexplained.",
+   "status": "fixed",
+   "change": "Makefile with a confirmed clean target added (run in the sandbox with a stub docker: yes deletes, no cancels), tested retry function added, hardened Compose service added, hazard in the brief."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The rubric's proficient level contradicts a requirement: \"No secret appears in ... docker inspect's environment list\".",
+   "status": "fixed",
+   "change": "Proficient level now matches the requirement; developing level covers plain environment variables."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "production-and-troubleshooting:assessment:3",
+   "problem": "Reader's doubt: the question relied on the course's own tagging scheme without stating it",
+   "status": "fixed",
+   "change": "The scheme is now described in the question."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "dockerfile-instructions",
+   "problem": "The first server has no signal handler, so Ctrl+C would not stop it as PID 1",
+   "status": "fixed",
+   "change": "--init added to the run command, with a one-line reason."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "container-security",
+   "problem": "docker scout commands need a signed-in user",
+   "status": "fixed",
+   "change": "docker login mentioned, from the Scout quickstart."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "container-lifecycle:exercise",
+   "problem": "The real docker kill reports an error on a stopped container",
+   "status": "fixed",
+   "change": "Noted in the prompt; the modelled state is unchanged. Confirmed in moby daemon/kill.go."
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "secrets-config-and-dependencies",
+   "problem": "Not caused by the corrections; my first review missed it. The lesson puts the real password in ./secrets/db_password.txt inside the build context of api (build: .) and says to add secrets/ only to .gitignore. The course's sample .dockerignore has .env and *.pem but not secrets/, and its Dockerfiles use COPY . ., so building the API as taught copies the password file into an image layer. The capstone's .dockerignore requirement also omits it, and the Secrets audit (docker inspect, docker history, Git) would not find a file inside the image.",
+   "status": "fixed",
+   "change": "secrets/ added to the sample .dockerignore, the secrets lesson and its Try it, the capstone requirement and the milestone check. The allow-list tip now names .env and secrets/. The suggested ls of /app was not used: it misses a file deleted by a later step or copied under another name. The secrets lesson now saves the image and searches every layer for the password and for secrets/ or .env paths, and the Secrets audit uses it. The search loop was tried in the sandbox on made-up layer archives (clean, deleted later, renamed, .env); the docker commands were checked against the docs, not run."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "compose-fundamentals",
+   "problem": "No lesson shows such a stage, though the capstone requires make test. A learner who puts it last also makes it the default build result, and an unchanged rebuild reports CACHED without running the tests.",
+   "status": "fixed",
+   "change": "Test stage added before runtime in the multi-stage example, with the final-stage-last rule and --no-cache-filter test; the Makefile uses the same command. Flag confirmed in the docker buildx build reference."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "secrets-config-and-dependencies",
+   "problem": "Also missed earlier. The postgres image uses POSTGRES_PASSWORD and its _FILE form only when the data directory is empty (https://raw.githubusercontent.com/docker-library/docs/master/postgres/content.md). Changing the secret file on an existing volume leaves the old password in force and breaks the API's login.",
+   "status": "fixed",
+   "change": "Postgres rotation added: the image reads the password only when the data directory is empty, so change it in the database first (psql \\password), then update the file and recreate the services. Confirmed in the postgres image documentation."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "secrets-config-and-dependencies",
+   "problem": "With the containerd image store, the default on a fresh Engine 29, saved blobs have mode 0444 (https://raw.githubusercontent.com/containerd/containerd/main/core/images/archive/exporter.go). tar keeps that mode, and rm -r asks for confirmation before deleting each write-protected file when run at a terminal. The learner gets a prompt per blob after being told the script prints nothing, and answering no leaves a copy of the image on disk. The mode was seen on my extracted test archive; rm itself was not run, under the safety rules.",
+   "status": "fixed",
+   "change": "Uses rm -rf on the mktemp folder, guarded with :? so an empty name stops the command."
+  }
+ ],
+ "needsHuman": [
+  {
+   "where": "first-docker-run",
+   "passage": "Docker Desktop licence sentence (who needs a paid subscription)",
+   "why": "Licence terms; summarised from Docker's page and linked."
+  }
+ ],
+ "executed": [
+  "All 13 JavaScript and Python code exercises: reference solution and starter against the course's tests, in the sandbox. Every solution passed; every starter failed.",
+  "At least one wrong solution for each of the 13 exercises; wrong versions passed in 11 of them (not in container-networking or healthchecks-and-startup-order). Every test proposed in these findings for six of the exercises was checked against the reference solution.",
+  "Differently written correct solutions for container-lifecycle, publishing-to-a-registry, dev-and-prod-overrides and compose-fundamentals: all passed.",
+  "npm install with no dependencies, to check that it writes package-lock.json as the Try it needs.",
+  "A script counting correct options, option lengths and key positions."
+ ],
+ "notChecked": [
+  "No docker or docker compose command, Dockerfile build or Compose file was run: Docker is not installed. Findings on Docker behaviour rest on documentation and source.",
+  "The signal and exit-code shell snippets were not run, because the safety rules forbid kill.",
+  "The OOM demo's result (exit=137 oom=true).",
+  "Whether docker login is needed for the docker scout commands.",
+  "The 900-minute capstone estimate was judged by reading only."
+ ]
+}

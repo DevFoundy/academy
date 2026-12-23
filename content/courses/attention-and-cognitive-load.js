@@ -56,7 +56,7 @@ The capstone asks you to audit a real piece of learning material, such as a tuto
     courses: [],
     knowledge: [
       "Comfortable reading short articles in English",
-      "For the one coding exercise (Lesson 1.2, calculating a switch cost): reading and writing a short JavaScript function with a loop and an array, as taught in Programming Fundamentals. If you don't code, use its hints and the Show a solution button, then check you can follow the calculation",
+      "For one short JavaScript exercise (Lesson 1.2): reading and writing a short function with a loop and arrays, as taught in Programming Fundamentals. If you don't code, use the hints and the Show a solution button, then check you can follow the calculation",
       "Access to some learning material you use, teach with or have written, such as a tutorial page, slide deck or worksheet",
     ],
   },
@@ -246,6 +246,14 @@ Imagine Dev, a new support-desk employee, watching a twelve-minute product demo 
 
 ## How strong is the evidence?
 
+Each teaching lesson labels its main claims in one of three ways:
+
+- **Established** means well supported by repeated research. A meta-analysis that pools many studies counts as repeated research. A study named beside the claim is an example of that research, not all of it.
+- **Contested** means researchers have published evidence on more than one side, or the evidence is still limited, such as a single study or review.
+- **Unsupported** means there is no good evidence for the claim.
+
+For this lesson:
+
 - **Established**: Attention is limited and selective, and information that receives little attention is poorly remembered. This is supported by a large body of research in cognitive psychology.
 - **Established**: Attention is guided both by goals and by salient stimuli that can capture it involuntarily.
 - **Unsupported**: Claims that human attention spans have shrunk to a precise number of seconds, or that everyone can attend for exactly ten minutes in a lecture. Such figures circulate widely without good evidence behind them.
@@ -304,8 +312,8 @@ Imagine Dev, a new support-desk employee, watching a twelve-minute product demo 
               prompt: "Based on this lesson, what is the most likely effect on beginners?",
               options: [
                 "The moving arrow will pull some attention from her explanation, since movement captures it",
-                "No effect, because attention mainly filters what learners hear, so movement on a slide does not compete",
-                "No effect, because beginners can simply choose to ignore the arrow once they see it is irrelevant",
+                "Little effect, since beginners are listening to her, and movement is handled separately from speech",
+                "Little effect, since beginners will soon see that the arrow is irrelevant and then tune it out",
                 "A positive effect, because movement keeps learners alert, and alert learners take in more of what she says",
               ],
               answer: 0,
@@ -321,15 +329,15 @@ Imagine Dev, a new support-desk employee, watching a twelve-minute product demo 
               type: "single",
               prompt: "A learner says: \"I read the whole chapter, so I must have taken it in.\" Which response best fits what you know about selective attention?",
               options: [
-                "That is right, provided you read it in a quiet room where nothing else could distract you",
-                "That is right: if your eyes passed over every word, the information has been stored",
-                "Attention matters mainly for listening, so text you have read through is processed automatically",
+                "That is likely, as long as the room was quiet and there were no outside distractions",
+                "Reading it once does not guarantee attention; reading it again straight away does",
+                "That is likely, since attention matters more for listening than for text you can see",
                 "Reading every line does not guarantee attention; try explaining the chapter without looking",
               ],
               answer: 3,
               feedback: [
                 "A quiet room removes some distractions, but internal distraction, such as worrying about something else, still competes.",
-                "Mind-wandering while reading is common; words can pass the eyes without being processed.",
+                "Your mind can wander on a second reading too; words can pass the eyes again without being processed.",
                 "Reading is just as dependent on attention as listening.",
                 "Correct: eyes on the page are not the same as attention, and unattended material is poorly remembered.",
               ],
@@ -489,15 +497,15 @@ Write \`switchCost(trials)\` that:
               scenario: "An office worker drafts a report while answering instant messages as they arrive, about one every five minutes. She says this is efficient because each reply takes only thirty seconds.",
               prompt: "What does the research on task switching suggest she is missing?",
               options: [
-                "Switch costs only occur when switches are unpredictable, and her messages arrive at regular intervals",
-                "Switch costs only matter for younger workers, who have had less practice at juggling tasks",
+                "Switch costs mainly arise from unexpected switches, and she can usually see her messages coming in",
+                "Switch costs fade with practice, so someone who replies this often pays very little",
                 "Each switch also costs time and accuracy in resuming the report, which her estimate ignores",
-                "Nothing: each reply is short, so the time lost to switching is only those thirty seconds",
+                "Little: each reply is short, so the time lost is close to the thirty seconds spent typing",
               ],
               answer: 2,
               feedback: [
                 "Monsell (2003) describes measurable costs even when switches are predictable.",
-                "Nothing in the research limits switch costs to one age group.",
+                "Practice can shrink switch costs but does not remove them (Monsell, 2003).",
                 "Correct: the reply itself is only part of the cost; reloading the report task and finding her place adds more.",
                 "Switch costs are measurable even for simple tasks, and resuming complex work adds to them.",
               ],
@@ -509,8 +517,8 @@ Write \`switchCost(trials)\` that:
               options: [
                 "One study reported it, but replications have been inconsistent, so the claim is contested",
                 "This is established: it has been replicated many times across labs and samples",
-                "This is established, but only for heavy phone users who check it many times a day",
-                "This is unsupported: no published study has ever reported such an effect of phones",
+                "It is established for heavy phone users, though not yet for people who seldom check theirs",
+                "It is unsupported: the idea comes from media commentary rather than a published experiment",
               ],
               answer: 0,
               feedback: [
@@ -519,7 +527,7 @@ Write \`switchCost(trials)\` that:
                 "There is no good evidence for this narrower claim either; the original finding itself has not been consistently reproduced.",
                 "A study did report it (Ward et al., 2017); the issue is whether it holds up.",
               ],
-              explain: "Contested means there is published evidence on more than one side. Moving the phone away is cheap and may still be sensible, but the strong claim overstates the evidence.",
+              explain: "Contested means there is published evidence on more than one side, or the evidence is still limited. Moving the phone away is cheap and may still be sensible, but the strong claim overstates the evidence.",
             },
           ],
           takeaways: [
@@ -552,7 +560,7 @@ So decisions about devices in a classroom are not only about individual choice. 
 
 ## Seductive details
 
-Designers often add interesting extras to make material engaging: a dramatic anecdote, a funny cartoon, a vivid photo only loosely linked to the topic. Mayer, Heiser and Lonn (2001) found that adding interesting but irrelevant material of this kind, which they called **seductive details**, reduced learners' performance on transfer questions. Transfer questions ask learners to apply what they have learned to new problems, so they test understanding rather than recall.
+Designers often add interesting extras to make material engaging: a dramatic anecdote, a funny cartoon, a vivid photo only loosely linked to the topic. Mayer, Heiser and Lonn (2001) found that adding interesting but irrelevant material of this kind, known as **seductive details** (a term used since at least Garner, Gillingham and White, 1989), reduced learners' performance on transfer questions. Transfer questions ask learners to apply what they have learned to new problems, so they test understanding rather than recall.
 
 The likely reason connects to the bottleneck from the first lesson. Attention and working memory spent on the anecdote are not spent on building the target understanding. An eye-catching extra can also draw attention away from the more important but less exciting explanation beside it.
 
@@ -586,7 +594,7 @@ Her test of success is not whether the lesson felt lively. It is whether pupils 
 
 ## How strong is the evidence?
 
-- Interruptions force task switches. Laboratory switch costs are established (Monsell, 2003), and extending them to everyday interruptions and resuming work is a reasonable inference rather than something those studies tested directly.
+- **Established** (for simple laboratory switching): Switching tasks has measurable costs (Monsell, 2003). Extending this to everyday interruptions and resuming work is a reasonable inference rather than something those studies tested directly.
 - **Contested**: One study found that, in lecture-based experiments, laptop multitasking lowered comprehension for the user and for nearby peers who could see the screen (Sana et al., 2013). It is a single study in lecture conditions, so how far it generalises to other classrooms is not settled.
 - **Established**: Adding interesting but irrelevant material can reduce transfer performance (Mayer et al., 2001). The size of the harm varies, and learners can sometimes manage it by ignoring the extras (Eitel et al., 2020).
 - **Unsupported**: That any decoration or story makes a lesson more effective simply because it makes it more enjoyable.`,
@@ -623,14 +631,14 @@ Her test of success is not whether the lesson felt lively. It is whether pupils 
               scenario: "An e-learning module on fire safety opens each page with a short, dramatic news clip about a real fire, then presents the evacuation procedure as text underneath. Staff enjoy the clips, but in follow-up drills many choose the wrong exit route.",
               prompt: "Which change is best supported by this lesson?",
               options: [
-                "Add more clips, because staff enjoy them, and enjoyment keeps them attending to the evacuation procedure",
-                "Keep everything as it is, because the clips are about fire, so they reinforce the message of the procedure",
+                "Keep the clips and add a short recap of the evacuation procedure after each one, so staff stay interested",
+                "Keep the clips where they are, since they are about fire and so reinforce the procedure",
                 "Cut or move the clips so the procedure is the focus, then test staff on an unfamiliar floor plan",
-                "Make the procedure text flash or animate, so that it competes on equal terms with the dramatic clips",
+                "Animate the procedure text so that it holds attention as well as the dramatic clips do",
               ],
               answer: 2,
               feedback: [
-                "Enjoyment is not the same as learning; more vivid extras may pull more attention from the procedure.",
+                "A recap may help, but the clips still pull attention away from the procedure while staff learn it.",
                 "Being on the same broad topic is not enough: the clips do not teach the evacuation route.",
                 "Correct: the clips are seductive details for this goal, and a transfer-style test checks real understanding.",
                 "Adding more movement increases competition for attention rather than resolving it.",
@@ -641,15 +649,15 @@ Her test of success is not whether the lesson felt lively. It is whether pupils 
               type: "single",
               prompt: "Why did Sana et al. (2013) matter for classroom device policies?",
               options: [
-                "Laptop multitasking harmed only students who were already struggling with the lecture material",
-                "Laptops improved note-taking for everyone, so allowing them in lectures was justified",
-                "Students could not be distracted by other people's screens, so laptop use was a purely personal choice",
+                "Laptop multitasking lowered comprehension mainly for students already struggling with the material",
+                "Multitasking cost little when students were also using their laptops to take notes",
+                "The person multitasking was harmed, while classmates nearby were largely unaffected",
                 "Laptop multitasking lowered comprehension for the user and for peers who could see the screen",
               ],
               answer: 3,
               feedback: [
                 "The study found harm to users and to peers in view of the screen, not only to struggling students.",
-                "The study was about multitasking on laptops, and it found harm, not benefit.",
+                "Note-taking did not remove the cost: multitasking lowered comprehension.",
                 "This is the opposite of the finding: peers who could see the screen were affected.",
                 "Correct: the harm spread to peers in view of the screen, so the choice is not purely individual.",
               ],
@@ -671,10 +679,10 @@ Her test of success is not whether the lesson felt lively. It is whether pupils 
             scenario: "A coding tutorial video shows the instructor's full desktop. While she explains a function, her email client keeps sliding new message previews into the corner of the screen.",
             prompt: "What is the main attention problem for viewers?",
             options: [
-              "The only problem is that the video is too long for viewers to stay focused",
-              "Viewers will deliberately read the emails because they find them more interesting than code",
+              "The main problem is the video's length, which wears down focus over time",
+              "Viewers will choose to read the emails because they find them more interesting than code",
               "The previews capture attention involuntarily, so they compete with the explanation",
-              "There is no problem, because viewers know the emails are not part of the lesson",
+              "It is a small matter, since viewers know the emails are not part of the lesson",
             ],
             answer: 2,
             feedback: [
@@ -712,7 +720,7 @@ Her test of success is not whether the lesson felt lively. It is whether pupils 
               "Correct: Ophir et al. (2009) reported this, but later studies gave mixed results.",
               "This is established (Monsell, 2003), not contested.",
             ],
-            explain: "Contested claims have published support and published challenges. Switch costs are established; a universal ten-minute span is unsupported.",
+            explain: "The two contested claims here have published support and published challenges. Switch costs are established; a universal ten-minute span is unsupported.",
           },
           {
             type: "fill",
@@ -724,17 +732,17 @@ Her test of success is not whether the lesson felt lively. It is whether pupils 
             type: "single",
             prompt: "Why does the spotlight metaphor for attention mislead designers?",
             options: [
-              "It suggests attention is selective, when in fact we process everything in our field of view equally well",
-              "It suggests attention is limited, when in fact we can attend fully to several demanding things at once",
+              "It suggests attention is selective, when in fact we take in what is in view fairly evenly",
+              "It suggests attention has one focus, when in fact practised people can split it freely between tasks",
               "It suggests we can aim and widen attention at will, when capacity is limited and salient stimuli capture it",
-              "It suggests attention is mainly visual, when in fact it operates only on sounds, such as speech and music",
+              "It suggests attention is mainly visual, when in fact sounds are filtered in a largely automatic way",
             ],
             answer: 2,
             feedback: [
               "Attention is selective; that part of the metaphor is right.",
-              "Attention is limited, which is why the bottleneck metaphor fits better.",
+              "Practice helps, but demanding tasks still compete for limited capacity.",
               "Correct: the bottleneck view stresses limited capacity and only partial control.",
-              "Attention applies to all the senses, including vision.",
+              "Attention to sound is limited and selective too, and the metaphor's main problem lies elsewhere.",
             ],
             explain: "A bottleneck captures both limited capacity and the fact that goals and salient stimuli both compete for passage.",
           },
@@ -743,10 +751,10 @@ Her test of success is not whether the lesson felt lively. It is whether pupils 
             scenario: "A lecturer allows laptops for note-taking. Several students at the front stream sport during the lecture. A student sitting behind them, who takes notes on paper, scores lower than usual on the weekly quiz.",
             prompt: "What does Sana et al. (2013) suggest about this situation?",
             options: [
-              "Paper note-taking caused the lower score, because writing by hand is too slow to keep up with a lecture",
-              "Only the students streaming sport can be affected, because the note-taker herself was not multitasking",
+              "Writing by hand is the likelier cause, since it is slow and can fall behind a fast lecture",
+              "The effect is limited to the students streaming sport, since she was not multitasking herself",
               "The note-taker may also be affected, since seeing multitaskers' screens lowered peers' comprehension",
-              "The lower score proves the student was tired that week, since distraction cannot spread between people",
+              "Her score probably reflects an off week, since another student's screen is easy to ignore",
             ],
             answer: 2,
             feedback: [
@@ -882,14 +890,14 @@ Leo's tutor writes this formula:
               scenario: "Two trainees attend the same session on reading a profit-and-loss statement. One is a former bookkeeper; the other has never seen financial statements. Afterwards, the first says it was easy and the second says it was overwhelming.",
               prompt: "How does cognitive load theory explain the difference?",
               options: [
-                "The session was badly designed, so neither trainee learned anything, however easy one of them found it to follow",
+                "The session was poorly paced for both of them, which affects people differently according to how fast they read",
                 "The bookkeeper has a larger working memory by nature, so she could hold more of the statement at once",
                 "The bookkeeper's schemas let her treat groups of items as single elements, lowering interactivity for her",
-                "The material had low element interactivity, so the second trainee must not have been paying attention",
+                "The material had low element interactivity, so the second trainee was probably not paying attention",
               ],
               answer: 2,
               feedback: [
-                "The two experiences differed, which points to the learners' knowledge rather than to a failure for both.",
+                "The difference points to what each trainee already knew rather than to reading speed.",
                 "CLT explains the difference through stored knowledge, not inborn capacity.",
                 "Correct: element interactivity depends on what the learner already knows.",
                 "Interactivity is relative to the learner; it was high for the novice.",
@@ -900,10 +908,10 @@ Leo's tutor writes this formula:
               type: "single",
               prompt: "Why did Sweller (1988) argue that solving many conventional problems may not be the best way for novices to learn?",
               options: [
-                "Problem solving does not use working memory at all, so it cannot help build new schemas",
+                "Problem solving draws mainly on long-term memory, so it does relatively little to build new schemas",
                 "Means–ends search takes up so much working memory that little is left for learning the pattern",
                 "Novices tend to refuse or abandon unfamiliar problems, so they get too little practice",
-                "Conventional problems are always too easy for novices to produce any lasting learning",
+                "Conventional problems tend to be too easy for novices to produce lasting learning",
               ],
               answer: 1,
               feedback: [
@@ -955,7 +963,7 @@ Whether a demand is intrinsic or extraneous depends on the learning goal. Search
 
 Early versions of CLT described a third type, **germane load**: the load created by processes that build schemas, such as comparing examples. It was treated as a separate, additive type of load: intrinsic plus extraneous plus germane.
 
-That three-part version proved hard to pin down, because germane load was difficult to separate from intrinsic load. Sweller, van Merriënboer and Paas (2019) reframed it. Germane load now refers to the working memory resources a learner devotes to dealing with intrinsic load, rather than a separate type that adds to the total. The theory itself has changed, and older textbooks and blog posts may still present the three-type version.
+That three-part version proved hard to pin down, because germane load was difficult to separate from intrinsic load. Sweller (2010) proposed defining it in terms of intrinsic load, and Sweller, van Merriënboer and Paas (2019) set out this reframing in their update of the theory. Germane load now refers to the working memory resources a learner devotes to dealing with intrinsic load, rather than a separate type that adds to the total. The theory itself has changed, and older textbooks and blog posts may still present the three-type version.
 
 ## Worked example
 
@@ -1043,8 +1051,8 @@ Mr Hughes does not make the science easier. He removes the waste and sequences t
               prompt: "What is the best response based on this lesson?",
               options: [
                 "Keep the section if staff need it: teach each regulation first and cut extraneous load elsewhere",
-                "Good idea: removing the hardest section always improves learning, because it lowers the total load",
-                "Keep it exactly as it is, because the load a topic creates is fixed and cannot be changed by design",
+                "Cut the section, since removing the hardest part lowers total load and should help learning",
+                "Keep the section unchanged, since a topic's load is set by the topic rather than the design",
                 "Add a third explanation of each regulation so people have more support with the difficult part",
               ],
               answer: 0,
@@ -1063,7 +1071,7 @@ Mr Hughes does not make the science easier. He removes the waste and sequences t
                 "They removed working memory from the theory and explained load through long-term memory instead",
                 "They reframed it as working memory devoted to intrinsic load, not a separate additive type",
                 "They made it the most important of four separate types of load that together add up to the total",
-                "They showed it was really the same thing as extraneous load and should be cut wherever possible",
+                "They merged it with extraneous load, as effort that good design should aim to reduce",
               ],
               answer: 1,
               feedback: [
@@ -1192,16 +1200,16 @@ Imagine Sam, a learning designer, testing two versions of a spreadsheet tutorial
               scenario: "After switching to a new video format, a trainer finds that learners' mean effort rating fell sharply. Their scores on the follow-up assessment also fell.",
               prompt: "What is the most reasonable interpretation?",
               options: [
-                "The falling ratings prove that the new format reduced the intrinsic load of the material",
-                "The new format is better, because lower effort always means the extraneous load has fallen",
-                "Nothing can be concluded, because effort ratings and test scores can never be compared",
+                "The falling ratings show that the new format reduced the intrinsic load of the material",
+                "The new format is better, since lower effort indicates that extraneous load has fallen",
+                "Little can be concluded, since effort ratings and test scores measure unrelated things",
                 "The lower effort may reflect disengagement, so the new format should not be judged a success",
               ],
               answer: 3,
               feedback: [
                 "A single rating cannot show which type of load changed.",
                 "Lower effort is only good news when performance holds up or improves.",
-                "The data are limited, but falling scores are a meaningful signal worth acting on.",
+                "They are related evidence, and falling scores are a meaningful signal worth acting on.",
                 "Correct: lower effort with worse performance is a warning sign, not a success.",
               ],
               explain: "Effort ratings must be read alongside performance. Falling effort and falling scores together suggest learners may have stopped working hard on the content.",
@@ -1210,14 +1218,14 @@ Imagine Sam, a learning designer, testing two versions of a spreadsheet tutorial
               type: "single",
               prompt: "Why is measuring separate types of cognitive load described as contested?",
               options: [
-                "It is not contested: measuring each type of load is easy, and researchers fully agree on how",
-                "Research allows only physiological measures, so learners' own ratings of load cannot be used",
+                "It is largely settled: current questionnaires separate the types of load dependably",
+                "Physiological measures are now preferred, and learners' own ratings have mostly been dropped",
                 "Learners may not reliably tell the types apart, and germane load has been redefined",
-                "Nobody has ever tried to measure the separate types of load, so there is no evidence either way",
+                "Researchers have rarely tried to separate the types, so there is little evidence either way",
               ],
               answer: 2,
               feedback: [
-                "This is the opposite of the current situation.",
+                "Whether questionnaires can do this dependably is still debated.",
                 "Self-report ratings are widely used in research.",
                 "Correct: both the measurement and the concept being measured are debated.",
                 "Leppink et al. (2013) is a serious attempt; the debate is about how well it works.",
@@ -1240,10 +1248,10 @@ Imagine Sam, a learning designer, testing two versions of a spreadsheet tutorial
             scenario: "A coding bootcamp teaches loops by giving beginners a large problem straight away: \"Write a program that prints a multiplication table.\" Many students eventually get a working program by trial and error but cannot write a similar program a week later.",
             prompt: "Which explanation from cognitive load theory fits best?",
             options: [
-              "Trial and error always produces durable learning, so the week-later test must have been unfair",
+              "Trial and error tends to produce durable learning, so the later test was probably harder",
               "Means–ends search used up their working memory, leaving little for building a schema of loops",
               "Beginners have small working memories, so they cannot hold a whole program in mind at once",
-              "The task had too little element interactivity for beginners, so there was little worth learning",
+              "The task had low element interactivity for beginners, so there was little in it to learn",
             ],
             answer: 1,
             feedback: [
@@ -1284,9 +1292,9 @@ Imagine Sam, a learning designer, testing two versions of a spreadsheet tutorial
             type: "single",
             prompt: "A teacher says: \"Element interactivity is a fixed property of each topic.\" What is the best correction?",
             options: [
-              "It is fixed for mathematics topics, though it can vary with the learner in other subjects",
+              "It is fixed for structured subjects such as mathematics, but varies with the learner elsewhere",
               "It depends on prior knowledge, since schemas let experts treat clusters as one element",
-              "It depends only on how long the material is, since longer material always contains more elements",
+              "It depends mainly on how long the material is, since longer material contains more elements",
               "It depends on whether the material is presented in the learner's preferred learning style",
             ],
             answer: 1,
@@ -1399,7 +1407,7 @@ Hana chose this last problem deliberately. It changes direction from an increase
 ## How strong is the evidence?
 
 - **Established**: For novices, studying worked examples and completion problems can produce better transfer with less reported effort than solving conventional problems (Paas, 1992). The pairing of examples with problems appears in evidence-rated practice guidance (Pashler et al., 2007).
-- **Established**: Students who learn more from examples tend to generate more self-explanations (Chi et al., 1989). That study showed an association; prompting self-explanation is a reasonable application of it.
+- **Established**: Prompting learners to explain to themselves tends to improve learning. Chi et al. (1989) showed only an association, but a later meta-analysis of 64 research reports on self-explanation prompts found a clear average benefit (Bisra et al., 2018).
 - **Contested**: Exactly how many examples to give and when to switch to independent problems. Module 4 shows that the answer depends on learners' growing expertise.`,
           keyTerms: [
             {
@@ -1416,16 +1424,10 @@ Hana chose this last problem deliberately. It changes direction from an increase
             },
           ],
           exercise: {
-            type: "order",
-            title: "Build an example-to-problem sequence",
-            prompt: "A trainer is teaching new staff to calculate holiday pay. Put these activities in the order that best fits this lesson.",
-            items: [
-              "Study a fully worked calculation, answering \"why this step?\" prompts",
-              "Complete a calculation in which the last two steps are blank",
-              "Calculate holiday pay for a similar case without help",
-              "Calculate holiday pay for a case with an unusual contract that changes one step",
-            ],
-            explain: "The sequence moves from studying a complete example, through partial support, to independent practice, and finally to a variation that tests whether learners understand the method rather than copying a pattern.",
+            type: "reflect",
+            title: "Write an example-to-problem sequence",
+            prompt: "Choose a short procedure from your own field, with three to five steps, that beginners need to learn. Write three things: a fully worked example with one \"why this step?\" prompt, a completion problem on a new case with the last step or steps left blank, and an independent problem on another new case.",
+            guidance: "A strong answer covers these points.\n\n- The worked example shows every step and the result, and its prompt asks the learner to explain a choice, not to copy it.\n- The completion problem uses a different case and keeps the same method. The earlier steps are worked and the later ones are left for the learner.\n- The independent problem gives the situation only, with no steps shown.\n- The three cases differ in their details, so the learner cannot finish by copying.\n\nFor example, for calculating holiday pay: work one full calculation and ask why that weekly figure was used. Then give a second employee with the last two steps blank. Then give a third employee with no steps.",
           },
           check: [
             {
@@ -1433,7 +1435,7 @@ Hana chose this last problem deliberately. It changes direction from an increase
               scenario: "A chemistry teacher gives beginners twenty unfamiliar mole calculation problems to work through with no examples, saying: \"They'll remember it better if they figure it out themselves.\"",
               prompt: "What would this lesson suggest instead?",
               options: [
-                "Avoid problems entirely and show only worked examples, since practice adds nothing once the method is seen",
+                "Replace the problems with worked examples, since practice adds little once the method is seen",
                 "Begin with worked examples and self-explanation prompts, then completion and independent problems",
                 "Give the answers only, without the steps, so that learners can check their own solutions as they go",
                 "Give forty problems instead of twenty, so that the extra practice outweighs the initial difficulty",
@@ -1452,14 +1454,14 @@ Hana chose this last problem deliberately. It changes direction from an increase
               prompt: "Two learners study the same worked example for the same time. Based on Chi et al. (1989), which is more likely to learn more?",
               options: [
                 "The one who copies every step out neatly, so the whole method is in her notes",
-                "Neither: studying worked examples does not lead to learning",
+                "Both about equally, since time spent on the example matters most",
                 "The one who reads it through three times quickly, to fix it in memory",
                 "The one who keeps asking herself why each step follows from the last",
               ],
               answer: 3,
               feedback: [
                 "Copying can happen without thinking about why each step is taken.",
-                "Studying examples can be effective, especially with self-explanation.",
+                "What learners do in that time matters: self-explanation was associated with more learning.",
                 "Rereading is fluent but shallow; it does not explain the steps.",
                 "Correct: generating self-explanations was associated with learning more from examples.",
               ],
@@ -1612,7 +1614,7 @@ He then asks two colleagues from another team to follow the page. Both finish wi
               type: "single",
               prompt: "A colleague says: \"The modality effect proves some students are auditory learners.\" What is the best reply?",
               options: [
-                "No: narration never helps anyone learn, and the effect simply reflects differences in reading speed",
+                "No: the effect mainly reflects differences in reading speed rather than anything about narration",
                 "Yes: narration helps the auditory learners, while on-screen text better suits the visual learners",
                 "Yes, but only for children, whose learning styles are still developing and so easier to match",
                 "No: the effect holds for learners in general, and matching to learning styles is unsupported",
@@ -1704,37 +1706,10 @@ Imagine Grace, an HR trainer, who has inherited a fifteen-minute continuous vide
             },
           ],
           exercise: {
-            type: "classify",
-            title: "Which move fits?",
-            prompt: "For each problem, decide which design move is the best first fix.",
-            categories: ["Segmenting", "Pre-training", "Another fix"],
-            items: [
-              {
-                text: "Learners understand each stage of a continuous water-cycle animation but say the stages arrive faster than they can follow",
-                category: "Segmenting",
-              },
-              {
-                text: "Trainees cannot follow a talk on network routing because they do not know what a router, switch and packet are",
-                category: "Pre-training",
-              },
-              {
-                text: "A worksheet's diagram and its key are on different pages",
-                category: "Another fix",
-              },
-              {
-                text: "A twenty-minute lecture recording covers five separate procedures with no breaks",
-                category: "Segmenting",
-              },
-              {
-                text: "Students meet the terms \"mitosis\", \"chromatid\" and \"spindle\" for the first time in the middle of an explanation of cell division",
-                category: "Pre-training",
-              },
-              {
-                text: "A narrated video also shows the full narration as on-screen text",
-                category: "Another fix",
-              },
-            ],
-            explain: "Segmenting fits when complex, continuous material arrives too fast. Pre-training fits when learners do not yet know the components an explanation relies on. Separated sources (split attention) and duplicated text (redundancy) need the fixes from the previous lesson instead.",
+            type: "reflect",
+            title: "Plan the segments and the pre-training",
+            prompt: "Choose one continuous explanation you give or have studied, such as a video, a talk or a demonstration, that has several connected parts. Write two things. First, a segment plan: list the segments in order, say what each one covers and what the learner does before moving on. Second, a pre-training activity of five minutes or less: name three to five components learners must know first, and write the short task they do with them.",
+            guidance: "A strong answer covers these points.\n\n- Each segment ends where an idea or task ends, not after a fixed number of minutes.\n- The learner controls when the next segment starts, and has something short to do first, such as writing one sentence.\n- The segments together still cover all the essential content.\n- The pre-training teaches what each component is called and does. It leaves the explanation of how they work together for later.\n- The pre-training task is active, such as labelling or matching, not a list to read.\n\nFor example, take a talk on how a home heating system works. Pre-training: learners match boiler, pump, radiator and thermostat to a one-line description of each. Segments: heating the water, moving it round the house, giving out the heat, and switching off at the set temperature. After each one, learners say in a sentence what has just happened, then press \"next\".\n\nIf your material has a layout problem instead, such as a diagram on a different page from its key, fix that first with the moves from the previous lesson.",
           },
           check: [
             {
@@ -1742,7 +1717,7 @@ Imagine Grace, an HR trainer, who has inherited a fifteen-minute continuous vide
               scenario: "A medical school shows first-year students a continuous ten-minute animation of how the kidney filters blood. Students say the first two minutes were fine, then \"everything blurred together\". There is no on-screen text and the narration is clear.",
               prompt: "Which change is most likely to help?",
               options: [
-                "Remove the narration and let students work out the whole filtering process from the visuals alone",
+                "Remove the narration and let students work out the filtering process from the visuals",
                 "Play the whole animation twice in a row, so students can catch the parts they missed the first time",
                 "Split it into learner-paced segments and pre-train the names and roles of the main structures",
                 "Add the full narration as on-screen text, so students can reread whatever they missed when it was spoken",
@@ -1762,7 +1737,7 @@ Imagine Grace, an HR trainer, who has inherited a fifteen-minute continuous vide
               options: [
                 "It fixes a layout problem, such as labels that are separated from the parts they describe",
                 "It keeps the essential content but teaches the components earlier, so learners juggle fewer new elements at once",
-                "It removes the hardest parts of the explanation, so learners face fewer ideas overall",
+                "It takes the harder ideas out of the explanation, so learners face fewer of them",
                 "It replaces the full explanation with a glossary that learners can consult when they need it",
               ],
               answer: 1,
@@ -1863,7 +1838,7 @@ Imagine Grace, an HR trainer, who has inherited a fifteen-minute continuous vide
             prompt: "What is this change, and why might it help?",
             options: [
               "Weeding: content has been cut so that each clip carries less material to process",
-              "Signalling: arrows now point learners to the key parts of the screen in each clip",
+              "Signalling: arrows and highlights now point learners to the key parts of the screen in each clip",
               "Pre-training: learners now learn the names of the components before the main explanation",
               "Segmenting: learners control the pace, so each step can be processed before the next",
             ],
@@ -1964,23 +1939,10 @@ Imagine Hana's adult numeracy class from Module 3, now three lessons into percen
             },
           ],
           exercise: {
-            type: "predict",
-            title: "Predict a faded example",
-            language: "javascript",
-            code: `const steps = ["change", "divide", "times100"];
-const faded = 2;
-const shown = steps.map((s, i) => (i >= steps.length - faded ? "____" : s));
-console.log(shown.join(" | "));`,
-            prompt: "This code builds one example in a backward-faded sequence by blanking steps from the end. What does it print?",
-            accept: [
-              "change | ____ | ____",
-              "change|____|____",
-              "change | ___ | ___",
-              "change|___|___",
-              "change | __ | __",
-              "change|__|__",
-            ],
-            explain: "With faded = 2, any step whose index is at least 3 − 2 = 1 is replaced by a blank. Only the first step, \"change\", is still shown. That is backward fading: the last steps are handed to the learner first.",
+            type: "reflect",
+            title: "Write a backward-faded sequence",
+            prompt: "Choose a three-step procedure that beginners in your field need to learn. Write a backward-faded sequence of four examples, each on a new case, and show which steps are worked and which are left blank. Then write one first-step check, and say what answer would let a learner skip ahead and what you would do if they could not give it.",
+            guidance: "A strong answer covers these points.\n\n- Example 1 shows all three steps. Example 2 leaves step 3 blank. Example 3 leaves steps 2 and 3 blank. Example 4 leaves all three.\n- Each example uses a new case but the same method, so learners cannot copy the earlier answer.\n- The first-step check asks for the first step only, on a case they have not seen.\n- The decision depends on what the learner does, not on a fixed date or on how confident they feel.\n\nFor example, scaling a recipe has three steps: divide the new number of servings by the old one, multiply each quantity by the result, then round to an amount you can measure. Example 1 works all three steps for going from 4 servings to 6, starting with 6 ÷ 4 = 1.5. Example 2 goes from 2 to 5 and leaves the rounding. Example 3 goes from 5 to 6 and leaves the multiplying and rounding. Example 4 goes from 8 to 6 with nothing worked.\n\nThe check could be: \"A recipe serves 5 and you need 8. What do you work out first?\" A learner who quickly writes 8 ÷ 5 can go to example 4. A learner who writes 5 ÷ 8, or is not sure, works through examples 2 and 3 with support.",
           },
           check: [
             {
@@ -1991,7 +1953,7 @@ console.log(shown.join(" | "));`,
                 "The expertise reversal effect: guidance they do not need has become redundant load",
                 "Finance staff have smaller working memories than new starters, so detail overloads them",
                 "Experienced staff were not motivated to read it carefully, so the design is irrelevant",
-                "The tutorial has too little guidance for anyone, and new starters simply did not notice",
+                "The tutorial gives too little guidance for the task, which new starters were slower to notice",
               ],
               answer: 0,
               feedback: [
@@ -2043,7 +2005,7 @@ Kirschner, Sweller and Clark (2006) argued that minimally guided instruction, in
 
 It did not settle it. Hmelo-Silver, Duncan and Chinn (2007) replied that problem-based and inquiry learning, as they are actually practised, are not minimally guided at all. They are heavily scaffolded, with structured tasks, guidance and support, and they can be effective. Part of the disagreement was about what counts as "minimal guidance".
 
-Alfieri, Brooks, Aldrich and Tenenbaum (2011) offers a useful middle position. In their meta-analysis, unassisted discovery tended to be less effective than explicit instruction. But enhanced discovery, with guidance such as feedback, worked examples or prompts for explanation, tended to be more effective than other forms of instruction.
+Alfieri, Brooks, Aldrich and Tenenbaum (2011) offer a useful middle position. In their meta-analysis, unassisted discovery tended to be less effective than explicit instruction. But enhanced discovery, with guidance such as feedback, worked examples or prompts for explanation, tended to be more effective than other forms of instruction.
 
 Two more findings complicate a simple "always tell first" rule:
 
@@ -2091,7 +2053,7 @@ Imagine a secondary school science department divided over Year 7 lessons on ele
 
 ## How strong is the evidence?
 
-- **Established**: Unassisted discovery tends to be less effective than explicit instruction, while guided discovery tends to be more effective than other forms (Alfieri et al., 2011).
+- **Established**: Unassisted discovery tends to be less effective than explicit instruction, while guided discovery tends to be more effective than other forms of instruction. Alfieri et al. (2011) pooled 164 studies in two meta-analyses.
 - **Contested**: The broad claim that minimally guided approaches such as problem-based and inquiry learning do not work (Kirschner et al., 2006), given the reply that these approaches are heavily scaffolded in practice (Hmelo-Silver et al., 2007).
 - **Contested**: How widely productive failure applies (Kapur, 2008).
 - **Unsupported**: That CLT says learning should feel effortless, or that it supports matching teaching to learning styles.`,
@@ -2152,10 +2114,10 @@ Imagine a secondary school science department divided over Year 7 lessons on ele
               scenario: "At a staff meeting, a teacher says: \"Kirschner, Sweller and Clark proved in 2006 that inquiry learning doesn't work, so we should stop all project work.\"",
               prompt: "Which response best reflects this lesson?",
               options: [
-                "The teacher is right: the 2006 paper settled the debate, so project work should be replaced with direct teaching",
+                "The teacher is right: the 2006 paper showed direct teaching beats project work, so replace it",
                 "That paper argued minimal guidance is weak for novices, but scaffolded inquiry can work; the issue is how much guidance",
-                "The paper has since been disproved, so how much guidance a project gives does not really matter for learning",
-                "Project work is only a problem for older students, so it can stay in the lower years without change",
+                "Later replies overturned the paper, so the amount of guidance in a project matters much less",
+                "The concern applies mainly to older students with more subject knowledge, so project work can stay as it is in lower years",
               ],
               answer: 1,
               feedback: [
@@ -2171,9 +2133,9 @@ Imagine a secondary school science department divided over Year 7 lessons on ele
               prompt: "A designer says: \"CLT means I should make every task feel as easy as possible.\" What is the best correction?",
               options: [
                 "CLT targets extraneous load, not thinking effort; some harder-feeling tasks produce more durable learning",
-                "Correct: lower effort always means better learning, so the easiest version is the best one",
-                "CLT says tasks should be as hard as possible, because struggle is what builds schemas",
-                "CLT is only about attention, not effort, so how easy a task feels is irrelevant to it",
+                "That is right: lower effort usually signals better learning, so choose the easiest version",
+                "CLT favours harder tasks, because the effort of struggling is what builds schemas",
+                "CLT is mainly a theory of attention, so how effortful a task feels falls outside it",
               ],
               answer: 0,
               feedback: [
@@ -2305,7 +2267,7 @@ Comparing your paragraph with the summary is itself retrieval practice with feed
               type: "single",
               prompt: "You plan to revise this course. Which plan best reflects the evidence mentioned in this lesson?",
               options: [
-                "Use strictly expanding gaps between sessions, because they are proven to be best",
+                "Use expanding gaps between sessions, since they have been shown to beat equal gaps",
                 "Highlight the key sentences in each lesson, then reread only the highlighted parts",
                 "Reread all the lessons twice on the night before, so they are fresh in your mind",
                 "Answer the prompts from memory in several sessions spread over a few weeks",
@@ -2336,9 +2298,9 @@ Comparing your paragraph with the summary is itself retrieval practice with feed
             prompt: "What change does this module suggest?",
             options: [
               "Fade the examples for pre-test passers, since full ones can hinder them, and keep full ones for others",
-              "Ignore the pattern, because worked examples help every learner, and the low scores must have another cause",
-              "Give everyone even more fully worked examples, so that the confused learners get the extra support they need",
-              "Remove all worked examples for everyone, since some learners find them slow and confusing",
+              "Keep the examples, since they help most learners, and look for another cause of the low scores",
+              "Give the whole group more fully worked examples, so the confused learners get extra support",
+              "Swap the worked examples for problems across the group, since some learners find them slow",
             ],
             answer: 0,
             feedback: [
@@ -2388,15 +2350,15 @@ Comparing your paragraph with the summary is itself retrieval practice with feed
             type: "single",
             prompt: "What did Alfieri, Brooks, Aldrich and Tenenbaum (2011) find about discovery-based instruction?",
             options: [
-              "Explicit instruction was always less effective than any form of discovery, guided or unassisted",
-              "Discovery learning had no measurable effect in any form, so the choice of method made no difference",
-              "All forms of discovery learning, including unassisted, were more effective than explicit instruction",
+              "Explicit instruction tended to do worse than discovery, whether the discovery was guided or not",
+              "Discovery and explicit instruction performed about equally, with or without guidance",
+              "Discovery learning, including the unassisted kind, tended to beat explicit instruction",
               "Unassisted discovery tended to do worse than explicit teaching, and guided discovery better than other forms",
             ],
             answer: 3,
             feedback: [
               "This reverses the finding for unassisted discovery.",
-              "Guided discovery showed benefits.",
+              "Guided discovery showed benefits, and unassisted discovery tended to do worse.",
               "Unassisted discovery tended to be less effective.",
               "Correct: the type of discovery matters, and guidance makes the difference.",
             ],
@@ -2407,9 +2369,9 @@ Comparing your paragraph with the summary is itself retrieval practice with feed
             scenario: "A trainer reads Kirschner, Sweller and Clark (2006) and decides to cancel all case-based group work in a management course, replacing it with lectures.",
             prompt: "Which consideration from this module is most important before deciding?",
             options: [
-              "Whether the lectures can include more seductive details to keep the managers interested",
+              "Whether the lectures can include lively anecdotes to keep the managers interested",
               "Whether the group work is really unguided, since scaffolded case work may be effective",
-              "Nothing further: the 2006 paper is uncontested, so cancelling the group work is clearly right",
+              "The 2006 paper's conclusion, which supports replacing the group work with lectures as planned",
               "Whether learners prefer lectures, since preferred formats lead to more engaged learning",
             ],
             answer: 1,
@@ -2437,6 +2399,8 @@ You will audit it for cognitive load and attention problems, redesign it, and th
 
 **The check.** A **think-aloud** means asking someone to say what they are thinking as they work through the material, while you watch and take notes without helping. Note where they hesitate, misread, go back or search. Then give them three or more transfer questions that you wrote for this project, not the material's own practice items, and a single effort rating. You are testing the material, not the person.
 
+This check finds problems that remain in the redesign, through what you observe and the errors people make. You have nothing to compare it with, so the effort rating is descriptive only. It cannot show that the redesign is better than the original.
+
 **Ethics.** Ask for consent, explain that the person can stop at any time, and do not record names or any other personal data. Use written notes rather than audio or video recordings.
 
 Finish with a short write-up that labels the main claims you relied on as **Established**, **Contested** or **Unsupported**, and that is honest about what a check with one or two people can and cannot show.`,
@@ -2444,6 +2408,7 @@ Finish with a short write-up that labels the main claims you relied on as **Esta
       "The material is real and used by real learners, and the write-up states the target learners, their likely prior knowledge and one clear learning goal",
       "The audit log lists at least eight specific issues, each with its location, the principle involved, an intrinsic or extraneous label for the stated goal, and a severity rating",
       "The redesign fixes at least the four most severe extraneous issues and keeps all essential content, with a before-and-after note for each change",
+      "For the most demanding part of the material, the redesign includes either a worked example followed by completion and independent practice, or a plan for learner-paced segments with any pre-training",
       "The check uses one or two people from the intended audience, a think-aloud or observed attempt, at least three transfer questions written for this project rather than reused from the material, and a single effort rating, with consent and no personal data recorded",
       "The write-up (400 to 600 words) links each change to a principle from the course, labels the main claims as Established, Contested or Unsupported, and states the limits of the check",
     ],
@@ -2471,10 +2436,11 @@ Finish with a short write-up that labels the main claims you relied on as **Esta
       {
         id: "redesign",
         title: "Redesign the material",
-        description: "Fix the most severe extraneous issues first, and sequence any high intrinsic load with moves such as worked examples, pre-training or segmenting. Keep a before-and-after note for every change. Check that every essential idea from the original is still present. This takes about 55 minutes.",
+        description: "Fix the most severe extraneous issues first, and sequence any high intrinsic load with moves such as worked examples, pre-training or segmenting. For the most demanding part, write either a worked example followed by completion and independent practice, or a plan for learner-paced segments with any pre-training. Keep a before-and-after note for every change. Check that every essential idea from the original is still present. This takes about 55 minutes.",
         checks: [
           "At least the four most severe extraneous issues are fixed",
           "Every change has a before-and-after note naming its principle",
+          "The most demanding part has a worked-example sequence or a segment plan",
           "A side-by-side check confirms no essential content was removed",
         ],
       },
@@ -2491,7 +2457,7 @@ Finish with a short write-up that labels the main claims you relied on as **Esta
       {
         id: "run-the-check",
         title: "Run the check with one or two people",
-        description: "Ask one or two people from the intended audience to work through the redesigned material while thinking aloud. Take notes on hesitations, misreadings, back-tracking and searching, without helping. Then give the effort rating and the transfer questions. Record no names or other personal data. This takes about 25 minutes.",
+        description: "Ask one or two people from the intended audience to work through the redesigned material while thinking aloud. Take notes on hesitations, misreadings, back-tracking and searching, without helping. Then give the effort rating and the transfer questions. Record no names or other personal data. Allow 20 to 30 minutes per person.",
         checks: [
           "Consent was obtained and no personal data was recorded",
           "Your notes record specific moments of hesitation or confusion, or clearly state that there were none",
@@ -2501,7 +2467,7 @@ Finish with a short write-up that labels the main claims you relied on as **Esta
       {
         id: "write-up",
         title: "Write up and reflect",
-        description: "Write 400 to 600 words covering the audit, the main changes and why, what the check showed, and what you would change next. Label the main claims you relied on as Established, Contested or Unsupported, and explain what one or two people can and cannot tell you. This takes about 15 minutes.",
+        description: "Write 400 to 600 words covering the audit, the main changes and why, what the check showed, and what you would change next. Label the main claims you relied on as Established, Contested or Unsupported, and explain what one or two people can and cannot tell you. This takes about 30 minutes.",
         checks: [
           "Each main change is linked to a principle from the course",
           "At least three claims are labelled Established, Contested or Unsupported",
@@ -2543,15 +2509,15 @@ Finish with a short write-up that labels the main claims you relied on as **Esta
       {
         criterion: "Quality of the redesign",
         levels: {
-          excellent: "The most severe extraneous issues are fixed cleanly, intrinsic load is sequenced, and all essential content remains.",
-          proficient: "Major extraneous issues are fixed and content is intact, but some fixes are partial or intrinsic load is not sequenced.",
+          excellent: "The most severe extraneous issues are fixed cleanly, the most demanding part is sequenced with examples and practice or with segments, and all essential content remains.",
+          proficient: "Major extraneous issues are fixed and content is intact, but some fixes are partial, or the example sequence or segment plan for the most demanding part is thin.",
           developing: "Changes are cosmetic, add new extraneous load, or remove essential content to make the material easier.",
         },
       },
       {
         criterion: "Design of the check",
         levels: {
-          excellent: "Consent, a clear think-aloud script, at least three new transfer questions and an effort rating, used together to judge the redesign.",
+          excellent: "Consent, a clear think-aloud script, at least three new transfer questions and an effort rating, used together to find remaining problems in the redesign.",
           proficient: "The check is ethical and uses new questions, but the script or the use of the effort rating is thin.",
           developing: "The check reuses practice items, relies on opinion alone, or lacks consent or data care.",
         },
@@ -2567,13 +2533,13 @@ Finish with a short write-up that labels the main claims you relied on as **Esta
       {
         criterion: "Honest reflection",
         levels: {
-          excellent: "The write-up states clearly what one or two people can and cannot show, interprets effort and performance together, and plans a sensible next step.",
+          excellent: "The write-up states clearly what one or two people can and cannot show, reads the effort rating beside the transfer answers without claiming improvement, and plans a sensible next step.",
           proficient: "The limits are mentioned and a next step is given, but interpretation is brief.",
           developing: "The write-up overclaims from the check or offers no next step.",
         },
       },
     ],
-    estimatedMinutes: 180,
+    estimatedMinutes: 220,
     stretch: [
       "Create a faded version of the material for more experienced learners and explain which guidance you removed, and why, using the expertise reversal effect",
       "Run the original with one person and the redesign with another, then write about why this comparison is suggestive rather than conclusive",
@@ -2588,17 +2554,17 @@ Finish with a short write-up that labels the main claims you relied on as **Esta
         scenario: "A student revises for an exam with the television on, her phone face up beside her, and a messaging app open on her laptop. She replies to messages every few minutes and says she is \"good at multitasking\".",
         prompt: "Which advice is best supported by this course?",
         options: [
-          "Keep the phone in view but switched off, because research has proved this removes all of the costs",
-          "Add short background trivia videos between topics, so she stays alert and interested for longer",
-          "Batch messages into planned breaks to cut costly switches; moving the phone away may help, but that is contested",
-          "Keep everything as it is, because young people who grew up with phones are natural multitaskers",
+          "Keep the phone in view but silenced, which research shows removes the cost of distraction",
+          "Answer each message at once, so that unread ones stop taking up her working memory",
+          "Batch messages into planned breaks; moving the phone away may help, but that is contested",
+          "Keep the apps open but answer only short messages, since brief replies carry no switch cost",
         ],
         answer: 2,
         feedback: [
           "The mere-presence effect is contested, and nothing removes all switch costs.",
-          "Extra irrelevant material competes for attention.",
+          "Each reply is another switch away from revision, so this keeps the cost she needs to cut.",
           "Correct: switch costs are established, and the advice is honest about the contested phone finding.",
-          "There is no good evidence that any group multitasks without cost.",
+          "The cost comes from switching tasks, so even a brief reply carries one.",
         ],
         explain: "Task switching has established costs (Monsell, 2003). Batching messages reduces switches; the phone-presence finding (Ward et al., 2017) should be presented as contested.",
       },
@@ -2632,9 +2598,9 @@ Finish with a short write-up that labels the main claims you relied on as **Esta
         prompt: "Which demands are extraneous for the goal of learning to connect to the database?",
         options: [
           "The interacting ideas of connection string, credentials and error handling; the layout is intrinsic",
-          "Everything in the guide is intrinsic, because all of it is about connecting to databases",
+          "The whole guide is intrinsic load, because each part of it is about connecting to databases",
           "The duplicated snippets and the distant line-by-line table; the interacting ideas are intrinsic",
-          "Everything in the guide is extraneous, because the topic is hard for new programmers",
+          "The hard parts are extraneous load, because new programmers struggle with this topic",
         ],
         answer: 2,
         feedback: [
@@ -2651,7 +2617,7 @@ Finish with a short write-up that labels the main claims you relied on as **Esta
         options: [
           "Experienced learners have been trained to enlarge their working memory, so it holds more at once",
           "Schemas in long-term memory let experienced learners treat clusters of elements as single units",
-          "Element interactivity depends only on the length of the task, which feels shorter to experts",
+          "Element interactivity follows the length of the task, which feels shorter to experienced learners",
           "Some learners have learning styles that suit the task, so its elements feel connected",
         ],
         answer: 1,
@@ -2668,10 +2634,10 @@ Finish with a short write-up that labels the main claims you relied on as **Esta
         scenario: "A team pilots a redesigned onboarding module. Learners' mean effort ratings drop compared with the old version, and their scores on new transfer questions stay about the same.",
         prompt: "What is the most reasonable conclusion?",
         options: [
-          "The redesign definitely reduced intrinsic load, because the learners reported much less effort overall",
+          "The redesign reduced intrinsic load, as shown by the learners reporting much less effort",
           "Similar scores with less effort are encouraging, but not proof, since ratings cannot show which load fell",
           "The redesign failed, because transfer scores did not rise even though learners found the new version easier",
-          "Effort ratings prove the module is now perfect, so no further changes or evaluation are needed",
+          "The redesign is ready to roll out, as lower effort ratings show the module now works well",
         ],
         answer: 1,
         feedback: [
@@ -2705,7 +2671,7 @@ Finish with a short write-up that labels the main claims you relied on as **Esta
         type: "single",
         prompt: "Which statement about the modality effect is accurate?",
         options: [
-          "It shows that text should never be used in teaching, since speech is always processed better",
+          "It shows that speech is processed better than text, so narration should replace written material",
           "It shows that some learners are auditory learners who need narration rather than text",
           "For short animations, narration can work better than on-screen text for learners in general",
           "It shows that narration and identical on-screen text together are best, as both channels are used",
@@ -2755,9 +2721,9 @@ Finish with a short write-up that labels the main claims you relied on as **Esta
         scenario: "A coding bootcamp's second-month students, who now write loops fluently, are still given line-by-line worked examples for every loop exercise. Several say the examples slow them down, and their progress has stalled.",
         prompt: "What does this course suggest?",
         options: [
-          "Remove all guidance from the whole course, including the worked examples for beginners",
+          "Take the worked examples out of the whole course, so that beginners and experienced students alike solve problems",
           "Add more detailed worked examples, so these students have even more support on every step",
-          "Change nothing, because worked examples always help, whatever the learner already knows",
+          "Keep the course as it is, since worked examples help learners at any level of knowledge",
           "Fade their guidance: completion problems, then varied full problems, checking with first-step questions",
         ],
         answer: 3,
@@ -2773,14 +2739,14 @@ Finish with a short write-up that labels the main claims you relied on as **Esta
         type: "single",
         prompt: "What was the main point of Hmelo-Silver, Duncan and Chinn's (2007) reply to Kirschner, Sweller and Clark (2006)?",
         options: [
-          "Working memory has no real limits, so learners in inquiry lessons do not need any guidance",
-          "Explicit instruction never works, so teachers should replace it with inquiry learning",
+          "Motivation in inquiry lessons is high enough that working memory limits matter little",
+          "Inquiry learning is generally more effective than explicit instruction and should replace it in classrooms",
           "Inquiry and problem-based learning, as actually practised, are heavily scaffolded and can work",
-          "Discovery learning should always be unassisted, so that learners construct their own understanding",
+          "Discovery works best unassisted, so that learners construct their own understanding",
         ],
         answer: 2,
         feedback: [
-          "The reply did not deny working memory limits.",
+          "The reply did not argue that motivation removes working memory limits.",
           "The reply defended scaffolded inquiry; it did not reject explicit instruction.",
           "Correct: the reply challenged the description of these approaches as minimal guidance.",
           "The reply emphasised scaffolding, the opposite of unassisted discovery.",

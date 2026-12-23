@@ -267,7 +267,7 @@ Imagine Leon, a trainee pharmacy technician. He must learn 60 drug names and the
                 category: "Spaced practice",
               },
               {
-                text: "Rereading one chapter five times in a row on Sunday afternoon",
+                text: "Four 15-minute reviews of one chapter on Sunday evening, with short breaks between them",
                 category: "Massed practice",
               },
               {
@@ -275,7 +275,7 @@ Imagine Leon, a trainee pharmacy technician. He must learn 60 drug names and the
                 category: "Spaced practice",
               },
               {
-                text: "A full-day induction course with no follow-up",
+                text: "Three evening sessions in one week, each on a different topic that is never revisited",
                 category: "Massed practice",
               },
               {
@@ -283,7 +283,7 @@ Imagine Leon, a trainee pharmacy technician. He must learn 60 drug names and the
                 category: "Spaced practice",
               },
             ],
-            explain: "Spacing is about when practice on the same material happens. Sessions on the same content separated by days or weeks are spaced. The same content repeated within one sitting, or a single long session with no return, is massed, however hard it feels.",
+            explain: "Spacing is about when practice on the same material happens. Sessions on the same content separated by days or weeks are spaced. The same content repeated within one evening is massed, even with short breaks. So is a topic covered in a single session with no return, even if other topics fill the rest of the week.",
           },
           check: [
             {
@@ -508,7 +508,7 @@ Cepeda et al. (2008) ran a large online study in which people studied material i
 
 Picture a set of hills, one for each retention interval, with retention on the vertical axis and gap length along the bottom. Each hill has a peak, the best gap. As the retention interval grows, the peaks move to the right, and the line joining them is the "ridgeline". Each hill is steeper on its left side than on its right.
 
-This fits the earlier review by Cepeda et al. (2006). And in a multi-year study of foreign language vocabulary, Bahrick et al. (1993) found that longer intervals between relearning sessions gave better long-term retention, even though relearning felt harder.
+This fits the earlier review by Cepeda et al. (2006). And in a multi-year study of foreign language vocabulary, Bahrick et al. (1993), a study of four people, found that longer intervals between relearning sessions gave better long-term retention, even though relearning felt harder.
 
 ## Rules of thumb you can defend
 
@@ -782,7 +782,7 @@ Imagine Hana, a law student who needs to retain 120 case names for exams 70 days
 | Uniform | 14, 28, 42, 56 | 4 | 14 days |
 | Expanding | 1, 4, 11, 25, 53 | 5 | 17 days |
 
-1. **Same horizon.** Both plans finish with a review a couple of weeks before the exam, which suits a retention interval of weeks.
+1. **Same horizon.** Both plans finish with a review a couple of weeks before the exam, which suits a retention interval of weeks. Neither yet has a last check near the exam. In Module 3 you will add a last review a few days before it.
 2. **Cost.** The expanding plan uses one extra review per card, 120 extra retrievals, mostly in the first days, when recall is easiest.
 3. **Evidence.** Neither shape is shown to be better at the scale of her plan. Karpicke and Roediger's (2007) gaps were within one session, and a meta-analysis found no reliable overall difference (Latimier et al., 2021).
 4. **Decision.** She chooses the uniform plan for workload reasons: it spreads the work evenly and avoids a day-1 review that would be very easy. Any card she misses goes on a short list that she reviews again a few days later, whatever the plan says.
@@ -1761,7 +1761,7 @@ Skills are procedures: solving equations, writing code, taking a blood pressure 
 
 ## Successive relearning
 
-**Successive relearning** combines retrieval and spacing in a particular way. Rawson and Dunlosky (2011) support practising retrieval until each item is answered correctly, then relearning the items in the same way in later, spaced sessions.
+**Successive relearning** combines retrieval and spacing in a particular way. Rawson and Dunlosky (2011) support practising retrieval until each item is answered correctly, then relearning the items in the same way in later, spaced sessions. Their own recommendation was stricter: recall each item correctly three times in the first session, then relearn it in three later sessions.
 
 A simple version, using a criterion chosen for this course of one correct recall per session:
 
@@ -1930,15 +1930,15 @@ She plans three sessions a week apart for all three kinds of material. Only the 
             options: [
               "Explaining, without notes, why a second exposure produces a faster immune response",
               "Applying the idea to a new case, such as why booster doses are given",
-              "Comparing vaccination with natural infection in a short written answer",
+              "Copying out the textbook's table comparing vaccination with natural infection",
               "Rereading the same textbook paragraph at each revisit until it feels clear and familiar",
               "Answering the same five recall questions, word for word, at every revisit",
             ],
-            answers: [0, 1, 2],
+            answers: [0, 1],
             feedback: [
               "Correct: explaining from memory is retrieval of the relationships that make up the concept.",
               "Correct: applying the idea to a new case builds understanding beyond one answer's wording.",
-              "Correct: comparison requires retrieving and relating ideas.",
+              "Copying needs no retrieval. Writing the comparison from memory would be a good spaced activity.",
               "Rereading involves no retrieval and tends to create a feeling of familiarity rather than understanding.",
               "Identical questions can be learned as answers to those questions. Fresh questions each time test the concept itself.",
             ],
@@ -2360,11 +2360,11 @@ The total is about 125 minutes, less than the original three hours. Staff who mi
                 category: "Adds spacing",
               },
               {
-                text: "Managers checking in as staff use the new procedure on real cases",
+                text: "Managers giving support and feedback when staff use the new procedure",
                 category: "Supports transfer",
               },
               {
-                text: "Giving staff real tasks that need the training soon after it",
+                text: "Making sure staff have the opportunity and equipment to apply the new procedure",
                 category: "Supports transfer",
               },
               {
@@ -2376,7 +2376,7 @@ The total is about 125 minutes, less than the original three hours. Staff who mi
                 category: "Measures retention",
               },
             ],
-            explain: "Splitting events and scheduling follow-up retrieval add spacing. Manager support and real tasks address the work environment that transfer research highlights. Delayed checks, rather than surveys on the day, show what was retained.",
+            explain: "Splitting events and scheduling follow-up retrieval add spacing. Manager support and the opportunity to apply the training address the work environment that transfer research highlights. Delayed checks, rather than surveys on the day, show what was retained.",
           },
           check: [
             {
@@ -2534,7 +2534,7 @@ The total is about 125 minutes, less than the original three hours. Staff who mi
 
 Bjork, Dunlosky and Kornell (2013) review evidence that learners' intuitions about how they learn are often wrong. A central reason is **fluency**: when material feels easy to process, we read that ease as a sign of learning. Massed repetition makes material feel more and more familiar. A spaced session, by contrast, starts with forgetting, and forgetting feels like failure.
 
-Kornell (2009) showed this with flashcards. For most participants, spacing a stack of cards was more effective than massing it. Yet most participants believed massing had worked better. The same pattern appears elsewhere. In Kornell and Bjork (2008), interleaving paintings by different artists improved learners' ability to classify new paintings, but most participants believed blocking had helped more. And in Roediger and Karpicke (2006), students who restudied were more confident than students who practised recall, although the recall group did better after two days and after a week.
+Kornell (2009) showed this with flashcards. For most participants, spacing a stack of cards was more effective than massing it. Yet most participants believed massing had worked better. The same pattern appears elsewhere. In Kornell and Bjork (2008), interleaving paintings by different artists improved learners' ability to classify new paintings, but most participants believed blocking had helped more. And in Roediger and Karpicke (2006), recall practice beat restudying after two days and after a week. In a second experiment, students who only restudied predicted they would remember more than students who practised recall, yet they recalled less a week later.
 
 Bjork and colleagues call conditions such as spacing, interleaving and retrieval **desirable difficulties**: they feel harder but produce more durable learning. The [Desirable difficulty](https://en.wikipedia.org/wiki/Desirable_difficulty) article gives an overview.
 
@@ -2731,7 +2731,7 @@ Imagine Marcus, a nurse on a part-time degree. His first plan, "revise two hours
 | Backup | None | If a shift runs late, do the minimum before bed |
 | Review | None | Sunday: check the log and adjust next week |
 
-After the first week his log shows two missed bus sessions, both after late shifts, and two minimum sessions done before bed. He keeps the plan and moves Thursday's longer session to Saturday, his usual day off.
+After the first week his log shows two missed bus sessions, both after late shifts, and two minimum sessions done before bed. He keeps the plan, but because late shifts caused both misses, he now plans only the five-card minimum on days with a late shift and saves the practice question for his next day off.
 
 ## Real-world applications
 
@@ -2834,7 +2834,7 @@ Weaker answers keep vague goals, plan for an ideal week, or treat a missed sessi
 
 ## What a missed session costs
 
-A missed session lengthens a gap. Module 1 showed that gaps somewhat too long cost less than gaps that are too short (Cepeda et al., 2008). In a multi-year vocabulary study, Bahrick et al. (1993) found that longer intervals between relearning sessions gave better long-term retention, even though relearning felt harder. So one missed session is usually a modest cost, not a disaster.
+A missed session lengthens a gap. Module 1 showed that gaps somewhat too long cost less than gaps that are too short (Cepeda et al., 2008). In a multi-year vocabulary study of four people, Bahrick et al. (1993) found that longer intervals between relearning sessions gave better long-term retention, even though relearning felt harder. So one missed session is usually a modest cost, not a disaster.
 
 If the gap grows very long, more items will fail at the next session. That is not wasted effort. You see the correct answers, relearn them and continue. The real damage comes from the reactions: cramming every missed session into one sitting, or abandoning the plan.
 
@@ -2883,7 +2883,7 @@ Lena loses some ground on words she has to relearn, but she keeps going, which m
 ## How strong is the evidence?
 
 - **Established**: Gaps that are somewhat too long cost less than gaps that are too short (Cepeda et al., 2008), so a missed session that lengthens a gap is usually a modest cost.
-- One multi-year study of vocabulary points the same way: longer intervals between relearning sessions gave better long-term retention, even though relearning felt harder (Bahrick et al., 1993). It is a single study, so treat it as supporting the point rather than settling it.
+- One multi-year study of vocabulary points the same way: longer intervals between relearning sessions gave better long-term retention, even though relearning felt harder (Bahrick et al., 1993). It is a single study of only four people (the authors themselves), so treat it as supporting the point rather than settling it.
 - Specific backlog strategies, such as prioritising recent errors or pausing new items, are reasoned advice based on the principles above, not tested findings.
 - **Unsupported**: The belief that doing all missed sessions in one day restores the plan. That is massed practice by another name.`,
           keyTerms: [
@@ -3003,7 +3003,7 @@ Lena loses some ground on words she has to relearn, but she keeps going, which m
               "A specific goal naming the activity, amount and days",
               "An if-then backup for the most likely disruption",
               "A rule that a missed session means restarting the plan",
-              "Moving the week's reviews to one long weekend session",
+              "Moving the week's reviews to one weekend session",
             ],
             answers: [0, 1, 2],
             feedback: [
@@ -3066,7 +3066,7 @@ Lena loses some ground on words she has to relearn, but she keeps going, which m
 
 ## Timing changes the answer
 
-Roediger and Karpicke (2006) compared students who restudied a prose passage with students who practised recalling it. On a test five minutes later, the restudy group did better. After two days, and after a week, the recall group did better. The restudiers were also more confident.
+Roediger and Karpicke (2006) compared students who restudied a prose passage with students who practised recalling it. On a test five minutes later, the restudy group did better. After two days, and after a week, the recall group did better. In a second experiment, students who only restudied were also more confident.
 
 The ranking of the two methods flipped depending on when the test came. The timing of a test is part of what it measures. An immediate test measures what is accessible now. A **delayed test** measures retention. If your goal is retention, only the second answers your question.
 
@@ -3497,8 +3497,8 @@ If you design or deliver learning, the [Instructional Design track](#/courses?tr
             ],
             answer: 1,
             feedback: [
-              "There were differences, and restudiers, not the recall group, were more confident.",
-              "Correct: the ranking flipped with the delay, and restudiers were more confident.",
+              "There were differences: the ranking depended on how long after study the test came.",
+              "Correct: the ranking of the two methods flipped with the delay.",
               "Restudy was ahead on the five-minute test.",
               "Recall practice was ahead after two days and a week.",
             ],
@@ -3531,15 +3531,15 @@ If you design or deliver learning, the [Instructional Design track](#/courses?tr
               "Asks the knowledge in new forms rather than repeating practice questions",
               "Taken days or weeks after the last session, without restudy beforehand",
               "Written before practice starts and kept aside",
-              "Taken with the practice notes open, to reduce anxiety",
+              "Taken from memory, with the practice notes put away",
             ],
-            answers: [1, 2, 3],
+            answers: [1, 2, 3, 4],
             feedback: [
               "That is an immediate test, which measures current access rather than retention.",
               "Correct: new forms test the knowledge rather than memory for specific items.",
               "Correct: a cold test after a real delay measures retention.",
               "Correct: writing it in advance stops practice drifting towards it.",
-              "With notes open the test measures look-up, not what learners can retrieve from memory.",
+              "Correct: with notes open, the test would measure look-up rather than retrieval from memory.",
             ],
             explain: "Delayed, cold, closed-book, unseen and fixed in advance: these features make a test measure retention.",
           },
@@ -3607,7 +3607,7 @@ Honesty matters more than a good result. If sessions were missed, record them. I
 The Academy cannot see your work, so you check each milestone yourself against its checks and the rubric.`,
     requirements: [
       "The plan targets a real test or skill check at least 21 days after the first session, lists its topics or items, and includes a question bank with answers and a separate delayed test, written before practice begins, whose items are new forms of the knowledge rather than practice questions",
-      "The schedule is counted back from the test date with a stated final gap, gives every topic or item set at least three spaced retrieval sessions across at least two weeks, stays within a stated daily budget, and matches the session activity to facts, concepts or skills",
+      "The schedule is counted back from the test date with a stated final gap, gives every topic or item set (except the massed comparison set) at least three spaced retrieval sessions across at least two weeks, stays within a stated daily budget, and matches the session activity to facts, concepts or skills",
       "The log has one entry per planned session, including missed ones, with the date, minutes, cold-start score and a short note, and records every adjustment to the schedule and the reason for it",
       "The delayed test is taken cold, at least 7 days after the last practice session on the material it covers, marked with rules fixed in advance and recorded item by item, with a score prediction written down beforehand",
       "Either a spaced-versus-massed comparison is run on randomly split, matched items with equal retrieval attempts, the massed session on the same day as the last spaced session and one shared delayed test, or the evaluation explains why it was not feasible and what was used instead",
@@ -3628,9 +3628,9 @@ The Academy cannot see your work, so you check each milestone yourself against i
       {
         id: "schedule-and-log",
         title: "Build the schedule and the log",
-        description: "Count back from the test date to place at least three retrieval sessions per topic, choosing the final gap on purpose. Tally sessions per day against your daily budget and move any overflow later, not earlier. Decide what each session does for each kind of material. If running a comparison, schedule the massed session on the same day as the last spaced session, and make sure the comparison's delayed test falls before your real test or uses items that won't appear on it. Set up a log with columns for date, minutes, cold-start score and notes, and write a minimum session and an if-then backup. This takes about 45 minutes.",
+        description: "Count back from the test date to place at least three retrieval sessions per topic (the massed comparison set is the exception), choosing the final gap on purpose. Tally sessions per day against your daily budget and move any overflow later, not earlier. Decide what each session does for each kind of material. If running a comparison, schedule the massed session on the same day as the last spaced session, and make sure the comparison's delayed test falls before your real test or uses items that won't appear on it. Set up a log with columns for date, minutes, cold-start score and notes, and write a minimum session and an if-then backup. This takes about 45 minutes.",
         checks: [
-          "Every topic has at least three spaced sessions across at least two weeks, none before the start date",
+          "Every topic except the massed comparison set has at least three spaced sessions across at least two weeks, and no session falls before the start date",
           "No day exceeds the stated budget",
           "The comparison sets have equal retrieval attempts and the same last practice day",
           "The log, minimum session and backup are written down",
@@ -3673,7 +3673,7 @@ The Academy cannot see your work, so you check each milestone yourself against i
       {
         name: "Schedule check",
         steps: "Recalculate each topic's review days from the test date and your gaps, then tally sessions per day.",
-        expected: "Every topic has at least three sessions across at least two weeks, none falls before the start date, the final gap matches the plan and no day exceeds the budget.",
+        expected: "Every topic except the massed comparison set has at least three sessions across at least two weeks, none falls before the start date, the final gap matches the plan and no day exceeds the budget.",
       },
       {
         name: "Fair comparison check",
@@ -3700,8 +3700,8 @@ The Academy cannot see your work, so you check each milestone yourself against i
       {
         criterion: "Schedule design",
         levels: {
-          excellent: "Counted back from the test with a deliberate final gap; gaps fit the retention interval; every topic gets at least three spaced sessions within budget; activities clearly match facts, concepts and skills.",
-          proficient: "Spaced sessions for every topic within budget, with a reasonable final gap, but gaps or activities are only partly justified.",
+          excellent: "Counted back from the test with a deliberate final gap; gaps fit the retention interval; every topic except the massed comparison set gets at least three spaced sessions within budget; activities clearly match facts, concepts and skills.",
+          proficient: "Spaced sessions for every topic except the massed comparison set, within budget, with a reasonable final gap, but gaps or activities are only partly justified.",
           developing: "Some topics get too few sessions, gaps are minutes or a day apart, the budget is ignored or sessions are rereading rather than retrieval.",
         },
       },
@@ -3750,22 +3750,22 @@ The Academy cannot see your work, so you check each milestone yourself against i
     questions: [
       {
         type: "scenario",
-        scenario: "Two parallel classes learn the same vocabulary for the same total time. Class A has one long lesson; Class B has three short lessons a few days apart. On a test the next day, the classes score about the same, and the teacher concludes that spacing made no difference.",
-        prompt: "What is the best response?",
+        scenario: "Dana has a test on day 30. Her timetable gives three topics an equal number of 20-minute recall sessions. Topic A: days 1, 2 and 3. Topic B: days 5, 14 and 28. Topic C: days 1, 14 and 27.",
+        prompt: "Which topic is she most likely to have forgotten by the test, and why?",
         options: [
-          "The next-day test must be badly written, so its results should be set aside before anyone draws a conclusion",
-          "The classes should be compared on confidence instead, which shows better than test scores how much was learned",
-          "A next-day test can hide the spacing effect; test both classes again after several weeks without warning",
-          "The teacher is right: equal scores on a fair test the next day show that spacing has no benefit for vocabulary",
+          "Topic B, because its gaps are unequal and only evenly spaced sessions build lasting memory",
+          "Topic C, because its 13-day gaps let her forget too much for the later sessions to help",
+          "Topic A, because its sessions are a day apart and then nothing follows for 27 days",
+          "None in particular, because each topic gets the same number of sessions of the same length",
         ],
         answer: 2,
         feedback: [
-          "Nothing suggests the test is faulty. Massing often does well on immediate tests.",
-          "Confidence is a poor guide: learners often feel massing worked better.",
-          "Correct: massing often matches spacing on immediate tests. The difference shows on delayed tests.",
-          "Equal immediate scores are what the research predicts; they say little about retention.",
+          "Even gaps are not required. Gaps of 9 and 14 days still spread the sessions, and the last one falls two days before the test.",
+          "Some forgetting between sessions is expected. Gaps of about two weeks are long for this test, but they cost less than gaps of a single day.",
+          "Correct: short gaps followed by a 27-day retention interval leave this topic with the weakest plan.",
+          "Equal time does not mean equal retention. How the sessions are spread also matters.",
         ],
-        explain: "The spacing effect shows mainly on delayed tests, so judge the classes weeks later.",
+        explain: "Read a timetable for two things: the gaps between a topic's sessions, and the time from its last session to the test.",
       },
       {
         type: "single",
@@ -3790,16 +3790,16 @@ The Academy cannot see your work, so you check each milestone yourself against i
         prompt: "Which statements about why spacing works are accurate? Select all that apply.",
         options: [
           "Study-phase retrieval suggests later sessions work because recalling the earlier one takes effort",
-          "Encoding variability suggests different sessions add different retrieval cues",
+          "Encoding variability suggests keeping every session as similar as possible, so the cues match",
           "The mechanism is contested even though the effect is established",
-          "Brain research has identified one mechanism that fixes the best gap for everyone",
+          "Sleep consolidation is now the agreed explanation for the spacing effect",
         ],
-        answers: [0, 1, 2],
+        answers: [0, 2],
         feedback: [
           "Correct: effortful, successful retrieval strengthens memory.",
-          "Correct: varied contexts give more routes back to a memory.",
+          "It suggests the opposite: varied contexts give more routes back to a memory.",
           "Correct: the effect and its explanation are separate questions.",
-          "No mechanism has won, and none supports an exact gap for everyone.",
+          "Consolidation is one of several competing accounts, and none has clearly won.",
         ],
         explain: "Several overlapping accounts compete; the planning advice does not depend on which one wins.",
       },
@@ -3824,7 +3824,7 @@ The Academy cannot see your work, so you check each milestone yourself against i
       },
       {
         type: "single",
-        prompt: "Under the course's teaching rules for adaptive intervals, an item with a previous interval of 12 days is rated \"hard\". What is its next interval?",
+        prompt: "Under the course's teaching rules, hard multiplies the previous interval by 1.2, good by 2.5 and easy by 3.5, rounded to whole days. An item with a previous interval of 12 days is rated \"hard\". What is its next interval?",
         options: ["30 days", "42 days", "14 days", "1 day"],
         answer: 2,
         feedback: [
@@ -3869,22 +3869,22 @@ The Academy cannot see your work, so you check each milestone yourself against i
       },
       {
         type: "scenario",
-        scenario: "A trainee accountant spaces her revision of a key principle by answering \"Define accruals\" every week. She answers it perfectly but struggles with exam questions that apply the principle to new cases.",
-        prompt: "What should change?",
+        scenario: "A trainee nurse has a three-part week. Monday: she answers 20 drug-name flashcards from memory, then checks them. Wednesday: she rereads her notes on why fluid balance matters. Friday: she copies out last week's worked dose calculations.",
+        prompt: "Which session already matches its activity to the material?",
         options: [
-          "Switch to a different subject every 15 minutes to interleave, so her accruals revision is mixed in with other topics",
-          "Stop spacing and reread the whole chapter the night before the exam, when the principle will be freshest",
-          "Answer the same definition question every day instead of every week, until she can recite it without any effort",
-          "Keep the spacing but ask a new explain-or-apply question each time, such as how accruals affect a new example",
+          "Wednesday, because rereading the same clear notes each week is the best way to build a concept",
+          "Friday, because copying correct worked steps builds a calculation skill while avoiding errors",
+          "Monday, because drug names are facts and she tries to recall each one before checking it",
+          "Monday, because flashcards suit any material, including concepts and multi-step calculations",
         ],
-        answer: 3,
+        answer: 2,
         feedback: [
-          "Switching between unrelated subjects is not the interleaving the research supports, and it doesn't address the problem.",
-          "That replaces spacing and retrieval with massed rereading.",
-          "More of the same question trains the same wording.",
-          "Correct: concepts need varied questions that require explanation and application.",
+          "Concepts need explaining and applying from memory, not rereading.",
+          "Skills need solving new problems unaided, not copying solutions.",
+          "Correct: retrieval with feedback suits facts. The other two sessions need recall, explanation or fresh problems.",
+          "Flashcards suit facts, but concepts need explaining and applying, and calculations need fresh problems.",
         ],
-        explain: "For concepts, the activity inside each spaced session must change: explain and apply, with new questions.",
+        explain: "Facts suit recall practice, concepts need new explain-or-apply questions, and skills need fresh problems solved without the answer in view.",
       },
       {
         type: "multi",
@@ -3931,40 +3931,41 @@ The Academy cannot see your work, so you check each milestone yourself against i
       },
       {
         type: "scenario",
-        scenario: "Two weeks before an exam, Leah missed four planned sessions through illness. She plans to do all four tomorrow and then nothing more until the exam.",
-        prompt: "What is the best advice?",
+        scenario: "Tom's test is on day 30. His cold-start scores for one topic read: day 3, 6 out of 10; day 7, 8 out of 10; day 12, session missed; day 18, 6 out of 10. Reviews are still planned for days 22 and 27.",
+        prompt: "Which reading of the log, and next step, is best?",
         options: [
-          "Restart the whole plan from its very first session tomorrow and work through the missed sessions in their original order",
-          "Doing all four of her sessions on a single day gives exactly the same benefit as spreading them out across the fortnight",
-          "Give up on spacing for this exam and cram all of the material in one long session on the night before the exam instead",
-          "Do one session tomorrow, spread the rest over the fortnight, and keep a retrieval session a few days before the exam",
+          "The fall shows spacing has failed for this topic, so he should swap both remaining reviews for one long session on day 29",
+          "The fall follows a longer gap, so he should check the misses with feedback, keep days 22 and 27, and watch the next score",
+          "The missed session has broken the schedule, so he should go back to the start and repeat the original gaps from day 19",
+          "The fall follows a longer gap, so he should reread the topic on day 22 instead of testing himself, and keep day 27 for recall",
         ],
-        answer: 3,
+        answer: 1,
         feedback: [
-          "Restarting is unnecessary; shift the remaining plan.",
-          "Four sessions in one day is massed practice, and timing matters with time held equal.",
-          "A few spaced sessions are still far better than a cram.",
-          "Correct: it keeps sessions spaced and protects the final gap before the exam.",
+          "One lower score after a long gap does not show that spacing failed, and one long session is massed practice.",
+          "Correct: a lower cold-start score after a longer gap is expected, and the remaining spaced reviews can recover it.",
+          "A missed session lengthens one gap. It does not undo the earlier reviews.",
+          "The reading of the log is right, but the step is not: rereading gives up a retrieval session and hides whether the misses have been fixed.",
         ],
-        explain: "Missed sessions lengthen gaps, a modest cost. Doubling up to catch up wastes them.",
+        explain: "Read a cold-start score against the gap before it. After a missed session, keep the remaining reviews spaced and keep testing from memory.",
       },
       {
-        type: "single",
-        prompt: "Why do many learners keep cramming even after hearing that spacing works?",
+        type: "scenario",
+        scenario: "Jo's plan reads: \"Monday to Friday at 7pm, at my desk: ten minutes of self-testing.\" After four weeks, her log shows a session on every evening she got home on time, and none on the seven evenings she worked late.",
+        prompt: "Which single change to the plan best fits what the log shows?",
         options: [
-          "Massed study feels fluent and effective, and most people misjudge which method worked better",
-          "Spacing only works for people with a particular learning style, so many learners are right to ignore it",
-          "Cramming produces better long-term retention for most people, so spacing advice does not apply to them",
-          "Learners are unable to plan more than one day ahead, so spaced schedules are beyond them",
+          "Add: \"If I work late, then I test myself on five cards on the train home.\"",
+          "Add: \"On Saturdays, I make up every session I missed that week in one sitting.\"",
+          "Change ten minutes to five, still at her desk at 7pm from Monday to Friday.",
+          "Change ten minutes to twenty, so the evenings she does study make up for the rest.",
         ],
         answer: 0,
         feedback: [
-          "Correct: fluency is misread as learning (Bjork et al., 2013), and in Kornell (2009) most participants believed massing had worked better.",
-          "There is no good evidence that spacing depends on learning style.",
-          "Cramming tends to produce worse long-term retention than spacing.",
-          "Many learners plan ahead in other areas; the issue is misleading feelings and deadlines.",
+          "Correct: the log points to one predictable obstacle, and an if-then backup gives her something to do when it happens.",
+          "This bunches the missed reviews into one massed session and leaves the late evenings as they are.",
+          "A smaller session helps when the session feels too big. Here she isn't at her desk at 7pm, so a shorter one would be missed too.",
+          "Longer sessions on some days don't close the gaps left on the others, and the log shows no problem on those days.",
         ],
-        explain: "Beliefs built on fluency persist, which is why learners need delayed, cold-start evidence of their own.",
+        explain: "Look for the pattern in the missed sessions before changing a plan. A miss with one clear trigger calls for a backup for that trigger, not a new plan.",
       },
       {
         type: "order",
@@ -3979,22 +3980,22 @@ The Academy cannot see your work, so you check each milestone yourself against i
       },
       {
         type: "scenario",
-        scenario: "Jun compares spacing and massing on 30 matched terms. He masses Set A on day 1, spaces Set B on days 1, 4 and 8 with the same number of retrievals, and tests both on day 15. Set B scores higher.",
-        prompt: "What is the main problem with concluding that spacing caused the difference?",
+        scenario: "Nia splits 32 matched terms at random. Set A gets one massed session on day 9; Set B gets sessions on days 1, 5 and 9, with equal retrievals. At the end of day 9 she scores 15 of 16 on A and 13 of 16 on B. On day 20 she scores 7 on A and 11 on B.",
+        prompt: "Which conclusion does her log support?",
         options: [
-          "He should have tested the two sets on different days, because a shared test day hides the effect",
-          "There is no problem: the design is fair, because both sets had the same number of retrievals",
-          "Set A had a longer retention interval (14 days against 7), so the delay is confounded with spacing",
-          "He used matched terms, which makes the comparison unfair because the sets are too alike",
+          "She learned more from the massed session, on the day 9 scores, though one small self-test is limited evidence",
+          "Spacing is now proven to suit her for every kind of material, since Set B finished well ahead on day 20",
+          "The two schedules cannot be compared, because the sets did not reach the same score at the end of day 9",
+          "She recalled more of the spaced set after the delay, though one small self-test is limited evidence",
         ],
-        answer: 2,
+        answer: 3,
         feedback: [
-          "Testing on different days would make the delays harder to match. The real problem is the unequal retention interval.",
-          "The unequal delay means Set A had more time to be forgotten.",
-          "Correct: massing Set A on day 8, the same day as Set B's last session, would equalise the retention interval.",
-          "Matched terms are what a fair comparison needs.",
+          "The caution is right, but it rests on the wrong score. An end-of-session score shows what is accessible then, not what lasts.",
+          "One person and one kind of material cannot show what works for all material.",
+          "The sets need equal practice and timing, not equal scores. The delayed scores are the comparison.",
+          "Correct: the delayed test answers the retention question, and the claim stays within what one small study can show.",
         ],
-        explain: "A fair comparison needs equal practice and the same last practice day for both sets, then one shared delayed test.",
+        explain: "Compare schedules on the delayed test, not on end-of-session scores, and keep the conclusion as small as the evidence.",
       },
     ],
   },

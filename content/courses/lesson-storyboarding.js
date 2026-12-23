@@ -1232,7 +1232,7 @@ The casual column fails in several ways. Jokes date quickly, may not translate, 
 - **Read it aloud.** If you stumble, the narrator will too.
 - **Time it.** Read a few frames aloud at your narrator's pace and time them. Words divided by minutes gives that narrator's rate. Use it to set a word budget for the rest of the lesson, leaving time for interactions and feedback.
 
-On-screen text has different rules. It is scanned, not heard: keep it short, use headings and lists, and choose plain words. Plain language guidance from governments, such as the [US federal plain language guidelines](https://www.plainlanguage.gov/guidelines/) and the [GOV.UK writing guidance](https://www.gov.uk/guidance/content-design/writing-for-gov-uk), applies well to both.
+On-screen text has different rules. It is scanned, not heard: keep it short, use headings and lists, and choose plain words. Plain language guidance from governments, such as the [Digital.gov plain language guide](https://digital.gov/guides/plain-language) and the [GOV.UK writing guidelines](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/writing-guidelines/), applies well to both.
 
 ## Worked example: a tenant portal tutorial
 
@@ -1270,7 +1270,7 @@ Designers often agree a short voice guide with the sponsor: who "we" is, whether
 2. "Users are advised that transactions cannot be reversed following confirmation."
 3. "It should be noted that the code expires after a period of time."
 
-**Part 2.** Write two to four sentences of narration for the opening frame of your Brackenford storyboard, where a new volunteer lifts a swollen tin out of a donations crate. Read everything aloud once, and fix anything you stumble over.`,
+**Part 2.** Brackenford Community Food Bank is the fictional charity in this course's capstone, where volunteers sort donated food. Write two to four sentences of narration for the opening frame of a Brackenford storyboard, where a new volunteer lifts a swollen tin out of a donations crate. Read everything aloud once, and fix anything you stumble over.`,
             guidance: `A strong response:
 
 - Speaks to the learner as "you" and uses active verbs ("Check the name", not "details must be verified")
@@ -1335,8 +1335,8 @@ Designers often agree a short voice guide with the sponsor: who "we" is, whether
             "Conversational is not casual: jokes and slang distract, date and may not translate.",
           ],
           resources: [
-            { title: "Plain language guidelines (plainlanguage.gov)", url: "https://www.plainlanguage.gov/guidelines/", note: "Practical guidance on clear writing" },
-            { title: "Writing for GOV.UK", url: "https://www.gov.uk/guidance/content-design/writing-for-gov-uk", note: "Guidance on plain, user-focused writing" },
+            { title: "Digital.gov plain language guide", url: "https://digital.gov/guides/plain-language", note: "Practical guidance on clear writing" },
+            { title: "GOV.UK writing guidelines", url: "https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/writing-guidelines/", note: "Guidance on plain, user-focused writing" },
           ],
         },
         {
@@ -1653,14 +1653,18 @@ A supermarket chain's stockroom induction includes frame 08, practising the outc
 
 | Column | Specification |
 |---|---|
+| Purpose | Practise the outcome "Sort a mixed delivery into ambient, chilled and frozen storage" |
 | Starting state | Six product cards (milk, frozen peas, tinned tomatoes, fresh chicken, ice cream, rice) above three zones labelled Ambient, Chilled, Frozen. Check is disabled until all six are placed |
 | Learner actions | Move a card to a zone by dragging, or by selecting the card and then a zone, or with the keyboard. Cards can be moved again before Check |
 | Rules | Correct: milk and chicken to Chilled; peas and ice cream to Frozen; tomatoes and rice to Ambient |
 | States | Placed cards sit in the zone. After Check, correct cards show a tick icon and the word "Correct"; incorrect cards show a cross icon and "Try again" |
 | Attempts | Two. After the first, only incorrect cards return to the top. After the second, all cards move to their correct zones with an explanation |
+| Feedback | One reason for each item, from the frame 08 feedback table |
 | Navigation | Continue appears after the final feedback and goes to frame 09 |
 | Keyboard | Tab moves between cards and zones; Enter picks up and places; Escape cancels |
+| Alternatives | Select a card, then select a zone; no dragging needed |
 | Timing | No time limit |
+| Tracking | Not scored; completion recorded |
 :::
 
 ## Misconception: "More interaction means more engagement"
@@ -1679,15 +1683,21 @@ Many teams keep a library of interaction patterns with pre-agreed keyboard behav
           exercise: {
             type: "reflect",
             title: "Turn a wish into a specification",
-            prompt: `A first draft of frame 07 in your Brackenford storyboard has this in its interaction column:
+            prompt: `Brackenford Community Food Bank is the fictional charity in this course's capstone, and Marta is its warehouse coordinator. Its checking guide:
+
+- **Reject:** past its use-by date; tins that are swollen, leaking, rusty or dented on the seam; opened, torn or unsealed packets; home-made or unlabelled food.
+- **Coordinator check:** past its best-before date; tins with a dent that is not on the seam.
+- **Accept:** within its dates, sealed and undamaged.
+
+A first draft of frame 07 in a Brackenford storyboard has this in its interaction column:
 
 > Learner drags the items to the right places.
 
-Rewrite it as a full interaction specification, using the checklist in this lesson. Use six donated items and Brackenford's three decisions from the capstone brief: Accept, Coordinator check and Reject. Marta has asked for a timer, so decide what your specification says about timing, and why.`,
+Rewrite it as a full interaction specification, using the checklist in this lesson. Use six donated items and the three decisions in the checking guide. Marta has asked for a timer, so decide what your specification says about timing, and why.`,
             guidance: `A strong specification:
 
 - Covers every checklist row: purpose, starting state, learner actions, rules, states, attempts, feedback, navigation, keyboard, alternatives, timing and tracking
-- Names the actual items and the correct decision for each, taken from Brackenford's checking guide, including at least one item for a Coordinator check
+- Names the actual items and the correct decision for each, taken from the checking guide, including at least one item for a Coordinator check
 - Gives a way to place items without dragging, such as selecting an item and then a decision (WCAG 2.2 success criterion 2.5.7)
 - States a keyboard route, including how to pick up, place and cancel
 - Sets no time limit, or lets learners turn it off or extend it (success criterion 2.2.1), and gives Marta a reason
@@ -1736,14 +1746,14 @@ Rewrite it as a full interaction specification, using the checklist in this less
                 "A way to complete it without dragging",
                 "A keyboard route",
                 "What happens after each attempt and how many attempts there are",
-                "A sound effect each time an item is dropped",
+                "The exact pixel position of every item and every target",
               ],
               answers: [0, 1, 2],
               feedback: [
                 "Yes: WCAG 2.2's dragging movements criterion requires a single-pointer alternative.",
                 "Yes: keyboard users must be able to complete it.",
                 "Yes: attempts and their results are part of the logic.",
-                "No: a sound effect is optional, and could add extraneous load.",
+                "No: a rough sketch of the layout is enough. Exact positions are settled in the build and change with screen size.",
               ],
               explain: "A buildable drag-and-drop specification includes a non-drag alternative, a keyboard route, attempts and feedback.",
             },
@@ -1822,7 +1832,13 @@ Designers often write feedback with the SME, because the SME knows why people ma
           exercise: {
             type: "reflect",
             title: "Write a feedback table",
-            prompt: `Frame 09 of your Brackenford storyboard asks: "A tin of soup is in date and sealed, but has a small dent on its side, away from the seam. Where does it go?" The options are Accept, Coordinator check and Reject.
+            prompt: `Brackenford Community Food Bank is the fictional charity in this course's capstone, and Marta is its warehouse coordinator. Its checking guide:
+
+- **Reject:** past its use-by date; tins that are swollen, leaking, rusty or dented on the seam; opened, torn or unsealed packets; home-made or unlabelled food.
+- **Coordinator check:** past its best-before date; tins with a dent that is not on the seam.
+- **Accept:** within its dates, sealed and undamaged.
+
+Frame 09 of a Brackenford storyboard asks: "A tin of soup is in date and sealed, but has a small dent on its side, away from the seam. Where does it go?" The options are Accept, Coordinator check and Reject.
 
 Write the feedback table for this question, with one row per option and these columns: Option, Correct?, Misconception, Feedback on the first attempt, Feedback on the second attempt, and Go to.`,
             guidance: `A strong feedback table:
@@ -1846,14 +1862,14 @@ Write the feedback table for this question, with one row per option and these co
                 "A storyboard's feedback column reads \"Correct!\" for the right option and \"Incorrect, try again\" for the three wrong ones. Pilot learners say they guessed until they got it right.",
               prompt: "What is the most useful revision?",
               options: [
-                "Add a distinctive sound effect and a red cross to the \"Incorrect, try again\" message",
+                "Change the wrong-answer message to \"Not quite, have another go\" so that it sounds kinder",
                 "Reduce the number of options from four to two so that there is less to guess between",
                 "Write specific feedback for each wrong option that addresses why someone might choose it",
                 "Remove all feedback until the end of the lesson so that learners must think harder",
               ],
               answer: 2,
               feedback: [
-                "A sound effect is still verification only.",
+                "A kinder tone is pleasant, but the message is still verification only.",
                 "Fewer options makes guessing easier, not less likely.",
                 "Correct: explanatory feedback addresses the mistake behind each option, so learners learn from the error.",
                 "Removing feedback removes one of the most valuable parts of practice.",
@@ -1902,8 +1918,8 @@ How to design branching scenarios, including how many branches to have and how t
 Give every frame a unique ID that shows where it came from:
 
 - Main sequence: **F01, F02, F03…**
-- Branches from F05: **F05A, F05B, F05C**, one per choice.
-- Further branches: **F05B1, F05B2**.
+- Branches from the decision at F05 take the next number plus a letter: **F06A, F06B, F06C**, one per choice.
+- Further branches: **F06B1, F06B2**.
 - Rejoining: a branch that returns to the main path says so, for example "Go to F07".
 
 Never reuse an ID, and never renumber after review starts. If you insert a frame between F04 and F05, call it F04.1 rather than renumbering everything after it; otherwise every comment and note that mentions a frame number breaks.
@@ -1948,7 +1964,7 @@ Branching logic that lives only in someone's head, or is scattered across frame 
 Designers trace paths with the SME in the review meeting, reading each path aloud as a story. It is the quickest way to find a consequence that would never happen in real life, or a path that skips an important step. Many teams also keep the flowchart on the first page of the storyboard so reviewers can orient themselves before reading frames.`,
           keyTerms: [
             { term: "Branching table", definition: "A table listing each decision frame, its choices, their consequences and the frame each choice goes to." },
-            { term: "Frame ID", definition: "A unique, stable label for a frame, such as F05B, that shows where a branch comes from." },
+            { term: "Frame ID", definition: "A unique, stable label for a frame, such as F06B, that shows a frame's place in the sequence and which branch it is on." },
             { term: "Dead end", definition: "A frame with no route onwards, or a route that never reaches the end of the lesson." },
             { term: "Path trace", definition: "Following every possible route through a branching storyboard to check that each one works." },
           ],
@@ -2039,14 +2055,14 @@ Designers trace paths with the SME in the review meeting, reading each path alou
             options: [
               "There is no non-drag alternative, and correctness is shown by colour alone",
               "There are too many terms to match, and the definitions are too short to be useful",
-              "There is no sound effect, and no animation",
+              "Learners see no running score, and there is no button to skip the activity",
               "The terms are not in alphabetical order, and there is no timer to keep learners focused",
             ],
             answer: 0,
             feedback: [
               "Correct: WCAG 2.2 requires a single-pointer alternative to dragging, and colour must not be the only way information is shown.",
               "Six pairs is reasonable; nothing suggests the definitions are inadequate.",
-              "Neither is required, and both could add extraneous load.",
+              "Both are optional. Neither stops learners completing the activity or knowing how they did.",
               "Order is a minor design choice, and a timer would add a barrier.",
             ],
             explain: "Specify a non-drag alternative and show correctness in words or icons as well as colour.",
@@ -2057,14 +2073,14 @@ Designers trace paths with the SME in the review meeting, reading each path alou
             options: [
               "The developer's preferred programming language",
               "Feedback text for each option",
-              "A sound effect and a red cross for every wrong answer",
+              "One shared message for all the wrong options, so that feedback stays consistent",
               "What changes on the second attempt, and where keyboard focus goes",
             ],
             answers: [1, 3],
             feedback: [
               "No: this is a build decision, not a storyboard feedback decision.",
               "Yes: each option needs its own feedback.",
-              "No: optional at most, and it can add extraneous load; it is not what makes feedback useful.",
+              "No: each wrong option reflects a different mistake, so each needs its own feedback.",
               "Yes: attempts, placement and focus are part of the specification.",
             ],
             explain: "A feedback specification covers content per option, attempts, timing, placement and what happens next.",
@@ -2199,7 +2215,7 @@ Many teams make the accessibility notes column mandatory: a frame cannot go to r
           exercise: {
             type: "reflect",
             title: "Annotate a chart frame",
-            prompt: `Suppose Marta gives you last month's figures for frame 04 of your storyboard. Donations were rejected because they were past their use-by date (42), damaged tins (25), opened or unsealed packets (18), and home-made or unlabelled food (15). The frame shows these as a bar chart, with the use-by bar in red and the others in grey. The narration says: "Most of what we reject is past its use-by date."
+            prompt: `Brackenford Community Food Bank is the fictional charity in this course's capstone, and Marta is its warehouse coordinator. Suppose she gives you last month's figures for frame 04 of a storyboard about sorting donations. Donations were rejected because they were past their use-by date (42), damaged tins (25), opened or unsealed packets (18), and home-made or unlabelled food (15). The frame shows these as a bar chart, with the use-by bar in red and the others in grey. The narration says: "The most common reason we reject food is that it is past its use-by date."
 
 Write the accessibility notes for this frame: alt text, data table, captions and transcript, reading order, keyboard, colour, and the visual and mobile checks.`,
             guidance: `Strong notes:
@@ -2289,7 +2305,7 @@ Start with a header.
 |---|---|
 | Lesson | Title and ID |
 | Audience | Who the learners are and what they already know |
-| Outcomes | Two to four measurable lesson outcomes, with IDs |
+| Outcomes | One to four measurable lesson outcomes, with IDs |
 | Duration and mode | For example, ten minutes, self-paced e-learning on phone or desktop |
 | Prior knowledge to activate | What learners will recall at the start |
 | Evidence | How the lesson checks each outcome |
@@ -2319,7 +2335,7 @@ A coding bootcamp storyboards a ten-minute lesson, "Reading an error message", w
 
 | Step | Time | Event / principle | Chunk | Learners do | Check | Frames |
 |---|---|---|---|---|---|---|
-| 1 | 1 min | Attention, objective / problem-centred | — | See a broken to-do app and its error | — | F01–F02 |
+| 1 | 1 min | Attention, objective, recall / problem-centred, activation | — | See a broken to-do app and its error; say where they have seen an error before | — | F01–F02 |
 | 2 | 3 min | Present, guidance / demonstration | Parts of an error message | Watch the parts highlighted one by one | — | F03–F05 |
 | 3 | 4 min | Practice, feedback / application | Finding file, line and type | Label three new error messages | Labels correct | F06–F08 |
 | 4 | 2 min | Assess, transfer / integration | — | Fix the to-do app's bug using the message | Bug fixed | F09–F10 |
@@ -2335,7 +2351,7 @@ Frame F06 in the storyboard:
 | Interaction | Learner selects a part of the message, then a label (File, Line, Type). Check enables when all three are labelled |
 | Feedback | See feedback table F06 |
 | Accessibility notes | Each part of the message is a button; Tab moves between parts and labels; results shown with icon and text |
-| Developer notes | Reuse "label parts" pattern; error text must not wrap |
+| Developer notes | Reuse "label parts" pattern; at narrow widths the error message may wrap between its labelled parts |
 :::
 
 ## Misconception: "A blank cell means nothing is needed"
@@ -2443,7 +2459,7 @@ Every comment goes into one table, whoever made it and however it arrived.
 
 | ID | Frame | Reviewer | Comment | Type | Response | Status |
 |---|---|---|---|---|---|---|
-| C07 | F04 | Depot trainer | Ramp must be deployed before the kneel, not after | Accuracy | Accepted; steps reordered in F04 and F05 | Done |
+| C07 | F04 | Depot trainer | Narration must tell drivers to apply the parking brake before using the ramp | Accuracy | Accepted; step added to F04 | Done |
 | C08 | All | Ops manager | Add company logo and a photo of a bus to every frame | Preference | Declined: logo in header only; photos where they teach (coherence). Discussed with sponsor | Closed |
 | C09 | F09 | Accessibility reviewer | Feedback uses colour alone | Accessibility | Accepted; icons and words added | Done |
 
@@ -2466,7 +2482,7 @@ A regional bus company, Moorline Buses, storyboards a lesson for drivers on depl
 2. Comments arrive by email, in the margin and in a phone call. The designer logs all eleven, with IDs C01 to C11.
 3. The designer responds: eight accepted, one accepted with changes, one declined with a reason, one deferred.
 4. The storyboard becomes v0.3. The change log lists each change and its comment IDs.
-5. In round 3, the reviewers check that their comments were resolved. The sponsor signs off v1.0.
+5. In a final check, the reviewers confirm that their comments were resolved. The sponsor signs off v1.0.
 :::
 
 ## Misconception: "Accept every SME comment, because the SME is the expert"
@@ -2685,7 +2701,7 @@ If you need to strengthen the outcomes your storyboards start from, revisit [Wri
           {
             type: "scenario",
             scenario:
-              "A frame's visuals column describes a photo of the staff car park with an arrow pointing to the cycle shelter. The accessibility notes cell reads: \"Alt: photo of car park\".",
+              "A frame's visuals column describes a photo of the staff car park with an arrow pointing to the cycle shelter at the far end, by the side entrance. The accessibility notes cell reads: \"Alt: photo of car park\".",
             prompt: "What is the best alt text?",
             options: [
               "\"Cycle shelter: far end of the staff car park, by the side entrance\"",
@@ -2802,6 +2818,8 @@ Sorting is inconsistent. Some volunteers have put unsafe items into parcels, suc
 
 **Your job** is not to build the lesson. It is to produce the lesson plan and a complete storyboard of **10 to 14 frames**, annotated for accessibility, and to take it through one recorded SME review round. Marta's review comments on your first draft are below. Treat them as real: log each one and respond to it, even where you decide not to do exactly what she asks.
 
+Do not read these comments until you have written and annotated your first draft and saved it as v0.1. If you have already read them, still draft v0.1, and record for each comment whether v0.1 already meets it.
+
 **Marta's comments on v0.1:**
 
 1. "Please say clearly that use-by is about safety and best-before is about quality. Volunteers mix them up all the time."
@@ -2820,6 +2838,7 @@ Where the brief does not tell you something, state your assumption in a short no
       "At least one branch recorded in a branching table with stable frame IDs and a Go to for every choice",
       "Accessibility notes on every frame covering text alternatives, captions and transcript, reading order, keyboard operation, use of colour, and visual and mobile needs, with \"None needed\" or \"Decorative\" written wherever that is the decision",
       "A recorded SME review round: all six of Marta's comments in a comment log with type, response and status, the storyboard moved from v0.1 to v0.2, and a change log that references comment IDs",
+      "Content that matches Brackenford's checking guide: every item, correct answer and line of feedback agrees with it, all three decisions are practised, and no unsafe item is ever marked Accept",
     ],
     milestones: [
       {
@@ -2845,7 +2864,7 @@ Where the brief does not tell you something, state your assumption in a short no
       {
         id: "draft-the-frames",
         title: "Draft the frames",
-        description: "About 70 minutes. Write 10 to 14 frames in the storyboard template: on-screen text, narration, visuals and outcome for every frame, applying Mayer's principles and cognitive load guidance.",
+        description: "About 100 minutes. Write 10 to 14 frames in the storyboard template: on-screen text, narration, visuals and outcome for every frame, applying Mayer's principles and cognitive load guidance.",
         checks: [
           "No frame prints the full narration on screen by default",
           "Every visual has a stated purpose, and labels sit beside the things they name",
@@ -2855,7 +2874,7 @@ Where the brief does not tell you something, state your assumption in a short no
       {
         id: "interactions-feedback-branching",
         title: "Specify interactions, feedback and branching",
-        description: "About 35 minutes. Complete the interaction, feedback and developer notes columns for at least two interactions, write a feedback table for each, and record at least one branch in a branching table.",
+        description: "About 60 minutes. Complete the interaction, feedback and developer notes columns for at least two interactions, write a feedback table for each, and record at least one branch in a branching table.",
         checks: [
           "Each interaction states starting state, actions, rules, states, attempts, navigation, keyboard, non-drag alternative and timing",
           "Every option or item has explanatory feedback, not only \"Correct\" or \"Incorrect\"",
@@ -2876,7 +2895,7 @@ Where the brief does not tell you something, state your assumption in a short no
       {
         id: "sme-review-round",
         title: "Run the SME review round",
-        description: "About 40 minutes. Log Marta's six comments, classify and respond to each with a reason, revise the storyboard to v0.2, and write the change log.",
+        description: "About 40 minutes. Save your draft as v0.1, then read and log Marta's six comments, classify and respond to each with a reason, revise the storyboard to v0.2, and write the change log.",
         checks: [
           "All six comments appear in the comment log with type, response and status",
           "Comments 2, 3 and 5 receive reasoned responses that address Marta's concern without breaking the course principles",
@@ -2914,6 +2933,11 @@ Where the brief does not tell you something, state your assumption in a short no
         name: "Traceability check",
         steps: "Check that every frame appears in the lesson plan's Frames column and that every outcome has at least one practice frame with feedback.",
         expected: "No orphan frames, and no outcome without practice.",
+      },
+      {
+        name: "Checking guide audit",
+        steps: "Compare every item, correct answer, line of narration and line of feedback with Brackenford's checking guide.",
+        expected: "Everything agrees with the guide, all three decisions are practised, and no unsafe item is marked Accept.",
       },
     ],
     rubric: [
@@ -2965,8 +2989,16 @@ Where the brief does not tell you something, state your assumption in a short no
           developing: "Readers would struggle to find their columns, or blank cells leave decisions unclear.",
         },
       },
+      {
+        criterion: "Accuracy and safety",
+        levels: {
+          excellent: "Every item, answer and line of feedback matches the checking guide, all three decisions are practised, the reasons are clear and no unsafe item is marked Accept.",
+          proficient: "Everything matches the guide and all three decisions are practised, but a reason is thin or one kind of rejected item never appears.",
+          developing: "Some item, answer or feedback contradicts the guide, or one of the three decisions is never practised.",
+        },
+      },
     ],
-    estimatedMinutes: 225,
+    estimatedMinutes: 280,
     stretch: [
       "Produce a high-fidelity mock-up of one typical frame for Marta to approve the look",
       "Ask someone unfamiliar with the brief to read the storyboard aloud while thinking aloud, and log what confuses them",

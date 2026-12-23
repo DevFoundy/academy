@@ -1,0 +1,326 @@
+{
+ "course": "uiux-design-systems",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "fresh full read",
+ "scores": {
+  "technicalAccuracy": 24,
+  "educationalClarity": 19,
+  "practicalExercises": 13,
+  "assessmentQuality": 14,
+  "curriculumStructure": 9,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 5
+ },
+ "total": 93,
+ "rationale": {
+  "technicalAccuracy": "DTCG type inheritance and value shapes, WCAG criteria, Using ARIA status and popover Baseline date checked against sources; OKLCH/hex pairs and contrast figures recomputed and correct; TypeScript passes strict checking. Small gaps: missing browser install step and a silently dropped aria-label.",
+  "educationalClarity": "Precise explanations with worked numbers, one consistent running example and useful misconception notes; one sentence names the wrong wrapping element.",
+  "practicalExercises": "All nine JavaScript solutions pass their tests and all starters fail; HTML checks match their prompts. No exercise asks learners to write CSS, a real gap in a CSS-heavy course.",
+  "assessmentQuality": "All keys judged correct with specific feedback. One stem is worded ambiguously and one fill rejects a valid value.",
+  "curriculumStructure": "Logical path from audit to tokens, layout, components and governance, with cross-links that reuse earlier code. The cascade and layout lessons lean on recognition rather than production.",
+  "capstoneQuality": "Testable milestones, concrete test cases and a rubric that separates levels; 30 hours is tight for six fully documented and tested components plus tokens, themes and policy.",
+  "accessibilityPresentation": "Semantic examples, alt text, focus and forced-colours guidance throughout; clean formatting and language."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 83,
+   "findings": {
+    "critical": 0,
+    "major": 7,
+    "minor": 11
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 88
+  },
+  {
+   "round": "fresh full read by a reviewer who had not seen the course",
+   "total": 93
+  }
+ ],
+ "contentHash": "67618e6bf713d199",
+ "reviewedContentHash": "9d63729afce7c933",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "native-accessible-patterns",
+   "problem": "Wrong date and wrong status. The web-features data (package 3.51.0, the source for Baseline badges, fetched for this review) lists popover as Baseline 'low' (Newly available) since 2025-01-27, with no Widely available date. Thirty months from January 2025 is July 2027, so it is not Widely available in December 2026.",
+   "status": "fixed",
+   "change": "The note now says popover has been Baseline Newly available since January 2025 and is due to become Widely available in July 2027. No other line gives a different status."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "colour-systems-and-themes",
+   "problem": "The override never sets color-scheme, which stays 'light dark' and follows the operating system. The next paragraph claims it makes controls and scrollbars match. Run in headless Chrome with a light system setting and data-theme=\"dark\": the text input resolved to black text on a white field; with color-scheme: dark it became white on rgb(59, 59, 59). The capstone tests this same in-page override.",
+   "status": "fixed",
+   "change": "The dark override now sets `color-scheme: dark`, a light override sets `color-scheme: light`, and the text says each override must set it. In headless Chrome the input followed data-theme under both system settings."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "component-api-design",
+   "problem": "This line comes after {...rest}, so it overwrites any aria-disabled the consumer passes, and clicks are blocked only while loading. Rendering <Button aria-disabled onClick>Book</Button> with react-dom/server gives `<button type=\"button\" class=\"button\">Book</button>`: announced as enabled and still active. The type accepts the prop without an error. The interaction-states lesson then points to this Button as the example of blocking activation for aria-disabled, and recommends that pattern for the Book button.",
+   "status": "fixed",
+   "change": "The Button now reads aria-disabled from props and blocks clicks when it is true or \"true\". Rendered with react-dom/server it outputs aria-disabled=\"true\", and its click handler does not call the consumer's onClick."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "css-architecture-cascade-layers:check:0",
+   "problem": "The scenario puts .footer-link in the later components layer, so layer order alone decides and all four selectors are equally easy to override. Run in headless Chrome: with each of the four options in the base layer, .footer-link won every time. The feedback for `:is()` ('making the default harder to override') and `html body a` therefore contradicts the lesson's own rule that later layers win whatever the specificity. 'Everywhere' is the only word that saves the key.",
+   "status": "fixed",
+   "change": "The feedback and explanation now say layer order lets .footer-link win for every option, and that :where() matters inside the base layer. The lesson's :where() paragraph now says the same."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "course",
+   "problem": "JavaScript is an unstated prerequisite. Nine graded exercises require writing JavaScript functions (including recursion with cycle detection in dtcg-format-to-css, regrouping and sort comparators), a predict exercise reads JavaScript, and three lessons (dtcg-format-to-css, layout-primitives, component-api-design) teach through TypeScript or React. The audience line also promises only HTML and CSS, and neither listed prerequisite course is a JavaScript course.",
+   "status": "fixed",
+   "change": "The audience and prerequisites now ask for basic JavaScript functions with arrays, objects and loops, and say the TypeScript and React examples only need to be read."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "dtcg-format-to-css",
+   "problem": "The course never shows how a second theme is stored as DTCG tokens; it only names a Resolver module in passing. The capstone requires light and dark themes, a DTCG token file, generated CSS and a contrast script covering both themes, so learners must invent the central data structure. Similarly, fluid clamp() sizes cannot be written as a 2025.10 dimension value (a number plus px or rem), yet the capstone asks for both and the course does not say so.",
+   "status": "fixed",
+   "change": "A new section, 'Storing a second theme', shows dark.tokens.json, the CSS build, merging before the contrast check and the Resolver Module. The text also says a dimension cannot hold clamp(). The build code ran and gave the expected light and dark rules."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "testing-and-adoption",
+   "problem": "The capstone requires visual baselines for every state of every component in both themes, but the lesson has no worked example, no named tool for screenshots and no code for a baseline, interaction test or accessibility scan. Its only code sample counts hex colours. This is the most superficial lesson relative to what the capstone asks.",
+   "status": "fixed",
+   "change": "The lesson now has a Playwright example that takes baselines in both themes and runs an axe-core scan, with steps to create and update baselines. The code was read, not run, in this check."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "dtcg-format-to-css",
+   "problem": "The fallback is a different colour from the components. Converted, oklch(0.5 0.14 255) is about #2063b0, while #1a5fb4 is about oklch(0.4923 0.1506 256.36). A lesson about one source of truth ships two blues.",
+   "status": "fixed",
+   "change": "The components are now [0.4923, 0.1506, 256.36] with the same hex, and the generated output in the text matches. Converting #1a5fb4 gives exactly those values."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "dtcg-format-to-css",
+   "problem": "The transform fails silently. An srgb colour without the optional hex produces an empty custom property (`--x: ;`), alpha is dropped from oklch colours, and tokens named with the format's reserved `$root` name are skipped because every key starting with $ is ignored. The surrounding text lists srgb, alpha and optional hex as valid but mentions none of these limits.",
+   "status": "fixed",
+   "change": "The transform now throws 'Unsupported value' instead of returning an empty string; an srgb colour without hex threw when run. The text says alpha, $root and other unsupported types need handling in a production build."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "colour-systems-and-themes",
+   "problem": "The example contradicts its explanation. The text says to opt out when the colour itself carries meaning, but CanvasText removes that meaning. The opt-out is also unnecessary: CSS Color Adjustment forces only values that are not system colours, and in headless Chrome with forced colours the dot computed to the same colour with and without forced-color-adjust: none.",
+   "status": "fixed",
+   "change": "The example is now `.status-dot { background: CanvasText; }`, and the text says meaning must also be in text or shape. The opt-out is kept for cases such as colour swatches; with forced colours the dot's colour was the same with or without it."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "intrinsic-layout",
+   "problem": "With the lesson's 1fr maximum, tracks still grow. Two items in a 1000px auto-fill grid with a 15rem minimum measured 322.7px each, not 240px.",
+   "status": "fixed",
+   "change": "The text now says two items 'each stay one column wide, with empty columns beside them'. In headless Chrome two items in a 1000px grid measured 323px each, as this wording allows."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "component-api-design",
+   "problem": "On an icon-only button, aria-label replaces the button's content as its accessible name, so the hidden '(loading)' text is never exposed.",
+   "status": "fixed",
+   "change": "An icon-only button now gets `label + \" (loading)\"` as its aria-label, and the hidden span is rendered only when there is no label. The rendered output showed aria-label=\"Close (loading)\"."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "native-accessible-patterns",
+   "problem": "The lesson does not say that a modal dialog restores focus to the previously focused element by itself. In headless Chrome, focus was back on the opening button after both a form close and Escape. Learners may write needless focus code.",
+   "status": "fixed",
+   "change": "The text now says the browser returns focus to the element that had it, so focus code is needed only when that element has gone or another place makes more sense. The takeaway matches, and focus returned to the opening button after Escape in headless Chrome."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "token-tiers-and-aliasing",
+   "problem": "True only when the remap is on the same element that declares the component tokens. With `--btn: var(--act)` on :root and `--act` remapped on a .school wrapper, headless Chrome still painted the original blue inside the wrapper, because the alias was resolved on :root. Sub-brands are the course's main use for component tokens, so learners will probably meet this.",
+   "status": "fixed",
+   "change": "The text now adds 'as long as the theme is set on the element that declares the tokens' and shows a .school example that declares the alias tokens again. In headless Chrome the button inside .school took the new colour."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "governance-and-adoption:assessment:4",
+   "problem": "Warning and supporting both props are not sequential: they start in the same release, and the warning can only fire while the old prop is still supported. An order question with one accepted sequence is fair only to someone who memorised the list numbering.",
+   "status": "fixed",
+   "change": "Supporting both props and warning are now one item, and the lesson says those parts run side by side. The four remaining steps follow one another; migration notes stay in the removal item, which does not affect the order."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "ux-practice-to-system:assessment:4",
+   "problem": "Steps 3 and 4 can be done in either order: recording states does not depend on normalised counts. Only the lesson's numbering decides.",
+   "status": "fixed",
+   "change": "The two steps are merged into 'Normalise and count values, and record each variant's states and defects', and the explanation matches."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "final:0",
+   "problem": "If the same eight people try both versions, practice on the first makes the second look easier. The answer calls this the most trustworthy comparison without mentioning order effects, and the measuring lesson does not cover them either.",
+   "status": "fixed",
+   "change": "The explanation now says to let half start with each version if the same people try both. The measuring lesson has a new paragraph on the order effect."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Sixteen hours looks low for a three-screen audit, a token build with contrast script, five primitives, six components with full state matrices, a documentation page with eight kinds of content for each, visual baselines in two themes and recorded screen-reader tests. This is a reviewer's estimate, not a measurement.",
+   "status": "fixed",
+   "change": "estimatedMinutes is now 1800."
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "native-accessible-patterns",
+   "problem": "returnValue persists between openings. In the HTML Standard, showModal() does not reset it, and closing with Escape passes a null result, which leaves the old value in place. After one 'Cancel ticket', reopening the dialog and pressing Escape fires close with returnValue still 'cancel', so the handler runs the cancellation code when the user backed out. This matters wherever the dialog is reused, for example for a second ticket or after a failed request.",
+   "status": "fixed",
+   "change": "returnValue is cleared before showModal()"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "token-tiers-and-aliasing",
+   "problem": "Fault introduced by a correction. Only the default background is declared again. The hover and text aliases from tiers.css stay resolved on :root, so an orange .school button turns blue (blue-700) on hover. The snippet also remaps --color-action-background for a school sub-brand, which design-tokens:assessment:0 marks as the wrong move for its school sub-brand; nothing explains that the two aims differ.",
+   "status": "fixed",
+   "change": "Hover alias redeclared; area recolour versus buttons-only is explained"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "dtcg-format-to-css",
+   "problem": "Fault introduced by a correction. The course's button text token (--color-text-on-action) is white. The palette's blue-300, oklch(0.80 0.08 255), is about #9bc1f1 and gives white text only 1.86:1. The model dark file remaps the background and does not mention its text pair, so a learner who copies it gets an unreadable primary button until the contrast script catches it.",
+   "status": "fixed",
+   "change": "Dark file remaps text and hover; recomputed 1.86:1 for white on blue-300"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "dtcg-format-to-css",
+   "problem": "The previous lesson promises that this one shows how to store elevation and motion, but no easing, shadow or font-family token appears. Running the transform on a cubicBezier array, a font-family array or a shadow object throws 'Unsupported colour: [0.2,0,0,1]'. The limitation is not stated, and the capstone's token file will probably need these types.",
+   "status": "fixed",
+   "change": "cubicBezier output confirmed by run; shadow, typography and font-family limits stated"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The contrast exercise accepts only six-digit hex, while the ramps are written in oklch() and hex is optional in the token format. The course tells learners to check the displayed sRGB colour and generate a hex fallback, but never shows how to convert or how to join the resolver to the contrast function. Learners must work out this central capstone step themselves.",
+   "status": "fixed",
+   "change": "failingPairs joins resolver and contrast function; hex requirement stated"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "component-api-design",
+   "problem": "className is an exception. ButtonProps accepts it (type-checked with TypeScript in strict mode), but className is set after {...rest}, so a consumer's class is silently discarded.",
+   "status": "fixed",
+   "change": "className is omitted from the type and explained. A similar gap remains for aria-label (new finding in this review)"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "container-queries-subgrid",
+   "problem": "The lesson says the map thumbnail appears when the card is wide, but no base rule hides it, so the query changes nothing about its visibility and the map shows in narrow cards too.",
+   "status": "fixed",
+   "change": "Map is display:none by default"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "content-design-and-voice:exercise",
+   "problem": "The rule in the lesson and the prompt says errors say what happened and how to fix it. This message gives only the fix, yet it is keyed 'Follows the rules'. A learner applying the rule literally is marked wrong.",
+   "status": "fixed",
+   "change": "Two-part message used in lesson, exercise and error examples"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:5",
+   "problem": "Reset and tokens rarely set the same properties, so their relative order has no practical effect, and systems declare them either way round. The single accepted sequence tests memory of the lesson's list, not understanding.",
+   "status": "fixed",
+   "change": "tokens removed from the ordering question"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:8",
+   "problem": "The prompt gives away the answer: the other dimension is printed beside the blank.",
+   "status": "fixed",
+   "change": "Prompt no longer shows 24"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "testing-and-adoption",
+   "problem": "Installing @playwright/test from npm does not install browsers; the Playwright browsers page says you need its CLI for that. A learner following these steps gets a launch error, and the next sentence ('reports the tests as failed') makes that look like the expected first-run failure.",
+   "status": "fixed",
+   "change": "Added `npx playwright install` to the first step."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "final:9",
+   "problem": "Read literally, 2.7.3 is the release that already contains the removal, so 'next version' is unclear. The key (3.0.0) is right for the intended reading.",
+   "status": "fixed",
+   "change": "Prompt now gives 2.7.3 as the current version and asks for the next release's version. Key unchanged."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "responsive-layout-systems:assessment:1",
+   "problem": "`container-type: size` also allows width queries (MDN: it sets up a query container in both the inline and block dimensions), so a learner who types `size` is marked wrong for a technically valid answer.",
+   "status": "fixed",
+   "change": "Prompt now rules out `size` by adding 'without also containing its height'."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "component-api-design",
+   "problem": "`aria-label` is omitted from the props type, but TypeScript does not report undeclared hyphenated JSX attributes. I type-checked `<Button aria-label=\"More about fares\">Details</Button>` in strict mode: no error. At run time the later `aria-label={label ...}` is undefined and overrides the value from `...rest`, so the consumer's accessible name is dropped silently.",
+   "status": "fixed",
+   "change": "Added the aria-label exception after the pass-through sentence."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "intrinsic-layout",
+   "problem": "The button is the item that moves to the next line, not the input; 'it wraps' points at the wrong element.",
+   "status": "fixed",
+   "change": "The button is now the item that wraps."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "course",
+   "problem": "The course teaches layout, container queries, subgrid, cascade layers and states in CSS, but no lesson exercise asks the learner to write CSS. The layout and layer lessons use predict, classify and order tasks, so the first CSS writing is in the 30-hour capstone.",
+   "status": "fixed",
+   "change": "Added a short self-checked CSS-writing task in container-queries-subgrid; the lesson's existing example is the model answer. The ordering exercise stays."
+  }
+ ],
+ "couldNotVerify": [
+  "Popover Baseline: the course's January 2025 date matches web-features data and MDN's Popover API page, but MDN's popover attribute page (linked in the lesson) shows Widely available since April 2024. Sources conflict; not reported as an error.",
+  "Whether screen readers reliably announce a changed aria-label on the focused loading button; not tested with assistive technology.",
+  "The HTML exercises and Playwright example were checked by reading, not run in a browser; shell blocks were not run."
+ ]
+}

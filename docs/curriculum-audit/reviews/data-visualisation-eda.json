@@ -1,0 +1,253 @@
+{
+ "course": "data-visualisation-eda",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 25,
+  "educationalClarity": 20,
+  "practicalExercises": 15,
+  "assessmentQuality": 14,
+  "curriculumStructure": 10,
+  "capstoneQuality": 10,
+  "accessibilityPresentation": 5
+ },
+ "total": 99,
+ "rationale": {
+  "technicalAccuracy": "Raised from 24: the bootstrap advice now covers learners who appear in both groups, and the new p-value and load_diabetes statements are right (ran it: BMI -0.09 to 0.171 by default, 18.0 to 42.2 with scaled=False).",
+  "educationalClarity": "Raised from 18: p-values are defined before they are used, the minimisation text and table keep the learner ID the plan needs, and the misquotation is gone.",
+  "practicalExercises": "Raised from 13: the reflect task supplies its figures, which match the Module 3 example, and to_minutes returns None for 'nan' and 'inf'. All 12 Python solutions pass, all starters fail, and a version without the finite check fails the new test.",
+  "assessmentQuality": "The two length cues are gone: no single-answer key is more than 30% longer than the next option. One mark lost because a shortened key now has an unclear pronoun.",
+  "curriculumStructure": "Raised from 9: p-values are now taught where they are first needed, with a key term.",
+  "capstoneQuality": "Raised from 9: scaled=False is explained in the lesson and named in the brief.",
+  "accessibilityPresentation": "Consistent formatting, plain language, described charts and accessible SVG tasks; nothing found that matters."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 83,
+   "findings": {
+    "critical": 0,
+    "major": 4,
+    "minor": 10
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 92
+  },
+  {
+   "round": "check of the corrections",
+   "total": 99
+  }
+ ],
+ "contentHash": "3ad94a67acd7f1c9",
+ "reviewedContentHash": "a4fbc9c40b844980",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "comparing-groups-with-the-bootstrap",
+   "problem": "The limits never say that the resampled rows must be independent. The course's running dataset is session logs with many sessions per learner, and the Module 1 plan compares sessions 'with an uncertainty interval', so a learner will resample sessions and get an interval that is far too narrow. Simulated: 30 learners x 20 sessions each (between-learner sd 8, within 6), 400 repeats. The nominal 95% interval covered the true mean 40% of the time when resampling sessions and 92% when resampling learner means. No line of the course mentions independence or clustering of rows.",
+   "status": "fixed",
+   "change": "The limits now say resampled rows must be independent, explain that resampling sessions gives an interval that is far too narrow, and tell learners to resample whole learners. The Module 1 plan, the third takeaway and the capstone requirement now say the same."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "privacy-in-published-charts",
+   "problem": "Presented as a guarantee, but it is not one. (a) With two cells already below k the rule adds nothing, yet the total can still reveal both when small cells are shown as <5, as in the lesson: k = 5 and counts [4, 4, 20] with total 28 leave a hidden sum of 8, which only 4 + 4 satisfies; [0, 0, 20] with total 20 reveals two zeros. The exercise test 'two small cells need no complement' teaches that case as safe. (b) The lesson does not say how to mark the complement. Reusing \"<5\" for 18 or 7 publishes a false statement; any distinct marker tells readers that cell is at least k, which narrows the hidden one (Advanced: hidden sum 7, so the small cell is 0, 1 or 2). The capstone test 'No suppressed value can be recovered by subtraction' can therefore fail when the taught rule is followed.",
+   "status": "fixed",
+   "change": "The text now says the hidden value cannot be found 'by simple subtraction', calls the rule 'a first step, not a guarantee', and asks for one neutral symbol and a check for hidden cells that sum to 0. The exercise prompt, renamed test, key term, takeaway and capstone test match."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "starting-an-analysis:assessment:3",
+   "problem": "Two lines are defensible. Line 4, `learners = set(load_learner_ids())`, is where the stable order is lost, and the lesson itself names 'items collected from a Python `set`' as the culprit. The key is line 5 only. A learner who correctly diagnoses the set and clicks line 4 is marked wrong.",
+   "status": "fixed",
+   "change": "The prompt now says building the set is correct and must stay, and asks for the line that has to change. Only line 5, `rng.sample(list(learners), 50)`, fits, and it is the key."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "course",
+   "problem": "Two linked problems. The capstone brief says 'Everything runs on a laptop with Python, pandas, NumPy and matplotlib', so the install is not optional for finishing the course. That list also omits scikit-learn, which its bundled-dataset route needs. Also, the course claims the skills 'Load, inspect and clean tabular data with pandas' and 'Build matplotlib figures and small multiples', but none of its 20 exercises asks the learner to write pandas or matplotlib code: 12 are standard-library Python, 2 are SVG, 3 classify, 1 match, 1 reflect, and the only matplotlib one is predict-the-output. The 8-hour capstone is the first time a learner writes either library.",
+   "status": "fixed",
+   "change": "The prerequisite and capstone brief now list pandas, NumPy, matplotlib and scikit-learn as needed for the capstone. All five named lessons have a 'Try it locally' task with expected output; the stated results checked by running (all but the pivot step and the written tasks) were right."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "misleading-charts",
+   "problem": "The model 'honest' title overclaims. With n = 57 a rate of 0.79 has a 95% margin of about 0.11 either way, so the data does not establish similarity. The course's own final:5 teaches that such a result is 'consistent with no difference and with a large one'.",
+   "status": "fixed",
+   "change": "The title now reads 'No clear difference in completion between laptop and mobile; the mobile sample is too small to say more', and the text adds that overlapping intervals cannot show the two are the same."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "loading-and-inspecting-tables",
+   "problem": "True for mean, median and std, but not for all numeric-looking code. Run on pandas 3.1.2: for a str Series ['45', '30', 'unknown'], .sum() returns '4530unknown' and .max() returns 'unknown' without an error, so a learner relying on a failure can miss the problem.",
+   "status": "fixed",
+   "change": "The text now says only some code, such as .mean(), fails on a text column, and that .sum() joins strings and .max() compares alphabetically without an error. Running it gave exactly that."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "missing-values-and-mechanisms",
+   "problem": "MAR missingness biases the complete-case mean only when the observed column is also related to the value. If mobile and laptop sessions had the same average length, losing more mobile rows would not bias it.",
+   "status": "fixed",
+   "change": "The MAR bullet now says averages are biased 'If that column is also related to the value, as when mobile sessions are shorter'. The other MAR items use that shorter-mobile case."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "comparing-groups-with-the-bootstrap",
+   "problem": "The code uses a[:8] and b[:8], the first eight rows of each group, without saying so. Module 1 teaches that the first rows of a file are not a sample.",
+   "status": "fixed",
+   "change": "The text now says 'only the first 8 patients in each group', calls it a shortcut, and tells learners to draw a random subsample in real work."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "writing-up-eda:exercise",
+   "problem": "The counts behind these rates are the `started` column (800, 200, 200, 800) and the course defines completion rate as completed lessons / started lessons, so the denominators are started lessons, not sessions. The slip matters in a course that teaches unit of analysis.",
+   "status": "fixed",
+   "change": "The guidance now says 'with the number of started lessons behind each', the prompt gives lessons completed / started, and the Simpson example says the columns count lessons, not sessions."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The proficient level contradicts the capstone's own requirement ('A single script that runs top to bottom') and its 'Reproducible rerun' test, so work can fail a requirement and still be graded proficient.",
+   "status": "fixed",
+   "change": "The proficient level now says the script 'reruns from top to bottom with the same numbers', with thin reasons as the shortfall. 'Minor manual steps' is gone."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "histograms-and-binning:check:0",
+   "problem": "One of several distractors no intermediate learner would choose; others are 'One analyst has a faster computer', 'Your favourite summary statistic', 'Reduce the figure's dpi to 72' and 'Add a second running total for competitors'. They make the key easier to find by elimination than by understanding.",
+   "status": "fixed",
+   "change": "The five quoted options went first; a later pass replaced 50 wrong options in 37 questions."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "histograms-and-binning",
+   "problem": "'Lower-heavy' is not standard English and is unclear to a second-language reader.",
+   "status": "fixed",
+   "change": "The text now says 'you can tell only that most values lie in the lower half of the range'. 'Lower-heavy' appears nowhere in the course."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "final:13",
+   "problem": "Setting labels and the title before plotting works equally well in matplotlib (run on 3.11.2: labels set before ax.scatter are kept), so steps 3 and 4 can be swapped and a correct script order is marked wrong.",
+   "status": "fixed",
+   "change": "The prompt now ends 'Plot the data before you label it', which leaves one accepted order for those steps."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "colour-accessibility-and-annotation:exercise",
+   "problem": "The check only counts six or more svg text elements (min 6, no text match), so any six labels pass and a chart with a missing or wrong device name can be accepted (read in src/core/harness.js, runHtmlChecks).",
+   "status": "fixed",
+   "change": "The single count check is replaced by three checks on `svg text` for 'Mobile', 'Tablet' and 'Laptop'."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "provenance-consent-and-collection",
+   "problem": "Omits the pseudonymous learner ID. The Module 1 plan it refers to now says the interval must treat learners as the independent unit, and this lesson's own exercise sorts 'Pseudonymous learner ID' under Keep. A learner following the body text and table would drop the column the plan depends on.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "correlation-and-its-limits",
+   "problem": "The lesson uses p-values, 'significant' and 'p < 0.05' without saying what a p-value is. Searched the whole course: no definition or glossary entry, and the prerequisites ask only for averages and percentages. This check:1 and distributions-and-relationships:assessment:4 both depend on the idea.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "comparing-groups-with-the-bootstrap",
+   "problem": "The Module 1 comparison is morning against evening sessions, where one learner can appear in both groups. The worked example resamples the two groups separately, which is right for different patients but wrong for the same learners in both. The new bullet does not say so.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "histograms-and-binning",
+   "problem": "All three diabetes examples pass scaled=False but no lesson explains it. The default returns centred, scaled features: run with scikit-learn, load_diabetes(as_frame=True) gives BMI from -0.09 to 0.17. A capstone learner copying the wine loading pattern gets unitless values and cannot meet the 'labelled axes and units' requirement.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "writing-up-eda:exercise",
+   "problem": "The guidance expects within-course rates and the number of started lessons behind each, but the prompt supplies neither and does not say where they are. They appear only in a table two modules earlier.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "types-units-and-categories:exercise",
+   "problem": "The reference solution breaks this rule for the text 'nan', a common missing marker: float('nan') succeeds, so to_minutes('nan') returns nan instead of None. 'inf' behaves the same way. No test covers it.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "communicating-findings:assessment:1",
+   "problem": "The key is 99 characters against 62 to 67 for the distractors, so length gives it away.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "distributions-and-relationships:assessment:0",
+   "problem": "The key is 66 characters against 29 to 36 for the distractors, so length gives it away.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "correlation-and-its-limits",
+   "problem": "Misquotation: the Module 1 plan says \"once we compare within each course\"; the quoted words are not in it.",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "communicating-findings:assessment:1",
+   "problem": "Introduced by shortening the key: 'it' now refers to the summary, but it is the team that should be merged into a larger group.",
+   "status": "fixed",
+   "change": "The option now says to merge the team into a larger group. Same length as before."
+  },
+  {
+   "round": "blind answers",
+   "severity": "minor",
+   "where": "histograms-and-binning:check:0",
+   "problem": "One of several distractors no intermediate learner would choose; others are 'One analyst has a faster computer', 'Your favourite summary statistic', 'Reduce the figure's dpi to 72' and 'Add a second running total for competitors'. They make the key easier to find by elimination than by understanding.",
+   "status": "fixed",
+   "change": "50 wrong options in 37 questions replaced with plausible analysis mistakes, each with new feedback. All three examples quoted in the first-review record are gone. One explanation (designing-honest-charts:assessment:2) updated to match its new option. Answer keys, ids and prompts unchanged. Common real mistakes, such as a rainbow scale or vague limitation statements, stay."
+  },
+  {
+   "round": "blind answers",
+   "severity": "minor",
+   "where": "starting-an-analysis:assessment:4",
+   "problem": "Coarsening the start time could be defended.",
+   "status": "fixed",
+   "change": "The question now asks for fields that identify people and are not needed."
+  }
+ ],
+ "couldNotVerify": [
+  "The SVG checks were compared with src/core/harness.js by reading, not run in the browser checker.",
+  "The Wikipedia links for Small multiple and Statistical disclosure control returned 429 (rate limited), so their status is unknown; every other link returned 200.",
+  "Demonstrated blocks were run on Python 3.12.16, not the stated 3.13; all 19 outputs matched."
+ ]
+}

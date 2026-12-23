@@ -1,0 +1,287 @@
+{
+ "course": "data-engineering-fundamentals",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 25,
+  "educationalClarity": 20,
+  "practicalExercises": 14,
+  "assessmentQuality": 15,
+  "curriculumStructure": 10,
+  "capstoneQuality": 10,
+  "accessibilityPresentation": 5
+ },
+ "total": 99,
+ "rationale": {
+  "technicalAccuracy": "Raised from 24: the memory figures now name what they depend on. Ran both cases on pandas 3.1.2: 67 MB with Python strings, 26 MB with pyarrow strings, 9 MB after tuning in both.",
+  "educationalClarity": "Raised from 19: the explanation of the lateness question now separates the team's loose use of the term from the Flink and Beam setting, in line with the lesson.",
+  "practicalExercises": "Raised from 13: all 16 Python solutions pass and all starters fail, the starter formatting is repaired and the redaction solution follows its whole-key rule. One mark lost because the redaction task's new test requires a password under a dotted key to stay readable, and the prompt does not say how pairs are separated.",
+  "assessmentQuality": "Raised from 13: the key is the longest option in 1 of 7 single-answer final questions and 6 of 42 across the course, and the shortened keys still match their feedback.",
+  "curriculumStructure": "Contracts, keys, late data, modelling, orchestration and operations build on each other, and the capstone uses them all.",
+  "capstoneQuality": "Raised from 8: same-day reruns and any-order runs now have separate, achievable standards in the brief, requirements, milestones and test cases, and the dimensions have a version rule that does not depend on run order.",
+  "accessibilityPresentation": "Consistent headings, tables, code labels and output blocks; plain language. Nothing that matters found."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 81,
+   "findings": {
+    "critical": 1,
+    "major": 10,
+    "minor": 11
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 92
+  },
+  {
+   "round": "check of the corrections",
+   "total": 99
+  }
+ ],
+ "contentHash": "dc1b798aaf476eb0",
+ "reviewedContentHash": "6571c4c030caeb6f",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "The spec contradicts itself for updated order lines. Events have only one time field, `event_time`, which is used both as the version (latest wins) and as the partition date. If line (1,1) is `paid` on day 1 and `refunded` on day 2, a day-2 run touches only day 2's partition, so day 1 keeps the old version: the grain is duplicated and revenue does not reconcile. Running day 2 before day 1 gives a different table. That breaks the capstone's own uniqueness, reconciliation and order-independence checks, while following 'rebuilding every event-date partition the day's data touches' literally.",
+   "status": "fixed",
+   "change": "Added ordered_at to the generator spec; facts partition by its UTC date and versions are chosen by event_time then event_id. Changed the brief, requirement 6, the star-schema-late-data milestone and the late event test case."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "Conflicts with the course's own quarantine design, where each row 'keeps the original raw values'. Quarantine is written before pseudonymisation, so a faithful quarantine file, and any malformed line kept for replay, contains raw emails and fails this check and the 'No raw identifiers' test case. The brief never says how to resolve it.",
+   "status": "fixed",
+   "change": "Published outputs and a restricted quarantine folder with a retention period are now separate in the brief, requirements, milestone check, test case and rubric."
+  },
+  {
+   "round": 1,
+   "severity": "critical",
+   "where": "slowly-changing-dimensions",
+   "problem": "The snippet is written as a SQL join condition, but SQL has no chained comparison. Run in SQLite (used elsewhere in the course), `a <= b < c` compares the 0/1 result with the date text and is always true here, so both versions matched and every fact was doubled: exactly the bug this paragraph warns about.",
+   "status": "fixed",
+   "change": "Split the condition into two comparisons and explained why the chained form is unsafe in SQL. The module 3 assessment item already used the split form."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "slowly-changing-dimensions",
+   "problem": "True only when the replayed change is still the current one. Ran the exercise's reference solution with standard (1 Jan), premium (15 Jun), standard (1 Sep), then replayed the 15 June change: it added a fourth row, gave version 3 a valid_to earlier than its valid_from, and two versions covered 1 July. Replaying older days is what the course tells learners to do, and the capstone combines a reverse-order test with a stretch goal that adds this dimension.",
+   "status": "fixed",
+   "change": "Stated the date-order assumption and the rebuild-from-history method; changed the code comment, exercise prompt and capstone stretch goal."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "formats-and-columnar-storage",
+   "problem": "The comparison is not like for like. The code passes dtype={\"postcode\": str} to read_json but not to read_csv. With pandas 3.1.2, read_json(lines=True) without that argument also returns [1234, 90210] as int64, because pandas converts types by default. Learners will conclude that reading JSON Lines with pandas protects codes, and it does not; the reason for the dtype argument is never explained.",
+   "status": "fixed",
+   "change": "Demo uses dtype=False, and the text explains the default conversion and how CSV differs."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "keys-dedup-idempotent-loads",
+   "problem": "False for the code shown. The UPSERT has the guard `WHERE excluded.updated > orders.updated`; running it without deduplication over all six orderings of the batch always gave order 1 = refunded. The demo's latest_per_key also has no tie-breaker, although the text just above requires one, so equal timestamps are still settled by arrival order.",
+   "status": "fixed",
+   "change": "Rewrote the bullet and noted that the demo omits the tie-breaker the exercise adds."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "time-zones-late-data-watermarks",
+   "problem": "Uses a standard streaming term for a different setting. In Flink (official Windows page) the watermark triggers the result, and allowed lateness is extra time AFTER the watermark passes the window end during which late elements are still added and the window may fire again; the Beam programming guide likewise applies allowed lateness to data arriving after the watermark passes the window end. What the course describes is the delay used to build the watermark. So the claim, repeated in check:1, that raising allowed lateness delays results is wrong for the setting of that name in those tools.",
+   "status": "fixed",
+   "change": "Renamed the quantity to watermark delay in the objective, body, code, key term, exercise, takeaway, lineage lesson, final:4 and the assessment explanation; added a note and key term on the Flink/Beam meaning. The check:1 prompt is unchanged; its scenario, feedback and explanation define the term."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "incremental-processing-partitions:exercise",
+   "problem": "The lesson defines the high-water mark on an ingestion timestamp or increasing id and warns that new rows are not the same as new partitions. The only exercise puts the mark on the event date (`ordered_on`) and filters by it, which would permanently miss late rows for earlier dates: the bug the lesson teaches learners to avoid. Grading is also weak. Run against the shop dataset with the site's comparison function, a query that omits the required `status <> 'cancelled'` filter passes, and so does `>=` instead of 'after', because the only cancelled order is dated 2025-09-20 and no order falls on 2025-10-01.",
+   "status": "fixed",
+   "change": "Reworded as a fixed lookback window after 2025-09-01. Confirmed that omitting the filter, using >=, and the starter query are all now marked wrong."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "pseudonymisation-and-hashing",
+   "problem": "Holds only if the key itself cannot be guessed. The lesson never says how to generate a key, and its samples are readable phrases (`demo-key-from-a-secret-store`, `another-key`). A learner who sets a word or phrase in the capstone's environment variable has a token set that can be attacked by guessing keys against one known identifier.",
+   "status": "fixed",
+   "change": "Added a key generation bullet, qualified the brute-force claim, and updated the takeaway and capstone requirement."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "observability-freshness-volume-drift",
+   "problem": "'The latest successful load' is the signal the next sentence warns about: a job that succeeds while loading zero rows updates it and looks fresh. The demonstration then uses a variable called `last_loaded`. This contradicts the lesson check and final:9, which rely on the newest event time.",
+   "status": "fixed",
+   "change": "Replaced it with the load time stamped on the newest row; renamed last_loaded to newest_event."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "final:8",
+   "problem": "Two defensible orders. You cannot confirm that 'the affected tasks' are idempotent until you have listed them, so listing first is at least as logical; I answered that way and was marked wrong. Order questions need an exact match.",
+   "status": "fixed",
+   "change": "Listing is now first and the second item says 'the listed tasks', giving one order; changed the explanation and the lesson's backfill list to match."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "contracts-and-validation",
+   "problem": "The `rule[\"type\"](value)` pattern is safe for text but not for JSON-typed values, which the capstone supplies. Ran the exercise solution: quantity 2.9 and True both pass as valid integers, and a list raises an uncaught TypeError that crashes the run.",
+   "status": "fixed",
+   "change": "Added the JSON warning, stated the text-values assumption in the exercise, and covered wrongly typed values in the capstone milestone check."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "versioned-data-and-lineage",
+   "problem": "Leaves out the runtime and library versions, although the lesson's last section names 'a dependency that changed behaviour' as a cause of differences. A commit id fixes these only if the commit pins them.",
+   "status": "fixed",
+   "change": "Item 2 now includes pinned Python and library versions; the capstone manifest records the Python version."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "dags-retries-backfills",
+   "problem": "Next to an Airflow 3 `@daily` sketch this can mislead. Airflow's timetable documentation says a bare `@daily` now uses CronTriggerTimetable, with a zero-width interval and logical_date equal to the trigger time, so the run dated 1 December fires at 00:00 on 1 December, before that day's data exists.",
+   "status": "fixed",
+   "change": "Added a note under the sketch on logical dates and CronDataIntervalTimetable, and reworded the later sentence."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "slowly-changing-dimensions",
+   "problem": "Dates before the first `valid_from` match no version. In the demo an order on 2025-12-31 makes `segment_on` raise StopIteration, and an inner join would drop the fact.",
+   "status": "fixed",
+   "change": "Limited the claim to dates from the first valid_from onwards and told learners to check for earlier facts."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "formats-and-columnar-storage:exercise",
+   "problem": "`str.splitlines()` also splits on U+2028, U+2029 and U+0085, which may appear unescaped inside a JSON string. Ran: one valid line containing U+2028 becomes two broken pieces.",
+   "status": "fixed",
+   "change": "Changed the solution, starter and hint."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "observability-freshness-volume-drift",
+   "problem": "Calls the z-score robust, but the same lesson says it is fragile and an assessment question depends on mean and standard deviation not being robust. Also, the exercise solution divides by stdev(history), which is 0 for a constant history (including several empty days) and raises ZeroDivisionError; this is never mentioned.",
+   "status": "fixed",
+   "change": "Removed 'robust', added the zero-deviation case, and stated the assumption in the exercise."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "pseudonymisation-and-hashing",
+   "problem": "The sizes are wrong relative to one million: UK mobile numbers (07 plus nine digits) are up to a billion, a thousand times larger, while plausible dates of birth are only tens of thousands. The conclusion still holds.",
+   "status": "fixed",
+   "change": "Replaced the sentence with the corrected sizes."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "pseudonymisation-and-hashing",
+   "problem": "Overstated: it stops joins on the token only. Two datasets can still be linked through a shared order_id or a combination of other columns, as the lesson's next section says.",
+   "status": "fixed",
+   "change": "Limited the claim to joins on the token, here and in the key term."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "pseudonymisation-and-hashing",
+   "problem": "Only if the identifier is written identically. 'Ana@Example.com ' and 'ana@example.com' give unrelated tokens, splitting one customer in two. Neither the lesson nor the capstone, which hashes emails, says to normalise first.",
+   "status": "fixed",
+   "change": "Added a normalisation paragraph, takeaway and capstone requirement."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "privacy-security-operations:assessment:4",
+   "problem": "'Tokenisation' is a natural answer to wording built around 'tokens' and is a recognised pseudonymisation technique, but it is rejected.",
+   "status": "fixed",
+   "change": "Reworded the prompt around data protection law and 'stand-ins'."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "data-systems-and-pipelines:assessment:3",
+   "problem": "The grader needs an exact match after normalising, so 'data minimisation' is marked wrong, although the equivalent 'schema drift' is accepted in orchestration-testing-reproducibility:assessment:4.",
+   "status": "fixed",
+   "change": "Added 'data minimisation' and 'data minimization'."
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "project",
+   "problem": "The brief defines the published outputs as the star schema, quality report and manifest, then requires all of them to be byte-identical whatever order the days run in; a requirement repeats this for 'output fingerprints'. A manifest that records the fingerprints of the partitions a run rebuilt cannot meet that. Simulated with a late event and a cross-day refund: all fact partitions matched after days 1-3 and days 3-1, but every day's manifest differed, and rerunning day 1 after day 3 changed day 1's manifest too. The same applies to per-run loaded counts in the quality report. The 'Order independence' test case asks only that tables match, so the capstone gives two different standards.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Facts have a version rule, but the dimensions do not. The stretch goal expects a customer's country to change, so the basic dim_customer can see two countries for one token. A 'last one processed' choice makes the dimension depend on run order and fails the order-independence test, with nothing in the brief to warn learners.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "time-zones-late-data-watermarks:exercise",
+   "problem": "Introduced by the correction of finding 6: the space after `return` was lost in the starter code. Python runs it, but it is malformed style shown to learners.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "access-control-secrets-encryption:exercise",
+   "problem": "The prompt says only a whole key of password, token, api_key or secret counts. The reference solution's `\\b` also matches after a hyphen or dot. Ran it: 'db-password=x', 'db.password=x' and 'x-token=9' are all redacted, against the prompt. No test covers this, so the solution teaches a wrong boundary.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "cost-and-scale",
+   "problem": "The figure depends on an optional library that is not mentioned here. Ran the code on pandas 3.1.2: 26 MB with pyarrow installed (string columns are then Arrow-backed) and 67 MB with Python-backed strings. A learner who has pyarrow, which the Parquet lesson recommends, gets a different result.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:11",
+   "problem": "The key is the longest option in 5 of the 7 single-answer final questions, and by more than 30% in final:0, final:4, final:5 and final:11 (83 v 39, 57 v 36, 72 v 35 and 97 v 52 characters). data-systems-and-pipelines:assessment:0 has the same cue (85 v 35).",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "time-zones-late-data-watermarks:check:1",
+   "problem": "The lesson now defines allowed lateness as the Flink/Beam setting, which does not hold back the first result, and then asks a question that uses the same words for the watermark delay. The scenario defines the usage, so the key is right, but learners practise the term in the sense the lesson calls loose. The prompt was kept because review cards are keyed by it.",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "access-control-secrets-encryption:exercise",
+   "problem": "Introduced by the correction. The pattern now follows the whole-key rule, but the new test requires `db.password=x` to stay readable in a log, which is a poor model in a lesson about keeping secrets out of logs. The lesson's own demonstration pattern does redact it (ran it). The prompt also never says that pairs are separated by whitespace, so a learner cannot tell that `?token=abc` in a URL, which the old solution redacted, is now meant to be left alone.",
+   "status": "fixed",
+   "change": "The test now uses page.token. The prompt says pairs are separated by whitespace and that a real log filter should cover more keys and URLs."
+  }
+ ],
+ "couldNotVerify": [
+  "The exact number of UK postcodes (around two million): not looked up.",
+  "The PostgreSQL ON CONFLICT error and Beam's allowed-lateness wording: consistent with my knowledge, not rechecked against the documentation.",
+  "The Airflow and Parquet sketches: read, not run."
+ ]
+}

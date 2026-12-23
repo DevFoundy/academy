@@ -1,0 +1,237 @@
+{
+ "course": "scenario-based-learning-design",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 24,
+  "educationalClarity": 19,
+  "practicalExercises": 15,
+  "assessmentQuality": 14,
+  "curriculumStructure": 9,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 5
+ },
+ "total": 95,
+ "rationale": {
+  "technicalAccuracy": "Harlowe snippet, incident grading, phishing option and card rationale are corrected on the page. One debrief line in the new example misdescribes its own path.",
+  "educationalClarity": "A complete six-passage script with build steps now precedes the capstone. Its debrief has one inaccurate line.",
+  "practicalExercises": "Dialogue now renders as separate speakers and the delivery model answer keeps the parcel; no remaining fault found.",
+  "assessmentQuality": "Weak distractors were replaced and the support-worker item now needs judgement. One new feedback line reads against its own key.",
+  "curriculumStructure": "Unchanged: sensible design-to-test order with cross-links; slight repetition in the course review.",
+  "capstoneQuality": "Early-exit conflict removed and the prototype milestone points to a worked Twine example. Script time is still tight.",
+  "accessibilityPresentation": "No literal quote markers remain in any rendered string; dialogue and options are separate paragraphs."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 85,
+   "findings": {
+    "critical": 0,
+    "major": 5,
+    "minor": 7
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 88
+  },
+  {
+   "round": "check of the corrections",
+   "total": 95
+  }
+ ],
+ "contentHash": "ad83a36e59b56d1c",
+ "reviewedContentHash": "ef4c6cfd3c7c6a82",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "plausible-options",
+   "problem": "The worked example that revises options to remove giveaways leaves the best option clearly the longest, the only one with several actions and the only one that opens politely. The lesson's own table lists 'The best option is longest and most detailed' and 'Only one option is polite' as giveaways. The IT service desk options in realistic-dialogue show the same length cue on option (b).",
+   "status": "fixed",
+   "change": "Four parallel polite options (own wording); IT desk option (b) shortened."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "mini-scenarios:exercise",
+   "problem": "In the model answer learners compare their work against, the best option is about twice as long as each other option and the only one that apologises, although the exercise guidance requires options 'of similar length and tone'. Variation 2 also changes two details (who calls and what is asked), and none of the four options deals with the notes request, contrary to steps 3 and 4 of the prompt.",
+   "status": "fixed",
+   "change": "Rebalanced all four options; Variation 2 now changes only what is asked."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "plausible-options:exercise",
+   "problem": "The model answer's best option is the longest, the only two-part one and the only one with a fallback, so it can be picked without reading the situation. The prompt's step 3 and the guidance require options of similar length and detail.",
+   "status": "fixed",
+   "change": "Four speech options of similar length, same motives."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "plausible-options:check:1",
+   "problem": "The course teaches that absurd distractors are eliminated without thought, then uses them in its own items: this one and 'Laughing at the client's question about the form' (their feedback calls them implausible), 'Whether the customer's first name is long enough' (cultural-sensitivity-review:check:1), 'Scenario Based Learning Design again' (course-review:check:1) and 'Learners are not able to think aloud while they choose.' (playtesting-with-practitioners:check:1). In this item only one option is something a well-meaning worker might do, so it tests nothing.",
+   "status": "fixed",
+   "change": "Replaced absurd distractors and feedback in this and the cultural, course-review and playtesting checks. Also replaced 'Refusing to speak until manager arrives'. Support-worker check distractors then rewritten as mistakes that serve the worker, with new feedback and explain."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "why-scenarios:assessment:3",
+   "problem": "'Add the context that makes the decision hard' and 'Ask for an action rather than a fact' can be done in either order, and nothing in the logic of the task fixes one. A learner who turns the question into an action first and then adds the pressure is marked wrong; the blind reviewer did exactly this.",
+   "status": "fixed",
+   "change": "Merged into one item; explain updated."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "scoring-paths-and-outcomes",
+   "problem": "In the malware worked example, a learner who never reports a suspected infection still passes if the gated decisions are right. A scan can miss malware, so not reporting is normally treated as an essential failure; a learner could copy this gating.",
+   "status": "fixed",
+   "change": "Escalation gated; explanation says not reporting fails. Learner A and B results unchanged."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "realistic-dialogue",
+   "problem": "The recommended line relies on British slang, while the same lesson says to avoid slang that will not translate, and the cultural review lesson flags idioms. The peanut item in characters-dialogue-options similarly depends on the British meaning of 'flapjacks'.",
+   "status": "fixed",
+   "change": "'bad start'; 'peanut biscuits' and matching feedback."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "realistic-dialogue:exercise",
+   "problem": "The prompt asks learners to rewrite all three lines, including the receptionist's, and the guidance comments on it, but the model answer drops the receptionist line.",
+   "status": "fixed",
+   "change": "Added receptionist line, removed '(before you can reply)'."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Taken literally, the top level requires every option, including the best one, to be a mistake.",
+   "status": "fixed",
+   "change": "'every wrong option is ... and no option has a giveaway cue'."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The capstone test requires focus to move to each new node, but the state-endings lesson says that in Twine you may instead record this as a known issue, the prerequisites say no coding is needed, and no lesson shows how to move focus.",
+   "status": "fixed",
+   "change": "Test case now allows recorded limitation and workaround."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Two playtests take up to 110 minutes, leaving about 70 for the sensitivity review, accessibility check, fixes and at least eight logged changes. The blind-ranking and rubric-consistency test cases, which need another person, are not budgeted in any milestone.",
+   "status": "fixed",
+   "change": "Score milestone 90 min and names both tests; playtest 225 min; estimatedMinutes 855 (sum of milestones). Differs from suggested 240/825 so the two tests get time where they are named."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "final:0",
+   "problem": "The 14-item final has nothing on decision-quality rubrics or on planning and running a playtest, although both are course objectives and capstone criteria.",
+   "status": "fixed",
+   "change": "Added two final questions: judging a lucky decision with a rubric; missed cue in think-aloud."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "realistic-dialogue:exercise",
+   "problem": "Rendered with src/core/markdown.js: in both the prompt and the model answer, the indented '> ' lines are not read as blockquote. The learner sees one run-on paragraph with literal '>' characters (the model answer's added Receptionist line is one of them).",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "plausible-options:exercise",
+   "problem": "The rewritten best option no longer says the parcel goes back with the driver (the earlier text did). The rationale then says 'leaving a card protects you if it goes missing', but a card does not protect anyone; keeping the parcel does.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The course teaches an early exit that ends a path at once (museum example exits at decision 1) and the rubric praises early exits, but this check forbids any such path.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "state-endings-debriefs",
+   "problem": "The worked example has three customer lines (trust 3 or more, 2, 1 or less); the Harlowe snippet has only if/else, so at trust 1 it shows the trust-2 line.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "realistic-dialogue",
+   "problem": "The caller has entered a password on a phishing page. The option presented as effective never reports it to the security team, while the only reporting option is framed as 'slow'. The scoring lesson treats not reporting a suspected compromise as a critical failure.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "scoring-paths-and-outcomes",
+   "problem": "Escalation is now a critical gate, and a gate passes anything acceptable or better, so delaying the report of suspected malware by hours passes. Incidents are normally reported immediately.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "plausible-options:check:1",
+   "problem": "The stem asks what tempts a well-meaning worker, and all three distractors are self-serving (their feedback says so), so the only helpful action is the key without any judgement.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "characters-dialogue-options:assessment:0",
+   "problem": "Some distractors remain dismissable without knowledge, against the course's own rule: this one, 'Tell learners that all choices are equally good.' (controlling-branch-explosion:check:1) and 'To trick learners into failing so they remember the lesson.' (realistic-dialogue:check:1).",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "course",
+   "problem": "Teaching gap: no lesson shows a complete branching script (several nodes with options, consequences and debrief) or how to create and publish passages in Twine, yet the capstone needs both from learners who need not code.",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "state-endings-debriefs",
+   "problem": "On the only path that shows this line (Start, Discount, Price) the learner never asks about her goals; the discount passage leads straight to price. Traced all three paths by script.",
+   "status": "fixed",
+   "change": "Debrief line now says the learner never asked about her goals, which is true on the only path that shows it."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "realistic-dialogue:check:1",
+   "problem": "New feedback says difficulty should not come from hiding things, while the stem and keyed answer endorse hiding a key detail in dialogue.",
+   "status": "fixed",
+   "change": "Feedback reworded as suggested."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "project",
+   "problem": "105 minutes is tight for sketches, dialogue, options, a consequence for every option, coaching, endings and debrief across up to 25 nodes with three to five decisions per path (estimate from the stated scope, not timed).",
+   "status": "fixed",
+   "change": "Script milestone raised from 105 to 180 minutes, and estimatedMinutes from 855 to 930, which matches the sum of the milestones."
+  }
+ ],
+ "couldNotVerify": [
+  "Reference URLs and DOIs were not fetched",
+  "Six-passage example traced by script, not run in Twine",
+  "Attribution of 'taught in depth' cross-links checked only by keyword"
+ ]
+}

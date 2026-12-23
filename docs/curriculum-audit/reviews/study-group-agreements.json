@@ -1,0 +1,145 @@
+{
+ "course": "study-group-agreements",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 25,
+  "educationalClarity": 20,
+  "practicalExercises": 15,
+  "assessmentQuality": 14,
+  "curriculumStructure": 10,
+  "capstoneQuality": 10,
+  "accessibilityPresentation": 5
+ },
+ "total": 99,
+ "rationale": {
+  "technicalAccuracy": "Covenant claims and research hedging hold, and the self-harm step now asks directly about ending their life.",
+  "educationalClarity": "The adaptation example now follows its own safeguarding-contact step; nothing left to fault.",
+  "practicalExercises": "The sort now includes a written-but-ignored clause beside the habit that replaced it, so it needs judgement.",
+  "assessmentQuality": "The repeated time-zone item and length cues are fixed; one shortened option now reads awkwardly.",
+  "curriculumStructure": "Norms, drafting, guidelines and upkeep build in order on the stated prerequisite.",
+  "capstoneQuality": "Testable requirements now including under-18 rules, solo route, test cases and a level-separating rubric.",
+  "accessibilityPresentation": "Plain language, consistent headings and tables; no faults found."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 85,
+   "findings": {
+    "critical": 1,
+    "major": 3,
+    "minor": 2
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 95
+  },
+  {
+   "round": "check of the corrections",
+   "total": 99
+  }
+ ],
+ "contentHash": "02831fbd52079883",
+ "reviewedContentHash": "df887fab0bfab4bf",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "critical",
+   "where": "adapting-an-existing-code",
+   "problem": "False for the code the course tells learners to adapt. The Contributor Covenant 3.0 (fetched from contributor-covenant.org, page and .md) has no retaliation clause and no mention of private or direct messages; its scope is only 'community spaces' and official representation. The exercise guidance also speaks of keeping 'the clause against retaliation', which does not exist. A learner who adopts it would believe both protections are there and add neither.",
+   "status": "fixed",
+   "change": "Corrected the 'fewer gaps' bullet and the exercise guidance; added a 'check what is missing' step, checklist lines, scenario detail, takeaway and milestone check."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "adapting-an-existing-code",
+   "problem": "Covenant 3.0's 'Reporting an Issue' says Community Moderators 'will investigate all reports', including interviewing witnesses. That contradicts reporting-and-consequences ('Volunteer organisers are not investigators'; do not investigate serious concerns). The lesson never tells learners to change it, and omits that the enforcement ladder carries its own [NOTE asking you to edit it to match your own process (fetched page).",
+   "status": "fixed",
+   "change": "Added an adaptation step and checklist line on investigation wording; step 3 covers both notes; section table and example updated."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "final:9",
+   "problem": "The key is 'A private word', but the Covenant's lowest rung (3.0 'Warning', 2.1 'Correction') is a private written warning; it has no private-word rung. The course's own four-step ladder does. A learner who knows the Covenant has no matching option and is taught the wrong first rung.",
+   "status": "fixed",
+   "change": "Stem now refers to this course's four-step ladder; Covenant claim removed from a feedback line."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "The capstone group includes under-18s and a private-message concern, and the lesson says the host's child-safeguarding policy applies (adult messaging young members, consent, supervision). No requirement, milestone check or test case asks for any under-18 rule, so a pack with none passes all ten requirements.",
+   "status": "fixed",
+   "change": "Appended a requirement and a milestone check; rubric wording extended. Existing items not reordered."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "reporting-and-consequences",
+   "problem": "The reporting path template that follows has no line for a crisis line or helpline, so learners who copy it will not have the details the lesson says to keep there.",
+   "status": "fixed",
+   "change": "Added it to the reporting path template."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "course",
+   "problem": "Several module and final items repeat earlier ones almost exactly: final:4 repeats drafting-together:assessment:0, final:6 repeats drafting-together:assessment:5, final:2 reuses clauses from agreements-and-psychological-safety:check:1, and final:11 repeats the private-word pattern of living-agreements:assessment:5.",
+   "status": "fixed",
+   "change": "Replaced final:2 options, and final:4, final:6 and final:11 with items needing different moves (specificity judgement, consent objection, escalation after a failed private word)."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:6",
+   "problem": "Same case, same answer and same reasoning as drafting-together:assessment:5 and the lesson's consent example. The earlier correction meant to replace it.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "guidelines-and-codes:assessment:1",
+   "problem": "This module-assessment key (guidelines-and-codes:assessment:1) is far longer than its distractors, as are the keys of handling-breaches-early:check:0, roles-and-channels:check:1 and goals-attendance-preparation:check:0, so length gives them away.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "adapting-an-existing-code",
+   "problem": "Steps 7 and 8 say to send safeguarding concerns to the designated contact and to add that contact; the worked example names only herself and a staff adviser, so it models the omission.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "reporting-and-consequences",
+   "problem": "For someone talking about self-harm, common crisis guidance (for example Samaritans) is to ask directly about suicidal thoughts as well; the step does not mention suicide, unlike the follow-on course.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "norms-nobody-wrote-down:exercise",
+   "problem": "Every explicit item announces itself ('pinned post says', 'agreement says', 'facilitator says'), so the sort needs no judgement.",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "roles-and-channels:check:1",
+   "problem": "The shortened key leaves 'who' trailing after 'privately', so the sentence reads as broken.",
+   "status": "fixed",
+   "change": "Key reworded so that 'who' follows the named contact."
+  }
+ ],
+ "couldNotVerify": [
+  "Figures from Tuckman & Jensen, Gersick, Mathieu & Rapp and Karau & Williams were checked from knowledge, not re-fetched",
+  "The diff's final item replacements were matched to findings by content, not by the original file",
+  "Changed safeguarding wording still needs confirmation by a safeguarding lead"
+ ]
+}

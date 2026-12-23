@@ -1,0 +1,216 @@
+{
+ "course": "curriculum-mapping-studio",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 25,
+  "educationalClarity": 20,
+  "practicalExercises": 14,
+  "assessmentQuality": 15,
+  "curriculumStructure": 10,
+  "capstoneQuality": 10,
+  "accessibilityPresentation": 5
+ },
+ "total": 99,
+ "rationale": {
+  "technicalAccuracy": "The six earlier faults are fixed: the quiz-tool priority, the MBA PO3 code and the four resulting problems, the bootcamp cohorts, the coding model answer, the vertical-alignment feedback and the rubric wording now agree with their data and rules.",
+  "educationalClarity": "The three examples that would have misled a learner were rewritten and read correctly; full reread found no clarity fault.",
+  "practicalExercises": "The coding model answer now decides from the decision rules; the one weakness left is a closing exercise that only tests which module taught what.",
+  "assessmentQuality": "The corrected feedback line now follows from the case, and keys match on full reread.",
+  "curriculumStructure": "Eight content modules and a review module follow the order of the real task; nothing material found.",
+  "capstoneQuality": "The proficient level now requires a summative criterion for every M, matching the brief.",
+  "accessibilityPresentation": "Tables, text alternatives and headings are consistent; nothing material found."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 81,
+   "findings": {
+    "critical": 0,
+    "major": 6,
+    "minor": 8
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 88
+  },
+  {
+   "round": "check of the corrections",
+   "total": 99
+  }
+ ],
+ "contentHash": "72009c9ef0c29807",
+ "reviewedContentHash": "1d80849c53f09558",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "tools-for-a-living-map",
+   "problem": "The renumbering example is backwards. Deleting an outcome and renumbering the later ones moves their numbers down, so the edited file's PO6 is what every other file calls PO7. The text says the edited file's PO7 is everyone else's PO6, which a deletion cannot produce. A learner reconciling files this way would shift codes the wrong way.",
+   "status": "fixed",
+   "change": "Edited file's PO6 is PO7 elsewhere"
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "assessment-load-and-bunching",
+   "problem": "Counting the lesson's own table after the four changes, week 12 still has three summative deadlines (Principles exam 50%, Business Accounting exam 80%, Marketing viva 40%), and the worked example does not mention it. The viva also follows its report by one week, so marked feedback before it is unlikely. A learner would take a term that is still bunched as fixed.",
+   "status": "fixed",
+   "change": "Group report moved to week 9 with feedback in week 11; result sentence states week 11 has none and week 12 still has three"
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "tools-data-and-visualisation:assessment:2",
+   "problem": "Auto-scored order question with more than one defensible answer. Nothing requires the caption and text alternative to be written before the date and map version are recorded, and nothing in the lesson orders them. The reviewer's blind answer swapped these two and was marked wrong.",
+   "status": "fixed",
+   "change": "Merged into one item (five-item order)"
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "working-with-stakeholders:assessment:2",
+   "problem": "The key puts agreeing the change before identifying who it affects. The course teaches the opposite: \"involve the people affected early\" and warns that changes announced without consultation are often undone. A learner who follows the teaching and puts 'Identify everyone the change affects' first is marked wrong.",
+   "status": "fixed",
+   "change": "Items are now: set out finding, identify affected, agree after consulting, then the rest; explain updated"
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "course",
+   "problem": "Auto-scored items are largely answerable without the course: distractors are often obviously poor (buy a system, blame learners, take a vote, rewrite the analysis code). The reviewer answered all 124 blind and matched 122; both misses were order items with arbitrary ordering. The questions therefore do not show that an advanced learner can apply the method. This quote is one typical item (final:11).",
+   "status": "fixed",
+   "change": "Replaced about 50 weak distractors with near-misses and rewrote their feedback; added two map or code reading questions to module assessments. No human retest of guessability"
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "course",
+   "problem": "Several lesson objectives say build, draw, design or map, but their only practice is sorting or matching: assessment map and assessment calendar (classify), prerequisite diagram and text alternative (match), student-facing map (classify), accessibility dependency map (classify). Learners first produce these artefacts in the capstone, with no formative attempt or model.",
+   "status": "fixed",
+   "change": "Four exercises are now reflect produce-it tasks with data, guidance and model answer (they are no longer auto-graded)"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "prerequisite-chains",
+   "problem": "Removing a prerequisite rule does not free a slot: Business Maths is still a course learners must take. It only allows them to choose when to take it.",
+   "status": "fixed",
+   "change": "Sentence reworded"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "prerequisite-diagrams-and-choosing-visuals",
+   "problem": "Four of ten modules depend on M4 (M6, M8, M9, M10), which is not most of the programme. This sentence is offered as a model text alternative.",
+   "status": "fixed",
+   "change": "Text alternative reworded"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "irm-coding",
+   "problem": "The Meaning column defines I as first contact in the programme, but the decision rule column does not require it, one course lead cannot judge it, and the course later analyses 'repeated I' columns, which this definition would make impossible.",
+   "status": "fixed",
+   "change": "Meaning of I is taught explicitly at a basic level"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "mapping-inclusion-and-accessibility:assessment:3",
+   "problem": "The accept list omits 'reasonable accommodation', a very common term for this (used in US and UN wording).",
+   "status": "fixed",
+   "change": "Added three 'reasonable accommodation' forms"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "final:13",
+   "problem": "Report order is a convention of this course's template, not a general one; many review reports present strengths before findings.",
+   "status": "fixed",
+   "change": "Stem names this course's report structure"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "final:2",
+   "problem": "Near-verbatim repeat of building-the-map:assessment:4, so the final tests nothing new.",
+   "status": "fixed",
+   "change": "Replaced with a map-reading scenario"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The lesson defines calibration as four or five people coding three sample courses independently; the capstone milestone asks for two rows and does not say who codes them, and a solo learner cannot calibrate alone.",
+   "status": "fixed",
+   "change": "Milestone requires a colleague or peer and three sample courses; workshop agenda row now says re-check the rules"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The rubric has three levels per criterion but no weights, pass standard or level for missing work, so it cannot yield an overall judgement.",
+   "status": "fixed",
+   "change": "Added a Passing paragraph to the project brief, including missing work"
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "programme-level-accessibility",
+   "problem": "The worked example's own table shows the slide template in 14 of 14 courses and lecture recordings in 11 of 14, so the quiz tool (9 of 14) does not have the widest reach. A learner is taught to order actions by reach and severity and is then shown a false application of it.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "gaps-redundancy-overload",
+   "problem": "The only summative task in Leading People is a reflective essay on leadership, yet PO3 'leading people' stays M. The course's own rule says M requires the whole outcome performed at programme standard, and it teaches elsewhere that writing about leading a meeting is not leading one. A learner would copy the error the course warns against.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "student-facing-maps-and-change",
+   "problem": "With 16 weeks in four 4-week phases and a new cohort every 8 weeks, the two cohorts are always two phases apart (phases 1 and 3, or 2 and 4). There can never be one cohort in phase 1 and another in phase 2, so the transition plan describes an impossible situation.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "irm-coding:exercise",
+   "problem": "The corrected definition of I no longer refers to first contact, and the decision rule says any assessment at I is formative or low-stakes. The model answer still decides the code by first contact, which is not one of the rules the learner was told to apply.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "horizontal-and-vertical-alignment:check:1",
+   "problem": "Introduced with the new distractor. Moving the geography assessment to Year 10 would put it after the Year 9 spring maths teaching, so it does remove the order fault; the feedback's claim is unsupported. What it leaves unsolved is the different vocabulary.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The brief's requirements, the milestone checks and the lesson's rule all say every M must cite a summative criterion, but the rubric rates 'most M cells' as proficient, which is enough to pass.",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "course-review:exercise",
+   "problem": "The last lesson's exercise asks learners to match techniques to module numbers. Each answer can be picked from the module titles alone, so it tests recall of the course layout, not any mapping skill. Found on rereading; the page did not change here.",
+   "status": "fixed",
+   "change": "Kept the match type but replaced the pairs: seven new map problems, each matched to the technique that addresses it."
+  }
+ ],
+ "couldNotVerify": [
+  "Content of Harden's AMEE Guide No. 21 was not opened; the citation was checked against memory only.",
+  "Whether the distractors reduce guessability was not tested with learners.",
+  "JavaScript exercises were run in the previous round and not changed since; they were not rerun."
+ ]
+}

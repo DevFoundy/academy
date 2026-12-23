@@ -1,0 +1,288 @@
+{
+ "course": "applied-cryptography-fundamentals",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 25,
+  "educationalClarity": 19,
+  "practicalExercises": 14,
+  "assessmentQuality": 15,
+  "curriculumStructure": 10,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 5
+ },
+ "total": 97,
+ "rationale": {
+  "technicalAccuracy": "The forward-secrecy claim is now limited to full handshakes. All exercise tests pass, both cryptography-package scripts give the stated output, and the NIST IR 8547 dates agree with published coverage of the final report. No remaining error found.",
+  "educationalClarity": "The snippet and debug fix now follow the lesson's own advice to encode before comparing. One mark lost for the unclear heading 'Choosing between them', added after the new script.",
+  "practicalExercises": "The certificate tests now reject the unsafe wildcard and the missing notBefore check, and learners sign and verify with Ed25519. One mark lost because the follow-up task in that practice has no code or answer to check against.",
+  "assessmentQuality": "The length cue is gone: the key is the longest option in 1 of 8 protocols-pki questions and 2 of 7 in keys-and-review. Keys and feedback still agree.",
+  "curriculumStructure": "The public-key module now has code to run, so every module has practical work, in a logical order with accurate prerequisites.",
+  "capstoneQuality": "The PBKDF2 step now has a purpose, and the plan for a leaked wrapping key is consistent throughout. One mark lost because the share-link password is never tested or checked.",
+  "accessibilityPresentation": "Consistent headings, labelled code, tables and plain language; no broken formatting found."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 82,
+   "findings": {
+    "critical": 0,
+    "major": 9,
+    "minor": 11
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 93
+  },
+  {
+   "round": "check of the corrections",
+   "total": 97
+  }
+ ],
+ "contentHash": "97d14000679a5e29",
+ "reviewedContentHash": "c24df7527a39493c",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "keys-and-review:assessment:2",
+   "problem": "The exposed key is a KEK. Re-wrapping is the right step for routine rotation, not for a KEK leak: anyone holding the leaked KEK plus an old copy of the wrapped DEKs (dump, backup) can still unwrap them, and the DEKs are unchanged. I ran it with AESGCM: after re-wrapping under a new KEK, the leaked KEK and the old wrapped DEK still decrypted the file. The course's own check symmetric-encryption-in-practice:check:0 says new DEKs are needed 'if the DEKs were compromised', which is this case.",
+   "status": "fixed",
+   "change": "The key is now \"Disable the key for new use, replace it, and assess which data keys and data it exposed\", with feedback to generate new data keys and re-encrypt. Re-wrapping is now a wrong option with a correct explanation. The Recover bullet and the envelope-encryption lesson say the same."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "Same error in the capstone's expected result for an exposed KMS wrapping key. A learner whose plan correctly re-encrypts under new data keys does not match it, and one who only re-wraps does.",
+   "status": "fixed",
+   "change": "The expected result now re-wraps only data keys that cannot have been unwrapped, and generates new data keys and re-encrypts the rest. The requirement and milestone check agree."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "tokens-and-signed-data:exercise",
+   "problem": "The tests accept an unsafe solution. Using claims.aud.includes(policy.audience) directly works on arrays but does a substring match on strings. I ran that version: all 6 tests pass, yet it accepts aud 'api.example.com.other.test' for the audience 'api.example.com'. The exercise is about exactly this check.",
+   "status": "fixed",
+   "change": "A test for a string audience that only contains the right name was added, and the prompt and hint ask for an exact match. The substring version fails only the new test (run)."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "post-quantum-transition",
+   "problem": "The lesson gives no migration dates, which is outdated for December 2026. NIST IR 8547 was finalised in October 2026 (csrc.nist.gov/pubs/ir/8547/final): quantum-vulnerable public-key algorithms, including RSA, ECDSA, EdDSA and ECDH, are deprecated after 2030 and disallowed after 2035 under NIST standards. Learners are asked to plan and prioritise a migration without its main planning constraint.",
+   "status": "fixed",
+   "change": "The lesson now gives the NIST IR 8547 dates: deprecated after 2030, disallowed after 2035, whatever the key size. A takeaway and the resource were added. Checked against the tables in the final report."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "key-exchange-asymmetric",
+   "problem": "Recommends RSA-3072 for long-lived data without a caveat. The post-quantum lesson says Shor's algorithm breaks RSA whatever its size and that long-lived data is the harvest-now-decrypt-later risk; IR 8547 disallows RSA of every size after 2035. The advice misleads for exactly the case it names.",
+   "status": "fixed",
+   "change": "The text now says 3072-bit keys give more margin against classical attacks and that no RSA key size protects long-lived data against a large future quantum computer, with a pointer to the post-quantum lesson."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "course",
+   "problem": "Three of the seven code exercises (authenticated-encryption, certificates-and-pki, tokens-and-signed-data) require writing JavaScript, including a certificate-chain validator with wildcard matching. The stated prerequisites are only reading JavaScript and python-for-beginners, so a learner who meets them is not prepared.",
+   "status": "fixed",
+   "change": "The prerequisite now asks for writing short functions in both Python and JavaScript and names three JavaScript exercises. javascript-fundamentals was added to the prerequisite courses."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "The capstone contradicts itself on whether file encryption is required. This check makes it optional, but the same milestone requires tests that modified ciphertexts are rejected, and the brief adds modified associated data; both need working AEAD. No exercise has learners encrypt or decrypt with AEAD either: they only read AESGCM code in two lesson snippets and a debug question.",
+   "status": "fixed",
+   "change": "The brief, requirement, milestone checks, test case and rubric all make file encryption with a vetted library required. The symmetric-encryption lesson has a local AESGCM round trip with changed ciphertext and changed associated data. That script was read, not run: the cryptography package was not available here."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "hmac-and-integrity:exercise",
+   "problem": "The prompt requires rejecting timestamps out of tolerance 'in either direction', but no test uses a future timestamp. I ran the solution with abs() removed and all tests passed.",
+   "status": "fixed",
+   "change": "A test for a timestamp too far in the future was added. The solution without abs() fails it (run)."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "hmac-and-integrity:exercise",
+   "problem": "hmac.compare_digest raises TypeError when a str argument has non-ASCII characters. I ran the model solution with a 64-character non-ASCII signature: 'comparing strings with non-ASCII characters is not supported'. The signature comes from an untrusted header, so a request can cause an unhandled error instead of a clean rejection. The hash-functions solution fails the same way.",
+   "status": "fixed",
+   "change": "verify_webhook and verify_download now compare encoded bytes, each with a non-ASCII test that the old code fails (run), and the lesson explains the TypeError. The password exercise's verify_password still compares text, so a non-ASCII stored hash raises TypeError (run); the finding did not cover it, and that value comes from the site's own records, not a request."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "tls-in-practice",
+   "problem": "RFC 9846 (July 2026) obsoletes RFC 8446 as the TLS 1.3 specification (rfc-editor.org metadata for both). The course resource list and this lesson's resource link also point to RFC 8446 as the specification.",
+   "status": "fixed",
+   "change": "The lesson now says TLS 1.3 (RFC 9846, which replaced RFC 8446 in July 2026), and both resource entries point to RFC 9846."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "tokens-and-signed-data",
+   "problem": "RFC 9864 (October 2025) deprecates the polymorphic JOSE identifier 'EdDSA' in favour of 'Ed25519' and 'Ed448'. Library support lags (PyJWT's current source still registers EdDSA), so a straight rename could break the example.",
+   "status": "fixed",
+   "change": "The example now pins algorithms=[\"ES256\"]. No EdDSA JOSE identifier is left in the course."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "password-hashing-kdfs",
+   "problem": "This depends on the library now. Python's bcrypt package raises ValueError for passwords over 72 bytes instead of truncating (project README; current release 5.1.0).",
+   "status": "fixed",
+   "change": "The text now says longer passphrases are either silently truncated or rejected with an error, depending on the library."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "certificates-and-pki",
+   "problem": "No figures are given, although they are now fixed rules that make automation necessary. The CA/Browser Forum Baseline Requirements (section 6.3.2) cap public TLS certificates at 200 days from 15 March 2026, 100 days from 15 March 2027 and 47 days from 15 March 2029.",
+   "status": "fixed",
+   "change": "The lesson now gives the limits of 200 days from 15 March 2026, 100 days in March 2027 and 47 days in March 2029, and a resource for the Baseline Requirements was added."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "symmetric-encryption-in-practice:check:1",
+   "problem": "The feedback relies on MAC-then-encrypt ordering, which no lesson explains.",
+   "status": "fixed",
+   "change": "The block-ciphers lesson now explains encrypt-then-MAC with a separate key, and why MAC-then-encrypt is unsafe."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "With only method, path and expiry signed, two links to the same file with the same expiry are identical, so one cannot be revoked alone. The Dunlin Docs example needed a per-link random ID for this reason.",
+   "status": "fixed",
+   "change": "The milestone check now has a random link ID inside the MAC, stored server-side so one link can be revoked. The brief, requirement and signed-URL lesson agree."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "certificates-and-pki",
+   "problem": "The list just above ends with 'the certificate has not been revoked', so this says TLS libraries check revocation. The clients this course uses do not by default: in Python, ssl.create_default_context() has VERIFY_CRL_CHECK_LEAF unset (I ran it), and Node's tls only checks CRLs supplied through the crl option (Node tls docs). A learner would believe a revoked certificate is rejected. The later 'practical gaps' paragraph does not correct this.",
+   "status": "fixed",
+   "change": "The revocation clause was removed from the list the library handles. A new paragraph says Python and Node.js do not check revocation unless you configure it."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "symmetric-encryption-in-practice:check:1",
+   "problem": "Not true of libsodium's secretbox, which the prompt names. In the libsodium documentation the caller creates the nonce with randombytes_buf and passes it to crypto_secretbox_easy. Only some bindings, such as PyNaCl's SecretBox, generate it. Believing this removes the care that prevents nonce reuse.",
+   "status": "fixed",
+   "change": "The option is now \"It fixes the cipher, mode and authentication for you\". The explanation and the library table say libsodium's C secretbox needs a fresh random nonce from the caller."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "protocols-pki:assessment:3",
+   "problem": "The accept list has 'HSTS' and 'strict transport security' but not 'HTTP Strict Transport Security', the lesson's own bolded term. I ran it through the site's normalizeText: it is rejected.",
+   "status": "fixed",
+   "change": "The accept list now has \"HTTP Strict Transport Security\" and \"HTTP Strict Transport Security (HSTS)\"."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "authenticated-encryption:exercise",
+   "problem": "The prompt requires hex 'in either case', but no isValidGcmNonce test uses upper case. The solution with the /i flag removed passes every test.",
+   "status": "fixed",
+   "change": "The nonce test now includes an upper-case value. The solution without the /i flag fails it (run)."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "password-hashing-kdfs:exercise",
+   "problem": "The prompt requires False for a wrong algorithm name, but the only bad record tested has two parts. The solution with the algorithm check removed passes every test.",
+   "status": "fixed",
+   "change": "A test for a record with another algorithm name was added. The solution without the algorithm check fails it (run)."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "hashing-and-macs:assessment:0",
+   "problem": "The lesson now says a received tag can contain anything and must be encoded before comparison, because compare_digest raises TypeError on non-ASCII text. This fix, and the lesson snippet 'if hmac.compare_digest(received_tag, expected_tag): ...', still compare text.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "certificates-and-pki:exercise",
+   "problem": "Tests miss rules the prompt states. I ran two wrong solutions that pass all six tests: one matches '*.shop.example.com' against both 'shop.example.com' and 'evilshop.example.com'; the other never checks notBefore.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "key-exchange-asymmetric",
+   "problem": "Too broad. RFC 9846 allows PSK-only resumption, which loses forward secrecy for application data. The course's TLS lesson says so itself.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "protocols-pki:assessment:1",
+   "problem": "Length cue: across this module's lesson checks and assessment, the key is the longest option in 6 of 8 single-answer questions, often by a wide margin (99 against 72 characters here; 90 against 54 in tokens-and-signed-data:check:1).",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "public-key-crypto",
+   "problem": "The module's three exercises are ordering, classifying and reflecting. Learners never run a key exchange or a signature, although the course already has them install the cryptography package.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Nothing in the design needs a password-derived key: data keys are random and a locally generated key stands in for the KMS key. The brief does not say what the derived key is for.",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The step now has a purpose, but no requirement, milestone check or test case covers it. A learner can store the hash and never check that a wrong password is refused.",
+   "status": "fixed",
+   "change": "Added the right and wrong password check to the prototype-and-tests milestone."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "digital-signatures",
+   "problem": "Added by a correction. The heading follows the Ed25519 script, so 'them' has no clear referent; the paragraph is about MACs and signatures.",
+   "status": "fixed",
+   "change": "Heading is now 'Choosing between a MAC and a signature'."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "digital-signatures",
+   "problem": "This is the only hands-on work of the learner's own in the public-key module, and it gives no code or expected output to compare with. is_valid also uses the global public_key, so the second task needs a change to the function that the text does not mention.",
+   "status": "fixed",
+   "change": "Added how to change is_valid and the expected output."
+  },
+  {
+   "round": "blind answers",
+   "severity": "minor",
+   "where": "password-hashing exercise",
+   "problem": "verify_password compared text, so a stored hash with non-ASCII characters raised TypeError.",
+   "status": "fixed",
+   "change": "Both values are now encoded before compare_digest."
+  }
+ ],
+ "couldNotVerify": [
+  "Node.js revocation default and browser Pyodide lacking pbkdf2_hmac: accepted from the first review and course text, not tested here",
+  "Current extent of hybrid X25519 + ML-KEM deployment: not checked",
+  "NIST IR 8547 final: dates and the 'whatever the key size' wording checked against search summaries of published coverage, not the NIST PDF itself"
+ ]
+}

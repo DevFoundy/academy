@@ -1,0 +1,333 @@
+{
+ "course": "software-architecture-system-design",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 24,
+  "educationalClarity": 19,
+  "practicalExercises": 14,
+  "assessmentQuality": 14,
+  "curriculumStructure": 10,
+  "capstoneQuality": 10,
+  "accessibilityPresentation": 5
+ },
+ "total": 96,
+ "rationale": {
+  "technicalAccuracy": "Up one: retried holds now succeed, 429 is in the retry rule and canaries are assigned by user. All 14 runnable examples still match their output. One mark lost for the hold that can be renewed without limit.",
+  "educationalClarity": "Up one: the walkthrough's SQL, model and diagram now agree with each other and with the course's rules. One mark lost because the saga sequence departs from the ordering rule beside it.",
+  "practicalExercises": "Up one: the outbox tests now reject a relay that continues after a failed mark, and a container diagram is practised. One mark lost because trust boundaries, a capstone requirement, are never practised.",
+  "assessmentQuality": "Up one: the clear length cues in the final are gone, and the key is longest in 2 of its 8 single-answer choice questions. One mark lost for the saga explanation that misstates why the steps run in that order.",
+  "curriculumStructure": "Up one: diagramming is now practised before the capstone, which was the only deduction. The order of modules and the links to sibling courses are sound.",
+  "capstoneQuality": "Up one: the clock requirement now fits every example mechanism, and the model diagram accounts for the page cache, so both earlier deductions are settled.",
+  "accessibilityPresentation": "Clean headings, tables and labelled text diagrams, with the surrounding prose stating what each diagram shows. No language faults found."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 81,
+   "findings": {
+    "critical": 0,
+    "major": 11,
+    "minor": 14
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 90
+  },
+  {
+   "round": "check of the corrections",
+   "total": 96
+  }
+ ],
+ "contentHash": "ad199e64384b6631",
+ "reviewedContentHash": "970a9a0e51955bc5",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "failure-isolation",
+   "problem": "The breaker only works for synchronous functions, and the lesson never says so. Its whole use is remote calls, which are async in JavaScript. I ran the published makeBreaker (threshold 3) with an async function that always rejects: all five calls returned \"ok [object Promise]\" and the state stayed closed. A learner who wraps fetch in it, or reuses it in the capstone, gets a breaker that never opens. A simple async version would also let every concurrent caller through once state is half-open, although the text promises one trial call.",
+   "status": "fixed",
+   "change": "Added a paragraph after the code: call must be async and await fn(), and only one trial may run at a time."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "distributed-workflows",
+   "problem": "runSaga compensates only steps that returned normally. If the charge succeeds at the provider but the call times out, the step throws and is not in `done`, so it is never refunded. I ran this case: result \"compensated\", card still charged. That contradicts the course's own rule (timeouts lesson: a timeout means the outcome is unknown) and the mistake listed below, that a step may have half-happened. The runner is also synchronous: a step whose async action rejects makes runSaga return \"completed\" (run).",
+   "status": "fixed",
+   "change": "Added a paragraph on unknown outcomes, awaiting steps, and retrying with the same key or compensating the failed step."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "debugging-distributed-systems",
+   "problem": "The failure being mitigated is a provider timeout, where the primary may already have taken the money. Idempotency keys are not shared between two providers, so sending those checkouts to the secondary can charge a customer twice. The timeouts lesson opens with exactly this accident, but no warning is given here, and the exercise repeats the mitigation.",
+   "status": "fixed",
+   "change": "Only new payments go to the secondary; timed-out orders wait for a check. Exercise item changed to 'new payments'."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "quality-attribute-scenarios",
+   "problem": "The diagram adds per-hop budgets to meet an end-to-end p99, and the fitness-function lesson later checks them against per-hop p99s. Percentiles do not add. In a simulation of 1,000,000 requests where every hop met its budget at p99 (18, 72, 90 and 405 ms) but 0.99% of calls at each hop independently took 1 s, 3.9% of requests exceeded 800 ms and the end-to-end p99 was about 1,570 ms. An advanced learner would conclude that passing every hop proves the target is met.",
+   "status": "fixed",
+   "change": "Added the warning to the budget section, the takeaway and the fitness-function lesson. Used 'independently slow for 1%', which gives the 'almost 4%' figure."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "adrs-and-c4",
+   "problem": "The model container diagram directly above breaks these rules. The Warehouse service has no technology. An unlabelled arrow runs from the outbox relay up to the Orders API, although the relay only reads the database. The arrow labelled \"consumes\" points from the relay. The broker is missing, although the same lesson says queues are containers. Learners are told to copy this for the capstone, and an assessment question penalises unlabelled relationships.",
+   "status": "fixed",
+   "change": "Redrew it. Also named a broker technology, which the suggested fix left out."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "security-and-deployment:check:0",
+   "problem": "The stated risk is a wrong price. A wrong price is returned quickly with a 200 status, so neither error rate nor p99 would notice it and the canary would be promoted to everyone. The keyed option is still the best of the four, but it teaches a canary whose metrics cannot detect the failure it is meant to contain. The feedback repeats this.",
+   "status": "fixed",
+   "change": "Changed the option, its feedback, the explanation and the lesson paragraph on canary metrics. Prompt unchanged."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "communication-and-reliability:assessment:4",
+   "problem": "Ambiguous. The stem fixes the order as save, then publish. Read plainly, the save has finished, so an event for a rolled-back save cannot occur. The key's own feedback needs a different design (\"Publishing before or during a transaction that later fails\"). A careful learner who selects only the first option is marked wrong.",
+   "status": "fixed",
+   "change": "Reworded the assessment prompt to leave the order open; feedback now names each order."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "final:3",
+   "problem": "Not safe in general under at-least-once delivery. With \"set A\", \"set B\", then a late duplicate of \"set A\", the final value is the stale A. The Amazon SQS standard-queue documentation says messages may arrive more than once and out of order. An expert could correctly leave this option out. The lesson discusses ordering but never this case.",
+   "status": "fixed",
+   "change": "Changed the option, feedback and explanation; added a late-duplicate paragraph to the messaging lesson; updated the module short answer and key point."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "course",
+   "problem": "The practice does not support this objective. Learners code only an idempotent consumer, backoff delays and a token bucket. Circuit breaker, idempotency handler and saga are read-only examples; timeouts and the outbox have no code at all. Learners never write a test: exercises supply them, and no test runner is mentioned. The capstone then requires five automated tests that run with one command.",
+   "status": "fixed",
+   "change": "Replaced the saga ordering exercise with an outbox-relay coding exercise and moved the ordering task to the module assessment. Added a node:test example (run: passes). Corrected the objective, skill, description and lesson objectives to match. No breaker coding exercise: the schema allows one exercise per lesson, so the breaker stays an explained example with assessment questions."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "design-walkthrough",
+   "problem": "This is the only complete worked example before the capstone, but Stagedoor has no context or container diagram, no written ADR, and no SLI, SLO or error budget. Those are three of the eight capstone requirements. The failure table also omits the \"impact\" column that the capstone requires. Learners have no model of how the pieces agree with each other.",
+   "status": "fixed",
+   "change": "Added a container diagram, an ADR, an SLO with its budget, an Impact column, and trust boundaries with a release plan."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "No capstone requirement, milestone, test case or rubric row covers security or release strategy, although security-and-deployment is a full lesson. All three suggested systems handle payments or personal data, and one handles clinic appointments. A package with no trust boundaries or access control could score excellent in every row.",
+   "status": "fixed",
+   "change": "Added a requirement and a milestone check, and updated all three levels of the operability rubric row, now 'Operability and security'."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "design-walkthrough",
+   "problem": "In PostgreSQL an untyped parameter next to an interval is taken to be an interval too (operator type resolution rule: an unknown argument is assumed to have the other argument's type, and interval + interval exists). Drivers that send untyped parameters therefore fail here. It also takes the time from each application server, while the course warns that clocks on different machines disagree. Based on the documentation; I had no PostgreSQL server to run it on.",
+   "status": "fixed",
+   "change": "Uses now() and explains why. The block stays 'not-run' in the examples check, as before; no exception is needed."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "timeouts-retries-idempotency:exercise",
+   "problem": "The tests use only constant random functions, so a solution that draws once and reuses the value for every attempt passes all four (run). That is wrong for the task, which asks for a draw per attempt.",
+   "status": "fixed",
+   "change": "Added the test; the draw-once solution now fails and the model solution passes."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "timeouts-retries-idempotency",
+   "problem": "Two points that matter if this is copied are missing. A key that is unique across all clients lets one client receive another's stored response, so it must be scoped to the caller. And a crash after charging leaves an \"in progress\" record, which can only be resolved if the same key was sent on to the payment provider.",
+   "status": "fixed",
+   "change": "Scoped the key to the customer and added passing a key to the provider for crash recovery."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "security-and-deployment",
+   "problem": "The external card processor points straight into the internal zone with no boundary marked. That is the very boundary the opening story says nobody had drawn.",
+   "status": "fixed",
+   "change": "Marked boundary 4 and added a sentence about it."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "security-and-deployment",
+   "problem": "The lesson, exercise and assessment treat a valid signature as the whole fix. A captured, correctly signed request can still be replayed; the word \"replay\" does not appear in the course.",
+   "status": "fixed",
+   "change": "Added timestamp and event-ID checks to the lesson, and a note to the assessment feedback."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "security-and-deployment",
+   "problem": "Implausible: the processor calls the webhook server to server, so its URL never appears in a customer's browser traffic.",
+   "status": "fixed",
+   "change": "Changed to a public help article."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "capacity-estimation",
+   "problem": "278 is page views per second, but it becomes requests per second without comment. One page view normally makes several API calls, as the course itself says elsewhere (\"a page with 20 backend calls\").",
+   "status": "fixed",
+   "change": "Stated the assumption and the multiplier."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "running-in-production:assessment:0",
+   "problem": "Six days is how long a full 30-day budget lasts at 5x. The question does not say how much of the budget is already spent, so \"left\" is not known.",
+   "status": "fixed",
+   "change": "Corrected the option and its feedback."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "debugging-distributed-systems",
+   "problem": "Spans from different hosts carry the same disagreeing clocks. What is reliable is the parent-child link, not the span timestamps.",
+   "status": "fixed",
+   "change": "The lesson now relies on parent-child links."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "event-driven-messaging",
+   "problem": "True only for durable subscriptions. Some publish/subscribe systems drop messages for subscribers that are offline.",
+   "status": "fixed",
+   "change": "Added the durable-subscription condition."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "observability-and-slos",
+   "problem": "The course never names OpenTelemetry, the vendor-neutral standard for the three signals taught here, nor trace sampling. Both affect any real tracing design in 2026.",
+   "status": "fixed",
+   "change": "Added both after the telemetry explanation."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "course",
+   "problem": "For an advanced system-design course, some core topics are absent. A text search finds no mention of failover design, quorums or consensus, recovery point or recovery time objectives, or multi-region design, and one passing mention of a load balancer. Backups appear only as a storage cost.",
+   "status": "fixed",
+   "change": "Added a section on failover, quorums, RPO and RTO, and backups, with key terms and a takeaway."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The course teaches that accepted ADRs are never edited. \"Changed\" is only right for one still in Proposed status. The walkthrough's \"new or revised ADRs\" has the same problem.",
+   "status": "fixed",
+   "change": "Corrected the milestone check, the walkthrough wording and the review-order assessment item."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "A self-paced learner with no peer cannot meet this requirement, and the rubric rates its absence as developing.",
+   "status": "fixed",
+   "change": "Added a two-role self-review to the requirement, and updated the milestone, rubric and course description."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "design-walkthrough",
+   "problem": "The comment is wrong for a retry. If the buyer's first hold request succeeds but the reply is lost, the retry matches 0 rows and the buyer is told someone else has the seat, for up to 10 minutes. I modelled the published WHERE clause: first call 1 row, retry by the same buyer 0 rows. The lesson admits that the SQL refuses renewal but not this consequence, which contradicts the course's own rule that a retried request must be safe.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "design-walkthrough",
+   "problem": "The new diagram leaves out one of the decisions it claims to show. \"Cached event pages\" is a stated decision, but no cache appears and nothing says where it lives. The capstone test case tells learners that every decision must be visible in the diagram, so the model answer fails its own check.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "security-and-deployment",
+   "problem": "The lesson never says that a canary should be assigned by user. If each request is routed at random, a 2% canary reaches 18% of the users who make 10 requests (1 - 0.98^10 = 0.183), and one customer can see two prices. The check question about limiting \"how many customers could see a wrong price\" depends on this.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "timeouts-retries-idempotency",
+   "problem": "The list omits 429, which the next lesson tells servers to send with `Retry-After` so that clients can back off. A learner who implements this rule never retries a 429 and ignores the header.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "adrs-and-c4:exercise",
+   "problem": "The lesson objective \"Draw C4 system context and container diagrams in text\" is never practised. The only exercise here is an ADR, and no other exercise asks for a diagram, so the first one a learner draws is the assessed capstone one.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The first example has no use for a clock as its code is shown: `makePaymentHandler` takes no clock and never expires a key. Only one phrase of prose mentions keeping keys for a period such as 24 hours. A learner who picks it cannot tell what the clock requirement means.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:0",
+   "problem": "The final gives away some answers by length. The key is the longest option in 5 of its 8 single-answer choice questions, and clearly so in three: final:0 (89 characters against 60), final:4 (84 against 61) and final:9 (63 against 41). Across the whole course the key is longest in only 11 of 54, so this is a problem of the final alone.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "distributed-workflows:exercise",
+   "problem": "No test covers a failed `markSent` with a later row waiting. I ran a wrong solution that stops when `publish` throws but carries on to the next row when `markSent` throws: it passes all four tests, against the stated rule.",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "design-walkthrough",
+   "problem": "Added by the correction to the retry fault (which I proposed): the SQL now lets a buyer keep a seat without limit by repeating the request, although the design says seats are held for 10 minutes. I ran the clause in SQLite: a buyer who renews every 9 minutes for 9 hours never loses the seat. For ticket sales that is an easy abuse, and the text does not mention it.",
+   "status": "fixed",
+   "change": "Added the advice to cap the total time one buyer can hold a seat."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "communication-and-reliability:assessment:7",
+   "problem": "The sequence does not follow this rule. The lesson names charging a card as hard to undo, yet the charge runs before the courier booking, and the courier failure then forces the refund that the rule is meant to avoid. The lesson's own saga has the same order without comment. The key is still right, because the prompt gives the forward order.",
+   "status": "fixed",
+   "change": "The explanation now says the steps run in the order the prompt gives. The saga lesson now says a real shop might book the courier before charging."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "design-walkthrough:exercise",
+   "problem": "The capstone requires a trust-boundary view with authentication, authorisation, sensitive data and credentials for each boundary, but no exercise practises one. The security lesson's exercise only matches terms to purposes, and the walkthrough covers the topic in one paragraph. I missed this gap in the previous round.",
+   "status": "fixed",
+   "change": "Added a two-boundary task to the reflect prompt and a matching guidance point, using boundaries in the Stagedoor design."
+  }
+ ],
+ "couldNotVerify": [
+  "The seat-hold SQL was run in SQLite with numeric times, not on PostgreSQL.",
+  "External links were not opened; they were judged from knowledge."
+ ]
+}

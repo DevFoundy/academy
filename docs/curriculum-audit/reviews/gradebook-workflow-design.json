@@ -1,0 +1,216 @@
+{
+ "course": "gradebook-workflow-design",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 24,
+  "educationalClarity": 19,
+  "practicalExercises": 14,
+  "assessmentQuality": 14,
+  "curriculumStructure": 9,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 5
+ },
+ "total": 94,
+ "rationale": {
+  "technicalAccuracy": "Up from 23: status columns, CHECKs and triggers run as described in SQLite and appendChange logs excused to missing. Only the log's status values are unconstrained. All lessons now read.",
+  "educationalClarity": "Up from 18: the status change the page only asserted is now explained with the example and schema.",
+  "practicalExercises": "Unchanged: solvable and tested; the coded audit example still logs a single value.",
+  "assessmentQuality": "Up from 13: final:4 is now a distinct scenario; key 52.5% and all three distractors check by hand.",
+  "curriculumStructure": "Unchanged: sound order, little overlap left.",
+  "capstoneQuality": "Up from 8: status history, raw mark and late inputs, and the category weight are now required and testable.",
+  "accessibilityPresentation": "Unchanged: nothing found that matters."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 78,
+   "findings": {
+    "critical": 4,
+    "major": 8,
+    "minor": 4
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 90
+  },
+  {
+   "round": "check of the corrections",
+   "total": 94
+  }
+ ],
+ "contentHash": "7e6af2f4659d991b",
+ "reviewedContentHash": "36cfcdf3945e067d",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "critical",
+   "where": "analytic-and-holistic-rubrics",
+   "problem": "False for Moodle's default. In gradingform_rubric/lib.php (main) 'lockzeropoints' defaults to 1, and get_grade() then returns curscore / maxscore * maxgrade (not below the minimum grade), i.e. the raw sum. Min-max normalisation happens only when that option is unticked. rubrics-and-moderation:assessment:0 repeats the claim ('Moodle-style').",
+   "status": "fixed",
+   "change": "Lesson states default and option-off behaviour; assessment prompt no longer says Moodle-style; two resource notes reworded."
+  },
+  {
+   "round": 1,
+   "severity": "critical",
+   "where": "project",
+   "problem": "Impossible under the brief: labs are five 20-point labs, so four labs total 80 points. The expected 83.3% / 75.0% cannot be produced from the required data.",
+   "status": "fixed",
+   "change": "Test case rebuilt with 66 of 80, no extra credit."
+  },
+  {
+   "round": 1,
+   "severity": "critical",
+   "where": "project",
+   "problem": "Contradicts the brief, where every lab is worth 20 points; the learner cannot build this case from the required items.",
+   "status": "fixed",
+   "change": "Test case rebuilt; raw mark, days late and deduction go in the log reason."
+  },
+  {
+   "round": 1,
+   "severity": "critical",
+   "where": "need-to-know-access:exercise",
+   "problem": "Suppression counts records, not learners, in both the lesson function and the exercise solution. Five released items from one learner pass minGroup 5 and publish that learner's own mean (run: returns 53 for one person). A learner copying this discloses grades.",
+   "status": "fixed",
+   "change": "Distinct learners counted in lesson, prompt, solution, hint; test added; solution passes, starter fails."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "append-only-audit-log",
+   "problem": "The two triggers do not stop INSERT OR REPLACE with an existing seq: REPLACE deletes the old row without firing delete triggers unless recursive_triggers is on. Run on SQLite 3.54: row 1 was changed from 58 to 99. The capstone requires 'append-only, enforced by triggers'.",
+   "status": "fixed",
+   "change": "Third trigger added and explained; run shows REPLACE blocked, normal inserts work; capstone requirement and milestone updated."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "items-categories-entries",
+   "problem": "SQLite INTEGER is only a type affinity: 7.5 is accepted and stored as REAL (run: (7.5,'real')). The lesson warns against fractional maximums and says constraints make invalid entries impossible, but this schema lets them in (points too).",
+   "status": "fixed",
+   "change": "STRICT on all four tables; note on STRICT and PRAGMA foreign_keys; 7.5 now rejected."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "sis-csv-export",
+   "problem": "Out of date: the current OWASP CSV Injection page also lists line feed (0x0A) and full-width variants of = + - @. The lesson function and exercise solution do not neutralise a leading line feed. The summary self-test answer repeats the short list.",
+   "status": "fixed",
+   "change": "Body, both csvField copies, prompt, self-test 7, capstone requirement updated; test added."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "concurrent-markers:exercise",
+   "problem": "The starter already contains B's first save, written without a version condition. A learner who adds two statements as told leaves it in place, ends at 65 points, version 3, and fails.",
+   "status": "fixed",
+   "change": "Prompt says fix that save, then add the second."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "drop-lowest-and-extra-credit:check:1",
+   "problem": "Ambiguous here and in final:4. It reads naturally as 'take excused items out before applying the drop', which is what the course's own pipeline does (resolve statuses, then drop-lowest), yet it is marked wrong. The blind examiner selected it in both.",
+   "status": "fixed",
+   "change": "Replaced with a clearly wrong option (count excused as zero) in both questions; suggested wording not used, as the lesson allows policies around excusals."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "guarded-transitions:check:1",
+   "problem": "Keyed as a reason to return a new record, but it does not follow from immutability: a function that mutates the record can increment version just as well. A careful learner rejects it. The lesson body makes the same link.",
+   "status": "fixed",
+   "change": "Option replaced by a false statement, answers [1,2], explain and lesson changed to two reasons; prompt unchanged."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "grade-lifecycle-states",
+   "problem": "Contradicts feedback-release-and-presentation, where entries are released but hidden until releaseAt (and feedback-and-integrations:assessment:0 relies on that). If release itself waits for the time, that case cannot occur. The need-to-know filter also shows learners released entries without checking releaseAt.",
+   "status": "fixed",
+   "change": "Guard and table updated; time-guard example changed to a registry deadline; need-to-know lesson and exercise state where releaseAt applies."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "The brief defines no extra-credit item (category, points, whether totals are capped), and six quizzes, five labs and one project leave no place for one. It also requires integer exact-fraction finals while the course's drop-lowest function returns a floating percentage and never shows how to feed capped extra credit into weightedTenths.",
+   "status": "fixed",
+   "change": "5-point extra-credit lab, 100% cap and categoryResult shape added to the brief."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "lti-grade-passback:exercise",
+   "problem": "AGS says scoreGiven may be null, meaning no score. The solution tests !== undefined, so null with no scoreMaximum throws, and null with FullyGraded becomes status graded with a null score.",
+   "status": "fixed",
+   "change": "Prompt, solution, hint use != null; test added."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "append-only-audit-log",
+   "problem": "Appending before the update without one transaction logs changes that never happened, for example when the versioned UPDATE is rejected.",
+   "status": "fixed",
+   "change": "Now: update and append in one transaction."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "rounding-and-boundaries",
+   "problem": "Exactness holds only while numerator*2000 stays below Number.MAX_SAFE_INTEGER; an lcm of many unrelated possible totals can exceed it, and the lesson states no limit.",
+   "status": "fixed",
+   "change": "Limit and BigInt stated; earlier 'far beyond any gradebook' softened."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "calculation-engine:assessment:2",
+   "problem": "accept lists only the two unbracketed forms; '(b.earned / b.possible)' is correct and likely typed.",
+   "status": "fixed",
+   "change": "Two bracketed accept values added."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "append-only-audit-log",
+   "problem": "grade_changes has no old/new status. A change from excused to missing logs NULL to NULL, and graded to excused loses the new status, although late-penalties says to model a cut-off as a status change 'logged like any other'. The capstone's log fields (old value, new value) inherit this, so replaying the log cannot reproduce statuses.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Late-penalty inputs go into free text, while late-penalties says to store raw and penalised marks, submission time and extension. No schema requirement in the capstone asks for those columns.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "weightedTenths reads c.weight as well as c.earned and c.possible, so { earned, possible } alone makes the numbers NaN, and gcd(NaN, NaN) then loops forever (b !== 0 stays true).",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:4",
+   "problem": "Tests the same points with largely the same options as drop-lowest-and-extra-credit:check:1.",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "append-only-audit-log",
+   "problem": "The log's two status columns have no CHECK on allowed values, unlike grade_entries.status: a typo such as 'zzz' is accepted and then returned by the current-result query.",
+   "status": "fixed",
+   "change": "Both status columns in grade_changes now have a CHECK with the same five values as grade_entries. Bad values are refused in SQLite, valid entries still insert."
+  }
+ ],
+ "couldNotVerify": [
+  "The SQL 'school' dataset exercise and its quoted results were not run (platform dataset)"
+ ]
+}

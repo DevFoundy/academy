@@ -64,7 +64,7 @@ You learn by simulating. Instead of reading about round robin, you write a sched
     { term: "Virtual address", definition: "An address used by a program, which the hardware translates to a physical memory address." },
     { term: "Page table", definition: "A per-process data structure that maps virtual page numbers to physical frame numbers." },
     { term: "TLB", definition: "Translation lookaside buffer: a small, fast cache of recent virtual-to-physical page translations." },
-    { term: "Page fault", definition: "A trap raised when a program touches a page that is not currently mapped in physical memory." },
+    { term: "Page fault", definition: "An exception raised when a program touches a page that is not currently mapped in physical memory." },
     { term: "Thrashing", definition: "When a system spends most of its time moving pages in and out of memory instead of doing useful work." },
     { term: "Inode", definition: "A file system record that stores a file's metadata and the locations of its data blocks, but not its name." },
     { term: "Journaling", definition: "Writing intended changes to a log before applying them, so a crash can be recovered by replaying or discarding the log." },
@@ -85,7 +85,7 @@ You learn by simulating. Instead of reading about round robin, you write a sched
           ],
           keyTerms: [
             { term: "Kernel mode", definition: "The privileged CPU mode in which every instruction, including those that control hardware and memory mappings, is allowed." },
-            { term: "User mode", definition: "The restricted CPU mode that ordinary programs run in; privileged instructions cause a trap." },
+            { term: "User mode", definition: "The restricted CPU mode that ordinary programs run in; privileged instructions cause an exception." },
             { term: "System call", definition: "A request to the kernel made by executing a special trap instruction with a call number and arguments." },
             { term: "Trap instruction", definition: "An instruction, such as syscall on x86-64, that deliberately switches the CPU into kernel mode at a fixed entry point." },
             { term: "Buffering", definition: "Collecting many small writes in user-space memory and handing them to the kernel in one larger system call." },
@@ -122,7 +122,7 @@ Step by step, a \`write\` call on Linux looks like this. The C library places th
 
 A system call is much more expensive than an ordinary function call. A function call is a jump and a few register saves. A system call also switches privilege mode, switches to a kernel stack, saves the full user register state, validates arguments and may disturb the CPU caches that were warm with the program's data. On modern CPUs, defences against speculative-execution attacks have added more work to each crossing.
 
-So the cost is not the work done, it is the number of crossings. That gives the central trade-off of this lesson: **fewer, larger system calls are faster, but data waits longer in user memory before the kernel sees it.** This is why language runtimes buffer output. Python's file objects collect your writes in a user-space buffer and call \`write\` only when the buffer fills, when you call \`flush()\`, or when the file closes. A common misconception is that \`print\` sends each line straight to the screen or disk. Usually it only copies the text into a buffer, so a program that crashes can lose output it "printed".
+So for many small writes, the cost is dominated by the number of crossings, not by the bytes copied. That gives the central trade-off of this lesson: **fewer, larger system calls are faster, but data waits longer in user memory before the kernel sees it.** This is why language runtimes buffer output. Python's file objects collect your writes in a user-space buffer and call \`write\` only when the buffer fills, when you call \`flush()\`, or when the file closes. A common misconception is that \`print\` sends each line straight to the screen or disk. Usually it only copies the text into a buffer, so a program that crashes can lose output it "printed".
 
 The simulation below counts the write system calls needed to send 100,000 single-byte writes through buffers of different sizes. The timing model is an assumption for illustration only: 1 microsecond per system call plus 1 nanosecond per byte copied.
 
@@ -208,6 +208,7 @@ For example, ten 1-byte writes with a 4-byte buffer flush after the 4th and 8th 
               { name: "a large write forces an early flush", check: "count_syscalls([100, 5000, 20], 4096) == 2" },
               { name: "no writes means no calls", check: "count_syscalls([], 4096) == 0" },
               { name: "unbuffered mode is one call per write", check: "count_syscalls([3, 3, 3], 0) == 3" },
+              { name: "a zero-size write makes no call", check: "count_syscalls([3, 0, 3], 0) == 2" },
               { name: "an exactly full buffer needs no extra final flush", check: "count_syscalls([4096], 4096) == 1" },
               { name: "50,000 twenty-byte messages through 8 KiB", check: "count_syscalls([20] * 50000, 8192) == 122" },
             ],
@@ -244,17 +245,17 @@ For example, ten 1-byte writes with a 4-byte buffer flush after the 4th and 8th 
               answer: 1,
               feedback: [
                 "That is the count before the change, with one call per message.",
-                "Correct. 50,000 x 20 = 1,000,000 bytes, and each flush sends about 8,192 bytes, so there are roughly 122 or 123 calls.",
+                "Correct. 50,000 x 20 = 1,000,000 bytes, and each flush sends about 8,200 bytes (410 messages), so there are 122 calls.",
                 "That would need flushes of about 170,000 bytes each, far larger than the buffer.",
                 "That is the number of bytes, not the number of calls. Each call carries thousands of bytes.",
               ],
-              explain: "The 1,000,000 bytes of log data leave in flushes of about 8,192 bytes (roughly 410 messages each). 1,000,000 / 8,192 is about 122 full flushes, plus one final partial flush at exit: about 120 calls in round numbers.",
+              explain: "The buffer reaches 8,192 bytes after 410 messages (8,200 bytes). 50,000 messages make 121 full flushes and one final partial flush at exit: 122 calls, about 120 in round numbers.",
             },
           ],
           takeaways: [
             "The CPU enforces user and kernel mode, so only the kernel can touch hardware and memory mappings directly.",
             "A system call enters the kernel through one trap instruction, and the kernel validates every argument before acting.",
-            "The cost of a system call is mostly the crossing, so buffering many small writes into few large calls is a big win.",
+            "For small writes the cost of a system call is mostly the crossing, so buffering many of them into few large calls is a big win.",
           ],
         },
         {
@@ -278,9 +279,9 @@ The kernel is not a program that runs alongside yours, waiting its turn. Most of
 
 - A **hardware interrupt** comes from a device: the timer fired, a network packet arrived, a disk finished a read. It is **asynchronous**: it has nothing to do with the instruction that happened to be running.
 - A **trap** is caused on purpose by an instruction. A system call is the main example. It is **synchronous**: running the same code again triggers it at the same point.
-- An **exception**, also called a fault, is caused by a problem with the current instruction: dividing by zero, executing an illegal instruction, or touching memory that is not mapped. It is also synchronous.
+- An **exception**, also called a fault, is caused by a problem with the current instruction: dividing an integer by zero on x86, executing an illegal instruction, or touching memory that is not mapped. It is also synchronous.
 
-Terminology varies between textbooks and CPU manuals. Some books call all three "interrupts" or all synchronous ones "traps". What matters is the mechanism, which is the same for all of them.
+Terminology varies between textbooks and CPU manuals. Some books call all three "interrupts" or all synchronous ones "traps". What matters is the mechanism, which is broadly the same for all of them.
 
 ## The mechanism
 
@@ -300,9 +301,9 @@ During boot the kernel fills in an **interrupt vector table** (on x86 it is call
                    restores mode and PC                 and return
 \`\`\`
 
-The state before: user code running in user mode, with its program counter (PC) pointing at the next instruction. The operation: the CPU saves enough state to resume later, switches to kernel mode and jumps to the handler that the table names. The state after: the handler has done its work and executes a special return instruction (\`iret\` on x86), which restores the saved state and drops back to user mode. For a page fault, the handler may load the missing page and then re-run the faulting instruction. For a system call it resumes at the instruction after the trap. For a divide-by-zero it usually ends the process: on Linux the process receives the SIGFPE signal.
+The state before: user code running in user mode, with its program counter (PC) pointing at the next instruction. The operation: the CPU saves enough state to resume later, switches to kernel mode and jumps to the handler that the table names. The state after: the handler has done its work and executes a special return instruction (\`iret\` on x86), which restores the saved state and drops back to user mode. For a page fault, the handler may load the missing page and then re-run the faulting instruction. For a system call it resumes at the instruction after the trap. For an integer divide-by-zero on x86 it usually ends the process: on Linux the process receives the SIGFPE signal. (64-bit ARM returns 0 instead of faulting.)
 
-The simulation below models this dispatch with a dictionary as the vector table. The numbers are chosen for illustration. On x86, vector 14 really is the page-fault exception, and 32-bit Linux historically used vector 128 (0x80) for system calls. 64-bit Linux uses the faster \`syscall\` instruction instead.
+The simulation below models this dispatch with a dictionary as the vector table. The numbers are chosen for illustration. On x86, vector 14 really is the page-fault exception, and 32-bit Linux historically used vector 128 (0x80) for system calls. 64-bit Linux uses the faster \`syscall\` instruction instead, which jumps to its own entry point rather than reading the table.
 
 \`\`\`python
 def on_timer(cpu):
@@ -372,10 +373,10 @@ Interrupts only work once the vector table exists, so someone has to build it. W
               { text: "A program calls open() to read a file", category: "Trap (system call)" },
               { text: "Python's print() flushes its buffer with write()", category: "Trap (system call)" },
               { text: "An instruction touches a page that is not in memory", category: "Exception (fault)" },
-              { text: "Integer division by zero in a C program", category: "Exception (fault)" },
+              { text: "Integer division by zero on an x86 CPU", category: "Exception (fault)" },
               { text: "User code tries to execute a privileged instruction", category: "Exception (fault)" },
             ],
-            explain: "Device signals are asynchronous hardware interrupts. Deliberate requests through the trap instruction are system calls. Problems caused by the current instruction, such as a missing page, a division by zero or a privileged instruction in user mode, are exceptions.",
+            explain: "Device signals are asynchronous hardware interrupts. Deliberate requests through the trap instruction are system calls. Problems caused by the current instruction, such as a missing page, an integer division by zero on x86 or a privileged instruction in user mode, are exceptions.",
           },
           check: [
             {
@@ -408,15 +409,15 @@ Interrupts only work once the vector table exists, so someone has to build it. W
               answer: 0,
               feedback: [
                 "Correct. A trap is synchronous with the instruction stream, while a device interrupt arrives at an arbitrary moment.",
-                "Both switch into kernel mode and run a handler from the vector table.",
-                "Both are handled by kernel code chosen through the vector table, never by the user program directly.",
+                "Both switch into kernel mode and run kernel code at an address the kernel set up in advance.",
+                "Both are handled by kernel code at entry points the kernel chose, never by the user program directly.",
                 "Interrupts usually arrive while user code is running; that is how the kernel regains control.",
               ],
               explain: "Traps and exceptions are synchronous: the current instruction causes them. Hardware interrupts are asynchronous signals from devices.",
             },
           ],
           takeaways: [
-            "The kernel only runs when an interrupt, trap or exception transfers control to it through the vector table.",
+            "The kernel only runs when an interrupt, trap or exception transfers control to it, through the vector table or, for x86-64 system calls, a dedicated entry point.",
             "The CPU saves the user state, switches to kernel mode and jumps to the handler; a special return instruction undoes this.",
             "The timer interrupt is what lets the OS take the CPU back from a program that never cooperates.",
           ],
@@ -533,7 +534,7 @@ Use the toy layout above: text 0x1000 to 0x2000, data 0x2000 to 0x2800, heap 0x2
 2. 0x2900 lies between 0x2800 and 0x3000, so it is **heap**.
 3. 0x5000 is above the heap's end (0x3000) and below the stack (0xF000). It is in the gap, so the access is a **segmentation fault**.
 4. 0xFF80 is between 0xF000 and 0x10000, so it is **stack**, near the top where the first frames live.
-5. Now the program calls \`malloc\` and needs 0x1000 more bytes. The kernel moves the heap's end from 0x3000 to 0x4000 (on Linux, through the \`brk\` or \`mmap\` system calls). Address 0x3800, which faulted a moment ago, is now valid heap.
+5. Now the program calls \`malloc\` and needs 0x1000 more bytes. The kernel moves the heap's end from 0x3000 to 0x4000 (on Linux, through the \`brk\` system call; large allocations usually get a separate region from \`mmap\` instead). Address 0x3800, which faulted a moment ago, is now valid heap.
 
 Sizes: the heap here is 0x3000 - 0x2800 = 0x800 = 2,048 bytes and the stack is 0x10000 - 0xF000 = 0x1000 = 4,096 bytes. Real stacks are much larger, but still limited: on Linux, \`ulimit -s\` shows the maximum size of the main thread's stack, and very deep recursion in C crashes when it runs past that limit.
 
@@ -785,6 +786,7 @@ Process the events in order. Use the simulation from the lesson as a model.`,
               { name: "orphaned zombies are reaped when the parent exits", check: "zombies([('fork', 1, 10), ('fork', 10, 11), ('fork', 10, 12), ('exit', 11), ('exit', 12), ('exit', 10)]) == []" },
               { name: "wait reaps only one child, the lowest PID", check: "zombies([('fork', 1, 10), ('fork', 10, 12), ('fork', 10, 11), ('exit', 12), ('exit', 11), ('wait', 10)]) == [12]" },
               { name: "no events leaves no zombies", check: "zombies([]) == []" },
+              { name: "an orphan is reaped by init when it exits later", check: "zombies([('fork', 1, 10), ('fork', 10, 11), ('exit', 10), ('exit', 11)]) == []" },
             ],
             hints: [
               "Store each process as table[pid] = {'parent': ..., 'state': ...}.",
@@ -876,7 +878,7 @@ Process the events in order. Use the simulation from the lesson as a model.`,
               "Correct. Buffering turns 40,000 one-byte calls into a handful of large ones.",
               "Compiler optimisation speeds up user code, but each write call is still a separate trap.",
             ],
-            explain: "The cost is the number of crossings. Buffering is the standard fix, which is why C's stdio and Python's file objects buffer by default.",
+            explain: "For one-byte writes, the number of crossings dominates the cost. Buffering is the standard fix, which is why C's stdio and Python's file objects buffer by default.",
           },
           {
             type: "multi",
@@ -885,7 +887,7 @@ Process the events in order. Use the simulation from the lesson as a model.`,
               "A page fault on a load instruction",
               "A system call made with the syscall instruction",
               "A keyboard key press",
-              "A divide-by-zero error",
+              "An integer division by zero on x86",
               "A network packet arriving",
             ],
             answers: [0, 1, 3],
@@ -1088,6 +1090,7 @@ Use: turnaround = finish - arrival, waiting = turnaround - burst, response = fir
               { name: "preemptive schedule with split segments", check: "average_metrics({'A': (0, 8), 'B': (1, 4), 'C': (2, 9), 'D': (3, 5)}, [('A', 0, 1), ('B', 1, 5), ('D', 5, 10), ('A', 10, 17), ('C', 17, 26)]) == (13.0, 6.5, 4.25)" },
               { name: "idle segments are ignored", check: "average_metrics({'A': (0, 2), 'B': (5, 3)}, [('A', 0, 2), ('idle', 2, 5), ('B', 5, 8)]) == (2.5, 0.0, 0.0)" },
               { name: "a single job never waits", check: "average_metrics({'X': (3, 4)}, [('idle', 0, 3), ('X', 3, 7)]) == (4.0, 0.0, 0.0)" },
+              { name: "averages are rounded to 2 decimal places", check: "average_metrics({'A': (0, 1), 'B': (0, 1), 'C': (0, 2)}, [('A', 0, 1), ('B', 1, 2), ('C', 2, 4)]) == (2.33, 1.0, 1.0)" },
             ],
             hints: [
               "For each job, collect the segments whose first element is its name.",
@@ -1272,6 +1275,7 @@ There is also a fairness cost. If short jobs keep arriving, SJF and SRTF can pos
               { name: "equal bursts keep list order", check: "sjf_schedule([('P', 0, 2), ('Q', 1, 3), ('R', 1, 3)]) == [('P', 0, 2), ('Q', 2, 5), ('R', 5, 8)]" },
               { name: "equal bursts prefer earlier arrival", check: "sjf_schedule([('L', 0, 5), ('M', 3, 2), ('N', 1, 2)]) == [('L', 0, 5), ('N', 5, 7), ('M', 7, 9)]" },
               { name: "convoy example all at time 0", check: "sjf_schedule([('P1', 0, 24), ('P2', 0, 3), ('P3', 0, 3)]) == [('P2', 0, 3), ('P3', 3, 6), ('P1', 6, 30)]" },
+              { name: "ties ignore the name, and a gap can come later", check: "sjf_schedule([('Z', 0, 2), ('A', 0, 2), ('M', 9, 1)]) == [('Z', 0, 2), ('A', 2, 4), ('idle', 4, 9), ('M', 9, 10)]" },
             ],
             hints: [
               "Keep a list of jobs that have not run yet and loop until it is empty.",
@@ -1282,17 +1286,17 @@ There is also a fairness cost. If short jobs keep arriving, SJF and SRTF can pos
           check: [
             {
               type: "scenario",
-              scenario: "Three jobs arrive at time 0 with bursts 24, 3 and 3. Under FCFS in that order the average waiting time is 17.",
+              scenario: "Three jobs arrive at time 0 with bursts 18, 6 and 3. Under FCFS in that order the average waiting time is 14.",
               prompt: "What is the average waiting time if you run them shortest first?",
-              options: ["3", "6", "13", "17"],
+              options: ["4", "9", "13", "14"],
               answer: 0,
               feedback: [
-                "Correct. The waits are 0, 3 and 6, which average to 3.",
-                "6 is the waiting time of the long job alone, not the average.",
-                "13 is the average turnaround time of the three jobs when run shortest first (3, 6 and 30), not the waiting time.",
+                "Correct. The waits are 0, 3 and 9, which average to 4.",
+                "9 is the waiting time of the long job alone, not the average.",
+                "13 is the average turnaround time of the three jobs when run shortest first (3, 9 and 27), not the waiting time.",
                 "That is the FCFS result. Reordering the jobs changes the waits even though the total work is the same.",
               ],
-              explain: "Shortest first gives waits of 0 (first short job), 3 (second short job) and 6 (long job): (0 + 3 + 6) / 3 = 3.",
+              explain: "Shortest first gives waits of 0 (burst 3), 3 (burst 6) and 9 (burst 18): (0 + 3 + 9) / 3 = 4.",
             },
             {
               type: "single",
@@ -1422,14 +1426,14 @@ Read the table for the workload above.
 
 1. With free switches (cost 0), q = 1 gives an average response time of 0.75: every job starts almost as soon as it arrives. q = 100 is larger than every burst, so RR becomes FCFS and the average response time is 8.75.
 2. Average turnaround moves the other way: 19.0 at q = 1 against 15.25 at q = 100. Round robin makes every job finish late, because each job's last slice waits behind slices of all the others.
-3. Now charge 1 time unit per context switch. At q = 1 the simulation makes 23 switches, the makespan grows from 26 to 49 and average turnaround nearly doubles to 38.5. Almost half the CPU's time goes on switching.
+3. Now charge 1 time unit per context switch. At q = 1 the simulation makes 23 switches, the makespan grows from 26 to 49 and average turnaround slightly more than doubles, from 19.0 to 38.5. Almost half the CPU's time goes on switching.
 4. At q = 4 there are only 7 switches, the makespan is 33, and the average response time is 6.0: a reasonable middle ground.
 
 The lesson is the **quantum trade-off**. A small quantum means good response time but high overhead. A large quantum means low overhead but RR degrades towards FCFS. A common rule of thumb is to make the quantum much larger than the cost of a switch, so that overhead is a small percentage, while keeping it short enough that interactive users do not notice the wait.
 
 ## Choosing a quantum for real workloads
 
-Real jobs rarely use the CPU in one long burst. An editor or a web server runs for a moment, then blocks waiting for a key press, a disk read or a network packet. A job that blocks gives up the CPU before its quantum ends, so it never pays the cost of being preempted. That suggests a practical target: make the quantum a little longer than the typical CPU burst of your interactive jobs. They then finish each burst within one slice and go back to waiting, while long CPU-bound jobs are still preempted regularly. The table above models only CPU-bound jobs, which is the worst case for round robin. The capstone lets you add I/O-like behaviour and see the difference.
+Real jobs rarely use the CPU in one long burst. An editor or a web server runs for a moment, then blocks waiting for a key press, a disk read or a network packet. A job that blocks gives up the CPU before its quantum ends, so it never pays the cost of being preempted. That suggests a practical target: make the quantum a little longer than the typical CPU burst of your interactive jobs. They then finish each burst within one slice and go back to waiting, while long CPU-bound jobs are still preempted regularly. The table above models only CPU-bound jobs, which is the worst case for round robin. As a stretch goal, the capstone lets you add I/O bursts and see the difference.
 
 ## Misconception: round robin is always fair and therefore always better
 
@@ -1445,7 +1449,7 @@ Linux supports a round-robin real-time policy, \`SCHED_RR\`. Within a priority l
             title: "Simulate round robin",
             prompt: `Write \`round_robin(jobs, q)\` that returns a dict mapping each job name to its **finish time**.
 
-- \`jobs\` is a list of \`(name, arrival, burst)\` tuples; \`q\` is the time quantum. Context switches are free.
+- \`jobs\` is a list of \`(name, arrival, burst)\` tuples; \`q\` is the time quantum. The list may not be in arrival order. Context switches are free.
 - Keep a FIFO ready queue. Run the front job for \`min(q, remaining)\` units.
 - **Convention:** jobs that arrive at or before the moment a slice ends join the queue **before** the job that was just preempted.
 - If the queue is empty, jump to the next arrival time.
@@ -1493,6 +1497,7 @@ def round_robin(jobs, q):
               { name: "arrival joins before the preempted job", check: "round_robin([('A', 0, 3), ('B', 2, 2)], 2) == {'A': 5, 'B': 4}" },
               { name: "idle gap before a late arrival", check: "round_robin([('A', 0, 2), ('B', 5, 3)], 2) == {'A': 2, 'B': 8}" },
               { name: "quantum larger than every burst behaves like FCFS", check: "round_robin([('A', 0, 8), ('B', 1, 4), ('C', 2, 9), ('D', 3, 5)], 100) == {'A': 8, 'B': 12, 'C': 21, 'D': 26}" },
+              { name: "jobs listed out of arrival order", check: "round_robin([('B', 2, 2), ('A', 0, 3)], 2) == {'B': 4, 'A': 5}" },
             ],
             hints: [
               "Sort jobs by arrival and keep an index i of the next job that has not arrived yet.",
@@ -1619,7 +1624,45 @@ Three jobs: A arrives at 0 needing 20 units, B arrives at 4 needing 2, and C arr
 5. t = 10: C arrives at level 0 and runs at once: 2 units at level 0, then it drops to level 1 and, still outranking A, runs its last unit, finishing at 13.
 6. t = 13 to 25: A runs alone and finishes at 25.
 
-Average turnaround: A 25, B 2, C 3, which is 30 / 3 = 10.0. Under FCFS, B and C would wait behind A, giving an average turnaround of 17.67. MLFQ found the short jobs without being told their lengths. The capstone asks you to implement exactly this policy.
+Average turnaround: A 25, B 2, C 3, which is 30 / 3 = 10.0. Under FCFS, B and C would wait behind A, giving an average turnaround of 17.67. MLFQ found the short jobs without being told their lengths. The capstone asks you to implement exactly this policy, and this lesson's exercise builds two of its rules.
+
+## Policies as plug-in functions
+
+A simulator stays small if the loop knows nothing about the policy. Here one loop runs three policies, and each policy is only a function that picks from the ready jobs.
+
+\`\`\`python
+def fcfs(ready):
+    return min(ready, key=lambda j: j["arrival"])
+
+def shortest(ready):
+    return min(ready, key=lambda j: (j["left"], j["arrival"]))
+
+def run(work, pick, preemptive):
+    jobs = [{"name": n, "arrival": a, "left": b} for n, a, b in work]
+    t, current, chart = 0, None, ""
+    while any(j["left"] for j in jobs):
+        ready = [j for j in jobs if j["arrival"] <= t and j["left"]]
+        if ready and (preemptive or current is None or not current["left"]):
+            current = pick(ready)
+        if ready:
+            current["left"] -= 1
+        chart += current["name"] if ready else "."
+        t += 1
+    return chart
+
+work = [("A", 1, 4), ("B", 2, 2), ("C", 3, 1)]
+print("FCFS", run(work, fcfs, False))
+print("SJF ", run(work, shortest, False))
+print("SRTF", run(work, shortest, True))
+\`\`\`
+
+\`\`\`output
+FCFS .AAAABBC
+SJF  .AAAACBB
+SRTF .ABBCAAA
+\`\`\`
+
+Round robin and MLFQ also remember queues and used time, so make each one an object with methods the loop calls when a job arrives, when it needs a pick and after each unit.
 
 ## Linux: CFS and EEVDF
 
@@ -1632,18 +1675,45 @@ With several cores, a single shared ready queue needs a lock that every core con
 A common misconception is that doubling the cores halves the run time of any program. A single-threaded program uses one core whatever the scheduler does. Extra cores help only when there are enough runnable threads to fill them.
 `,
           exercise: {
-            type: "match",
-            title: "Match the scheduling mechanism to its purpose",
-            prompt: "Match each mechanism to the problem it solves.",
-            pairs: [
-              ["Aging", "A low-priority job waits forever behind a stream of important jobs"],
-              ["MLFQ demotion after a full allotment", "Long CPU-bound jobs crowd out short interactive ones"],
-              ["MLFQ periodic priority boost", "Jobs that sank to the bottom queue never run again"],
-              ["Per-core run queues", "Every core contends for one lock on a shared ready queue"],
-              ["Load balancing", "One core has many runnable threads while another core is idle"],
-              ["Processor affinity", "A thread loses its warm cache each time it moves to another core"],
+            type: "code",
+            language: "python",
+            title: "Build two MLFQ rules",
+            prompt: `Write two functions that a multi-level feedback queue needs. Level 0 is the highest priority.
+
+1. \`next_level(level, used, quanta)\` is called after an unfinished job has run for one more time unit. \`used\` is the total time it has now used at its level, and \`quanta\` lists the allotment of each level, for example \`[2, 4, 8]\`. Return a tuple \`(level, used)\`:
+   - If the job has used its level's whole allotment, it moves down one level and its used time resets to 0. A job already on the lowest level stays there, and its used time still resets.
+   - Otherwise nothing changes.
+2. \`boost(queues)\` takes a list of queues, one list of job names per level, highest first. Return a new list with the same number of levels, where every job is in level 0 and each lower level is its own empty list. Keep the order: level 0's jobs first, then level 1's, and so on.`,
+            starter: `def next_level(level, used, quanta):
+    return level, used
+
+def boost(queues):
+    return queues
+`,
+            solution: `def next_level(level, used, quanta):
+    if used >= quanta[level]:
+        return min(level + 1, len(quanta) - 1), 0
+    return level, used
+
+def boost(queues):
+    top = [job for queue in queues for job in queue]
+    return [top] + [[] for _ in queues[1:]]
+`,
+            tests: [
+              { name: "part of an allotment changes nothing", check: "next_level(0, 1, [2, 4, 8]) == (0, 1)" },
+              { name: "a full allotment moves the job down", check: "next_level(0, 2, [2, 4, 8]) == (1, 0)" },
+              { name: "each level has its own allotment", check: "next_level(1, 2, [2, 4, 8]) == (1, 2) and next_level(1, 4, [2, 4, 8]) == (2, 0)" },
+              { name: "the lowest level keeps the job but resets its time", check: "next_level(2, 8, [2, 4, 8]) == (2, 0)" },
+              { name: "works with two levels and other quanta", check: "next_level(0, 2, [3, 5]) == (0, 2) and next_level(1, 5, [3, 5]) == (1, 0)" },
+              { name: "a boost gathers every job in level order", check: "boost([['D'], ['C', 'B'], ['A']]) == [['D', 'C', 'B', 'A'], [], []]" },
+              { name: "a boost keeps the number of levels", check: "boost([[], ['X']]) == [['X'], []]" },
+              { name: "each lower level is its own list", check: "(lambda q: q[1] is not q[2])(boost([['A'], [], []]))" },
             ],
-            explain: "Aging and boosts both fight starvation; demotion separates long jobs from short ones; per-core queues remove a shared lock and keep caches warm, and load balancing corrects the imbalance that per-core queues create.",
+            hints: [
+              "Compare used with quanta[level]. The lowest level is len(quanta) - 1.",
+              "min(level + 1, len(quanta) - 1) moves a job down without going past the lowest level.",
+              "For boost, collect the jobs queue by queue into one list, then add one empty list for each lower level.",
+            ],
           },
           check: [
             {
@@ -1666,17 +1736,17 @@ A common misconception is that doubling the cores halves the run time of any pro
             },
             {
               type: "scenario",
-              scenario: "A low-priority job has priority 15 (lower numbers are more important). A stream of priority-5 jobs never stops. Aging improves a waiting job's priority by 1 for every 10 ms it waits, and ties go to the job that has waited longer.",
+              scenario: "A low-priority job has priority 20 (lower numbers are more important). A stream of priority-8 jobs never stops. Aging improves a waiting job's priority by 1 for every 5 ms it waits, and ties go to the job that has waited longer.",
               prompt: "After how long does the low-priority job get the CPU?",
-              options: ["50 ms", "100 ms", "150 ms", "It never runs"],
+              options: ["30 ms", "60 ms", "100 ms", "It never runs"],
               answer: 1,
               feedback: [
-                "After 50 ms the priority is 15 - 5 = 10, still worse than 5.",
-                "Correct. After 100 ms it has improved by 10 to priority 5, and the tie goes to it because it has waited longest.",
-                "150 ms is the time to fall all the way to priority 0, which is more than needed.",
+                "After 30 ms the priority is 20 - 6 = 14, still worse than 8.",
+                "Correct. After 60 ms it has improved by 12 to priority 8, and the tie goes to it because it has waited longest.",
+                "100 ms is the time to fall all the way to priority 0, which is more than needed.",
                 "Without aging it would starve, but aging guarantees it eventually catches up.",
               ],
-              explain: "It needs 10 improvements to go from 15 to 5. At 10 ms each that is 100 ms, and the tie-break rule gives it the CPU then.",
+              explain: "It needs 12 improvements to go from 20 to 8. At 5 ms each that is 60 ms, and the tie-break rule gives it the CPU then.",
             },
           ],
           resources: [
@@ -1694,20 +1764,20 @@ A common misconception is that doubling the cores halves the run time of any pro
         questions: [
           {
             type: "fill",
-            prompt: "Under SRTF, the module workload (A: arrival 0, burst 8; B: 1, 4; C: 2, 9; D: 3, 5) has an average waiting time of ____.",
-            accept: ["6.5", "6.50", "26/4"],
-            explain: "SRTF finishes B at 5, D at 10, A at 17 and C at 26. Waits are 9, 0, 15 and 2, which average to 6.5.",
+            prompt: "Jobs are given as (arrival, burst): A (0, 6), B (1, 3), C (2, 7), D (4, 2). Under SRTF with free context switches, the average waiting time is ____.",
+            accept: ["3.5", "3.50", "14/4", "7/2"],
+            explain: "SRTF runs A 0-1, B 1-4, D 4-6, A 6-11 and C 11-18. Waits are A 5, B 0, C 9 and D 0, which average to 14 / 4 = 3.5.",
           },
           {
             type: "single",
-            prompt: "Which policy gives the best average response time on the module workload when context switches are free?",
-            options: ["FCFS", "SJF", "Round robin with quantum 1", "Round robin with quantum 8"],
+            prompt: "Jobs are given as (arrival, burst): A (0, 6), B (1, 3), C (2, 7), D (4, 2). Which policy gives the best average response time when context switches are free?",
+            options: ["FCFS", "SJF", "Round robin with quantum 1", "Round robin with quantum 4"],
             answer: 2,
             feedback: [
-              "FCFS makes later jobs wait for every earlier job to finish: an average response time of 8.75.",
-              "Non-preemptive SJF still makes each job wait for whole bursts ahead of it.",
-              "Correct. With q = 1 every job starts within a unit or so of arriving, giving an average of 0.75.",
-              "A quantum of 8 is almost as long as A's burst, so response time is close to FCFS (8.5).",
+              "FCFS makes later jobs wait for every earlier job to finish: an average response time of 6.0.",
+              "Non-preemptive SJF still makes each job wait for whole bursts ahead of it: an average of 4.5.",
+              "Correct. With q = 1 every job starts within two units of arriving, giving an average of 0.75.",
+              "A quantum of 4 is longer than some whole bursts here, so jobs wait longer for a first slice: an average of 3.75.",
             ],
             explain: "Short quanta minimise response time because no job waits long for its first slice. The cost appears in turnaround and switch overhead.",
           },
@@ -1740,9 +1810,9 @@ A common misconception is that doubling the cores halves the run time of any pro
           },
           {
             type: "order",
-            prompt: "Put the SRTF Gantt chart segments for the module workload in time order.",
-            items: ["A runs for 1 unit", "B runs until it finishes", "D runs until it finishes", "A runs until it finishes", "C runs until it finishes"],
-            explain: "B preempts A at time 1, D is shortest when B finishes at 5, then A (7 left) beats C (9).",
+            prompt: "Jobs are given as (arrival, burst): A (0, 7), B (2, 4), C (4, 1), D (5, 4). Put the segments of the SRTF Gantt chart in time order.",
+            items: ["A runs for 2 units, then is preempted", "B runs for 2 units, then is preempted", "C runs until it finishes", "B runs until it finishes", "D runs until it finishes", "A runs until it finishes"],
+            explain: "B (4) preempts A (5 left) at time 2, and C (1) preempts B (2 left) at time 4. At time 5 B has 2 left, less than D (4) and A (5). At time 7 D (4) beats A (5), so A finishes last, at 16.",
           },
           {
             type: "multi",
@@ -1752,15 +1822,15 @@ A common misconception is that doubling the cores halves the run time of any pro
               "Jobs at the same level share the CPU in round robin",
               "MLFQ needs to know each job's burst length in advance",
               "A periodic boost moves every job back to the top queue",
-              "Interactive jobs sink to the bottom queue fastest",
+              "Interactive jobs tend to stay near the top queue",
             ],
-            answers: [0, 1, 3],
+            answers: [0, 1, 3, 4],
             feedback: [
               "Correct. Rule 3: new jobs enter at the top, assumed short until proven otherwise.",
               "Correct. Rule 2: equal priorities take turns.",
               "MLFQ learns from behaviour instead of needing lengths, which is its whole point.",
               "Correct. Rule 5 prevents starvation and lets changed jobs climb back.",
-              "Interactive jobs give up the CPU early and so tend to stay high, not sink.",
+              "Correct. They give up the CPU early, so they rarely use up an allotment and are seldom demoted.",
             ],
             explain: "MLFQ starts jobs high, round-robins within a level, demotes on a used-up allotment and boosts periodically.",
           },
@@ -2145,7 +2215,7 @@ A **semaphore**, introduced by Edsger Dijkstra, is a counter with two operations
 - **wait** (also called P or down): if the value is above 0, decrement it and continue; otherwise block.
 - **signal** (also called V or up): if a thread is blocked, wake it; otherwise increment the value.
 
-A semaphore that starts at 1 is a lock. A semaphore that starts at N admits N threads at once, which is ideal for counting free slots.
+A semaphore that starts at 1 can be used as a lock, although any thread may signal it, whereas a mutex should be released only by its holder. A semaphore that starts at N admits N threads at once, which is ideal for counting free slots.
 
 ## The bounded buffer
 
@@ -2163,7 +2233,7 @@ In the **producer-consumer** problem, producers add items to a fixed-size buffer
                  filled      free
 \`\`\`
 
-The simulation below runs a producer and a consumer as generators. Each \`yield\` is a semaphore operation, and a tiny scheduler runs one step at a time, alternating threads, and puts a thread to sleep when its wait would block. Because the scheduler is ordinary code, every run is identical.
+The simulation below runs a producer and a consumer as generators. Each \`yield\` is a semaphore operation, and a tiny scheduler runs one step at a time, giving the producer up to 12 steps and then the consumer 4, and puts a thread to sleep when its wait would block. Because the scheduler is ordinary code, every run is identical.
 
 \`\`\`python
 from collections import deque
@@ -2228,7 +2298,7 @@ Follow the start of the log with a buffer of 2 slots.
 2. It repeats for "b": \`empty\` drops to 0 and \`full\` rises to 2. The buffer is full.
 3. For "c" the producer waits on \`empty\`, which is 0, so it **blocks**. The scheduler keeps skipping it.
 4. The consumer waits on \`full\` (2 becomes 1), takes "a", and signals \`empty\`. A producer is waiting on \`empty\`, so the signal wakes it instead of incrementing. That hand-over is why a woken thread does not need to decrement again.
-5. The producer resumes and puts "c", then blocks again on "d" because the buffer is full once more. Each time the consumer takes an item, its signal on \`empty\` wakes the producer. The consumer finally takes "c" and "d", and both generators finish after four items.
+5. The producer resumes and puts "c", then blocks again on "d" because the buffer is full once more. Each time the consumer takes an item, its signal on \`empty\` wakes the producer. The consumer finally takes "c" and "d", and all four items have been put and taken.
 
 The order of the two waits matters. If a producer took \`mutex\` before waiting on \`empty\`, it could sleep while holding the mutex, and the consumer could never get in to make space: a deadlock.
 
@@ -2478,6 +2548,7 @@ After the grant, available would be (0, 0, 2), and no process's need fits, so th
               { name: "granting P4 (3, 3, 0) is unsafe", check: "is_safe([0, 0, 2], [[7, 5, 3], [3, 2, 2], [9, 0, 2], [2, 2, 2], [4, 3, 3]], [[0, 1, 0], [2, 0, 0], [3, 0, 2], [2, 1, 1], [3, 3, 2]]) == (False, [])" },
               { name: "granting P0 (0, 2, 0) is safe with a different order", check: "is_safe([3, 1, 2], [[7, 5, 3], [3, 2, 2], [9, 0, 2], [2, 2, 2], [4, 3, 3]], [[0, 3, 0], [2, 0, 0], [3, 0, 2], [2, 1, 1], [0, 0, 2]]) == (True, [3, 1, 0, 2, 4])" },
               { name: "two processes, one resource type each", check: "is_safe([1, 0], [[2, 1], [1, 1]], [[1, 0], [0, 1]]) == (True, [1, 0])" },
+              { name: "an unsafe state still lists who finished", check: "is_safe([1], [[1], [5]], [[0], [1]]) == (False, [0])" },
             ],
             hints: [
               "Compute need first. Then loop: look for the first i that is not done and whose need fits in work.",
@@ -2531,9 +2602,9 @@ After the grant, available would be (0, 0, 2), and no process's need fits, so th
           },
           {
             type: "fill",
-            prompt: "Two threads each do one unprotected load-add-store increment. Of the 20 possible interleavings, the number that give the correct result is ____.",
-            accept: ["2", "two"],
-            explain: "Only AAABBB and BBBAAA, where one increment finishes before the other starts, avoid the lost update.",
+            prompt: "A shared counter holds 10. Thread A runs count += 5 and thread B runs count += 3, with no lock. The steps happen in this order: A loads, B loads, B adds, B stores, A adds, A stores. The final value of the counter is ____.",
+            accept: ["15", "fifteen"],
+            explain: "Both threads load 10. B stores 13, then A stores its own 10 + 5 = 15 over it, so B's update is lost. The correct total would be 18.",
           },
           {
             type: "debug",
@@ -2625,7 +2696,7 @@ The simplest scheme uses two privileged registers per running process. **Base** 
  virtual address v                      physical memory
         |                               +----------------+ 0
         v                               |  OS            |
-  v < bounds ? ---no---> fault (trap)   +----------------+ 16 KB
+  v < bounds ? ---no---> fault          +----------------+ 16 KB
         | yes                           |  (free)        |
         v                               +----------------+ 32 KB = base
   physical = base + v  ---------------> |  process A     |
@@ -2754,7 +2825,7 @@ def seg_translate(v, table):
                 "Internal fragmentation is waste inside an allocated block, not gaps between blocks.",
                 "Correct. Enough memory is free in total, but no single hole is large enough.",
                 "Thrashing is excessive paging, covered later in this module.",
-                "A page fault is a trap on an unmapped page, not an allocation failure.",
+                "A page fault is an exception on an unmapped page, not an allocation failure.",
               ],
               explain: "External fragmentation is free space split into holes too small for the request. Fixed-size pages avoid it.",
             },
@@ -2890,6 +2961,7 @@ def pt_bytes(address_bits, page_size, pte_bytes):
               { name: "unmapped page faults", check: "translate(0x3000, {1: 5}, 4096) == 'page fault'" },
               { name: "last byte of a page", check: "translate(0x1FFF, {1: 7}, 4096) == 0x7FFF" },
               { name: "small pages", check: "translate(1000, {3: 2}, 256) == 744" },
+              { name: "frame 0 is a valid frame", check: "translate(0x1234, {1: 0}, 4096) == 564" },
               { name: "32-bit linear table is 4 MiB", check: "pt_bytes(32, 4096, 4) == 4194304" },
               { name: "48-bit linear table is 512 GiB", check: "pt_bytes(48, 4096, 8) == 549755813888" },
             ],
@@ -2915,17 +2987,17 @@ def pt_bytes(address_bits, page_size, pte_bytes):
             },
             {
               type: "scenario",
-              scenario: "A 32-bit process uses 4 MiB of code and data at the bottom of its address space and one 4 KiB stack page at the very top. Pages are 4 KiB; the page table has two levels (10 + 10 + 12 bits) and each table occupies one 4 KiB page.",
+              scenario: "A 32-bit process uses the first 8 MiB of its address space for code and data and one 4 KiB stack page at the very top. Pages are 4 KiB; the page table has two levels (10 + 10 + 12 bits) and each table occupies one 4 KiB page.",
               prompt: "How much memory do its page tables need?",
-              options: ["4 KiB", "12 KiB", "8 KiB", "4 MiB"],
+              options: ["4 KiB", "16 KiB", "12 KiB", "4 MiB"],
               answer: 1,
               feedback: [
                 "The outer table alone is 4 KiB, but the mapped regions also need inner tables.",
-                "Correct. One outer table plus one inner table for each of the two used 4 MiB regions: 3 x 4 KiB.",
-                "That counts the outer table and only one inner table, but two separate regions are in use.",
+                "Correct. One outer table, two inner tables for the 8 MiB at the bottom and one for the stack: 4 x 4 KiB.",
+                "That counts the three inner tables but leaves out the outer table that points to them.",
                 "That is the size of a full linear table, which a two-level table avoids.",
               ],
-              explain: "Each inner table covers 4 MiB. The bottom region and the top page fall in different 4 MiB regions, so two inner tables plus the outer table are needed: 12 KiB.",
+              explain: "Each inner table covers 4 MiB. The bottom 8 MiB needs two inner tables and the top page needs a third, and the outer table makes four: 16 KiB.",
             },
           ],
           takeaways: [
@@ -3007,7 +3079,7 @@ sequential:    16 misses, hit rate 0.9990
    strided: 16384 misses, hit rate 0.0000
 \`\`\`
 
-The sequential walk touches 16 pages and misses only on the first access to each. The strided walk cycles through 8 pages with only 4 TLB entries, and LRU evicts each page just before it is needed again, so every access misses. Same number of accesses, completely different cost. This is why iterating over a 2D array row by row (in a row-major language such as C) is faster than column by column.
+The sequential walk touches 16 pages and misses only on the first access to each. The strided walk cycles through 8 pages with only 4 TLB entries, and LRU evicts each page just before it is needed again, so every access misses. Same number of accesses, completely different cost. This is one reason why iterating over a 2D array row by row (in a row-major language such as C) is faster than column by column. The other is the data cache: neighbouring elements share a cache line, so a column walk also misses the data caches far more often.
 
 ## Effective access time
 
@@ -3267,9 +3339,9 @@ The **working set** model, due to Peter Denning, explains the cure. A process's 
         questions: [
           {
             type: "fill",
-            prompt: "A linear page table for 32-bit addresses with 4 KiB pages and 4-byte entries occupies ____ bytes.",
-            accept: ["4194304", "4,194,304", "4 MiB", "4MiB"],
-            explain: "2^32 / 2^12 = 2^20 entries, times 4 bytes = 4,194,304 bytes (4 MiB).",
+            prompt: "A linear page table for 32-bit addresses with 8 KiB pages and 4-byte entries occupies ____ bytes.",
+            accept: ["2097152", "2,097,152", "2 MiB", "2MiB"],
+            explain: "8 KiB is 2^13 bytes, so there are 2^32 / 2^13 = 2^19 entries. Times 4 bytes, that is 2,097,152 bytes (2 MiB).",
           },
           {
             type: "single",
@@ -3302,19 +3374,19 @@ The **working set** model, due to Peter Denning, explains the cure. A process's 
             answer: 1,
             feedback: [
               "Both versions do exactly the same arithmetic on the same elements.",
-              "Correct. Consecutive accesses are 4 KiB apart, each on a different page, so the TLB keeps missing.",
+              "Correct. Consecutive accesses are 4 KiB apart, each on a different page, so the TLB keeps missing. Each also needs a new cache line.",
               "Reading memory that is already mapped needs no system calls.",
               "Pages are zeroed once when first given to the process, not on every read.",
             ],
-            explain: "Row-first access touches 1,024 consecutive integers per page. Column-first touches one integer per page before moving on, like the strided walk in the TLB lesson.",
+            explain: "Row-first access touches 1,024 consecutive integers per page. Column-first touches one integer per page before moving on, like the strided walk in the TLB lesson. Each access also needs a new cache line, so the data caches miss as well as the TLB; both effects slow the column-first version.",
           },
           {
             type: "order",
             prompt: "Put the kernel's steps for handling a page fault in order.",
             items: [
               "Check that the faulting address belongs to a valid region",
-              "Find a free frame, evicting a victim page if necessary",
-              "Write the victim to disk if it is dirty",
+              "Find a free frame, or choose a victim page if there is none",
+              "Write the victim to disk if it is dirty, then free its frame",
               "Read the needed page from disk into the frame",
               "Update the page-table entry and mark it valid",
               "Return and re-run the faulting instruction",
@@ -3323,10 +3395,10 @@ The **working set** model, due to Peter Denning, explains the cure. A process's 
           },
           {
             type: "code",
-            prompt: "Complete the expression for the virtual page number of a 32-bit address with 4 KiB pages using a bit shift.",
+            prompt: "Complete the expression for the virtual page number of a 32-bit address with 4 KiB pages.",
             language: "python",
             code: "vpn = vaddr ____",
-            accept: [">> 12", ">>12", "// 4096", "//4096"],
+            accept: [">> 12", ">>12", "// 4096", "//4096", ">> 0xC", ">>0xC", "// 0x1000", "//0x1000", "// 2**12", "// 2 ** 12"],
             explain: "4 KiB = 2^12, so shifting right by 12 bits (or integer division by 4096) discards the offset.",
           },
           {
@@ -3335,15 +3407,15 @@ The **working set** model, due to Peter Denning, explains the cure. A process's 
             options: [
               "OPT gives the fewest faults but needs future knowledge",
               "LRU can never fault more with more frames",
-              "FIFO always faults less than LRU",
+              "FIFO can fault more often when it gets more frames",
               "The clock algorithm approximates LRU with accessed bits",
               "Thrashing is solved by adding more processes",
             ],
-            answers: [0, 1, 3],
+            answers: [0, 1, 2, 3],
             feedback: [
               "Correct. OPT is optimal but unrealisable, so it serves as a benchmark.",
               "Correct. LRU is a stack algorithm and cannot show Belady's anomaly.",
-              "On the textbook string FIFO faults 15 times and LRU 12 with 3 frames.",
+              "Correct. This is Belady's anomaly: on one string FIFO faults 9 times with 3 frames and 10 with 4.",
               "Correct. Clock gives recently used pages a second chance using the hardware accessed bit.",
               "More processes add more working sets and make thrashing worse.",
             ],
@@ -3570,7 +3642,7 @@ Because names live in directories, one inode can have several names. A **hard li
 
 ## Path lookup
 
-To open \`/home/ana/notes.txt\` the kernel walks the path one component at a time, starting from the root directory, whose inode number is fixed (on ext2, ext3 and ext4 it is inode 2).
+To open \`/home/ana/notes.txt\` the kernel walks the path one component at a time, starting from the root directory, whose inode number is fixed (on ext2, ext3 and ext4 it is inode 2). It also checks that you have search permission (the x bit, covered in the last lesson of this module) on each directory it passes through.
 
 \`\`\`python
 dirs = {
@@ -3609,7 +3681,7 @@ Count the disk reads to open \`/home/ana/notes.txt\` with an empty cache, assumi
 1. Read inode 2 (the root) to find its data block. Read the block and find \`home\` -> 12. Two reads.
 2. Read inode 12, then its block, and find \`ana\` -> 31. Two more.
 3. Read inode 31, then its block, and find \`notes.txt\` -> 58. Two more: 6 so far.
-4. Read inode 58 to check permissions and learn where the data lives: 7 reads before a single byte of the file is read.
+4. Read inode 58 to check the file's own permissions and learn where the data lives: 7 reads before a single byte of the file is read.
 5. Reading all 9,000 bytes needs 3 more block reads (blocks 90, 91, 92), because 9,000 / 4,096 rounds up to 3.
 
 Seven reads at 8 ms each on a hard disk would be 56 ms just to open a file. Real systems avoid this with caches. Linux keeps a **dentry cache** of recently resolved names and an **inode cache**, so a second open of the same path usually needs no disk reads at all. The cost of path lookup is proportional to the depth of the path, and the trade-off is memory spent on caches.
@@ -3666,6 +3738,7 @@ def max_file_bytes(direct, block_size, pointer_size):
               { name: "cannot look inside a regular file", check: "resolve('/etc/hosts/x', {2: {'etc': 7}, 7: {'hosts': 21}}) is None" },
               { name: "extra slashes are ignored", check: "resolve('//home/', {2: {'home': 12}}) == 12" },
               { name: "ext2-style maximum size", check: "max_file_bytes(12, 4096, 4) == 4402345721856" },
+              { name: "pointers per block depend on the block size", check: "max_file_bytes(10, 1024, 4) == 17247250432" },
             ],
             hints: [
               "Use [part for part in path.split('/') if part] to drop empty components.",
@@ -3785,7 +3858,7 @@ Early Unix file systems let inconsistencies happen and repaired them at boot wit
 
 The rule: a transaction counts only if its commit block, TxE, is on disk. After a crash, the recovery code reads the journal. Committed transactions are **replayed** (their blocks written to their final places again, which is harmless if already done); uncommitted ones are discarded. Recovery time depends on the size of the journal, not the disk.
 
-Journaling everything, including file data, is called **data journaling**. It writes every data block twice, once to the journal and once to its home. Most systems journal only **metadata**. In **ordered mode**, the data block is written to its final location first, and only then is the metadata transaction committed. That ordering guarantees that a committed inode never points at garbage. ext4 uses ordered mode by default (\`data=ordered\`), and also supports \`data=journal\` and \`data=writeback\`, which drops the ordering guarantee for speed.
+Journaling everything, including file data, is called **data journaling**. It writes every data block twice, once to the journal and once to its home. Most systems journal only **metadata**. In **ordered mode**, the data block is written to its final location first, and only then is the metadata transaction committed. That ordering guarantees that a committed inode never points at garbage. ext4 uses ordered mode by default (\`data=ordered\`), and also supports \`data=journal\` (now deprecated, with removal planned for January 2028) and \`data=writeback\`, which drops the ordering guarantee for speed.
 
 ## Worked example
 
@@ -3821,16 +3894,16 @@ A common misconception is that journaling means you never lose data. It means th
               prompt: "Why does recovery take so long?",
               options: [
                 "fsck must scan all metadata on the disk",
-                "The disk has to re-format itself after a power cut",
+                "The disk must first rewrite the data that was in its cache",
                 "The journal is replayed from the beginning of time",
-                "The kernel waits for every SSD cell to cool down",
+                "The kernel compares every file with a backup copy",
               ],
               answer: 0,
               feedback: [
                 "Correct. fsck cannot know where the damage is, so it checks everything.",
-                "Disks do not re-format after power loss; the data is still there.",
+                "A volatile cache is lost with the power, so there is nothing left in it to rewrite.",
                 "This file system has no journal; journal replay is proportional to the journal, not to history.",
-                "Flash cells need no cool-down; the time goes on scanning metadata.",
+                "The kernel keeps no backup copy to compare with; fsck scans metadata, not file contents.",
               ],
               explain: "Without a journal, the only way to restore consistency is a full scan, so recovery time grows with disk size.",
             },
@@ -3894,7 +3967,11 @@ Every file's inode records an owner, a group and nine permission bits: read, wri
    otherwise             -> use the OTHER bits
 \`\`\`
 
-The kernel checks permissions when a file is **opened**, then records the access mode in the open file descriptor. Later reads and writes check only the descriptor. That is cheap, and it is why a program can open a privileged file and then drop its privileges while keeping the descriptor.
+The main exception for root is running a file: at least one of the three execute bits must be set.
+
+On a directory, r lets you list names, w (together with x) lets you add and remove entries, and x lets you pass through it. Opening \`/home/ana/notes.txt\` for reading needs x on \`/\`, \`/home\` and \`/home/ana\` as well as r on the file. So a 0644 file inside someone else's 0700 directory is out of your reach.
+
+The kernel checks these permissions when a file is **opened**, then records the access mode in the open file descriptor. Later reads and writes check only the descriptor. That is cheap, and it is why a program can open a privileged file and then drop its privileges while keeping the descriptor.
 
 \`\`\`python
 import stat
@@ -3902,7 +3979,7 @@ import stat
 def allowed(mode, owner, group, user, user_groups, want):
     bits = {"r": 4, "w": 2, "x": 1}[want]
     if user == "root":
-        return True
+        return want != "x" or bool(mode & 0o111)
     if user == owner:
         shift = 6
     elif group in user_groups:
@@ -4014,9 +4091,9 @@ Containers start in milliseconds and share one kernel, so they are cheap. The tr
         questions: [
           {
             type: "fill",
-            prompt: "Head at cylinder 53, requests 98, 183, 37, 122, 14, 124, 65, 67. Under SSTF the head moves a total of ____ cylinders.",
-            accept: ["236", "236 cylinders"],
-            explain: "SSTF serves 65, 67, 37, 14, 98, 122, 124, 183: 12 + 2 + 30 + 23 + 84 + 24 + 2 + 59 = 236.",
+            prompt: "Head at cylinder 60, requests 95, 20, 72, 150, 50, 110. Under SSTF the head moves a total of ____ cylinders.",
+            accept: ["240", "240 cylinders"],
+            explain: "SSTF serves 50, 72, 95, 110, 150, 20: 10 + 22 + 23 + 15 + 40 + 130 = 240.",
           },
           {
             type: "single",
@@ -4084,15 +4161,15 @@ Containers start in milliseconds and share one kernel, so they are cheap. The tr
               "All containers on a host share the host's kernel",
               "PID namespaces give a container its own process numbering",
               "Each container boots its own guest kernel",
-              "cgroups limit how much memory and CPU a container may use",
+              "Namespaces limit how much memory a container may use",
               "Containers need hardware virtualisation support such as VT-x",
             ],
-            answers: [0, 1, 3],
+            answers: [0, 1],
             feedback: [
               "Correct. Containers are host processes, so there is one kernel.",
               "Correct. The first process inside a new PID namespace sees itself as PID 1.",
               "Booting a guest kernel is what a virtual machine does, not a container.",
-              "Correct. cgroups account for and cap resource use.",
+              "Namespaces control what a container sees. Limits on memory and CPU come from cgroups.",
               "Containers use ordinary kernel features; hardware virtualisation is for VMs.",
             ],
             explain: "Containers combine namespaces (what processes see) and cgroups (what they may use) on a single shared kernel.",
@@ -4110,12 +4187,14 @@ The lab has two parts.
 1. **A CPU scheduling simulator** with a pluggable policy. Each policy takes the same workload, a list of \`(name, arrival, burst)\` jobs with whole-number times, and produces a Gantt chart of \`(name, start, end)\` segments plus per-job and average turnaround, waiting and response times. Implement FCFS, non-preemptive SJF, SRTF, round robin and a three-level MLFQ.
 2. **A paging simulator** that counts page faults for FIFO, LRU and OPT on a reference string and a number of frames.
 
+You may reuse and adapt code from the lessons. The new work is MLFQ, one interface for all five policies, the Gantt printout, the automated checks and the analysis.
+
 Your simulator must follow these rules exactly, so that your numbers can be checked against the test cases.
 
 - **Ties** (FCFS, SJF, SRTF): break by earlier arrival, then by position in the input list. SJF is non-preemptive; SRTF re-decides every time unit.
-- **Round robin:** jobs arriving at or before the moment a slice ends join the ready queue **before** the job that was just preempted. If the queue is empty, the CPU idles until the next arrival.
+- **Round robin:** jobs arriving at or before the moment a slice ends join the ready queue **before** the job that was just preempted. Jobs that arrive at the same time join in input-list order. If the queue is empty, the CPU idles until the next arrival.
 - **Context-switch cost (round robin only):** when a cost c is given, add c time units each time the dispatched job differs from the job that ran last. The very first dispatch is free, and a switch after an idle gap is charged if the new job differs from the last one that ran. Response time is measured to when the job actually starts executing, after any switch cost.
-- **MLFQ:** three levels with quanta 2, 4 and 8. Simulate one time unit at a time. At the start of each unit: (a) if a boost period S is set and t is a positive multiple of S, move every unfinished job to level 0 with its allotment reset, keeping queue order (level 0 first, then 1, then 2); (b) add jobs arriving at t to the tail of level 0; (c) run the job at the head of the highest non-empty level for one unit. Afterwards: if the job finished, record it; if it has used its level's whole quantum, move it to the tail of the next level down (level 2 stays at level 2) with its allotment reset; otherwise put it back at the **head** of its level so it keeps the CPU unless a higher level has work.
+- **MLFQ:** three levels with quanta 2, 4 and 8. Simulate one time unit at a time. At the start of each unit: (a) if a boost period S is set and t is a positive multiple of S, move every unfinished job to level 0 with its allotment reset, keeping queue order (level 0 first, then 1, then 2); (b) add jobs arriving at t to the tail of level 0, in input-list order; (c) run the job at the head of the highest non-empty level for one unit. Afterwards: if the job finished, record it; if it has used its level's whole quantum, move it to the tail of the next level down (level 2 stays at level 2) with its allotment reset; otherwise put it back at the **head** of its level so it keeps the CPU unless a higher level has work.
 - **OPT:** evict the resident page whose next use is furthest away; a page never used again counts as furthest.
 
 Finally, write a short analysis (about 500 words) comparing the policies on at least two workloads: which metric each policy favours, the effect of the round-robin quantum when switches have a cost, and why FIFO shows Belady's anomaly while LRU and OPT do not.`,
@@ -4135,7 +4214,7 @@ Finally, write a short analysis (about 500 words) comparing the policies on at l
         description: "Represent jobs and schedules, and compute metrics from any Gantt chart, including ones with idle gaps and split segments.",
         checks: [
           "Metrics for the FCFS schedule of the module workload give average turnaround 15.25 and average waiting 8.75",
-          "Idle segments are printed in the Gantt chart and ignored by the metrics",
+          "Idle segments are printed in the Gantt chart and ignored by the metrics, as in the idle-gap test case",
         ],
       },
       {
@@ -4202,6 +4281,11 @@ Finally, write a short analysis (about 500 words) comparing the policies on at l
         expected: "No boost: finish A 23, B 14, C 26, D 21; avg turnaround 19.5, avg response 1.5. Boost every 10: finish A 20, B 14, C 26, D 23; avg turnaround 19.25, avg response 1.5.",
       },
       {
+        name: "Idle gaps, ties and a list out of arrival order",
+        steps: "Workload Y = [(T, 4, 3), (Q, 2, 3), (P, 2, 3), (R, 20, 2)], in that list order. Run FCFS, SJF and SRTF, then round robin with quantum 2 and a context-switch cost of 1, then MLFQ with no boost.",
+        expected: "FCFS, SJF and SRTF all give idle 0-2, Q 2-5, P 5-8, T 8-11, idle 11-20, R 20-22; avg turnaround 4.5, avg waiting 1.75. Round robin: finish Q 12, P 14, T 16, R 23; 6 charged switches, one of them after the idle gap 16-20; avg turnaround 9.25, avg response 2.0. MLFQ: finish Q 9, P 10, T 11, R 22; avg turnaround 6.0, avg response 1.0.",
+      },
+      {
         name: "Page replacement on the textbook string",
         steps: "Reference string 7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1. Count faults for FIFO, LRU and OPT with 3 and with 4 frames.",
         expected: "3 frames: FIFO 15, LRU 12, OPT 9. 4 frames: FIFO 10, LRU 8, OPT 8.",
@@ -4246,7 +4330,7 @@ Finally, write a short analysis (about 500 words) comparing the policies on at l
         },
       },
     ],
-    estimatedMinutes: 720,
+    estimatedMinutes: 480,
     stretch: [
       "Add I/O to the scheduler: give jobs alternating CPU and I/O bursts, let blocked jobs give up the CPU, and show how MLFQ keeps I/O-bound jobs at high priority",
       "Simulate two CPUs with per-core run queues and a simple load balancer, and measure how many migrations it performs",
@@ -4290,9 +4374,9 @@ Finally, write a short analysis (about 500 words) comparing the policies on at l
       },
       {
         type: "fill",
-        prompt: "Round robin with quantum 2 on the module workload (A 0/8, B 1/4, C 2/9, D 3/5), with new arrivals joining the queue before the job preempted at the same moment, finishes job A at time ____.",
-        accept: ["22"],
-        explain: "Tracing the ready queue with arrivals joining before the preempted job gives A's last slice from 20 to 22.",
+        prompt: "Jobs are given as (arrival, burst): A (0, 7), B (2, 4), C (4, 1), D (5, 4). Round robin runs with quantum 2 and free switches, and new arrivals join the queue before the job preempted at the same moment. Job B finishes at time ____.",
+        accept: ["9"],
+        explain: "The slices are A 0-2, B 2-4, A 4-6, C 6-7, B 7-9. B arrives at 2 and joins before A; C arrives at 4 and joins before B, so B's last slice runs from 7 to 9.",
       },
       {
         type: "single",
@@ -4312,15 +4396,15 @@ Finally, write a short analysis (about 500 words) comparing the policies on at l
         prompt: "Which of these can prevent or fix a race condition on a shared counter? Select all that apply.",
         options: [
           "Protecting the increment with a lock",
-          "An atomic fetch-and-add instruction",
+          "Splitting the increment into separate load, add and store lines",
           "Adding a sleep before the increment",
           "Giving each thread its own counter and summing at the end",
           "Running the program on a faster CPU",
         ],
-        answers: [0, 1, 3],
+        answers: [0, 3],
         feedback: [
           "Correct. Mutual exclusion makes the read-modify-write indivisible.",
-          "Correct. The hardware performs the whole increment atomically.",
+          "The increment already happens in those three steps. Writing them out leaves the same gaps for another thread.",
           "A sleep only changes how likely the bad interleaving is.",
           "Correct. Without sharing there is nothing to race on; combining at the end is safe after join.",
           "Speed changes timing, not correctness.",
@@ -4329,22 +4413,22 @@ Finally, write a short analysis (about 500 words) comparing the policies on at l
       },
       {
         type: "scenario",
-        scenario: "Available resources are (3, 3, 2). The banker's algorithm finds the safe sequence P1, P3, P0, P2, P4. P4 then requests (3, 3, 0), which would leave (0, 0, 2) available, and no process's remaining need fits in (0, 0, 2).",
+        scenario: "Two resource types, three processes. Available is (2, 1). Allocations are P0 (1, 1), P1 (1, 1), P2 (1, 0). Remaining needs are P0 (2, 2), P1 (1, 1), P2 (3, 1). P0 now requests (1, 1).",
         prompt: "What does the banker's algorithm do?",
         options: [
           "Grants it, since the resources are free",
           "Refuses for now: the state is unsafe",
           "Grants it and runs deadlock detection",
-          "Aborts P4 to free its resources",
+          "Aborts P0 to free its resources",
         ],
         answer: 1,
         feedback: [
           "Free resources are not enough; the result must still be safe.",
-          "Correct. Avoidance refuses any request that leads to an unsafe state, so P4 waits.",
+          "Correct. Granting it leaves (1, 0) available, and no process's remaining need fits, so P0 waits.",
           "That describes detection and recovery, not avoidance.",
           "Avoidance delays requests; it does not abort processes.",
         ],
-        explain: "The banker pretends to grant the request, runs the safety check, and only grants if a safe sequence remains.",
+        explain: "The banker pretends to grant the request. Available becomes (1, 0) and the needs become P0 (1, 1), P1 (1, 1) and P2 (3, 1). None fits, so no safe sequence exists and the request must wait.",
       },
       {
         type: "debug",
@@ -4362,22 +4446,22 @@ Finally, write a short analysis (about 500 words) comparing the policies on at l
       },
       {
         type: "fill",
-        prompt: "With 4 KiB pages, a virtual address of 0x1234 has a page offset of 0x____.",
-        accept: ["234", "0x234"],
-        explain: "4 KiB pages use the low 12 bits (three hex digits) as the offset: 0x234. The page number is 0x1.",
+        prompt: "With 4 KiB pages, a virtual address of 0x5A7C has a page offset of 0x____.",
+        accept: ["A7C", "a7c", "0xA7C", "0xa7c"],
+        explain: "4 KiB pages use the low 12 bits (three hex digits) as the offset: 0xA7C. The page number is 0x5.",
       },
       {
         type: "single",
-        prompt: "TLB lookup 10 ns, memory access 100 ns, four-level page table, hit rate 98%. What is the effective access time, charging the TLB lookup on every access?",
-        options: ["112 ns", "118 ns", "130 ns", "510 ns"],
+        prompt: "TLB lookup 5 ns, memory access 80 ns, three-level page table, hit rate 95%. What is the effective access time, charging the TLB lookup on every access?",
+        options: ["89 ns", "97 ns", "93 ns", "325 ns"],
         answer: 1,
         feedback: [
-          "That is the result for a one-level page table; four levels make each miss cost more.",
-          "Correct. 0.98 x 110 + 0.02 x 510 = 107.8 + 10.2 = 118 ns.",
-          "That is the one-level result with only an 80% hit rate.",
+          "That is the result for a one-level page table; three levels make each miss cost more.",
+          "Correct. 0.95 x 85 + 0.05 x 325 = 80.75 + 16.25 = 97 ns.",
+          "That leaves out the access to the data itself after the page walk on a miss.",
           "That is the cost of a single miss, not the average.",
         ],
-        explain: "Hit time is 10 + 100 = 110 ns; miss time is 10 + 4 x 100 + 100 = 510 ns. Weighted by 98% and 2%, the average is 118 ns.",
+        explain: "Hit time is 5 + 80 = 85 ns; miss time is 5 + 3 x 80 + 80 = 325 ns. Weighted by 95% and 5%, the average is 97 ns.",
       },
       {
         type: "code",
@@ -4397,9 +4481,9 @@ Finally, write a short analysis (about 500 words) comparing the policies on at l
           "Find the entry for home and read that directory",
           "Find the entry for ana and read that directory",
           "Find the entry for notes.txt and read its inode",
-          "Check the permission bits and create the file descriptor",
+          "Check the file's permission bits and create the file descriptor",
         ],
-        explain: "Path lookup walks one component at a time from the root, then checks permissions on the final inode before returning a descriptor.",
+        explain: "Path lookup walks one component at a time from the root, checking search (execute) permission on each directory as it goes, then checks the requested access on the final inode before returning a descriptor.",
       },
       {
         type: "scenario",

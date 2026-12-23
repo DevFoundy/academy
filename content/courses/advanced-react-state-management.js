@@ -9,7 +9,7 @@ export default {
 
 Each module answers one practical question. How does React decide what to keep and what to throw away? Where should each piece of state live? How do you talk to systems React does not control? How do you treat data that belongs to a server? And how do you find and fix the slow parts without guessing? You will build the underlying ideas yourself, including a tiny external store, a minimal query cache and an optimistic update with rollback, so that libraries such as TanStack Query, Zustand, Redux Toolkit and XState stop being magic.
 
-The lessons follow React 19.3, with version notes wherever behaviour changed in a recent release. Runnable JavaScript exercises check reducers, selectors, stores and cache logic in the browser. The React examples in the lessons are type-checked and tested outside the app, so the behaviour they describe is the behaviour you will see.
+The lessons follow React 19.3, with version notes wherever behaviour changed in a recent release. Runnable JavaScript exercises check reducers, selectors, stores and cache logic in the browser. In four more exercises you write React code in your own project: two hooks, a data panel with Suspense and a board you profile and fix. Each comes with tests you run yourself and a model answer. The React examples in the lessons are type-checked and tested outside the app, so the behaviour they describe is the behaviour you will see.
 
 The capstone is a booking board for a community repair café: volunteer fixers, repair slots, item intake and a status workflow, with a server-state cache, optimistic updates, URL filters, tests and a written architecture decision.`,
   school: "programming",
@@ -727,12 +727,10 @@ function useTabs(): TabsState {
   return ctx;
 }
 
-type TabsProps = {
-  children: ReactNode;
-  defaultValue?: string;
-  value?: string;
-  onValueChange?: (value: string) => void;
-};
+type TabsProps = { children: ReactNode } & (
+  | { defaultValue: string; value?: undefined; onValueChange?: (value: string) => void }
+  | { value: string; defaultValue?: undefined; onValueChange: (value: string) => void }
+);
 
 export function Tabs({ children, defaultValue = "", value, onValueChange }: TabsProps) {
   const [internal, setInternal] = useState(defaultValue);
@@ -801,6 +799,8 @@ Look at how \`Tabs\` decides which value is current. It supports two modes.
 
 The same split exists for native inputs: \`<input defaultValue>\` versus \`<input value onChange>\`. The rule that makes it work is that **one owner holds the truth**. \`Tabs\` reads \`value\` when it is defined and its own state otherwise. It never copies the prop into state, because a copy goes stale the moment the parent changes the prop.
 
+The \`TabsProps\` union makes callers choose one mode: a starting \`defaultValue\`, or a \`value\` with its \`onValueChange\`. The types cannot check that the string matches a tab, so that is your job. If it matches none, every tab gets \`tabIndex\` -1 and keyboard users cannot reach the tab list.
+
 :::warning Misconception: "useState(props.value) keeps the component in sync"
 The argument to \`useState\` is used only on the first render. If the parent later passes a different \`value\`, the internal state ignores it. Either read the prop directly (controlled) or own the state completely (uncontrolled), and do not switch modes during a component's lifetime.
 :::
@@ -832,29 +832,101 @@ The roles \`tablist\`, \`tab\` and \`tabpanel\`, \`aria-selected\`, the \`aria-c
             },
           ],
           exercise: {
-            type: "match",
-            title: "Fix the hook smell",
-            prompt: "Match each problem found in a code review to the fix that removes it.",
-            pairs: [
-              [
-                "`useFixer(id)` returns only `fixer`, which is `undefined` while loading and after an error",
-                "Return the status and error alongside the data",
-              ],
-              [
-                "`useFilter(initial)` copies a prop into state and syncs it back with an effect",
-                "Read the prop or derive the value during render",
-              ],
-              [
-                "`useShortcut()` adds a window listener on every mount and never removes it",
-                "Return a cleanup function from the effect",
-              ],
-              ["`useFormatTime(date)` calls no hooks at all", "Rename it to a plain function such as formatTime"],
-              [
-                "`useBookingPage()` fetches, filters, tracks selection and manages focus",
-                "Split it into smaller hooks with one reason to change each",
-              ],
-            ],
-            explain: "Good hooks hide how something is done, not what happens: their state, side effects and failure modes stay visible in the return value and the name.",
+            type: "reflect",
+            title: "Write a hook with a limit",
+            prompt: `A volunteer may sign up for a limited number of repair slots. Write \`useLimitedSelection<T>(max: number)\`, a relative of this lesson's \`useSelection\`. It returns \`{ selected, toggle, clear, count, isFull }\`.
+
+- \`selected\` is a \`ReadonlySet<T>\` that starts empty. \`count\` is its size, and \`isFull\` is true when \`count\` has reached \`max\`.
+- \`toggle(item)\` removes an item that is selected. It adds an item only while fewer than \`max\` are selected. Otherwise nothing changes.
+- The limit holds even when one click calls \`toggle\` twice.
+- \`clear()\` empties the selection.
+
+Work in a React and TypeScript project of your own, for example one made with Vite. The checks are tests. To run them, install \`vitest\`, \`jsdom\`, \`@testing-library/react\`, \`@testing-library/dom\` and \`@testing-library/user-event\`, and set \`test: { environment: "jsdom" }\` in your Vitest configuration. You set this up once; three later exercises use it too.
+
+Write the hook in \`useLimitedSelection.ts\`, save these checks next to it and run \`npx vitest run\`. You are done when all three tests pass and you have not changed them.
+
+\`\`\`typescript
+// file: useLimitedSelection.test.tsx
+import { StrictMode } from "react";
+import { afterEach, expect, it } from "vitest";
+import { cleanup, render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { useLimitedSelection } from "./useLimitedSelection";
+
+afterEach(cleanup);
+
+function Picks({ label }: { label: string }) {
+  const { selected, toggle, clear, count, isFull } = useLimitedSelection<string>(2);
+  return (
+    <section aria-label={label}>
+      <p>{[...selected].join(" ") || "none"}, {count} picked{isFull ? ", full" : ""}</p>
+      {["ten", "eleven", "noon"].map((t) => <button key={t} onClick={() => toggle(t)}>{t}</button>)}
+      <button onClick={() => { toggle("eleven"); toggle("noon"); }}>last two</button>
+      <button onClick={clear}>clear</button>
+    </section>
+  );
+}
+
+function setup() {
+  render(<StrictMode><Picks label="Ana" /><Picks label="Ben" /></StrictMode>);
+  const user = userEvent.setup();
+  const panel = (name: string) => within(screen.getByRole("region", { name }));
+  const click = (name: string, button: string) => user.click(panel(name).getByRole("button", { name: button }));
+  const text = (name: string) => panel(name).getByText(/picked/).textContent;
+  return { click, text };
+}
+
+it("refuses a new item when full, but still removes one", async () => {
+  const { click, text } = setup();
+  await click("Ana", "ten");
+  await click("Ana", "eleven");
+  await click("Ana", "noon");
+  expect(text("Ana")).toBe("ten eleven, 2 picked, full");
+  await click("Ana", "ten");
+  expect(text("Ana")).toBe("eleven, 1 picked");
+  await click("Ana", "clear");
+  expect(text("Ana")).toBe("none, 0 picked");
+});
+
+it("respects the limit when one click toggles twice", async () => {
+  const { click, text } = setup();
+  await click("Ana", "ten");
+  await click("Ana", "last two");
+  expect(text("Ana")).toBe("ten eleven, 2 picked, full");
+});
+
+it("keeps a separate selection for each component", async () => {
+  const { click, text } = setup();
+  await click("Ana", "ten");
+  expect(text("Ben")).toBe("none, 0 picked");
+});
+\`\`\`
+
+Then paste your hook below and compare it with the model.`,
+            guidance: `If all three tests pass, the hook behaves as described. Then check the design:
+
+- The limit is checked **inside the updater**, against \`prev\`. If the second test fails with three items, you compared with \`selected\` or \`count\` from the render. Both calls in one click see that same old value.
+- When the selection is full, the updater returns \`prev\` itself. Same object, so nothing has changed.
+- A new \`Set\` is built for every real change. If the buttons seem to do nothing, you probably changed the old one.
+- \`count\` and \`isFull\` are calculated from \`selected\`. Storing them would create copies that can disagree with it.
+- The third test passes without any work from you, because each call of a hook has its own state.`,
+            modelAnswer: `\`\`\`typescript
+import { useState } from "react";
+
+export function useLimitedSelection<T>(max: number) {
+  const [selected, setSelected] = useState<ReadonlySet<T>>(() => new Set());
+  const toggle = (item: T) =>
+    setSelected((prev) => {
+      if (!prev.has(item) && prev.size >= max) return prev;
+      const next = new Set(prev);
+      if (next.has(item)) next.delete(item);
+      else next.add(item);
+      return next;
+    });
+  const clear = () => setSelected(new Set());
+  return { selected, toggle, clear, count: selected.size, isFull: selected.size >= max };
+}
+\`\`\``,
           },
           check: [
             {
@@ -1027,9 +1099,21 @@ Finally, give each hook **one reason to change**. \`useBookingPage\` that fetche
             explain: "Internal state should change only in uncontrolled mode. The condition is inverted, so uncontrolled tabs never update and controlled tabs update an unused state.",
           },
           {
-            type: "fill",
-            prompt: "A function called `useSlotLabel` contains no hook calls. Following the naming contract, it should be renamed to start with something other than ____.",
-            accept: ["use", "use-", "\"use\""],
+            type: "single",
+            prompt: "`useSlotLabel(slot)` only formats a string and calls no hooks. What should you do?",
+            options: [
+              "Keep the name; helpers used by a component need the prefix",
+              "Rename it to `slotLabel`; the prefix promises hook calls",
+              "Add a `useMemo` call to match the name",
+              "Keep the name, but call it inside an effect; that is what the prefix means",
+            ],
+            answer: 1,
+            feedback: [
+              "Any plain function can be called from a component. The prefix is only for functions that call hooks.",
+              "Correct. Without the prefix, it can also be called in a loop or after an early return.",
+              "Formatting a string is cheap. Adding a hook only to fit the name brings its rules and no benefit.",
+              "It returns a value for rendering, so it belongs in the render. Where you call it does not make the name right.",
+            ],
             explain: "The `use` prefix tells readers and lint rules that the function calls hooks and must follow the Rules of Hooks. Plain utilities should not carry it.",
           },
           {
@@ -1212,14 +1296,21 @@ function isCategory(value: string | null): value is Category {
   return value !== null && (CATEGORIES as readonly string[]).includes(value);
 }
 
+// Accepts only real dates: 2026-02-31 has the right digits but no such day exists.
+function isDay(value: string | null): value is string {
+  if (!value || !/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return false;
+  const date = new Date(value + "T00:00:00Z");
+  return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value);
+}
+
 export function parseFilters(search: string): BoardFilters {
   const params = new URLSearchParams(search);
   const day = params.get("day");
   const category = params.get("category");
   return {
-    day: day && /^\\d{4}-\\d{2}-\\d{2}$/.test(day) ? day : null,
+    day: isDay(day) ? day : null,
     category: isCategory(category) ? category : "all",
-    q: (params.get("q") ?? "").trim(),
+    q: params.get("q") ?? "",
   };
 }
 
@@ -1233,9 +1324,11 @@ export function toSearch(filters: BoardFilters): string {
 }
 \`\`\`
 
-Read it line by line. An unknown category such as \`?category=boats\` falls back to \`"all"\` instead of crashing a \`switch\` statement later. A malformed date becomes \`null\`. Default values are left out of the URL, so the plain board has a clean address, and \`toSearch(parseFilters(x))\` produces a canonical form of any input. The specs check that round trip.
+Read it line by line. An unknown category such as \`?category=boats\` falls back to \`"all"\` instead of crashing a \`switch\` statement later. A malformed or impossible date, such as \`2026-13-45\`, becomes \`null\`. Default values are left out of the URL, so the plain board has a clean address, and \`toSearch(parseFilters(x))\` produces a canonical form of any input. The specs check that round trip.
 
-In an app you would read \`parseFilters(location.search)\` during render, or through your router's search-params hook, and write with \`history.pushState\` or the router's navigate function. The parsed filters are then **derived** from the URL; you never copy them into a second \`useState\`.
+The parser keeps \`q\` exactly as typed, because the search box shows it. If the parser trimmed it, the space after "desk" would vanish before you could type "lamp". Trim where you match instead: \`filters.q.trim().toLowerCase()\`.
+
+In an app with a router, read the filters through its search-params hook and write them with its navigate function. Without a router, reading \`location.search\` during render is not enough: \`history.pushState\` changes the address but re-renders nothing, and the Back button only fires a \`popstate\` event. You need a subscription, which Module 3 builds with \`useSyncExternalStore\`. Either way, the parsed filters are **derived** from the URL; you never copy them into a second \`useState\`.
 
 ## Form state is short-lived
 
@@ -1525,7 +1618,7 @@ Write \`transition(state, event)\` where \`state\` is \`{ status }\` and \`event
 - \`checked-in\` + \`complete\` → \`done\`
 - \`requested\` or \`confirmed\` + \`cancel\` → \`cancelled\`
 
-For any other combination, return the **same state object** so React can skip the re-render. Never modify the input.`,
+For any other combination, return the **same state object** so React can skip the update. Never modify the input.`,
             starter: `function transition(state, event) {
   // your code
   return { ...state };
@@ -1599,7 +1692,7 @@ function transition(state, event) {
               prompt: "Why does `repairReducer` return the same `state` object for an event that is not allowed?",
               options: [
                 "It lets TypeScript narrow the event type",
-                "React sees no change and skips the re-render",
+                "React sees no change and skips the update",
                 "It resets the component's other hooks",
                 "It makes the reducer run only once in StrictMode",
               ],
@@ -1615,7 +1708,7 @@ function transition(state, event) {
           ],
           takeaways: [
             "Model each real state as a member of a discriminated union, carrying only the data it needs.",
-            "Invalid events return the same state object, which lets React skip the render.",
+            "Invalid events return the same state object, which lets React skip the update.",
             "Derive the UI's available actions from the state, but keep the guards in the reducer.",
             "Reducers are pure functions, so you can test them without rendering.",
           ],
@@ -1714,7 +1807,7 @@ This is a **finite state machine**: a fixed set of states, and explicit transiti
 
 - \`fixerId\` exists exactly in the states that have a fixer. Code that reads it must first check \`status\`, and TypeScript narrows the type for you inside each \`case\`.
 - "Fixed and unrepairable" cannot be written down at all.
-- An event that makes no sense in the current state (collecting an item that is still being diagnosed) returns the **same state object**. React compares with \`Object.is\`, sees no change and skips the re-render.
+- An event that makes no sense in the current state (collecting an item that is still being diagnosed) returns the **same state object**. React compares with \`Object.is\`, sees no change and skips the update. It may still call this component once to find that out, but it does not re-render the children or run effects.
 - Because the \`switch\` covers every status and the function's return type is \`ItemState\`, adding a new status without handling it is a compile error.
 
 The two \`finish\` event shapes are a small but useful trick: a failed repair *must* carry a reason, and TypeScript enforces it.
@@ -1744,7 +1837,7 @@ export function RepairCard({ item }: { item: string }) {
 }
 \`\`\`
 
-The component asks the machine which events are allowed and renders only those buttons. The reducer still guards every transition, so a stale click or a second tab cannot push the item into a state the machine does not allow.
+The component asks the machine which events are allowed and renders only those buttons. The reducer still guards every transition, so a stale click cannot push the item into a state the machine does not allow. A second browser tab has its own copy of the state, so the server must check transitions too.
 
 ## Why a reducer, and when to stop
 
@@ -2003,7 +2096,7 @@ The immutable versions of common operations are worth memorising.
 
 ## Flatten when nesting hurts
 
-When updates reach four or five levels deep, the shape of the data is usually the problem. **Normalising** stores each entity once in a lookup keyed by id, and replaces nesting with id references: \`slotsById\`, \`bookingsById\`, and each slot holding \`bookingIds\`. Then an update touches one entry in one table. Server-state caches and stores such as Redux Toolkit's entity adapter use exactly this layout.
+When updates reach four or five levels deep, the shape of the data is usually the problem. **Normalising** stores each entity once in a lookup keyed by id, and replaces nesting with id references: \`slotsById\`, \`bookingsById\`, and each slot holding \`bookingIds\`. Then an update touches one entry in one table. Redux Toolkit's entity adapter uses exactly this layout, and Apollo Client's cache also stores each object once and refers to it by id. Other server-state caches, including TanStack Query and the one you build in Module 4, store each response whole under its key.
 
 ## Helpers that hide the copying
 
@@ -2463,19 +2556,29 @@ import { useState } from "react";
 
 export function BookButton({ onBook }: { onBook: () => Promise<void> }) {
   const [message, setMessage] = useState("");
+  const [isBooking, setIsBooking] = useState(false);
   async function handleClick() {
-    // The click causes the booking, so the follow-up lives here too.
-    await onBook();
-    setMessage("Booked. We have emailed your confirmation.");
+    setIsBooking(true);
+    setMessage("");
+    try {
+      // The click causes the booking, so the follow-up lives here too.
+      await onBook();
+      setMessage("Booked. We have emailed your confirmation.");
+    } catch {
+      setMessage("We could not book this slot. Please try again.");
+    }
+    setIsBooking(false);
   }
   return (
     <>
-      <button onClick={handleClick}>Book this slot</button>
+      <button onClick={handleClick} disabled={isBooking}>Book this slot</button>
       <p role="status">{message}</p>
     </>
   );
 }
 \`\`\`
+
+The handler covers the whole story of the click: the button is disabled while the request runs, and the visitor hears about success and failure alike.
 
 **4. Chains of effects.** One effect sets \`day\`, which triggers an effect that sets \`slots\`, which triggers an effect that sets \`selected\`. Each link adds a render and a chance for the links to run in an unexpected order. Compute what you can during render and do the rest in the event that started the chain.
 
@@ -2519,18 +2622,151 @@ A good effect has a clear setup and a matching cleanup, and running setup, clean
             },
           ],
           exercise: {
-            type: "order",
-            title: "StrictMode's effect sequence",
-            prompt: "`SlotFeed` runs inside `<StrictMode>` in development. It mounts with `day=\"sat\"`, the user switches to `day=\"sun\"`, then the component unmounts. Put the channel log entries in order.",
-            items: [
-              "connect:slots-sat",
-              "disconnect:slots-sat (StrictMode check)",
-              "connect:slots-sat (real setup)",
-              "disconnect:slots-sat (day changed)",
-              "connect:slots-sun",
-              "disconnect:slots-sun (unmount)",
-            ],
-            explain: "StrictMode adds one setup and cleanup cycle on mount in development. After that, every dependency change runs the old cleanup before the new setup, and unmounting runs the last cleanup.",
+            type: "reflect",
+            title: "Write a search hook that cleans up",
+            prompt: `The hook below searches past repairs on the server while a coordinator types. It has three faults: it sends a request for every keystroke, a late answer can replace a newer one, and a failed request is never reported. Fix it.
+
+- Call \`search\` only when \`query\` has stayed the same for \`delayMs\` milliseconds.
+- When \`query\` changes or the component unmounts, cancel the wait, abort the running request and ignore its answer.
+- Report \`"loading"\` until the current query has its own answer. Never show one query's results under another.
+- Report a rejected request as \`"error"\` with its message.
+
+Work in a React and TypeScript project of your own, for example one made with Vite. The checks are tests. Use the test set-up from the "Custom hooks as the unit of reuse" exercise. Start from this code in \`useRepairSearch.ts\`, and keep the types and the signature.
+
+\`\`\`typescript
+import { useEffect, useState } from "react";
+
+export type SearchRepairs = (query: string, signal: AbortSignal) => Promise<string[]>;
+export type SearchState =
+  | { status: "loading" }
+  | { status: "error"; message: string }
+  | { status: "success"; results: string[] };
+
+export function useRepairSearch(query: string, search: SearchRepairs, delayMs: number): SearchState {
+  const [state, setState] = useState<SearchState>({ status: "loading" });
+  useEffect(() => {
+    setTimeout(() => {
+      search(query, new AbortController().signal).then((results) => setState({ status: "success", results }));
+    }, delayMs);
+  }, [query, search, delayMs]);
+  return state;
+}
+\`\`\`
+
+Save these checks next to it and run \`npx vitest run\`. All four tests fail at first. You are done when they pass and you have not changed them. They use fake timers, so the waits take no real time.
+
+\`\`\`typescript
+// file: useRepairSearch.test.tsx
+import { StrictMode } from "react";
+import { act, cleanup, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { useRepairSearch } from "./useRepairSearch";
+import type { SearchRepairs } from "./useRepairSearch";
+
+beforeEach(() => { vi.useFakeTimers(); });
+afterEach(() => { cleanup(); vi.useRealTimers(); });
+
+function Search({ query, search }: { query: string; search: SearchRepairs }) {
+  const state = useRepairSearch(query, search, 300);
+  if (state.status === "error") return <p role="alert">{state.message}</p>;
+  return <p role="status">{state.status === "loading" ? "loading" : state.results.join()}</p>;
+}
+
+function fakeSearch() {
+  const calls: { query: string; signal: AbortSignal; resolve: (r: string[]) => void; reject: (e: Error) => void }[] = [];
+  const search: SearchRepairs = (query, signal) =>
+    new Promise((resolve, reject) => { calls.push({ query, signal, resolve, reject }); });
+  return { calls, search };
+}
+const show = (query: string, search: SearchRepairs) => <StrictMode><Search query={query} search={search} /></StrictMode>;
+const pass = (ms: number) => act(async () => { await vi.advanceTimersByTimeAsync(ms); });
+const text = () => screen.getByRole("status").textContent;
+
+it("sends one request, 300 ms after the last change", async () => {
+  const { calls, search } = fakeSearch();
+  const { rerender } = render(show("l", search));
+  await pass(200);
+  rerender(show("la", search));
+  await pass(200);
+  rerender(show("lamp", search));
+  await pass(299);
+  expect(calls).toHaveLength(0);
+  await pass(1);
+  expect(calls.map((c) => c.query)).toEqual(["lamp"]);
+  await act(async () => calls[0]?.resolve(["Desk lamp"]));
+  expect(text()).toBe("Desk lamp");
+});
+
+it("aborts the old request and ignores its late answer", async () => {
+  const { calls, search } = fakeSearch();
+  const { rerender } = render(show("lamp", search));
+  await pass(300);
+  rerender(show("bike", search));
+  expect(calls[0]?.signal.aborted).toBe(true);
+  await pass(300);
+  await act(async () => calls[1]?.resolve(["Red bike"]));
+  await act(async () => calls[0]?.resolve(["Desk lamp"]));
+  expect(text()).toBe("Red bike");
+  rerender(show("kettle", search));
+  expect(text()).toBe("loading"); // never the bike under the word kettle
+});
+
+it("sends nothing if the component unmounts during the wait", async () => {
+  const { calls, search } = fakeSearch();
+  const { unmount } = render(show("lamp", search));
+  await pass(100);
+  unmount();
+  await pass(1000);
+  expect(calls).toHaveLength(0);
+});
+
+it("reports a failed request", async () => {
+  const { calls, search } = fakeSearch();
+  render(show("lamp", search));
+  await pass(300);
+  await act(async () => calls[0]?.reject(new Error("Search is down")));
+  expect(screen.getByRole("alert").textContent).toBe("Search is down");
+});
+\`\`\`
+
+Then paste your hook below and compare it with the model.`,
+            guidance: `If all four tests pass, the hook behaves as described. Then check the design:
+
+- One effect starts two things, a timer and a request, so its cleanup stops both: \`clearTimeout\` and \`controller.abort()\`.
+- The \`ignore\` flag is still needed. The fake \`search\` in the tests never looks at the signal, and a real one may already have its answer when you abort.
+- \`"loading"\` is derived: each result is stored with its query and shown only while the two match. Setting it at the top of the effect instead would show the old results for one commit.
+- The tests run in StrictMode, and there is still one request. The first setup's timer is cleared before it fires.
+- \`search\` is a dependency, so callers must pass a stable function.`,
+            modelAnswer: `\`\`\`typescript
+import { useEffect, useState } from "react";
+
+export type SearchRepairs = (query: string, signal: AbortSignal) => Promise<string[]>;
+export type SearchState =
+  | { status: "loading" }
+  | { status: "error"; message: string }
+  | { status: "success"; results: string[] };
+
+export function useRepairSearch(query: string, search: SearchRepairs, delayMs: number): SearchState {
+  const [result, setResult] = useState<{ query: string; state: SearchState } | null>(null);
+  useEffect(() => {
+    let ignore = false;
+    const controller = new AbortController();
+    const settle = (state: SearchState) => { if (!ignore) setResult({ query, state }); };
+    const timer = setTimeout(() => {
+      search(query, controller.signal).then(
+        (results) => settle({ status: "success", results }),
+        (error: unknown) => settle({ status: "error", message: error instanceof Error ? error.message : "Request failed" }),
+      );
+    }, delayMs);
+    return () => {
+      ignore = true;
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [query, search, delayMs]);
+  return result?.query === query ? result.state : { status: "loading" };
+}
+\`\`\``,
           },
           check: [
             {
@@ -2616,17 +2852,19 @@ import { useEffect, useState } from "react";
 import type { Channel } from "./channel";
 
 export function SlotFeed({ day, channel }: { day: string; channel: Channel }) {
-  const [messages, setMessages] = useState<string[]>([]);
+  const [messages, setMessages] = useState<{ day: string; text: string }[]>([]);
   useEffect(() => {
-    setMessages([]);
-    const disconnect = channel.connect("slots-" + day, (text) => setMessages((m) => [...m, text]));
+    const disconnect = channel.connect("slots-" + day, (text) => setMessages((m) => [...m, { day, text }]));
     return disconnect;
   }, [day, channel]);
-  return <ul aria-label={"Updates for " + day}>{messages.map((m, i) => <li key={i}>{m}</li>)}</ul>;
+  const shown = messages.filter((m) => m.day === day);
+  return <ul aria-label={"Updates for " + day}>{shown.map((m, i) => <li key={i}>{m.text}</li>)}</ul>;
 }
 \`\`\`
 
-The cleanup is the function \`connect\` returns. Switch \`day\` from Saturday to Sunday and React disconnects from \`slots-sat\` before connecting to \`slots-sun\`. Without the cleanup, every day you visited would stay connected, and messages for old days would keep arriving in the list.
+The cleanup is the function \`connect\` returns. Switch \`day\` from Saturday to Sunday and React disconnects from \`slots-sat\` before connecting to \`slots-sun\`. Without the cleanup, every day you visited would stay connected, and going back to Saturday would open a second connection and show each new message twice.
+
+Each message records its day, and the visible list is derived during render. Calling \`setMessages([])\` in the effect instead would show Saturday's messages under Sunday's label for one commit, which is the state reset the previous lesson told you to avoid.
 
 ## StrictMode runs setup, cleanup, setup
 
@@ -2665,23 +2903,21 @@ export type ProfileState =
   | { status: "success"; fixer: Fixer };
 
 export function useFixerProfile(fixerId: string, fetchFixer: FetchFixer): ProfileState {
-  const [state, setState] = useState<ProfileState>({ status: "loading" });
+  const [result, setResult] = useState<{ id: string; state: ProfileState } | null>(null);
   useEffect(() => {
     let ignore = false;
     const controller = new AbortController();
-    setState({ status: "loading" });
+    const settle = (state: ProfileState) => { if (!ignore) setResult({ id: fixerId, state }); };
     fetchFixer(fixerId, controller.signal).then(
-      (fixer) => { if (!ignore) setState({ status: "success", fixer }); },
-      (error: unknown) => {
-        if (!ignore) setState({ status: "error", message: error instanceof Error ? error.message : "Request failed" });
-      },
+      (fixer) => settle({ status: "success", fixer }),
+      (error: unknown) => settle({ status: "error", message: error instanceof Error ? error.message : "Request failed" }),
     );
     return () => {
       ignore = true;
       controller.abort();
     };
   }, [fixerId, fetchFixer]);
-  return state;
+  return result?.id === fixerId ? result.state : { status: "loading" };
 }
 \`\`\`
 
@@ -2699,6 +2935,8 @@ export function FixerProfile({ fixerId, fetchFixer }: { fixerId: string; fetchFi
 \`\`\`
 
 Each run of the effect gets its own \`ignore\` variable, captured by its closures. When \`fixerId\` changes, React runs the old cleanup first, which sets the *old* run's \`ignore\` to true. Ana's late response then reaches a closure that ignores it. The \`AbortController\` goes further and tells the network layer to cancel the request, which saves bandwidth; \`fetch\` rejects with an \`AbortError\`, which the \`ignore\` check also swallows. The specs resolve Ben's request first and Ana's second, and the heading still says Ben.
+
+Loading is derived too: the hook stores each result with the id it belongs to, and reports "loading" until that id matches \`fixerId\`. Many examples call \`setState({ status: "loading" })\` at the top of the effect instead. That shows the old profile for one commit, and the \`set-state-in-effect\` rule in \`eslint-plugin-react-hooks\` flags it.
 
 The \`fetchFixer\` function is injected rather than imported. That keeps the hook testable, and it is a hint: it belongs in a dependency array, so callers must pass a stable function (defined at module level, or memoised). Module 4 replaces hand-written fetching effects like this with a cache, which also deduplicates requests and keeps data between screens.`,
         },
@@ -3080,6 +3318,43 @@ export function useOnlineStatus(): boolean {
 
 The hook takes three functions. \`subscribe\` registers React's change callback and returns an unsubscribe function. \`getSnapshot\` returns the current value. The optional \`getServerSnapshot\` supplies a value during server rendering; without it, server rendering throws. \`subscribe\` is defined at module level on purpose: if you pass a new function on every render, React unsubscribes and resubscribes every time.
 
+## The URL as a store
+
+The same hook completes the URL state from Module 2. The Back button fires \`popstate\`, but \`pushState\` and \`replaceState\` fire no event, so the function that writes the URL must notify the subscribers itself.
+
+\`\`\`typescript
+// file: useBoardFilters.ts
+import { useSyncExternalStore } from "react";
+// The parser and serialiser from "Classify state before you store it".
+import { parseFilters, toSearch } from "../classify-state/boardFilters";
+import type { BoardFilters } from "../classify-state/boardFilters";
+
+const listeners = new Set<() => void>();
+
+function subscribe(onChange: () => void) {
+  listeners.add(onChange);
+  window.addEventListener("popstate", onChange);
+  return () => {
+    listeners.delete(onChange);
+    window.removeEventListener("popstate", onChange);
+  };
+}
+
+export function setBoardFilters(next: BoardFilters, mode: "push" | "replace" = "push") {
+  const url = location.pathname + toSearch(next) + location.hash;
+  if (mode === "push") history.pushState(null, "", url);
+  else history.replaceState(null, "", url);
+  listeners.forEach((listener) => listener());
+}
+
+export function useBoardFilters(): BoardFilters {
+  const search = useSyncExternalStore(subscribe, () => location.search, () => "");
+  return parseFilters(search);
+}
+\`\`\`
+
+The snapshot is the query string, not the parsed object. A string compares equal until the URL changes, while \`parseFilters\` returns a new object on every call. Use \`"push"\` for a day or category, so Back undoes the choice. Use \`"replace"\` for each keystroke in the search box, so Back does not step through single letters.
+
 ## A tiny store of your own
 
 \`\`\`typescript
@@ -3413,7 +3688,7 @@ Server state has requirements that UI state does not:
 - **Stale-while-revalidate.** Show stale data immediately and refetch in the background, rather than replacing it with a spinner.
 - **Invalidation.** After a mutation, mark the affected queries stale and refetch the ones on screen.
 
-Libraries such as TanStack Query implement all of this, plus retries, garbage collection, pagination and more. Building the core yourself takes about eighty lines and makes their concepts (query keys, \`staleTime\`, invalidation) concrete.
+Libraries such as TanStack Query implement all of this, plus retries, garbage collection, pagination and more. Building the core yourself takes about a hundred lines and makes their concepts (query keys, \`staleTime\`, invalidation) concrete.
 
 ## A minimal query cache
 
@@ -3423,7 +3698,7 @@ export type QueryKey = readonly (string | number)[];
 export type QueryState<T> =
   | { status: "pending"; isFetching: boolean }
   | { status: "error"; error: Error; isFetching: boolean }
-  | { status: "success"; data: T; updatedAt: number; isFetching: boolean };
+  | { status: "success"; data: T; updatedAt: number; isFetching: boolean; refreshError?: Error };
 export type Fetcher<T> = (key: QueryKey) => Promise<T>;
 
 export const hashKey = (key: QueryKey) => JSON.stringify(key);
@@ -3455,17 +3730,22 @@ export function createQueryClient({ staleTime = 30_000, now = () => Date.now() }
     const running = inFlight.get(hash);
     if (running) return running as Promise<T>; // deduplicate
     set(hash, { ...(entries.get(hash) ?? PENDING), isFetching: true });
-    const promise = fetcher(key).then(
+    // False once invalidate or setData has dropped this request.
+    const isCurrent = () => inFlight.get(hash) === tracked;
+    const tracked: Promise<T> = fetcher(key).then(
       (data) => {
-        set(hash, { status: "success", data, updatedAt: now(), isFetching: false });
+        if (isCurrent()) set(hash, { status: "success", data, updatedAt: now(), isFetching: false });
         return data;
       },
       (error: unknown) => {
-        set(hash, { status: "error", error: error instanceof Error ? error : new Error(String(error)), isFetching: false });
+        const failure = error instanceof Error ? error : new Error(String(error));
+        const latest = entries.get(hash);
+        if (isCurrent()) set(hash, latest?.status === "success"
+          ? { ...latest, isFetching: false, refreshError: failure } // keep the old data on screen
+          : { status: "error", error: failure, isFetching: false });
         throw error;
       },
-    );
-    const tracked = promise.finally(() => inFlight.delete(hash));
+    ).finally(() => { if (isCurrent()) inFlight.delete(hash); });
     tracked.catch(() => {});
     inFlight.set(hash, tracked);
     return tracked;
@@ -3485,13 +3765,23 @@ export function createQueryClient({ staleTime = 30_000, now = () => Date.now() }
 
   function invalidate(prefix: QueryKey) {
     for (const [hash, entry] of entries) {
-      if (entry.status === "success" && startsWith(JSON.parse(hash) as QueryKey, prefix)) {
-        set(hash, { ...entry, updatedAt: -Infinity });
-      }
+      if (!startsWith(JSON.parse(hash) as QueryKey, prefix)) continue;
+      inFlight.delete(hash); // a response already on its way may predate the change
+      set(hash, entry.status === "success"
+        ? { ...entry, updatedAt: -Infinity, isFetching: false }
+        : { ...entry, isFetching: false });
     }
     for (const { key, fetcher } of observers.values()) {
       if (startsWith(key, prefix)) fetchQuery(key, fetcher).catch(() => {});
     }
+  }
+
+  function setData<T>(key: QueryKey, update: (data: T) => T) {
+    const hash = hashKey(key);
+    const entry = get<T>(key);
+    if (entry.status !== "success") return; // nothing on screen to update
+    inFlight.delete(hash); // an older response must not overwrite this value
+    set(hash, { ...entry, data: update(entry.data), isFetching: false });
   }
 
   const subscribe = (listener: () => void) => {
@@ -3499,7 +3789,7 @@ export function createQueryClient({ staleTime = 30_000, now = () => Date.now() }
     return () => { listeners.delete(listener); };
   };
 
-  return { get, fetchQuery, observe, invalidate, subscribe };
+  return { get, fetchQuery, observe, invalidate, setData, subscribe };
 }
 
 export type QueryClient = ReturnType<typeof createQueryClient>;
@@ -3523,10 +3813,12 @@ export function useQuery<T>(client: QueryClient, key: QueryKey, fetcher: Fetcher
 Walk through the important decisions.
 
 - **Keys are arrays**, hashed to strings. \`["slots", "2026-12-19"]\` and \`["slots", "2026-12-20"]\` are different entries, and the prefix \`["slots"]\` matches both for invalidation. The hook depends on the *hash*, not the array, because a new array literal on every render would otherwise re-run the effect.
-- **Deduplication** lives in \`fetchQuery\`: a second request for a key that is already in flight gets the same promise.
+- **Deduplication** lives in \`fetchQuery\`: a second request for a key that is already in flight gets the same promise. Once that request settles, the next call sends a new one and returns a new promise.
 - **Snapshots are stable.** \`get\` returns the stored entry object, which changes only when \`set\` replaces it, so \`useSyncExternalStore\` re-renders exactly when an entry changes.
-- **Stale-while-revalidate** falls out of the state shape. Refetching keeps \`status: "success"\` and the old \`data\`, and only flips \`isFetching\` to true. The UI can show the old list with a small "Refreshing" note.
-- **Invalidation** marks matching entries stale and refetches those that a mounted component is observing. Unobserved entries refetch the next time something mounts and finds them stale.
+- **Stale-while-revalidate** falls out of the state shape. Refetching keeps \`status: "success"\` and the old \`data\`, and only flips \`isFetching\` to true. The UI can show the old list with a small "Refreshing" note. If a refetch fails, the old data stays and \`refreshError\` records why. The \`error\` status is only for a query that has no data to show.
+- **Invalidation** marks matching entries stale and refetches those that a mounted component is observing. Unobserved entries refetch the next time something mounts and finds them stale. It also drops any request that started before the invalidation. That response may predate the change, so storing it would mark old data as fresh.
+- **Retrying** is invalidation too. To offer Try again for a query in the \`error\` state, call \`client.invalidate(key)\`. The mounted component still observes the key, so it is fetched again. The status stays \`error\` until the new answer arrives, so use \`isFetching\` to show that a retry is running.
+- **Direct writes** go through \`setData\`, which replaces the data of a loaded entry and drops any older request for it. The optimistic updates later in this module use it. Call \`invalidate\` afterwards, so the server's value replaces yours.
 
 \`\`\`typescript
 // file: SlotCount.tsx
@@ -3537,7 +3829,8 @@ export function SlotCount({ client, day, fetchCount }: { client: QueryClient; da
   const q = useQuery(client, ["slots", day], fetchCount);
   if (q.status === "pending") return <p role="status">Loading slots...</p>;
   if (q.status === "error") return <p role="alert">Could not load slots. {q.error.message}</p>;
-  return <p>{q.data} free places{q.isFetching ? " (refreshing)" : ""}</p>;
+  const note = q.isFetching ? " (refreshing)" : q.refreshError ? " (could not refresh)" : "";
+  return <p>{q.data} free places{note}</p>;
 }
 \`\`\`
 
@@ -3555,9 +3848,10 @@ Copying responses into Redux or Context makes you rebuild caching, staleness and
 | \`useQuery(client, key, fetcher)\` | \`useQuery({ queryKey, queryFn })\` |
 | \`staleTime\` | the \`staleTime\` option |
 | \`invalidate(prefix)\` | \`queryClient.invalidateQueries({ queryKey })\` |
+| \`setData(key, update)\` | \`queryClient.cancelQueries({ queryKey })\`, then \`queryClient.setQueryData(queryKey, update)\` |
 | \`isFetching\` with old \`data\` | background refetch with \`isFetching\` |
 
-What the minimal version leaves out is exactly what makes a library worth adopting: retries with back-off, refetch on window focus, cancelling an in-flight request when its query is invalidated, garbage-collecting unused entries, and devtools. The capstone uses your version so you can see every moving part; in production you would weigh it against the library.`,
+What the minimal version leaves out is exactly what makes a library worth adopting: retries with back-off, refetch on window focus, aborting superseded requests on the network, garbage-collecting unused entries, and devtools. The capstone uses your version so you can see every moving part; in production you would weigh it against the library.`,
         },
         {
           id: "suspense-use-errors",
@@ -3579,20 +3873,124 @@ What the minimal version leaves out is exactly what makes a library worth adopti
             { term: "Empty state", definition: "What a screen shows when a request succeeded but returned nothing." },
           ],
           exercise: {
-            type: "match",
-            title: "Match the state to its design",
-            prompt: "Match each state of the slots panel to the design that serves visitors best.",
-            pairs: [
-              ["Request in flight", "A role=\"status\" message in the space the list will take"],
-              ["Request failed", "A role=\"alert\" message that names the problem and offers Try again"],
-              [
-                "Request succeeded with no slots",
-                "A message explaining there are no slots yet and what to do next",
-              ],
-              ["Background refresh of existing data", "The current list with a subtle refreshing note"],
-              ["Request succeeded with slots", "The list itself, with the heading kept in place"],
-            ],
-            explain: "Each state needs its own designed response. Loading and refreshing must not hide content unnecessarily, errors need a way forward, and empty results need an explanation.",
+            type: "reflect",
+            title: "Build a panel for any day",
+            prompt: `\`SlotsPanel\` shows only Saturday. Write \`DayPanel({ cache, day })\`, which shows the slots of whichever day it is given and reads them from a promise cache.
+
+- An \`h2\` says "Slots for" and the day, and stays on screen in every state.
+- While the request runs, a \`role="status"\` message says "Loading slots...".
+- If it fails, a \`role="alert"\` gives the error's message and a "Try again" button. The button sends one new request for that day.
+- An error on one day never shows under another day.
+- Each day is requested once, however often the user switches back to it.
+
+Work in a React and TypeScript project of your own, for example one made with Vite. The checks are tests. Use the test set-up from the "Custom hooks as the unit of reuse" exercise. Copy \`SlotList.tsx\`, \`ErrorBoundary.tsx\`, \`promiseCache.ts\` and \`CachedSlots.tsx\` from this lesson, then write \`DayPanel.tsx\` with this signature:
+
+\`\`\`typescript
+export function DayPanel({ cache, day }: { cache: PromiseCache<SlotSummary[]>; day: string })
+\`\`\`
+
+Save these checks next to it and run \`npx vitest run\`. You are done when all three tests pass and you have not changed them.
+
+\`\`\`typescript
+// file: DayPanel.test.tsx
+import { StrictMode } from "react";
+import { act, cleanup, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { DayPanel } from "./DayPanel";
+import { createPromiseCache } from "./promiseCache";
+import type { SlotSummary } from "./SlotList";
+
+// React logs every error a boundary catches; keep the test output readable.
+beforeEach(() => { vi.spyOn(console, "error").mockImplementation(() => {}); });
+afterEach(() => { cleanup(); vi.restoreAllMocks(); });
+
+function setup() {
+  const requests: { day: string; resolve: (slots: SlotSummary[]) => void; reject: (e: Error) => void }[] = [];
+  const cache = createPromiseCache<SlotSummary[]>(
+    (day) => new Promise((resolve, reject) => { requests.push({ day, resolve, reject }); }),
+  );
+  const view = (day: string) => <StrictMode><DayPanel cache={cache} day={day} /></StrictMode>;
+  return { requests, view };
+}
+const lamps = [{ id: "s1", title: "Lamps", free: 2 }];
+const bikes = [{ id: "s2", title: "Bikes", free: 1 }];
+
+it("loads each day once, and keeps it when you come back", async () => {
+  const { requests, view } = setup();
+  const { rerender } = await act(async () => render(view("Saturday")));
+  expect(screen.getByRole("status").textContent).toBe("Loading slots...");
+  expect(screen.getByRole("heading").textContent).toBe("Slots for Saturday");
+  await act(async () => requests[0]?.resolve(lamps));
+  expect(screen.getByRole("list").textContent).toBe("Lamps: 2 free");
+  expect(screen.queryByRole("status")).toBeNull();
+  await act(async () => rerender(view("Sunday")));
+  await act(async () => requests[1]?.resolve([]));
+  expect(screen.getByText(/No repair slots on this day yet/)).toBeTruthy();
+  await act(async () => rerender(view("Saturday")));
+  expect(screen.getByRole("list").textContent).toBe("Lamps: 2 free");
+  expect(requests.map((r) => r.day)).toEqual(["Saturday", "Sunday"]);
+});
+
+it("explains a failure, and Try again sends one new request", async () => {
+  const { requests, view } = setup();
+  await act(async () => { render(view("Saturday")); });
+  await act(async () => requests[0]?.reject(new Error("timeout")));
+  expect(screen.getByRole("alert").textContent).toContain("timeout");
+  expect(screen.getByRole("heading").textContent).toBe("Slots for Saturday");
+  await act(async () => screen.getByRole("button", { name: "Try again" }).click());
+  expect(requests).toHaveLength(2);
+  await act(async () => requests[1]?.resolve(lamps));
+  expect(screen.getByRole("list").textContent).toBe("Lamps: 2 free");
+  expect(screen.queryByRole("alert")).toBeNull();
+});
+
+it("does not show Saturday's error under Sunday", async () => {
+  const { requests, view } = setup();
+  const { rerender } = await act(async () => render(view("Saturday")));
+  await act(async () => requests[0]?.reject(new Error("timeout")));
+  await act(async () => rerender(view("Sunday")));
+  expect(screen.queryByRole("alert")).toBeNull();
+  await act(async () => requests[1]?.resolve(bikes));
+  expect(screen.getByRole("list").textContent).toBe("Bikes: 1 free");
+});
+\`\`\`
+
+Then paste your component below and compare it with the model.`,
+            guidance: `If all three tests pass, the panel behaves as described. Then check the design:
+
+- The heading is outside both boundaries, so neither fallback can replace it.
+- "Try again" does two jobs, in this order: \`cache.clear(day)\` forgets the failed promise, and \`reset()\` renders the children again. Without the first, the panel reads the same rejected promise and shows the same error.
+- The promise is read **inside** the boundaries, by \`CachedSlots\`. If you call \`cache.read(day)\` in \`DayPanel\` and pass the promise down, the second test fails. \`reset()\` re-renders the boundary but not the panel above it, so the old promise is passed again.
+- \`key={day}\` on the error boundary gives each day a fresh one. Without it, Saturday's error stays on screen when the user moves to Sunday (Module 1's identity rule).
+- The empty state needs no extra code here, because \`SlotList\` already handles it.`,
+            modelAnswer: `\`\`\`typescript
+import { Suspense } from "react";
+import { CachedSlots } from "./CachedSlots";
+import { ErrorBoundary } from "./ErrorBoundary";
+import type { PromiseCache } from "./promiseCache";
+import type { SlotSummary } from "./SlotList";
+
+export function DayPanel({ cache, day }: { cache: PromiseCache<SlotSummary[]>; day: string }) {
+  return (
+    <section aria-label={"Slots for " + day}>
+      <h2>Slots for {day}</h2>
+      <ErrorBoundary
+        key={day}
+        fallback={(error, reset) => (
+          <div role="alert">
+            <p>We could not load the slots: {error.message}</p>
+            <button onClick={() => { cache.clear(day); reset(); }}>Try again</button>
+          </div>
+        )}
+      >
+        <Suspense fallback={<p role="status">Loading slots...</p>}>
+          <CachedSlots cache={cache} day={day} />
+        </Suspense>
+      </ErrorBoundary>
+    </section>
+  );
+}
+\`\`\``,
           },
           check: [
             {
@@ -3611,7 +4009,7 @@ What the minimal version leaves out is exactly what makes a library worth adopti
                 "`use` is called synchronously; React handles the suspension.",
                 "A pending promise suspends the component; it never renders with `undefined`.",
               ],
-              explain: "The promise passed to `use` must be stable: from a cache, a loader, or state in a parent that has already rendered.",
+              explain: "The promise passed to `use` must be stable: from a cache that keeps it, a loader, or state in a parent that has already rendered.",
             },
             {
               type: "multi",
@@ -3635,7 +4033,7 @@ What the minimal version leaves out is exactly what makes a library worth adopti
           takeaways: [
             "use(promise) suspends until the promise settles; the promise must be stable.",
             "Error boundaries are still class components; give them a reset path.",
-            "Put the error boundary outside the Suspense boundary, and own the promise above both.",
+            "Put the error boundary outside the Suspense boundary, and keep the promise in state above both or in a cache.",
             "Design every state: loading, error, empty and success.",
           ],
           resources: [
@@ -3692,7 +4090,9 @@ export function SlotList({ slotsPromise }: { slotsPromise: Promise<SlotSummary[]
 \`use(promise)\` returns the resolved value. If the promise is still pending, the component **suspends**: React stops rendering it and shows the nearest \`<Suspense>\` fallback instead. When the promise settles, React tries again. If the promise rejects, \`use\` throws the error to the nearest error boundary. Notice that \`SlotList\` handles only the empty and success states; loading and error are someone else's job.
 
 :::warning Misconception: "use() lets you fetch inside a component"
-\`use\` reads a promise; it does not cache one. If you write \`use(fetch(url).then(r => r.json()))\` in a client component, every render creates a new promise, which suspends again, forever. The promise must come from somewhere stable: a cache (like last lesson's \`fetchQuery\`), a framework loader, or state in a parent that has already rendered.
+\`use\` reads a promise; it does not cache one. If you write \`use(fetch(url).then(r => r.json()))\` in a client component, every render creates a new promise, which suspends again, forever. The promise must come from somewhere stable: a cache that keeps returning the same promise for a key, a framework loader, or state in a parent that has already rendered.
+
+Last lesson's \`fetchQuery\` is not such a cache. It shares a promise only while the request is in flight. If a component calls \`use(client.fetchQuery(key, fetcher))\`, each retry after a request settles sends another request, and the loading message never goes away.
 :::
 
 ## Error boundaries are still classes
@@ -3759,9 +4159,49 @@ export function SlotsPanel({ load }: { load: () => Promise<SlotSummary[]> }) {
 }
 \`\`\`
 
-Read the structure from the outside in. \`SlotsPanel\` owns the promise in state; \`useState(load)\` calls \`load\` once, when the panel mounts. The panel itself never suspends, so its state is kept. Inside it, the error boundary wraps the Suspense boundary, so a failed request replaces the loading message with an error message *and* a recovery action. "Try again" creates a fresh promise and resets the boundary. The heading stays on screen in every state, so the page does not jump.
+Read the structure from the outside in. \`SlotsPanel\` owns the promise in state; \`useState(load)\` calls \`load\` when the panel mounts and keeps that promise for every later render. (In development, StrictMode calls it twice and keeps one of the promises.) The panel itself never suspends, so its state is kept. Inside it, the error boundary wraps the Suspense boundary, so a failed request replaces the loading message with an error message *and* a recovery action. "Try again" creates a fresh promise and resets the boundary. The heading stays on screen in every state, so the page does not jump.
 
 The specs walk through all four states: loading text first, then the list; an empty array shows the empty-state message; a rejected promise shows the alert, and "Try again" with a working loader shows the list.
+
+## Keeping promises in a cache
+
+State in a parent suits one panel with one request. When the user moves between days, or several components need the same data, keep the promises in a small cache outside the components that suspend.
+
+\`\`\`typescript
+// file: promiseCache.ts
+export function createPromiseCache<T>(load: (key: string) => Promise<T>) {
+  const promises = new Map<string, Promise<T>>();
+  return {
+    read(key: string): Promise<T> {
+      const promise = promises.get(key) ?? load(key);
+      promises.set(key, promise); // kept after it settles, so every render reads the same one
+      return promise;
+    },
+    clear(key: string) {
+      promises.delete(key); // the next read sends a new request
+    },
+  };
+}
+
+export type PromiseCache<T> = ReturnType<typeof createPromiseCache<T>>;
+\`\`\`
+
+\`\`\`typescript
+// file: CachedSlots.tsx
+import type { PromiseCache } from "./promiseCache";
+import { SlotList } from "./SlotList";
+import type { SlotSummary } from "./SlotList";
+
+export function CachedSlots({ cache, day }: { cache: PromiseCache<SlotSummary[]>; day: string }) {
+  return <SlotList slotsPromise={cache.read(day)} />;
+}
+\`\`\`
+
+Create the cache once, for example at module level. The first read of a day sends the request. Every later read returns the same promise, before and after it settles, so \`CachedSlots\` stops suspending as soon as the data arrives. Failed promises are kept too. If the cache dropped them, the next render would send the request again instead of showing the error. To try again, call \`cache.clear(day)\` and then the boundary's \`reset\`, which is what this lesson's exercise asks you to do.
+
+The specs count one request while the list appears, and a second only after "Try again".
+
+This cache has no staleness or invalidation, so it does not replace the query cache. Do not pass \`fetchQuery\` as its loader either: \`fetchQuery\` updates the query cache at once, and React warns when that updates another component during a render. Read data in the query cache with \`useQuery\` and its \`status\`, as in the last lesson.
 
 ## Designing the four states
 
@@ -3942,7 +4382,7 @@ export function validate(fields: IntakeFields): Partial<Record<keyof IntakeField
 
 \`\`\`typescript
 // file: IntakeForm.tsx
-import { useActionState } from "react";
+import { useActionState, useId } from "react";
 import { useFormStatus } from "react-dom";
 import { readFields, validate } from "./intake";
 import type { IntakeFields, IntakeState } from "./intake";
@@ -3968,19 +4408,24 @@ export function IntakeForm({ createTicket }: { createTicket: (fields: IntakeFiel
   );
   const values = state.status === "invalid" || state.status === "failed" ? state.values : undefined;
   const errors = state.status === "invalid" ? state.errors : {};
+  const baseId = useId();
+  // Marks a failing field and points it at its message.
+  const errorProps = (field: keyof IntakeFields) =>
+    errors[field] ? { "aria-invalid": true, "aria-describedby": baseId + field } : {};
 
   return (
     <form action={formAction} aria-busy={isPending} noValidate>
-      <label>Visitor <input name="visitor" defaultValue={values?.visitor} aria-invalid={!!errors.visitor} /></label>
-      {errors.visitor ? <p>{errors.visitor}</p> : null}
-      <label>Item <input name="item" defaultValue={values?.item} aria-invalid={!!errors.item} /></label>
-      {errors.item ? <p>{errors.item}</p> : null}
-      <label>Fault <textarea name="fault" defaultValue={values?.fault} aria-invalid={!!errors.fault} /></label>
-      {errors.fault ? <p>{errors.fault}</p> : null}
+      <label>Visitor <input name="visitor" defaultValue={values?.visitor} {...errorProps("visitor")} /></label>
+      {errors.visitor ? <p id={baseId + "visitor"}>{errors.visitor}</p> : null}
+      <label>Item <input name="item" defaultValue={values?.item} {...errorProps("item")} /></label>
+      {errors.item ? <p id={baseId + "item"}>{errors.item}</p> : null}
+      <label>Fault <textarea name="fault" defaultValue={values?.fault} {...errorProps("fault")} /></label>
+      {errors.fault ? <p id={baseId + "fault"}>{errors.fault}</p> : null}
       <SubmitButton />
       <p role="status">
-        {state.status === "saved" ? "Ticket " + state.ticket + " created." : ""}
-        {state.status === "failed" ? "Could not save: " + state.message : ""}
+        {state.status === "invalid" && !isPending ? "Not saved. Fields to correct: " + Object.keys(errors).length : ""}
+        {state.status === "saved" && !isPending ? "Ticket " + state.ticket + " created." : ""}
+        {state.status === "failed" && !isPending ? "Could not save: " + state.message : ""}
       </p>
     </form>
   );
@@ -3995,6 +4440,8 @@ Follow one submission.
 4. When the Action finishes without throwing, React **resets the uncontrolled form**. It applies the new \`defaultValue\` props first, so after a rejected attempt the fields are restored from the returned \`values\` and nothing the volunteer typed is lost, while after a successful save \`values\` is \`undefined\` and the fields clear for the next visitor.
 
 The specs submit an empty form and see the three messages, then fill it in with a request held open, see "Saving..." on a disabled button, release the request and see "Ticket T-101 created." with the fields cleared.
+
+A red message on screen is not enough for someone who cannot see it. \`aria-describedby\` links each message to its field, so a screen reader can read the reason along with the field. The \`role="status"\` paragraph is there to announce the outcome of each submission, including a rejected one. It is emptied while a submission is pending. Without that, a second identical rejection would leave the text unchanged, and a screen reader would have nothing new to announce.
 
 :::warning Misconception: "useActionState replaces error handling"
 If the Action function itself throws, React cancels any queued actions and rethrows the error to the nearest error boundary. For expected failures, such as a validation error or a server rejecting a request, catch them inside the Action and return them as state, as this form does. Reserve error boundaries for the unexpected.
@@ -4202,7 +4649,7 @@ Hand-written rollback (\`setBooked(b + 1)\`, then \`setBooked(b)\` in \`catch\`)
 Suppose two volunteers' clicks, or two quick clicks from one volunteer, are in flight at once. Three rules keep the board consistent.
 
 1. **The server is the source of truth.** Prefer responses that return the authoritative new value (the updated count) over responses that say only "OK". Apply that value; do not re-derive it from your guess.
-2. **Replay pending guesses on top of confirmed state.** Conceptually, what the user sees is \`confirmed state + every pending optimistic change\`. When one request settles, update the confirmed state and drop *that* change; the others stay layered on top. \`useOptimistic\` does exactly this for updates within the same transition. In a cache, you implement it with a list of pending mutations, each with an id, which is what this lesson's exercise asks you to write.
+2. **Replay pending guesses on top of confirmed state.** Conceptually, what the user sees is \`confirmed state + every pending optimistic change\`. When one request settles, update the confirmed state and drop *that* change; the others stay layered on top. \`useOptimistic\` gives you the layering, but not the per-request removal. While Actions overlap, React can keep every guess on screen until all of them have settled. Click Reserve twice at 2 booked: if the first request fails, the alert appears but the count can stay at 4 until the second one settles. If each change must disappear as soon as its own request settles, keep a list of pending mutations, each with an id, which is what this lesson's exercise asks you to write.
 3. **Ignore stale responses.** If responses can arrive out of order, tag each write with a version or timestamp, and discard a response older than the latest one you have applied, just like the \`ignore\` flag for fetches in Module 3.
 
 ## Optimism with a query cache
@@ -4213,6 +4660,30 @@ With the query cache from two lessons ago, the same flow becomes:
 2. Send the mutation.
 3. On error, restore the snapshot (only if nothing newer was written meanwhile) and show the error.
 4. Either way, invalidate the affected keys so the cache refetches the server's truth.
+
+\`\`\`typescript
+// file: reserveSlot.ts
+// The cache from "Server state and a minimal query cache".
+import type { QueryClient, QueryKey } from "../server-state-cache/queryCache";
+
+export async function reserveSlot(client: QueryClient, day: string, reserve: (day: string) => Promise<unknown>) {
+  const key: QueryKey = ["slots", day];
+  const before = client.get<number>(key);
+  client.setData<number>(key, (free) => free - 1);
+  const written = client.get<number>(key);
+  try {
+    await reserve(day);
+  } catch (error) {
+    const untouched = client.get<number>(key) === written;
+    if (before.status === "success" && untouched) client.setData<number>(key, () => before.data);
+    throw error; // the caller shows the message
+  } finally {
+    client.invalidate(["slots"]);
+  }
+}
+\`\`\`
+
+The cached value here is the number of free places, as in \`SlotCount\`, so the guess subtracts one. The cache replaces an entry object on every write, so comparing objects tells you whether anything newer was written. If two reservations for one day overlap, the second snapshot already contains the first guess. The refetch corrects the count in the end, but use the pending list from the exercise if it must be right at every moment.
 
 TanStack Query documents the same steps for its mutations: an \`onMutate\` that snapshots and writes optimistic data, \`onError\` that rolls back, and \`onSettled\` that invalidates.
 
@@ -4284,12 +4755,12 @@ Optimism suits actions that almost always succeed and are cheap to undo visually
             ],
             answer: 1,
             feedback: [
-              "A promise created during render is new each time, so the component never stops suspending.",
+              "Without a cache, a promise created during render is new each time, so the component never stops suspending.",
               "Correct. A committed parent keeps the same promise across renders until it deliberately replaces it.",
               "The fallback renders while waiting; it should not create the data.",
               "Boundaries decide what to show; creating data there would recreate it on every render.",
             ],
-            explain: "`use` needs a stable promise. Keep it in a cache or in state above the Suspense boundary.",
+            explain: "`use` needs a stable promise. Keep it in state above the Suspense boundary, or in a cache that returns the same promise until you clear it.",
           },
           {
             type: "fill",
@@ -4339,18 +4810,110 @@ Optimism suits actions that almost always succeed and are cheap to undo visually
             },
           ],
           exercise: {
-            type: "order",
-            title: "A measuring routine",
-            prompt: "Coordinators report that typing in the board's search box lags. Put the investigation steps in order.",
-            items: [
-              "Reproduce the lag with a realistic amount of data",
-              "Throttle the CPU to approximate a mid-range phone",
-              "Record the interaction with the Profiler or a Performance trace",
-              "Identify which commit is slow and why its components rendered",
-              "Change one thing, such as deferring the results list",
-              "Record again and keep the change only if the numbers improved",
-            ],
-            explain: "Measure on realistic conditions, find the cause before changing anything, change one variable at a time and verify with a second measurement.",
+            type: "reflect",
+            title: "Measure, change one thing, measure again",
+            prompt: `Coordinators say that typing a note on this board lags. Find out how often the 200 cards render, then fix the cause.
+
+1. **Measure.** Wrap \`CardList\` in a \`<Profiler>\` with the id \`cards\` that passes its samples to \`onSample\`. Run the checks. Step 1 passes and step 2 fails. Write down how many \`cards:update\` samples typing "hello" causes.
+2. **Change one thing.** Move the note's state so that typing no longer renders the cards. Do not use \`memo\`, \`useMemo\` or \`useCallback\`, and leave the Profiler around \`CardList\`.
+3. **Measure again.** Run the checks and write down the new number.
+
+Work in a React and TypeScript project of your own, for example one made with Vite. The checks are tests. Use the test set-up from the "Custom hooks as the unit of reuse" exercise. Start from this code in \`NoteBoard.tsx\`:
+
+\`\`\`typescript
+import { useState } from "react";
+
+export interface Card { id: string; title: string }
+export interface BoardProps { cards: Card[]; onSample: (id: string, phase: string) => void }
+
+function CardList({ cards }: { cards: Card[] }) {
+  return <ul aria-label="Repair slots">{cards.map((c) => <li key={c.id}>{c.title}</li>)}</ul>;
+}
+
+export function NoteBoard({ cards }: BoardProps) {
+  const [note, setNote] = useState("");
+  return (
+    <div>
+      <label>Coordinator note <input value={note} onChange={(e) => setNote(e.target.value)} /></label>
+      <p>{note.length} of 200 characters used</p>
+      <CardList cards={cards} />
+    </div>
+  );
+}
+\`\`\`
+
+Save these checks next to it and run \`npx vitest run\`. You are done when both tests pass and you have not changed them.
+
+\`\`\`typescript
+// file: NoteBoard.test.tsx
+import { afterEach, expect, it } from "vitest";
+import { cleanup, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { NoteBoard } from "./NoteBoard";
+
+afterEach(cleanup);
+
+const cards = Array.from({ length: 200 }, (_, i) => ({ id: "s" + i, title: "Slot " + i }));
+
+it("step 1: the Profiler reports the cards when they mount and when they change", () => {
+  const samples: string[] = [];
+  const onSample = (id: string, phase: string) => { samples.push(id + ":" + phase); };
+  const { rerender } = render(<NoteBoard cards={cards} onSample={onSample} />);
+  expect(samples).toEqual(["cards:mount"]);
+  rerender(<NoteBoard cards={cards.slice(1)} onSample={onSample} />);
+  expect(samples).toEqual(["cards:mount", "cards:update"]);
+  expect(screen.getAllByRole("listitem")).toHaveLength(199);
+});
+
+it("step 2: typing a note does not render the cards", async () => {
+  const samples: string[] = [];
+  render(<NoteBoard cards={cards} onSample={(id, phase) => { samples.push(id + ":" + phase); }} />);
+  await userEvent.setup().type(screen.getByRole("textbox", { name: "Coordinator note" }), "hello");
+  expect(screen.getByText("5 of 200 characters used")).toBeTruthy();
+  expect(samples).toEqual(["cards:mount"]);
+});
+\`\`\`
+
+Then paste your component below, with a two-line note: the number before and after, and what caused the difference.`,
+            guidance: `If both tests pass, the board behaves as described. Then check the rest:
+
+- **Before:** five \`cards:update\` samples, one for each letter. The note's state lived in \`NoteBoard\`, so every keystroke rendered \`NoteBoard\` and everything it returns, cards included.
+- **After:** none. The state lives in a small component that holds the input and the character count, so only that component renders when you type.
+- The cards still render when they should: step 1 passes a shorter list and expects an update.
+- Your note names the cause (state placed too high) and not just the change.
+
+A sample means that React reached the Profiler in that commit, not that every card rendered. With \`memo\` on \`CardList\` you would still get five samples, although the cards were skipped. So in a real investigation, compare the durations too, with a throttled CPU, and keep both recordings.`,
+            modelAnswer: `\`\`\`typescript
+import { Profiler, useState } from "react";
+
+export interface Card { id: string; title: string }
+export interface BoardProps { cards: Card[]; onSample: (id: string, phase: string) => void }
+
+function CardList({ cards }: { cards: Card[] }) {
+  return <ul aria-label="Repair slots">{cards.map((c) => <li key={c.id}>{c.title}</li>)}</ul>;
+}
+
+function NoteField() {
+  const [note, setNote] = useState("");
+  return (
+    <>
+      <label>Coordinator note <input value={note} onChange={(e) => setNote(e.target.value)} /></label>
+      <p>{note.length} of 200 characters used</p>
+    </>
+  );
+}
+
+export function NoteBoard({ cards, onSample }: BoardProps) {
+  return (
+    <div>
+      <NoteField />
+      <Profiler id="cards" onRender={onSample}><CardList cards={cards} /></Profiler>
+    </div>
+  );
+}
+\`\`\`
+
+Note: typing five letters rendered the cards five times before the change and not at all after it. The cause was the note's state, which lived in the component that also renders the cards.`,
           },
           check: [
             {
@@ -4578,7 +5141,7 @@ The returned selector must call \`combine\` again **only** when at least one inp
           takeaways: [
             "memo skips renders only when every prop is unchanged by Object.is.",
             "React Compiler 1.0 (October 2025) inserts memoisation at build time; verify it with the DevTools Memo badge.",
-            "Keep manual memoisation where identity matters for correctness, such as effect dependencies and store selectors.",
+            "Keep manual memoisation where a stable identity matters, such as effect dependencies and store selectors.",
             "Structural fixes (moving state, children, split contexts) come before memoisation.",
           ],
           resources: [
@@ -4664,7 +5227,7 @@ The compiler removes the busywork of \`memo\`, \`useMemo\` and \`useCallback\`. 
 Even with the compiler available, you will write or keep memoisation by hand when:
 
 1. **The project does not use the compiler**, for build or library reasons. Then the classic rules apply: memoise a component only when profiling shows its renders are slow and its props can be kept stable.
-2. **A value must keep its identity for correctness**, not speed, such as an object passed to an effect's dependency array or to a third-party hook that compares by reference.
+2. **A value should keep a stable identity**, such as an object in an effect's dependency array or one passed to a third-party hook that compares by reference. React treats \`useMemo\` as an optimisation and may discard the cached value, so your code must still work if the effect re-runs. Better still, build the object inside the effect and depend on the simple values it is made from.
 3. **A selector feeds \`useSyncExternalStore\`** and builds a derived object. As in Module 3, the snapshot must be cached, and a memoised selector (one that returns its previous result when its inputs are unchanged) is how you do it. This lesson's exercise builds one.
 
 ## The cheaper fixes come first
@@ -4707,7 +5270,7 @@ Before reaching for memoisation, try the structural fixes from earlier modules. 
                 category: "useTransition",
               },
               { text: "Filtering 2,000 past repairs by a query passed in as a prop", category: "useDeferredValue" },
-              { text: "Re-drawing a heavy chart from the value of a slider", category: "useDeferredValue" },
+              { text: "Re-drawing a heavy chart from a slider value it receives as a prop", category: "useDeferredValue" },
               { text: "Keeping a half-written fixer note when switching tabs", category: "Activity" },
               { text: "Pre-rendering the next step of the intake wizard while keeping it hidden", category: "Activity" },
             ],
@@ -5088,13 +5651,45 @@ it("filters the queue by status and explains an empty result", async () => {
 
 Notice what the test does not know. It does not know that the component uses \`useState\`, that the filter is derived during render, or what the state variable is called. You could move the filter into the URL or a reducer and the test would still pass, which is the point: it protects behaviour and lets you refactor. Querying by role also checks accessibility for free; if the select lost its label, \`getByRole("combobox", { name: "Show" })\` would fail.
 
+## Testing async work
+
+When a request is involved, pass in a fake whose promise the test settles itself. You can then check the pending screen before anything finishes, with no timers. This test covers the failure path of \`ReserveButton\` from Module 4.
+
+\`\`\`typescript
+// file: ReserveButton.test.tsx
+import { afterEach, expect, it } from "vitest";
+import { cleanup, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { ReserveButton } from "../optimistic-rollback/ReserveButton";
+
+afterEach(cleanup);
+
+it("rolls back a failed reservation", async () => {
+  let fail!: (error: Error) => void;
+  const api = { reserve: () => new Promise<number>((_resolve, reject) => { fail = reject; }) };
+  const user = userEvent.setup();
+  render(<ReserveButton slotId="s1" capacity={4} initialBooked={2} api={api} />);
+
+  await user.click(screen.getByRole("button", { name: "Reserve a place" }));
+  expect(screen.getByText("3 of 4 places booked")).toBeTruthy(); // still pending
+
+  fail(new Error("full"));
+  expect(await screen.findByRole("alert")).toBeTruthy();
+  expect(await screen.findByText("2 of 4 places booked")).toBeTruthy();
+});
+\`\`\`
+
+\`getBy\` queries look once, now. \`findBy\` queries return a promise and keep looking for a short time, so use them for anything that appears after a request settles. For a loading-to-success test, keep the \`resolve\` function instead of \`reject\`.
+
+To run these tests, install \`vitest\`, \`jsdom\`, \`@testing-library/react\`, \`@testing-library/dom\` and \`@testing-library/user-event\`, and set \`test: { environment: "jsdom" }\` in your Vitest configuration.
+
 ## Where each kind of test fits
 
 - **Pure logic** (reducers, machines, selectors, cache key functions, validation) gets plain unit tests with no rendering. They are fast and precise, like this course's runnable exercises.
-- **Components and hooks in context** get Testing Library tests like the one above. Inject dependencies such as API functions as props or through a provider, and control async work with promises you resolve yourself, so tests are deterministic.
+- **Components and hooks in context** get Testing Library tests like the two above. Inject dependencies such as API functions as props or through a provider, and control async work with promises you resolve yourself, so tests are deterministic.
 - **A few end-to-end tests** in a real browser cover the critical journeys, such as booking a slot.
 
-The course's own specs follow this pattern: every behavioural claim in these lessons, from key resets to optimistic rollback, is checked by a test that renders the lesson's component and interacts with it.`,
+The course's own specs follow this pattern: the main behavioural claims in these lessons, from key resets to optimistic rollback, are checked by tests that run the lesson's own code, mostly by rendering a component and interacting with it.`,
         },
       ],
       assessment: {
@@ -5131,7 +5726,7 @@ The course's own specs follow this pattern: every behavioural claim in these les
             ],
             answers: [0, 2, 3],
             feedback: [
-              "Good reason: identity matters for correctness here, and the guidance names it as an escape hatch.",
+              "Good reason: a stable identity stops the effect re-running needlessly, and the guidance names it as an escape hatch.",
               "Not a good reason: the compiler handles routine memoisation.",
               "Good reason: snapshots must be cached for `useSyncExternalStore`.",
               "Good reason: manual memoisation remains the escape hatch for precise control.",
@@ -5218,7 +5813,7 @@ The point of the project is the state architecture. You will decide where each k
       {
         id: "server-state",
         title: "Query cache and data views",
-        description: "Build or adapt the query cache, then the slot list, fixer list and item queue with loading, error and empty states.",
+        description: "Build or adapt the query cache, then the slot list, fixer list and item queue with loading, error and empty states. Read the cache with useQuery and its status; do not pass fetchQuery's promise to use(). Try again can invalidate the failed key.",
         checks: [
           "Two components reading the same key trigger one request (visible in the mock API's call log)",
           "After a booking, the affected counts refresh without a full reload while old data stays visible",
@@ -5278,6 +5873,11 @@ The point of the project is the state architecture. You will decide where each k
         steps: "Submit the intake form with a visitor name but no item and a three-letter fault.",
         expected: "Messages appear for the item and the fault, the visitor name is still filled in and no request reaches the mock API.",
       },
+      {
+        name: "Late response",
+        steps: "Give the mock API a long delay and start a refresh of Saturday's slots. Reserve a place before the refresh finishes, then let the older response arrive last.",
+        expected: "The older response never replaces the newer count, and once every request has settled the board matches the mock API.",
+      },
     ],
     rubric: [
       {
@@ -5334,22 +5934,22 @@ The point of the project is the state architecture. You will decide where each k
     questions: [
       {
         type: "scenario",
-        prompt: "Why does the comment box keep the old text, and what is the fix?",
-        scenario: "A fixer opens item A and starts a comment. They click item B in the queue. The page renders `<CommentBox itemId={selectedId} />` in the same place, and the half-written comment for A is still in the box under item B.",
+        prompt: "Why does the half-written comment disappear, and what is the fix?",
+        scenario: "A fixer is typing a comment about item A. The queue refreshes every 30 seconds, and each refresh gives item A a new `updatedAt` value. The page renders `<CommentBox key={item.updatedAt} itemId={item.id} />`. After a refresh the box is empty, although the fixer never left item A.",
         options: [
-          "Same type and position; add `key={selectedId}`",
-          "Props are stale; pass the item object instead of its id",
-          "The textarea is uncontrolled; make it controlled",
-          "React skipped the render; call `forceUpdate`",
+          "The key changes with each refresh; use `key={item.id}`",
+          "The refresh creates a new item object; wrap the box in `memo`",
+          "Re-rendering the parent clears child state; refresh less often",
+          "The box's effects run again; save the text in their cleanup",
         ],
         answer: 0,
         feedback: [
-          "Correct. React preserves the instance; a key tied to the item gives each item a fresh box.",
-          "The new id does arrive. State, not props, is what survives.",
-          "A controlled textarea would still read from the same preserved state.",
-          "The component did re-render with the new id; nothing was skipped.",
+          "Correct. A new key is a new identity, so React unmounts the box and its text. The id stays the same for as long as the item does.",
+          "`memo` can skip a render, but it cannot keep a component whose key has changed.",
+          "A parent's re-render keeps its children's state. Here the key is what makes React replace the box.",
+          "The effects run again because the box was replaced. Saving the text would work around that, not prevent it.",
         ],
-        explain: "State is tied to identity in the tree. A key is the idiomatic way to reset it when the subject changes.",
+        explain: "A key states identity. Choose a value that changes when the subject changes, and at no other time.",
       },
       {
         type: "single",
@@ -5382,7 +5982,7 @@ The point of the project is the state architecture. You will decide where each k
         answers: [0, 1, 3],
         feedback: [
           "True. TypeScript narrows the state type inside each status branch.",
-          "True. Returning the same object signals \"no change\" and lets React skip the render.",
+          "True. Returning the same object signals \"no change\" and lets React skip the update.",
           "False. Reducers must be pure; side effects belong in handlers or effects.",
           "True. With an exhaustive switch and a declared return type, a missing case is a compile error.",
           "False. Types describe which states exist, not which transitions lead to them. Reachability needs tests or a state chart.",
@@ -5462,18 +6062,16 @@ function slotReducer(slot, action) {
       },
       {
         type: "debug",
-        prompt: "This selector hook triggers a \"getSnapshot should be cached\" warning and an infinite loop. Click the faulty line.",
+        prompt: "This component sits inside a Suspense boundary and uses the query cache from Module 4. Its loading message never goes away, and the network panel keeps filling with requests. Click the faulty line.",
         language: "javascript",
-        code: `function useSlotNames() {
-  return useSyncExternalStore(
-    store.subscribe,
-    () => store.getState().slots.map((s) => s.name),
-    () => [],
-  );
+        code: `function SlotTotal({ client, day, fetchCount }) {
+  const count = use(client.fetchQuery(["slots", day], fetchCount));
+  if (count === 0) return <p>Fully booked</p>;
+  return <p>{count} free places</p>;
 }`,
-        answerLine: 4,
-        fix: "    () => store.getState().slots,",
-        explain: "`map` returns a new array on every call, so the snapshot never stabilises. Return stored data (and map during render) or use a memoised selector.",
+        answerLine: 2,
+        fix: "  const count = use(countPromise); // a prop: the parent keeps this promise in state",
+        explain: "`fetchQuery` shares a promise only while its request is in flight. When the request settles, React renders the component again, and the call starts a new request with a new promise. Read a promise that something outside the component keeps, or read the query cache with `useQuery`.",
       },
       {
         type: "single",
@@ -5534,10 +6132,10 @@ function slotReducer(slot, action) {
       {
         type: "short",
         prompt: "Your team has just enabled React Compiler 1.0 on an existing app. A colleague opens a pull request that deletes every `useMemo`, `useCallback` and `memo` in the codebase. What do you say in the review, and why?",
-        modelAnswer: "I would ask to split this up. The React team's guidance is to leave existing manual memoisation in place, or remove it only with careful testing, because removing it can change what the compiler produces. Some of those calls also matter for correctness rather than speed, such as values used as effect dependencies or selectors that must return cached snapshots. I would check in DevTools that the components are actually compiled (the Memo badge), keep the identity-sensitive cases, remove the rest gradually with tests and before-and-after profiling, and pin the compiler version if coverage is weak.",
+        modelAnswer: "I would ask to split this up. The React team's guidance is to leave existing manual memoisation in place, or remove it only with careful testing, because removing it can change what the compiler produces. Some of those calls do more than save render time: they stop effects re-running needlessly, and a memoised selector must return a cached snapshot or `useSyncExternalStore` loops. I would check in DevTools that the components are actually compiled (the Memo badge), keep the identity-sensitive cases, remove the rest gradually with tests and before-and-after profiling, and pin the compiler version if coverage is weak.",
         keyPoints: [
           "Official guidance: keep existing memoisation or remove it carefully with testing",
-          "Some memoisation is needed for correctness (effect dependencies, cached snapshots)",
+          "Some memoisation keeps identity stable (effect dependencies) or is required (cached snapshots)",
           "Verify compilation, for example with the DevTools Memo badge",
           "Remove gradually with tests and profiling; consider pinning the compiler version",
         ],

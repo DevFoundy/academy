@@ -1,0 +1,262 @@
+{
+ "course": "cybersecurity-fundamentals",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 25,
+  "educationalClarity": 19,
+  "practicalExercises": 14,
+  "assessmentQuality": 15,
+  "curriculumStructure": 10,
+  "capstoneQuality": 10,
+  "accessibilityPresentation": 5
+ },
+ "total": 98,
+ "rationale": {
+  "technicalAccuracy": "The VPN answer is now accurate and the lesson states the log formatter's limit. All code solutions pass their tests. No remaining error found.",
+  "educationalClarity": "Number matching is explained and the course now shows a risk register and a rated asset. One mark lost because the rule for combining likelihood and impact into a rating is not given.",
+  "practicalExercises": "The password and TLS tests now catch the wrong solutions that used to pass. One mark lost because ranking risks is practised only as an ungraded row in the text.",
+  "assessmentQuality": "The implausible option in final:2 is now plausible and still wrong, number matching is taught before it is tested, and the VPN model answer is right.",
+  "curriculumStructure": "Logical order with honest prerequisites. Risk rating is now introduced in the first lesson, before the capstone needs it.",
+  "capstoneQuality": "The two artefacts that were never modelled, the risk register and rated assets, now have examples in the course. Brief, checks and rubric are unchanged and sound.",
+  "accessibilityPresentation": "Readable structure, text diagram with a legend, consistent spelling and formatting; nothing found that matters."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 83,
+   "findings": {
+    "critical": 0,
+    "major": 6,
+    "minor": 11
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 91
+  },
+  {
+   "round": "check of the corrections",
+   "total": 98
+  }
+ ],
+ "contentHash": "ebe8899e86e636f1",
+ "reviewedContentHash": "3fa90d928a058029",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "identity-and-people:assessment:2",
+   "problem": "Ambiguous: nothing on line 3 is wrong as written, and the check can equally go on line 2 (scope the lookup to the user), before line 4, or in line 4. My blind answer was line 4 and it was marked wrong; the app then labels line 3 'The bug is here'.",
+   "status": "fixed",
+   "change": "The prompt now asks for \"the line whose access rule is wrong\", and line 3 holds the faulty rule `const allowed = Boolean(profile && req.user);`. The key is line 3 and the fix compares profile.userId with req.user.id."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "storing-passwords:exercise",
+   "problem": "The fourth rule rejects any password that contains the username. SP 800-63B-4 sec. 3.1.1.2 says of the blocklist: 'The entire password SHALL be subject to comparison, not substrings or words that might be contained therein', and forbids other composition rules. The exercise presents a rule the standard does not support as the standard.",
+   "status": "fixed",
+   "change": "The substring rule is gone: the code is now \"is_username\", only when the whole password equals the username, and a longer password that contains it is accepted. Solution, tests, hint and the lesson's blocklist bullet all say the whole password is compared; the solution passes 10/10 tests when run."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "encoding-hashing-encryption:exercise",
+   "problem": "A graded predict exercise that cannot be answered by reasoning: the learner would have to decode 40 Base64 characters by hand. The only input is a box for the prediction, and neither the prompt nor the lesson says to use a decoder. A learner who understands the point still scores as wrong.",
+   "status": "fixed",
+   "change": "The prompt now says not to decode by hand, to use any Base64 decoder such as Python or atob(), and to notice that no key is needed."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "web-and-app-risks:assessment:5",
+   "problem": "Contradicts the course's own correct pattern. In authentication-vs-authorisation the fixed handler calls db.orders.findById first and only then compares order.customerId with req.user.id. An ownership check normally needs the record, so 'before touching the database' is false and undermines the taught code.",
+   "status": "fixed",
+   "change": "The order question is now about a request to change a record, and the explanation says the ownership check may itself need to read the record. The words 'before touching the database' are gone from the course."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "course",
+   "problem": "Six of the 18 lesson exercises (password policy, firewall rules, staff search, invoice access, TLS check, log formatter) require writing working functions in JavaScript or Python, including spread syntax, set operations, date arithmetic and hasOwnProperty. The stated audience includes small-business staff and the prerequisite says even reading code is optional. None of this syntax is taught.",
+   "status": "fixed",
+   "change": "The prerequisite now asks for basic JavaScript and Python for the six coding exercises, and says the lessons and capstone can be followed without it. The description tells non-coders to read and explain each worked solution."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "threat-modelling-stride",
+   "problem": "The lesson never shows a data flow diagram, and its worked example describes the flows only in prose. The exercise is STRIDE matching. Yet a course objective is to threat-model 'by drawing data flows and trust boundaries', and the capstone requires a sketch with two boundaries and threats tied to elements. The skill is first practised in the capstone.",
+   "status": "fixed",
+   "change": "The worked example now has a text data flow diagram with both trust boundaries. A 'Try it yourself' section asks for a contact-form sketch with one STRIDE threat per boundary, followed by a model answer."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "threat-modelling-stride",
+   "problem": "Miscategorised by the lesson's own table: using someone's old link means acting as that user (spoofing), not gaining abilities beyond an account's permissions. Long-lived links are a weakness that enables account takeover.",
+   "status": "fixed",
+   "change": "Elevation of privilege is now a `role` field accepted from the request, and never-expiring links moved to Spoofing. The mitigations add 'accept only the token and the new password from the request'."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "storing-passwords:exercise",
+   "problem": "The test uses 'river map', which is 9 characters. I ran a mutant with `length <= minimum`, which wrongly rejects exactly 8 and exactly 15 characters, and it passed all 8 tests. 'Count characters, not bytes' is also untested: `password.length` passes everything.",
+   "status": "fixed",
+   "change": "Tests now cover exactly 15 characters, exactly 8 with MFA (and 7 rejected), and eight emoji counted as characters. Run against the current tests, the `<=` mutant fails three and the `password.length` mutant fails the emoji test."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "access-control-and-misconfiguration:exercise",
+   "problem": "The model solution fails open when IDs are absent, against the exercise's own 'deny by default'. Run: canViewInvoice({role:'customer'},{}) and canViewInvoice({role:'accountant'},{}) both return true, because undefined === undefined. The lesson's canEditProject has the same flaw.",
+   "status": "fixed",
+   "change": "Solution and canEditProject now require the user's ID to exist (`!= null`) before comparing. The prompt says a missing ID never matches and a new test checks both roles; the solution passes 8/8 tests when run."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "certificates-tls-and-safe-crypto",
+   "problem": "RFC 8446 was obsoleted by RFC 9846 in July 2026 (rfc-editor.org metadata). The lesson resource also links the old RFC.",
+   "status": "fixed",
+   "change": "The text now says 'TLS 1.3 (RFC 9846, which replaced RFC 8446 in 2026)' and the resource links to RFC 9846. The rfc-editor.org record confirms that RFC 9846 obsoletes RFC 8446."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "certificates-tls-and-safe-crypto",
+   "problem": "Google announced in 2023 that Chrome would replace the address-bar padlock with a neutral 'tune' icon from version 117 (reported by BleepingComputer and Dark Reading), so many learners will look for a padlock that isn't there.",
+   "status": "fixed",
+   "change": "A sentence now says some browsers, including Chrome, have replaced the padlock with a neutral settings icon, partly because people misread it as a sign of trust."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "encoding-hashing-encryption",
+   "problem": "Too general: only authenticated modes such as AES-GCM detect tampering. AES in CBC or CTR mode is still in use and does not.",
+   "status": "fixed",
+   "change": "The text now says encryption alone doesn't always detect tampering, so choose authenticated encryption such as AES-GCM."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "encoding-hashing-encryption:check:1",
+   "problem": "The distractor contradicts itself (plain text because hashing is enough), so it can be eliminated without knowledge.",
+   "status": "fixed",
+   "change": "The option is now 'Store them as plain text, because payroll needs to read them', which no longer contradicts itself."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "incident-response-and-disclosure:check:1",
+   "problem": "The key 'Retaliate' is a joke option that needs no knowledge of CSF 2.0.",
+   "status": "fixed",
+   "change": "The key is now 'Contain', with feedback that containment is an activity within Respond. The explanation says the same, and 'Retaliate' is gone."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "secrets-and-updates",
+   "problem": "The block declares const paymentKey twice, so it does not parse if copied (the example runner reports 'Identifier has already been declared').",
+   "status": "fixed",
+   "change": "DON'T and DO are now separate code blocks. Every JavaScript block in the course body text now parses on its own."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "network-basics-for-defenders",
+   "problem": "Conflicts with the capstone, where the same fictional Spokes Co-op has six staff and three shared laptops. Learners who reuse the example will build a wrong asset inventory.",
+   "status": "fixed",
+   "change": "The network example now has 'three shared laptops', matching the capstone; no other mention of six laptops remains."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The same word is spelled two ways in one sentence, and two people have almost the same title.",
+   "status": "fixed",
+   "change": "The brief now says 'a volunteer coordinator and an office administrator who also looks after \"IT\"'."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "logging-monitoring-backups:exercise",
+   "problem": "The 'safe' formatter still lets a value forge fields inside its own line. Run of the model solution with user='mallory outcome=success role=admin' gives 'event=login_failed ip=203.0.113.5 user=mallory outcome=success role=admin'. The OWASP Logging Cheat Sheet, which the lesson links, says to sanitise CR, LF and delimiter characters. The prompt and lesson never mention this limit.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "logging-monitoring-backups",
+   "problem": "Same gap in the worked example: the encoded line still contains a plausible 'user=admin' field, so a key=value parser could still be misled.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "people-devices-networks:assessment:6",
+   "problem": "Overstated: a company VPN normally authenticates the user or device before connecting. The real point is that one login at the edge doesn't justify access to every system. The key point 'does not prove identity' repeats the claim.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "identity-and-people:assessment:4",
+   "problem": "Number matching is keyed as correct but never explained. The lesson only names it in the Brightwater Trust example, and the feedback gives its effect, not what it is.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "cia-and-risk",
+   "problem": "The course never shows a risk register or an asset with a CIA rating, and no lesson exercise practises ranking risks (this lesson's exercise sorts incidents by CIA goal). The capstone then asks for at least 8 register rows and 10 rated assets, and ranking risks is the first course objective.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "storing-passwords:exercise",
+   "problem": "Every test uses a lower-case username. I ran a mutant that compares lower-cased password with the raw username (`lower === username`) and it passed all 10 tests, although it wrongly accepts password 'samantha' for username 'Samantha'.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "certificates-tls-and-safe-crypto:exercise",
+   "problem": "Untested requirements: mutants that ignore already-expired certificates, that accept an explicit hsts_max_age of 0, or that omit SSLv3 from the legacy set each passed all 6 tests. An expired certificate is the worst case and a wrong solution is marked correct.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:2",
+   "problem": "The proposed policy already has a minimum of 8 characters, so 'raise the minimum to 8' makes no sense and the option can be discarded without knowing the guidance.",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "cia-and-risk",
+   "problem": "The register shows overall ratings (low with medium gives low; medium with high gives high) but no rule for reaching them. The capstone asks for an overall rating on at least 8 risks.",
+   "status": "fixed",
+   "change": "Added the rule for combining ratings after the register table."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "cia-and-risk:exercise",
+   "problem": "'Prioritise problems by likelihood and impact' is an objective of this lesson, but its exercise still sorts incidents by CIA goal. The only practice is this one row, with the answer in the next sentence.",
+   "status": "open",
+   "change": "A lesson holds one exercise, so a ranking exercise would replace the only CIA sorting practice. A strict order of five risks also needs new cases, because a three-level scale gives ties. The module assessment tests ranking and the capstone practises it."
+  }
+ ],
+ "couldNotVerify": [
+  "Resource pages for FIDO Alliance (403) and EUR-Lex (202) did not serve content to an automated request",
+  "Whether the shipped Chrome shows the neutral icon: not checked in a browser",
+  "The new text diagram's appearance in the running site: only the markdown source and callout syntax were checked"
+ ]
+}

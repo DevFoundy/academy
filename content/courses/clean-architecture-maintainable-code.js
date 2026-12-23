@@ -464,6 +464,8 @@ console.log(lateFee(10, 14), lateFee(10, 40), lateFee(10, 8));
 
 Now the fee policy is a **pure function**: same inputs, same output, no effects. You can test it with one line and no setup. \`returnTool\` reads as three steps, and its name and helpers make the effects visible.
 
+This is a redesign, not a pure refactoring. A missing loan now throws, the fee is no longer returned, and the log line is left out to keep the example short. In real code, make each of those changes on purpose and tell the callers.
+
 ## Command–query separation
 
 Bertrand Meyer's **command–query separation** (CQS) says a function should either *answer a question* (a query, no observable side effects) or *do something* (a command, which changes state), but not both. The refactored \`returnTool\` is a command; \`lateFee\` and \`findOpenLoan\` are queries. Callers can call queries freely, in any order, as often as they like, without fear.
@@ -705,6 +707,7 @@ The two groups suit different tools.
 function parseShift(row) {
   const parts = row.split(",");
   if (parts.length !== 3) return { ok: false, error: "expected date,start,end" };
+  if (parts.some((p) => p.trim() === "")) return { ok: false, error: "date, start and end are all required" };
   const start = Number(parts[1]);
   const end = Number(parts[2]);
   if (!Number.isInteger(start) || !Number.isInteger(end)) return { ok: false, error: "hours must be whole numbers" };
@@ -721,7 +724,9 @@ rows.map(parseShift).forEach((r, i) => {
 // row 2: end must be after start
 \`\`\`
 
-Now the importer can report which rows failed and why, and nothing disappears. JavaScript has no built-in result type, so teams agree on a shape such as \`{ ok, value, error }\` and use it consistently. Mixing styles (some functions return \`null\`, some throw, some return \`{ error }\`) is worse than either style alone.
+Now the importer can report which rows failed and why, and nothing disappears. The check for blank fields matters: \`Number("")\` is 0, so without it a row with no start time would be accepted as a shift starting at hour 0.
+
+JavaScript has no built-in result type, so teams agree on a shape such as \`{ ok, value, error }\` and use it consistently. Mixing styles (some functions return \`null\`, some throw, some return \`{ error }\`) is worse than either style alone.
 
 ## Validate at the boundary, then trust
 
@@ -1051,7 +1056,7 @@ Other comments that earn their place:
 ## Comments to delete or replace with code
 
 - **Restating comments** such as \`// loop over members\`. Delete them.
-- **Comments that explain a confusing expression.** Extract a well-named variable or function instead; the name is a comment the compiler keeps in sync with the code's location.
+- **Comments that explain a confusing expression.** Extract a well-named variable or function instead; a name travels with the code and appears at every use, so a wrong one is noticed sooner than a stale comment.
 - **Commented-out code.** Version control remembers it. Delete it.
 - **Journal comments** ("changed by Sam, March"). That is what commit history is for.
 
@@ -1071,6 +1076,7 @@ Functions that other modules call deserve documentation of their **contract**: w
 \`\`\`javascript
 /**
  * Books a volunteer onto a shift if there is space.
+ * On success, adds volunteerId to shift.volunteers (changes the argument).
  *
  * @param {{ id: string, capacity: number, volunteers: string[] }} shift
  * @param {string} volunteerId
@@ -1088,7 +1094,22 @@ console.log(JSON.stringify(bookShift({ id: "s1", capacity: 1, volunteers: ["v9"]
 // {"ok":false,"error":"full"}
 \`\`\`
 
-Good JSDoc states things the signature cannot: units, allowed values, which failures are returned and which are thrown, and side effects. Python has the same idea in docstrings, read by \`help()\` and documentation tools.
+Good JSDoc states things the signature cannot: units, allowed values, which failures are returned and which are thrown, and side effects.
+
+Python has the same idea in docstrings, which \`help()\`, editors and documentation tools show:
+
+\`\`\`python
+def late_fee(days_late: int) -> float:
+    """Return the late fee for a tool returned days_late days after its due day.
+
+    Fees are 0.50 per day, capped at 10.00. Negative values mean early and cost nothing.
+    """
+    return min(max(days_late, 0) * 0.5, 10.0)
+
+print(late_fee(4), late_fee(40), late_fee(-2))
+# Output:
+# 2.0 10.0 0.0
+\`\`\`
 
 ## Module READMEs
 
@@ -1104,21 +1125,6 @@ Keep it short enough that people update it, and review it in the same pull reque
 ## Tests as documentation
 
 Well-named tests are documentation that cannot go stale, because they fail when they stop being true. A test called "a hold expires after seven days" tells a newcomer a rule and proves it at the same time. Before writing a long prose explanation of how a function behaves in edge cases, ask whether a few clearly named tests would say it better. Prose is still needed for the *why*; tests are better for the *what*.
-
-Python has the same split. A docstring states the contract and is shown by \`help()\` and editors:
-
-\`\`\`python
-def late_fee(days_late: int) -> float:
-    """Return the late fee for a tool returned days_late days after its due day.
-
-    Fees are 0.50 per day, capped at 10.00. Negative values mean early and cost nothing.
-    """
-    return min(max(days_late, 0) * 0.5, 10.0)
-
-print(late_fee(4), late_fee(40), late_fee(-2))
-# Output:
-# 2.0 10.0 0.0
-\`\`\`
 
 ## When not to write more
 
@@ -1142,7 +1148,7 @@ More documentation is not automatically better. A long README that nobody update
               { text: "`// x is the number of days late` above `const x = today - due;`", category: "Replace it with a better name" },
               { text: "`// Updated by Priya 3 March`", category: "Delete it" },
             ],
-            explain: "Keep comments that carry a reason or a warning the code cannot express. Delete restating, commented-out and journal comments. When a comment explains what an expression means, a named variable or function says it better and cannot drift.",
+            explain: "Keep comments that carry a reason or a warning the code cannot express. Delete restating, commented-out and journal comments. When a comment explains what an expression means, a named variable or function says it better and is less likely to drift.",
           },
           check: [
             {
@@ -1249,15 +1255,14 @@ More documentation is not automatically better. A long README that nobody update
           },
           {
             type: "order",
-            prompt: "Put the life of a piece of untrusted form input in the order a well-designed program handles it.",
+            prompt: "A user submits a form with valid values. Put the steps in the order a well-designed program handles them.",
             items: [
               "The HTTP handler receives raw strings",
               "The boundary parses and validates them into typed values",
-              "Invalid input goes back to the user as a result with a reason",
               "Valid values are passed into the core use case",
               "The core asserts its invariants and fails fast if one is broken",
             ],
-            explain: "Validate once at the boundary, report expected failures to the user, and let the core trust its inputs while still failing fast on bugs.",
+            explain: "Validate once at the boundary, then let the core trust its inputs while still failing fast on bugs. Invalid input leaves this sequence at the validation step and goes back to the user with a reason.",
           },
           {
             type: "multi",
@@ -1368,7 +1373,7 @@ console.log(members.isActive("m1", 10), members.isActive("m1", 21), members.coun
 // false true 1
 \`\`\`
 
-The storage (a \`Map\`) and the representation of suspension are now private. Callers ask questions in domain terms, so the next change to suspension rules touches one module.
+The day passed to \`suspend\` is the last suspended day, so Ana is active again from day 21. The storage (a \`Map\`) and the representation of suspension are now private. Callers ask questions in domain terms, so the next change to suspension rules touches one module.
 
 ## Designing the public API
 
@@ -1483,15 +1488,14 @@ Here is the same volunteer scheduling app organised two ways:
 
 Grouping by technical role (controllers, services, repositories) is the layout many frameworks generate, and it has real strengths. It is easy to explain, every file of one kind looks alike, and it makes the technical layers visible.
 
-Its weakness shows when you make a typical change. "Volunteers can now swap shifts" touches the shifts controller, the shifts service, the shifts repository and probably the volunteers service. That is four folders for one feature. Worse, because everything in \`services/\` can see everything else in \`services/\`, nothing stops the reminders service from reaching into the shifts repository directly. The layer folders say nothing about which *features* may depend on which.
+Its weakness shows when you make a typical change. "Volunteers can now swap shifts" touches the shifts controller, the shifts service, the shifts repository and probably the volunteers service. That is four files in three folders for one feature. Worse, because everything in \`services/\` can see everything else in \`services/\`, nothing stops the reminders service from reaching into the shifts repository directly. The layer folders say nothing about which *features* may depend on which.
 
 ## Packaging by feature
 
-Grouping by business capability puts everything about shifts in \`shifts/\`. A change to shift swapping now happens mostly in one folder. Each feature folder can have a single **public entry point** (here \`index.js\`), and other features import only that:
+Grouping by business capability puts everything about shifts in \`shifts/\`. A change to shift swapping now happens mostly in one folder. Each feature folder can have a single **public entry point** (here \`index.js\`), and other features import only that. In real files, \`shifts/index.js\` would contain a line such as \`export { openShifts, book } from "./schedule.js";\`. The object below stands in for that file so the example runs on its own:
 
 \`\`\`javascript
-// shifts/index.js is the only file other features may import.
-// It re-exports a deliberate, small API.
+// Stands in for shifts/index.js, the only file other features may import.
 const shiftsPublicApi = {
   openShifts: (day) => ["morning", "evening"].map((slot) => day + "-" + slot),
   book: (shiftId, volunteerId) => ({ ok: true, shiftId, volunteerId }),
@@ -1566,7 +1570,7 @@ Feature folders work best when their names come from the domain, the same words 
               answer: 1,
               feedback: [
                 "Merging everything loses all structure; the aim is to group by what changes together.",
-                "Correct. Touching four folders for one feature is the typical cost of packaging by layer.",
+                "Correct. Touching four files in three folders for one feature is the typical cost of packaging by layer.",
                 "The requirement is a normal feature; the layout makes it look scattered.",
                 "The storage layer still has a job; the question is how folders are grouped.",
               ],
@@ -1789,11 +1793,11 @@ console.log(customers.badge("c1"));
           },
           {
             type: "code",
-            prompt: "Complete the check so `isActive` hides how suspension is stored, returning true only when the suspension has ended.",
+            prompt: "Complete the check so `isActive` hides how suspension is stored. `suspendedUntilDay` is the last day of the suspension: a member suspended until day 5 is still suspended on day 5 and active again from day 6.",
             language: "javascript",
             code: "function createMembers() {\n  const byId = new Map([[\"m1\", { suspendedUntilDay: 5 }]]);\n  return {\n    isActive(id, today) {\n      const m = byId.get(id);\n      return m !== undefined && m.suspendedUntilDay ____ today;\n    },\n  };\n}\nconsole.log(createMembers().isActive(\"m1\", 6));",
             accept: ["<"],
-            explain: "A member suspended until day 5 is active again from day 6, so the suspension day must be strictly less than today.",
+            explain: "Day 5 is still a suspended day, so the last suspended day must be strictly less than today. Callers only ask `isActive`; they never see the stored day.",
           },
           {
             type: "scenario",
@@ -1935,13 +1939,24 @@ function makeBorrowTool({ loans, clock }) {
 function createInMemoryLoans() {
   const rows = [];
   return {
-    findOpenByTool: (toolId) => rows.find((l) => l.toolId === toolId && !l.returned) || null,
-    save: (loan) => { rows.push({ ...loan }); },
+    findOpenByTool: (toolId) => {
+      const row = rows.find((l) => l.toolId === toolId && !l.returned);
+      return row ? { ...row } : null; // a copy, so callers cannot change stored data
+    },
+    save: (loan) => { // replaces the tool's open loan, or adds a new one
+      const i = rows.findIndex((l) => l.toolId === loan.toolId && !l.returned);
+      if (i === -1) rows.push({ ...loan });
+      else rows[i] = { ...loan };
+    },
   };
 }
 function borrowHandler(borrowTool) {
   return function (request) {
-    const result = borrowTool({ toolId: request.params.toolId, memberId: request.body.memberId });
+    const { memberId } = request.body;
+    if (typeof memberId !== "string" || memberId.trim() === "") { // check outside data at the edge
+      return { status: 400, body: { error: "memberId is required" } };
+    }
+    const result = borrowTool({ toolId: request.params.toolId, memberId });
     return result.ok
       ? { status: 201, body: { dueDay: result.dueDay } }
       : { status: 409, body: { error: result.error } };
@@ -2119,7 +2134,61 @@ for (const [name, shifts] of [["memory", createInMemoryShifts()], ["key-value", 
 // key-value: true, full, 1
 \`\`\`
 
-\`makeBookShift\` is the same code in both runs. Only the composition (the array at the bottom) changes. Adding a third adapter for a real database later means writing one new object with three functions, and not touching the use case at all.
+\`makeBookShift\` is the same code in both runs. Only the composition (the array at the bottom) changes. Adding a third adapter later means writing one new object with three functions, and not touching the use case, as long as the adapter keeps the port's promises. One of those promises is easy to miss: whether calls are synchronous.
+
+## Synchronous or asynchronous ports
+
+The port above is synchronous to keep the example short. That suits memory, \`localStorage\` and Node's built-in SQLite module. Most other Node.js database and network clients return **promises**. An adapter with \`async\` methods breaks \`makeBookShift\`: \`findById\` hands back a promise, which is never \`null\`, and reading \`shift.volunteers.length\` throws.
+
+If a real adapter may be asynchronous, design the port that way from the start. Every method returns a promise, and the use case awaits each call.
+
+Adding \`await\` is not enough, though. It opens a gap between the check and the save. If two people book the last place at the same moment, both calls can load the shift before either saves. Both are told \`ok\`, and the second save overwrites the first. So this port makes one more promise: each shift has a \`version\`, and \`save\` refuses a shift that has changed since it was loaded. The use case then loads it again and rechecks the rule. After three attempts it gives up and asks the caller to try again.
+
+\`\`\`javascript
+function createAsyncMemoryShifts() {
+  const byId = new Map();
+  const copy = (s) => ({ ...s, volunteers: [...s.volunteers] });
+  return {
+    // true if stored; false if the shift changed since it was loaded
+    async save(shift) {
+      const stored = byId.get(shift.id);
+      if (stored && stored.version !== shift.version) return false;
+      byId.set(shift.id, { ...copy(shift), version: shift.version + 1 });
+      return true;
+    },
+    async findById(id) { return byId.has(id) ? copy(byId.get(id)) : null; },
+  };
+}
+
+function makeBookShift({ shifts }) {
+  return async function bookShift(shiftId, volunteerId) {
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      const shift = await shifts.findById(shiftId);
+      if (!shift) return { ok: false, error: "no such shift" };
+      if (shift.volunteers.length >= shift.capacity) return { ok: false, error: "full" };
+      const saved = await shifts.save({ ...shift, volunteers: [...shift.volunteers, volunteerId] });
+      if (saved) return { ok: true };
+    }
+    return { ok: false, error: "busy, try again" };
+  };
+}
+
+async function demo() {
+  const shifts = createAsyncMemoryShifts();
+  await shifts.save({ id: "s1", capacity: 1, version: 0, volunteers: [] });
+  const bookShift = makeBookShift({ shifts });
+  // both bookings start before either finishes
+  const [first, second] = await Promise.all([bookShift("s1", "v1"), bookShift("s1", "v2")]);
+  console.log(first.ok, second.error, (await shifts.findById("s1")).volunteers.join());
+}
+demo();
+// Output:
+// true full v1
+\`\`\`
+
+In a real adapter, the version check and the write must be one operation, such as \`UPDATE ... WHERE id = ? AND version = ?\`, followed by a look at how many rows changed. A separate read and write inside the adapter would only move the gap. The synchronous version has no such gap within one process, but it has one as soon as several processes share the store.
+
+Changing a synchronous port later means editing every use case, fake and test that touches it, so decide before you write them.
 
 ## Designing good ports
 
@@ -2215,7 +2284,8 @@ The same reasoning explains why the composition root is the only place that ment
           ],
           takeaways: [
             "A port is an interface owned by the core and named after its need; adapters implement it per technology.",
-            "With a narrow port, a second adapter is a small object, and the use case does not change.",
+            "With a narrow port, a second adapter is a small object, and the use case does not change if the adapter keeps the port's promises.",
+            "Decide early whether a port is synchronous or returns promises; most database and network clients need promises, and overlapping calls then need a guard such as a version check.",
             "Driving adapters call the core (HTTP, CLI, tests); driven adapters are called by it (storage, email, clock).",
           ],
         },
@@ -2270,9 +2340,10 @@ Most code benefits from level 1, which costs almost nothing: keep the calculatio
 \`\`\`javascript
 // Level 1 is often enough: the rule is pure, I/O stays at the edge.
 function splitBill(total, eaters) {
-  const share = Math.floor((total * 100) / eaters.length) / 100;
-  const remainder = Math.round((total - share * eaters.length) * 100) / 100;
-  return eaters.map((name, i) => ({ name, owes: i === 0 ? Math.round((share + remainder) * 100) / 100 : share }));
+  const cents = Math.round(total * 100); // whole cents avoid floating-point errors
+  const share = Math.floor(cents / eaters.length);
+  const extra = cents - share * eaters.length; // leftover cents, one each
+  return eaters.map((name, i) => ({ name, owes: (share + (i < extra ? 1 : 0)) / 100 }));
 }
 console.log(JSON.stringify(splitBill(10, ["Ana", "Ben", "Cy"])));
 // Output:
@@ -2589,6 +2660,7 @@ Each is an invitation to pull the decision into a pure function that both shells
               { name: "items expiring today are kept", check: "planRestock([{ name: 'eggs', qty: 6, minQty: 2, expiresDay: 10 }], 10).length === 0" },
               { name: "keeps input order", check: "planRestock([{ name: 'b', qty: 0, minQty: 1, expiresDay: 99 }, { name: 'ok', qty: 5, minQty: 1, expiresDay: 99 }, { name: 'a', qty: 0, minQty: 1, expiresDay: 99 }], 1).join() === 'b,a'" },
               { name: "same input, same output", check: "(() => { const items = [{ name: 'oil', qty: 0, minQty: 1, expiresDay: 50 }]; return planRestock(items, 5).join() === planRestock(items, 5).join() && items.length === 1; })()" },
+              { name: "does not change the input", check: "(() => { const items = [{ name: 'oil', qty: 0, minQty: 1, expiresDay: 50 }, { name: 'milk', qty: 2, minQty: 1, expiresDay: 4 }]; const before = JSON.stringify(items); planRestock(items, 5); return JSON.stringify(items) === before; })()" },
             ],
             hints: ["`filter` then `map` keeps the order and creates new arrays.", "Strictly earlier means `expiresDay < todayDay`, not `<=`."],
           },
@@ -2718,6 +2790,8 @@ console.log("key-value:  " + shiftRepositoryContract(createKeyValueShifts).join(
 
 The contract caught the drift on the day the fake was written. In a real project you run the same contract in two places: against the fake in the fast unit-test run, and against the real adapter (with a real database in a container or a test account) in a slower integration run. Both must pass. When the real system's behaviour changes, a contract test fails, you update the contract, and the fake must follow.
 
+This contract is synchronous, like the port it describes. If the port returns promises, make \`check\` and each test function \`async\`, and \`await\` every repository call. Otherwise the checks inspect promises instead of data. If \`save\` promises to refuse an outdated version, as in Module 4, test that too: load a shift twice, save both copies, and expect the second save to be refused.
+
 \`\`\`text
                contract tests
           (one suite, one truth)
@@ -2742,7 +2816,7 @@ Contracts also apply to the simplest ports. A clock port promises that \`today()
 - **Stub only what is trivially simple** (a clock, a fixed configuration). A stub has no behaviour to drift.
 - **Do not fake what you do not own** without a contract. If you fake a third-party API, the contract test against the real API (or its official sandbox) is your only early warning of changes.
 
-General test design (structure, naming, coverage, debugging failing tests) is covered in [Software Testing and Debugging](#/course/testing-debugging); this lesson is about the design choices that make those tests possible.`,
+General test design (structure, naming, coverage, debugging failing tests) is a subject of its own; this lesson is about the design choices that make those tests possible.`,
           keyTerms: [
             { term: "Test double", definition: "Any object that stands in for a real dependency in a test: stub, fake, mock or spy." },
             { term: "Fake", definition: "A working, simplified implementation of a port, such as an in-memory repository." },
@@ -2752,7 +2826,7 @@ General test design (structure, naming, coverage, debugging failing tests) is co
             type: "code",
             language: "javascript",
             title: "Make the fake honour the contract",
-            prompt: "The contract below describes the `PantryRepository` port. The in-memory fake `createMemoryPantry` drifts from it in two ways. Fix the fake so `pantryContract(createMemoryPantry)` returns an empty array (no failures). Do not change the contract.",
+            prompt: "The contract below describes the `PantryRepository` port. The in-memory fake `createMemoryPantry` drifts from it in two ways. Fix the fake so `pantryContract(createMemoryPantry)` returns an empty array (no failures). `lowStock` must return copies too: the port promises it, but this contract does not check it yet. Do not change the contract.",
             starter: "function pantryContract(makeRepo) {\n  const failures = [];\n  const expect = (name, ok) => { if (!ok) failures.push(name); };\n  const r1 = makeRepo();\n  r1.save({ id: \"rice\", qty: 2 });\n  r1.findById(\"rice\").qty = 50;\n  expect(\"returns copies\", r1.findById(\"rice\").qty === 2);\n  const r2 = makeRepo();\n  expect(\"unknown id gives null\", r2.findById(\"nope\") === null);\n  const r3 = makeRepo();\n  r3.save({ id: \"a\", qty: 1 });\n  r3.save({ id: \"b\", qty: 9 });\n  expect(\"lowStock filters\", r3.lowStock(3).length === 1 && r3.lowStock(3)[0].id === \"a\");\n  return failures;\n}\n\nfunction createMemoryPantry() {\n  const byId = new Map();\n  return {\n    save: (item) => byId.set(item.id, item),\n    findById: (id) => byId.get(id),\n    lowStock: (limit) => [...byId.values()].filter((i) => i.qty < limit),\n  };\n}",
             solution: "function pantryContract(makeRepo) {\n  const failures = [];\n  const expect = (name, ok) => { if (!ok) failures.push(name); };\n  const r1 = makeRepo();\n  r1.save({ id: \"rice\", qty: 2 });\n  r1.findById(\"rice\").qty = 50;\n  expect(\"returns copies\", r1.findById(\"rice\").qty === 2);\n  const r2 = makeRepo();\n  expect(\"unknown id gives null\", r2.findById(\"nope\") === null);\n  const r3 = makeRepo();\n  r3.save({ id: \"a\", qty: 1 });\n  r3.save({ id: \"b\", qty: 9 });\n  expect(\"lowStock filters\", r3.lowStock(3).length === 1 && r3.lowStock(3)[0].id === \"a\");\n  return failures;\n}\n\nfunction createMemoryPantry() {\n  const byId = new Map();\n  return {\n    save: (item) => byId.set(item.id, { ...item }),\n    findById: (id) => (byId.has(id) ? { ...byId.get(id) } : null),\n    lowStock: (limit) => [...byId.values()].filter((i) => i.qty < limit).map((i) => ({ ...i })),\n  };\n}",
             tests: [
@@ -2834,13 +2908,14 @@ function makeBookShift({ shifts }) {
   };
 }
 
-// A fake repository
+// A fake repository that copies on the way in and out, as its contract requires
 function memoryShifts(initial) {
-  const byId = new Map(initial.map((s) => [s.id, s]));
+  const copy = (s) => ({ ...s, volunteers: [...s.volunteers] });
+  const byId = new Map(initial.map((s) => [s.id, copy(s)]));
   return {
     calls: [],
-    findById(id) { this.calls.push("findById"); return byId.get(id); },
-    save(s) { this.calls.push("save"); byId.set(s.id, s); },
+    findById(id) { this.calls.push("findById"); return byId.has(id) ? copy(byId.get(id)) : null; },
+    save(s) { this.calls.push("save"); byId.set(s.id, copy(s)); },
   };
 }
 
@@ -2880,7 +2955,7 @@ console.log("v2:", testA(makeBookShiftV2), testB(makeBookShiftV2));
 // v2: false true
 \`\`\`
 
-Test A fails on a correct refactoring. Test B passes on both, and would fail if the behaviour actually broke. That is the property you want: **tests should fail when behaviour changes and only then.**
+Test A fails on a correct refactoring. Test B passes on both, and would fail if the behaviour actually broke, for example if \`bookShift\` changed the loaded shift but never saved it. (The fake's copies matter here: a fake that handed out its stored object would hide that bug.) That is the property you want: **tests should fail when behaviour changes and only then.**
 
 ## Test the promise
 
@@ -3109,7 +3184,7 @@ The principle: **automate every decision a tool can make reliably, so that human
 
 **Formatters** rewrite the code. Prettier is deliberately opinionated and has few options; its documentation explains that the point is to stop debates about style, not to offer every style. Its \`printWidth\` option (default 80) is a target line length, not a hard maximum. Once a team adopts a formatter, layout is never discussed in review again.
 
-**Linters** report problems according to **rules**, each of which can be turned off, set to warn or set to error. In ESLint, the \`eqeqeq\` rule flags \`==\`, \`no-unused-vars\` flags dead variables, \`complexity\` flags functions whose cyclomatic complexity exceeds a maximum (20 by default), and \`no-restricted-imports\` forbids chosen imports, which Lesson 3 uses for architecture rules. Many rules can fix problems automatically with \`--fix\`. Ruff applies the same idea to Python: rule codes have a prefix that names their origin, such as \`F\` for Pyflakes and \`E\` for pycodestyle, and you choose them with the \`select\` setting under \`[tool.ruff.lint]\` in \`pyproject.toml\`.
+**Linters** report problems according to **rules**, each of which can be turned off, set to warn or set to error. In ESLint, the \`eqeqeq\` rule flags \`==\`, \`no-unused-vars\` flags dead variables, \`complexity\` flags functions whose cyclomatic complexity exceeds a maximum (20 by default), and \`no-restricted-imports\` forbids chosen imports, which Lesson 3 configures to enforce architecture rules. Many rules can fix problems automatically with \`--fix\`. Ruff applies the same idea to Python: rule codes have a prefix that names their origin, such as \`F\` for Pyflakes and \`E\` for pycodestyle, and you choose them with the \`select\` setting under \`[tool.ruff.lint]\` in \`pyproject.toml\`.
 
 **Type checkers** catch a different class of mistake: passing a string where a number is expected, or forgetting that a function can return \`null\`. In a JavaScript codebase, JSDoc types (Module 2) plus TypeScript's checker give much of this without converting files.
 
@@ -3142,17 +3217,56 @@ The text version already shows why parsers matter: it would be fooled by \`==\` 
 
 ## Where the tools run
 
+For a JavaScript project, first install the tools with \`npm install --save-dev eslint prettier\`, and commit \`package.json\` and \`package-lock.json\` so that everyone, including CI, gets the same versions. ESLint also needs a configuration file in the project root; without one, \`npx eslint .\` stops with an error. A small one is enough to start:
+
+\`\`\`javascript
+// eslint.config.mjs
+export default [
+  {
+    rules: {
+      eqeqeq: ["error", "always", { null: "ignore" }],
+      "no-unused-vars": "error",
+      complexity: ["warn", 10],
+    },
+  },
+];
+\`\`\`
+
+Then run the tools from the command line:
+
 \`\`\`bash
 # locally, before committing (often via a pre-commit hook)
 npx prettier --check .
 npx eslint . --max-warnings 0
-ruff format --check .
-ruff check .
+
+# in a Python project instead, with Ruff installed
+# ruff format --check .
+# ruff check .
 
 # the same commands run in CI on every pull request
 \`\`\`
 
 Run the same commands in three places: in the editor (instant feedback), in a pre-commit hook (catches what the editor missed), and in CI (the gate nobody can skip). CI is the source of truth; the others are conveniences. \`--max-warnings 0\` makes ESLint exit with an error if any warning remains, which stops warnings piling up unread.
+
+To keep the three places identical, put the commands in one \`package.json\` script, such as \`"check": "prettier --check . && eslint . --max-warnings 0"\`, and have CI run it. On GitHub Actions the whole workflow is short:
+
+\`\`\`yaml
+# .github/workflows/check.yml
+name: check
+on: pull_request
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run check
+\`\`\`
+
+A failing command fails the job. Mark the job as a required check in the repository settings, or a red pull request can still be merged.
 
 ## Automate or discuss?
 
@@ -3374,7 +3488,25 @@ Architecture that is not checked decays. The fix is to treat important design ru
 
 ## Architecture rules as tests
 
-A dependency-rule check needs only two things: a map of which module is in which layer, and the list of imports. Real projects enforce this with tools such as ESLint's \`no-restricted-imports\` rule, dependency-cruiser for JavaScript or import-linter for Python. The logic is simple enough to write yourself:
+A dependency-rule check needs only two things: a map of which module is in which layer, and the list of imports. Real projects enforce this with tools such as ESLint's \`no-restricted-imports\` rule, dependency-cruiser for JavaScript or import-linter for Python.
+
+With ESLint, limit the rule to the inner folders in \`eslint.config.mjs\`:
+
+\`\`\`javascript
+export default [
+  {
+    // list every name your project uses for an inner folder
+    files: ["entities", "domain", "usecases", "app"].map((dir) => "src/**/" + dir + "/**/*.{js,mjs,cjs}"),
+    rules: {
+      "no-restricted-imports": ["error", { paths: ["pg"], patterns: ["**/adapters/**"] }],
+    },
+  },
+];
+\`\`\`
+
+Now \`npx eslint .\` reports both \`import pg from "pg"\` and \`import { sqlLoans } from "../adapters/sql-loans.js"\` in a use-case file as errors, and exits with a failure. The same imports in \`src/adapters/\` are allowed. So are imports in any folder the \`files\` patterns miss, so keep that list complete. The rule reads \`import\` statements, not \`require()\` calls.
+
+A list of forbidden names only catches what you thought to list. A check over the whole import graph is stricter, and the logic is simple enough to write yourself:
 
 \`\`\`javascript
 const LAYER_RANK = { entities: 0, usecases: 1, adapters: 2, main: 3 };
@@ -3384,7 +3516,9 @@ function dependencyRuleViolations(modules) {
   const out = [];
   for (const m of modules) {
     for (const dep of m.imports) {
-      if (LAYER_RANK[layerOf[dep]] > LAYER_RANK[m.layer]) out.push(m.name + " -> " + dep);
+      // packages we did not write are not in the list: treat them as outer-ring details
+      const target = LAYER_RANK[layerOf[dep]] ?? LAYER_RANK.adapters;
+      if (target > LAYER_RANK[m.layer]) out.push(m.name + " -> " + dep);
     }
   }
   return out;
@@ -3392,18 +3526,63 @@ function dependencyRuleViolations(modules) {
 
 const modules = [
   { name: "loan", layer: "entities", imports: [] },
-  { name: "borrowTool", layer: "usecases", imports: ["loan", "sqlLoans"] },
-  { name: "sqlLoans", layer: "adapters", imports: ["loan"] },
+  { name: "borrowTool", layer: "usecases", imports: ["loan", "sqlLoans", "pg"] },
+  { name: "sqlLoans", layer: "adapters", imports: ["loan", "pg"] },
   { name: "httpBorrow", layer: "adapters", imports: ["borrowTool"] },
   { name: "main", layer: "main", imports: ["borrowTool", "sqlLoans", "httpBorrow"] },
 ];
 const violations = dependencyRuleViolations(modules);
 console.log(violations.length ? "FAIL " + violations.join(", ") : "ok");
 // Output:
-// FAIL borrowTool -> sqlLoans
+// FAIL borrowTool -> sqlLoans, borrowTool -> pg
 \`\`\`
 
-An import from an inner layer to an outer one fails the build, on the day it is written, with a message that names the exact edge. Combined with the cycle check from Module 3, this keeps the module graph honest without anyone having to remember.
+The fallback for unlisted imports is what catches the database client, \`pg\`, from the opening story. Without it the client has no rank, the comparison is false, and the import passes silently. If a use case truly needs an outside package, add it to an allowed list on purpose.
+
+## Reading the imports from real files
+
+To check a project rather than a hand-written list, build \`modules\` from the source files. In a script such as \`tools/check-architecture.mjs\`, keep \`LAYER_RANK\` and \`dependencyRuleViolations\` from above and replace the sample list and the lines after it with this:
+
+\`\`\`javascript
+import { readdirSync, readFileSync } from "node:fs";
+import path from "node:path";
+
+const IMPORT = /\\b(?:from|import|require)\\s*\\(?\\s*["']([^"']+)["']/g;
+const LAYER_ALIASES = { domain: "entities", app: "usecases" }; // folder names from Module 3
+
+function layerFor(name) {
+  if (!name.includes("/")) return "main"; // start-up files directly in src/
+  for (const part of name.split("/")) {
+    const layer = LAYER_ALIASES[part] ?? part;
+    if (Object.hasOwn(LAYER_RANK, layer)) return layer;
+  }
+  if (name.endsWith("/index.js")) return "usecases"; // a feature's public entry file
+  throw new Error("no layer known for " + name);
+}
+
+function readModules(srcDir) {
+  return readdirSync(srcDir, { recursive: true })
+    .map((file) => file.split(path.sep).join("/"))
+    .filter((file) => /\\.[cm]?js$/.test(file))
+    .map((name) => ({
+      name, // such as "usecases/borrow-tool.js"
+      layer: layerFor(name),
+      imports: [...readFileSync(path.join(srcDir, name), "utf8").matchAll(IMPORT)].map(([, to]) =>
+        to.startsWith(".") ? path.posix.join(path.posix.dirname(name), to) : to),
+    }));
+}
+
+const modules = readModules("src");
+const found = dependencyRuleViolations(modules);
+console.log(found.length ? "FAIL " + found.join(", ") : "ok");
+if (found.length) process.exitCode = 1;
+\`\`\`
+
+A use case that imports \`../adapters/sql-loans.js\` now prints \`FAIL usecases/borrow-tool.js -> adapters/sql-loans.js\`. A file in an unknown folder stops the check instead of passing silently; add your own folder names to \`LAYER_ALIASES\`. The non-zero exit code is what makes CI fail, once CI runs the script: add \`&& node tools/check-architecture.mjs\` to the end of the \`check\` script from the first lesson of this module.
+
+Keep tests outside \`src/\`, for example in \`test/\`. A use-case test imports a test runner and a fake, which this check would report as violations. Write the file extension in \`require()\` paths too, as \`import\` paths already need; a file named without it is not recognised. The pattern is a rough text match that a comment or string can fool, so use a real parser or dependency-cruiser when that matters.
+
+The cycle check from Module 3 can use the same list: pass it \`Object.fromEntries(modules.map((m) => [m.name, m.imports]))\`. Together the two checks keep the module graph honest without anyone having to remember.
 
 ## Baselines and ratchets
 
@@ -3538,9 +3717,9 @@ Be careful about turning these numbers into targets. **Goodhart's law**, named a
             type: "debug",
             prompt: "This dependency-rule check should report imports that point outwards (to a higher-ranked layer), but it reports the allowed ones instead. Click the faulty line.",
             language: "javascript",
-            code: "const RANK = { entities: 0, usecases: 1, adapters: 2 };\nfunction violations(modules) {\n  const layerOf = Object.fromEntries(modules.map((m) => [m.name, m.layer]));\n  return modules.flatMap((m) =>\n    m.imports.filter((d) => RANK[layerOf[d]] < RANK[m.layer]).map((d) => m.name + \" -> \" + d)\n  );\n}\nconsole.log(violations([{ name: \"uc\", layer: \"usecases\", imports: [\"db\", \"loan\"] }, { name: \"db\", layer: \"adapters\", imports: [] }, { name: \"loan\", layer: \"entities\", imports: [] }]).join());",
-            answerLine: 5,
-            fix: "m.imports.filter((d) => RANK[layerOf[d]] > RANK[m.layer]).map((d) => m.name + \" -> \" + d)",
+            code: "const RANK = { entities: 0, usecases: 1, adapters: 2 };\nfunction violations(modules) {\n  const layerOf = Object.fromEntries(modules.map((m) => [m.name, m.layer]));\n  const rankOf = (name) => RANK[layerOf[name]] ?? RANK.adapters; // unlisted packages\n  return modules.flatMap((m) =>\n    m.imports.filter((d) => rankOf(d) < RANK[m.layer]).map((d) => m.name + \" -> \" + d)\n  );\n}\nconsole.log(violations([{ name: \"uc\", layer: \"usecases\", imports: [\"db\", \"loan\"] }, { name: \"db\", layer: \"adapters\", imports: [] }, { name: \"loan\", layer: \"entities\", imports: [] }]).join());",
+            answerLine: 6,
+            fix: "m.imports.filter((d) => rankOf(d) > RANK[m.layer]).map((d) => m.name + \" -> \" + d)",
             explain: "An import violates the dependency rule when the imported module sits in an outer (higher-ranked) layer, so the comparison must be `>`.",
           },
           {
@@ -3615,11 +3794,11 @@ The focus is the core, not the user interface. Your repository must contain:
 
 1. **Entities** with the product's rules as pure code.
 2. **Use cases** (at least four) that orchestrate entities and depend only on **ports** they define.
-3. **At least two adapters for each key driven port**: an in-memory adapter and one other, such as a JSON key-value store adapter or a file-backed adapter. Time must come from an injected clock port.
+3. **At least two adapters for each key driven port**: an in-memory adapter and one other, such as a JSON key-value store adapter or a file-backed adapter. Time must come from an injected clock port. Before you write any use case, decide whether each storage port is synchronous or returns promises (Module 4): switching later means rewriting use cases, fakes and contract tests. If it returns promises, also decide how it stops two overlapping calls from overwriting each other.
 4. **A thin delivery adapter**: a CLI-like function (\`run(["borrow", "drill", "m1"])\` returning text) or an HTTP-handler-shaped function (\`handle({ method, path, body })\` returning \`{ status, body }\`). No real server is required.
 5. **A composition root** that is the only code naming concrete adapters.
 6. **A test suite** with fast use-case tests using fakes, focused tests for intricate pure rules, and **contract tests** run against every adapter of each key port.
-7. **An automated dependency-rule check** (for example, a script over your import graph, or ESLint's \`no-restricted-imports\`) that fails when an inner layer imports an outer one, plus a cycle check.
+7. **An automated dependency-rule check** (for example, a script that reads the imports from your files, or ESLint's \`no-restricted-imports\`; Module 6 shows both) that fails when an inner layer imports an outer one, plus a cycle check.
 8. **A README with architecture notes**: the rings and what is in each, a text diagram of the ports and adapters, how to run tests and checks, and at least one trade-off you made and what it cost.
 
 Use Node.js and any test runner you like (Node's built-in \`node:test\` needs no installation). Keep the core free of frameworks.`,
@@ -3649,7 +3828,7 @@ Use Node.js and any test runner you like (Node's built-in \`node:test\` needs no
         title: "Use cases and their ports",
         description: "Write at least four use cases against ports you define (storage, clock and any notifier), and test them with in-memory fakes.",
         checks: [
-          "Each port is documented with JSDoc describing its operations and failure behaviour",
+          "Each port is documented with JSDoc describing its operations, its failure behaviour and whether its calls return promises",
           "Use-case tests arrange state through the fakes, act through the use case and assert on results and stored state",
           "Changing the clock fake's day changes the outcome of a time-dependent use case in a test",
         ],
@@ -3769,7 +3948,7 @@ Use Node.js and any test runner you like (Node's built-in \`node:test\` needs no
     ],
     estimatedMinutes: 900,
     stretch: [
-      "Add a third adapter for a real database (for example SQLite through Node's built-in module, or a hosted service) and run the same contract tests against it",
+      "Add a third adapter for a real database and run the same contract tests against it: SQLite through Node's built-in module fits a synchronous port, while a hosted service needs a port that returns promises",
       "Add a second delivery adapter (for example both a CLI and an HTTP handler) that share the same use cases",
       "Introduce a baseline-and-ratchet file for a new architecture rule and show in the README how the count decreased",
       "Run ESLint and Prettier (or Ruff, for a Python port of the core) in a CI workflow that blocks merges on failures",
@@ -3780,22 +3959,22 @@ Use Node.js and any test runner you like (Node's built-in \`node:test\` needs no
     questions: [
       {
         type: "scenario",
-        prompt: "Which measurement best tells the team where to spend refactoring time?",
-        scenario: "A team wants to reduce the cost of change. They can measure lines of code per file, cyclomatic complexity per function, number of commits per file over the last six months, and number of comments per file.",
+        prompt: "The team can afford to restructure one file this quarter. Which choice do the numbers support best?",
+        scenario: "Figures for the last six months. `import-wizard.js`: highest function complexity 31, 1 commit. `loan-rules.js`: complexity 18, 34 commits, 9 of them bug fixes. `routes.js`: complexity 3, 52 commits. `strings.js`: complexity 1, 60 commits.",
         options: [
-          "Lines of code per file on its own",
-          "Comments per file",
-          "Complexity plus change frequency",
-          "Complexity on its own, highest first",
+          "`import-wizard.js`, because its complexity is highest",
+          "`strings.js`, because it has the most commits",
+          "`loan-rules.js`, because it is complex and busy",
+          "`routes.js`, because every feature passes through it",
         ],
         answer: 2,
         feedback: [
-          "Size alone ignores whether anyone works in the file.",
-          "Comment counts say little about cost of change, and many comments may be stale.",
-          "Correct. Complex code that changes often is where the cost of change is actually paid.",
-          "A complex file nobody touches costs little; change frequency matters too.",
+          "One commit in six months means almost nobody pays for that complexity.",
+          "Frequent edits to a file with no branching are cheap; restructuring it would save little.",
+          "Correct. People keep working in complex code there, and the bug fixes show what that costs.",
+          "It changes often, but at complexity 3 each change is already easy to make.",
         ],
-        explain: "Combine a complexity proxy with change frequency to find where maintainability costs are concentrated.",
+        explain: "Neither number is enough alone. The cost of change is highest where complex code is also changed often.",
       },
       {
         type: "single",
@@ -3814,7 +3993,7 @@ Use Node.js and any test runner you like (Node's built-in \`node:test\` needs no
         type: "debug",
         prompt: "The parser returns a result for every row, but the problems shown to the user never include the rejected rows. Click the line with the bug.",
         language: "javascript",
-        code: "function parseRow(row) {\n  const qty = Number(row.qty);\n  if (!Number.isInteger(qty)) return { ok: false, error: \"bad qty in \" + row.name };\n  return { ok: true, value: { name: row.name, qty } };\n}\nconst rows = [{ name: \"rice\", qty: \"2\" }, { name: \"oil\", qty: \"x\" }];\nconst results = rows.map(parseRow);\nconst good = results.filter((r) => r.ok).map((r) => r.value);\nconst problems = results.filter((r) => r.ok).map((r) => r.error);\nconsole.log(good.length, problems.join(\"; \"));",
+        code: "function parseRow(row) {\n  const qty = Number(row.qty);\n  if (row.qty.trim() === \"\" || !Number.isInteger(qty)) return { ok: false, error: \"bad qty in \" + row.name };\n  return { ok: true, value: { name: row.name, qty } };\n}\nconst rows = [{ name: \"rice\", qty: \"2\" }, { name: \"oil\", qty: \"x\" }];\nconst results = rows.map(parseRow);\nconst good = results.filter((r) => r.ok).map((r) => r.value);\nconst problems = results.filter((r) => r.ok).map((r) => r.error);\nconsole.log(good.length, problems.join(\"; \"));",
         answerLine: 9,
         fix: "const problems = results.filter((r) => !r.ok).map((r) => r.error);",
         explain: "The parser returns failures correctly, but the caller drops them: `problems` collects the successful rows, which have no error text. Collecting the failed results lets the user see which rows were rejected and why.",
@@ -3847,29 +4026,35 @@ Use Node.js and any test runner you like (Node's built-in \`node:test\` needs no
       },
       {
         type: "single",
-        prompt: "`reports` reads `inventory.items[i].qty` directly in six places. What design change most reduces coupling?",
+        prompt: "`billing`, `emails` and `support` each compare `subscription.renewals[0].date` with today to decide whether an account has lapsed. Soon customers will be able to pause a subscription, which changes when an account lapses. Which change prepares the code best?",
         options: [
-          "Make `items` a frozen array",
-          "Add `inventory.isLow(itemId)` and call it",
-          "Copy `items` into `reports` once a day, overnight",
-          "Rename `qty` to `quantity` everywhere",
+          "Export a shared constant for the position of the latest renewal",
+          "Add `subscriptions.hasLapsed(accountId, today)` and call it",
+          "Add `subscriptions.getRenewals(accountId)` and read the dates from it",
+          "Add a `paused` field and check it in all three modules",
         ],
         answer: 1,
         feedback: [
-          "Freezing stops writes but `reports` still depends on the data shape.",
-          "Correct. The module answers the question itself, hiding how quantities are stored.",
-          "A copy still has the same shape, so the coupling remains, plus a staleness problem.",
-          "A rename changes nothing about who depends on the structure.",
+          "The three modules would still read the renewal list and each apply the lapse rule themselves.",
+          "Correct. The rule and the data shape live in one module, so pausing changes one place.",
+          "A getter hides the property name but still hands out raw data for each caller to interpret.",
+          "This spreads the new rule over three modules, and the next rule change will touch them all again.",
         ],
-        explain: "Move questions into the module that owns the data, so callers depend on a stable function rather than a structure.",
+        explain: "Let the module that owns the data answer the question. Callers then depend on a stable function, not on a structure or a rule that is about to change.",
       },
       {
-        type: "code",
-        prompt: "Complete the cycle detector: a node already on the current path means a cycle.",
-        language: "javascript",
-        code: "function hasCycle(graph) {\n  const state = {};\n  function visit(n) {\n    if (state[n] === ____) return true;\n    if (state[n] === \"done\") return false;\n    state[n] = \"visiting\";\n    const found = (graph[n] || []).some(visit);\n    state[n] = \"done\";\n    return found;\n  }\n  return Object.keys(graph).some(visit);\n}\nconsole.log(hasCycle({ a: [\"b\"], b: [\"a\"] }), hasCycle({ a: [\"b\"], b: [] }));",
-        accept: ["\"visiting\"", "'visiting'"],
-        explain: "Nodes marked \"visiting\" are on the current depth-first path, so reaching one again means the path loops.",
+        type: "scenario",
+        prompt: "The team can remove one import this week. Which one leaves the module graph with no cycles?",
+        scenario: "Module graph: `loans -> members`, `loans -> fees`, `members -> notices`, `notices -> loans`, `notices -> members`.",
+        options: ["`loans -> members`", "`notices -> loans`", "`members -> notices`", "`notices -> members`"],
+        answer: 2,
+        feedback: [
+          "This breaks the three-module loop, but `members -> notices -> members` remains.",
+          "This breaks the three-module loop, but `members` and `notices` still import each other.",
+          "Correct. Both loops pass through this import, so removing it breaks them both.",
+          "This breaks the two-module loop, but `loans -> members -> notices -> loans` remains.",
+        ],
+        explain: "There are two cycles: `loans -> members -> notices -> loans` and `members -> notices -> members`. The import they share is the one to remove, by moving code, extracting a module or inverting the dependency.",
       },
       {
         type: "order",

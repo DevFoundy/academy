@@ -1,0 +1,390 @@
+{
+ "course": "lead-a-project-based-learning-session",
+ "reviewer": "AI review, by a reviewer separate from the one who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "full first review, then a check of the corrections by the same reviewer",
+ "scores": {
+  "technicalAccuracy": 23,
+  "educationalClarity": 19,
+  "practicalExercises": 14,
+  "assessmentQuality": 14,
+  "curriculumStructure": 9,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 5
+ },
+ "total": 93,
+ "rationale": {
+  "technicalAccuracy": "Research claims match MDRC and EEF. Safeguarding, laser and visitor rules now agree throughout. The Austin's Butterfly draft count rests on secondary sources.",
+  "educationalClarity": "Models now show what they teach, and the under-18 rules are consistent. A few sections are dense with conditions.",
+  "practicalExercises": "Varied tasks with rubrics and samples that carry the contact rules; most design tasks are self-assessed.",
+  "assessmentQuality": "Keys are right and options believable. Some questions repeat across module and final assessments, such as the scope problem and the private talk.",
+  "curriculumStructure": "Clear path from fit to evaluation. The summary lesson mostly restates earlier content.",
+  "capstoneQuality": "Requirements, rubric, group size and time now agree. It remains a heavy set of eight documents for one session.",
+  "accessibilityPresentation": "Clean formatting and relevant links."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 83,
+   "findings": {
+    "critical": 1,
+    "major": 10,
+    "minor": 15
+   }
+  },
+  {
+   "round": "check of the corrections",
+   "total": 91,
+   "findings": {
+    "critical": 0,
+    "major": 1,
+    "minor": 4
+   }
+  },
+  {
+   "round": "second check",
+   "total": 93,
+   "findings": {
+    "critical": 0,
+    "major": 0,
+    "minor": 0
+   }
+  }
+ ],
+ "contentHash": "1fda33f43dbf2d6f",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "critical",
+   "where": "teams-and-agreements",
+   "problem": "The running makerspace case puts adult members and 14- to 17-year-olds in the same team (facilitating-inquiry:assessment:0 has a retired engineer with a 15- and a 16-year-old). This template tells such a team to arrange its own contact between sessions, and the model ladder then tells members to have 'a private conversation' with each other. Nothing anywhere in the course limits private contact between adult members and minors, and the model risk assessment does not list mixed-age teams as a hazard (searched the whole text; safeguarding is covered only for visitors, partners, residents and images). A learner who copies the template sets up private adult-to-child contact. NSPCC Sport's mixed-age guidance says online engagement with young people in mixed-age teams should be on public groups or through parents and carers, with codes of conduct signed by adults and young people and a clear route for concerns: https://sport.nspcc.org.uk/resources-and-tools/best-practice/involving-young-people-in-mixed-age-sport-or-activity/ . Rated critical because it is an unsafe practice a learner would act on; the general 'follow policy' lines do not mention it.",
+   "status": "fixed",
+   "change": "Contact rule added to the team template, a new lesson section, exercise, takeaway, glossary, risk table, showing, mentoring, simulation and capstone. Proved: NSPCC Sport mixed-age page (opened) says contact with under-18s goes through public groups or parents and carers; course had no limit."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "resources-and-risk-assessment",
+   "problem": "This is the model assessment for taking 14- to 17-year-olds off site to a care home, yet it has no row for: adult members working in teams with minors; parental permission for the off-site visit (the lesson only says teenagers attend the programme with consent); travel; or infection. The last is a known hazard here: UKHSA guidance on safer care-home visiting names infections more likely to be spread by children ( https://www.gov.uk/guidance/supporting-safer-visiting-in-care-homes-during-infectious-illness-outbreaks , seen in search results). The text presents the table as only what the draft 'includes', but never says what is missing.",
+   "status": "fixed",
+   "change": "Three rows added: mixed-age teams, under-18s off site, infection. Proved by reading the table. UKHSA page not opened, so nothing is attributed to it."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "resources-and-risk-assessment",
+   "problem": "The model laser-cutter controls leave out the hazard that matters most, fire, and say nothing about materials, though the 'fumes' hazard depends on them. University safety rules require the cutter never to be left unattended, an extinguisher close by, and only approved materials, with chlorinated plastics such as PVC and vinyl prohibited: https://www.colorado.edu/ehs/laser-cutters . Members choosing plastics for aids are the people likely to try the wrong one.",
+   "status": "fixed",
+   "change": "Laser row now covers fire, never unattended, extinguisher, approved materials, no PVC or vinyl. Confirmed on the CU Boulder laser-cutter page."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "final:7",
+   "problem": "The course repeatedly makes a private talk the keyed first step (also stuck-and-conflicted-teams:check:1 and simulation part 3, where the learner is 16) but never says how to hold one safely with an under-18. NSPCC's code asks for more than one adult present where possible, or at least being within sight or hearing of others: https://www.nspcc.org.uk/globalassets/documents/volunteering/essential-resources-for-volunteers/safeguarding-code-of-conduct-and-policy-on-appropriate-professional-conduct.pdf . The learner may also disclose something; the course says only to 'follow your organisation's procedures'.",
+   "status": "fixed",
+   "change": "Key kept. Lesson, both keyed feedbacks, explanations, exercise sample and simulation part 3 now say in sight of others, no promise of secrecy, record and pass to the safeguarding lead. NSPCC code-of-conduct PDF not opened, so not cited."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "when-pbl-fits",
+   "problem": "Stated as a research finding, with no study named or linked in the lesson or the resource list. The evidence is weaker than this. MDRC's 2017 review calls PBL's effectiveness 'promising but not proven', says many studies cannot rule out other causes, and finds more support in science and social studies than in maths and literacy: https://www.mdrc.org/work/publications/project-based-learning . The EEF's 24-school randomised trial of a supported programme, not loose discovery, found no clear effect on literacy or engagement and a possible negative effect for pupils eligible for free school meals, with caution advised because of high drop-out: https://educationendowmentfoundation.org.uk/projects-and-evaluation/projects/project-based-learning/ . Attributing poor results to loose guidance and good ones to design hides this.",
+   "status": "fixed",
+   "change": "Rewritten from the MDRC (October 2017) and EEF pages, both opened; both linked in resources. Used 'more limited' for maths and literacy, as MDRC does."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "when-pbl-fits:check:1",
+   "problem": "The keyed 'most accurate summary' repeats the overclaim above, and its feedback says design quality 'predicts much more'. It is still the best of the four options, but it teaches the stronger claim. The model answer in what-pbl-is:assessment:5 ('Results depend heavily on design') has the same problem.",
+   "status": "fixed",
+   "change": "Key, feedback, explain, takeaway and the short model answer softened. Key shortened so it is not the longest option. Prompt unchanged."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "goals-criteria-and-scope",
+   "problem": "The course calls this a misconception, but the source it builds on would largely agree with it. PBLWorks defines PBL as work over 'an extended period of time' and gives 'from a week or two up to a month or more': https://www.pblworks.org/gold-standard/what-is-pbl . Module 1 itself lists 'An extended period' as one of three parts of the definition that 'do the work'. A three-hour session also has almost no sustained inquiry. The capstone rests on this point, so learners should know it departs from the model.",
+   "status": "fixed",
+   "change": "PBLWorks page confirms 'a week or two up to a month or more'. Misconception replaced; scope text, takeaway and capstone brief agree."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "formative-checkpoints",
+   "problem": "The lesson defines a hinge question as one whose wrong options each reveal a misconception, then models one with two defensible answers. From the lesson's figures the drops are 400 of 1,000 (40%), 50 of 600 (8%) and 350 of 550 (64%). The most popular answer is the largest count and the 'defensible' one is by far the largest rate, so choosing either shows nothing about understanding. The lesson also never says which measure to use, although this is the goal being checked. ASCD's guidance on Wiliam's hinge questions says they should elicit the right response for the right reason: https://ascd.org/el/articles/designing-great-hinge-questions (seen in search results).",
+   "status": "fixed",
+   "change": "Recalculated 40%, 8%, 64%. Hinge question now has one right answer; wrong options reworded so none overlaps it."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "milestones-and-run-sheet",
+   "problem": "The run sheet above it has no buffer: 0:00 to 2:50 is fully allocated and reflection fills the last ten minutes. The analysis block is 45 minutes and she keeps none of it back. When analysis overruns by eight minutes there is nothing to 'use'. She then concludes it needs 50 minutes, but it took 53. This is the model for a required capstone item, and the same lesson lists 'No buffer' as a mistake.",
+   "status": "fixed",
+   "change": "Added up the run sheet: no buffer existed. Buffer row added at 1:25, draft and cut list moved to 1:35."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "Four volunteers cannot do what the capstone and lessons ask. At the recommended team size of three or four they form one team, so there is no other team to critique; as two pairs, nobody can 'visit at least two other drafts' as the gallery protocol requires. Deliberate team formation is also hardly possible.",
+   "status": "fixed",
+   "change": "Now six adult volunteers (three pairs) in the brief, introduction and prerequisites."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "The proficient level is below the stated requirements. The requirements ask for an accountability plan with 'at least three sources', but proficient accepts two. They also ask for risks across physical, online and partner or public families, but proficient needs only 'physical and online safety'. A learner can miss a requirement and still be marked proficient, and partner safety is the part dropped.",
+   "status": "fixed",
+   "change": "Proficient raised to three sources and five risks in three families. Project design and planning rows also fell below requirements (drafts, test, cut list, policies) and were raised."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "resources-and-risk-assessment",
+   "problem": "The control covers who is present, not whether the resident agrees to take part or can. No row in the table covers residents' consent or their right to stop, although an earlier lesson says consent will be agreed.",
+   "status": "fixed",
+   "change": "Resident agreement and the right to stop added."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "resources-and-risk-assessment",
+   "problem": "The simulation breaks this control: the team's interview notes identify 'The resident, Mrs Okonkwo', and nobody comments.",
+   "status": "fixed",
+   "change": "Resident's name removed from the simulation."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "stuck-and-conflicted-teams",
+   "problem": "The driving question is 'How can we make our school's outdoor spaces cooler during a heatwave?' (modules 1 and 4). It does not contain 'for pupils', the phrase that settles the team's argument.",
+   "status": "fixed",
+   "change": "Ella now reads the real driving question; the team settles who it is for."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "milestones-and-run-sheet",
+   "problem": "No source supports 'most of the learning', and the next lesson says mini-lessons are 'where much of the knowledge comes from'.",
+   "status": "fixed",
+   "change": "Unsupported claim removed here and in two other places in the lesson."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "critique-protocols",
+   "problem": "This is 'Austin's Butterfly', told by Ron Berger of EL Education, who is also known for the 'kind, specific and helpful' rules used just above. Neither is credited, so learners cannot find the video or the source. https://www.ascd.org/el/articles/peer-feedback-without-the-sting",
+   "status": "fixed",
+   "change": "Credited to Ron Berger, EL Education; Vimeo link added (returns 200). Unverified segments detail removed."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "evidence-of-learning",
+   "problem": "Goal 3 is judged 'largely met' from pair-level product evidence only. The same lesson says product evidence shows 'team capability but not individual learning' and warns against relying on it.",
+   "status": "fixed",
+   "change": "Individual evidence from questions added for goal 3."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "evidence-of-learning",
+   "problem": "The 180-minute plan in goals-criteria-and-scope has no slot for this rebuild or for either probe, and only five spare minutes. Learners planning the capstone will underestimate the time evidence takes.",
+   "status": "fixed",
+   "change": "Rebuild and after-probe placed in a follow-up next morning; before-probe sent the day before."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "goals-criteria-and-scope:check:1",
+   "problem": "Too general. The median describes a typical claim better, but the mean is the right figure for total workload or cost. The probe in evidence-of-learning ('What single number would you report, and why?') has the same gap, so a well-reasoned answer of 'mean' would be counted as wrong.",
+   "status": "fixed",
+   "change": "Key and probe wording now ask about a typical claim; related feedback, exercise and sample wording aligned. Prompt unchanged."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "running-the-showing",
+   "problem": "Questions are where each member shows their own understanding, and the lesson requires every member to answer at least one. Cutting them first removes that evidence.",
+   "status": "fixed",
+   "change": "Cut list now shortens presentations and keeps a question for each member."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "formative-checkpoints",
+   "problem": "With four pairs working on the same task, the group can easily tell whose draft it is, so calling it anonymised is misleading.",
+   "status": "fixed",
+   "change": "Now used with the pair's agreement, knowing others may recognise it."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Sources may all agree. A compulsory check pushes learners to invent a disagreement in a report that is meant to be honest.",
+   "status": "fixed",
+   "change": "Check now allows 'looked and found none'."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The brief covers consent and anonymity but not where evidence is kept, for how long, or how withdrawal works once records are anonymous. Final question 5 expects learners to cover storage and deletion.",
+   "status": "fixed",
+   "change": "Storage, access, deletion and withdrawal date added."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "public-product-and-reflection:assessment:4",
+   "problem": "Rejects reasonable answers such as 'backup plan', 'contingency plan', 'fallback plan' and 'plan B'.",
+   "status": "fixed",
+   "change": "Five answers added."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "launching-the-project:assessment:5",
+   "problem": "Nobody would choose this after a lesson recommending teams of three or four, so the question has only three working options.",
+   "status": "fixed",
+   "change": "Suggested distractor was defensible under the lesson, so used four teams of five, which the size advice rules out."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "planning-the-project:assessment:3",
+   "problem": "This is the only wrong option and it is obviously wrong, so the question can be answered by ticking everything else.",
+   "status": "fixed",
+   "change": "Suggested medical-details option was not believable. Used 'reminded to be careful' and 'the partner's word', both mistakes the lesson teaches against."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "major",
+   "where": "running-the-showing",
+   "problem": "Site manager asked pupils to send him proposals: direct contact between pupils and an outside adult",
+   "status": "fixed",
+   "change": "Teacher now sends them; rule on contact after the event added"
+  },
+  {
+   "round": "found while correcting",
+   "severity": "major",
+   "where": "scaffolds-and-mini-lessons, teams-and-agreements, team-conferences",
+   "problem": "Mentoring and video calls had no under-18 condition",
+   "status": "fixed",
+   "change": "Condition added"
+  },
+  {
+   "round": "found while correcting",
+   "severity": "major",
+   "where": "project",
+   "problem": "Learners could recruit under-18 volunteers with no organisation behind them",
+   "status": "fixed",
+   "change": "Volunteers are adults; under-18s only through an organisation with a policy"
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "launching-the-project:assessment:2",
+   "problem": "Two orders were defensible",
+   "status": "fixed",
+   "change": "Deciding rule added to the prompt"
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "evaluating-and-iterating:assessment:2",
+   "problem": "Two orders were defensible",
+   "status": "fixed",
+   "change": "Deciding rule added to the prompt"
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "evaluating-and-iterating:assessment:3",
+   "problem": "'Any other comments' was arguable",
+   "status": "fixed",
+   "change": "Replaced with a too-general question"
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "authentic-products-and-audiences:check:1",
+   "problem": "Accept list was strict",
+   "status": "fixed",
+   "change": "'framed' and 'guided' accepted"
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "running-the-showing",
+   "problem": "The model run sheet sends one learner to meet arriving strangers while staff are busy with the showing. The same lesson now says never to leave minors 'alone with a visitor', and its worked example is a Year 10 event. Learners copy this table. I missed this in the first review.",
+   "status": "fixed",
+   "change": "Late guests are met by the helper; an under-18 joins only with staff beside them. Searched every run sheet, role list and model answer: also put a colleague at the door where pupils sign in parents and all stands in one hall in view of staff, staff in every online call and breakout room, and 'never alone with a guest' in the capstone supervision rule. Other visitor contact already had staff present."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "teams-and-agreements:check:1",
+   "problem": "The new section says that with under-18s 'A teammate does not hold the private conversation: the facilitator does'. This feedback, the check's explanation and the explanation of launching-the-project:assessment:4 still describe teams handling the early steps, with no exception.",
+   "status": "fixed",
+   "change": "Exception added to the check's explanation and to launching-the-project:assessment:4. Prompts unchanged."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "teams-and-agreements",
+   "problem": "The section applies to any team with an under-18, so it asks a teacher for parental consent before every ordinary class team. The course's own school cases never do this, and it is not a general rule for lessons. The risk it answers is mixed-age teams and outside clubs.",
+   "status": "fixed",
+   "change": "Consent now applies to mixed-age teams, out-of-school projects and the channel; ordinary class teams follow school policy. Exercise guidance aligned."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "need-to-know-list",
+   "problem": "Year 10 pupils interview an adult partner, but the text does not say where or with whom present. Elsewhere contact with partners now goes through staff.",
+   "status": "fixed",
+   "change": "Interview is now in class with Nadia present."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The time budget has no line for the four colleague tests (alignment, run sheet, rubric agreement and evidence trace), and the corrections added permission and storage work within the same 900 minutes.",
+   "status": "fixed",
+   "change": "Added 45 minutes for the four colleague checks; brief and estimatedMinutes now 945. Lines added up."
+  }
+ ],
+ "promptChanges": [
+  "launching-the-project:assessment:2 and evaluating-and-iterating:assessment:2 (module assessments, not lesson checks): a sentence added so only one order is right"
+ ],
+ "needsHuman": [
+  "teams-and-agreements: 'When a team includes anyone under 18' (contact, consent, safeguarding lead, supervision, ladder); communication item; team formation line; mentoring line; exercise, rubric and sample; takeaway",
+  "glossary: Team agreement, Safeguarding lead",
+  "writing-a-driving-question: adults and under-18s share teams because policy allows it",
+  "scaffolds-and-mini-lessons: under-18 mentee line",
+  "resources-and-risk-assessment: hazard families; laser-cutter row; image-consent row; mixed-age, off-site and infection rows; residents' agreement and capacity; permissions checklist; visitors and partners; exercise, rubric and sample",
+  "facilitator-stance and team-conferences: online messages and video calls with under-18s",
+  "stuck-and-conflicted-teams: private talk with an under-18, no promise of secrecy, recording and passing on concerns; sample answer; check 1 feedback and explain",
+  "facilitating-inquiry assessment 0 and 2: staff presence and the check-in with Jun, 16",
+  "preparing-the-public-showing: guest briefing on young people's safety",
+  "running-the-showing: follow-up after a learner freezes; supervision and later contact; site manager and proposals; takeaway",
+  "public-product-and-reflection assessment 0 (unchanged): publishing images of under-18s and a resident",
+  "course-summary-and-next-steps: recap rows and self-check item",
+  "project: 'If anyone under 18 takes part'; adult volunteers; launch materials; consent, storage and withdrawal; requirements 3 and 4; plan milestone check; Planning and risk and Ethics rubric rows",
+  "final 7: feedback and explain on private talks; final 12 (unchanged): photographing children"
+ ],
+ "executed": [
+  "The course has no code. Ran a script over all 111 questions: 79 single-answer questions have exactly one key; keyed options average 95 characters against 93 for the others and are longest in 12 of 79; the 11 select-all questions have 2, 3 or 4 right answers.",
+  "Added up by hand: both three-hour plans, the capstone time budget (900 minutes) and the funnel percentages.",
+  "Requested all ten resource links: each returned 200.",
+  "Read indexed text from the PBLWorks design, teaching-practice, definition and need-to-know pages, the MDRC and EEF pages, NSPCC Sport mixed-age guidance and CU Boulder laser-cutter rules.",
+  "Checked that every quote in this file appears in the lessons file."
+ ],
+ "notChecked": [
+  "Blind answering: done by another reader."
+ ]
+}

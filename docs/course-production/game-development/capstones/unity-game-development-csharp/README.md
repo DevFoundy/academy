@@ -6,6 +6,7 @@ Parcel Drift is an original game: you pilot a hover-courier through a greyboxed 
 
 ## Verification status (read first)
 
+- **Edited 2026-12-23, not compiled.** `SaveService.cs`, `HudController.cs` and `LogicTests.cs` were changed to match the corrected lessons: the save is swapped in with a backup, unreadable files are kept, a failed save is reported on the results panel, and the timer text is rebuilt only when it changes. Three `SaveServiceTests` were added. No Unity editor or C# compiler was available, so these three files have not been compiled or run since the edits. The results below are for the earlier versions. Run the whole suite before you rely on them.
 - **Update 2026-12-17, run in Unity 6.7.** The scripts and the Edit Mode tests were copied into a throwaway project (packages: `../../tools/unity-test-manifest.json`) and run with `Unity -batchmode -nographics -runTests -testPlatform EditMode`. Unity compiled everything with zero errors and **30/30 test cases passed**, including the JSON round-trip that could not run outside Unity. Play mode, scenes, prefabs and UI were still not exercised.
 - **Compile-checked, not played.** Every script in `Assets/Scripts` was compiled with the C# compiler bundled with Unity 6000.7.0f1, against the editor's own engine assemblies plus the Input System 6.7.0 assembly (language version C# 9, as Unity uses). The EditMode tests in `Assets/Tests/EditMode` were compiled against those scripts and NUnit from the editor's built-in `com.unity.ext.nunit` package. Compilation proves that the API names and signatures exist in this Unity version; it does not prove runtime behaviour.
 - **The game has not been opened or played in the Unity Editor.** The scene, prefab, animator and UI setup below was written from the Unity 6.7 documentation and has not been clicked through. Expect to adjust tuning values.
@@ -34,7 +35,7 @@ Assets/
     Events/                   VoidEventChannel and StringEventChannel ScriptableObjects
     Gameplay/                 HoverCourier, DropZone, LevelSession, DeliveryPopup, DeliveryPopupPool
     Input/                    RebindRow, RebindEntry, BindingOverridesStore (namespace ParcelDrift.Controls)
-    Save/                     SaveService (JSON file in Application.persistentDataPath)
+    Save/                     SaveService (JSON file and backup in Application.persistentDataPath)
     UI/                       HudController, MainMenuController, SettingsPanel, UiScaling
   Tests/EditMode/             ParcelDrift.Tests.EditMode.asmdef + LogicTests.cs
   UI/                         Hud.uxml, Menus.uxml, SettingsPanel.uxml, Theme.uss
@@ -114,7 +115,7 @@ A level scene can also be played on its own: LevelSession and HudController work
 
 ### 8. Tests
 
-The test assembly (`ParcelDrift.Tests.EditMode.asmdef`) targets the Editor platform only and references NUnit, as Edit mode tests require. Open the **Test Runner** window, choose **EditMode**, and run all. Expected: 30 test cases pass (22 test methods, some with several `[TestCase]` rows).
+The test assembly (`ParcelDrift.Tests.EditMode.asmdef`) targets the Editor platform only and references NUnit, as Edit mode tests require. Open the **Test Runner** window, choose **EditMode**, and run all. Expected: 33 test cases pass (25 test methods, some with several `[TestCase]` rows).
 
 ## Accessibility features to check
 

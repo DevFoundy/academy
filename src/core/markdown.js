@@ -67,8 +67,8 @@ function renderTable(rows) {
 
 export function renderCode(code, lang = "") {
   const label = lang ? `<span class="code-lang">${escapeHtml(lang)}</span>` : "";
-  // Lines too long for a phone make the block scroll, so the keyboard must reach it.
-  const scrolls = String(code).split("\n").some((line) => line.length > 40);
+  // Lines too long for a 320px phone make the block scroll, so the keyboard must reach it.
+  const scrolls = String(code).split("\n").some((line) => line.length > 28);
   return `<div class="code-block">${label}<pre${scrolls ? ' tabindex="0"' : ""}><code class="language-${escapeHtml(lang || "text")}">${highlight(code, lang)}</code></pre></div>`;
 }
 

@@ -1,0 +1,449 @@
+{
+ "course": "compilers-interpreters",
+ "reviewer": "AI review, by a reviewer separate from the one who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "full first review, then a check of the corrections by the same reviewer",
+ "scores": {
+  "technicalAccuracy": 24,
+  "educationalClarity": 19,
+  "practicalExercises": 14,
+  "assessmentQuality": 15,
+  "curriculumStructure": 9,
+  "capstoneQuality": 10,
+  "accessibilityPresentation": 5
+ },
+ "total": 96,
+ "rationale": {
+  "technicalAccuracy": "All printed output reproduces, all solutions pass and I found no wrong key. The scope rule now matches both engines. One mark lost for the Lesson 10 sentence on recorded distances, which the restated rule contradicts.",
+  "educationalClarity": "The rule on later declarations and the limits of error recovery are now explained, the first with an example. One mark lost because Lesson 15 carries two VMs, three compiler cases, calling conventions and tail calls in one go.",
+  "practicalExercises": "Every plausible wrong solution I listed is now rejected, and differently written correct ones pass. One mark lost because no coding exercise covers calls or closures on the VM.",
+  "assessmentQuality": "Keys and feedback hold up. The new question tests the closure environment properly, and I ran all four options on a VM with the stated fault.",
+  "curriculumStructure": "The pieces join in one file and the joined run is shown. One mark lost because VM closures still go from reading straight to the capstone.",
+  "capstoneQuality": "All 11 cases pass in all four configurations with the code taught. The rules now settle later declarations, recursion depth and misplaced returns.",
+  "accessibilityPresentation": "Consistent layout, clear headings, and diagrams explained in the prose."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 81,
+   "findings": {
+    "critical": 0,
+    "major": 13,
+    "minor": 14
+   }
+  },
+  {
+   "round": "check of the corrections",
+   "total": 91,
+   "findings": {
+    "critical": 0,
+    "major": 3,
+    "minor": 8
+   }
+  },
+  {
+   "round": "second check",
+   "total": 96,
+   "findings": {
+    "critical": 0,
+    "major": 0,
+    "minor": 2
+   }
+  }
+ ],
+ "contentHash": "e6b195af9a4ed6ce",
+ "reviewedContentHash": "bfdcab776d9d66fc",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "The hardest part of the capstone is never taught. Lesson 14 has no functions, no scopes and one flat variable dict; Lesson 15 looks functions up by name in a hand-written global FUNCTIONS table, with a flat locals dict per frame. PUSH_SCOPE/POP_SCOPE appear in one sentence and are never implemented. No lesson shows a closure instruction, a frame that holds an environment, calling a function value from the stack, discarding an unused call result, returning from inside a nested block, a function that ends without return, or line numbers on instructions for run-time errors. The capstone tests need all of these (make_counter, twice(inc, 5), the line-3 error). To pass them I had to add DEFINE, POP, PUSH_SCOPE, POP_SCOPE, CLOSURE and a line operand on BINARY, none of which is coded in a lesson.",
+   "status": "fixed",
+   "change": "Lesson 14's compiler now has DEFINE, POP, NEG, PUSH_SCOPE, POP_SCOPE, if/else and a line on BINARY. Lesson 15 adds the call, return and fn compiler cases and a full VM whose frames hold code, ip and env, run on make_counter. Proof: lesson code extracted from the course file and joined passes all capstone cases in all four configurations; the hand-shown bytecode equals the compiler's output."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "context-free-grammars",
+   "problem": "The course never gives Kite's full grammar. The expression grammars in lessons 5 to 7 stop at + - * / and brackets: no comparison or equality levels, %, unary minus, calls, or true/false. Lesson 7's parser handles only let and print. The statement grammar also has no bare block, yet the first program in scope-environments uses one and the capstone says \"Blocks { ... } open a new scope\". Run: the Lesson 1 example program gives five syntax errors in the Lesson 7 parser fed by the Lesson 4 lexer. The capstone only says \"the usual precedence\", which does not say whether == sits below <.",
+   "status": "fixed",
+   "change": "Full grammar, with bare block, added to Lesson 5 and the capstone brief. Lesson 7 gains a KiteParser class for every rule, run on Lesson 1's program and every capstone program."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "course",
+   "problem": "The pieces do not fit together. Joined as printed, the Lesson 4 lexer does feed the Lesson 7 parser, but that parser returns bare values and operator-first tuples such as ('+', ('*', 'price', 3), 2), while every later stage expects (\"bin\", op, left, right), (\"var\", name) and (\"num\", n). Result: the Lesson 11 checker raises IndexError, and the Lesson 12 interpreter and Lesson 14 compiler raise TypeError. Block shapes differ too: Lesson 9 defines (\"block\", [...]), Lessons 12 and 14 use plain lists. Lesson 14 silently emits nothing for if, fn and block, and the Lesson 12 interpreter silently ignores while and block.",
+   "status": "fixed",
+   "change": "One tree format: kind first, line number last, blocks are plain lists. Parser, checkers, interpreter, compiler, folder and to_tac accept it; unknown nodes raise ValueError in the checkers, interpreter, compiler and lowering. Joined and run (see finding 0). Course description reworded."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "local-optimisations",
+   "problem": "eliminate_dead starts with nothing needed, so it assumes no variable is read after the block. The lesson never says so. For any block inside a larger program this deletes live code. Run on the course's own CFG from Lesson 13, optimise() returns [] for B0 (i = 0; s = 0) and [] for the loop body (s = s + i; i = i + 1), which destroys the program. The lesson calls these passes ones that \"work inside one basic block\", so a learner will apply them to blocks.",
+   "status": "fixed",
+   "change": "eliminate_dead and optimise take live_out, explained and linked to Lesson 18. Run on B0 and the loop body: nothing live is deleted."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "hand-written-lexer:exercise",
+   "problem": "No test uses an identifier with a digit or underscore, != or >=, or a tab. Each of these wrong lexers passes all 6 tests (run): identifiers made of letters only, which is the very bug asked about in source-to-tokens:assessment:4; TWO_CHAR reduced to == and <=; tabs turned into ERROR tokens.",
+   "status": "fixed",
+   "change": "Two tests added; letters-only, missing-operator and tab lexers now fail."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "liveness-analysis:exercise",
+   "problem": "The point of the exercise is iterating to a fixed point, but a solution that runs exactly two rounds (for _ in range(2)) passes all 5 tests. It gives wrong answers on other graphs, and liveness-analysis:check:1 itself says two rounds is not a rule.",
+   "status": "fixed",
+   "change": "Three-block chain test added; the two-round version now fails. The first correction settled only part of this. The rest was filed again as a round 2 finding and settled there."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "tree-walking-interpreter:exercise",
+   "problem": "The loop-scope requirement is not tested. Running the while body directly in env (no new scope), or making one Environment and reusing it for every iteration, both pass all 6 tests. Only the if branch is tested for scope.",
+   "status": "fixed",
+   "change": "Fresh-scope-per-pass test added; both wrong versions now fail."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "local-optimisations:exercise",
+   "problem": "Only / by zero is tested. A folder that crashes with ZeroDivisionError on 7 % 0 passes all 6 tests, which is the failure the lesson and check:1 warn about.",
+   "status": "fixed",
+   "change": "Remainder-by-zero test added; the crashing folder now fails."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "type-checking:exercise",
+   "problem": "A checker that never checks the operands of < <= > >=, and checks only the left operand of and/or, passes all 6 tests (run). Half of the typing rules are untested.",
+   "status": "fixed",
+   "change": "Test for comparison and logical operands added; one-sided checkers now fail."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "type-checking",
+   "problem": "When a let fails to check, its name is never added to env, so the next use crashes the checker: check_program on let a = 1 + true; print a; dies with KeyError('a') instead of reporting one error (run). An undeclared name crashes it the same way. The while case also ignores its body: while (true) { print 1 + true; } reports no errors, although the typing rule shown above requires \"body checks\".",
+   "status": "fixed",
+   "change": "Undefined names give an error, a failed let gets type \"error\" so it reports once, and loop, if and block bodies are checked. Run on parsed trees."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "The brief leaves out behaviour that decides whether two engines agree, while the top rubric level asks for a match \"on every program, including error messages\". Not stated: wrong number of arguments, calling a non-function, return outside a function, redeclaring a name in one scope, arithmetic on booleans, true == 1, the text for an unexpected character or missing expression, and deep recursion. In my build, a top-level return and a 5,000-deep recursion gave different results in the two engines: the interpreter raises RecursionError and the VM prints 5000. Mutually recursive functions are rejected by the required in-order static check, and the brief does not say so.",
+   "status": "fixed",
+   "change": "Language rules and extra error formats added to the brief; rubric limited to programs the rules cover; top-level return is a static error; nesting beyond 100 calls is not covered. One test case added for early return and wrong argument count."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "meaning:assessment:0",
+   "problem": "No lesson, and nothing in the capstone, makes redeclaration an error. Lesson 10's define() overwrites, its undefined_names exercise accepts a repeated let, and the capstone's static checks cover only undeclared names. The feedback states a Kite rule that does not exist.",
+   "status": "fixed",
+   "change": "Feedback replaced; no redeclaration rule is claimed."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "regular-languages:exercise",
+   "problem": "Only while and let are tested, and nothing checks that ! alone is rejected. A solution missing five keywords, with the operator pattern [=!<>]=?|[-+*/] (which accepts !), passes all 6 tests.",
+   "status": "fixed",
+   "change": "Test added for the other keywords and for ! alone."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "abstract-syntax-trees:exercise",
+   "problem": "Four of the eleven operators are never tested. A version with -, <, >= and != all wrong passes all 6 tests.",
+   "status": "fixed",
+   "change": "Test added for -, <, >= and !=."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "scope-environments:exercise",
+   "problem": "The stated order and the \"assign does not declare\" rule are untested. A version that reports the name after its expression and then declares it passes all 6 tests.",
+   "status": "fixed",
+   "change": "Test added for the order and for assignment not declaring."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "recursive-descent:exercise",
+   "problem": "A parser that accepts any token in place of the closing bracket passes all 6 tests.",
+   "status": "fixed",
+   "change": "raises_syntax_error(\"(1 2\") added."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "recursive-descent",
+   "problem": "re.findall silently drops characters it does not match. Run: print 1 @ + 2; parses with no error as 1 + 2, and print 1 < 2; reports \"expected ';' but found '2'\" because < has vanished. Lesson 2 warned against exactly this (\"instead of being silently skipped\"). An empty source also crashes with UnboundLocalError on line_no.",
+   "status": "fixed",
+   "change": "The parser's lex returns the same tokens as Lesson 4's (compared on samples, empty source included); stray characters become ERROR tokens that the parser reports."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "abstract-syntax-trees",
+   "problem": "The table has no node for an expression used as a statement. Lesson 5's grammar has expr \";\", and Lesson 12 uses (\"expr\", ...) without introducing it.",
+   "status": "fixed",
+   "change": "(\"expr\", expr) added to the table."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "source-to-execution",
+   "problem": "Lesson 1 compiles let to DEFINE, but Lesson 14 compiles both let and assignment to STORE and its instruction table has no DEFINE. The difference matters: with one STORE and one dict, a let inside a loop body overwrites the outer variable (run: let x = 1, then let x = 5 in the body, then print x prints 5, where Kite requires 1).",
+   "status": "fixed",
+   "change": "Lesson 14 uses DEFINE for let and STORE for assignment, matching Lesson 1; the shadowing case prints 1. Counts 13, 50 and 76 are unchanged."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "final:8",
+   "problem": "With the course's own FACT bytecode this does not happen. LOAD n runs before the CALL, so n is already on the stack. I made this exact change to the Lesson 15 program and it still prints 6; only the return labels are wrong. If n is loaded after the call (fact(n - 1) * n) it prints 1.",
+   "status": "fixed",
+   "change": "Explanation corrected to code that reads n after the call."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "hand-written-lexer",
+   "problem": "str.isdigit() accepts non-ASCII digits, so 5² becomes one NUMBER token and int() on it raises ValueError (run). Lesson 2 defines NUMBER as [0-9]+. The same applies to isdigit in the Lesson 3 DFA.",
+   "status": "fixed",
+   "change": "Explicit digit sets used in Lessons 3 and 4 and the exercise solution; reason stated."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "recursive-descent",
+   "problem": "FOLLOW is set in bold as a term but never defined, unlike FIRST, and it is not among the key terms.",
+   "status": "fixed",
+   "change": "FOLLOW set defined."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "source-to-tokens:assessment:1",
+   "problem": "All five select-all questions in the course have five options and exactly three right answers (also meaning:assessment:1, code-generation:assessment:1, optimisation-and-runtime:assessment:1 and final:2), so a learner can count instead of judging each option.",
+   "status": "fixed",
+   "change": "Right-answer counts are now 2, 4, 3, 3 and 2."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "optimisation-and-runtime:assessment:3",
+   "problem": "def is a Python keyword, so new_in = use | (out - def) is a syntax error, yet it is accepted as code.",
+   "status": "fixed",
+   "change": "Only defs is accepted, and the question names use, defs and out."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "source-to-tokens:assessment:3",
+   "problem": "Only char_class(ch) is accepted, but the question does not name the helper, and the exercise in the same lesson calls it classOf. A learner who understands the step can be marked wrong for the name.",
+   "status": "fixed",
+   "change": "Question names the char_class helper."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "recursive-descent:check:1",
+   "problem": "Nobody would pick this for the stated problem. The same goes for \"Crashes the tab\" (jit-and-real-engines:check:1) and \"Lex the source more carefully\" (code-generation:assessment:0). Each leaves three real choices.",
+   "status": "fixed",
+   "change": "All three implausible options replaced with believable ones and new feedback."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "pratt-parsing:exercise",
+   "problem": "Brackets are tested only at the start of the input. A parser that calls expr(minBp) instead of expr(0) inside a bracket passes all 6 tests but gets 2 * (1 + 3) wrong (run).",
+   "status": "fixed",
+   "change": "Test 2 * (1 + 3) added; the expr(minBp) version now fails."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "major",
+   "where": "local-optimisations:exercise",
+   "problem": "fold did not cover comparisons or calls and lost line numbers, though the capstone needs all three",
+   "status": "fixed",
+   "change": "Prompt, solution, hints and tests extended; six wrong versions fail and a differently written solution passes; fold_tree added to the lesson"
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "recursive-descent:exercise; syntax-and-parsing:assessment:3 and 4",
+   "problem": "used the old tree shape",
+   "status": "fixed",
+   "change": "Changed to the shared nodes; answers unchanged. A solution saved in the old shape would no longer pass"
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "optimisation-and-runtime:assessment:2; code-generation:assessment:2",
+   "problem": "needed a remembered lesson example",
+   "status": "fixed",
+   "change": "Program or counts now in the question"
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "final:2",
+   "problem": "two right options overlapped",
+   "status": "fixed",
+   "change": "One is now the right-recursive mistake"
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "final:0; optimisation-and-runtime:assessment:4",
+   "problem": "reader's doubts",
+   "status": "fixed",
+   "change": "Prompts made specific"
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "stack-frames:check:0",
+   "problem": "assumes the base case",
+   "status": "fixed",
+   "change": "Explanation states n <= 1; prompt unchanged"
+  },
+  {
+   "round": "found while correcting",
+   "severity": "none",
+   "where": "local-optimisations:check:0; meaning:assessment:2",
+   "problem": "reader's doubts",
+   "status": "fixed",
+   "change": "No change: the lesson teaches propagation, and the defensible answers are all accepted"
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "liveness-analysis:exercise",
+   "problem": "A solution with no fixed-point test still passes: 'for _ in range(2)' around a plain 'for b in blocks' passes all 6 tests. The chain in this test is written so that forward order settles it in one round. Iterating until nothing changes is the point of the exercise.",
+   "status": "fixed",
+   "change": "Added a six-block graph with flow in both directions. Fixed loops of 2 and 3 rounds fail it in all 720 visiting orders; the solution and a differently written one pass. It replaces the weaker test of the same name."
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "scope-environments:exercise",
+   "problem": "No test assigns to a declared name. A version that reports every assignment passes all 7 tests, and so does one that looks only in the innermost scope, which would reject count = count + 1 inside a block. This was already so in the first version, and I missed it then.",
+   "status": "fixed",
+   "change": "Added a test that assigns to a declared name from its own scope and from two blocks further in. Resolvers that report every assignment, or look only in the innermost scopes, now fail."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "local-optimisations:exercise",
+   "problem": "Two wrong folders pass all 10 tests: one that checks only the left operand, and so crashes on 2 * x, and one that returns a neg node with its child unfolded, as in -(x + 2 * 3).",
+   "status": "fixed",
+   "change": "Added 2 * x left unchanged, and folding under a minus sign. Left-only, right-only and unfolded-child versions now fail."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "recursive-descent:exercise",
+   "problem": "A factor that calls int() on any token other than ( passes, but \"1 + )\" then stops with ValueError instead of SyntaxError.",
+   "status": "fixed",
+   "change": "Added 1 + ) to the error test. A factor that calls int() on any token now fails."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "type-checking:exercise",
+   "problem": "The operators -, <= and > are never used with valid operands, and neither is or. A checker that rejects all four passes.",
+   "status": "fixed",
+   "change": "Added a test that runs every operator with valid operands. Versions that reject -, /, <=, > or or now fail."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "recursive-descent",
+   "problem": "synchronize stops only at ;, which was enough before blocks existed. In fn f() { let = 1; print 2; } print 3; KiteParser reports a false second error at the closing brace and then drops print 3;. The lesson does not say so, while its own check question recommends recovery at ; and }.",
+   "status": "fixed",
+   "change": "Reproduced: a false second error at the closing brace, and print 3; lost. The lesson now says so and gives it as the reason why the project reports only the first syntax error."
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "scope-environments",
+   "problem": "Not quite true of the interpreter and VM as built. let x = 1; { fn show() { return x; } let x = 2; print show(); } prints 2, although only the outer x is declared above the function body. The brief says that a body may use only names declared above it. A learner who records scope distances, as Lesson 10 describes, or who resolves names to slots, as the second stretch goal asks, correctly gets 1, and the brief then tells them that the interpreter is right. The two reference engines agree, so comparing them does not show this. The first version had it too, and I missed it.",
+   "status": "fixed",
+   "change": "Both engines agree, so the rule was corrected and not the engines. Lesson 10, Lesson 12 and the brief now say that a function looks names up when its body runs, so a later let or fn can hide an outer name. Added a capstone test that passes such a function as a value, and a note to the slots stretch goal. All 11 capstone tests, 8 further hand-written programs and 3,935 of 4,000 random programs that pass and return functions agree in all four configurations; the other 65 were stopped for time or depth."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The rule promises agreement up to 100 calls, but the Lesson 12 interpreter can hit Python's default limit of 1000 earlier. A function that recurses from inside while, if, if and a few brackets works at f(90) but raises RecursionError in the interpreter at f(94) and f(99), while the VM prints the answer.",
+   "status": "fixed",
+   "change": "Reproduced: RecursionError at 99 calls with the default limit. The brief now says to call sys.setrecursionlimit(10000) in the interpreter; with it, 99 calls work."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "A comma is missing after the first item. Also, check_names does not look at the expression of a return outside a function, so return b; at top level reports one error and not two. The brief does not say which is right.",
+   "status": "fixed",
+   "change": "Added the comma. The language rules now say that the checker does not look at the expression of a misplaced return, which is what check_names does."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "hand-written-lexer:exercise",
+   "problem": "The solution still uses isalpha and isalnum, while the lesson now uses explicit sets. On x² the solution gives one IDENT, and the lesson's lexer gives IDENT and ERROR. The prompt does not say which letters count.",
+   "status": "fixed",
+   "change": "The prompt now says which letters and digits count, the solution uses the lesson's sets, and a test with x² and é rejects isalpha and isalnum. This changes the exercise prompt, not a lesson check prompt."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "stack-frames",
+   "problem": "The hardest new material has no practice before the capstone. No exercise or question uses CLOSURE, DEFINE against STORE, or an environment frame, and no lesson shows the compiler and the full VM joined and running Kite source.",
+   "status": "fixed",
+   "change": "Added a question to the code-generation assessment on a VM that ignores the environment saved by CLOSURE; I ran all four options on such a VM. It was added, not swapped in, because lesson check prompts must not change. Lesson 15 now gives the one-line joined run, which I ran: same instructions, prints 2. There is still no coding exercise on closures before the capstone."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "scope-environments",
+   "problem": "With this resolver's source order, that gives a different result from the restated rule. In let x = 1; { fn show() { print x; } let x = 2; show(); } the recorded distance leads to the outer x and prints 1, while Kite prints 2. The new paragraph below describes the case but does not connect it to the recorded distance.",
+   "status": "fixed",
+   "change": "The sentence now says the recorded distance is safe only if the resolver collects every declaration in the scope first."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "stack-frames",
+   "problem": "There is a question on closures in the VM now, but still no coding exercise on CALL, RETURN or CLOSURE before the capstone asks for them.",
+   "status": "open",
+   "change": "Left for a later revision: no coding exercise covers CALL, RETURN or CLOSURE before the capstone."
+  }
+ ],
+ "executed": [
+  "All Python and JavaScript lesson programs, on Python 3.12.16 and Node, in the sandbox; output compared with the printed output",
+  "All 15 coding-exercise solutions and starters, both predict exercises, at least two wrong versions and one differently written correct solution for each coding exercise, and every proposed new test against the solution and a wrong version",
+  "The lesson pieces joined in lesson order: Lesson 4 lexer, Lesson 7 parser, Lesson 11 checker, Lesson 12 interpreter, Lesson 14 compiler and VM",
+  "A complete Kite: the Lesson 4 lexer unchanged, plus parser, checker, folder, interpreter, compiler and VM that I had to write. All 9 capstone tests agree in all four configurations; milestone counts of 4 folds and 15 to 7 instructions confirmed",
+  "Python 3.14 and 3.15 GC status checked at https://docs.python.org/3/whatsnew/3.15.html, the JIT being off unless PYTHON_JIT=1 at https://docs.python.org/3/using/configure.html and https://docs.python.org/3/whatsnew/3.14.html, V8 tiers at https://v8.dev/blog/maglev, Lua 5.0's register VM at https://www.lua.org/doc/jucs05.pdf, Windows x64 argument registers at https://learn.microsoft.com/en-us/cpp/build/x64-calling-convention, LOAD_SMALL_INT at https://docs.python.org/3/library/dis.html, G1 as default at https://openjdk.org/jeps/523: the course text holds"
+ ],
+ "notChecked": [
+  "The dis listings on Python 3.14 and 3.15: only 3.12 was run",
+  "Dalvik, Ruby 1.9 and YARV, Bison's LALR(1) default, Emacs Lisp history, Go and Clang lexers, GCC's parser: judged from knowledge, not looked up. The System V register order was confirmed only from secondary sources",
+  "The six resource links were not all opened",
+  "How exercises and questions look in the live site",
+  "A context search I ran returned one line from another reader's blind check of this course (81 of 83 agree) and snippets of another course's review. I did not use either"
+ ]
+}

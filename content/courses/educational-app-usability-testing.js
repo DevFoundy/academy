@@ -346,7 +346,7 @@ Remove friction from the interface, not from the learning. A usability study sho
 :::example Separating friction from challenge
 A synthetic fractions app asks learners to add 1/3 and 1/4. In a pilot session, Amara (synthetic, age 10) gets the answer wrong. Was that a usability problem or a learning problem?
 
-The facilitator looks closer. Amara typed "7/12" correctly in her head but the input box only accepted one digit in the denominator, so it showed "7/1". That is a **usability** problem: the widget got in the way of a correct answer. A second learner, Ben (synthetic), typed "2/7", adding numerators and denominators. That is a **learning** issue: the interface worked, and Ben showed a known misconception.
+The facilitator looks closer. Amara had worked out 7/12 correctly, but the input box only accepted one digit in the denominator, so it showed "7/1". That is a **usability** problem: the widget got in the way of a correct answer. A second learner, Ben (synthetic), typed "2/7", adding numerators and denominators. That is a **learning** issue: the interface worked, and Ben showed a known misconception.
 
 To keep these apart, the team changes its plan. For usability tasks, it uses fraction questions learners can already answer, confirmed with their teacher, so that failures point at the interface. Learning effectiveness becomes a separate, later study with a pre-test and post-test.
 :::
@@ -647,8 +647,8 @@ Example: 40-minute lesson, 90 s login, 40 MB, 20 Mbps, 30 devices gives \`{ load
             type: "code",
             prompt: "Complete the expression that computes total download time in seconds when every device downloads the same assets over a shared connection.",
             language: "javascript",
-            code: "const loadSeconds = (assetMB * 8 * ____) / bandwidthMbps;",
-            accept: ["devices"],
+            code: "const devices = 30; // devices downloading at once\nconst loadSeconds = (assetMB * 8 * ____) / bandwidthMbps;",
+            accept: ["devices", "30"],
             explain: "Each device downloads the full asset size, so total megabits is assetMB × 8 × devices, divided by the shared bandwidth.",
           },
           {
@@ -2728,19 +2728,19 @@ A consistent log format makes notes fast to write and easy to analyse. Each line
 00:05 T1 start
 00:31 T1 error tapped star icon
 00:48 T1 error tapped star icon
-01:10 T1 assist A1
-01:42 T1 end success-assisted
+01:10 T1 assist A2
+01:42 T1 end assisted
 01:50 T2 start
 02:35 T2 quote "is this the again button?"
 02:41 T2 end success
 \`\`\`
 
-Typical event codes are \`start\`, \`end\` (with an outcome), \`error\` (an action that moves away from the goal), \`assist\` (with its level), \`quote\` and \`note\`. Agree the codes with your team before the first session and put them on the data sheet.
+Typical event codes are \`start\`, \`end\` (with an outcome), \`error\` (an action that moves away from the goal), \`assist\` (with its level), \`quote\` and \`note\`. An \`end\` line carries one of the four success levels from module 6: \`success\`, \`minor-issue\`, \`assisted\` or \`failure\`. A task counts as \`assisted\` when it was completed only after help above a neutral prompt (A2 or higher on the assist ladder). Agree the codes with your team before the first session and put them on the data sheet.
 
 :::example From log to per-task summary
 From the log above:
 
-- **T1** started at 00:05 and ended at 01:42, so it took 97 seconds. It had 2 errors and 1 assist, and the outcome was success with assistance.
+- **T1** started at 00:05 and ended at 01:42, so it took 97 seconds. It had 2 errors and 1 assist, and the outcome was \`assisted\`, because the help went beyond a neutral prompt.
 - **T2** took 51 seconds (01:50 to 02:41), with no errors or assists, and was a success. The quote is a valuable clue for the finding about the replay icon.
 
 You can do this by hand for one session, but with ten participants and four tasks, it is 40 summaries. Turning the log into numbers with code makes the summaries consistent and removes arithmetic mistakes.
@@ -2788,7 +2788,7 @@ Prepare a data sheet template with the task list, success criteria, error exampl
 
 Ignore other events such as \`quote\` and \`note\`. You can assume every task has one \`start\` and one \`end\`.
 
-Example: the log in the lesson gives \`T1: { seconds: 97, errors: 2, assists: 1, outcome: "success-assisted" }\` and \`T2: { seconds: 51, errors: 0, assists: 0, outcome: "success" }\`.`,
+Example: the log in the lesson gives \`T1: { seconds: 97, errors: 2, assists: 1, outcome: "assisted" }\` and \`T2: { seconds: 51, errors: 0, assists: 0, outcome: "success" }\`.`,
             starter: `function toSeconds(mmss) {
   // "01:42" -> 102
   return 0;
@@ -2835,7 +2835,7 @@ function summariseLog(lines) {
               },
               {
                 name: "summarises T1 from the lesson log",
-                check: "(() => { const r = summariseLog(['00:05 T1 start', '00:31 T1 error tapped star icon', '00:48 T1 error tapped star icon', '01:10 T1 assist A1', '01:42 T1 end success-assisted']); return r.T1.seconds === 97 && r.T1.errors === 2 && r.T1.assists === 1 && r.T1.outcome === 'success-assisted'; })()",
+                check: "(() => { const r = summariseLog(['00:05 T1 start', '00:31 T1 error tapped star icon', '00:48 T1 error tapped star icon', '01:10 T1 assist A2', '01:42 T1 end assisted']); return r.T1.seconds === 97 && r.T1.errors === 2 && r.T1.assists === 1 && r.T1.outcome === 'assisted'; })()",
               },
               {
                 name: "ignores quotes and handles several tasks",
@@ -2907,7 +2907,7 @@ An **assist** is any help the facilitator gives towards completing the task. Giv
 | A3 | General hint about the area | "It might be somewhere on this screen." |
 | A4 | Show or end the task | Demonstrate, or say "Let's move on to the next one" |
 
-Record each assist in the log with its level. A task completed after A3 or A4 is not an unassisted success. Your success definitions (module 6) should say how assisted completions are counted.
+Record each assist in the log with its level. A task completed after A2 or A3 is \`assisted\`, not an unassisted success. If you have to demonstrate or end the task (A4), the participant did not complete it, so record \`failure\`. Module 6 defines these levels.
 
 :::example Handling a stuck learner
 In a synthetic session, Nia (synthetic, age 8) has spent two minutes looking for this week's prizes, has tapped the same icon four times and says, "I can't find it."
@@ -2915,7 +2915,7 @@ In a synthetic session, Nia (synthetic, age 8) has spent two minutes looking for
 1. **A1**: "What are you looking for?" Nia: "The prizes. There should be a trophy." (A useful insight into her expectation.)
 2. **A2**: The facilitator re-reads the card. Nia tries the menu but still cannot find it.
 3. **A3**: "It might be on this first screen." Nia scrolls down and finds the prizes at the bottom.
-4. The note-taker logs \`A1\`, \`A2\`, \`A3\` and \`end success-assisted\`.
+4. The note-taker logs \`A1\`, \`A2\`, \`A3\` and \`end assisted\`.
 
 The facilitator then says, "Thanks, that was really helpful. That one was tricky, and it helps us make it easier." Nia leaves the task feeling she helped, not that she failed.
 :::
@@ -3075,7 +3075,7 @@ Print the assist ladder and the distress steps in the moderator guide and practi
               "\"P04 did badly on T2\"",
               "\"P04 hated the menu\"",
               "\"Menu design must be changed\"",
-              "\"03:12 T2 error opened menu, closed it; 03:40 T2 quote 'I don't know where it is'; 03:55 T2 end gave-up\"",
+              "\"03:12 T2 error opened menu, closed it; 03:40 T2 quote 'I don't know where it is'; 03:55 T2 end failure\"",
             ],
             answer: 3,
             feedback: [
@@ -3167,7 +3167,7 @@ Five learners attempt "start today's practice". The data sheet shows:
 - Binary success (success or minor-issue): 3 of 5.
 - Times for binary successes: 48, 52 and 75 seconds, so the median is 52 seconds.
 
-The mean of *all five* times would be 115 seconds, inflated by an assisted attempt and a failure that ran to the time limit. Neither number describes a typical successful start.
+The mean of *all five* times would be 115 seconds, inflated by an assisted attempt and a failure that ran to the time limit. That figure does not describe a typical successful start.
 :::
 
 :::warning Common mistake
@@ -4543,20 +4543,20 @@ Revising only the code exercises and skipping ethics. In a real study, an ethics
           },
           {
             type: "scenario",
-            scenario: "A report recommends: \"Improve the audio.\" The evidence is that four of five learners did not recognise the speaker icon as a way to hear a word again.",
+            scenario: "A report recommends: \"Fix assignments.\" The evidence is that four of five teachers believed an assignment had reached pupils after they tapped Save, but Save only stores a draft.",
             prompt: "Which recommendation is best supported by the evidence?",
             options: [
-              "Replace the icon with a 48-pixel orange button in the top right corner",
-              "Improve the audio quality of the spoken words, as the report says",
-              "Remove audio entirely, because four of five learners did not use it",
-              "Add a labelled replay control by each word, then retest",
+              "Make teachers complete a tutorial about saving before their first task",
+              "Send every assignment to pupils automatically as soon as it is saved",
+              "Add a 56-pixel green Send button in the bottom right corner of the page",
+              "Label Save draft and Send apart, show who received it, then retest",
             ],
             answer: 3,
             feedback: [
-              "This specifies details the evidence does not support.",
-              "Audio quality was not the problem observed.",
-              "Learners wanted to replay audio; they could not find how.",
-              "Correct: it addresses the observed problem, discoverability, and plans verification.",
+              "A tutorial leaves the misleading label and missing status in place, and adds work for every teacher.",
+              "Teachers saving unfinished work would send it by mistake, which creates a worse problem.",
+              "This fixes size, colour and position, none of which the evidence covers.",
+              "Correct: it targets the false belief that saving means sending, and plans a check that the change worked.",
             ],
             explain: "Good recommendations target the observed problem, explain why, stay within the evidence and include a retest.",
           },
@@ -4593,10 +4593,10 @@ Whichever route you take, record screen and audio only, never webcam video, use 
 **Loading your data sheet.** Keep one row per participant per task, with the columns your summary code needs, for example:
 
 \`\`\`text
-participant,taskId,level,seconds,seq
-P01,find-homework,success,48,6
-P01,submit-quiz,assisted,131,3
-P02,find-homework,minor-issue,75,5
+participant,taskId,level,seconds,errors,assists,seq
+P01,find-homework,success,48,0,0,6
+P01,submit-quiz,assisted,131,3,1,3
+P02,find-homework,minor-issue,75,1,0,5
 \`\`\`
 
 If you save it as JSON (an array of objects), \`JSON.parse(text)\` gives you the rows directly. For a simple CSV like this one, with no commas or quotes inside cells, split it yourself and convert the number columns:
@@ -4609,19 +4609,21 @@ function parseSimpleCsv(text) {
     const cells = row.split(",");
     const record = Object.fromEntries(columns.map((name, i) => [name, cells[i]]));
     record.seconds = Number(record.seconds);
-    record.seq = Number(record.seq);
+    record.errors = Number(record.errors);
+    record.assists = Number(record.assists);
+    record.seq = record.seq ? Number(record.seq) : null; // empty cell: no rating
     return record;
   });
 }
 \`\`\`
 
-Notes and quotes often contain commas, so keep them in a separate file, or use JSON, rather than in this sheet.`,
+SUS has one set of ten responses per participant, not per task, so keep those in a second file keyed by participant code. Notes and quotes often contain commas, so keep them in a separate file too, or use JSON. With younger children, leave \`seq\` empty if you used a face-based rating instead, and record that rating separately. The parser turns an empty \`seq\` cell into \`null\`, because \`Number("")\` would give 0. Filter out the \`null\` values before you average.`,
     requirements: [
       "The research plan states at least two specific research questions, the user group, participant criteria, method with justification, classroom or usage conditions, and the sample size with its limits",
       "Consent materials cover purpose, activities, recording, data use, retention and deletion date, the right to withdraw at any time, and separate options for recording and clip use",
       "The task script contains at least three neutral task scenarios with success criteria, time limits, an assist ladder, stop rules and a read-aloud welcome",
-      "The data sheet records, for every participant and task, a success level, time in seconds, errors, assists and SEQ rating, plus ten SUS responses per participant, using participant codes only",
-      "Analysis code computes SUS scores, counts per success level, median time for successful attempts, a t interval for mean SUS and adjusted Wald intervals for completion, and runs without errors on the data sheet",
+      "The data sheet records, for every participant and task, a success level, time in seconds, errors, assists and SEQ rating (or a child-friendly rating for younger children), and, in a second file, ten SUS responses for each adult and each teenager who understood every item in a pilot, using participant codes only",
+      "Analysis code computes SUS scores, counts per success level, median time for successful attempts, a t interval for mean SUS where SUS was used, adjusted Wald intervals for completion, and runs without errors on the data sheet",
       "The report presents at least five findings, each with evidence (participants affected and user group), a Nielsen severity rating, an impact × frequency priority and a recommendation, ranked by a stated rule",
       "The report includes method, what works, measures with n and intervals, and a limitations section that states what the study did not show, including learning outcomes and any simulated data",
     ],
@@ -4649,10 +4651,10 @@ Notes and quotes often contain commas, so keep them in a separate file, or use J
       {
         id: "run-sessions",
         title: "Run the sessions or the documented simulation",
-        description: "Run at least 3 to 5 sessions using the frozen script, logging timestamped observations, assists, SEQ and SUS responses.",
+        description: "Run at least 3 to 5 sessions using the frozen script, logging timestamped observations and assists, plus SEQ and SUS responses (or a child-friendly rating for younger children).",
         checks: [
           "Each session has a timestamped log using agreed event codes",
-          "Every participant has a complete or explicitly incomplete SUS record",
+          "Every participant who was given SUS has a complete or explicitly incomplete record, and younger children have a child-friendly rating or a note that it is missing",
           "Any withdrawals or early endings are recorded and handled as the consent materials promised",
         ],
       },
@@ -4818,22 +4820,23 @@ Notes and quotes often contain commas, so keep them in a separate file, or use J
         explain: "Informed consent covers purpose, activities, recording and data use, risks and the freedom to withdraw.",
       },
       {
-        type: "single",
-        prompt: "During a session, a child discloses something suggesting they are at risk of harm. Which action is correct?",
+        type: "scenario",
+        scenario: "You are coding open-text comments from a study with 14-year-olds. One comment suggests that the writer is being bullied and is thinking about self-harm. The session ended two days ago.",
+        prompt: "What should you do?",
         options: [
-          "Keep it confidential, because research participants are promised confidentiality",
-          "Note it in the session log for the report",
-          "Do not promise secrecy; report it to the school's safeguarding lead following its procedure",
-          "Ask detailed questions to establish the facts",
+          "Add it to the findings as a wellbeing theme, without the participant code",
+          "Message the pupil privately to check how serious the comment really is",
+          "Delete the comment as off-topic data so that nobody can trace the pupil",
+          "Tell the safeguarding lead today and follow the school's procedure",
         ],
-        answer: 2,
+        answer: 3,
         feedback: [
-          "Research confidentiality does not cover risks of harm, and information sheets should say so.",
-          "Disclosures do not belong in research data or reports.",
-          "Correct: confidentiality has limits when a child may be at risk.",
-          "Investigating is not the researcher's role.",
+          "A risk of harm needs action for that pupil. A theme in a report gives them no help.",
+          "Assessing risk is not your role, and private contact with a pupil breaks safeguarding rules.",
+          "Deleting it removes information that the school needs in order to protect the pupil.",
+          "Correct: a written disclosure needs the same prompt safeguarding response as a spoken one.",
         ],
-        explain: "If anyone is in immediate danger, call emergency services. Otherwise, listen, do not investigate, do not promise secrecy, and report through the school's safeguarding procedure, following local law.",
+        explain: "Confidentiality has limits when a child may be at risk, whenever and however you learn of it. If anyone is in immediate danger, call emergency services. Do not investigate; pass the concern to the safeguarding lead.",
       },
       {
         type: "fill",
@@ -4931,19 +4934,19 @@ You want to know which pupils still need to finish.`,
       },
       {
         type: "single",
-        prompt: "Why should theme frequency be counted in unique participants rather than notes?",
+        prompt: "Six participants attempted a task. The theme \"replay control not found\" has nine notes: seven from P02, one from P04 and one from P05. Which frequency should you report?",
         options: [
-          "Because counting participants makes every finding look more frequent",
-          "Because SUS scoring requires one value per participant per task",
-          "So that one person's many notes cannot dominate the analysis",
-          "Because notes vary in length, so counting them is inconsistent",
+          "0.17 (1 of 6 participants)",
+          "0.50 (3 of 6 participants)",
+          "1.00 (capped, as notes exceed people)",
+          "1.50 (9 notes over 6 participants)",
         ],
-        answer: 2,
+        answer: 1,
         feedback: [
-          "Counting participants usually gives lower, more honest frequencies.",
-          "SUS scoring is unrelated to theme counts.",
-          "Correct: frequency describes how many people were affected.",
-          "Notes are the evidence; the issue is that one person can produce many of them.",
+          "This counts only the participant with the most notes and drops P04 and P05.",
+          "Correct: P02, P04 and P05 were affected, so the frequency is 3 divided by 6.",
+          "Capping hides the error: the notes were never a count of people.",
+          "A frequency above 1 shows that notes were counted instead of participants.",
         ],
         explain: "Frequency answers how many people a problem affected, so each participant counts once.",
       },
@@ -4967,12 +4970,13 @@ You want to know which pupils still need to finish.`,
       },
       {
         type: "short",
-        prompt: "A parent consented to a recording of their child for internal team use only. Describe how you would present this child's struggle with a key task in a public talk, and why.",
-        modelAnswer: "I would not show the clip, because the consent only covers internal team use, and persuasion does not justify going beyond consent. Instead I would use an anonymised description or a short transcript excerpt with a participant code, or seek fresh, specific consent for public use. Any clip used internally would show only the screen and audio, with no names or faces, and would follow the original deletion date.",
+        prompt: "Your information sheet says participants can withdraw their data until 30 June, before results are combined. On 10 June a teacher asks to withdraw. Her quote and observations are already in your draft report. What do you do, and why?",
+        modelAnswer: "I would honour the request, because it arrives before the stated date and no reason is needed. I would remove her quote and observations from the draft, delete her recording and data as the consent materials describe, recalculate counts, scores and intervals without her, and confirm to her that this is done. I would not try to persuade her to stay or take back anything she was given for taking part.",
         keyPoints: [
-          "Use stays within the consent given; public use is not covered",
-          "Use an anonymised description or transcript with a participant code, or seek new consent",
-          "Minimise identifying content and respect the deletion date",
+          "The request is within the stated date, so it is honoured without asking for a reason",
+          "Remove her quote and observations and delete her data as promised",
+          "Recalculate results without her and confirm to her that it is done",
+          "No persuasion and no penalty, such as losing an incentive",
         ],
       },
     ],

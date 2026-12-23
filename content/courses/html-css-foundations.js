@@ -304,7 +304,7 @@ A quick self-test: read only your headings aloud, in order. If they sound like a
             prompt: `This recipe page has a broken structure. Fix it so that:
 
 - the \`<html>\` element declares the language as English with \`lang="en"\`
-- the \`<head>\` has a descriptive \`<title>\`
+- the \`<head>\` has a descriptive \`<title>\` that includes the recipe's name
 - there is **exactly one** \`<h1>\`, naming the recipe
 - "Ingredients" and "Method" are \`<h2>\` section headings
 - no heading levels are skipped (this short page needs no \`h4\`, \`h5\` or \`h6\`)
@@ -347,8 +347,9 @@ Keep "Serves 8" on the page, but as a paragraph, not a heading.`,
   </body>
 </html>`,
             checks: [
-              { description: "The html element has a non-empty lang attribute", selector: "html", attr: { name: "lang", nonEmpty: true } },
-              { description: "The head contains a title element", selector: "head title" },
+              { description: "The html element has lang=\"en\"", selector: "html", attr: { name: "lang", value: "en" } },
+              { description: "The title includes the recipe's name", selector: "head title", text: "Lemon" },
+              { description: "Serves 8 is kept as a paragraph", selector: "p", text: "Serves 8" },
               { description: "There is exactly one h1", selector: "h1", min: 1, max: 1 },
               { description: "Ingredients is an h2", selector: "h2", text: "Ingredients" },
               { description: "Method is an h2", selector: "h2", text: "Method" },
@@ -476,7 +477,7 @@ Use a list whenever you have a group of similar items. Screen readers announce l
 
 - \`<ul>\` (unordered list) when the order doesn't matter: features, ingredients, navigation links.
 - \`<ol>\` (ordered list) when the order matters: steps in a method, a top-ten ranking.
-- Each item is an \`<li>\`, and \`<li>\` is the only element allowed directly inside \`<ul>\` or \`<ol>\`.
+- Each item is an \`<li>\`. Apart from \`<script>\` and \`<template>\`, \`<li>\` is the only element allowed directly inside \`<ul>\` or \`<ol>\`.
 
 A navigation menu is a list of links, which is why the example puts \`<ul>\` inside \`<nav>\`. If you don't want bullet points, remove them with CSS (\`list-style: none\`), not by abandoning the list.
 
@@ -636,8 +637,7 @@ The clickable \`<span>\` elements must be gone.`,
       <li><a href="/">Home</a></li>
       <li><a href="/contact">Contact</a></li>
     </ul>
-  </nav>
-</header>`,
+    <!-- the closing tags are not shown -->`,
             accept: ["nav"],
             explain: "The nav element marks a group of major navigation links as a navigation landmark, so users can jump straight to it.",
           },
@@ -1399,12 +1399,12 @@ Write most of your styles with single class selectors (\`.card\`, \`.card-title\
             type: "predict",
             title: "Which colour wins?",
             language: "css",
-            code: `p      { color: black; }
-.intro { color: blue; }
-p      { color: green; }`,
-            prompt: "These rules apply to the HTML `<p class=\"intro\">Hello</p>`. What colour is the text? Answer with one colour word.",
-            accept: ["blue"],
-            explain: "No declaration is !important, so the cascade moves to specificity. The class selector .intro is more specific than the type selector p, so blue wins. Source order would only decide between the two p rules, and only if .intro didn't match.",
+            code: `.notice  { color: green; }
+p.notice { color: purple; }
+p        { color: orange; }`,
+            prompt: "These rules apply to the HTML `<p class=\"notice\">Hello</p>`. What colour is the text? Answer with one colour word.",
+            accept: ["purple"],
+            explain: "No declaration is !important, so the cascade moves to specificity. p.notice has one class and one type (0,1,1), which beats .notice (0,1,0) and p (0,0,1), so purple wins even though the orange rule comes last.",
           },
           check: [
             {
@@ -1700,7 +1700,7 @@ Text isn't the only thing that needs contrast. WCAG 2.2 success criterion **1.4.
 - the heading size uses rem too, such as \`1.75rem\`
 - the text colour is dark enough for at least 4.5:1 on white, such as \`#767676\` or darker
 
-Write each declaration with a space after the colon, as in the lesson, so the automatic checks can read it. The checks confirm the units and that the pale grey has gone. Confirm your new colour's ratio yourself with a contrast checker.`,
+Write each declaration with a space after the colon, as in the lesson, so the automatic checks can read it. The checks only look for text in your stylesheet, so a pass does not prove the page is readable. Open it in a browser, compare it with the solution and confirm your new colour's ratio with a contrast checker.`,
             starter: `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1920,7 +1920,7 @@ Here is the surprise that catches almost every beginner. By default, \`width\` s
 The margin adds a further 16px of space on each side, so the card *occupies* 376px of horizontal room, but its visible box (border included) is 344px.
 
 :::warning Misconception: "width: 300px makes the box 300 pixels wide"
-Under the default \`box-sizing: content-box\`, it makes the *content* 300 pixels wide. Add padding and borders and the box grows. This is why two "50% wide" columns with padding don't fit side by side: each is 50% plus its padding and border, so together they exceed 100%.
+Under the default \`box-sizing: content-box\`, it makes the *content* 300 pixels wide. Add padding and borders and the box grows. This is why two floated or inline-block "50% wide" columns with padding don't fit side by side: each is 50% plus its padding and border, so together they exceed 100%.
 :::
 
 ## The fix: border-box
@@ -1968,7 +1968,7 @@ If a margin escapes its parent, adding a little padding to the parent, or making
 
 ## Block and inline boxes
 
-The box model applies fully to **block** elements such as \`<p>\`, \`<div>\` and \`<section>\`, which start on a new line and fill the available width. **Inline** elements such as \`<a>\`, \`<span>\` and \`<strong>\` sit within a line of text. Setting \`width\` or \`height\` on them has no effect, and their vertical padding and margin don't push surrounding lines apart. If you need an inline element to behave like a box, for example a link styled as a button, use \`display: inline-block\` or make it a flex item.
+The box model applies fully to **block** elements such as \`<p>\`, \`<div>\` and \`<section>\`, which start on a new line and fill the available width. **Inline** elements such as \`<a>\`, \`<span>\` and \`<strong>\` sit within a line of text. Setting \`width\` or \`height\` on them has no effect, and their vertical padding and margin don't push surrounding lines apart. Images are the main exception: they sit in the line but can be sized. If you need an inline element to behave like a box, for example a link styled as a button, use \`display: inline-block\` or make it a flex item.
 
 ## Check your arithmetic in developer tools
 
@@ -2134,7 +2134,7 @@ Flexbox can change the visual order of items with \`flex-direction: row-reverse\
 - move onto a new line on narrow screens instead of overflowing
 - line up along their centres on the cross axis
 
-Keep the links in the same order in the HTML, so keyboard and screen reader order matches what people see. Write each declaration with a space after the colon, as in the lesson, so the automatic checks can read it.`,
+Keep the links in the same order in the HTML, so keyboard and screen reader order matches what people see. Write each declaration with a space after the colon, as in the lesson, so the automatic checks can read it. The checks only look for text in your stylesheet, so a pass does not prove the layout works. Use the same declarations as the lesson, then open the page in a browser and compare it with the solution.`,
             starter: `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -2393,7 +2393,7 @@ When you catch yourself fighting Flexbox to make wrapped items line up into colu
         questions: [
           {
             type: "single",
-            prompt: "Two side-by-side columns each have `width: 50%; padding: 1rem;` and the default box-sizing. What happens?",
+            prompt: "Two columns are floated left, side by side. Each has `width: 50%; padding: 1rem;` and the default box-sizing. What happens?",
             options: [
               "Together they exceed the container, so the second column wraps",
               "They fit exactly, because padding is inside the width by default",
@@ -2587,10 +2587,10 @@ On touch screens, small links and buttons are easy to miss. WCAG 2.2 added succe
 
 - add a viewport meta tag with \`content="width=device-width, initial-scale=1"\` to the head, and don't disable zoom
 - replace the fixed-width image rule with a fluid one (\`max-width: 100%\` and \`height: auto\`)
-- rewrite the media query mobile-first: base styles for one column, and a \`min-width\` media query that adds the second column
+- rewrite the media query mobile-first: remove the fixed 600px column, use base styles for one column, and add the second column in a \`min-width\` media query
 - keep the image's meaningful alt text
 
-The checks look for the viewport tag without zoom disabled, the fluid image rule with the fixed \`width: 600px\` gone, a \`min-width\` media query in place of the \`max-width: 700px\` one, and the alt text. Write each declaration with a space after the colon so the checks can read it.`,
+The checks look for the viewport tag without zoom disabled, the fluid image rule with the fixed \`width: 600px\` gone, the fixed \`600px\` column gone, a \`min-width\` media query in place of the \`max-width: 700px\` one, and the alt text. Write each declaration with a space after the colon so the checks can read it. The CSS checks only look for text in your stylesheet, so a pass does not prove the page works. Open it in a browser and compare it with the solution.`,
             starter: `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -2642,6 +2642,7 @@ The checks look for the viewport tag without zoom disabled, the fluid image rule
               { description: "A viewport meta tag sets width=device-width", selector: "meta[name=\"viewport\"][content*=\"width=device-width\"]" },
               { description: "Zoom is not disabled", selector: "meta[name=\"viewport\"][content*=\"user-scalable=no\"], meta[name=\"viewport\"][content*=\"user-scalable=0\"], meta[name=\"viewport\"][content*=\"maximum-scale=1\"]", min: 0, max: 0 },
               { description: "The fixed 600px image width has been removed", selector: "style", text: "width: 600px", min: 0, max: 0 },
+              { description: "The fixed 600px grid column has been removed", selector: "style", text: "grid-template-columns: 600px", min: 0, max: 0 },
               { description: "Images are fluid (max-width: 100%)", selector: "style", text: "max-width: 100%" },
               { description: "The style element contains a media query", selector: "style", text: "@media" },
               { description: "The media query is mobile-first (uses min-width)", selector: "style", text: "min-width" },
@@ -2805,7 +2806,9 @@ Put your mouse aside and press Tab from the top of your page. Can you see where 
 - the first element in the body is a skip link, \`<a href="#main">\`, and the \`<main>\` has \`id="main"\`
 - the fake \`div\` button becomes a real \`<button type="button">\`, and no \`div\` or \`span\` has an \`onclick\`
 - the \`outline: none\` rule is deleted and replaced with a \`:focus-visible\` rule that draws a clear outline
-- the animation is switched off inside a \`@media (prefers-reduced-motion: reduce)\` rule`,
+- the animation is switched off inside a \`@media (prefers-reduced-motion: reduce)\` rule
+
+Write each declaration and the media query with a space after the colon, as in the lesson, so the automatic checks can read them. The CSS checks only look for text in your stylesheet, so a pass does not prove the page works. Open it in a browser, test it with the keyboard and the reduce motion setting, and compare it with the solution.`,
             starter: `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -2857,11 +2860,13 @@ Put your mouse aside and press Tab from the top of your page. Can you see where 
             checks: [
               { description: "The first element in the body is a skip link to #main", selector: "body > a[href=\"#main\"]:first-child" },
               { description: "The main element has id=\"main\"", selector: "main#main" },
-              { description: "The page has a real button", selector: "main button" },
+              { description: "The page has a real button with type=\"button\"", selector: "main button[type=\"button\"]" },
               { description: "No div or span has an onclick handler", selector: "div[onclick], span[onclick]", min: 0, max: 0 },
               { description: "The outline: none rule has been removed", selector: "style", text: "outline: none", min: 0, max: 0 },
+              { description: "No outline:none rule is left, even written without a space", selector: "style", text: "outline:none", min: 0, max: 0 },
               { description: "A :focus-visible rule is defined", selector: "style", text: ":focus-visible" },
-              { description: "Motion is reduced with prefers-reduced-motion", selector: "style", text: "prefers-reduced-motion" },
+              { description: "A media query uses prefers-reduced-motion: reduce", selector: "style", text: "prefers-reduced-motion: reduce" },
+              { description: "The stylesheet switches the animation off with animation: none", selector: "style", text: "animation: none" },
             ],
             hints: [
               "Put <a href=\"#main\">Skip to main content</a> straight after <body>, before the header.",
@@ -2927,13 +2932,14 @@ Typical errors it finds:
 
 - **Duplicate \`id\` values.** IDs must be unique. A duplicate can break \`label\` connections, skip links and \`aria-describedby\`, because they all point to one ID.
 - **Elements in places they aren't allowed**, such as a \`<div>\` directly inside a \`<ul>\` or a block element inside a \`<p>\`.
-- **Missing required attributes**, such as an \`<img>\` without \`alt\`.
+- **Missing required attributes**, such as an \`<img>\` without \`alt\` (the standard allows only a few narrow exceptions).
+- **Skipped heading levels**, such as an \`h1\` followed straight by an \`h4\`.
 - **Unclosed or stray tags**, the mistakes the browser's parser silently repairs.
 
 Read the first error first. One unclosed element can cause a cascade of follow-on errors, and fixing it often makes several others disappear.
 
 :::warning Misconception: "If the validator passes, the page is accessible"
-The validator checks that HTML is well formed, not that it makes sense. It will happily accept \`alt="image"\`, a heading outline that skips from h1 to h5, grey text with 2:1 contrast, and a "button" made from a link that goes nowhere. Valid HTML is a foundation, not proof of accessibility.
+The validator checks that HTML is well formed, not that it makes sense. It will happily accept \`alt="image"\`, a heading that says nothing useful, grey text with 2:1 contrast, and a "button" made from a link that goes nowhere. Valid HTML is a foundation, not proof of accessibility.
 :::
 
 ## Automated accessibility checks
@@ -2967,13 +2973,20 @@ When you find a problem, fix it at its source. If a heading looks wrong, fix the
             type: "code",
             language: "html",
             title: "Fix the validator's errors",
-            prompt: `The validator reports several errors on this contact page. Fix them so that:
+            prompt: `The validator reports several errors on this contact page. The page also has two \`<h1>\` headings, which muddles the outline even though the validator may not flag it. Fix the page so that:
 
 - only **one** element has \`id="email"\` (the input), and the label's \`for\` matches it
 - the image has an \`alt\` attribute (the logo links home, so name the destination)
 - the list contains only \`<li>\` elements directly inside the \`<ul>\`
 - the page has exactly one \`<h1>\``,
-            starter: `<header>
+            starter: `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Contact us | Riverside Library</title>
+</head>
+<body>
+<header>
   <a href="/"><img src="logo.svg"></a>
 </header>
 <main>
@@ -2989,8 +3002,17 @@ When you find a problem, fix it at its source. If a heading looks wrong, fix the
     <p id="email">We never share your address.</p>
     <button type="submit">Send</button>
   </form>
-</main>`,
-            solution: `<header>
+</main>
+</body>
+</html>`,
+            solution: `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Contact us | Riverside Library</title>
+</head>
+<body>
+<header>
   <a href="/"><img src="logo.svg" alt="Riverside Library home page"></a>
 </header>
 <main>
@@ -3006,7 +3028,9 @@ When you find a problem, fix it at its source. If a heading looks wrong, fix the
     <p id="email-hint">We never share your address.</p>
     <button type="submit">Send</button>
   </form>
-</main>`,
+</main>
+</body>
+</html>`,
             checks: [
               { description: "Exactly one element has id=\"email\"", selector: "[id=\"email\"]", min: 1, max: 1 },
               { description: "The email input has id=\"email\"", selector: "input#email" },
@@ -3033,7 +3057,7 @@ When you find a problem, fix it at its source. If a heading looks wrong, fix the
               answers: [0, 1],
               feedback: [
                 "Yes: duplicate IDs are an error in HTML.",
-                "Yes: alt is required on img elements, so leaving it out is reported as an error.",
+                "Yes: apart from a few narrow exceptions, a missing alt is reported as an error.",
                 "No: the validator can see that alt exists, not whether its content is accurate.",
                 "No: the validator checks HTML, not colours. Use a contrast checker.",
               ],
@@ -3132,21 +3156,21 @@ button { font: inherit; }`,
           },
           {
             type: "multi",
-            prompt: "A page passes the HTML validator with zero errors. Which problems could it still have? Select all that apply.",
+            prompt: "A library's events page passes the HTML validator with zero errors, so a colleague wants to publish it without more tests. Which problems could visitors still meet? Select all that apply.",
             options: [
-              "Grey text with a contrast ratio of 2.5:1",
+              "A column that is too wide for a phone",
+              "Alt text that says only 'image'",
               "A heading outline that jumps from h1 to h4",
               "An img element with no alt attribute",
-              "Two elements with the same id",
             ],
             answers: [0,1],
             feedback: [
-              "Yes: the validator doesn't check colours.",
-              "Yes: skipped heading levels are valid HTML, even though they make navigation harder.",
-              "No: alt is required on img, so the validator reports a missing alt as an error; a page with zero errors doesn't have one.",
-              "No: duplicate IDs are a validation error, so a page with zero errors doesn't have them.",
+              "Yes: the validator checks the HTML, not how the layout behaves at 320 pixels wide.",
+              "Yes: the validator can see that alt exists, but not that it tells a screen reader user nothing useful.",
+              "No: the HTML standard does not allow skipping a level on the way down, and the current W3C validator reports it as an error.",
+              "No: apart from a few narrow exceptions, a missing alt is reported as an error, so fix that before you reach zero.",
             ],
-            explain: "Validation checks that HTML follows the standard, including required attributes and unique IDs. Contrast and outline quality need other tests.",
+            explain: "Validation checks that HTML follows the standard, including heading levels and required attributes. Layout at narrow widths and the meaning of alt text need other tests.",
           },
           {
             type: "short",
@@ -3177,7 +3201,7 @@ Publish the finished page on any static hosting service; GitHub Pages is a free 
       "The page uses header, nav, exactly one main and footer, and starts with a working skip link to the main content",
       "The heading outline has exactly one h1 (your name or the page's subject), an h2 for each section, and no skipped levels",
       "At least one informative image has meaningful alt text and width and height attributes; any decorative image has alt=\"\"",
-      "Skills are marked up as a list, and projects or experience are shown in a data table with a caption and th cells with scope",
+      "Skills are marked up as a list, and one set of facts that has real rows and columns, such as a timeline of projects with dates, role and tools, is in a data table with a caption and th cells with scope",
       "A contact form has visible labels connected by for and id, an email field with type=\"email\" and required, a hint connected with aria-describedby, and a real submit button",
       "All styles are in an external stylesheet that uses a border-box reset, rem font sizes, Flexbox for the navigation, Grid for at least one section and at least one min-width media query",
       "All text meets WCAG AA contrast (4.5:1 normal, 3:1 large), focus is clearly visible with :focus-visible, and any animation is disabled under prefers-reduced-motion: reduce",
@@ -3202,7 +3226,7 @@ Publish the finished page on any static hosting service; GitHub Pages is a free 
         checks: [
           "The unstyled page reads in a sensible order from top to bottom",
           "header, nav, main and footer are present, with one main and a skip link as the first element in the body",
-          "The projects table has a caption and th cells with scope=\"col\" and scope=\"row\"",
+          "The data table has a caption and th cells with scope=\"col\" and scope=\"row\"",
           "The W3C validator reports zero errors on the HTML",
         ],
       },
@@ -3459,22 +3483,22 @@ Publish the finished page on any static hosting service; GitHub Pages is a free 
       },
       {
         type: "scenario",
-        scenario: "A product list uses Flexbox with flex-wrap. The client wants the cards to line up in both rows and columns, but the cards on the last row stretch wider than the rest.",
+        scenario: "A settings form makes each row, a label and its field, a separate Flexbox container. The labels differ in length, so the fields start at different horizontal positions. The designer wants every field to start at the same point.",
         prompt: "What is the best change?",
         options: [
-          "Switch the container to CSS Grid with shared column tracks",
-          "Give every card a fixed width of 300px so the rows can't stretch",
-          "Add more media queries so each screen size gets its own card width",
-          "Use a table so the cards line up in rows and columns automatically",
+          "Make the form one two-column grid, with labels and fields as its items",
+          "Add the same gap to every row, so each field gets equal space before it",
+          "Add flex-wrap: wrap to every row, so long labels can push fields down",
+          "Add non-breaking spaces after each shorter label until the fields line up",
         ],
         answer: 0,
         feedback: [
-          "Correct: Grid columns are shared by every row, so cards align. For example, repeat(auto-fit, minmax(min(15rem, 100%), 1fr)) also adapts the number of columns.",
-          "Fixed widths overflow on narrow screens and leave uneven gaps on wide ones.",
-          "Media queries can adjust the layout but don't make wrapped flex lines align with each other.",
-          "Product cards aren't tabular data; a table would mislead screen readers and stay rigid.",
+          "Correct: all the labels share one column track, so every field starts where the second column begins.",
+          "A gap adds the same space after each label, but the labels still differ in width, so the fields stay uneven.",
+          "Wrapping only moves items when a row runs out of room. It does not align fields across separate rows.",
+          "Spaces are guesswork that breaks when the font, text size or language changes, and it puts layout in the content.",
         ],
-        explain: "When items must line up in two dimensions, use Grid; wrapped flex lines are sized independently.",
+        explain: "Separate flex rows cannot share column widths. A single grid gives every label and field common column tracks.",
       },
       {
         type: "multi",

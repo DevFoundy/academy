@@ -337,7 +337,7 @@ You'll need these conversions constantly, because text from files and users alwa
 - \`minutes\` to the minutes left over after those hours
 - \`average_per_day\` to the average minutes per day over 7 days, rounded to 1 decimal place
 
-Your code should still be correct if \`total_minutes\` changes.`,
+Your code should still be correct if \`total_minutes\` changes. The tests check only the values, so check your own code by changing \`total_minutes\` and printing your three values. Change it back to 437 before you check your answer, because the tests expect the results for 437.`,
             starter: `total_minutes = 437
 
 hours = 0
@@ -565,7 +565,7 @@ label = f"{course_code.upper()}: {title} ({minutes} min)"
             },
             {
               type: "single",
-              prompt: "What does this code print?",
+              prompt: "What does this code print after calling `upper()`?",
               code: "name = \"ada\"\nname.upper()\nprint(name)",
               language: "python",
               options: ["ada", "ADA", "Ada", "None"],
@@ -1113,6 +1113,8 @@ for minutes in log:
     total += minutes
 print(total)        # 65
 \`\`\`
+
+A \`for\` loop with \`break\` is right here because the data is already in a list. Use \`while\` when each value only becomes available as you go.
 
 The order of the two checks matters. Checking for the sentinel first means the loop stops before it can add or skip anything else. The 70 and 30 that come after the sentinel are never visited.
 
@@ -2182,7 +2184,7 @@ To find the key with the largest value, loop through \`items()\` with the "keep 
 
 ## What can be a key?
 
-Keys must be values that can't change: strings, numbers and tuples are fine. A list can't be a key, and trying to use one raises a \`TypeError\` saying the list is *unhashable*. The reason is that a dictionary files each pair under a fingerprint (a **hash**) of its key. If the key could change after being filed, the dictionary would never find it again.
+Keys must be values that can't change: strings, numbers and tuples of such values are fine. A list can't be a key, and trying to use one raises a \`TypeError\` saying the list is *unhashable*. The reason is that a dictionary files each pair under a fingerprint (a **hash**) of its key. If the key could change after being filed, the dictionary would never find it again.
 
 :::tip Choosing keys
 Normalise keys before you use them, for example with \`.strip().lower()\`. Otherwise \`"Math"\`, \`"math"\` and \`"math "\` become three separate entries.
@@ -2659,7 +2661,25 @@ Notice that \`int(minutes)\` works without calling \`.strip()\` first: \`int()\`
 
 :::note Real CSV files
 This simple approach breaks if a field itself contains a comma, such as \`"Smith, Ana"\` in quotes. For real CSV files, use Python's built-in \`csv\` module, which handles quoting rules for you. The cleaning and validation habits from this lesson still apply.
-:::`,
+:::
+
+## Real data on your own computer
+
+So far your text has lived in a variable. On your own computer it can come from a file. \`open\` opens the file, and the \`with\` block closes it for you when the block ends.
+
+\`\`\`python
+with open("study.txt", "w", encoding="utf-8") as f:
+    f.write("math,30\\nart,20\\n")   # create a small file to read
+
+with open("study.txt", encoding="utf-8") as f:
+    text = f.read()
+
+print(text.splitlines())   # ['math,30', 'art,20']
+\`\`\`
+
+The \`"w"\` means write: it creates the file, or replaces everything in it if it already exists. So choose a name you aren't already using. \`f.write\` puts text into the file. Without a mode such as \`"w"\`, \`open\` only reads.
+
+To ask the person running your program for a value, use \`input("Subject: ")\`. It pauses until they type something and press Enter, and always returns a string. It doesn't work in this course's exercises.`,
           keyTerms: [
             { term: "Parsing", definition: "Turning raw text into structured values a program can work with." },
             { term: "Field", definition: "One value within a line of structured text, such as one column of a CSV row." },
@@ -3148,9 +3168,9 @@ def pick_review(topics, seed):
         questions: [
           {
             type: "fill",
-            prompt: "`\"a,b,,c\".split(\",\")` returns a list with ____ items.",
+            prompt: "`\"x;;y;\".split(\";\")` returns a list with ____ items.",
             accept: ["4", "four"],
-            explain: "The result is ['a', 'b', '', 'c']. The empty string between the two commas counts as an item.",
+            explain: "The result is ['x', '', 'y', '']. The empty strings between the two semicolons and after the last one both count as items.",
           },
           {
             type: "code",
@@ -3184,7 +3204,7 @@ def pick_review(topics, seed):
           },
           {
             type: "multi",
-            prompt: "A word counter should treat \"Python\", \"python,\" and \"PYTHON!\" as the same word. Which steps are needed? Select all that apply.",
+            prompt: "A word counter should treat \"Python\", \"python,\" and \"PYTHON!\" as the same word, and should not count a dash that stands alone. Which steps are needed? Select all that apply.",
             options: [
               "Convert each word to lowercase",
               "Strip punctuation from the ends of each word",
@@ -3237,6 +3257,8 @@ LOG = [
 Build \`study_tracker.py\`, a program that turns this raw list into a clear weekly summary. The data is given as a Python list, so there is no file or \`input()\` handling. Your program should be organised as small functions that **return** values. Only the final step prints the report.
 
 The summary must show the total study time in hours and minutes, the minutes per subject from most to least, the busiest day, the number of days that met a daily goal, and a list of the lines that were skipped as invalid, with their line numbers. You can run it on your own computer with \`python3 study_tracker.py\`, or develop each function in the browser exercises and assemble them at the end.
+
+The main part of the program is the code at the bottom of the file, after all the \`def\` blocks. It is common to put it under \`if __name__ == "__main__":\` so that it runs only when you run the file, not when you import it.
 
 A suitable report for the data above (with a daily goal of 60 minutes) looks like this. Your layout may differ, but the numbers must match:
 
@@ -3481,14 +3503,14 @@ Skipped lines: 4, 6
       },
       {
         type: "single",
-        prompt: "What does `\"one  two\".split(\" \")` return?",
-        options: ["['one', '', 'two']", "['one', 'two']", "['one  two']", "['one', ' ', 'two']"],
+        prompt: "What does `\"  hi all\".split(\" \")` return?",
+        options: ["['', '', 'hi', 'all']", "['hi', 'all']", "['  hi', 'all']", "['', 'hi', 'all']"],
         answer: 0,
         feedback: [
-          "Correct: splitting on a single space leaves an empty string between the two spaces.",
+          "Correct: each of the two leading spaces is a split point, so two empty strings come first.",
           "That's the result of split() with no argument, which splits on runs of whitespace.",
-          "The string contains spaces, so it is split.",
-          "The separator is removed from the result, never kept as an item.",
+          "Each space is a split point, including leading ones, so no item keeps a space.",
+          "There are two leading spaces, so there are two empty strings, not one.",
         ],
         explain: "split(\" \") splits on every single space. Use split() for words.",
       },

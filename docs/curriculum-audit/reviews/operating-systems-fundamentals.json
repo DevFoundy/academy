@@ -1,0 +1,353 @@
+{
+ "course": "operating-systems-fundamentals",
+ "reviewer": "AI review, by a reviewer separate from the one who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "full first review, then a check of the corrections by the same reviewer",
+ "scores": {
+  "technicalAccuracy": 24,
+  "educationalClarity": 18,
+  "practicalExercises": 14,
+  "assessmentQuality": 14,
+  "curriculumStructure": 9,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 5
+ },
+ "total": 93,
+ "rationale": {
+  "technicalAccuracy": "Every changed figure and code block was recomputed and is right; the earlier errors are corrected consistently.",
+  "educationalClarity": "Explanations now agree with their figures and directory permissions are taught. One term is used before it is explained.",
+  "practicalExercises": "All 15 coding exercises accept the reference solution, and the reported gaps are closed. The new MLFQ exercise still accepts two faulty boosts.",
+  "assessmentQuality": "Scored assessments use new numbers with sound distractors, and select-all counts vary. A few lesson checks still repeat lesson figures.",
+  "curriculumStructure": "MLFQ and the policy interface are now prepared for before the capstone. Multicore scheduling lost its practice activity, though it is still explained.",
+  "capstoneQuality": "Exact rules and eight test cases that my simulator reproduces, including gaps and ties; the estimate is realistic. The interface for stateful policies is described, not shown.",
+  "accessibilityPresentation": "Clear and consistent; no broken text in the changed passages."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 84,
+   "findings": {
+    "critical": 0,
+    "major": 6,
+    "minor": 26
+   }
+  },
+  {
+   "round": "check of the corrections",
+   "total": 93,
+   "findings": {
+    "critical": 0,
+    "major": 0,
+    "minor": 2
+   }
+  }
+ ],
+ "contentHash": "ffec344f8091158d",
+ "reviewedContentHash": "417e500e08b092e5",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "process-lifecycle:exercise",
+   "problem": "The tests accept a solution that never reparents a living child. I removed the line info[\"parent\"] = 1 from the reference solution and it still passed 6 of 6. That version leaves an orphan that exits later as a zombie for ever, which is the exact behaviour the lesson teaches against. The starter alone passes 4 of 6.",
+   "status": "fixed",
+   "change": "Added the orphan test. Reference without the reparent line now fails 1 of 7; an independently written correct solution passes."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "final:10",
+   "problem": "False as a description of lookup, and the course never corrects it. Search (execute) permission is checked on each directory as the walk goes: \"If the process does not have search permission on the current lookup directory, an EACCES error is returned\" (https://manpages.debian.org/bookworm/manpages/path_resolution.7.en.html). The protection lesson says nothing about what x means on a directory, so a learner would conclude that a 0644 file inside another user's 0700 directory is readable.",
+   "status": "fixed",
+   "change": "path_resolution(7) confirms the search-permission check on each directory. Corrected final:10 explanation, added directory r/w/x paragraph to protection lesson, one line in the path-lookup lesson and its step 4."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "tlbs-and-effective-access-time",
+   "problem": "Gives the TLB as the whole reason. Data-cache lines and prefetching matter even when the TLB is under no pressure. I compiled a C test on this Mac: a 64 x 1,024 int array (256 KiB, 64 pages at most, so within TLB reach) was still 2.7 times slower column first; a 64 MiB matrix was 6.7 times slower.",
+   "status": "fixed",
+   "change": "Accepted (cache lines are a second cause). Body now gives both reasons. The reviewer's C timing was not rerun."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "memory-management:assessment:2",
+   "problem": "The scenario asks why the column version is \"much slower\" and credits only the TLB. Each access also lands on a new cache line and defeats prefetching; my C run shows the slowdown persisting with a matrix small enough to cause no TLB pressure. The key itself is right.",
+   "status": "fixed",
+   "change": "Same fact added to explanation and key feedback."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "course",
+   "problem": "Most numeric questions reuse a worked example with the same numbers, so they test recall and not the calculation. Also: cpu-scheduling:assessment:4 (same Gantt chart), fcfs-sjf-srtf:check:0 (convoy example, 3), priority-mlfq-multicore:check:1 (100 ms), concurrency:assessment:1 (2 of 20), deadlock:check:1 (5, 3, 2), address-translation-segmentation:check:1 (36,968), paging-and-page-tables:check:1 (12 KiB), tlbs-and-effective-access-time:check:1 (130 ns), memory-management:assessment:0 (4,194,304), storage-files-protection:assessment:0 (236), file-systems-and-inodes:check:1 (7), final:2 (22), final:8 (118 ns). final:5 also states in its stem that no need fits, which is the working the question should ask for.",
+   "status": "fixed",
+   "change": "New numbers, computed by my own simulator or by hand, in cpu a0/a1/a4, concurrency a1, memory a0, storage a0, final:2, :5, :7, :8. Each states its own workload. final:5 no longer states the conclusion and gives needs and allocations. Three scenario checks (convoy, aging, two-level table) also got new numbers with prompts unchanged. The other lesson checks named keep their numbers because the figures sit in the protected prompt; they work as immediate recall."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "No test case contains an idle gap, and none needs the arrival or list-order tie-break. I ran all seven with my own simulator: workloads W and X start at time 0 and never go idle, and no FCFS, SJF or SRTF choice is tied. The rule about charging a switch after an idle gap, the \"Idle segments are printed\" milestone and this rubric level therefore cannot be checked against any given number.",
+   "status": "fixed",
+   "change": "Confirmed no case had a gap or needed a tie-break. Added a stronger workload Y than suggested: list out of arrival order, equal bursts, two idle gaps, a switch charged after a gap; values for all policies incl. MLFQ from my simulator, which also reproduces the existing cases. Brief now states list order for simultaneous arrivals."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "course",
+   "problem": "All five select-all questions (what-an-os-does:assessment:2, cpu-scheduling:assessment:5, memory-management:assessment:5, storage-files-protection:assessment:5, final:4) have exactly three right answers out of five. A learner who notices can stop at three.",
+   "status": "fixed",
+   "change": "Counts of right answers are now 3, 4, 4, 2, 2. Changed one option each in cpu a5, memory a5, storage a5, final:4."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "round-robin",
+   "problem": "It more than doubles: 38.5 / 19.0 = 2.03 (both figures are in the table and I reproduced them).",
+   "status": "fixed",
+   "change": "38.5/19.0 = 2.03. Reworded."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "kernel-mode-and-system-calls:check:1",
+   "problem": "That makes 123, but the answer is 122. Each flush happens after 410 messages (8,200 bytes): 50,000 = 121 x 410 + 390, so 121 full flushes and one partial. The lesson's own exercise test asserts 122 for this input. The key (about 120) is right.",
+   "status": "fixed",
+   "change": "50,000 = 121 x 410 + 390, so 122 calls (exercise test agrees). Explanation and feedback corrected."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "kernel-mode-and-system-calls",
+   "problem": "Overstated, and the lesson's own model contradicts it: with a 4,096-byte buffer, 100 of the 125 microseconds is copying, as step 5 of the worked example says.",
+   "status": "fixed",
+   "change": "Model: 100 of 125 us is copying. Reworded in body, takeaway and module assessment explanation."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "kernel-mode-and-system-calls",
+   "problem": "The next lesson defines a trap as an intentional entry and classes a privileged instruction in user mode as an exception; its classify exercise marks \"trap\" wrong for that item.",
+   "status": "fixed",
+   "change": "Key term now says exception. Glossary 'Page fault', a feedback line and the base-and-bounds diagram had the same slip and were aligned."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "interrupts-traps-exceptions:check:1",
+   "problem": "Not true of the main trap on x86-64. The syscall instruction has its own entry point, separate from the IDT vectors (https://docs.kernel.org/arch/x86/entry_64.html), and the lesson itself says 64-bit Linux uses syscall instead of vector 128. The takeaway \"transfers control to it through the vector table\" has the same fault.",
+   "status": "fixed",
+   "change": "Kernel docs list a separate syscall entry. Feedback (two options), takeaway and body corrected."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "interrupts-traps-exceptions:exercise",
+   "problem": "True on x86 but not on 64-bit ARM, which the course also names. I compiled 7/0 with volatile operands on this arm64 Mac: it printed 0 and raised no exception. Integer division by zero is also undefined behaviour in C.",
+   "status": "fixed",
+   "change": "Arm returns 0 for integer division by zero (reviewer ran it; well-known behaviour). Item, body, explanation and module assessment option now say x86."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "processes-and-address-spaces",
+   "problem": "Only brk moves the end of the heap. mmap creates a separate mapping elsewhere in the address space.",
+   "status": "fixed",
+   "change": "brk moves the heap end; mmap makes a separate mapping. Reworded."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "cpu-scheduling:assessment:1",
+   "problem": "D arrives at 3 and starts at 5, two units later. The responses are 0, 0, 1 and 2.",
+   "status": "fixed",
+   "change": "D arrives at 3, starts at 5. 'Within two units' (also true of the new workload)."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "locks-semaphores-condition-variables",
+   "problem": "The schedule is ([\"P\"] * 12 + [\"C\"] * 4) * 4: twelve producer steps, then four consumer steps. Step-by-step alternation would give a different log. The text also says \"both generators finish\", but the consumer is still in the threads dict when the schedule ends (checked by running it).",
+   "status": "fixed",
+   "change": "Schedule is 12 P then 4 C. Both sentences corrected."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "locks-semaphores-condition-variables",
+   "problem": "It gives mutual exclusion but has no owner: any thread can signal it. The lesson later relies on the difference between a hand-off and a lock without saying so.",
+   "status": "fixed",
+   "change": "Reworded as suggested."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "memory-management:assessment:3",
+   "problem": "This step evicts the victim before the next step writes it to disk. A dirty page must be saved before its frame is reused, so a careful learner could put the write first.",
+   "status": "fixed",
+   "change": "Both order items reworded so the dirty page is saved before its frame is freed."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "crash-consistency-journaling",
+   "problem": "Out of date: the ext4 guide says of data=journal, \"This feature is deprecated and support will be removed in January 2028\" (https://docs.kernel.org/admin-guide/ext4.html).",
+   "status": "fixed",
+   "change": "ext4 guide confirms deprecation and January 2028 removal. Added."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "protection-and-isolation",
+   "problem": "Returns True for want=\"x\" on a file with no execute bit. path_resolution(7) says CAP_DAC_OVERRIDE \"grants execute permission only when at least one of the file's three execute permission bits is set\" (https://manpages.debian.org/bookworm/manpages/path_resolution.7.en.html). The diagram mentions \"few exceptions\" but never names this one.",
+   "status": "fixed",
+   "change": "path_resolution(7) confirms. Code fixed, sentence on the exception added; printed output unchanged."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "memory-management:assessment:4",
+   "problem": "The question asks for a bit shift but accepts // 4096, which is not one, while equivalent shifts such as >> 0xC are refused.",
+   "status": "fixed",
+   "change": "Bit-shift wording removed from the assessment prompt; more equivalent forms accepted."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "deadlock:exercise",
+   "problem": "No test has an unsafe state where some process finishes first. A solution that returns (False, []) for every unsafe state passes 4 of 4 but breaks this rule.",
+   "status": "fixed",
+   "change": "Test added; fails a solution returning an empty order."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "fcfs-sjf-srtf:exercise",
+   "problem": "Two faulty solutions pass 5 of 5: one breaks the last tie by name (the tied jobs are already in alphabetical order), and one always starts the idle segment at 0.",
+   "status": "fixed",
+   "change": "Test added; fails both faulty solutions."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "round-robin:exercise",
+   "problem": "The hint says to sort by arrival, but every test is already sorted, so a solution that never sorts passes 5 of 5. The prompt does not say whether the input is sorted.",
+   "status": "fixed",
+   "change": "Prompt sentence and test added; fails a solution that does not sort."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "context-switches-and-metrics:exercise",
+   "problem": "Every expected value is exact at two decimals, so a solution with no rounding passes 4 of 4.",
+   "status": "fixed",
+   "change": "Test added; fails a solution with no rounding."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "kernel-mode-and-system-calls:exercise",
+   "problem": "No test has a zero-size write, so len(write_sizes) passes for the unbuffered case.",
+   "status": "fixed",
+   "change": "Test added; fails len(write_sizes)."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "file-systems-and-inodes:exercise",
+   "problem": "This is the only test of max_file_bytes, so a version with 1024 pointers per block written in passes 6 of 6.",
+   "status": "fixed",
+   "change": "Test added; fails a hard-coded 1024."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "paging-and-page-tables:exercise",
+   "problem": "A common Python slip, frame = page_table.get(vpn) followed by if not frame, wrongly faults on frame 0 and still passes 6 of 6.",
+   "status": "fixed",
+   "change": "Test added; fails the falsy frame 0 slip."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "priority-mlfq-multicore",
+   "problem": "MLFQ is the hardest scheduler in the capstone and the only one never practised: this lesson's exercise is a matching task, while every other policy has printed code or a coding exercise. The scheduler interface the capstone requires is not taught either.",
+   "status": "fixed",
+   "change": "Match exercise replaced by a coding one (demotion with allotment reset, and boost), 7 tests, 4 wrong versions fail, alternative passes. Added a short runnable example of policies as plug-in functions. Lesson drafts are not stored, so no saved work is affected."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "round-robin",
+   "problem": "In the capstone this is only an optional stretch goal, and every required workload is CPU-bound.",
+   "status": "fixed",
+   "change": "Now described as a stretch goal."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Twelve hours looks long for what is left to write. The lessons already print complete code for SJF and SRTF, round robin with switch cost, the metrics, and FIFO, LRU and OPT. The new work is MLFQ, the shared interface, the Gantt printout, the checks and 500 words. This is a judgement, not a measurement.",
+   "status": "fixed",
+   "change": "Judgement: estimate lowered to 480 and the brief says lesson code may be reused and what is new."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "crash-consistency-journaling:check:0",
+   "problem": "Nobody would choose this. \"The disk has to re-format itself after a power cut\" is nearly as weak, so the question comes down to two options.",
+   "status": "fixed",
+   "change": "Both weak options and their feedback replaced."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "final:7",
+   "problem": "repeated the lesson's address 0x1234",
+   "status": "fixed",
+   "change": "now 0x5A7C, offset 0xA7C"
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "blind notes",
+   "problem": "later CPU questions depended on question 0; final:3 SJF/SRTF tie",
+   "status": "fixed",
+   "change": "each CPU question now states its jobs; final:3 is clear as only SRTF is offered, no change"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "priority-mlfq-multicore:exercise",
+   "problem": "Two faulty boosts pass 7 of 7. [top] + [[]] * (len(queues) - 1) makes every lower level the same list, so in the capstone a job demoted to level 1 would also appear in level 2. A version that sorts names inside each level also passes, because B and C are already in order.",
+   "status": "fixed",
+   "change": "Test now uses C before B, a shared-list test was added, and the prompt says each lower level is its own list. Run in the sandbox: the shared-list and name-sorting versions each fail one test, the solution and a different correct version pass 8 of 8."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "file-systems-and-inodes",
+   "problem": "\"Search permission\" is used two lessons before it is explained.",
+   "status": "fixed",
+   "change": "Now says it is the x bit, covered in the last lesson of this module (protection-and-isolation, which is the last)."
+  }
+ ],
+ "executed": [
+  "All printed Python examples that have an output block: output identical to the lesson",
+  "Every coding exercise: reference solution, starter and about 35 altered solutions, including correct ones written differently",
+  "The predict exercise",
+  "My own simulator, written separately, for FCFS, SJF, SRTF, round robin (quanta 1, 2, 4, 8, 100 with cost 0 and 1), MLFQ with and without boost, FIFO, LRU and OPT: all lesson and capstone figures match",
+  "Address translation, page-table sizes, EAT, page-fault cost, disk timing, inode size and buffer counts by program",
+  "A C test on arm64 for division by zero and row-first against column-first traversal",
+  "Expected values for every replacement test in the fixes",
+  "Option length and key counts for all choice questions"
+ ],
+ "notChecked": [
+  "The C fork/exec listing and strace, perf, /proc, taskset and ulimit commands: Linux only, read but not run",
+  "How the live site shows the course",
+  "The time estimate, which is a judgement"
+ ]
+}

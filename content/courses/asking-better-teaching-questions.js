@@ -43,7 +43,7 @@ In the capstone you **produce a questioning plan** for a 30 to 45 minute session
     "Identify questioning habits that backfire, such as \"Any questions?\" and guess-what-I'm-thinking, and replace them with questions that produce evidence",
     "Plan wait time, think time and a response method (hands-down, cold call with care or all-response) for each key question in a session",
     "Write a hinge question with distractors that each map to a named misconception, and state what you will do for each response pattern",
-    "Lead a short Socratic dialogue that uses at least four question families and keeps the learner's dignity intact when they are wrong",
+    "Plan a short Socratic dialogue that uses at least three question families chosen to fit the learner's answers, and that keeps the learner's dignity intact when they are wrong",
     "Respond to a wrong or partial answer with a move that probes, redirects or builds on the learner's reasoning",
     "Analyse a question log for question type, wait time and who answered, and revise a questioning plan from the findings",
   ],
@@ -141,7 +141,7 @@ In the capstone you **produce a questioning plan** for a 30 to 45 minute session
     },
     {
       term: "Wait time",
-      definition: "The pause after a teacher asks a question (and after a learner answers) before anyone speaks. Mary Budd Rowe's research drew attention to how short it usually is.",
+      definition: "The pause after a teacher asks a question (and after a learner answers) before anyone speaks. Mary Budd Rowe's research found that it is typically about a second or less, and that waiting about three seconds or more changes how learners answer.",
     },
     {
       term: "Think time",
@@ -245,7 +245,7 @@ Amara runs a weekly tutorial for twelve first-year economics students. This week
 - Diagnostic, everyone answering: "A bus company raises fares and its total revenue falls. Is demand for its buses elastic or inelastic? Write one word and one reason."
 - Deepening, after the diagnostic: the petrol question, with time to discuss in pairs.
 
-**In the tutorial**, most students write "elastic" with a sound reason. Three write "inelastic", and their reasons show the same idea: they think "elastic" means "the price changed a lot". Two leave it blank. Amara now knows something she would never have learned from "Everyone did the reading, right?" She spends five minutes contrasting a large price change with a large *response* to a price change before moving on to petrol.
+**In the tutorial**, most students write "elastic" with a sound reason. Three write "inelastic", and their reasons show the same idea: they think demand must be inelastic whenever people need the thing being sold ("people still have to get to work"). Two leave it blank. Amara now knows something she would never have learned from "Everyone did the reading, right?" She spends five minutes contrasting how much people need something with how much the quantity they buy actually *responds* to its price. Revenue fell, so the loss of passengers more than outweighed the higher fares: demand responded strongly to price. Then she moves on to petrol.
 
 ## Match the method to the purpose
 
@@ -396,7 +396,7 @@ Bloom's taxonomy, revised by Lorin Anderson and David Krathwohl, names six cogni
 Use it as a **checklist for variety**, not a ladder. When you look at a session plan and find that every question is "remember", you have learned something useful. The taxonomy names thinking; it does not rank teachers.
 
 :::warning Misconception: higher-order is always better, and you must climb in order
-Two beliefs often come attached to Bloom's taxonomy. The first is that "evaluate" and "create" questions are always better than "remember" questions. They are not. Learners cannot evaluate an argument about something they do not know, and retrieval questions are one of the most useful things you can ask. The second is that you must work up the levels in order, from remember to create. You do not. A design task can come first and create the need to learn the facts, and a single good question can involve several processes at once. Choose the process that serves your purpose at that moment.
+Two beliefs often come attached to Bloom's taxonomy. The first is that "evaluate" and "create" questions are always better than "remember" questions. They are not. Learners cannot evaluate an argument about something they do not know, and retrieval questions are one of the most useful things you can ask. The second is that you must work up the levels in order, from remember to create. You do not. The authors do order the six roughly by complexity, and many guides (including one in this course's resources) treat them as levels to master in turn. That order describes the thinking; it is not a required teaching sequence. A design task can come first and create the need to learn the facts, and a single good question can involve several processes at once. Choose the process that serves your purpose at that moment.
 :::
 
 ## Worked example: an evening class on household budgeting
@@ -421,7 +421,7 @@ Deshawn teaches a six-week community class on managing money for adults. Week th
 
 - **Counting open questions as a measure of quality.** A lesson full of open questions with nothing to reason about produces vague talk.
 - **Labelling a question by its verb alone.** "Explain why the sky is blue" is *remember* if the learner has memorised the explanation word for word. The thinking depends on what the learner already knows.
-- **Skipping remember-level questions.** Fluent recall of key facts frees working memory for reasoning. Without it, higher-order questions stall.
+- **Skipping remember-level questions.** Learners need key facts to reason with. Without them, higher-order questions stall.
 
 ## Where this applies
 
@@ -586,7 +586,7 @@ That month, no tests land in the wrong folder.
 
 ## Where this applies
 
-These habits appear in school lessons, bootcamp demos and team briefings alike. A useful first step is to record yourself (audio is enough, with the consent of anyone else who can be heard) or ask a colleague to tally how often you use each habit in one session. Most people are surprised by the count.`,
+These habits appear in school lessons, bootcamp demos and team briefings alike. A useful first step is to record yourself (audio is enough, with the consent of anyone else who can be heard) or ask a colleague to tally how often you use each habit in one session. To record anyone under 18, you need your organisation's permission and written consent from a parent or carer, as well as the young person's own agreement. If you can't get all three, use an observer. Most people are surprised by the count.`,
           keyTerms: [
             {
               term: "Initiate–respond–evaluate (IRE)",
@@ -604,7 +604,7 @@ These habits appear in school lessons, bootcamp demos and team briefings alike. 
           exercise: {
             type: "reflect",
             title: "Audit your own questioning habits",
-            prompt: `Think about a session you taught, led or mentored recently. If you can, use a recording you made with the consent of everyone who can be heard, or notes from a colleague who observed you.
+            prompt: `Think about a session you taught, led or mentored recently. If you can, use a recording you made with the consent of everyone who can be heard (and, for under-18s, of a parent or carer and your organisation), or notes from a colleague who observed you.
 
 1. Write down, as accurately as you can, three questions you asked during or at the end of an explanation.
 2. For each one, name any habit from this lesson it shows ("Any questions?", "Does that make sense?", guess-what-I'm-thinking, IRE loop, answering your own question, stacked questions).
@@ -795,7 +795,9 @@ These habits appear in school lessons, bootcamp demos and team briefings alike. 
 
 ## What wait time is
 
-**Wait time** is the pause between asking a question and anyone speaking. The term comes from the work of the science educator **Mary Budd Rowe**, whose classroom research drew attention to how short teachers' pauses usually are, and found that when teachers deliberately waited longer, learners tended to give longer, more reasoned answers, and more of them answered.
+**Wait time** is the pause between asking a question and anyone speaking. The term comes from the work of the science educator **Mary Budd Rowe**, whose classroom research found that teachers typically waited about a second or less, both after a question and after an answer. When the average pause reached about three seconds or more, learners tended to give longer, more reasoned answers, and more of them answered.
+
+Treat **three seconds as a minimum** for a question that needs thought. When learners write, allow far longer: 30 seconds to a minute is a sensible starting point.
 
 There are two pauses worth managing:
 
@@ -804,7 +806,7 @@ There are two pauses worth managing:
 | **Wait time 1** | After you ask, before anyone answers | Time for everyone, not just the fastest, to form an answer |
 | **Wait time 2** | After a learner answers, before you respond | Time for that learner to add to or correct their answer, and for others to consider it |
 
-The second pause is the one most teachers skip. A learner says "Because it's negative," the teacher says "Good!" at once, and the learner never gets to the "because" that would have shown real understanding.
+Rowe judged the second pause the more important of the two, yet it is often the shorter. A learner says "Because it's negative," the teacher says "Good!" at once, and the learner never gets to the "because" that would have shown real understanding.
 
 ## Think time: making the pause deliberate
 
@@ -824,18 +826,18 @@ If you wait but still take the first raised hand, the fastest learners simply ra
 
 Ruth volunteers at a coding club for eleven to fourteen-year-olds. Today the group is learning about conditions ("if" blocks) in a block-based language.
 
-**What she noticed.** Listening to a recording of last week's session, made with the club's permission, Ruth heard herself ask "What will the sprite do if the score is 10?" and then, before anyone spoke, say "It'll say 'You win', right?" She had answered her own question again and again.
+**What she noticed.** Listening to a recording of last week's session, made with the club's permission, written consent from parents and carers, and the children's own agreement, Ruth heard herself ask "What will the sprite do if the score is 10?" and then, before anyone spoke, say "It'll say 'You win', right?" She had answered her own question again and again.
 
 **What she plans.** She marks three key questions in her plan with the word PAUSE.
 
 **What she does.**
 
 1. She shows a short script and asks: "If the score is exactly 10, what does the sprite say? Think on your own first. Write it on your whiteboard, but keep it face down."
-2. She waits, silently counting in her head and looking at the screen, not at any one child. One boy blurts out an answer. She smiles and says, "Hold it. Keep it in your head." The others keep thinking.
+2. She waits about 40 seconds, silently counting in her head and looking at the screen, not at any one child. One boy blurts out an answer. She smiles and says, "Hold it. Keep it in your head." The others keep thinking.
 3. When most boards are written, she says, "Flip." Answers are split between "You win" and nothing at all.
 4. She asks Ali, who wrote "nothing", to explain. Ali says, "Because it says *more than* 10." Ruth pauses again instead of responding. Ali adds, "So 10 isn't more than 10. It has to be 11." That second sentence, which came during wait time 2, is the evidence she needed.
 
-Two children who never speak in a hands-up discussion had both written the correct answer and explained it to their neighbour.
+Two children who never speak in a hands-up discussion had both written the correct answer.
 
 ## Common mistakes
 
@@ -869,14 +871,13 @@ In your next plan, write PAUSE next to two key questions and decide what learner
             title: "Sequence a key question with think time",
             prompt: "A trainer is teaching new bank call-centre staff how to spot a suspicious call. Put the steps for asking one key question with think time in a sensible order.",
             items: [
-              "Ask the question clearly once, without rephrasing it",
-              "Tell learners what to do with the pause: \"Write your answer; don't say it yet\"",
+              "Ask the question once, and tell learners to write an answer without saying it",
               "Wait silently, looking at the room rather than any one person",
               "Ask everyone to reveal their answers, or choose who will share",
               "After a learner answers, pause again before responding",
               "Respond to the answer, inviting others to agree, disagree or build on it",
             ],
-            explain: "The question comes first and only once, so that learners are not chasing changing wording. The task for the pause is signalled before the silence starts. Answers are revealed only after everyone has had time. Wait time 2 comes after the first answer and before your response, which is when learners often add their reasoning.",
+            explain: "The question is asked only once, so that learners are not chasing changing wording, and the task for the pause is signalled before the silence starts. Answers are revealed only after everyone has had time. Wait time 2 comes after the first answer and before your response, which is when learners often add their reasoning.",
           },
           check: [
             {
@@ -905,20 +906,20 @@ In your next plan, write PAUSE next to two key questions and decide what learner
                 "The pause after the teacher asks a question",
                 "The pause before the teacher asks a question",
                 "The pause after a learner's answer",
-                "The pause at the end of a session for questions",
+                "The pause after the teacher comments on an answer",
               ],
               answer: 2,
               feedback: [
-                "This pause is also usually too short, but research on wait time found the pause after a learner's answer is typically even shorter.",
+                "This pause is usually too short as well, at about a second. But classroom studies that timed both often found the pause after an answer shorter still.",
                 "Pausing before asking can help gather attention, but it is not one of the two wait times.",
                 "Correct. This is wait time 2, the pause after an answer and before the teacher responds. Responding instantly cuts off the reasoning that the learner was about to add.",
-                "A pause for questions at the end of a session is not one of the two wait times that questioning research describes.",
+                "By then you have already judged the answer. The pause that gets cut comes earlier, before you respond.",
               ],
-              explain: "Wait time 2, after an answer, gives the learner room to extend or correct their answer and gives others time to think about it.",
+              explain: "Rowe found that both pauses were typically about a second or less, and judged the one after an answer the more important. It gives the learner room to extend or correct the answer and gives others time to think about it.",
             },
           ],
           takeaways: [
-            "Wait time 1 comes after the question; wait time 2 comes after an answer. Both matter, and the second is usually skipped.",
+            "Wait time 1 comes after the question; wait time 2 comes after an answer. Both are typically about a second; aim for at least three.",
             "Signalled think time, especially writing, gives every learner a fair chance to form an answer.",
             "Waiting does little if you still take the first raised hand; combine it with hands-down or all-response methods.",
           ],
@@ -974,7 +975,7 @@ Gareth teaches fourteen first-year electrical apprentices at a further education
 2. **He asks, then pauses.** "Before you prove a circuit is dead, why do you check your voltage indicator on a known live source, and why check it again afterwards? Jot your reason on your sheet." He walks round and reads.
 3. **He warms up a quiet learner.** He sees that Kasia has written a sound answer. Quietly, he says, "That's a good reason. Would you read it out in a minute?" She nods.
 4. **He calls on three people.** Kasia reads hers. Tom says, "Pass." Gareth says, "Fine. Listen to the next one and tell me if you agree." After Dev answers, he returns: "Tom, agree or disagree?" Tom agrees and adds a detail about testing.
-5. **He checks the whole group** with thumbs up, sideways or down. Several are sideways, so he plans a practical demonstration for next time.
+5. **He checks the whole group.** "Your indicator worked on the known live source, showed nothing on the circuit, then showed nothing on the known live source. Have you proved the circuit dead? Write yes or no, and one reason." Several write yes, so he goes over the reason again before anyone does practical work, and plans a demonstration.
 
 ## Common mistakes
 
@@ -1112,23 +1113,25 @@ The key design move is the **distractors**: the wrong options. In an ordinary qu
 
 Mrs Achebe has taught her class that an object's motion changes only when an unbalanced force acts on it. Next she plans to teach projectile motion, which builds directly on this. She knows several common misconceptions: that a moving object needs a force to keep it moving, and that an object with zero speed has no forces on it.
 
-**She writes the hinge question.** "A ball is thrown straight up. At the very top of its flight, for an instant it is not moving. Which forces act on it at that moment? (Ignore air resistance.)"
+**She writes the hinge question.** "A ball has been thrown straight up. It has left the hand and is still rising. Which forces act on it? (Ignore air resistance.)"
 
 | Option | What a learner who picks it probably believes |
 |---|---|
-| A. No forces, because it isn't moving | Forces only act on moving objects |
-| B. Only gravity, pulling down | Correct |
-| C. The force of the throw upwards, balanced by gravity downwards | The throw "stores" a force that keeps the ball going |
-| D. Only the force of the throw, upwards | The throw's force is still acting and is stronger than gravity |
+| A. Gravity, and a fading upward force from the throw | The throw puts a force into the ball, which gets used up |
+| B. Gravity pulling down, and no other force | Correct |
+| C. Gravity, and a steady upward force from the throw | Anything moving needs a steady force in the direction it moves |
+| D. An upward force from the throw, and no gravity yet | Gravity acts only on things that are falling |
+
+**She tests it against each misconception.** Her first draft asked about the ball at the very top of its flight. A pupil who thinks the throw's force has just run out would answer "only gravity" there, and be right for the wrong reason. While the ball is rising, that pupil has to choose A. This question does not test the idea that a still object has no forces on it, so she plans a separate one for that.
 
 **She decides in advance what she will do.**
 
 - Nearly everyone chooses B: move on to projectile motion, with a brief word to anyone who chose otherwise during practice.
-- A large group chooses C or D: stop and tackle "a force from the throw" directly, using a ball on a string and asking what is pushing it after it leaves the hand.
-- A cluster chooses A: contrast speed and force, using the example of a car at rest on a slope with the handbrake on.
+- A large group chooses A or C: stop and tackle "a force from the throw" directly, tossing a ball gently upwards and asking what is touching it, and so what could push it, after it leaves the hand.
+- A cluster chooses D: ask what slows the ball down as it rises, and what would happen if nothing pulled on it. Then toss a ball and ask what is touching it, because these pupils also believe in a force from the throw.
 - The class is split between B and another option: ask pairs who disagree to convince each other, then ask again.
 
-**In the lesson**, every pupil holds up a letter card on her signal. She scans the room: most hold B, but about a third hold C. She takes the second route. Ten minutes later, a second, similar question shows most pupils now choosing B.
+**In the lesson**, every pupil holds up a letter card on her signal. She scans the room: most hold B, but about a third hold A. She takes the second route. Ten minutes later, a similar question about a ball thrown sideways shows most pupils now choosing "only gravity".
 
 ## Reading and responding
 
@@ -1137,6 +1140,7 @@ The value of a hinge question is in the decision, not the score. Plan your decis
 ## Common mistakes
 
 - **Weak distractors.** If no reasonable learner would choose an option, it tells you nothing and makes the right answer easier to guess.
+- **Right for the wrong reason.** Take each misconception in turn and work out which option that learner would pick. If it is the correct one, rewrite the question.
 - **Guessable correct answers.** If the correct option is noticeably longer, more qualified or the only one using a technical term, learners can find it without understanding.
 - **No plan for the result.** Asking a hinge question and then carrying on regardless wastes it and teaches learners that the question was a ritual.
 - **Asking one learner.** A hinge question answered by one volunteer is not a hinge question.
@@ -1224,7 +1228,7 @@ Hinge questions suit any setting with a decision point. A workplace trainer teac
           ],
           takeaways: [
             "A hinge question is a quick, all-response diagnostic question at the point where what you do next depends on the answer.",
-            "Each distractor should be the answer that a learner with a specific misconception would choose.",
+            "Each distractor should be the answer that a learner with a specific misconception would choose, and that learner should never land on the correct option.",
             "Decide in advance what you will do for each likely response pattern, and then follow through.",
           ],
         },
@@ -1247,7 +1251,7 @@ Hinge questions suit any setting with a decision point. A workplace trainer teac
               "Telling the answer is quick, but pupils who think \"metal is hot\" may simply add a new phrase to an old idea without changing it.",
               "The fastest pupil answers and the rest stop thinking. The teacher learns little about the class.",
               "The class hears a correct answer sooner, but Leah's idea, which other pupils probably share, is never examined. Several pupils keep it.",
-              "Everyone thinks before anyone is named, and asking Leah for her reasoning lets her explain her idea. Her reasoning (metal feels cold, so how can it be hot?) is a rich starting point for the whole class to examine.",
+              "Everyone thinks before anyone is named, and asking Leah for her reasoning lets her explain her idea. The whole class can then test her idea: if metal is hot, why does the tray feel cold?",
             ],
             explain: "Think time before naming, and wait time and a probe after the answer, turn a quick IRE exchange into evidence and thinking.",
           },
@@ -1311,7 +1315,7 @@ Hinge questions suit any setting with a decision point. A workplace trainer teac
             type: "fill",
             prompt: "The pause after a learner answers, before the teacher responds, gives the learner room to extend their answer. It is often called wait time ____.",
             accept: ["2", "two", "ii", "wait time 2", "wait time two", "second"],
-            explain: "Wait time 1 follows the question; wait time 2 follows a learner's answer. Teachers most often skip the second.",
+            explain: "Wait time 1 follows the question; wait time 2 follows a learner's answer. Both are usually too short, and the second is often the shorter.",
           },
           {
             type: "single",
@@ -1511,7 +1515,7 @@ A senior developer mentoring a junior colleague can ask about a design choice: "
             "Choose a question family by listening for what is weak or missing in a learner's answer",
             "Phrase probing questions so that they sound curious rather than accusing",
           ],
-          body: `Teachers who are good at Socratic questioning do not improvise from nothing. They have a repertoire of question types and choose among them by listening to what the learner has just said. A widely used classification groups Socratic questions into six families.
+          body: `Teachers who are good at Socratic questioning do not improvise from nothing. They have a repertoire of question types and choose among them by listening to what the learner has just said. A widely used classification, associated with Richard Paul and Linda Elder, groups Socratic questions into six families.
 
 ## Six families
 
@@ -1565,7 +1569,7 @@ Margaret never told Bernard he was wrong. The group found the council notice, an
 
 ## Where this applies
 
-In a bootcamp code review, a mentor can ask "What are you assuming about the input?" and "What would happen if the list were empty?" In a school English lesson, a teacher can ask "What makes you read the ending as hopeful?" and "How might a reader in 1950 have seen it?" In a team retrospective, a facilitator can ask "Is 'why did we miss the deadline?' the right question, or is it 'why did we believe the estimate?'"`,
+In a bootcamp code review, a mentor can ask "What has to be true of the input for this to work?" and "What would happen if the list were empty?" In a school English lesson, a teacher can ask "What makes you read the ending as hopeful?" and "How might a reader in 1950 have seen it?" In a team retrospective, a facilitator can ask "Is 'why did we miss the deadline?' the right question, or is it 'why did we believe the estimate?'"`,
           keyTerms: [
             {
               term: "Clarifying question",
@@ -1624,19 +1628,19 @@ In a bootcamp code review, a mentor can ask "What are you assuming about the inp
               scenario: "In a Year 11 English lesson, a pupil says: \"The poem is obviously about death, because it's sad.\" The teacher wants to ask one Socratic follow-up.",
               prompt: "Which follow-up best targets what is weak in the answer?",
               options: [
-                "\"What in the poem makes it sad, and does sad have to mean death?\"",
+                "\"What makes you connect the sadness with death rather than something else?\"",
                 "\"Don't you think it's actually about lost love, if you look at the last verse?\"",
                 "\"Can you first list the five key features of an elegy for the class?\"",
                 "\"Why? Why do you say that? Why sad, exactly?\"",
               ],
               answer: 0,
               feedback: [
-                "This asks for evidence (what in the poem) and probes the assumption (sad means death) in a curious tone. The pupil is likely to return to the text and either strengthen or refine the reading.",
+                "This is one question, asked with curiosity, about the weak link: the pupil assumes that sad means death. To answer, the pupil has to return to the text, and is likely to strengthen or refine the reading.",
                 "This is a leading question, even with the pointer to the text. The pupil learns that the teacher has a preferred answer and will probably switch to it without reasoning.",
                 "This is a recall question on a different topic. The pupil's reasoning about this poem goes unexamined, and the conversation turns into a quiz.",
                 "Three stacked \"why\"s sound like a cross-examination. The pupil is likely to become defensive or go quiet.",
               ],
-              explain: "Choose the family by listening for the weakness: here, missing evidence and an unexamined assumption. Phrase it with curiosity.",
+              explain: "Choose the family by listening for the weakness: here, an unexamined assumption that sad means death. Ask one question, and phrase it with curiosity.",
             },
             {
               type: "single",
@@ -1671,7 +1675,7 @@ In a bootcamp code review, a mentor can ask "What are you assuming about the inp
             "Structure a dialogue with an opening, follow-up, widening and close",
             "Respond to a learner who is wrong without humiliating them",
           ],
-          body: `A Socratic dialogue asks a learner to do something risky: to say what they think, in front of others, and then have it examined. Whether learners take that risk depends on **psychological safety**, a shared belief that you can speak up, be uncertain or be wrong without being humiliated or punished. The teacher creates or destroys it with small moves.
+          body: `A Socratic dialogue asks a learner to do something risky: to say what they think, in front of others, and then have it examined. Whether learners take that risk depends on **psychological safety**, a shared belief that you can speak up, be uncertain or be wrong without being humiliated or punished. The term is associated with Amy Edmondson's research on work teams. The teacher creates or destroys it with small moves.
 
 ## Before: set the norms
 
@@ -1707,11 +1711,11 @@ Kofi teaches a twelve-week web development bootcamp. During a group review, lear
 
 1. **Norm reminder.** Kofi: "Remember, we're testing ideas, not people. Amira, can we examine that claim together?" She agrees.
 2. **Clarify.** "What should 'works' mean for this function?" Amira: "It should give the right total."
-3. **Evidence.** "How could we check that it does?" Amira suggests trying a basket of two items. The total is right.
-4. **Implication.** Kofi waits, then asks: "What about an empty basket?" Amira runs it. The result is not a number.
+3. **Revoice.** "So 'works' means the total is right, not only that it runs. Have I got that right?" She nods.
+4. **Evidence.** "How could we check that it does?" Amira tries a basket of two items. The total is right. Kofi waits, then asks: "What other baskets could we try?" She tries an empty one. The result is not a number.
 5. **Credit and a way out.** Kofi: "Good, you've found something important. Your test was sensible; it just didn't cover every case. What would you say now about 'no errors means it works'?" Amira: "It just means it didn't crash. I need to test the edge cases."
 6. **Widen.** "Who else has a function that 'works'? Which edge case would you test first?" Three learners suggest cases.
-7. **Close.** "Amira's point is the one to remember: running and being correct are different things."
+7. **Close.** "We began with 'no errors' and ended with edge cases. We haven't settled how many tests are enough. Amira, you started us off: what would you add?" Amira: "Running and being correct are different things."
 
 Amira volunteered to share her code again the following week.
 
@@ -1771,9 +1775,9 @@ These moves work in a school debate, a university seminar, a workplace training 
 
 - Norm: "We're going to test some ideas about safety together. Nobody is being marked, and if you change your mind halfway through, that's the point."
 - Opening: "Is it safer to lift a heavy box quickly or slowly?" Likely answer: "Quickly, so you're holding it for less time."
-- Follow-ups: "What do you mean by safer: less tiring, or less likely to injure?" (clarifying); "What are you assuming about what causes injuries?" (assumptions); "If speed were safer, what would we expect to see in the injury reports?" (implications).
+- Follow-ups: "What do you mean by safer: less tiring, or less likely to injure?" (clarifying); "What would have to be true about how injuries happen for quicker to be safer?" (assumptions); "If speed were safer, what would we expect to see in the injury reports?" (implications).
 - If wrong: "That's a really common way to think about it, and holding weight for less time does matter. Let's test the other side: what happens to your back when you jerk a load up?"
-- Widen: "Who has seen an injury happen? What was going on?"
+- Widen: "Who would lift it differently?"
 - Close: "So we've separated tiring from injuring. Dev, you started us off. What would you tell a new starter now?"`,
           },
           check: [
@@ -1834,14 +1838,14 @@ These moves work in a school debate, a university seminar, a workplace training 
               "\"So you'd promote someone who's brilliant at the job but rude to everyone, would you, Marcus?\"",
               "\"Actually, that's often a mistake in practice. Let me explain why first, and then we can discuss it.\"",
               "\"Hands up who agrees with Marcus, and keep them up so we can see where the group stands.\"",
-              "\"Thanks, Marcus. What does 'best performer' mean in your team, and what do leaders do?\"",
+              "\"Thanks, Marcus. When you say 'best performer', what does that mean in your team?\"",
             ],
             answer: 3,
             feedback: [
               "An extreme counterexample used as a trap makes Marcus defend his position harder. Others may laugh, and the dialogue becomes a contest rather than an examination.",
               "Telling Marcus he is wrong at the start ends his thinking and signals that offering a view is risky. He may nod and keep his belief, and other participants will be more cautious about speaking.",
               "A vote makes people pick sides before any reasoning has been examined, and it puts Marcus in a camp that may be outnumbered. The discussion becomes about winning.",
-              "A clarifying question takes Marcus seriously and opens up both halves of his claim. In answering, he is likely to describe two quite different jobs (doing the work and leading people), which sets up the rest of the dialogue without anyone telling him he is wrong.",
+              "One clarifying question takes Marcus seriously and makes a loaded phrase precise. Once he has said what a best performer does, you can ask how that relates to leading people, without anyone telling him he is wrong.",
             ],
             explain: "Begin by clarifying the learner's meaning. It shows respect and often surfaces the distinction the dialogue needs.",
           },
@@ -2073,16 +2077,16 @@ A bootcamp instructor responding to a learner who says a loop "runs once for eac
               type: "single",
               prompt: "A tutor responds to every wrong answer with \"Interesting!\" and moves on without saying whether it was right. What is the main problem?",
               options: [
-                "The tutor is being too harsh about learners' wrong answers",
-                "The tutor is leaving too much wait time after each answer",
-                "The tutor is relying too heavily on closed, single-answer questions",
+                "The response is too gentle for learners to take their errors seriously",
+                "Wrong answers are not passed to other learners until someone gets it right",
+                "Learners get too little praise for trying, so they will stop volunteering",
                 "Learners cannot tell which ideas are right, so errors persist",
               ],
               answer: 3,
               feedback: [
-                "The tutor is avoiding harshness, which is the opposite problem.",
-                "The tutor moves on straight away, so too much wait time is not the problem. The issue is what the tutor says, or does not say, after the answer.",
-                "Nothing in the scenario says the questions are closed. The problem is what happens after the answer.",
+                "Clear does not mean harsh. Public correction makes learners less willing to answer; they need to hear that an idea is wrong, kindly and specifically.",
+                "Passing the question round like that is fishing. It turns the question into guess-what-I'm-thinking, and the first learner still does not hear what was wrong.",
+                "\"Interesting!\" already sounds encouraging. More praise would still not tell learners whether the answer was right.",
                 "Correct. Learners cannot tell which ideas are correct, so wrong ideas persist. Kindness without clarity leaves misconceptions in place. Be clear about accuracy and kind about the person.",
               ],
               explain: "Learners need to know when an idea is wrong. You can say so clearly while protecting the learner's dignity.",
@@ -2133,17 +2137,25 @@ Funmi is planning a 40-minute online session for staff at a small charity on rea
 
 **She drafts her key questions.**
 
-| # | Purpose | Question | Method | Expected answers and decision |
+| # | Purpose and process | Question | Method and think time | Expected answers and decision |
 |---|---|---|---|---|
-| 1 | Diagnose | "This bar chart shows donations in two years. By roughly how much did donations grow?" | Poll with four options | Many may read the bar heights and say "tripled", because the axis starts well above zero. If so, spend more time on axes |
-| 2 | Diagnose | "In your own words, why can a chart make a small change look large?" | Chat waterfall | Look for "the axis doesn't start at zero" or "the scale is stretched" |
-| 3 | Diagnose (hinge) | Four versions of the same data. "Which one gives the most honest impression of the change?" | Poll | Each wrong option reflects one trick (cut axis, stretched scale, 3D effect). Mostly right: move on. Split: pairs compare, then repoll |
-| 4 | Deepen | "Is it ever reasonable for an axis not to start at zero?" | Cold call after think time | Follow-ups: "What would you lose by starting at zero here?" "Who is the reader, and what do they need?" |
-| 5 | Retrieve | "Write two things you'll check on the next chart you see in a report." | Written in chat | Collect and use to open the next session |
+| 1 | Diagnose; understand | "This bar chart shows donations in two years. By roughly how much did donations grow?" | Poll with four options; 20 seconds | Many may read the bar heights and say "tripled", because the axis starts well above zero. If so, spend more time on axes |
+| 2 | Diagnose; understand | "In your own words, why can a chart make a small change look large?" | Chat waterfall; one minute to type | Look for "the axis doesn't start at zero" or "the pictures get wider as well as taller" |
+| 3 | Diagnose (hinge); analyse | Four charts of the same data. "Which one gives the most accurate impression of the size of the change?" | Poll; 45 seconds | See the hinge plan below |
+| 4 | Deepen; evaluate | "Is it ever reasonable for an axis not to start at zero?" | Cold call after one minute of notes | Follow-ups: "What would you lose by starting at zero here?" "How might a busy reader see it?" |
+| 5 | Retrieve; remember | "Write two things you'll check on the next chart you see in a report." | Written in chat; one minute | Collect and use to open the next session |
 
-**She checks the plan.** Five key questions across three purposes (diagnose, deepen and retrieve) and several cognitive processes; every learner answers questions 1, 2, 3 and 5; think time is planned for question 4; and question 3 has a decision rule.
+**She plans the hinge question in more detail.** The correct option is a plain bar chart with its axis starting at zero. Each wrong option matches a belief:
 
-**In the session**, the opening poll shows most people reading the chart as "tripled". Funmi had expected this, so instead of being thrown, she follows the plan and spends the extra time on axes. By the hinge question, most choose the honest chart.
+- *Bars with a cut axis:* "zooming in on the difference is more accurate".
+- *Pictures of coins scaled up in height and width:* "a picture makes size easier to judge than a plain bar".
+- *3D bars drawn at an angle:* "3D shows more detail, so it is easier to compare".
+
+Her decision rule: mostly right, move on; one wrong option popular, reteach that trick and repoll; a split, pairs compare their choices and then repoll.
+
+**She checks the plan.** Five key questions across three purposes (diagnose, deepen and retrieve) and several cognitive processes; every learner answers questions 1, 2, 3 and 5; every question has think time; and question 3 has a decision rule.
+
+**In the session**, the opening poll shows most people reading the chart as "tripled". Funmi had expected this, so instead of being thrown, she follows the plan and spends the extra time on axes. By the hinge question, most choose the chart that starts at zero.
 
 ## Common mistakes
 
@@ -2173,16 +2185,16 @@ A school teacher can plan key questions alongside slides. A bootcamp instructor 
           exercise: {
             type: "order",
             title: "Sequence the key questions in a session plan",
-            prompt: "A university tutor is planning a 45-minute tutorial on the difference between correlation and causation. Put her key questions in a sensible order.",
+            prompt: "A university tutor is planning a 45-minute tutorial on the difference between correlation and causation. She will bring back an earlier idea first, find out what students believe before she explains anything, check that they can explain the idea, and test it at the decision point. Then she will stretch it, and finish by seeing what each student can do alone. Put her key questions in that order.",
             items: [
-              "Retrieval: \"From memory, write what a correlation coefficient tells you.\"",
-              "Diagnose: \"Ice-cream sales and drownings rise together. Does ice cream cause drowning? Vote yes, no or not sure.\"",
-              "Understand: \"In your own words, why can two things rise together without one causing the other?\"",
-              "Hinge: \"Which of these four studies could support a causal claim?\" (each wrong option reflects a different error)",
-              "Deepen: \"A news headline says a habit 'causes' better health. What questions would you ask before believing it?\"",
-              "Exit: \"Write one example of a correlation that is probably not causal, and say why.\"",
+              "\"From memory, write what a correlation coefficient tells you.\"",
+              "\"Ice-cream sales and drownings rise together. Does ice cream cause drowning? Vote yes, no or not sure.\"",
+              "\"In your own words, why can two things rise together without one causing the other?\"",
+              "\"Which of these four studies could support a causal claim?\" (each wrong option reflects a different error)",
+              "\"A news headline says a habit 'causes' better health. What questions would you ask before believing it?\"",
+              "\"Write one example of a correlation that is probably not causal, and say why.\"",
             ],
-            explain: "Retrieval brings back the prerequisite idea. The diagnostic vote reveals who confuses correlation with causation. Explaining in their own words checks understanding after teaching. The hinge question comes at the decision point before applying the idea. The deepening question needs the concept in place, and the exit question shows what each learner can now do.",
+            explain: "Writing from memory brings back the earlier idea. The ice-cream vote reveals who confuses correlation with causation. Explaining in their own words checks understanding after teaching. The hinge question comes at the decision point before applying the idea. The headline question needs the concept in place, and the final written example shows what each student can now do. Other sessions could open differently, for example with the vote: this order follows her aims.",
           },
           check: [
             {
@@ -2242,7 +2254,7 @@ A school teacher can plan key questions alongside slides. A bootcamp instructor 
 | Module | Key ideas |
 |---|---|
 | **1. What questions are for** | Every key question has a purpose: diagnose, deepen, retrieve or manage. Openness and cognitive demand are different things. The revised Bloom's taxonomy (Anderson and Krathwohl) is a checklist for variety, not a ladder. "Any questions?", "Does that make sense?", guess-what-I'm-thinking and the IRE loop produce little evidence. |
-| **2. Techniques that include everyone** | Wait time after the question and after the answer, with signalled think time. Hands-down questioning and cold calling with care: think time, then a name; warm-ups; a right to pass and a return; never a gotcha. All-response methods. Hinge questions with distractors mapped to misconceptions and a decision rule. |
+| **2. Techniques that include everyone** | Wait time after the question and after the answer (at least three seconds for a question that needs thought), with signalled think time. Hands-down questioning and cold calling with care: think time, then a name; warm-ups; a right to pass and a return; never a gotcha. All-response methods. Hinge questions with distractors mapped to misconceptions and a decision rule. |
 | **3. Socratic questioning** | Disciplined questioning that helps learners examine their own reasoning. Not interrogation, a trap, leading questions or a refusal ever to tell. Six families: clarifying, assumptions, evidence, viewpoints, implications and questions about the question. Psychological safety, norms, widening, a respectful close, and dignity when a learner is wrong. |
 | **4. Responding and planning** | Classify answers as secure, lucky, partial, slip, gap or misconception. Probe right and wrong answers alike; revoice, redirect, build and return. Be clear about accuracy and kind about the person. Plan four to six key questions with purpose, wording, expected answers, method, think time, follow-ups and decisions. |
 
@@ -2264,7 +2276,7 @@ Can you, without looking back:
 
 - name the four purposes of a teaching question and apply the "what would I do differently?" test?
 - explain why a closed question can be high-demand, and correct someone who says higher-order questions are always better?
-- describe wait time 1 and wait time 2, and say which teachers usually skip?
+- describe wait time 1 and wait time 2, and say how long to wait at each?
 - list the steps of cold calling with care, including the right to pass and the return?
 - write a hinge question with distractors that each map to a named misconception, and a decision rule?
 - name the six families of Socratic questions and say what you would listen for before choosing each?
@@ -2280,7 +2292,7 @@ Mark each item **confident**, **shaky** or **not yet**. Revisit the lessons behi
 | **Tomorrow** | Redo the self-check list from memory. Reread the lessons behind any "not yet" items. |
 | **In one week** | Plan the key questions for one real session using the planning table. Use at least one all-response method and one signalled pause. |
 | **In three weeks** | Write a new hinge question for your subject and try it. Note which distractors were chosen and what you did. |
-| **In two months** | Record a session (with consent) or ask a colleague to observe. Tally your question types, wait time and who answered, and compare with your plan. |
+| **In two months** | Record a session (with everyone's consent and, for under-18s, that of a parent or carer and your organisation) or ask a colleague to observe. Tally your question types, wait time and who answered, and compare with your plan. |
 
 ## Common mistakes after a course like this
 
@@ -2468,14 +2480,14 @@ Every setting in this course, from school classes to open-source mentoring, runs
           },
           {
             type: "order",
-            prompt: "Put these response moves in the order a teacher might use them after a learner gives a partial answer.",
+            prompt: "A learner gives a partial answer. The teacher wants the group to help complete it and the learner to have the last word. Put the response moves in order.",
             items: [
               "Pause before responding, so the learner can add to the answer",
               "Revoice the answer and credit the part that is right",
-              "Ask a question that builds on it, or redirect to the group",
+              "Ask the group a question that builds on it",
               "Return to the original learner to finish the thinking",
             ],
-            explain: "Wait time 2 comes first, because the learner may complete the answer themselves. Revoicing checks your understanding and crediting the sound part keeps the learner engaged; building or redirecting then extends the answer, and returning to the learner lets them finish the thinking.",
+            explain: "Wait time 2 comes first, because the learner may complete the answer themselves. Revoicing checks your understanding and crediting the sound part keeps the learner engaged; the group's ideas then extend the answer, and returning to the learner last lets them finish the thinking.",
           },
           {
             type: "fill",
@@ -2498,8 +2510,8 @@ Your submission has five parts:
 1. **Questioning plan.** The group, the goal, and four to six key questions. For each: purpose (diagnose, deepen, retrieve or manage), exact wording, cognitive process (revised Bloom's taxonomy), how learners will respond (all-response, hands-down with think time, pairs, written), the think time you will give, and the expected right and wrong answers.
 2. **Hinge question.** At least one hinge question placed at a real decision point, with at least three distractors, each mapped to a named misconception, and a decision rule saying what you will do for each likely response pattern.
 3. **Socratic follow-ups and wait-time plan.** For at least one deepening question, follow-up stems from at least three Socratic families. A wait-time plan: where you will pause after questions (wait time 1) and after answers (wait time 2), what learners will do with the time, and how your timings protect it. If you will cold call, include the words you will use to explain the routine and the right to pass.
-4. **Question log.** A record of every question you asked, or of at least 20 continuous minutes: time, wording, purpose, method, approximate wait time and who answered (anonymised).
-5. **Analysis and revision.** Counts of question types, a summary of wait times, who answered, a comparison with your plan, at least three findings backed by evidence from the log, and a revised plan.
+4. **Question log.** A record of every question you asked, or of at least 20 continuous minutes: time, wording, purpose, cognitive process, method, approximate wait time and who answered (anonymised). Write "none" as the cognitive process of a managing question.
+5. **Analysis and revision.** Counts of question types, a summary of wait times set against the three-second minimum, who answered, a comparison with your plan, at least three findings backed by evidence from the log, and a revised plan.
 
 ### How to deliver it
 
@@ -2514,7 +2526,7 @@ Use one of two methods:
 
 ### Consent and privacy
 
-You are collecting information about real people. Record audio only if **everyone who can be heard** agrees, after you have explained that the recording is for analysing *your* questions, not assessing them, and that it will be deleted once you have made your log. If anyone declines, use a peer observer instead, or log only your own questions from memory immediately afterwards. In the log, refer to learners as L1, L2 and so on, never by name, and include nothing that identifies them. Store the log securely and share it only in anonymised form. If any learners are under 18, or are people your organisation considers vulnerable, follow your organisation's policy and the law where you work, and do not record them without the permission that policy requires. If in doubt, use a peer observer who takes notes without names, the rehearsal route, or the provided case.
+You are collecting information about real people. Record audio only if **everyone who can be heard** agrees, after you have explained that the recording is for analysing *your* questions, not assessing them, and that it will be deleted once you have made your log. If anyone declines, do not record: use a peer observer, the rehearsal route or the provided case instead. In the log, refer to learners as L1, L2 and so on, never by name, and include nothing that identifies them. Store the log securely and share it only in anonymised form. If any learners are under 18, do not record them without all three of these: your organisation's permission, written consent from a parent or carer, and the young person's own agreement. If any are people your organisation considers vulnerable, do not record them without the permission its policy requires. In every case, follow that policy and the law where you work. If in doubt, use a peer observer who takes notes without names, the rehearsal route, or the provided case.
 
 ### The provided case
 
@@ -2540,13 +2552,13 @@ If you use the provided case, write your own questioning plan (parts 1 to 3) for
 
 ### Time
 
-Plan for about **200 minutes** in total: writing the questioning plan about 40 minutes; writing and checking the hinge question and decision rule about 20 minutes; arranging consent and preparing the log template or briefing an observer about 15 minutes; delivering the session about 45 minutes, including setting up; building the question log from the recording or observer notes about 40 minutes; analysing the log about 25 minutes; and writing the revised plan about 15 minutes. On the provided-case route, replace delivery and log-building with about 45 minutes of reading and coding the provided log.`,
+Plan for about **200 minutes** in total: writing the questioning plan about 40 minutes; writing and checking the hinge question and decision rule about 20 minutes; arranging consent and preparing the log template or briefing an observer about 15 minutes; delivering the session about 45 minutes, including setting up; building the question log from the recording or observer notes about 40 minutes; analysing the log about 25 minutes; and writing the revised plan about 15 minutes. These times assume a session of about 35 minutes and a log of 20 continuous minutes. A 45-minute session, or a log of every question in it, can add an hour or more, because you will replay and pause the recording. On the provided-case route, replace delivery and log-building with about 45 minutes of reading and coding the provided log.`,
     requirements: [
       "The plan names the group, a single learning goal and a session length of 30 to 45 minutes, and gives four to six key questions, each with purpose, exact wording, cognitive process, response method, think time and expected right and wrong answers",
       "At least one hinge question sits at a stated decision point, has at least three distractors each mapped to a named misconception, and has a decision rule for at least three response patterns",
       "At least one deepening question has follow-up stems from at least three different Socratic families, worded for the specific topic",
       "The wait-time plan states where you will pause after questions and after answers and what learners will do with the time; if you cold call, it includes the words you will use to introduce the routine and the right to pass",
-      "The question log records every question asked (or at least 20 continuous minutes) with time, wording, purpose, method, approximate wait time and who answered, gathered with consent and anonymised (on the provided-case route, the provided log is coded with purpose and cognitive process for each question)",
+      "The question log records every question asked (or at least 20 continuous minutes) with time, wording, purpose, cognitive process, method, approximate wait time and who answered, gathered with consent and anonymised (on the provided-case route, the provided log is coded with purpose and cognitive process for each question)",
       "The analysis reports counts of question purposes and cognitive processes, a summary of wait times, how answers were spread across learners, and at least three findings, each backed by specific log entries",
       "The revised plan makes at least three changes, each linked to a finding from the analysis",
     ],
@@ -2566,7 +2578,7 @@ Plan for about **200 minutes** in total: writing the questioning plan about 40 m
         title: "Write the hinge question, Socratic follow-ups and wait-time plan",
         description: "Write at least one hinge question with misconception-mapped distractors and a decision rule, Socratic stems for a deepening question, and a wait-time plan.",
         checks: [
-          "Each distractor is labelled with the misconception it reveals",
+          "Each distractor is labelled with the misconception it reveals, and a learner who holds that misconception would not choose the correct option",
           "The decision rule covers at least \"mostly right\", \"a popular distractor\" and \"a split\"",
           "The Socratic stems come from at least three families and respond to a likely learner answer",
           "The session timings include the planned pauses",
@@ -2577,8 +2589,8 @@ Plan for about **200 minutes** in total: writing the questioning plan about 40 m
         title: "Arrange consent and prepare the log",
         description: "Choose audio recording or a peer observer, gain consent, and prepare a log template with the required columns.",
         checks: [
-          "Everyone who will be recorded has agreed, or you are using an observer or the provided case instead",
-          "Your log template has columns for time, wording, purpose, method, wait time and who answered",
+          "Everyone who will be recorded has agreed (and, for under-18s, a parent or carer has consented in writing and your organisation has given permission), or you are using an observer or the provided case instead",
+          "Your log template has columns for time, wording, purpose, cognitive process, method, wait time and who answered",
           "Learners will be referred to by codes such as L1 and L2, not names",
         ],
       },
@@ -2588,7 +2600,7 @@ Plan for about **200 minutes** in total: writing the questioning plan about 40 m
         description: "Run the session (or rehearsal), then build the log from the recording or observer notes. On the provided-case route, code the provided log.",
         checks: [
           "The log covers every question, or at least 20 continuous minutes",
-          "Every entry has a purpose and a cognitive process label",
+          "Every entry has a purpose and a cognitive process label (\"none\" for managing questions)",
           "Wait times are recorded as approximate values from timing, not guesses made afterwards (provided-case values are taken as given)",
           "Any recording has been deleted once the log is complete, as you promised",
         ],
@@ -2638,7 +2650,7 @@ Plan for about **200 minutes** in total: writing the questioning plan about 40 m
       {
         criterion: "Hinge question design",
         levels: {
-          excellent: "Placed at a genuine decision point; every distractor maps to a plausible, named misconception; the decision rule is specific and was followed or its outcome explained",
+          excellent: "Placed at a genuine decision point; every distractor maps to a plausible, named misconception; the decision rule is specific and was followed or its outcome explained (on the provided-case route, the likely result is reasoned from the log)",
           proficient: "Distractors are mostly diagnostic and there is a decision rule, but one distractor is weak or the rule is vague",
           developing: "Distractors are filler or obviously wrong, or there is no decision rule",
         },
@@ -2654,9 +2666,9 @@ Plan for about **200 minutes** in total: writing the questioning plan about 40 m
       {
         criterion: "Quality of the evidence",
         levels: {
-          excellent: "A complete, consented and anonymised log with timed wait times and accurate coding of purpose, process and who answered",
+          excellent: "A complete, consented and anonymised log with timed wait times and accurate coding of purpose, process and who answered (on the provided-case route, every entry in the provided log is coded accurately)",
           proficient: "The log is mostly complete and anonymised, with a few missing or estimated fields",
-          developing: "The log is partial, reconstructed from memory without saying so, or includes identifying details",
+          developing: "The log is partial, reconstructed from memory, or includes identifying details",
         },
       },
       {
@@ -2702,15 +2714,15 @@ Plan for about **200 minutes** in total: writing the questioning plan about 40 m
         prompt: "A course designer says every lesson must move through Bloom's levels in order, starting with remember and ending with create. What is the most accurate response?",
         options: [
           "That is correct; the levels are a ladder and skipping a level confuses learners",
-          "That is correct, but only for adult learners",
-          "The order should be reversed: every lesson should start with create and end with remember",
+          "That is mostly right, but experienced learners can skip the lower levels if they wish",
+          "The order matters less than the goal: every lesson should reach evaluate or create by the end",
           "It is a tool for checking the variety of thinking; a demanding question can come first",
         ],
         answer: 3,
         feedback: [
           "This is a common misreading. There is no requirement to climb the levels in order.",
-          "The age of the learners does not turn the taxonomy into a ladder.",
-          "Replacing one fixed order with another keeps the same misconception.",
+          "This still treats the levels as a ladder that beginners must climb. Beginners can also meet a demanding question first.",
+          "Higher levels are not better in themselves. A lesson built on recall and application can be exactly what learners need.",
           "Correct. The revised taxonomy names kinds of thinking and does not require a fixed order. Choose the process that serves your purpose at each point, in whatever order works.",
         ],
         explain: "Use the revised Bloom's taxonomy as a checklist for variety, not as a sequence to climb.",
@@ -2759,14 +2771,14 @@ Plan for about **200 minutes** in total: writing the questioning plan about 40 m
         prompt: "What is the most likely consequence?",
         options: [
           "Kai's answer gives the teacher reliable evidence about the class's understanding",
-          "Kai pays more attention, and the class learns to listen more carefully, with no other effects",
+          "Kai learns to listen, and the others take it as a helpful reminder to pay attention",
           "The class sees cold calling as a fair way to share questions around the whole room",
           "Pupils learn that being asked means being in trouble, so cold calling feels threatening",
         ],
         answer: 3,
         feedback: [
           "An answer given under public pressure, about a moment Kai was not listening to, tells the teacher little about anyone's understanding.",
-          "Kai may pay more attention briefly, but the side effect on how the whole class sees questioning is the bigger cost.",
+          "Kai may pay more attention briefly, but the others are more likely to take it as a warning than as a helpful reminder.",
           "A cold call used as a gotcha is the opposite of a fair routine. Pupils see it as a punishment.",
           "Using a question as a reprimand ties questioning to discipline. Pupils start dreading being asked, especially those who are anxious, and the routine loses its purpose of including everyone.",
         ],
@@ -2802,14 +2814,14 @@ Plan for about **200 minutes** in total: writing the questioning plan about 40 m
         prompt: "Which response best begins a respectful Socratic exchange?",
         options: [
           "\"Who agrees with that? Hands up, and then we'll hear from both sides.\"",
-          "\"What are you assuming about the programs it learned from, and about your problem?\"",
+          "\"What would have to be true of those millions of programs for that to work?\"",
           "\"That's completely wrong. AI tools make mistakes all the time, so you must always test.\"",
           "\"So you'd put AI code straight into a hospital system without checking it, would you?\"",
         ],
         answer: 1,
         feedback: [
           "A vote sorts people into camps before any reasoning has been examined, and may leave him on the losing side in public, even if both sides are heard afterwards.",
-          "This takes the argument seriously and probes its assumptions (that the training programs were correct, and that they match this problem). The learner and the nodding group are likely to reason their way to why testing still matters.",
+          "This takes the argument seriously and probes the assumption beneath it, that the programs the assistant learned from were all correct. The learner and the nodding group are likely to reason their way to why testing still matters.",
           "Contradicting him flatly ends his thinking and may make the nodding learners defend the claim. Nobody examines why it is wrong, even though the conclusion is right.",
           "An extreme case used as a trap puts him on the defensive in front of the group. He is likely to dig in or go quiet.",
         ],

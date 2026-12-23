@@ -1,0 +1,190 @@
+{
+ "course": "memory-and-retrieval-basics",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 25,
+  "educationalClarity": 20,
+  "practicalExercises": 15,
+  "assessmentQuality": 14,
+  "curriculumStructure": 10,
+  "capstoneQuality": 10,
+  "accessibilityPresentation": 5
+ },
+ "total": 99,
+ "rationale": {
+  "technicalAccuracy": "The dual-coding paragraph now separates the low-rated imagery technique from studying diagrams; no inaccuracy found.",
+  "educationalClarity": "Very clear with good worked examples; session order is now consistent.",
+  "practicalExercises": "Sound code tasks with no-code routes, and sorting tasks now include items that need the underlying distinction.",
+  "assessmentQuality": "Implausible and contradictory options and repeated final items were replaced (final:6 asks for the term, a different demand from its lesson check); two checks still cue by length.",
+  "curriculumStructure": "Well ordered, with check-before-new-study now consistent.",
+  "capstoneQuality": "Measurable and honest; the missed-session rule is now required and checked.",
+  "accessibilityPresentation": "Clean headings, tables and labels; nothing found that costs marks."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 88,
+   "findings": {
+    "critical": 0,
+    "major": 3,
+    "minor": 8
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 90
+  },
+  {
+   "round": "check of the corrections",
+   "total": 99
+  }
+ ],
+ "contentHash": "0a2715578c3c385e",
+ "reviewedContentHash": "1b77c5b928422e20",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "memory-and-learning-myths",
+   "problem": "Overstates the named review. The Pashler et al. (2008) abstract says that of the studies using an appropriate method, \"several\" found results that flatly contradict meshing, not all, and that many versions of learning styles have simply not been tested. The same overstatement recurs in this lesson's misconception list, check:0 feedback and explain, the claim-labelling exercise explain, and myths-and-application:assessment:0 (keyed option and feedback).",
+   "status": "fixed",
+   "change": "Corrected body, misconception, check feedback and explain, exercise explain, module question option and feedback."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "memory-and-learning-myths:exercise",
+   "problem": "Keyed Unsupported, but the same exercise explanation gives \"the exact capacity of working memory\" as an example of Contested, and lesson 1 labels exact capacity Contested. A learner following the course can reasonably choose Contested and be marked wrong.",
+   "status": "fixed",
+   "change": "Replaced with the seven-item universal limit claim (Unsupported)."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "myths-and-application:assessment:0",
+   "problem": "Leaves out that a 2024 meta-analysis (Clinton-Lisell and Litzinger, Frontiers in Psychology) reported a small overall benefit of matching (g = 0.31), with a crossover interaction in only 26% of outcome measures, and judged it too small and infrequent to adopt. A learner who meets it will think the course is wrong.",
+   "status": "fixed",
+   "change": "Softened 'not split' feedback, added the 2024 result to Myth 1 and a resource."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "building-a-retrieval-routine",
+   "problem": "The worked plan breaks its own rule, \"Each one starts by retrieving earlier material, then adds something new\": day 4 retrieves nothing from earlier days before the new topic, and day 7 (\"Study joins. Brain dump on sorting\") studies the new topic before retrieving.",
+   "status": "fixed",
+   "change": "Rewrote rows 4 and 7; rule now says new material comes only after retrieval (days 3 and 5 add nothing new)."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "final:11",
+   "problem": "Two orders are defensible. The course says sessions \"start with retrieval and end with checking\" (myths-and-application:assessment:3 and the week-one milestone), so retrieve, study new, recall new, check, log is correct by that rule. The key instead checks early and ends on a new-material recall that is never checked. A blind answer in that order was marked wrong.",
+   "status": "fixed",
+   "change": "Reordered key to end with checking and logging; explanation updated."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "spacing-and-desirable-difficulties",
+   "problem": "The delay counted as \"long-term\" in Karpicke and Roediger (2007) was two days (from the study's design, recalled rather than re-read). Without it a learner may read this as evidence about months. The sentence is in spacing-and-desirable-difficulties.",
+   "status": "fixed",
+   "change": "Now says 'on a test two days later'."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "retrieval-practice:assessment:4",
+   "problem": "The course labels the size of the feedback boost Contested (it \"rests mainly on one meta-analysis\"), but this explanation states it as settled.",
+   "status": "fixed",
+   "change": "Explanation now says it rests mainly on one meta-analysis."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "elaboration-and-self-explanation",
+   "problem": "Garbled: Dunlosky et al. rated the technique, not the experiments.",
+   "status": "fixed",
+   "change": "Reworded."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "final:4",
+   "problem": "Near duplicate of retrieval-practice:assessment:0 and very close to the-testing-effect:check:0, so the final re-tests a memorised item. Several items also reuse the same throwaway distractor (long-term memory is full).",
+   "status": "fixed",
+   "change": "Replaced final:4 with a mixed-practice scenario; removed two of the repeated full-memory distractors (one module option kept)."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The work is at least 50 questions with answers (30 in the bank plus two tests of 10 or more), with a third asking why or how: under 50 seconds each including choosing and splitting the material.",
+   "status": "fixed",
+   "change": "90 minutes; estimatedMinutes 220, equal to the milestone sum."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "myths-and-application:assessment:2",
+   "problem": "Only \"meshing\" is accepted. \"Matching hypothesis\" is also an established name for this claim (title of the 2024 meta-analysis by Clinton-Lisell and Litzinger), and the prompt itself says \"matched\".",
+   "status": "fixed",
+   "change": "Accepts meshing or matching; explanation names both."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "elaboration-and-self-explanation",
+   "problem": "In Dunlosky et al. (2013), 'imagery use for text learning' means forming mental images while reading or listening, not studying pictures or diagrams. The rating says nothing about image and word matching, and the 'so' does not follow.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:11",
+   "problem": "The corrected key delays checking the earlier-material recall until after new study. spacing-and-desirable-difficulties (Wei 'checks every attempt, and only then learns new words') and the routine table ('Brain dump on filtering, then check. Study sorting') check first.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "forgetting-and-retrieval-failure:check:0",
+   "problem": "New distractor contradicts the scenario, which says every page already looks familiar, so it is eliminated without any knowledge.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:13",
+   "problem": "Final items still nearly repeat earlier ones: final:13 repeats building-a-retrieval-routine:check:1, final:7 repeats feedback-errors-and-pretesting:check:0, final:6 repeats that lesson's check:1.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "how-memory-works:assessment:0",
+   "problem": "Implausible distractor after the lesson states long-term memory does not fill up.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The excellent level of Plan design asks for a rule for missed sessions, but no requirement or milestone check asks learners to write one.",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "fluency-illusions:check:0, course-summary-and-revision:check:0",
+   "problem": "The key is clearly the longest and most qualified option (99 v 77-79 and 100 v 78-80) beside weak distractors such as highlighting in more colours, so it can be picked without the lesson.",
+   "status": "fixed",
+   "change": "Both keys shortened, and the 'more colours' and 'second colour' distractors replaced with plausible ones and new feedback."
+  }
+ ],
+ "couldNotVerify": [
+  "Full text of Dunlosky, Pashler and other cited papers was not fetched; checked from knowledge except the Clinton-Lisell abstract."
+ ]
+}

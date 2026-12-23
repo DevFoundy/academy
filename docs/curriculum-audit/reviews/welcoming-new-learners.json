@@ -1,0 +1,169 @@
+{
+ "course": "welcoming-new-learners",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 25,
+  "educationalClarity": 20,
+  "practicalExercises": 15,
+  "assessmentQuality": 14,
+  "curriculumStructure": 10,
+  "capstoneQuality": 10,
+  "accessibilityPresentation": 5
+ },
+ "total": 99,
+ "rationale": {
+  "technicalAccuracy": "Research claims are hedged correctly, and the lesson, template, exercise, capstone and final item now all ask about suicide as well as self-harm.",
+  "educationalClarity": "Plain, well-sequenced lessons with worked scenarios and templates; nothing left to fault.",
+  "practicalExercises": "Varied, well-guided exercises; the welcome checklist now includes the reporting route.",
+  "assessmentQuality": "Length cues and list-recall order items are fixed; one final key is unconditional about a private message where the lesson restricts those with under-18s.",
+  "curriculumStructure": "Four modules follow one newcomer journey from arrival to feedback and end in a review lesson.",
+  "capstoneQuality": "Six-part kit with testable requirements, five test cases, a level-separating rubric, a fictional fallback and a realistic time estimate.",
+  "accessibilityPresentation": "Plain language, clear headings and tables, inclusive practice modelled throughout."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 90,
+   "findings": {
+    "critical": 0,
+    "major": 2,
+    "minor": 6
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 95
+  },
+  {
+   "round": "check of the corrections",
+   "total": 99
+  }
+ ],
+ "contentHash": "feb0adb3227e3fc7",
+ "reviewedContentHash": "b3a8ad89d3763a30",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "belonging-and-impostor-feelings",
+   "problem": "Misattributed. Walton and Cohen (2007) define belonging uncertainty as arising from stigmatisation and test it on Black and White students; the abstract says nothing about it being most common among newcomers (abstract via OpenAlex, doi 10.1037/0022-3514.92.1.82).",
+   "status": "fixed",
+   "change": "Attributed the finding to negatively stereotyped students and flagged the newcomer extension as untested."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "Three hours is not realistic for a context note, path walkthrough, six documents (including an 8-12 question FAQ, buddy guide with safeguarding rules and feedback form), a test with a person or role-play running five test cases, and revisions.",
+   "status": "fixed",
+   "change": "estimatedMinutes set to 420."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "newcomer-feedback-and-improving",
+   "problem": "The form is anonymous by default, so a specific access need cannot be followed up, and in a small group the answer can identify the person. The course elsewhere asks for this privately to a named person.",
+   "status": "fixed",
+   "change": "Added a private-contact line under question 5."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "low-risk-first-tasks",
+   "problem": "The template gives one time for all tasks and no time per task, but the capstone requires each task to have a rough time.",
+   "status": "fixed",
+   "change": "Removed the single header time; added a time line to each of the six tasks."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "the-first-contribution:assessment:1",
+   "problem": "This and the other order questions (walk-through, first-week plan, follow-up) reproduce the lesson's numbered list or table almost verbatim, so they test recall of list order, not judgement. Several module and final items also repeat lesson checks (greeter, politeness versus safety, peripheral roles).",
+   "status": "fixed",
+   "change": "Recast two order items as named cases and replaced the greeter question with an applied case."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "final:6",
+   "problem": "Distractors across the course are often obviously wrong (large 'redesign the website' tasks, public rankings, deleting a distress post), so several items can be answered without the lesson.",
+   "status": "fixed",
+   "change": "Replaced weak distractors and their feedback in the final and two module assessments; keys unchanged."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "course",
+   "problem": "Capitalisation error.",
+   "status": "fixed",
+   "change": "Capitalised."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "newcomer-feedback-and-improving",
+   "problem": "The linked article is about looking back in general (art, film and so on), not the team review the lesson means.",
+   "status": "fixed",
+   "change": "Linked that section."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "buddies-and-greeters",
+   "problem": "The section covers self-harm or suicide and cites research on asking about suicidal thoughts, but the example question and the buddy-guide template never ask about suicide.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "writing-a-welcome-message:exercise",
+   "problem": "The model checklist omits how to report privately something unsafe or unwelcome, which the lesson, its template and the capstone all require.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "what-it-feels-like-to-be-new:check:1",
+   "problem": "The key is about twice as long as each distractor, as is the key of buddies-and-greeters:check:1, so length gives the answer away.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "designing-the-welcome:assessment:3",
+   "problem": "The items reproduce the lesson's first-week table almost word for word, as why-first-weeks-matter:assessment:4 does the walkthrough template, so both test recall of a list.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "following-up:assessment:1",
+   "problem": "The first two keyed steps (remind yourself that reading is normal; hold the message until week four) are a mindset and a wait that can reasonably come in either order, so a sound answer can be marked wrong.",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "final:7",
+   "problem": "The scenario does not say the member is an adult, while the buddy lesson says no private one-to-one messages with young people unless policy allows, and its model answer says never.",
+   "status": "fixed",
+   "change": "The scenario now says the community is for adults only."
+  },
+  {
+   "round": "blind answers",
+   "severity": "minor",
+   "where": "following-up:assessment:1",
+   "problem": "Two orders were defensible: leaving the next move to him could come before or after his reply.",
+   "status": "fixed",
+   "change": "The last step now says he knows about the thread, so it can only come last."
+  }
+ ],
+ "couldNotVerify": [
+  "Walton and Cohen abstract was not re-fetched; other research citations were checked from knowledge",
+  "Safeguarding and self-harm guidance still needs review by a qualified person",
+  "Changed safeguarding wording still needs confirmation by a safeguarding lead"
+ ]
+}

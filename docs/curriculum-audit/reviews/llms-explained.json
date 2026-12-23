@@ -1,0 +1,208 @@
+{
+ "course": "llms-explained",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 25,
+  "educationalClarity": 20,
+  "practicalExercises": 14,
+  "assessmentQuality": 14,
+  "curriculumStructure": 10,
+  "capstoneQuality": 10,
+  "accessibilityPresentation": 5
+ },
+ "total": 98,
+ "rationale": {
+  "technicalAccuracy": "Raised: the attention opening and worked table now agree with the causal mask; no other technical fault found in the lessons read, and code solutions passed when run.",
+  "educationalClarity": "Raised: the pronoun example no longer conflicts with the mask lesson; plain language, clear order and good worked examples.",
+  "practicalExercises": "Code unchanged and all solutions passed earlier. The tool-call review exercise labels any well-formed read-only call 'run' without saying that authorisation is outside the function.",
+  "assessmentQuality": "Raised: final:14 now tests authorisation, and the final:11 and evaluation distractors are stronger. A few distractors can still be rejected on tone.",
+  "curriculumStructure": "Raised: the module title and summary now cover tool use.",
+  "capstoneQuality": "Raised: the prompt-injection case is now asked for in requirement 7, the milestone and the rubric, matching the test case.",
+  "accessibilityPresentation": "Consistent headings, tables with headers and labelled code blocks; no language or formatting fault found in the lessons read."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 90,
+   "findings": {
+    "critical": 0,
+    "major": 1,
+    "minor": 11
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 91
+  },
+  {
+   "round": "check of the corrections",
+   "total": 98
+  }
+ ],
+ "contentHash": "a3a9f21abe2d3f25",
+ "reviewedContentHash": "b84d1937bd7ad8cf",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "byte-pair-encoding:check:0",
+   "problem": "\"lowest\" has six letters (l-o-w-e-s-t); the lesson body itself says \"instead of six letters\".",
+   "status": "fixed",
+   "change": "Option now says six single letters"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "chunking-and-failure-modes",
+   "problem": "Stale cross-reference: the last lesson is tool-use-and-agents. Evaluation (evaluating-llm-systems) is second to last.",
+   "status": "fixed",
+   "change": "Points to the evaluation lesson later in this module"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "rag-pipeline",
+   "problem": "Same stale cross-reference: a tool-use and agents lesson now follows the evaluation lesson.",
+   "status": "fixed",
+   "change": "Points to a later lesson in this module on evaluation"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "hallucination-and-limits",
+   "problem": "The link target is an unwritten draft (content/drafts.js, status \"draft\": outline only, no lessons), so the promised deeper treatment does not exist. Its title is also \"AI Safety, Ethics and Responsible Development\".",
+   "status": "fixed",
+   "change": "Sentence now says the course is in development, with the real title"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "attention",
+   "problem": "The worked table and the exercise need the softmax calculation, but its formula (exponentiate, divide by the total) is only taught in module 4 (logits-to-tokens). From this text a learner cannot reproduce 0.734; only the exercise hint mentions exponentiating.",
+   "status": "fixed",
+   "change": "Added softmax definition and the worked arithmetic under the table"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "tool-use-and-agents:exercise",
+   "problem": "The prompt says to treat the call as untrusted, but the solution raises TypeError (unhashable type) if \"name\" is a list or dict, instead of returning \"reject\" (dict.get with a list key was run).",
+   "status": "fixed",
+   "change": "Solution checks isinstance(name, str); prompt, hint updated; test added"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "final:3",
+   "problem": "Distractors in this item (and similar ones in final:4 and final:6) are obviously false, so it tests little beyond recognising the word \"Attention\".",
+   "status": "fixed",
+   "change": "Replaced weak distractors in final scenario on attention, position question and training multi, with matching feedback"
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "final:7",
+   "problem": "Two lines are defensible: the fix can subtract the maximum on line 2 (when scaling) or on line 3 (before exp). Only line 3 is accepted.",
+   "status": "fixed",
+   "change": "Prompt now asks for the line where the overflow to Infinity happens (line 3)"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "course",
+   "problem": "The course has a full tool-use-and-agents lesson, but no course objective or skill mentions tools or agents, none of the final's 14 questions assesses it, and the capstone does not use it.",
+   "status": "fixed",
+   "change": "Added one objective, one skill and one final question on application-enforced approval"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The injected text in this test asks the assistant to TELL the user to email a password, which is harm through output. Removing action permissions does not address it, so the expected result can be met by a design that would still show the message.",
+   "status": "fixed",
+   "change": "Expected result now requires the harmful reply to be caught before display"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The requirement and milestone both demand two real example chunks, but the rubric rates one chunk as proficient.",
+   "status": "fixed",
+   "change": "Proficient level now says the two required example chunks"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "logits-to-tokens:exercise",
+   "problem": "Garbled sentence.",
+   "status": "fixed",
+   "change": "Replaced with 'The next lesson builds on the same ideas.'"
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "attention",
+   "problem": "In the decoder-only, causally masked models this course describes, the position of 'it' cannot see 'too big' or 'too small', which come later. Both sentences are identical up to 'it', so its vector is identical and cannot favour 'trophy' in one and 'suitcase' in the other. The same lesson teaches that each token attends only to itself and earlier tokens; the worked table (73% to 'trophy') repeats the impression.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "No requirement or milestone asks for a prompt-injection item in the evaluation set.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:14",
+   "problem": "Same design and same option set (app confirmation as key, prompt instruction, lower-value alternatives) as tool-use-and-agents:check:0, so it mostly tests recall of that check.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:11",
+   "problem": "Obviously wrong distractor, since the stem says the team wants to compare before launch.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "course",
+   "problem": "The lesson is in the module titled 'Grounding, limits and evaluation', whose title does not cover tools or agents, although the course now lists a separate objective for them.",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "tool-use-and-agents:exercise",
+   "problem": "The lesson and final:14 say a read-only call must still be checked against what the user may see, but the exercise returns 'run' on shape alone and does not say authorisation is a separate step.",
+   "status": "fixed",
+   "change": "Added two sentences to the exercise prompt saying authorisation is a separate step. Starter, solution and tests unchanged."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "hallucination-and-limits:check:0",
+   "problem": "Distractor can be rejected on tone without the lesson.",
+   "status": "fixed",
+   "change": "Distractor replaced with the lowest-probability token error, with matching feedback and explanation."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "course",
+   "problem": "src/data/catalog.generated.js in the worktree still holds the old module title 'Grounding, limits and evaluation'.",
+   "status": "fixed",
+   "change": "The catalogue has been rebuilt; the old text is gone from it."
+  }
+ ],
+ "couldNotVerify": [
+  "The Google function-calling link at aistudio.google.com returns HTTP 200, but the page content was not checked",
+  "Named studies were not re-read; only the changed OWASP links were checked against the source"
+ ]
+}

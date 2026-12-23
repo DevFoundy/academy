@@ -1,0 +1,211 @@
+{
+ "course": "community-knowledge-sharing",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 25,
+  "educationalClarity": 20,
+  "practicalExercises": 15,
+  "assessmentQuality": 14,
+  "curriculumStructure": 10,
+  "capstoneQuality": 10,
+  "accessibilityPresentation": 5
+ },
+ "total": 99,
+ "rationale": {
+  "technicalAccuracy": "The unsupported first-person claim is gone; named works and safeguarding wording hold up.",
+  "educationalClarity": "Cross-course references are now named and linked, and the linked course does introduce the idea cited.",
+  "practicalExercises": "Code, sorting, ordering and reflective tasks are unchanged and sound.",
+  "assessmentQuality": "The weak distractors are now near-misses and keys remain correct; one rewritten feedback line asserts something the scenario does not give, and one check has a clear length cue.",
+  "curriculumStructure": "Six modules follow the knowledge life cycle with a closing review.",
+  "capstoneQuality": "The FAQ, decision and session templates now carry the type label the capstone requires.",
+  "accessibilityPresentation": "Consistent headings, tables, templates and callouts."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 82,
+   "findings": {
+    "critical": 0,
+    "major": 5,
+    "minor": 8
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 94
+  },
+  {
+   "round": "check of the corrections",
+   "total": 99
+  }
+ ],
+ "contentHash": "39676391fe4511c5",
+ "reviewedContentHash": "91813623af83a3a4",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "final:3",
+   "problem": "The final exam repeats scenarios already answered in lessons, so it tests recall, not transfer. final:3 is the decision-logs worked example (Sione: online stream, commuters, carers, low numbers expected) with the same resolution. final:9 is low-barrier-contribution-paths:check:0 (code repository, 'suggest a change' form). final:10 is review-cycles-and-stale-content:check:1 (typo fix, last edited). final:8 is reviewing-kindly-and-curation:check:0, final:2 is the Mr Okafor bus-factor check, final:12 repeats study-guide and retrieval checks.",
+   "status": "fixed",
+   "change": "Rewrote all six final questions with new situations, same skills and key positions"
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "archiving-and-change-notes:check:1",
+   "problem": "The keyed option, \"2026-09-15: New sign-up steps for the mentor form. Thanks to Kemal for testing.\", gives no reason at all. The feedback says it explains why, and the lesson defines a change note as what, when, why and who. Learners are taught that a note with no 'why' satisfies that.",
+   "status": "fixed",
+   "change": "Added a reason to the keyed option; lengthened one distractor; lesson example note now states why"
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "Seed content must include a decision log entry, and the seed-content milestone repeats that every entry needs a last-reviewed date. The course says the opposite for decision logs: the review table lists them as 'Never ... Not reviewed', and the decision-log template has no owner or last-reviewed field. The decision-logs lesson also says to check entries whose revisit date has passed, which conflicts with 'Not reviewed'.",
+   "status": "fixed",
+   "change": "Requirement, milestone check, rubric, newcomer test, stretch goal, review table and calendar template now treat decision entries by status and revisit date"
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "reviewing-kindly-and-curation:exercise",
+   "problem": "Keyed 'Merge into an existing entry', but it adds nothing. The lesson says merge applies when a contribution 'duplicates something already there but adds value', and the exercise explanation says 'Duplicates with something new are merged'. The archiving lesson says to delete 'a duplicate with nothing worth merging'. A learner applying the taught rule has no correct category.",
+   "status": "fixed",
+   "change": "Item now adds other phrasings of the question"
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "reviewing-kindly-and-curation",
+   "problem": "This sentence is in the reviewing-kindly-and-curation warning box. The cited review (Dazzi and colleagues, 2014) is about asking people about suicide or suicidal thoughts, not about asking 'are you safe'. A learner may ask only the vaguer question and believe it is the evidence-backed direct one.",
+   "status": "fixed",
+   "change": "Advice now says to ask about suicide directly, and whether they are safe"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "from-answer-to-faq-entry",
+   "problem": "Unsupported claim, and misleading for Python learners. In Python 3 inconsistent tab/space mixing typically raises TabError (run: 'TabError: inconsistent use of tabs and spaces in indentation'); plain IndentationError often comes from a missing or unexpected indent.",
+   "status": "fixed",
+   "change": "Removed the 'commonest cause' claim"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "from-answer-to-faq-entry",
+   "problem": "The callout orders distil before the duplicate check. The lesson section 'Check before you add' and capturing-knowledge:assessment:4 require checking before writing the entry.",
+   "status": "fixed",
+   "change": "Callout title and text reordered to check before distil"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "information-architecture-for-communities",
+   "problem": "GitHub's docs give this to people with triage permission (and to the discussion's author), not to any helper.",
+   "status": "fixed",
+   "change": "Sentence now says that"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "'Another' implies FAQ and decision log entries are Diátaxis types. The Diátaxis lesson says decision logs are records outside the four types and FAQs don't fit neatly.",
+   "status": "fixed",
+   "change": "Requirement reworded"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "final:7",
+   "problem": "Feedback in a final exam refers to 'this lesson', where there is none. The same phrasing in from-answer-to-faq-entry:check:1 argues from what the lesson says rather than giving the reason.",
+   "status": "fixed",
+   "change": "Both feedback strings now give the reason"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "keeping-knowledge-alive:assessment:2",
+   "problem": "'obsolete' is a reasonable answer to the prompt and is rejected. Likewise learning-together-from-knowledge:assessment:2 rejects 'active recall'.",
+   "status": "fixed",
+   "change": "Added 'obsolete' and 'active recall'"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "course",
+   "problem": "Many distractors are strawmen that can be dismissed without the course (also 'Delete the sprint pages ... along with the links', 'Require each member to contribute one entry per term as a condition of membership', 'Replace the knowledge base with a new, more modern tool'). All 84 auto-scored items were answered correctly blind.",
+   "status": "fixed",
+   "change": "Replaced the four cited distractors and feedback with near-misses; not a full sweep of all 84 items"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "from-answer-to-faq-entry:exercise",
+   "problem": "The prompt specifies that ties keep FAQ order, but no test has two equal scores. The findOverdue exercise likewise promises original order for several never-reviewed entries and tests only one.",
+   "status": "fixed",
+   "change": "Added a tie-order test to each code exercise"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:10",
+   "problem": "Introduced by the rewrite: the scenario gives no creation date for either guide, so the option cannot refer to either one. Two other distractors also pick the same guide, leaving the key easy to find.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:2",
+   "problem": "Introduced by the rewrite: the option says 'programme' for setting a device while the prompt says 'program'. Also both keys start with 'Have' and neither distractor does.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "course",
+   "problem": "Several distractors can still be dismissed without the course (also 'Read the entries aloud more slowly', 'Publishing everyone's scores', 'Ask the founder to rewrite everything over the holidays').",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "peer-explanations-and-retrieval-practice",
+   "problem": "The course has no identified author with such experience and cites nothing, so learners may take it as evidence.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "tacit-and-explicit-knowledge",
+   "problem": "'The welcoming course' is not named or linked, so a reader cannot tell which course is meant.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The capstone says to write entries from the lesson templates, but the FAQ and decision log templates have no type label field; only the Diataxis page header does.",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "final:10",
+   "problem": "Introduced by the rewrite: the scenario says only 'edited in spring' and 'reviewed last month'. It never says the review came after the edit, which depends on the current month and hemisphere.",
+   "status": "fixed",
+   "change": "Feedback no longer claims that the review came after the spring edit."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "encouraging-contributions:attribution-and-credit:check:0",
+   "problem": "The key is about twice as long as any other option and is the only one that offers a full remedy, so it can be picked without the course.",
+   "status": "fixed",
+   "change": "Key shortened to about the length of the longest wrong option."
+  }
+ ]
+}

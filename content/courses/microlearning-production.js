@@ -76,13 +76,13 @@ The second half is production and release. You will write two-column video scrip
       note: "Background on job aids as performance support",
     },
     {
-      title: "Federal plain language guidelines (plainlanguage.gov)",
-      url: "https://www.plainlanguage.gov/guidelines/",
+      title: "Plain language guide series (Digital.gov)",
+      url: "https://digital.gov/guides/plain-language",
       note: "Practical guidance on writing for your reader in plain language",
     },
     {
       title: "Writing for GOV.UK (GOV.UK content design)",
-      url: "https://www.gov.uk/guidance/content-design/writing-for-gov-uk",
+      url: "https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/writing-guidelines/",
       note: "The UK government's guidance on writing clear content for screens",
     },
     {
@@ -298,7 +298,7 @@ Teams use microlearning in a few recurring ways: onboarding new staff in small s
                 category: "Microlearning unit",
               },
               {
-                text: "A quiz question sent a week after a workshop, asking learners to choose the right response to a new case, with feedback",
+                text: "A single new case sent by message a week after a workshop. It gives every fact and term needed, asks for one decision and explains the answer",
                 category: "Microlearning unit",
               },
               {
@@ -1063,7 +1063,7 @@ Designers record the diagnosis in the action map and share it with the sponsor b
               prompt: "Which findings suggest that a gap is NOT mainly about knowledge or skill? Select all that apply.",
               options: [
                 "Doing the task correctly makes staff miss a speed target",
-                "Staff did the task correctly until a system update",
+                "Staff managed it until an update made the screen very slow",
                 "New staff cannot yet perform the task even with help",
                 "Staff could do the task if their job depended on it",
                 "Staff give different answers when asked how the task is done",
@@ -1071,12 +1071,12 @@ Designers record the diagnosis in the action map and share it with the sponsor b
               answers: [0, 1, 3],
               feedback: [
                 "Yes: the target makes the right action costly, which is a motivation cause.",
-                "Yes: they could do it before, so look at what the update changed.",
+                "Yes: the tool now gets in the way, which is an environment cause.",
                 "No: this is a genuine skill gap that training could address.",
                 "Yes: if they can do it under pressure, the gap lies elsewhere.",
                 "No: disagreement about the correct method points to a knowledge gap, which a job aid or short unit could address.",
               ],
-              explain: "Past success, ability under pressure and conflicting targets all point away from a knowledge or skill gap.",
+              explain: "A tool that gets in the way, ability under pressure and conflicting targets all point away from a knowledge or skill gap.",
             },
           ],
           takeaways: [
@@ -1625,14 +1625,14 @@ Designers often write the four parts as four lines of the unit brief before scri
               scenario: "A draft safety unit opens with a 45-second animated logo and welcome. It follows with three minutes of explanation, one recall question (\"What does PPE stand for?\") and a recap of everything said.",
               prompt: "Which revision would improve it most?",
               options: [
-                "Add upbeat background music to the welcome to make the opening more engaging.",
+                "Replace the welcome with a full list of the unit's objectives before the explanation.",
                 "Add three more recall questions at the end so that learners get more practice with the content.",
                 "Lengthen the closing recap so that learners remember more of the explanation.",
                 "Open with a real situation, trim the core, practise on realistic cases.",
               ],
               answer: 3,
               feedback: [
-                "Music does not tell learners why the unit matters to them.",
+                "A list of objectives still shows no situation from the job, and the other faults remain.",
                 "More recall questions still do not ask for the decisions the job requires.",
                 "A longer recap repeats the core instead of letting learners use it.",
                 "Correct: a relevant hook, a lean core and realistic practice address all three weaknesses.",
@@ -1928,7 +1928,7 @@ Rewrite it as a realistic decision case for a carer:
             "Classify sentences as following or breaking concise-writing rules",
             "Adapt screen text for narration that is heard once",
           ],
-          body: `In a short unit, every word competes for space on a small screen and for a few minutes of attention. **Plain language** is writing that the intended reader can find, understand and use the first time they read or hear it. Two widely used sources of guidance are the US federal plain language guidelines at plainlanguage.gov and the UK government's guidance on writing for GOV.UK. Both were written for public information, and both apply directly to microlearning.
+          body: `In a short unit, every word competes for space on a small screen and for a few minutes of attention. **Plain language** is writing that the intended reader can find, understand and use the first time they read or hear it. Two widely used sources of guidance are the US federal plain language guides on Digital.gov and the UK government's guidance on writing for GOV.UK. Both were written for public information, and both apply directly to microlearning.
 
 ## Core rules
 
@@ -1971,7 +1971,7 @@ Experts sometimes worry that plain language makes content childish or imprecise.
 
 ## In practice
 
-Many teams keep a short house style for learning content based on the plainlanguage.gov or GOV.UK guidance, with a list of preferred words for their organisation. Editing is quicker when everyone uses the same rules, and subject experts accept edits more readily when they can see the rule behind each change.`,
+Many teams keep a short house style for learning content based on the Digital.gov or GOV.UK guidance, with a list of preferred words for their organisation. Editing is quicker when everyone uses the same rules, and subject experts accept edits more readily when they can see the rule behind each change.`,
           keyTerms: [
             {
               term: "Plain language",
@@ -2005,7 +2005,7 @@ Then read each version aloud, and note one change you would make because it will
 - **Short:** each sentence can be read at a glance on a phone, and a sentence carrying two ideas is split into two.
 - **Read aloud:** the note names a change for the ear, such as removing brackets or an abbreviation that sounds odd when spoken.`,
             modelAnswer: `1. Finish the visit record before you leave the client's home.
-2. No signal? Turn on offline mode so that the app can save your visit notes.
+2. Going somewhere with no signal? Turn on offline mode before you lose it, so the app can save your visit notes.
 3. Record any medication support you give in the medication record (MAR).
 
 **Read-aloud note:** in narration I would say "the medication record" and drop "(MAR)", because listeners cannot hear brackets.`,
@@ -2056,13 +2056,13 @@ Then read each version aloud, and note one change you would make because it will
           ],
           resources: [
             {
-              title: "Federal plain language guidelines (plainlanguage.gov)",
-              url: "https://www.plainlanguage.gov/guidelines/",
+              title: "Plain language guide series (Digital.gov)",
+              url: "https://digital.gov/guides/plain-language",
               note: "Guidance on writing for your reader",
             },
             {
               title: "Writing for GOV.UK",
-              url: "https://www.gov.uk/guidance/content-design/writing-for-gov-uk",
+              url: "https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/writing-guidelines/",
               note: "UK government guidance on clear writing for screens",
             },
             {
@@ -2212,8 +2212,8 @@ Designers preview every unit on at least one small phone before review, and ofte
           resources: [
             {
               title: "Writing for GOV.UK",
-              url: "https://www.gov.uk/guidance/content-design/writing-for-gov-uk",
-              note: "How people read online and how to write for it",
+              url: "https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/writing-guidelines/clear-structure/",
+              note: "How people skim online content and how to structure it",
             },
           ],
         },
@@ -2344,14 +2344,14 @@ Designers often run the first passes with the subject expert, sorting content ca
               prompt: "What is the best response?",
               options: [
                 "Include it in full, because the subject expert is the one who decides what the unit covers.",
-                "Cut it quietly without telling the expert, to avoid an argument.",
+                "Move it to an extra screen at the end, so that everyone still sees it.",
                 "Show the practice doesn't need it, and offer to link to it from the resources.",
                 "Use the history page as the hook, so that it stays in the unit.",
               ],
               answer: 2,
               feedback: [
                 "The expert's knowledge matters, but the unit's content is decided by the practice.",
-                "Cutting silently damages trust and the review relationship.",
+                "An extra screen still lengthens the unit with content the practice never uses.",
                 "Correct: the content moves rather than disappears, and the unit stays focused.",
                 "A history page is not a hook; it delays the point.",
               ],
@@ -2835,7 +2835,7 @@ Automatic captions are a useful first draft and a poor final version. They mishe
 
 A **transcript** is a text version of the audio that learners can read at their own pace, search and use on a slow connection. A **descriptive transcript** also describes important visual information, which makes it usable by people who can neither see nor hear the video.
 
-If the video shows information that the narration does not say, such as which button lights up, people who cannot see it miss out. The best fix is in the script: describe the important visual in the narration, for example "tap Refused, the button under the medicine name". Where that is not possible, add **audio description**. The W3C WAI media guidance explains which alternatives different kinds of media need.
+If the video shows information that the narration does not say, such as which button lights up, people who cannot see it miss out. The best fix is in the script: describe the important visual in the narration, for example "tap Refused, the button under the medicine name". Where that is not possible, add **audio description**. A transcript alone is not enough at WCAG Level AA: success criterion 1.2.5 requires audio description, unless the soundtrack already gives the important visual information. The W3C WAI media guidance explains which alternatives different kinds of media need.
 
 ## Worked example: editing automatic captions
 
@@ -2992,7 +2992,7 @@ function wordsPerMinuteCheck(script, maxSeconds) {
           takeaways: [
             "Clear narration needs a quiet, soft room, a steady microphone distance, a test, room tone and pick-ups.",
             "Captions must match the speech and include important sounds; always edit automatic captions against the script.",
-            "Put important visual information into the narration where you can; otherwise provide audio description or a descriptive transcript.",
+            "Put important visual information into the narration where you can; otherwise add audio description. A descriptive transcript alone does not meet WCAG Level AA for video.",
           ],
           resources: [
             {
@@ -3385,14 +3385,14 @@ Teams add a bandwidth line to every unit brief, stating the expected connection 
                 "Upgrade the video to an even higher resolution so that it looks professional on all devices.",
                 "Keep autoplay so that nobody misses the welcome, and shorten it slightly.",
                 "Turn off autoplay, use the lightest formats, and offer downloads and text.",
-                "Move the video to a faster server, which solves the bandwidth problem.",
+                "Compress the video, and keep autoplay so that it starts straight away.",
               ],
               answer: 2,
               feedback: [
                 "Higher resolution means larger files and more cost for volunteers.",
                 "Autoplay spends volunteers' data without asking.",
                 "Correct: choose the lightest format, respect data costs and provide alternatives.",
-                "A faster server does not help a slow or expensive connection at the learner's end.",
+                "Compression helps, but autoplay still spends volunteers' data without asking.",
               ],
               explain: "Match the format to what must be shown, and give learners control over data use.",
             },
@@ -3447,7 +3447,7 @@ Teams add a bandwidth line to every unit brief, stating the expected connection 
 | Area | Requirement or practice | WCAG 2.2 success criterion (level) |
 |---|---|---|
 | Video and audio | Captions on prerecorded video, edited against the script | 1.2.2 Captions (Prerecorded) (A) |
-| Video and audio | Important visual information described, in audio description or a full text alternative | 1.2.3 Audio Description or Media Alternative (Prerecorded) (A); 1.2.5 Audio Description (Prerecorded) (AA) |
+| Video and audio | Important visual information is said in the soundtrack or added as audio description; at Level A only, a full text alternative is also accepted | 1.2.3 Audio Description or Media Alternative (Prerecorded) (A); 1.2.5 Audio Description (Prerecorded) (AA) |
 | Images | Alternative text for informative images; empty alt text for decorative ones | 1.1.1 Non-text Content (A) |
 | Colour | Information never conveyed by colour alone | 1.4.1 Use of Color (A) |
 | Contrast | Text contrast of at least 4.5:1, or 3:1 for large text | 1.4.3 Contrast (Minimum) (AA) |
@@ -3523,13 +3523,13 @@ Then name one low-cost UDL choice the unit offers.`,
 
 - **Specific:** each row says what will be done, such as "captions edited against the script" or "feedback says Correct or Not quite as well as changing colour", rather than "make it accessible".
 - **Correct citations:** criteria and levels match the table in this lesson, for example 1.2.2 Captions (Prerecorded) at Level A, 1.4.1 Use of Color at Level A, 1.4.3 Contrast (Minimum) at Level AA, 2.1.1 Keyboard at Level A, 2.5.7 Dragging Movements and 2.5.8 Target Size (Minimum) at Level AA, and 2.2.1 Timing Adjustable at Level A.
-- **Visual information:** important visuals, such as the grey cloud icon, are carried by the narration, the transcript or audio description.
+- **Visual information:** important visuals, such as the grey cloud icon, are carried by the narration or audio description. A transcript alone does not meet 1.2.5 at Level AA.
 - **Practice:** the practice cases work by tapping or keyboard, need no dragging and have no time limit.
 - **Sound off:** the unit works without sound, through captions and on-screen labels, which suits carers watching in their cars.
 - **UDL:** at least one low-cost choice is offered, such as a text-and-images version or a link straight to the practice.`,
             modelAnswer: `| Area | What the unit does | WCAG 2.2 criterion |
 |---|---|---|
-| Video and audio | Captions edited against the script; a transcript under the video; the narration names the grey cloud icon | 1.2.2 Captions (Prerecorded), A; 1.2.3 Audio Description or Media Alternative (Prerecorded), A |
+| Video and audio | Captions edited against the script; a transcript under the video; the narration names the grey cloud icon | 1.2.2 Captions (Prerecorded), A; 1.2.5 Audio Description (Prerecorded), AA (met because the narration names the icon) |
 | Images | The two screenshots in the practice cases have alt text that describes the switch position | 1.1.1 Non-text Content, A |
 | Colour and contrast | Feedback says "Correct" or "Not quite" as well as changing colour; caption and button text reach 4.5:1 | 1.4.1 Use of Color, A; 1.4.3 Contrast (Minimum), AA |
 | Keyboard and pointer | Answers are chosen by tapping a button or with a keyboard; no dragging; buttons at least 24 by 24 CSS pixels | 2.1.1 Keyboard, A; 2.5.7 Dragging Movements, AA; 2.5.8 Target Size (Minimum), AA |
@@ -3547,14 +3547,14 @@ Then name one low-cost UDL choice the unit offers.`,
                 "Remove the timer, as speed isn't part of the skill, and use a realistic hook for interest.",
                 "Add the timer anyway, because a countdown keeps learners focused on each question.",
                 "Add the timer, but switch it off for staff who say they have a disability.",
-                "Shorten it to five seconds to make the practice even more exciting.",
+                "Keep the timer, but give every learner thirty seconds instead of ten.",
               ],
               answer: 0,
               feedback: [
                 "Correct: speed is not part of the skill, so the timer creates a barrier with no benefit.",
                 "A timer excludes some learners and does not make the practice more realistic.",
                 "Learners should not have to disclose a disability to use the unit fairly; design for everyone.",
-                "A shorter limit excludes even more learners.",
+                "A longer fixed limit still excludes some learners, and speed is not the skill.",
               ],
               explain: "Unless speed is essential to the skill, time limits should be removed or adjustable.",
             },
@@ -3637,17 +3637,17 @@ Then name one low-cost UDL choice the unit offers.`,
             scenario: "Care workers will open units on their own phones in their cars between visits, often with the sound off and with only a few minutes before the next visit.",
             prompt: "Which change should come first in your design?",
             options: [
-              "Add background music so that the units feel more polished.",
+              "Record fuller narration, so that the short screens need less text.",
               "Lock the units to landscape so that the videos appear larger.",
               "Captions on by default, short screens and progress saved after each one.",
-              "Make each unit at least ten minutes long so that it is thorough.",
+              "Join related units into one longer unit, so that workers open the app less often.",
             ],
             answer: 2,
             feedback: [
-              "Music cannot be heard with the sound off and adds file size.",
+              "Narration cannot be heard with the sound off, so the information would be lost.",
               "Locking orientation causes problems and goes against WCAG 2.2.",
               "Correct: these address sound-off use and short, interrupted gaps.",
-              "Long units do not fit a few minutes between visits.",
+              "A longer unit does not fit a few minutes between visits.",
             ],
             explain: "Design for the context of use: sound off and short, interrupted gaps.",
           },
@@ -4035,7 +4035,7 @@ For each row, give the measure, the source, when it is collected and who owns it
             {
               type: "scenario",
               scenario: "Halfway through a series on age checks, an area manager asks you for a list of the named staff who pressed the \"ID checked\" button least often, so that she can speak to each of them.",
-              prompt: "What is the best response?",
+              prompt: "What should you do about the area manager's request?",
               options: [
                 "Send the list: the till data already exists, and the manager has a genuine business reason to ask for it.",
                 "Offer results by team, and refer the request for named data to the data protection lead.",
@@ -4348,6 +4348,7 @@ Your job is to design a **three-unit microlearning series**, fully produce **one
       "Edited captions and a transcript for any audio or video, alternative text for informative images, and a completed accessibility check covering colour, tap or keyboard alternatives and timing",
       "A delivery note covering devices, sound-off use, offline or low-bandwidth access and file sizes",
       "A release and measurement plan with spaced release dates, at least two retrieval prompts per unit, a baseline, and measures of behaviour and the business goal as well as activity",
+      "A test of the produced unit by at least two people on a phone, with their difficulties and your changes logged, and consent recorded for anyone identifiable",
     ],
     milestones: [
       {
@@ -4397,7 +4398,7 @@ Your job is to design a **three-unit microlearning series**, fully produce **one
         description: "About 50 minutes. Edit captions against the script, write a transcript (descriptive if visuals carry information), add alt text, and check the unit for colour, tap or keyboard alternatives, timing and sound-off use.",
         checks: [
           "Captions match the speech, include important sounds and contain no uncorrected automatic errors",
-          "Important visual information is in the narration, the transcript or an audio description",
+          "Important visual information is in the narration or an audio description",
           "The practice works by tapping or keyboard, without dragging, and has no time limit",
         ],
       },
@@ -4492,6 +4493,14 @@ Your job is to design a **three-unit microlearning series**, fully produce **one
           excellent: "Captions and transcript are accurate; visual information is described; practice works by tap and keyboard with no timer; the delivery note addresses sound-off use, old phones and poor signal convincingly.",
           proficient: "Main accessibility features are present and accurate, with one gap such as a missing description or an unclear offline plan.",
           developing: "Captions are unedited or missing, practice depends on dragging or timers, or delivery ignores the carers' context.",
+        },
+      },
+      {
+        criterion: "Testing and revision",
+        levels: {
+          excellent: "At least two people used the unit on a phone; difficulties are recorded and at least three changes are logged, each tied to the problem it fixed, with consent for anyone identifiable.",
+          proficient: "At least two people used the unit on a phone, with difficulties, at least three changes and any consent recorded, but the problems or fixes are described only briefly.",
+          developing: "The unit was not tested, only one person tried it, or fewer than three changes are recorded.",
         },
       },
       {
@@ -4705,41 +4714,41 @@ Your job is to design a **three-unit microlearning series**, fully produce **one
       },
       {
         type: "scenario",
-        scenario: "A video shows a warning light turning amber while the narrator says, \"When you see this, stop the machine.\" The captions are accurate. A learner who is blind cannot tell when to stop.",
-        prompt: "What is the best fix?",
+        scenario: "A video shows a supervisor silently putting items into one of three bins. The only sound is background music. The team aims to meet WCAG 2.2 Level AA.",
+        prompt: "Which addition meets 1.2.5 for the visual information?",
         options: [
-          "Add a second set of captions in a larger font.",
-          "Make the warning light brighter and larger in the video.",
-          "Add a transcript of the existing narration below the video.",
-          "Change the narration to \"When the light turns amber, stop.\"",
-        ],
-        answer: 3,
-        feedback: [
-          "Captions show the audio as text; they cannot convey what the learner cannot see.",
-          "Brightness does not help someone who cannot see the screen.",
-          "A transcript of \"When you see this\" still leaves out the light.",
-          "Correct: putting the visual information into the audio makes it available to everyone.",
-        ],
-        explain: "When visuals carry information, describe it in the narration or provide audio description.",
-      },
-      {
-        type: "scenario",
-        scenario: "A charity's volunteers mostly use pay-as-you-go phones and often have poor signal. Each unit opens with a large video that plays automatically and includes a tour of the volunteer app's screens.",
-        prompt: "Which changes would help most?",
-        options: [
-          "Increase the video resolution so that the app's screens look sharper on phones.",
-          "Host the videos on a faster server so that they load more quickly.",
-          "Turn off autoplay, use annotated screenshots, and offer downloads and text versions.",
-          "Add a looping background animation to keep volunteers interested throughout.",
+          "Add captions that describe the background music as it plays.",
+          "Publish a full descriptive transcript of the video on the same page.",
+          "Add narration or audio description saying which bin takes each item.",
+          "Add detailed alt text to the thumbnail image shown before playback.",
         ],
         answer: 2,
         feedback: [
-          "Higher resolution increases data use.",
-          "A faster server does not fix a slow or costly connection at the volunteer's end.",
-          "Correct: lighter formats, learner control over data and offline or text options address the constraints.",
-          "Background animation adds weight without teaching anything.",
+          "Captions convey sound. They do not tell a blind learner what happens on screen.",
+          "A transcript can satisfy 1.2.3 at Level A, but it does not meet 1.2.5 at Level AA.",
+          "Correct: the information reaches the soundtrack, where someone who cannot see the screen hears it.",
+          "Thumbnail alt text describes one still image, not what happens in the video.",
         ],
-        explain: "Choose the lightest format that does the job, avoid autoplay and provide offline and text alternatives.",
+        explain: "At Level AA, visual information in a video must be in the soundtrack or in audio description.",
+      },
+      {
+        type: "scenario",
+        scenario: "A designer wants to open an internal unit with a popular song and a photo found through an image search. Only staff will see it.",
+        prompt: "What should the designer do?",
+        options: [
+          "Use both, because internal training is not published and so needs no licence.",
+          "Use both, and credit the artist and the website on the last screen of the unit.",
+          "Use only media licensed for this use or owned by the organisation.",
+          "Keep the photo, and cut the song to a ten-second extract to stay within limits.",
+        ],
+        answer: 2,
+        feedback: [
+          "Internal use does not remove the rights of whoever owns the work.",
+          "Giving credit is not the same as having permission to use the work.",
+          "Correct: check the licence covers this use, and keep it with the project's source files.",
+          "There is no general rule that a short extract is free to use.",
+        ],
+        explain: "Use music, footage and images only when licensed for the purpose or owned by your organisation.",
       },
       {
         type: "order",
@@ -4755,22 +4764,22 @@ Your job is to design a **three-unit microlearning series**, fully produce **one
       },
       {
         type: "scenario",
-        scenario: "A report on a series about logging customer complaints says: \"All 400 staff completed it and the average rating was 4.7 out of 5.\" The sponsor says this proves the series worked.",
-        prompt: "What is the most accurate response?",
+        scenario: "Errors in complaint logs fell by a third in the two months after a series was released. A new complaint form with drop-down fields went live in the same month.",
+        prompt: "What should the report say?",
         options: [
-          "Agree: high completion and ratings are the best evidence of impact you can get.",
-          "These are activity and Level 1 data; check behaviour and results against a baseline.",
-          "Suggest raising the rating target to 4.9 out of 5 for the next series.",
-          "Recommend making the units mandatory again next year, to confirm the result with a new group.",
+          "Errors fell after the release, so the series probably caused most of the fall.",
+          "Errors fell, but the cause cannot be known, so completion figures are the better measure.",
+          "Errors fell, but the form may explain some of it, so the cause is not yet clear.",
+          "Errors fell, and the completion rate shows that the series is the reason.",
         ],
-        answer: 1,
+        answer: 2,
         feedback: [
-          "Completion and ratings say little about whether staff log complaints differently.",
-          "Correct: behaviour and results, compared with a baseline, show whether the series worked.",
-          "A higher rating is still a measure of reaction.",
-          "Repeating completion adds more activity data, not evidence of impact.",
+          "Coming after the release does not show that the series caused most of the change; the new form went live in the same month.",
+          "Comparing teams or timing can narrow down the cause, and completion figures say nothing about errors.",
+          "Correct: report the fall, name the other change and, where you can, compare teams or timing.",
+          "Completion shows who opened the units, not why errors fell.",
         ],
-        explain: "Completions and ratings are activity and reaction; impact shows in behaviour and results.",
+        explain: "Be honest about attribution: other changes at the same time may account for some or all of a result.",
       },
     ],
   },

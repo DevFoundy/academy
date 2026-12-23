@@ -84,7 +84,7 @@ The course ends with a capstone: a grade-book program built from small, tested f
 
 ## The computer is not a helpful assistant
 
-Imagine asking a friend to "make a cup of tea". They fill in hundreds of missing details without noticing: which cup, how much water, when to take the tea bag out. A computer fills in nothing. If a step is missing, it is skipped. If two steps are in the wrong order, they run in the wrong order. If you spell an instruction slightly wrong, the computer stops and reports an error rather than guessing.
+Imagine asking a friend to "make a cup of tea". They fill in hundreds of missing details without noticing: which cup, how much water, when to take the tea bag out. A computer fills in nothing. If a step is missing, it is skipped. If two steps are in the wrong order, they run in the wrong order. If you misspell a command or variable name, the program usually stops with an error instead of guessing. Some mistakes pass silently: a typo inside quoted text is printed exactly as you wrote it.
 
 This is the most common beginner misconception: that the computer "understands" the program and will do the sensible thing. It won't. That sounds like a weakness, but it is the reason programs are useful. Because a computer follows instructions exactly, the same program gives the same result every time, millions of times a second, without getting bored or careless.
 
@@ -252,13 +252,15 @@ console.log(7 / 2);   // 3.5
 console.log(7 % 3);   // 1  (the remainder after dividing 7 by 3)
 \`\`\`
 
-The **remainder operator** \`%\` is more useful than it looks. \`n % 2\` is 0 for even numbers and 1 for odd ones, so it answers "is this number even?".
+The **remainder operator** \`%\` is more useful than it looks. \`n % 2\` is 0 for even numbers and not 0 for odd ones (it is -1 for negative odd numbers), so it answers "is this number even?".
 
 Text after \`//\` is a **comment**: a note for human readers that the computer ignores.
 
 ### A surprise with decimals
 
 Try \`console.log(0.1 + 0.2)\`. It prints \`0.30000000000000004\`, not \`0.3\`. This isn't a JavaScript bug. Computers store numbers in binary, and just as 1/3 can't be written exactly in decimal (0.333...), 0.1 can't be stored exactly in binary. Almost every language behaves the same way. In practice you round results before showing them, and programs that handle money often store whole cents (\`1999\`) instead of decimal amounts (\`19.99\`).
+
+To round, use \`Math.round\`, which gives the nearest whole number. To keep one decimal place, multiply by 10, round, then divide by 10: \`Math.round(91.666 * 10) / 10\` gives \`91.7\`.
 
 ## Strings
 
@@ -941,10 +943,12 @@ The function below is supposed to return the right price for any age, but the co
 \`\`\`javascript
 const age = 22;
 const hasLicence = true;
+const day = "Monday";
+const isOpen = true;
 
 const canRent = age >= 21 && hasLicence;   // true
-const isWeekend = day === "Saturday" || day === "Sunday";
-const isClosed = !isOpen;
+const isWeekend = day === "Saturday" || day === "Sunday";   // false
+const isClosed = !isOpen;                                    // false
 \`\`\`
 
 JavaScript evaluates these from left to right and stops as soon as the answer is known. With \`&&\`, if the left side is false the whole thing must be false, so the right side is never evaluated. This is called **short-circuit evaluation**, and it lets you write safe checks like \`user && user.name\`: the second part only runs when a user exists.
@@ -981,6 +985,8 @@ if ("0") { }      // truthy: a non-empty string
 if ("false") { }  // truthy: a non-empty string
 if ([]) { }       // truthy: an empty array is still an array
 \`\`\`
+
+An **array** is a list of values written in square brackets, so \`[]\` is an empty one. In \`const items = [10, 20, 30];\`, \`items[0]\` reads the first value and \`items.length\` is 3, using the same zero-based counting as positions in a string. Module 4 covers arrays properly.
 
 ## The misconception: "falsy means missing"
 
@@ -1291,7 +1297,7 @@ while (saved < 100) {
 The program doesn't crash. It just keeps going, and a browser tab running it stops responding. Before running any loop, ask two questions: *what changes on every iteration?* and *will that change eventually make the condition false?* If either answer is "nothing" or "not sure", fix the loop first.
 
 :::note Other languages
-Python's loop is almost identical: \`while saved < goal:\` followed by an indented block. Every mainstream language has a \`while\` loop, because "repeat until a condition changes" is one of the fundamental ideas of programming.
+Python's loop is almost identical: \`while saved < goal:\` followed by an indented block. Almost every mainstream language has a \`while\` loop, because "repeat until a condition changes" is one of the fundamental ideas of programming.
 :::`,
           keyTerms: [
             { term: "Loop", definition: "A structure that repeats a block of code." },
@@ -1459,7 +1465,7 @@ for (let i = 1; i <= 100; i++) {
 }
 \`\`\`
 
-Every iteration throws away the running total and starts again. Worse, \`total\` declared inside the braces only exists inside the loop, so code after the loop can't even see it. The accumulator must be created *once*, *before* the loop starts. If a total comes out equal to just the last value, check where it was created.
+Every iteration throws away the running total and starts again. Worse, \`total\` declared inside the braces only exists inside the loop, so code after the loop can't even see it. The accumulator must be created *once*, *before* the loop starts. A close relative gives a wrong answer instead of an error: if \`total\` is declared before the loop but the body says \`total = 0\`, the result is just the last value. Look for that reset.
 
 ## Looping over a string
 
@@ -1535,14 +1541,14 @@ The loop is already written. You need to add the check and update the accumulato
               type: "single",
               prompt: "A function is meant to add up all the prices in a basket, but it always returns just the last price. What is the most likely cause?",
               options: [
-                "total is created inside the loop, so it resets each time",
+                "total is set back to 0 inside the loop, so it resets each time",
                 "The loop starts at index 1, so it skips the first price in the basket",
                 "+= replaces the stored value instead of adding to it when used on numbers",
                 "The return statement is inside the loop, so it returns on the first pass",
               ],
               answer: 0,
               feedback: [
-                "Correct: an accumulator must be created once, before the loop.",
+                "Correct: the accumulator must be set up once, before the loop, not on every pass.",
                 "Skipping the first price would give the sum of the others, not just the last price.",
                 "+= adds to the existing value: total += price means total = total + price.",
                 "Returning on the first pass would give the first price, not the last one.",
@@ -2226,7 +2232,16 @@ book.read = true;             // add a new property
 console.log(book.pages);      // undefined: no such property
 \`\`\`
 
-Each property has a name, called a **key**, and a value. Dot notation, \`book.title\`, is the everyday way to read one. Bracket notation, \`book["title"]\`, does the same and is needed when the key is stored in a variable.
+Each property has a name, called a **key**, and a value. Dot notation, \`book.title\`, is the everyday way to read one. Bracket notation, \`book["title"]\`, does the same and is needed when the key is stored in a variable. That lets you update a counter chosen while the program runs:
+
+\`\`\`javascript
+const counts = { A: 0, B: 0 };
+const grade = "B";
+counts[grade] += 1;
+console.log(counts.B);   // 1
+\`\`\`
+
+Writing \`counts.grade\` would look for a property literally named \`grade\`.
 
 ## Arrays of objects: real data
 
@@ -2968,7 +2983,7 @@ The function has three bugs. Use the method from this lesson: run the tests, pic
               prompt: "Put the debugging method in order.",
               items: [
                 "Reproduce the bug with a specific, small input",
-                "Write down the expected and the actual result",
+                "Write down the result you just saw and the one you expected",
                 "Form a specific hypothesis about the cause",
                 "Gather evidence to test the hypothesis",
                 "Fix the cause, one change at a time",
@@ -2981,16 +2996,16 @@ The function has three bugs. Use the method from this lesson: run the tests, pic
               prompt: "Why is `console.log(\"total after loop:\", total)` better than `console.log(total)` when debugging?",
               options: [
                 "The label shows which value is which, and where it was logged",
-                "Labelled logs stay in the console after a reload; unlabelled ones don't",
-                "console.log only works with two arguments",
-                "Labels make the logged number more precise, so rounding shows up",
+                "Without a label, console.log shows the value total had before the loop",
+                "A label makes console.log wait until the loop has finished to print",
+                "Without a label, console.log prints the variable's name, not its value",
               ],
               answer: 0,
               feedback: [
                 "Correct: with several logs in the output, unlabelled numbers quickly become impossible to interpret.",
-                "Reloading treats every log the same way; the label only helps you read the output.",
-                "console.log accepts any number of arguments, including one.",
-                "Logging only observes; a label doesn't change how the number is stored or shown.",
+                "A label is only text. console.log(total) shows the value total has at the moment that line runs.",
+                "console.log prints as soon as its line runs. A label does not delay it.",
+                "Without a label you see only the value, not the name, which is why a label helps.",
               ],
               explain: "Debugging output is evidence. Labels make it readable and tie each value to a place in the code.",
             },
@@ -3044,7 +3059,7 @@ function orderTotal(items) {
 }
 \`\`\`
 
-The first is shorter. It also needs you to work out what \`a\`, \`t\` and \`x\` mean, and why the numbers 50 and 0.9 are there. The second reads almost like a sentence, and each helper can be understood on its own. Fewer characters doesn't mean simpler. Simple code is code that takes the least effort to *understand*.
+The first is shorter. It also needs you to work out what \`a\`, \`t\` and \`x\` mean, and why the numbers 50 and 0.9 are there. The second reads almost like a sentence, and each name explains itself. Fewer characters doesn't mean simpler. Simple code is code that takes the least effort to *understand*.
 
 ## Names
 
@@ -3324,9 +3339,10 @@ This project brings together every module: values and types, conditions, loops, 
     requirements: [
       "average(scores) returns the mean of an array of numbers, and returns null for an empty array instead of NaN",
       "letterGrade(avg) returns \"A\" for 90 and above, \"B\" for 80 to below 90, \"C\" for 70 to below 80, \"D\" for 60 to below 70, and \"F\" below 60",
-      "summariseStudent(student) returns an object { name, average, grade } with the average rounded to one decimal place; a student with no scores gets average null and grade \"N/A\"",
-      "classReport(students) returns an array of strings, one per student, such as \"Ana: 91.7 (A)\" or \"Dev: no scores yet\", followed by a final line \"Class average: 72.6\" calculated from the students who have scores",
-      "gradeCounts(students) returns an object counting how many students got each letter grade, for example { A: 1, B: 0, C: 1, D: 0, F: 1 }",
+      "summariseStudent(student) returns an object { name, average, grade } with the average rounded to one decimal place and the grade taken from that rounded average; a student with no scores gets average null and grade \"N/A\"",
+      "classReport(students) returns an array of strings, one per student, such as \"Ana: 91.7 (A)\" or \"Dev: no scores yet\", followed by a final line \"Class average: 72.6\": the mean of the rounded student averages of the students who have scores, itself rounded to one decimal place, or \"Class average: no scores yet\" when nobody has scores. Numbers print as JavaScript shows them, so an average of 90 appears as 90, not 90.0",
+      "gradeCounts(students) returns an object counting how many students got each letter grade, for example { A: 1, B: 0, C: 1, D: 0, F: 1 }; students with no scores are not counted",
+      "printReport(students) prints each line of the class report with console.log, and it is the only function that prints",
       "No function changes the students array or any student object passed to it",
       "Grade boundaries and the rounding precision are named constants, not magic numbers, and every function has a descriptive name and does one job",
     ],
@@ -3359,6 +3375,7 @@ This project brings together every module: values and types, conditions, loops, 
         checks: [
           "classReport(students) returns five strings for the sample data: four student lines and the class average line",
           "The class average line ignores students with no scores and reads \"Class average: 72.6\" for the sample data",
+          "A class where nobody has scores ends with \"Class average: no scores yet\"",
           "gradeCounts(students) returns { A: 1, B: 0, C: 1, D: 0, F: 1 } for the sample data",
         ],
       },
@@ -3393,6 +3410,21 @@ This project brings together every module: values and types, conditions, loops, 
         name: "Student with scores",
         steps: "Call summariseStudent({ name: \"Ben\", scores: [71, 64, 80] }).",
         expected: "Returns { name: \"Ben\", average: 71.7, grade: \"C\" }.",
+      },
+      {
+        name: "Grade uses the rounded average",
+        steps: "Call summariseStudent({ name: \"Eve\", scores: [89.96] }).",
+        expected: "Returns { name: \"Eve\", average: 90, grade: \"A\" }.",
+      },
+      {
+        name: "Unequal numbers of scores",
+        steps: "Call classReport([{ name: \"Gil\", scores: [100] }, { name: \"Hana\", scores: [50, 60, 70] }]).",
+        expected: "Returns [\"Gil: 100 (A)\", \"Hana: 60 (D)\", \"Class average: 80\"]: each student counts once, however many scores they have.",
+      },
+      {
+        name: "Nobody has scores",
+        steps: "Call classReport([{ name: \"Dev\", scores: [] }]).",
+        expected: "Returns [\"Dev: no scores yet\", \"Class average: no scores yet\"].",
       },
       {
         name: "Full report",

@@ -1,0 +1,430 @@
+{
+ "course": "online-classroom-facilitation",
+ "reviewer": "AI review, by a reviewer separate from the one who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "full first review, then a check of the corrections by the same reviewer",
+ "scores": {
+  "technicalAccuracy": 23,
+  "educationalClarity": 18,
+  "practicalExercises": 14,
+  "assessmentQuality": 14,
+  "curriculumStructure": 9,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 5
+ },
+ "total": 92,
+ "rationale": {
+  "technicalAccuracy": "Platform, consent, safeguarding and illegal-image advice now agree with the sources I read; small gaps remain on attendance reports, saved chat and recorded incidents.",
+  "educationalClarity": "Examples now model what the lessons say; the recording lesson is dense but clear. The under-18 rule arrives after two lessons that need it.",
+  "practicalExercises": "Breakout and disruption orders are now sound and the run-sheet sample meets its own standard; the sample consent statement still promises a little too much.",
+  "assessmentQuality": "The safety question is keyed safely with plausible wrong options. Of 60 single-answer questions the key is longest in 15 and shortest in 17. One feedback line lags behind the consent rule.",
+  "curriculumStructure": "Evaluation is now taught and gaps on bots, location and children's rooms are filled; the breakout-design lesson lacks the supervision reminder.",
+  "capstoneQuality": "Every route can now meet its checks and the time parts add up; the total is still a judgement.",
+  "accessibilityPresentation": "Phone callers, captioners and interpreters are now properly covered."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 78,
+   "findings": {
+    "critical": 1,
+    "major": 12,
+    "minor": 13
+   }
+  },
+  {
+   "round": "check of the corrections",
+   "total": 92,
+   "findings": {
+    "critical": 0,
+    "major": 0,
+    "minor": 7
+   }
+  }
+ ],
+ "contentHash": "d570b07184f457b8",
+ "reviewedContentHash": "380deed71451da9e",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "critical",
+   "where": "recording-privacy-and-safeguarding:check:0",
+   "problem": "False assurance to someone with a personal safety concern. The keyed plan depends on (a) renaming in the meeting and (b) sending questions privately to the producer. (a) fails on some of the platforms the course names: Microsoft's notice MC974361 says display-name editing in Teams is off by default for all tenants and again in each meeting's options, edited names carry an '(edited)' label, and 'Permanent meeting artifacts (such as the attendance report and transcriptions) will not reflect name changes', so the real name stays in the transcript (https://mc.merill.net/message/MC974361, page read; the notice expired in June 2025, so confirm the current default). Several guides say a signed-in Google Meet user shows their Google Account name (https://www.laptopmag.com/how-to/change-your-name-on-google-meet; search extract, third party). (b) When a Zoom host saves chat automatically, 'Private messages with the host are also saved' (https://support.aarnet.edu.au/hc/en-us/articles/360001458915-Are-private-chat-messages-during-a-Zoom-meeting-saved, page read, April 2025). Nobody is told to check any of this, to avoid reading the name aloud, or that other participants still see the name live.",
+   "status": "fixed",
+   "change": "Critical. Confirmed: Microsoft Learn (baseline security mode, participant names) and notice MC974361 say transcripts and attendance reports keep original names and renaming depends on policy; Zoom support says a locally saved chat includes private messages to and from the saver; Google Meet Help says recordings include the active speaker and presented content. Changed the keyed option to leaving the sessions unrecorded and asking privately what else helps; the old camera-off/rename plan is now a wrong option. Lesson warning gives two safe routes: do not record, or take part outside the recorded call. Same assurance removed from the sample statement, rubric and takeaways. Prompt unchanged."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "recording-privacy-and-safeguarding",
+   "problem": "Consent also needs agreement, and this definition leaves it out. The key term goes further and defines consent as 'Telling participants in advance', which is notice. GDPR Art. 4(11) requires 'a statement or a clear affirmative action' signifying agreement (https://gdpr-info.eu/art-4-gdpr/). The model bootcamp statement never asks for a yes, so continued attendance is treated as consent, the misconception this section warns against. The capstone does say 'only if every participant explicitly agrees', but its requirement, rubric and statement test never check for it.",
+   "status": "fixed",
+   "change": "Confirmed against GDPR Art. 4(11). Active agreement added to the lesson, key term, glossary, objective, sample statement, module assessment explanations, recap, capstone requirement, test and rubric."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "recording-privacy-and-safeguarding",
+   "problem": "The lesson covers only recordings the facilitator makes. It never mentions participants recording for themselves, or AI note-taking bots and built-in AI summaries, which are now a routine way for a class to be captured without consent (a search of the course finds no mention of AI, bots or note-takers). Institutions tell hosts to remove them: Virginia Tech, March 2026 (https://news.vt.edu/notices/it/2026/03/it-ai-meeting-assistants.html); University of Waterloo (https://uwaterloo.ca/information-systems-technology/about/policies-standards-and-guidelines/artificial-intelligence-ai/meeting-bots-ai-transcription-tools-guidelines). A facilitator following this lesson could promise 'we stop recording before the practice' while a bot continues.",
+   "status": "fixed",
+   "change": "Confirmed by reading: no mention of participants' recordings, AI notes or bots. Added to the lesson, exercise and sample."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "recording-privacy-and-safeguarding",
+   "problem": "Breakout rooms are the obvious place where this rule gets broken, and the course never says so. Module 4 teaches facilitators to split up and visit rooms alone, and its table covers a learner left alone in a room, with no under-18 caveat, although the audience includes schoolteachers and youth clubs. Unsupervised peer groups are not covered either. Wigan Safeguarding Partnership's guidance advises at least two adults and says you must consider how breakout rooms will be supervised (https://parklee.wigan.sch.uk/serve_file/6514738); SSS Learning lists breakout rooms as a route for inappropriate contact (https://ssslearning.co.uk/safeguarding-articles/hybrid-learning). Both were seen only as search extracts; the pages would not load. The Department for Education page (https://www.gov.uk/guidance/safeguarding-and-remote-education) was opened; the parts I read set no breakout rule.",
+   "status": "fixed",
+   "change": "Confirmed gap. Rule follows published guidance: Girlguiding (two adults in the meeting, a volunteer in each breakout group, never alone with one child; search extracts, page refuses automated fetch) and University of Washington (two authorised people or observable and interruptible, including each breakout room; page text read). Added to the lesson, takeaway, exercise and running-breakouts lesson; both pages added as resources."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "recording-privacy-and-safeguarding",
+   "problem": "The objective is to respond when a learner discloses 'online', but the steps are those for a physical room. Online, the facilitator may not know where the learner is, and the course's own examples span countries, so the facilitator's local emergency number may be the wrong one. The lesson also omits what to do with a disclosure typed in public chat, one captured in a recording, or a written message that should be kept rather than only paraphrased.",
+   "status": "fixed",
+   "change": "Added location, right emergency service, disclosures in chat or recordings, and keeping originals. I advise not deleting anything, rather than only moving it out of view."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "designing-breakout-rooms:exercise",
+   "problem": "The marked order posts the link in the main chat as rooms open, on the grounds that this makes it 'available inside them'. That contradicts the lesson ('On some platforms, learners in rooms cannot see the main chat') and assessment:0, which shares the link before opening. On Zoom, 'Main room chat sent while participants are in the breakout rooms does not show in breakout room chat' (https://it.stonybrook.edu/help/kb/participating-and-using-zoom-tools-in-a-breakout-room).",
+   "status": "fixed",
+   "change": "Confirmed: Zoom support says breakout chats do not sync with the main meeting chat. Link is now posted and opened before rooms open, in the exercise, table and check feedback."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "running-and-debriefing-breakouts",
+   "problem": "The fallback fails on platforms where rooms have separate chat. Stony Brook's Zoom page says messages sent from a breakout room 'are only viewable to those in that breakout room', so a stuck group's call for help would never arrive.",
+   "status": "fixed",
+   "change": "Confirmed as for 5. Fallback is now HELP in the shared document; key term corrected. Added that some platforms send help requests only to the host (Zoom's permission table)."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "preparing-to-teach-online:assessment:0",
+   "problem": "A co-host producer may be unable to do this. The course sets the producer up as co-host, and on Zoom only the host makes co-hosts: the University of Michigan lists 'Make another participant a co-host' as 'only available to the primary host' (https://teamdynamix.umich.edu/TDClient/30/Portal/KB/Article/1334/Zoom-Host-and-Co-Host-Meeting-Controls); Boston University describes 'Withdraw Co-host Permission' as a host action (https://www.bu.edu/tech/services/cccs/collaboration/online/zoom/getting-started/alternative-hosts-and-co-hosts/). The Michigan page also lists ending the meeting for everyone as host-only, so the feedback's 'close the meeting' is also doubtful for Zoom. One source conflicts: a Johns Hopkins page, seen only as an extract, says a co-host can assign more co-hosts (https://support.cmts.jhu.edu/hc/en-us/articles/40894072281229). The fix below holds either way.",
+   "status": "fixed",
+   "change": "Confirmed: Zoom support says co-hosts cannot make co-hosts or end the meeting for all. Colleague now holds the host role; feedback and explanation corrected; host/co-host difference taught."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "chat-as-a-teaching-tool",
+   "problem": "Someone who has dialled in by ordinary phone has no chat, poll, reaction buttons, annotation, slides or captions, yet the course repeatedly offers dial-in as the low-bandwidth route and builds 'every learner answers' on chat and polls. It never says dial-in removes these or how to collect that person's answer. The capstone includes a peer who 'joins on a phone', but its requirement asks only for alternatives to mouse-only tools.",
+   "status": "fixed",
+   "change": "Added phone callers' limits and other routes to the chat and access lessons, takeaway, capstone brief and requirement."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "tech-checks-and-access",
+   "problem": "The model example does the opposite of the lesson. The lesson says a learner who relies on captions 'may need a human captioner, so ask early', and assessment:1 marks relying on automatic captions as wrong. Here a deaf child who uses captions gets automatic captions, nobody asks about a captioner, the captions repeatedly fail, and it is presented as a success. W3C says participants should be asked before the meeting if manual captioning is required, because automatic captions are typically not of high enough quality (https://www.w3.org/TR/remote-meetings/).",
+   "status": "fixed",
+   "change": "Ruth now asks Sam and his parent and books a human captioner; the caption failure happens in the pre-session check. Lead time changed to three weeks."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "Part 10, one of six rubric criteria, is not taught. No lesson covers choosing feedback questions, collecting feedback anonymously, weighing different evidence, or moving from evidence to a change; the only model is one line in Niamh's example in the summary lesson. The prerequisites do not promise it.",
+   "status": "fixed",
+   "change": "Added a section on evaluating a session, with three questions and a worked evidence row, plus self-check and takeaway."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "This supported route cannot meet the milestones. 'safety-and-rehearsal' requires joining instructions to have gone to participants and a rehearsed failure, 'deliver-and-follow-up' requires notes of planned and actual times and a posted follow-up, and the excellent safety level requires 'a rehearsed playbook'. Only the evaluation checks and the delivery description mention the case. The three-peer route has a related gap: three learners make one breakout room, but the excellent engagement level needs a debrief that 'selects and contrasts products'.",
+   "status": "fixed",
+   "change": "Provided-case alternatives added to milestone checks, tests and rubric; three-peer route now yields products to contrast."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "The estimate does not fit the pack. In 50 minutes a learner must write a six-column 60-minute run sheet, a chat bank with every message in full, a slide deck, handouts and a shared document. The engagement plan and full breakout instructions have no allocation. The follow-up gets 20 minutes, although one option is a video with edited captions and a transcript. Recruiting and the several days between two forum deadlines are not mentioned.",
+   "status": "fixed",
+   "change": "Re-estimated at 540 minutes; the nine parts add up. estimatedMinutes updated and two calendar weeks advised. The figure is a judgement, not a timed trial."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "building-presence-online",
+   "problem": "This names two students in week 2 as not understanding something, without warning them that answers would be read out. The chat lesson's Dana does the same with a wrong answer: 'Rahul, you put 6. Would you tell us how you got there'. Both conflict with engagement-techniques:assessment:1, which warns against publicly naming a learner's difficulty.",
+   "status": "fixed",
+   "change": "Both examples now describe the pattern and ask for volunteers or permission."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "disruption-and-failure-playbook",
+   "problem": "A lock can shut out people the playbook needs back: a dropped learner or the facilitator. A Zoom Community answer says a locked meeting admits nobody and must be unlocked for someone to rejoin (https://community.zoom.com/meetings-2/can-participants-rejoin-if-a-meeting-is-locked-37902; forum post, not official). With no waiting-room entry the producer may not see the latecomer either.",
+   "status": "fixed",
+   "change": "Zoom support confirms a lock stops new participants joining. Warning added, and unlocking added to the facilitator and learner rows."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "tech-checks-and-access",
+   "problem": "The club uses a 'browser-based block-coding tool', so a project file may be useless offline unless an offline app is installed on the tablet. The step does not mention one.",
+   "status": "fixed",
+   "change": "Offline app check and installation help added."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "tech-checks-and-access",
+   "problem": "Dial-in is recommended, here for children, with no warning that a caller's phone number may be shown to others or that calls may cost money.",
+   "status": "fixed",
+   "change": "Zoom and Teams documentation confirm number masking is a setting. Advice on visible numbers and call cost added; the club uses a free number that hides callers."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "tech-checks-and-access",
+   "problem": "Nothing on breaks or on booking a second interpreter for long sessions, which affects planning well before the day.",
+   "status": "fixed",
+   "change": "Booking early and asking about two interpreters or breaks added."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "online-run-sheet:exercise",
+   "problem": "The sample adds up to exactly 20 minutes (3 + 4 + 10 + 3) with no buffer and no time for moving into rooms, although the guidance above it requires 'time allowed for transitions and a small buffer'. By its own rubric it is not 'Strong'.",
+   "status": "fixed",
+   "change": "Sample rebuilt: 2+3+2+8+3+2 = 20 minutes, with transition and buffer."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "designing-breakout-rooms",
+   "problem": "Three six-minute turns fill all eighteen minutes, so joining the room, reading the scenario and writing the phrase come out of practice time, and the third giver is cut short. The lesson's own common mistakes include 'Times that ignore transitions'.",
+   "status": "fixed",
+   "change": "Round is now 22 minutes: 2 + 3x6 + 2, with broadcasts at 8, 14 and 20."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "discussion-and-breakout-rooms:assessment:1",
+   "problem": "The numbers disagree. Part 1 has 24 participants and six rooms, which is four each, but room 6 has three members.",
+   "status": "fixed",
+   "change": "Room 6 now has three remaining members; option and feedback wording matches."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "disruption-and-failure-playbook:exercise",
+   "problem": "The exercise grades one order, but stopping the share before removing the person is equally sound and may be quicker. The explanation 'Stop the harm first' supports either.",
+   "status": "fixed",
+   "change": "First two items merged; explanation adjusted."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "disruption-and-failure-playbook",
+   "problem": "No warning about potentially illegal content. An organiser told to document an incident might save or forward images that it is a crime to possess or share, such as sexual images of children.",
+   "status": "fixed",
+   "change": "Advice added: describe in words, do not save, screenshot or forward, contact police or the national hotline."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The log has the debrief starting at 10.35 and the session ending at 11.04, so five rooms had up to 29 minutes. The rushed rooms and the overrun are unexplained, and a learner evaluating timing will be confused.",
+   "status": "fixed",
+   "change": "Debrief moved to 10.48; first three rooms took eleven minutes, ending 11.04."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Learners must also save and analyse breakout products, chat and poll results, but participants are told only about feedback. With three peers, feedback is also unlikely to be truly anonymous.",
+   "status": "fixed",
+   "change": "Uses of chat, polls and breakout work disclosed, with opt-out and small-group warning."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Conflicts with the lesson's 'never on personal devices' and does not say what 'privately' means.",
+   "status": "fixed",
+   "change": "Bracket now names an access-controlled account only the learner can open."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "final:7",
+   "problem": "Reader's doubt: two steps could swap",
+   "status": "fixed",
+   "change": "Warning step now depends on the pattern described before it."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "preparing-to-teach-online:assessment:3",
+   "problem": "Reader's doubt: polls could be built before the run sheet",
+   "status": "fixed",
+   "change": "Item now says the polls and rooms that the run sheet calls for."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "recording-privacy-and-safeguarding",
+   "problem": "Not recording does not mean no record. The box itself says attendance reports can keep the original name and saved chat can include private messages, but the 'do not record' route turns off only transcription and AI notes, so a learner at risk may still be named in an attendance report or chat log.",
+   "status": "fixed",
+   "change": "Chat saving and attendance reports added to the warning box and to the keyed option's feedback."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "recording-privacy-and-safeguarding:exercise",
+   "problem": "A promise the platform may not keep: viewers may be able to download, screen-record or pass on a link.",
+   "status": "fixed",
+   "change": "Sample statement no longer promises that only the cohort can watch."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "recording-privacy-and-safeguarding",
+   "problem": "For a disclosure in live public chat, limiting who can open a file does not stop everyone in the meeting reading it. There is also no pointer for a message that contains an illegal image, where 'keep the original' could be read as 'save a copy'; GOV.UK says never copy, store or save such imagery, and do not delete it (https://www.gov.uk/government/publications/sharing-nudes-and-semi-nudes-advice-for-education-settings-working-with-children-and-young-people/sharing-nudes-and-semi-nudes-how-to-respond-to-an-incident-overview).",
+   "status": "fixed",
+   "change": "Hiding a visible message, and the exception for a sexual image of a child, added. GOV.UK page read: never view, copy, print, share, store or save the imagery; do not delete it; report at once."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "disruption-and-failure-playbook",
+   "problem": "Correct, but silent on a meeting that is being recorded or saved to the cloud when the image appears, which is when the organiser already holds a copy. The FBI told hosts in that position to contact it for help removing the material (search extract; https://www.fbi.gov/news/press-releases/fbi-warns-of-child-sexual-abuse-material-being-displayed-during-zoom-meetings).",
+   "status": "fixed",
+   "change": "Added: stop the recording; do not open, copy, share or delete the file; tell the police or hotline and ask what to do with it. GOV.UK page read supports not viewing, copying, sharing or deleting, but it is for education settings and does not cover a meeting recording. FBI notice (2020, search extract) tells people who recorded such a meeting to contact it for help."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "whole-group-discussion-online",
+   "problem": "The lesson's worked example is a school class and it says the techniques 'work in school lessons', but this sends teachers to breakout rooms two lessons before the supervision rule. designing-breakout-rooms, where rooms are planned, has no under-18 note either.",
+   "status": "fixed",
+   "change": "Under-18 supervision line added to both lessons."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "safety-privacy-and-troubleshooting:assessment:2",
+   "problem": "The keyed fix stops breakouts, restricts access and explains alternatives, but the feedback never mentions asking for agreement, which the lesson now requires, or what to do about recordings already public. Whether it meets policy is not known from the scenario.",
+   "status": "fixed",
+   "change": "Feedback now asks for a clear yes and deals with recordings already public; the policy claim is removed."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "course",
+   "problem": "The page was renamed 'Communicating with young members online procedure' in January 2026, according to its own change log, and the old address redirects.",
+   "status": "fixed",
+   "change": "New title and address used; search confirms the page and its January 2026 update. The rename itself rests on the reviewer's reading of the change log."
+  }
+ ],
+ "needsHuman": [
+  {
+   "where": "recording-privacy-and-safeguarding",
+   "passage": "Warning box: When being recorded could put someone at risk",
+   "why": "Personal safety advice; platform behaviour can change"
+  },
+  {
+   "where": "recording-privacy-and-safeguarding:check:0",
+   "passage": "All options, feedback and explanation",
+   "why": "Personal safety advice"
+  },
+  {
+   "where": "recording-privacy-and-safeguarding",
+   "passage": "Recording steps, other people's recordings, and the consent misconception; key term and glossary",
+   "why": "Consent and data protection law"
+  },
+  {
+   "where": "recording-privacy-and-safeguarding",
+   "passage": "Permission before recording young people",
+   "why": "Safeguarding and law"
+  },
+  {
+   "where": "recording-privacy-and-safeguarding",
+   "passage": "Online safeguarding boundaries, including: at least two approved adults in the meeting, an approved adult supervising every breakout room throughout, no adult alone with one child",
+   "why": "Safeguarding rule. Organisations differ: Girlguiding asks for one adult per room, the University of Washington for two or an observable, interruptible room. Girlguiding was read only through search extracts"
+  },
+  {
+   "where": "recording-privacy-and-safeguarding",
+   "passage": "If a learner discloses something, including location, emergency services, chat or recorded disclosures, and keeping originals",
+   "why": "Safeguarding and emergency advice"
+  },
+  {
+   "where": "recording-privacy-and-safeguarding",
+   "passage": "Worked example: Kofi and the coding club",
+   "why": "Safeguarding"
+  },
+  {
+   "where": "recording-privacy-and-safeguarding:exercise",
+   "passage": "Prompt, guidance, rubric and sample statement",
+   "why": "Consent and safeguarding"
+  },
+  {
+   "where": "recording-privacy-and-safeguarding:check:1",
+   "passage": "Response to a private disclosure (text unchanged)",
+   "why": "Safeguarding"
+  },
+  {
+   "where": "recording-privacy-and-safeguarding",
+   "passage": "Common mistakes and takeaways",
+   "why": "Consent and safeguarding"
+  },
+  {
+   "where": "running-and-debriefing-breakouts",
+   "passage": "Split the visits: under-18s sentence",
+   "why": "Safeguarding"
+  },
+  {
+   "where": "tech-checks-and-access",
+   "passage": "Ruth's club for 11- to 14-year-olds, including dial-in number privacy",
+   "why": "Safeguarding"
+  },
+  {
+   "where": "disruption-and-failure-playbook",
+   "passage": "Do not save, screenshot or forward images that may be illegal; contact the police or national hotline",
+   "why": "Legal advice; not confirmed on a hotline's own page"
+  },
+  {
+   "where": "safety-privacy-and-troubleshooting:assessment:0,2,3",
+   "passage": "Private contact with a mentee; recordings and consent statement",
+   "why": "Safeguarding and consent"
+  },
+  {
+   "where": "project",
+   "passage": "Consent and privacy section, recording requirement, consent test and safety rubric",
+   "why": "Consent, law and safeguarding"
+  },
+  {
+   "where": "final:10",
+   "passage": "Recording a children's coding club (text unchanged)",
+   "why": "Safeguarding"
+  },
+  "recording-privacy-and-safeguarding: warning box, disclosures in chat or recordings, and the illegal-image exception",
+  "disruption-and-failure-playbook: illegal images when the session was being recorded",
+  "whole-group-discussion-online and designing-breakout-rooms: under-18 supervision lines"
+ ],
+ "executed": [
+  "A script over all 88 auto-listed questions: key position 15/15/17/13, key longest in 15 and shortest in 17 of 60 single-answer questions, 11 select-all questions with 2 or 3 right answers",
+  "Arithmetic on every run sheet, breakout round, group size and the capstone log and time budget (300 minutes adds up)",
+  "HTTP check of 7 of the 11 resource links (all returned 200); the W3C remote-meetings page was also fetched",
+  "No course code to run: the course contains none"
+ ],
+ "notChecked": [
+  "Current behaviour inside Zoom, Teams and Meet: no accounts used. Platform claims rest on Microsoft's notice and university or third-party help pages, some undated or read only as search extracts",
+  "One Johns Hopkins page says a Zoom co-host can assign more co-hosts, which conflicts with Michigan, Indiana and Boston",
+  "The three Wikipedia resource links were not opened",
+  "The ICO consent page refused the request (403); the NSPCC remote-teaching address redirected to its page on photographing and filming children, so its remote-teaching advice was not checked",
+  "Seen only as search extracts: Wigan, SSS Learning, Boston University, Johns Hopkins, Laptop Mag. Pages read: W3C, GDPR Art. 4, Microsoft notice copy, AARNet, Michigan, Stony Brook, Virginia Tech, Waterloo, the Zoom Community thread",
+  "Whether order and match items are shuffled for learners",
+  "Exercises were judged by reading, not in the app"
+ ]
+}

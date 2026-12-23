@@ -112,11 +112,13 @@ Open-source licences approved by the Open Source Initiative all allow use, modif
 
 | Family | Examples | Main condition when you distribute |
 |---|---|---|
-| Permissive | MIT, BSD-2-Clause, BSD-3-Clause, Apache-2.0 | Keep the copyright and licence notices. Apache-2.0 also requires you to state significant changes and pass on any NOTICE file, and it includes an explicit patent licence |
-| Weak copyleft | LGPL-2.1, LGPL-3.0, MPL-2.0 | Changes to the licensed library (LGPL) or to the licensed files (MPL) stay under the same licence; your own separate code can use another licence |
-| Strong copyleft | GPL-2.0, GPL-3.0, AGPL-3.0 | The whole combined work you distribute must be offered under the GPL, with source code |
+| Permissive | MIT, BSD-2-Clause, BSD-3-Clause, Apache-2.0 | Keep the copyright and licence notices. Apache-2.0 also requires a notice in every file you modify and passing on any NOTICE file, and it includes an explicit patent licence |
+| Weak copyleft | LGPL v2.1, LGPL v3, MPL-2.0 | Changes to the licensed library (LGPL) or to the licensed files (MPL) stay under the same licence; your own separate code can use another licence |
+| Strong copyleft | GPL v2, GPL v3, AGPL v3 | The whole combined work you distribute must be offered under the same licence, with source code |
 
-AGPL-3.0 closes what is often called the network gap. With the GPL, running modified code on your own server is not distribution, so no source obligation arises. The AGPL also requires you to offer the source to users who interact with the modified program over a network.
+The LGPL has one more condition that affects shipped products: users must be able to swap in a modified version of the library. Dynamic linking is usually the easiest way to allow that, so ask before you statically link an LGPL library into a closed product.
+
+The AGPL closes what is often called the network gap. With the GPL, running modified code on your own server is not distribution, so no source obligation arises. If you modify an AGPL program, you must also offer the source of your whole version to users who interact with it over a network. By the FSF's reading of its licences, code linked with a covered library is part of that version; a separate program is not.
 
 ## Two misconceptions about copyleft
 
@@ -187,7 +189,7 @@ Most new libraries pick MIT or Apache-2.0 for maximum adoption, or a GPL family 
               { text: "GPL-3.0-or-later", category: "Strong copyleft" },
               { text: "AGPL-3.0-only", category: "Strong copyleft" },
             ],
-            explain: "Permissive licences only ask you to keep notices (Apache-2.0 adds change notices, NOTICE files and a patent licence). LGPL and MPL are weak copyleft: the library or file stays open, your separate code does not have to. GPL and AGPL are strong copyleft over the whole combined work you distribute, and the AGPL extends that to network use.",
+            explain: "Permissive licences mainly ask you to keep notices (BSD-3-Clause also bars using the authors' names as endorsement; Apache-2.0 adds change notices, NOTICE files and a patent licence). LGPL and MPL are weak copyleft: the library or file stays open, your separate code does not have to. GPL and AGPL are strong copyleft over the whole combined work you distribute, and the AGPL extends that to network use.",
           },
           check: [
             {
@@ -254,8 +256,8 @@ Two licences are **compatible** when you can combine code under both and still m
 
 The FSF's [licence list](https://www.gnu.org/licenses/license-list.html) records the most important cases:
 
-- **MIT and BSD into GPL: compatible.** Their only conditions (keep the notices) are easy to satisfy inside a GPL work. The combined work is distributed under the GPL.
-- **Apache-2.0 into GPL-3.0: compatible.** GPLv3 was written to accept Apache-2.0's patent terms.
+- **MIT and BSD into GPL: compatible.** Their few conditions, mainly keeping the notices, are easy to satisfy inside a GPL work. The combined work is distributed under the GPL.
+- **Apache-2.0 into GPLv3: compatible.** GPLv3 was written to accept Apache-2.0's patent terms.
 - **Apache-2.0 into GPL-2.0-only: not compatible**, according to the FSF, because Apache-2.0 has patent termination and indemnification terms that GPLv2 does not allow. A \`GPL-2.0-or-later\` project can resolve this by distributing the combination under GPLv3.
 - **MPL-2.0 into GPL: compatible** through MPL's "Secondary License" clause, unless the MPL code is marked "Incompatible With Secondary Licenses".
 - **GPL into an MIT project: possible, but the combined work you distribute must then be under the GPL.** The MIT licence on your own files does not change, but users of the combination receive GPL terms.
@@ -386,6 +388,8 @@ For example, \`isAllowed("MIT OR Apache-2.0 AND GPL-3.0-only", ["MIT"])\` is \`t
               { name: "AND binds tighter than OR (right side fails)", check: `isAllowed("MIT OR Apache-2.0 AND GPL-3.0-only", ["Apache-2.0"]) === false` },
               { name: "parentheses group a choice", check: `isAllowed("(MIT OR GPL-3.0-only) AND BSD-3-Clause", ["MIT", "BSD-3-Clause"]) === true` },
               { name: "parentheses still require the AND", check: `isAllowed("(MIT OR GPL-3.0-only) AND BSD-3-Clause", ["MIT"]) === false` },
+              { name: "two groups in one expression", check: `isAllowed("(MIT OR GPL-3.0-only) AND (BSD-3-Clause OR GPL-3.0-only)", ["MIT", "BSD-3-Clause"]) === true` },
+              { name: "groups can be nested", check: `isAllowed("MIT AND (Apache-2.0 OR (BSD-3-Clause AND GPL-3.0-only))", ["MIT", "BSD-3-Clause"]) === false && isAllowed("MIT AND (Apache-2.0 OR (BSD-3-Clause AND GPL-3.0-only))", ["MIT", "Apache-2.0"]) === true` },
               { name: "WITH is one exact term", check: `isAllowed("GPL-2.0-only WITH Classpath-exception-2.0", ["GPL-2.0-only"]) === false && isAllowed("GPL-2.0-only WITH Classpath-exception-2.0", ["GPL-2.0-only WITH Classpath-exception-2.0"]) === true` },
             ],
             hints: [
@@ -548,6 +552,7 @@ Do not import \`statistics\`; sort the delays yourself.`,
               { name: "odd number of answered issues", check: `response_stats([{"opened": 0, "first_response": 5}, {"opened": 10, "first_response": 12}, {"opened": 20, "first_response": 50}]) == (5, 0)` },
               { name: "even count uses the mean of the middle two", check: `response_stats([{"opened": 0, "first_response": 2}, {"opened": 0, "first_response": 4}, {"opened": 0, "first_response": 10}, {"opened": 0, "first_response": 100}]) == (7, 0)` },
               { name: "unanswered issues are counted, not averaged", check: `response_stats([{"opened": 0, "first_response": 3}, {"opened": 5, "first_response": None}, {"opened": 9, "first_response": None}]) == (3, 2)` },
+              { name: "a reply in hour 0 still counts as a reply", check: `response_stats([{"opened": 0, "first_response": 0}, {"opened": 0, "first_response": 4}]) == (2, 0)` },
               { name: "no responses at all", check: `response_stats([{"opened": 1, "first_response": None}]) == (None, 1)` },
             ],
             hints: [
@@ -714,18 +719,18 @@ Some projects also ask contributors to disclose when changes were produced with 
             prompt: "What does the AGPL require that the GPL would not?",
             options: [
               "Nothing extra, because neither licence applies to software that is only run on a server",
-              "Offering the modified library's source to users who interact with it over the network",
+              "Offering network users the source of the modified library and of any program combined with it",
               "Releasing the company's entire product source, including unrelated services and databases",
               "Paying the original authors a licence fee, because hosting counts as commercial redistribution",
             ],
             answer: 1,
             feedback: [
               "That is true of the GPL, but the AGPL was written specifically to cover network interaction.",
-              "Correct: the AGPL's network clause gives remote users the right to the modified program's source.",
-              "The obligation covers the modified AGPL program, not every separate service the company runs.",
+              "Correct: section 13 gives remote users the source of your modified version. By the FSF's reading, code linked with the library is part of that version.",
+              "The obligation covers the modified library and the program it is combined with, not separate services or databases.",
               "Open-source licences never require licence fees; that would violate the Open Source Definition.",
             ],
-            explain: "The GPL's source obligations are triggered by distribution, which hosting is not. The AGPL adds a condition for users interacting with a modified program over a network.",
+            explain: "The GPL's source obligations are triggered by distribution, which hosting is not. The AGPL adds a condition for users interacting with a modified version over a network, and that version includes code combined with the library. Exactly where the line falls is a question for your legal team.",
           },
           {
             type: "multi",
@@ -868,7 +873,7 @@ When a pull request is merged on GitHub, the repository can allow three methods:
 | Squash and merge | One new commit containing the whole PR | Clean, one commit per PR; individual commits inside the PR are lost from the base branch |
 | Rebase and merge | Each PR commit replayed onto the base, no merge commit | Linear history that keeps individual commits; every commit must stand on its own |
 
-Projects choose based on what they value. If they **squash**, your internal commits matter less, but the PR title often becomes the commit message, so write it carefully. If they **rebase and merge**, each of your commits lands as-is, so they must be clean and each should build and pass tests. A ruleset can enforce this with "require linear history", which blocks merge commits.
+Projects choose based on what they value. If they **squash**, your internal commits matter less, but the PR title often becomes the commit message, so write it carefully. If they **rebase and merge**, each of your commits lands separately, with a new hash, so they must be clean and each should build and pass tests. A ruleset can enforce this with "require linear history", which blocks merge commits.
 
 ## The rule for safe rebasing
 
@@ -927,7 +932,7 @@ git log -1 --format=%s HEAD~2`,
               type: "single",
               prompt: "A project uses \"Rebase and merge\" only. Why does it care more about each individual commit in your PR than a squash-only project does?",
               options: [
-                "Every commit lands on main unchanged, so each one must make sense and pass the tests on its own",
+                "Every commit lands on main separately, so each must make sense and pass the tests on its own",
                 "Rebase and merge rewrites your commit messages automatically, so the originals are discarded",
                 "Rebase and merge combines your commits into one, so the first commit's message becomes the title",
                 "Rebased commits cannot be reverted later, so a mistake in any single one becomes permanent",
@@ -939,7 +944,7 @@ git log -1 --format=%s HEAD~2`,
                 "That describes squash and merge, which produces one combined commit.",
                 "Any commit on main can be reverted with git revert, however it got there.",
               ],
-              explain: "Rebase and merge copies each commit onto the base branch. Messy work-in-progress commits would land on main exactly as they are.",
+              explain: "Rebase and merge copies each commit onto the base branch. The hashes change, but messy work-in-progress commits would still land on main one by one.",
             },
           ],
           takeaways: [
@@ -1100,6 +1105,7 @@ Example: \`["A", "B", "fixup! A"]\` gives \`["pick A", "fixup fixup! A", "pick B
               { name: "a fixup moves after its target", check: `JSON.stringify(autosquash(["A", "B", "fixup! A"])) === JSON.stringify(["pick A", "fixup fixup! A", "pick B"])` },
               { name: "squash keeps its own verb", check: `JSON.stringify(autosquash(["Parse dates", "Add tests", "squash! Parse dates"])) === JSON.stringify(["pick Parse dates", "squash squash! Parse dates", "pick Add tests"])` },
               { name: "several fixups keep their relative order", check: `JSON.stringify(autosquash(["A", "B", "fixup! A", "fixup! B", "fixup! A"])) === JSON.stringify(["pick A", "fixup fixup! A", "fixup fixup! A", "pick B", "fixup fixup! B"])` },
+              { name: "a squash before a fixup stays before it", check: `JSON.stringify(autosquash(["A", "B", "squash! A", "fixup! A"])) === JSON.stringify(["pick A", "squash squash! A", "fixup fixup! A", "pick B"])` },
               { name: "unknown target stays a pick in place", check: `JSON.stringify(autosquash(["A", "fixup! Z", "B"])) === JSON.stringify(["pick A", "pick fixup! Z", "pick B"])` },
             ],
             hints: [
@@ -1214,7 +1220,7 @@ Nothing was lost. The commits still existed in the object database; only the bra
 
 ## Limits of the reflog
 
-- It is **local**. It is never pushed or cloned, so your reflog cannot rescue a teammate.
+- It is **local**. It is never pushed or cloned, so it cannot restore commits your repository never had. If you fetched a branch before someone force-pushed over it, though, \`git reflog show origin/<branch>\` still lists the old tip.
 - Entries expire. By default \`git gc\` removes reflog entries after 90 days, and after 30 days for commits no longer reachable from the branch tip.
 - It only knows about commits. Changes that were never committed or stashed, such as edits discarded by \`git reset --hard\` or \`git restore\`, are not in the reflog.
 
@@ -1266,15 +1272,15 @@ git log -1 --format=%s`,
               options: [
                 "Edits you never committed, discarded by git restore",
                 "A commit you made last week and then removed with git reset --hard",
-                "A teammate's commits that were overwritten by a force push",
+                "Commits a teammate made on their own machine and never pushed",
                 "A stash you dropped three years ago and never referenced again",
               ],
               answer: 1,
               feedback: [
                 "Uncommitted changes were never recorded as commits, so the reflog has nothing to point to.",
                 "Correct: the commit still exists and your reflog records where HEAD was before the reset.",
-                "Your reflog only covers your own repository. The teammate's reflog might help, not yours.",
-                "Reflog entries expire (90 days by default, 30 for unreachable commits), and garbage collection then removes the objects.",
+                "Those commits never reached your repository, so your reflog has no record of them. The teammate's own reflog might.",
+                "Dropping a stash removes its reflog entry immediately. Soon afterwards git fsck --unreachable may still find it; after three years garbage collection has almost certainly removed it.",
               ],
               explain: "The reflog is a local, time-limited record of commits your branches and HEAD pointed to. It cannot recover what was never committed or what lives only in someone else's clone.",
             },
@@ -1372,9 +1378,14 @@ Bisect copes with messy history, but it works best when each commit builds, whic
 
 ## Worktrees: two branches at once
 
-Halfway through a feature, an urgent fix is needed. Rather than stashing and switching, add a **worktree**: a second working directory for the same repository, with its own checked-out branch.
+Halfway through a feature, an urgent fix is needed. Rather than stashing and switching, add a **worktree**: a second working directory for the same repository, with its own checked-out branch. This sets up a small repository with a half-finished feature, then adds the worktree:
 
 \`\`\`bash
+mkdir -p /tmp/oss-lab && cd /tmp/oss-lab
+git init -q -b main shop && cd shop
+echo "vat = 20" > pricing.conf && git add . && git commit -qm "Initial commit"
+git switch -qc feature/search
+echo "half-finished" > search.txt
 git worktree add -b hotfix/vat ../shop-hotfix main
 git worktree list
 \`\`\`
@@ -1382,11 +1393,13 @@ git worktree list
 \`\`\`text
 Preparing worktree (new branch 'hotfix/vat')
 HEAD is now at c326248 Initial commit
-/home/ada/code/shop        c326248 [feature/search]
-/home/ada/code/shop-hotfix c326248 [hotfix/vat]
+/tmp/oss-lab/shop        c326248 [feature/search]
+/tmp/oss-lab/shop-hotfix c326248 [hotfix/vat]
 \`\`\`
 
-Both directories share one object database, so the second one is quick to create and uses little disk. Your unfinished feature files are untouched. Git will not let the same branch be checked out in two worktrees at once, which protects you from editing one branch in two places. When you are done, run \`git worktree remove ../shop-hotfix\`. If you delete a worktree folder by hand, \`git worktree prune\` cleans up the leftover record.`,
+(macOS shows the paths under \`/private/tmp\`.)
+
+Both directories share one object database, so the second one is quick to create and uses little disk. Your unfinished \`search.txt\` is untouched. Git will not let the same branch be checked out in two worktrees at once, which protects you from editing one branch in two places. When you are done, run \`git worktree remove ../shop-hotfix\`. If you delete a worktree folder by hand, \`git worktree prune\` cleans up the leftover record.`,
           keyTerms: [
             { term: "git bisect", definition: "A binary search through history to find the commit that changed a behaviour." },
             { term: "git bisect run", definition: "Automates bisect using a script whose exit code means good (0), bad (1 to 127 except 125) or skip (125)." },
@@ -1497,7 +1510,7 @@ exit 0`,
           },
           {
             type: "order",
-            prompt: "Put the steps of an automated bisect session in order.",
+            prompt: "Put the steps of an automated bisect session in order, preparing the script before you start the session.",
             items: [
               "Write a test script that exits 0 for good, 1 for bad and 125 when it cannot test",
               "Run git bisect start with the bad commit and a known good commit",
@@ -1954,10 +1967,11 @@ Use the project's template if it has one. A good description answers four questi
 \`\`\`text
 Fix late fee exceeding the cap for multi-month rentals
 
-What: late_fee() now applies MAX_FEE after rounding, not before.
-Why: rentals over 40 days were charged 20.5 because rounding happened
-after the cap (reported in #118).
-How tested: added test_late_fee_cap_after_rounding, which fails on
+What: monthly_statement() now calls late_fee(), which applies MAX_FEE,
+instead of multiplying the days by the rate itself.
+Why: a 45-day rental was charged 22.5 because the monthly path never
+applied the cap of 20 (reported in #118).
+How tested: added test_monthly_statement_caps_late_fee, which fails on
 main and passes here. Ran the full suite locally (312 passed).
 Notes: the cap was introduced deliberately in #42; this keeps it.
 
@@ -2106,8 +2120,10 @@ The forced update now includes the suggestion, so nothing is lost.
 
 The lease compares against your remote-tracking branch, which \`git fetch\` updates. If you fetch (or an editor fetches in the background) and then force-push *without looking*, the lease passes and you overwrite the new commit anyway. Two defences:
 
-- Look after every fetch: \`git log HEAD..origin/<branch>\` shows commits you do not have.
-- Add \`--force-if-includes\` (Git 2.30 and later). It also rejects the push unless the remote tip you are replacing is part of your local branch's history, which catches the fetch-without-integrating case.
+- Look after every fetch: \`git log HEAD..origin/<branch>\` shows commits you do not have. After a rebase or amend it also lists the old versions of your own commits, so look for commits you do not recognise.
+- Add \`--force-if-includes\` (Git 2.30 and later). It also rejects the push unless your local branch has at some point contained the remote tip, which Git checks in the branch's reflog. A normal rebase or amend of commits you already had passes; a commit you only fetched does not.
+
+\`--force-if-includes\` recognises commits you brought in with \`git pull --rebase\` or a merge. A cherry-pick makes a different commit, so after the lab above it would refuse the push with "remote ref updated since checkout". In that case, check that nothing is missing, then push with \`--force-with-lease\` alone.
 
 Never force-push to \`main\` or other shared branches; branch rules (lesson 4.2) can forbid it.
 
@@ -2151,7 +2167,7 @@ Good "git" signature for ada@example.com with ED25519 key SHA256:...
 The fingerprint after \`SHA256:\` is unique to your key. \`git log --format="%h %G? %s"\` shows \`G\` for a good signature and \`N\` for none. On GitHub you add the public key as a *signing key* in your account settings, and commits then show as **Verified**; repositories can require signed commits with a branch rule. Keep real signing keys in \`~/.ssh\` with a passphrase or a hardware key, never inside a repository.`,
           keyTerms: [
             { term: "--force-with-lease", definition: "A force push that is rejected if the remote branch has moved since your last fetch." },
-            { term: "--force-if-includes", definition: "An addition to force-with-lease that also requires the remote tip to be part of your local branch history." },
+            { term: "--force-if-includes", definition: "An addition to force-with-lease that also requires your local branch to have contained the remote tip at some point, according to its reflog." },
             { term: "Sign-off", definition: "A Signed-off-by trailer added with git commit -s, used to agree to the DCO." },
             { term: "Signed commit", definition: "A commit carrying a cryptographic GPG or SSH signature that can be verified against a public key." },
           ],
@@ -2184,6 +2200,8 @@ A sign-off by someone else, a misspelt trailer, or a sign-off with a different e
               { name: "a correct sign-off passes", check: `JSON.stringify(missingSignoff([{ author: "Ada Example <ada@example.com>", message: "Fix bug\\n\\nSigned-off-by: Ada Example <ada@example.com>" }])) === "[]"` },
               { name: "a missing sign-off fails", check: `JSON.stringify(missingSignoff([{ author: "Ada Example <ada@example.com>", message: "Fix bug" }])) === "[0]"` },
               { name: "a sign-off with a different email fails", check: `JSON.stringify(missingSignoff([{ author: "Ada Example <ada@example.com>", message: "Fix\\n\\nSigned-off-by: Ada Example <ada@work.example>" }])) === "[0]"` },
+              { name: "the trailer must be the whole line", check: `JSON.stringify(missingSignoff([{ author: "Ada Example <ada@example.com>", message: "Fix\\n\\nNot Signed-off-by: Ada Example <ada@example.com>" }])) === "[0]"` },
+              { name: "a misspelt trailer fails", check: `JSON.stringify(missingSignoff([{ author: "Ada Example <ada@example.com>", message: "Fix\\n\\nSigned-of-by: Ada Example <ada@example.com>" }])) === "[0]"` },
               { name: "only failing indexes are returned", check: `JSON.stringify(missingSignoff([{ author: "A <a@example.com>", message: "x\\n\\nSigned-off-by: A <a@example.com>" }, { author: "B <b@example.com>", message: "y\\n\\nSigned-off-by: A <a@example.com>" }, { author: "C <c@example.com>", message: "z\\n\\n  Signed-off-by: C <c@example.com>  " }])) === "[1]"` },
             ],
             hints: [
@@ -2197,16 +2215,16 @@ A sign-off by someone else, a misspelt trailer, or a sign-off with a different e
               prompt: "You run `git fetch`, see nothing in the output, and immediately run `git push --force-with-lease`. Why might this still overwrite a collaborator's new commit?",
               options: [
                 "Because force-with-lease is only checked by GitHub, not by local bare repositories or other servers",
-                "Because the fetch updated your remote-tracking branch, so the lease now expects their new commit",
+                "Because an earlier background fetch may already have recorded their commit, so the lease passes",
                 "Because force-with-lease ignores commits made through the GitHub web interface by maintainers",
                 "Because fetch with no output means nothing changed, so their commit must have been made later",
               ],
               answer: 1,
               feedback: [
-                "The lease is checked by the receiving server for any remote; the lab used a local bare repository.",
-                "Correct: the lease compares with your remote-tracking ref. After a fetch it matches the remote, so the push succeeds even though you never integrated the commit. --force-if-includes catches this.",
+                "Your own Git client makes the check against whatever the remote reports, so it works with any server; the lab used a local bare repository.",
+                "Correct: the lease compares with your remote-tracking ref. If an editor already fetched the commit, your own fetch prints nothing and the ref matches the remote, so the push succeeds although you never integrated the commit. --force-if-includes catches this.",
                 "Commits are commits; how they were created does not matter to the lease.",
-                "Fetch prints updated refs normally, but quiet settings or tools can hide them. Check with git log HEAD..origin/<branch>.",
+                "If their commit arrived after your fetch, the lease would reject the push. The danger is a commit that was fetched earlier and never looked at. Check with git log HEAD..origin/<branch>.",
               ],
               explain: "The lease is only as good as your last look at the remote. After any fetch, inspect incoming commits, or use --force-if-includes so the push is refused unless you have integrated the remote tip.",
             },
@@ -2353,7 +2371,7 @@ git push --force-with-lease`,
 | \`.github/pull_request_template.md\` | What should every PR description include? |
 | \`.github/CODEOWNERS\` | Who reviews changes to which paths? (next lesson) |
 
-GitHub looks for these files in the repository root, in \`.github/\` or in \`docs/\`. Many projects adopt the Contributor Covenant as their code of conduct; whichever you choose, it only works if it names a real way to report problems and someone actually responds.
+GitHub looks for most of these files in \`.github/\`, the repository root or \`docs/\`. Keep \`LICENSE\` at the root and issue forms in \`.github/ISSUE_TEMPLATE/\`. Many projects adopt the Contributor Covenant as their code of conduct; whichever you choose, it only works if it names a real way to report problems and someone actually responds.
 
 A common misconception is that these files are bureaucracy that only big projects need. The opposite is closer to the truth: a small project with one maintainer benefits most, because every question the files answer is one the maintainer does not have to answer by hand.
 
@@ -2425,7 +2443,7 @@ body:
           required: true
 \`\`\`
 
-The \`labels\` are applied automatically, so every new bug arrives already marked \`needs-triage\`. A \`config.yml\` in the same folder controls the template chooser, for example sending questions elsewhere:
+The \`labels\` are applied automatically, so every new bug arrives already marked \`needs-triage\`. Create the \`needs-triage\` label in the repository first (Issues, then Labels): it is not a default label, and GitHub skips labels that do not exist. A \`config.yml\` in the same folder controls the template chooser, for example sending questions elsewhere:
 
 \`\`\`yaml
 blank_issues_enabled: false
@@ -2458,7 +2476,7 @@ Keep it short. A template so long that contributors delete it is worse than none
 
 ## Defaults for every repository
 
-If you maintain several repositories under one account or organisation, create a public repository named \`.github\` and put shared community health files in it. Any repository that lacks its own \`CONTRIBUTING.md\`, \`SECURITY.md\`, issue templates and so on will use the defaults from there. A repository's own file always wins over the default.
+If you maintain several repositories under one account or organisation, create a public repository named \`.github\` and put shared community health files in it. Any repository that lacks its own \`CONTRIBUTING.md\`, \`SECURITY.md\`, issue templates and so on will use the defaults from there. A repository's own file always wins over the default. There are two catches: \`LICENSE\`, \`README.md\` and \`CODEOWNERS\` are not inherited, so each repository needs its own, and any label an issue form uses must exist in every repository that uses the form.
 
 GitHub's **Community Standards** page (under a repository's Insights tab) checks which of these files you have, which makes a useful checklist for the capstone.`,
           keyTerms: [
@@ -2650,6 +2668,7 @@ The **last** matching rule decides. Return \`[]\` if nothing matches (or the las
               { name: "extension patterns match at any depth", check: `JSON.stringify(ownersFor("* @team\\n*.md @docs @ana", "guides/setup/README.md")) === JSON.stringify(["@docs", "@ana"])` },
               { name: "anchored directories only match at the root", check: `JSON.stringify(ownersFor("* @team\\n/docs/ @docs", "src/docs/x.js")) === JSON.stringify(["@team"])` },
               { name: "unanchored directories match anywhere", check: `JSON.stringify(ownersFor("* @team\\ntests/ @qa", "pkg/core/tests/a.test.js")) === JSON.stringify(["@qa"])` },
+              { name: "directory and extension names must match in full", check: `JSON.stringify(ownersFor("* @team\\ntests/ @qa", "pkg/unittests/a.js")) === JSON.stringify(["@team"]) && JSON.stringify(ownersFor("* @team\\n*.md @docs", "notes.mdx")) === JSON.stringify(["@team"])` },
               { name: "comments, blanks and owner-less rules", check: `JSON.stringify(ownersFor("# owners\\n\\n* @team\\n/src/generated/", "src/generated/api.js")) === "[]"` },
               { name: "exact file paths", check: `JSON.stringify(ownersFor("* @team\\n/package.json @release", "package.json")) === JSON.stringify(["@release"]) && JSON.stringify(ownersFor("* @team\\n/package.json @release", "sub/package.json")) === JSON.stringify(["@team"])` },
             ],
@@ -2721,7 +2740,7 @@ The **last** matching rule decides. Return \`[]\` if nothing matches (or the las
 
 Every new issue arrives with \`needs-triage\` (your issue form can add it automatically). Work through the queue regularly, for example twice a week, and for each item decide:
 
-1. **Is it in the right place?** Usage questions go to Discussions or the support channel. Security reports go to the private channel in SECURITY.md; if one arrives publicly, ask the reporter to use that channel and hide or edit sensitive details.
+1. **Is it in the right place?** Usage questions go to Discussions or the support channel. Security reports go to the private channel in SECURITY.md; if one arrives publicly, ask the reporter to use that channel. Edit out the exploit details, then open the **edited** menu and delete that revision, because anyone who can read the repository can see old versions. Assume it has already been read, and speed up the fix.
 2. **Is it a duplicate?** Link the original and close. Say "Closing as a duplicate of #87, please add details there", not just "dup".
 3. **Is it actionable?** If information is missing, ask for exactly what you need and label it \`needs-info\`. If nothing arrives after a stated period, close it with a note that it can be reopened.
 4. **What type and priority is it?** Label it, for example \`bug\` plus \`priority: high\`, or \`enhancement\`.
@@ -2787,16 +2806,16 @@ Create a practice repository in your own GitHub account, open eight issues of mi
             type: "classify",
             title: "Triage the queue",
             prompt: "Decide the first action for each new issue.",
-            categories: ["Close as duplicate", "Ask for info (needs-info)", "Redirect to Discussions or private reporting", "Label and accept"],
+            categories: ["Close as duplicate", "Ask for info (needs-info)", "Redirect to Discussions", "Move to private security reporting", "Label and accept"],
             items: [
               { text: "\"Crash on empty string\", identical to open issue #87 with the same stack trace", category: "Close as duplicate" },
               { text: "\"It doesn't work\" with no version, code or error message", category: "Ask for info (needs-info)" },
-              { text: "\"How do I use this with React?\"", category: "Redirect to Discussions or private reporting" },
-              { text: "A public issue describing how to bypass input sanitisation to run code", category: "Redirect to Discussions or private reporting" },
+              { text: "\"How do I use this with React?\"", category: "Redirect to Discussions" },
+              { text: "A public issue describing how to bypass input sanitisation to run code", category: "Move to private security reporting" },
               { text: "A clear bug report with version, minimal reproduction and expected output", category: "Label and accept" },
               { text: "A bug report that mentions a version but has no steps to reproduce", category: "Ask for info (needs-info)" },
             ],
-            explain: "Duplicates are linked and closed; incomplete reports get a specific request for information; questions and vulnerabilities belong in Discussions and the private security channel respectively; complete, in-scope reports are labelled and accepted.",
+            explain: "Duplicates are linked and closed; incomplete reports get a specific request for information; questions belong in Discussions; vulnerabilities go to the private security channel, never to a public one; complete, in-scope reports are labelled and accepted.",
           },
           check: [
             {
@@ -2982,6 +3001,8 @@ Reset the lower parts to zero when you bump.`,
               { name: "scope with ! is breaking too", check: `nextVersion("2.3.1", ["fix(api)!: return null for empty input"]) === "3.0.0"` },
               { name: "a BREAKING CHANGE footer is major", check: `nextVersion("1.9.9", ["refactor(parser): drop Node 16\\n\\nBREAKING CHANGE: Node 18 or later is required."]) === "2.0.0"` },
               { name: "no releasable commits means no new version", check: `nextVersion("3.2.1", ["docs: fix link", "chore: update CI"]) === "3.2.1"` },
+              { name: "several commits still make one bump", check: `nextVersion("1.4.2", ["feat: a", "feat: b", "fix: c"]) === "1.5.0" && nextVersion("1.0.0", ["feat!: a", "feat!: b", "fix: c"]) === "2.0.0"` },
+              { name: "an exclamation mark in the description is not breaking", check: `nextVersion("1.0.0", ["fix: handle hello! input"]) === "1.0.1"` },
               { name: "a type that only starts with feat is not a feature", check: `nextVersion("1.0.0", ["feature: not a real type"]) === "1.0.0"` },
             ],
             hints: [
@@ -3219,24 +3240,24 @@ A **Software Bill of Materials** is a machine-readable inventory of everything i
 
 When someone finds a security bug in *your* project, you want to hear about it privately, fix it, and then tell users. That is **coordinated disclosure**:
 
-1. The reporter follows your \`SECURITY.md\` and reports privately. On GitHub, enable **private vulnerability reporting** so reports arrive as draft security advisories.
+1. The reporter follows your \`SECURITY.md\` and reports privately. On GitHub, enable **private vulnerability reporting** so reports arrive privately with the status Triage; you accept one to open it as a draft advisory.
 2. You acknowledge quickly, confirm the issue, and agree a timeline with the reporter.
 3. You prepare the fix privately (a draft advisory can have a temporary private fork for this), and request a CVE identifier if appropriate.
 4. You release fixed versions and publish the advisory with affected and patched version ranges, crediting the reporter if they wish.
 
-Never discuss an unfixed vulnerability in a public issue or PR. If someone reports one publicly, move the conversation to the private channel and remove exploit details from the public thread.
+Never discuss an unfixed vulnerability in a public issue or PR. If someone reports one publicly, move the conversation to the private channel, edit the exploit details out of the public thread and delete the old revision from its edit history.
 
 ## Reducing supply-chain risk
 
 - Prefer well-maintained dependencies (module 1's health signals) and fewer of them.
 - Watch for typosquatting: \`expresss\` is not \`express\`.
 - Require two-factor authentication for maintainers and protect release tags.
-- Pin CI actions to a major version or a full commit SHA, and let Dependabot update them.`,
+- Pin third-party CI actions to a full commit SHA, with the version in a comment, and let Dependabot update them. A tag such as \`v4\` can be moved to different code, so use one only for a publisher you trust. GitHub's strongest option is a [workflow dependency lockfile](https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles), if your repository can adopt one.`,
           keyTerms: [
             { term: "Lockfile", definition: "A generated file recording the exact version and integrity hash of every resolved dependency." },
             { term: "Caret range", definition: "An npm range such as ^1.4.2 that accepts versions up to, but not including, the next major (or next minor for 0.x)." },
             { term: "SBOM", definition: "Software Bill of Materials: a machine-readable inventory of a product's components, in formats such as SPDX or CycloneDX." },
-            { term: "Private vulnerability reporting", definition: "A GitHub feature that lets researchers report vulnerabilities to maintainers privately as draft security advisories." },
+            { term: "Private vulnerability reporting", definition: "A GitHub feature that lets researchers report vulnerabilities to maintainers privately; a maintainer can accept a report as a draft security advisory." },
           ],
           exercise: {
             type: "code",
@@ -3278,7 +3299,7 @@ Compare versions numerically, part by part: \`1.10.0\` is newer than \`1.9.0\`.`
               { name: "tilde allows patches only", check: `satisfies("1.4.9", "~1.4.2") === true && satisfies("1.5.0", "~1.4.2") === false` },
               { name: "caret allows minor updates below the next major", check: `satisfies("1.9.0", "^1.4.2") === true && satisfies("2.0.0", "^1.4.2") === false` },
               { name: "numeric, not string, comparison", check: `satisfies("1.10.0", "^1.9.0") === true && satisfies("1.4.10", "~1.4.9") === true` },
-              { name: "below the base never satisfies", check: `satisfies("1.4.1", "^1.4.2") === false` },
+              { name: "below the base never satisfies", check: `satisfies("1.4.1", "^1.4.2") === false && satisfies("1.4.1", "~1.4.2") === false && satisfies("0.4.1", "^0.4.2") === false` },
               { name: "caret on 0.x is limited to the minor", check: `satisfies("0.4.9", "^0.4.2") === true && satisfies("0.5.0", "^0.4.2") === false` },
               { name: "caret on 0.0.x is exact", check: `satisfies("0.0.3", "^0.0.3") === true && satisfies("0.0.4", "^0.0.3") === false` },
             ],
@@ -3416,6 +3437,8 @@ sed -i.bak "s/'many-spaces'/'many--spaces'/" slug.py
 python3 -m doctest slug.py
 \`\`\`
 
+Among the output:
+
 \`\`\`text
 Failed example:
     slugify("  Many   spaces ")
@@ -3487,6 +3510,8 @@ def broken_links(files):
               { name: "a valid link in the same folder", check: `broken_links({"README.md": "See [guide](CONTRIBUTING.md).", "CONTRIBUTING.md": "Hi"}) == []` },
               { name: "a missing file is reported", check: `broken_links({"README.md": "See [docs](docs/missing.md)."}) == [("README.md", "docs/missing.md")]` },
               { name: "links resolve relative to the source file", check: `broken_links({"docs/setup.md": "[back](../README.md) and [api](api.md)", "README.md": "", "docs/api.md": ""}) == []` },
+              { name: "a file with the same name elsewhere does not count", check: `broken_links({"docs/a.md": "[x](b.md)", "b.md": ""}) == [("docs/a.md", "b.md")]` },
+              { name: "a file name that starts with http is still checked", check: `broken_links({"README.md": "[x](http-client.md)"}) == [("README.md", "http-client.md")]` },
               { name: "anchors are stripped before checking", check: `broken_links({"README.md": "[install](docs/setup.md#install) [gone](docs/old.md#x)", "docs/setup.md": ""}) == [("README.md", "docs/old.md#x")]` },
               { name: "external and in-page links are ignored", check: `broken_links({"README.md": "[site](https://example.com) [mail](mailto:a@example.com) [top](#top)"}) == []` },
               { name: "results are sorted", check: `broken_links({"b.md": "[x](nope.md)", "a.md": "[y](zip.md)"}) == [("a.md", "zip.md"), ("b.md", "nope.md")]` },
@@ -3614,12 +3639,12 @@ Because of these sharp edges, many projects prefer a package manager dependency,
 Two Git features make large monorepos manageable:
 
 \`\`\`bash
-git clone --filter=blob:none https://github.com/example-org/big-monorepo.git
+git clone --filter=blob:none --sparse https://github.com/example-org/big-monorepo.git
 cd big-monorepo
 git sparse-checkout set packages/web docs
 \`\`\`
 
-A **partial clone** (\`--filter=blob:none\`) downloads all commits and trees but fetches file contents only when they are needed. **Sparse checkout** limits the working tree to the directories you name. Together they let you contribute to one package without the whole repository on disk.`,
+A **partial clone** (\`--filter=blob:none\`) downloads all commits and trees but fetches file contents only when they are needed. **Sparse checkout** limits the working tree to the directories you name, plus files at the root and directly inside their parent directories. The \`--sparse\` option matters: without it, the clone first checks out, and so downloads, every current file. Together they let you contribute to one package without every file's contents on disk.`,
           keyTerms: [
             { term: "Monorepo", definition: "A single repository holding many packages or projects." },
             { term: "Submodule", definition: "Another repository embedded at a pinned commit; the parent stores the URL and commit, not the files." },
@@ -3763,10 +3788,12 @@ If the same conflict keeps coming back while you rebase a long-lived branch repe
 [Git and GitHub](#/course/git-and-github) covered the basics. The order matters:
 
 1. **Revoke or rotate the secret first.** Assume it is compromised the moment it was pushed. Removing it from history does not un-leak it: clones, forks, CI logs and caches may already hold it.
-2. **Remove it from the current code** and load it from the environment or a secret store instead.
-3. **Optionally rewrite history.** If the repository must not contain the value at all, a dedicated tool such as \`git filter-repo\` (a separate install, recommended in Git's own documentation over \`git filter-branch\`) can remove a file or replace text across all commits, for example \`git filter-repo --replace-text replacements.txt\`. This rewrites every affected commit hash: coordinate with all collaborators, who must re-clone, and contact GitHub Support if cached views must be purged.
+2. **Check the provider's logs** for any use of the old secret, to find out what was done with it while it was live.
+3. **Remove it from the current code** and load it from the environment or a secret store instead.
+4. **Optionally rewrite history.** If the repository must not contain the value at all, a dedicated tool such as \`git filter-repo\` (a separate install, recommended in Git's own documentation over \`git filter-branch\`) can remove a file or replace text across all commits, for example \`git filter-repo --replace-text replacements.txt\`. This rewrites every affected commit hash: coordinate with all collaborators, who must re-clone, and contact GitHub Support if cached views must be purged.
+5. **Prevent the next one.** GitHub's **push protection** for secret scanning can block pushes that contain recognised secrets before they ever land.
 
-GitHub's **push protection** for secret scanning can block pushes that contain recognised secrets before they ever land. A misconception to drop: "I deleted it in the next commit, so it's gone". The old commit still contains it.
+A misconception to drop: "I deleted it in the next commit, so it's gone". The old commit still contains it.
 
 ## Large files
 
@@ -3780,7 +3807,7 @@ Git stores every version of every file, so a 500 MB video committed once bloats 
           exercise: {
             type: "order",
             title: "Respond to a pushed API key",
-            prompt: "An API key was pushed to a public repository an hour ago. Put the response steps in the right order.",
+            prompt: "An API key was pushed to a public repository an hour ago. Put the response steps in the order this lesson gives.",
             items: [
               "Revoke the key with the provider and issue a new one",
               "Check the provider's logs for any use of the old key since it was pushed",
@@ -3920,7 +3947,7 @@ Git stores every version of every file, so a 500 MB video committed once bloats 
     title: "Launch and contribute: a governed open-source library with a documented upstream contribution",
     brief: `You will produce a portfolio package with three parts that together show you can work on both sides of an open-source project.
 
-**Part A: launch a small library as its maintainer.** Create a public repository in your own GitHub account for a small, genuinely useful library in JavaScript or Python, for example a slug generator, a semantic-version comparator, a CODEOWNERS resolver or a licence-expression checker (the exercises in this course are good starting points). Give it everything a newcomer needs to trust it and contribute: a licence, community health files, an issue form, a pull request template, CODEOWNERS, protected \`main\`, CI with a status badge, Dependabot, and a first semantically versioned release with a changelog.
+**Part A: launch a small library as its maintainer.** Create a public repository in your own GitHub account for a small, genuinely useful library in JavaScript or Python, for example a slug generator, a semantic-version comparator, a CODEOWNERS resolver or a licence-expression checker (the exercises in this course are good starting points). Give it everything a newcomer needs to trust it and contribute: a licence, community health files, an issue form, a pull request template, CODEOWNERS, protected \`main\`, CI with a status badge, Dependabot, and two semantically versioned releases with a changelog.
 
 **Part B: contribute upstream-style.** Create a practice "upstream" repository in a free GitHub organisation you own (GitHub does not let you fork a repository into the account that already owns it), or use a classmate's repository with their permission, or a real project whose maintainers have agreed to it. Fork it into your personal account and carry out a full contribution as an outside contributor: fork, triangular remotes, a topic branch, curated commits with sign-offs, a pull request with tests, a review round, a rebase onto the moved upstream and a force-with-lease update. Document every step.
 
@@ -3935,7 +3962,7 @@ Deliver a single \`PORTFOLIO.md\` in the library repository linking to every art
       "main is protected by a ruleset or branch protection rule that requires a pull request, a passing CI status check and blocks force pushes and deletion",
       "CI runs the library's tests on every pull request, and the README badge reflects the default branch's status",
       "dependabot.yml configures weekly updates for the package ecosystem and for GitHub Actions",
-      "At least one release exists as an annotated tag (for example v1.0.0) with a GitHub release whose notes match a CHANGELOG.md entry in Keep a Changelog format; commits since the previous tag follow Conventional Commits",
+      "At least two releases exist as annotated tags: a first one (for example v1.0.0), then one whose version follows from the Conventional Commits since the first. Each has a GitHub release whose notes match a CHANGELOG.md entry in Keep a Changelog format",
       "The contribution log documents fork, upstream and origin remotes, a topic branch with at least two curated, signed-off commits including a test, a PR description with what, why and how tested, one review round, a rebase onto the updated upstream and a force-with-lease push",
       "The triage log records at least eight issues and two pull requests, each with the labels applied, the action taken and the exact reply posted, including at least one duplicate, one needs-info request and one kind decline",
     ],
@@ -3943,7 +3970,7 @@ Deliver a single \`PORTFOLIO.md\` in the library repository linking to every art
       {
         id: "repository-launch",
         title: "Launch the library repository",
-        description: "Create the library with tests, choose a licence, and add the community health files, issue form, PR template and CODEOWNERS.",
+        description: "Create the library with tests, choose a licence, and add the community health files, issue form, PR template and CODEOWNERS. Create every label your issue form uses, because GitHub skips labels that do not exist.",
         checks: [
           "npm pkg get license (or the pyproject licence field) prints the same SPDX identifier as the LICENSE file",
           "The repository's Community Standards page under Insights shows the health files as present",
@@ -3953,7 +3980,7 @@ Deliver a single \`PORTFOLIO.md\` in the library repository linking to every art
       {
         id: "protection-and-ci",
         title: "Protect main and add CI and Dependabot",
-        description: "Add a CI workflow that runs the tests, a README badge, a ruleset or branch protection rule for main, and dependabot.yml.",
+        description: "Add a CI workflow that runs the tests, a README badge, a ruleset or branch protection rule for main, and dependabot.yml. For the badge, open the workflow in the Actions tab, choose Create status badge and copy its Markdown into the README.",
         checks: [
           "A direct git push to main from your clone is rejected by the rule",
           "A pull request with a deliberately failing test cannot be merged until the check passes",
@@ -3962,12 +3989,12 @@ Deliver a single \`PORTFOLIO.md\` in the library repository linking to every art
       },
       {
         id: "first-release",
-        title: "Cut a semantically versioned release",
-        description: "Write Conventional Commits, maintain CHANGELOG.md with an Unreleased section, tag an annotated release and publish GitHub release notes.",
+        title: "Cut two semantically versioned releases",
+        description: "Write Conventional Commits, maintain CHANGELOG.md with an Unreleased section, tag an annotated first release and publish GitHub release notes. Then merge at least one more fix or feature and release again.",
         checks: [
-          "git describe on the release commit prints exactly the tag name",
-          "git cat-file -t on the tag prints tag (annotated, not lightweight)",
-          "The version number is justified by the commit types since the previous tag",
+          "git describe on each release commit prints exactly the tag name",
+          "git cat-file -t on each tag prints tag (annotated, not lightweight)",
+          "The second version number is justified by the commit types since the first tag",
         ],
       },
       {
@@ -4009,7 +4036,7 @@ Deliver a single \`PORTFOLIO.md\` in the library repository linking to every art
       },
       {
         name: "Release is reproducible from the tag",
-        steps: "Clone the repository, check out the release tag, install with the lockfile (npm ci or the equivalent) and run the tests.",
+        steps: "Clone the repository, check out the latest release tag, install with the lockfile (npm ci or the equivalent) and run the tests.",
         expected: "Installation uses the locked versions without modifying the lockfile and all tests pass.",
       },
       {
@@ -4038,9 +4065,9 @@ Deliver a single \`PORTFOLIO.md\` in the library repository linking to every art
       {
         criterion: "Versioning and release communication",
         levels: {
-          excellent: "Version chosen correctly from Conventional Commits; annotated tag; changelog written for users, not copied from git log; release notes match the changelog.",
-          proficient: "Correct version and annotated tag; changelog present but partly mechanical.",
-          developing: "Version does not match the changes, tag is lightweight, or there is no changelog.",
+          excellent: "Second version follows correctly from the Conventional Commits since the first; annotated tags; changelog written for users, not copied from git log; release notes match the changelog.",
+          proficient: "Correct versions and annotated tags; changelog present but partly mechanical.",
+          developing: "The second version does not match the changes, a tag is lightweight, or there is no changelog.",
         },
       },
       {
@@ -4164,7 +4191,7 @@ git push origin main`,
         prompt: "What is the best way to respond?",
         options: [
           "Ask the maintainer to review the whole diff as it is, since both changes touch the same files",
-          "Move the refactor to its own branch and pull request, keep this PR focused on the fix, and say whether one depends on the other",
+          "Move the refactor to its own pull request, and say whether either change depends on the other",
           "Squash everything into one commit to simplify the diff, so only a single change is reviewed",
           "Close the PR, since maintainers of established projects never accept outside refactors",
         ],

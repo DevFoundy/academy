@@ -85,6 +85,21 @@ In the capstone you **produce an explanation pack** for one concept from your ow
       note: "Practical ways to find out what learners already know before you explain",
     },
     {
+      title: "A Meta-analysis of the Worked Examples Effect on Mathematics Performance (Barbieri and colleagues, 2023)",
+      url: "https://doi.org/10.1007/s10648-023-09745-1",
+      note: "Review of 55 studies: a medium average benefit from worked examples, but doubts about adding self-explanation prompts",
+    },
+    {
+      title: "Concreteness Fading in Mathematics and Science Instruction: a Systematic Review (Fyfe and colleagues, 2014)",
+      url: "https://doi.org/10.1007/s10648-014-9249-3",
+      note: "The case for moving from concrete to abstract; the lesson on this topic also links to a paper that questions it",
+    },
+    {
+      title: "Learning Styles: Concepts and Evidence (Pashler and colleagues, 2008)",
+      url: "https://doi.org/10.1111/j.1539-6053.2009.01038.x",
+      note: "Review that found no adequate evidence for matching teaching to learning styles",
+    },
+    {
       title: "Curse of knowledge (Wikipedia)",
       url: "https://en.wikipedia.org/wiki/Curse_of_knowledge",
       note: "Overview of the bias that makes experts underestimate what novices are missing",
@@ -252,7 +267,7 @@ Every term in that sentence (pointer, commit, HEAD, check out, merge) assumed kn
 **Second attempt.** Priya starts again, step by step.
 
 1. **She probes first.** "When you and a colleague both needed to change the same spreadsheet, how did you handle it?" Tom says he would save a copy with his initials, then email it back so that someone could combine the changes.
-2. **She connects to that.** "Branching solves the same problem. You get your own line of work, separate from everyone else's, and later the changes are combined." She adds where the comparison stops working: "Unlike your copy with initials, git records exactly where your line split off, so combining is mostly automatic."
+2. **She connects to that.** "Branching solves the same problem. You get your own line of work, separate from everyone else's, and later the changes are combined." She adds where the comparison stops working: "Unlike your copy with initials, git keeps the history of both lines, so it can work out where they split, and combining is mostly automatic."
 3. **She introduces one term at a time.** First *commit*: a saved snapshot with a message. She makes one on screen. Then *branch*: a named line of commits.
 4. **She checks with a task, not a question.** "Make a branch called tom-readme, change one line and commit it. Now switch back to main. Is your change there?" Tom predicts no, checks, and is right.
 
@@ -368,16 +383,16 @@ Peer mentors in a bootcamp, developers explaining a codebase, and teachers meeti
                 "Saying \"you just\" before a step the learner has never done",
                 "Giving an example that only makes sense if you already understand the concept",
                 "Asking the learner to show you what they already use before you begin",
-                "Spelling out an abbreviation the first time you use it",
+                "Using an abbreviation without spelling it out first",
               ],
-              answers: [0, 1],
+              answers: [0, 1, 3],
               feedback: [
                 "Yes. \"Just\" signals that the step feels trivial to you, which is often because you can no longer see its difficulty.",
                 "Yes. An example that depends on the concept cannot help someone who does not have it yet.",
                 "No. This is the opposite: a deliberate check that counters the curse of knowledge.",
-                "No. Defining a term the first time it appears is a deliberate counter to the curse of knowledge, not a sign of it.",
+                "Yes. An unexplained abbreviation is a term you no longer notice, but a newcomer may be stuck on it.",
               ],
-              explain: "The curse of knowledge shows up as skipped steps, undefined terms, \"just\" and \"simply\", and examples that assume the idea being taught. Probing what learners already use and defining terms as they appear are the habits that counter it.",
+              explain: "The curse of knowledge shows up as skipped steps, undefined terms, \"just\" and \"simply\", and examples that assume the idea being taught. Probing what learners already use is one of the habits that counter it.",
             },
           ],
           takeaways: [
@@ -418,9 +433,9 @@ She analyses her draft in four steps.
 1. **List the essential features.** Equal parts; the bottom number counts the equal parts in one whole; the top number counts the parts you have.
 2. **List what her examples share by accident.** All circles, all food, all halves, quarters or eighths, and the top number is always smaller than the bottom. None of them shows unequal parts, so "equal" is never tested.
 3. **Write a core statement.** "A fraction tells you how many equal parts of a whole you have. The bottom number is how many equal parts the whole is split into. The top number is how many of those parts you have."
-4. **Revise the examples to vary what is incidental.** She keeps one pizza, then adds a rectangle split into thirds, a number line from 0 to 1 split into fifths, a group of six counters with two coloured red, and two whole bars split into quarters with five quarters shaded (5/4). She also adds a square cut into four pieces of different sizes and asks, "Is each piece a quarter?"
+4. **Revise the examples to vary what is incidental.** She keeps one pizza, with three of its four equal slices shaded, then changes one thing at a time: a rectangle in quarters with three shaded, the same rectangle in fifths, a row of five counters with three coloured red, a number line from 0 to 1 in fifths with 3/5 marked, and the same line extended to show 7/5. Beside the rectangle in quarters she puts one cut into four pieces of different sizes and asks, "Is each piece a quarter?"
 
-In the lesson, the unequal square causes an argument. One child says, "No, because they're not fair shares." The essential feature has come out in the learners' own words, which Sam then links back to her core statement.
+In the lesson, the unequal rectangle causes an argument. One child says, "No, because they're not fair shares." The essential feature has come out in the learners' own words, which Sam then links back to her core statement.
 
 ## How to find the core
 
@@ -597,9 +612,11 @@ Everyone produces the correct Travel total. The questions afterwards are about u
 
 The **split-attention effect** is the extra load created when learners must mentally combine separate sources. Put labels on diagrams, keep the example visible while learners practise, and avoid reading dense slide text aloud word for word while learners are also trying to read it.
 
+Do still say what is on the slide in your own words, and describe any diagram, so that people who cannot see it well are not left out. Ask beforehand whether anyone needs materials in another format.
+
 ## Misconception: "learners can only concentrate for ten minutes"
 
-You will often hear that attention spans are fixed at about ten minutes, so explanations must be cut into ten-minute blocks. There is no fixed attention limit of this kind. Attention varies with how demanding the material is, how relevant it feels, what learners are doing and how tired they are. A dense five-minute monologue can lose people, and a forty-minute hands-on task can hold them. Chunk by the structure of the ideas and by working-memory load, and check understanding as you go, rather than following a timer.
+You will often hear that attention spans are fixed at about ten minutes, so explanations must be cut into ten-minute blocks. A review of the research (Bradbury, 2016) found that the data do not support a limit of this kind. Attention varies with how demanding the material is, how relevant it feels, what learners are doing and how tired they are. A dense five-minute monologue can lose people, and a forty-minute hands-on task can hold them. Chunk by the structure of the ideas and by working-memory load, and check understanding as you go, rather than following a timer.
 
 ## Common mistakes
 
@@ -610,6 +627,23 @@ You will often hear that attention spans are fixed at about ten minutes, so expl
 ## Where this applies
 
 Load matters in every format: a coding-club helper leaning over a laptop, a lecturer's slides, a workplace onboarding guide, a mentor's message in a chat thread. Before you explain, ask two questions: what must the learner hold in mind at the same time, and what in my materials makes them hold more than that?`,
+          resources: [
+            {
+              title: "Cognitive Load During Problem Solving: Effects on Learning (Sweller, 1988)",
+              url: "https://doi.org/10.1207/s15516709cog1202_4",
+              note: "An early paper behind cognitive load theory",
+            },
+            {
+              title: "Attention span during lectures: 8 seconds, 10 minutes, or more? (Bradbury, 2016)",
+              url: "https://doi.org/10.1152/advan.00109.2016",
+              note: "Review of the evidence behind the ten-minute claim",
+            },
+            {
+              title: "How to Make Your Presentations Accessible to All (W3C)",
+              url: "https://www.w3.org/WAI/teach-advocate/accessible-presentations/",
+              note: "Practical advice on speaking, slides and materials that everyone can follow",
+            },
+          ],
           keyTerms: [
             {
               term: "Working memory",
@@ -748,19 +782,19 @@ Load matters in every format: a coding-club helper leaning over a laptop, a lect
             type: "multi",
             prompt: "A trainer's materials for a short session include the following. Which create extraneous load? Select all that apply.",
             options: [
-              "An animated logo that moves in the corner of every slide",
+              "A diagram that leaves out the parts the session does not cover",
               "Short labels placed directly on the parts of a diagram they describe",
               "A screenshot on one slide and the explanation of each highlighted area on the next",
               "A new procedure that has five steps that depend on each other",
             ],
-            answers: [0, 2],
+            answers: [2],
             feedback: [
-              "Yes. Moving decoration competes for attention without helping understanding.",
+              "No. Leaving out parts that learners do not need yet reduces what they must process, so it removes load rather than adding it.",
               "No. Putting each label where it applies removes split attention, so it reduces extraneous load rather than adding it.",
               "Yes. This is split attention: learners must hold one slide in mind while reading the other.",
               "No. Interdependent steps are intrinsic load. You manage it by chunking and sequencing, but it comes from the material itself.",
             ],
-            explain: "Extraneous load comes from presentation choices such as split sources and decoration. Intrinsic load comes from the material and can be managed but not removed. Integrating labels into a diagram is one way to remove extraneous load, not a source of it.",
+            explain: "Extraneous load comes from presentation choices, such as splitting a picture from its explanation. Intrinsic load comes from the material and can be managed but not removed. Labelling a diagram directly and trimming it to what learners need both remove extraneous load.",
           },
           {
             type: "order",
@@ -776,8 +810,16 @@ Load matters in every format: a coding-club helper leaning over a laptop, a lect
           {
             type: "fill",
             prompt: "The difficulty an expert has in imagining what it is like not to know something is called the ____.",
-            accept: ["curse of knowledge", "the curse of knowledge", "curse-of-knowledge"],
-            explain: "The curse of knowledge leads experts to skip steps, use undefined terms and choose examples that assume the idea being taught.",
+            accept: [
+              "curse of knowledge",
+              "the curse of knowledge",
+              "curse-of-knowledge",
+              "expert blind spot",
+              "the expert blind spot",
+              "expert awareness gap",
+              "the expert awareness gap",
+            ],
+            explain: "The curse of knowledge, also called the expert blind spot, leads experts to skip steps, use undefined terms and choose examples that assume the idea being taught.",
           },
           {
             type: "single",
@@ -838,7 +880,7 @@ Two principles follow from Module 1:
 1. **Across examples, vary the incidental features and keep the essential ones.** If every example shares something, learners will treat it as required.
 2. **Between an example and its near miss, change only one essential feature.** Then that feature is the only possible explanation for the difference.
 
-Take prime numbers, defined as whole numbers greater than 1 whose only factors are 1 and themselves. The examples 7, 13 and 31 are all odd, so add 2 (the even prime) and 97 (a larger one). Then add near misses: 9 and 51 look like primes but are 3 × 3 and 3 × 17, and 1 fails because it has only one factor. A far non-example such as 100 teaches very little, because nobody thought it was prime.
+Take prime numbers, defined as whole numbers greater than 1 whose only factors are 1 and themselves. The examples 7, 13 and 31 are all odd, so add 2 (the even prime) and 97 (a larger one). Then add near misses: 9 and 51 look like primes but are 3 × 3 and 3 × 17, and 1 fails because it is not greater than 1. A far non-example such as 100 teaches very little, because nobody thought it was prime.
 
 ## Worked example: loops at a coding club
 
@@ -846,13 +888,14 @@ Ade volunteers at a Saturday coding club for 10- to 12-year-olds who use Scratch
 
 He builds his example set in order.
 
-1. **A typical example.** "Repeat 4: move 100 steps, turn 90 degrees." The sprite draws a square.
-2. **Vary one incidental feature.** "Repeat 10: change colour effect by 25." No movement this time and a different count, but still a loop.
-3. **Vary another.** "Forever: move 10 steps, if on edge, bounce." No count at all; it runs until the program stops.
-4. **Vary a third.** "Repeat until touching apple: move 2 steps." It stops when something happens.
-5. **A near miss, side by side with example 1.** Four copies of "move 100 steps, turn 90 degrees" stacked one after another. It draws exactly the same square. It repeats, but there is no loop: the blocks are written out four times.
+1. **A typical example.** "Repeat 4: move 100 steps, turn 90 degrees." He has added the Pen extension and run "pen down" first, so the sprite draws a square.
+2. **Vary the count.** "Repeat 10: move 100 steps, turn 90 degrees." It goes round the same square more than once, but it is still a loop.
+3. **Vary what is inside.** "Repeat 10: change colour effect by 25." No movement this time.
+4. **Vary what stops it.** "Forever: change colour effect by 25." No count at all; it runs until the program stops.
+5. **Vary that again.** "Repeat until touching mouse-pointer: change colour effect by 25." It stops when something happens.
+6. **A near miss, side by side with example 1.** Four copies of "move 100 steps, turn 90 degrees" stacked one after another. It draws exactly the same square. It repeats, but there is no loop: the blocks are written out four times.
 
-Ade puts examples 1 and 5 next to each other on the projector and asks, "Both of these draw a square. What's different?" One child says the second is longer. Another says, "If you wanted a shape with a hundred sides you'd have to copy loads." Ade links that straight back to his core statement: a loop means writing the blocks once.
+Ade puts examples 1 and 6 next to each other on the projector and asks, "Both of these draw a square. What's different?" One child says the second is longer. Another says, "If you wanted a shape with a hundred sides you'd have to copy loads." Ade links that straight back to his core statement: a loop means writing the blocks once.
 
 Later he asks the group to draw a hexagon. Most of them reach for "repeat 6" with a 60-degree turn instead of copying blocks. The near miss did the teaching.
 
@@ -877,7 +920,7 @@ A near miss works best right beside its matching example, with the difference po
 
 ## Where this applies
 
-Every subject has near misses worth teaching. Similes are near misses for metaphors. A function that calls a *different* function is a near miss for recursion, and a well-written fake email is a near miss for a genuine one. When you plan an explanation, list three examples that vary the incidental features and one near miss for each essential feature you most want learners to notice.`,
+Every subject has near misses worth teaching. Similes are near misses for metaphors. A function that calls a *different* function, which never calls it back, is a near miss for recursion, and a well-written fake email is a near miss for a genuine one. When you plan an explanation, list three examples that vary the incidental features and one near miss for each essential feature you most want learners to notice.`,
           keyTerms: [
             {
               term: "Non-example",
@@ -895,7 +938,7 @@ Every subject has near misses worth teaching. Similes are near misses for metaph
           exercise: {
             type: "classify",
             title: "Build a prime-number example set",
-            prompt: "A tutor is teaching prime numbers (whole numbers greater than 1 whose only factors are 1 and themselves). The learners have already seen 7, 13 and 31. Sort each candidate case into the role it would play in the example set.",
+            prompt: "A tutor is teaching prime numbers (whole numbers greater than 1 whose only factors are 1 and themselves). The learners have already seen 7, 13 and 31. A near miss here is a number that a learner could plausibly mistake for a prime. Sort each candidate case into the role it would play in the example set.",
             categories: ["Example that varies an incidental feature", "Near miss", "Far non-example"],
             items: [
               {
@@ -927,7 +970,7 @@ Every subject has near misses worth teaching. Similes are near misses for metaph
                 category: "Far non-example",
               },
             ],
-            explain: "2 and 97 are primes that break patterns the first examples share: 2 is even, and 97 is much larger. 9 and 51 are odd and look prime, but each has 3 as a factor, so they isolate the \"only factors are 1 and itself\" feature. 1 fails a different essential feature: it has only one factor. 100 and 1,000,000 are even and end in zeros, so learners would never think they were prime; they teach little.",
+            explain: "2 and 97 are primes that break patterns the first examples share: 2 is even, and 97 is much larger. 9 and 51 are odd and look prime, but each has 3 as a factor, so they isolate the \"only factors are 1 and itself\" feature. 1 fails a different essential feature: it is not greater than 1. 100 and 1,000,000 also have other factors, but they are large, even and end in zeros, so learners are unlikely to mistake them for primes; they teach little.",
           },
           check: [
             {
@@ -953,9 +996,9 @@ Every subject has near misses worth teaching. Similes are near misses for metaph
               type: "single",
               prompt: "For the concept \"a loop\" in Scratch, which of these is a near miss?",
               options: [
-                "\"Repeat 4: move 100 steps, turn 90 degrees\", which draws a square",
+                "\"Repeat 4: move 100 steps, turn 90 degrees\", which goes round a square",
                 "\"Forever: move 10 steps, if on edge, bounce\", which repeats with no count at all",
-                "Four identical \"move, turn\" pairs stacked one after another to draw a square",
+                "Four identical \"move, turn\" pairs stacked one after another to go round a square",
                 "A single \"say Hello\" block, which does not repeat anything at all",
               ],
               answer: 2,
@@ -993,7 +1036,7 @@ An analogy works when the *relationships* in the source match the relationships 
 
 Lena is a postgraduate teaching assistant running a first-year tutorial for biology students on a compulsory physics module. Many of them find circuits abstract. She plans a water analogy in five steps.
 
-**1. Check the source is familiar.** She asks, "What happens to the flow from a hose when you squeeze the end?" Everyone knows: it changes. The source is safe for this group.
+**1. Check the source is familiar.** She asks, "If you half-close a tap, does a bucket fill faster or slower?" Everyone says slower. The source is safe for this group. She adds that a squeezed hose sprays faster but delivers less water each second, and that current matches the amount per second, not the speed.
 
 **2. Show the mapping.**
 
@@ -1007,7 +1050,7 @@ Lena is a postgraduate teaching assistant running a first-year tutorial for biol
 
 **3. Use it to reason.** "If you add a narrower section of pipe and keep the pump the same, what happens to the flow? So what do you predict happens to the current when we add a resistor?" Students predict that the current falls, then check with a simulation.
 
-**4. State where it breaks.** "Here's where the comparison stops working. A hose with an open end still pours out water. A circuit with a gap has no current at all; charge does not spill out of the cut end of a wire."
+**4. State where it breaks.** "This works for predicting what a narrower pipe or a stronger pump does. It stops working when there is a gap. A cut hose still pours out water, but a circuit with a gap has no current: charge does not spill out of the cut end of a wire."
 
 **5. Ask learners to find another break.** One student points out that a leaking pipe loses water, but a properly insulated wire does not lose charge to the air. Lena agrees and adds it to the table.
 
@@ -1027,7 +1070,7 @@ Two common analogies show why stating limits matters.
 - **More than one, if needed.** Two analogies with different breaking points can cover each other's gaps.
 
 :::key Say where it breaks
-Use a simple formula: "This comparison works for ___. It stops working when ___." It takes ten seconds and prevents the analogy from turning into a misconception.
+Use a simple formula: "This works for ___; it stops working when ___." It takes ten seconds and prevents the analogy from turning into a misconception.
 :::
 
 ## Common mistakes
@@ -1088,8 +1131,8 @@ Developers use analogies constantly in code review and onboarding ("a queue is l
 - Source is familiar: the analyst reads textbooks and reference manuals.
 - Mappings: book index ↔ database index; looking up a word ↔ searching on a column; page numbers ↔ locations of rows; reading the whole book ↔ a full table scan.
 - Correct prediction: searching on an indexed column is faster than scanning every row.
-- Breaks: (1) a book's index is written once, but a database index must be updated on every insert and update, which slows writes; (2) adding an index to every column is not free, because each one uses storage.
-- Limit statement: "The book index explains why lookups get faster. It stops working when you think about cost, because every change to the data also has to change the index."`,
+- Breaks: (1) a book's index is written once, but a database index must be kept up to date as the indexed data changes, which slows writes, so indexing every column is a bad idea; (2) a book's index helps with any word it lists, but when a search matches most of the rows, a database may ignore its index and read the whole table, because that is quicker.
+- Limit statement: "This works for seeing why lookups get faster; it stops working when you think about cost, because changes to the indexed data also have to change the index."`,
           },
           check: [
             {
@@ -1097,16 +1140,16 @@ Developers use analogies constantly in code review and onboarding ("a queue is l
               scenario: "In an online cohort, you explain that RAM is like your desk and long-term storage is like a filing cabinet: you take papers out of the cabinet to work on them at the desk. A learner asks: \"So when I close a program, does my work go back into the filing cabinet?\"",
               prompt: "What is the best reply?",
               options: [
-                "\"Let's set the analogy aside now and look at how memory pages and the file system cache really work.\"",
+                "\"Let's set the analogy aside now and look at how memory pages and the file system cache really work underneath.\"",
                 "\"Yes, roughly: when a program closes, its papers come off the desk and go back into the cabinet.\"",
-                "\"That's where the comparison breaks. Nothing goes back by itself: unsaved work in RAM is lost.\"",
+                "\"That's where it breaks: closing a program files nothing. Work that neither you nor the program saved is lost.\"",
                 "\"Don't take the analogy too literally; it's only there to give you the general idea.\"",
               ],
               answer: 2,
               feedback: [
                 "This answers a beginner's question with far more detail than they can use. The learner probably leaves without the one point that matters: unsaved work is lost.",
                 "This confirms a misconception with real consequences: the learner may expect unsaved work to survive and lose it.",
-                "This names the breaking point clearly and replaces the wrong inference with the correct one. The learner is likely to remember to save, and they learn that analogies have limits worth checking.",
+                "This names the breaking point clearly and replaces the wrong inference with the correct one. It also allows for programs that save automatically. The learner is likely to check that their work is saved, and they learn that analogies have limits worth checking.",
                 "This warns about the analogy without saying where it fails. The learner still does not know whether their inference is right.",
               ],
               explain: "When a learner reasons from an analogy past its limit, name the breaking point and give the correct idea directly.",
@@ -1143,11 +1186,13 @@ Developers use analogies constantly in code review and onboarding ("a queue is l
           objectives: [
             "Describe the concrete, bridging and abstract stages of concreteness fading",
             "Plan a concrete-to-abstract sequence that links each stage to the one before",
-            "Explain why starting abstract, or staying concrete too long, both limit transfer",
+            "Explain how starting abstract, or staying concrete too long, can limit transfer, and where the evidence is mixed",
           ],
-          body: `Concrete representations, such as physical objects, real situations and familiar stories, make an idea easy to grasp. Abstract representations, such as symbols, formulas and general rules, make it usable in new situations. Each has a weakness when used alone. Learners who only meet the concrete version stay tied to it. Learners who only meet the abstract version can push symbols around without knowing what they mean.
+          body: `Concrete representations, such as physical objects, real situations and familiar stories, make an idea easy to grasp. Abstract representations, such as symbols, formulas and general rules, make it usable in new situations. Each has a weakness when used alone. Learners who only meet the concrete version may stay tied to it. Learners who only meet the abstract version can push symbols around without knowing what they mean.
 
 Researchers in mathematics and science education describe an approach called **concreteness fading**: start concrete, move through a simplified intermediate representation, and arrive at the abstract form, explicitly linking each stage to the one before.
+
+The evidence is mixed. Fyfe and colleagues (2014) reviewed the research and recommend this order. Kokkonen and Schalk (2021) describe studies in which learners who started with abstract symbols or diagrams transferred the idea as well or better, and they question how widely the sequence applies. Treat it as a useful default to test with your learners, not a law.
 
 ## Three stages
 
@@ -1173,12 +1218,12 @@ Marta teaches a "money skills" course at an adult education centre. Her learners
 
 ## Why fade at all?
 
-- **Starting abstract** gives learners a procedure with no meaning. They can plug in numbers but cannot tell whether an answer is sensible.
-- **Staying concrete** feels successful because learners can do the paper-money version, but they cannot apply it to a mortgage, a loan or a pension statement.
+- **Starting abstract** can leave learners with a procedure they cannot make sense of. They can plug in numbers but may not be able to tell whether an answer is sensible.
+- **Staying concrete** feels successful because learners can do the paper-money version, but they may not be able to apply it to a mortgage, a loan or a pension statement.
 
 ## Multiple representations are for everyone
 
-Using objects, diagrams and symbols helps all learners, because each representation shows something the others hide and linking them builds understanding. It is not a way of catering to "visual" or "kinaesthetic" learners. Matching teaching to supposed learning styles, as in VARK-style questionnaires, is a popular idea that research has not supported. The course [Supporting Struggling Learners](#/course/supporting-struggling-learners) looks at this myth in more detail.
+Using objects, diagrams and symbols helps all learners, because each representation shows something the others hide and linking them builds understanding. It is not a way of catering to "visual" or "kinaesthetic" learners. Matching teaching to supposed learning styles, as in VARK-style questionnaires, is a popular idea without good support. Pashler and colleagues (2008) found no adequate evidence for it. A 2024 meta-analysis by Clinton-Lisell and Litzinger did find a small average benefit, but only about a quarter of the results showed the pattern the theory needs, and the authors judged that too little to justify adopting it widely. The course [Supporting Struggling Learners](#/course/supporting-struggling-learners) looks at this idea in more detail.
 
 ## Common mistakes
 
@@ -1189,6 +1234,18 @@ Using objects, diagrams and symbols helps all learners, because each representat
 ## Where this applies
 
 The same sequence works for fractions (strips, then a number line, then symbols), for git (paper copies, then a drawn history, then the tool's graph view) and for HTTP (a letter with an address, then a diagram, then a real request). Ask yourself what the concrete version is, what the simplified picture is, and how you will make the link explicit at each step.`,
+          resources: [
+            {
+              title: "One Instructional Sequence Fits all? (Kokkonen and Schalk, 2021)",
+              url: "https://doi.org/10.1007/s10648-020-09581-7",
+              note: "Questions how widely concreteness fading applies, and describes the studies that disagree",
+            },
+            {
+              title: "Is it really a neuromyth? A meta-analysis of the learning styles matching hypothesis (Clinton-Lisell and Litzinger, 2024)",
+              url: "https://doi.org/10.3389/fpsyg.2024.1428732",
+              note: "Finds a small average benefit but advises against adopting learning-styles matching widely",
+            },
+          ],
           keyTerms: [
             {
               term: "Concreteness fading",
@@ -1230,7 +1287,7 @@ The same sequence works for fractions (strips, then a number line, then symbols)
               answer: 0,
               feedback: [
                 "This adds the missing bridge. The number line keeps the structure of the thermometer without the context, and writing the sum directly under the jump links the symbols to something learners already understand. Most will soon be able to read 3 − 5 as a movement on the line.",
-                "A bare rule gives learners a procedure without meaning, so it is likely to be misapplied, for example to 5 − 3.",
+                "A bare rule can leave learners with a procedure they cannot make sense of, so it is easily misapplied, for example to 5 − 3.",
                 "This builds on a link that has not been made yet. Confusion is likely to grow.",
                 "Learners are already fluent with the thermometer. More of the same keeps them concrete, and returning to the symbols later still leaves nothing that connects the context to them.",
               ],
@@ -1241,25 +1298,25 @@ The same sequence works for fractions (strips, then a number line, then symbols)
               prompt: "A colleague says: \"I'll use the physical blocks only for the kinaesthetic learners and give the visual learners diagrams.\" What is the best response?",
               options: [
                 "Good idea, as long as you also prepare a spoken version for the auditory learners",
-                "Learning-styles matching isn't supported; use blocks, diagrams and symbols with everyone, and link them",
+                "Learning-styles matching isn't well supported; use blocks, diagrams and symbols with everyone, linked",
                 "Use the blocks with everyone, but mainly because it saves you preparing two separate activities",
                 "Skip the blocks altogether, and have adults work with symbols from the start",
               ],
               answer: 1,
               feedback: [
-                "This extends the myth rather than correcting it.",
-                "Correct. Multiple linked representations help all learners understand the concept. Sorting people by supposed styles is a widespread myth.",
+                "This extends learning-styles matching to one more group instead of questioning it.",
+                "Correct. Linked representations can help every learner see the concept from more than one side. The evidence for sorting people by supposed styles is too weak to act on.",
                 "The conclusion is right but the reason is wrong. Everyone benefits from linked representations because of how understanding is built, not to save preparation time.",
-                "Adults also benefit from concrete starting points for unfamiliar ideas. Starting abstract tends to produce procedures without meaning.",
+                "Adults can also benefit from concrete starting points for unfamiliar ideas. Symbols alone can leave them with procedures they cannot make sense of.",
               ],
-              explain: "Learning-styles matching is a misconception. Concrete, bridging and abstract forms help everyone when you link them explicitly.",
+              explain: "Learning-styles matching is popular but not well supported. Concrete, bridging and abstract forms can help everyone when you link them explicitly.",
             },
           ],
           takeaways: [
             "Concrete representations give meaning; abstract ones make an idea transferable. You need both.",
             "Concreteness fading moves from concrete to bridging to abstract, linking each stage explicitly.",
-            "Starting abstract gives procedures without meaning; staying concrete limits transfer.",
-            "Multiple representations help everyone; matching teaching to \"learning styles\" is a myth.",
+            "Starting abstract can leave learners with procedures they cannot make sense of; staying concrete can limit transfer. Studies disagree about the best order, so test it with your learners.",
+            "Multiple representations help everyone; matching teaching to \"learning styles\" is not well supported.",
           ],
         },
       ],
@@ -1268,22 +1325,22 @@ The same sequence works for fractions (strips, then a number line, then symbols)
         questions: [
           {
             type: "scenario",
-            scenario: "A junior developer explains a database index to a new teammate: \"It's like the index at the back of a book. Instead of reading every page, you look up the word and jump straight to the right page.\" The teammate replies: \"Great, so we should add an index to every column.\"",
+            scenario: "A trainer explains a synced team folder to new volunteers: \"It's like a photocopier that hands everyone a copy of each file.\" A volunteer replies: \"Great, so I can delete my copies to free up space, and everyone else keeps theirs.\" In this tool, deleting a file from the folder deletes it for everyone.",
             prompt: "What is the best response?",
             options: [
-              "Say that it depends on the situation, and will make sense with more database experience",
-              "Set the analogy aside and explain how B-tree data structures work, to show what an index really is",
-              "Agree: more indexes mean faster lookups",
-              "Say this is where the book comparison breaks: each index must be updated when data changes, and uses storage",
+              "Say that it depends on the situation, and will make sense after more experience with the tool",
+              "Set the analogy aside and explain how sync software compares file versions, to show what happens",
+              "Agree, since everyone has a separate copy, and suggest clearing out the oldest files first",
+              "Say this is where the photocopier breaks: the copies stay linked, so deleting one deletes them all",
             ],
             answer: 3,
             feedback: [
-              "This is vague and puts the gap down to inexperience. The teammate still holds the wrong inference.",
-              "This swaps a helpful analogy for far more detail than the teammate needs to answer their question. They may lose the main point about trade-offs.",
-              "This confirms a misconception that could slow down the application's writes and waste storage. The teammate leaves with a rule that sounds sensible but causes real problems.",
-              "This names the breaking point and gives the correct idea. A book's index is written once, but a database index has a cost on every change. The teammate keeps the useful part of the analogy (faster lookups) and gains the trade-off it hides (slower writes, more storage), so they are likely to add indexes thoughtfully.",
+              "This is vague and puts the gap down to inexperience. The volunteer still holds the wrong inference.",
+              "This swaps a helpful analogy for far more detail than the volunteer needs. They may miss the one point that matters: deleting affects everyone.",
+              "This confirms a misconception with real consequences. The volunteer leaves with advice that sounds sensible but would delete files the team still needs.",
+              "This names the breaking point and gives the correct idea. Photocopies are independent once they are made, but synced copies follow each other. The volunteer keeps the useful part of the analogy (everyone has the file) and learns the part it hides, so they are likely to ask before deleting.",
             ],
-            explain: "The teammate reasoned from the analogy past its limit. Naming the breaking point keeps the useful part of the analogy and corrects the inference.",
+            explain: "The volunteer reasoned from the analogy past its limit. Naming the breaking point keeps the useful part of the analogy and corrects the inference.",
           },
           {
             type: "scenario",
@@ -1300,7 +1357,7 @@ The same sequence works for fractions (strips, then a number line, then symbols)
               "Slower delivery and careful tracing do not change what the examples have in common. Learners will still associate recursion with maths.",
               "More mathematical examples strengthen the false pattern.",
               "A memorised definition rarely transfers on its own. Learners would still not recognise a folder tree as a recursive problem.",
-              "This tackles the cause. Both original examples were mathematical, so learners took \"maths\" to be part of the concept. Varied examples show that recursion is about a problem containing smaller versions of itself, and the near miss (a function that calls a different function, placed next to a recursive one) isolates the essential feature: a function calling itself.",
+              "This tackles the cause. Both original examples were mathematical, so learners took \"maths\" to be part of the concept. Varied examples show that recursion is about a problem containing smaller versions of itself, and the near miss (a function that calls a different one, which never calls it back, placed next to a recursive one) isolates the essential feature: a function calling itself.",
             ],
             explain: "When all examples share an incidental feature, learners treat it as part of the concept. Varying the incidental features and adding a near miss fixes that.",
           },
@@ -1312,14 +1369,14 @@ The same sequence works for fractions (strips, then a number line, then symbols)
               "Show the tiles as a grid and link rows × columns to length × width, so that counting turns into multiplying",
               "Give pupils more tiles and larger rectangles to cover, to build their speed with a method they trust",
               "Write \"area = length × width\" on the board and set twenty practice questions to build fluency",
-              "Tell pupils that big rooms are too hard for now and move on",
+              "Have pupils draw the room to scale on squared paper, one square per square metre, and count the squares",
             ],
             answer: 0,
             feedback: [
               "This adds a bridge. The grid keeps the structure of the tiles while showing one row and the number of rows, which links counting to multiplication. Pupils can then try it on the room and see why 23 × 14 gives the same answer as counting 322 squares.",
               "This keeps pupils at the concrete stage. They may get faster at counting, but they still will not connect counting to the formula.",
               "Pupils may learn to apply the formula, but without the bridge many will not know why it works or when an answer is unreasonable.",
-              "This avoids the problem and leaves pupils with a method that does not scale.",
+              "Squared paper is a step towards a bridge, but pupils would still be counting 322 squares one by one. Nothing here links the rows and columns to multiplying.",
             ],
             explain: "Pupils mastered the concrete method but had no route to the abstract one. A bridging representation, explicitly linked to both, supports transfer.",
           },
@@ -1343,14 +1400,14 @@ The same sequence works for fractions (strips, then a number line, then symbols)
           },
           {
             type: "order",
-            prompt: "Put these parts of Marta's compound interest lesson in the order that follows concreteness fading.",
+            prompt: "A coding-club helper is teaching coordinates to children who have never met them. Put these activities in the order that follows concreteness fading.",
             items: [
-              "Learners add paper money to a pile as each year's interest is paid",
-              "The class fills in a table of starting balance, interest and end balance for each year",
-              "Marta writes A = P × (1 + r)ⁿ and links each symbol to the table",
-              "Learners use the formula to predict the balance after ten years",
+              "Children walk to places on a grid of squares taped to the floor",
+              "Children mark the places they walked to as dots on a small drawing of the floor grid",
+              "The helper writes a number pair such as (3, 2) beside each dot and says what each number means",
+              "Children use number pairs alone to predict where a sprite will appear on a screen",
             ],
-            explain: "The paper money is concrete, the table is the bridge, the formula is abstract, and the ten-year prediction tests transfer.",
+            explain: "Walking on the floor grid is concrete, the drawing of the same grid is the bridge, the number pairs are abstract, and predicting where the sprite will appear tests transfer.",
           },
           {
             type: "fill",
@@ -1413,12 +1470,29 @@ That last move reflects the **expertise reversal effect**: support that helps no
 
 - **Showing steps without reasons.** Learners then copy the surface procedure and cannot adapt it when the problem changes shape.
 - **Following a worked example with a different kind of problem.** The first practice problem should closely match the example, so that learners can map one onto the other.
-- **Letting learners watch passively.** Ask them to explain a step to a partner or predict the next one. Active study of an example beats passive reading.
-- **Misconception: "learners only really learn what they discover for themselves."** Struggle can be valuable once learners know enough to make progress. For complete novices, unguided search mostly fills working memory and leaves little for learning. Showing first and then fading support is not spoon-feeding; it is a faster route to independence.
+- **Letting learners watch passively.** Asking them to explain or predict a step can help, and it shows you what they understood. Keep these prompts short, because the evidence is mixed: Bisra and colleagues (2018) found that prompts to self-explain helped across many kinds of study, but Barbieri and colleagues (2023) found that adding them to worked examples in mathematics may not.
+- **Misconception: "learners only really learn what they discover for themselves."** It depends on what follows the struggle. When novices are left to search with no teaching afterwards, the search tends to fill working memory and leave little for learning. When a problem-solving attempt is followed by teaching, the picture changes: Sinha and Kapur (2021) reviewed 53 studies and found that this order beat teaching first on average, though not for children aged about 7 to 11. For a multi-step procedure that is new to learners, showing first and then fading support is a reliable default, not spoon-feeding, but it is not the only good order.
 
 ## Where this applies
 
 Worked examples are not only for maths. An onboarding runbook can include one fully annotated example incident. An open-source project can link to a model pull request with comments explaining each part. A writing tutor can show a paragraph being revised step by step. Wherever newcomers face multi-step problems, show one solved with reasons before asking them to solve one alone.`,
+          resources: [
+            {
+              title: "When Problem Solving Followed by Instruction Works (Sinha and Kapur, 2021)",
+              url: "https://doi.org/10.3102/00346543211019105",
+              note: "Meta-analysis of trying a problem before being taught, including when teaching first did better",
+            },
+            {
+              title: "Inducing Self-Explanation: a Meta-Analysis (Bisra and colleagues, 2018)",
+              url: "https://doi.org/10.1007/s10648-018-9434-x",
+              note: "Evidence that prompts to self-explain can help",
+            },
+            {
+              title: "The Expertise Reversal Effect (Kalyuga and colleagues, 2003)",
+              url: "https://doi.org/10.1207/S15326985EP3801_4",
+              note: "Why guidance that helps novices can hinder experienced learners",
+            },
+          ],
           keyTerms: [
             {
               term: "Worked example",
@@ -1464,7 +1538,7 @@ Worked examples are not only for maths. An onboarding runbook can include one fu
                 category: "Go straight to practice problems",
               },
             ],
-            explain: "Novices facing a new kind of problem benefit most from a worked example, because it removes unproductive searching. Learners who already know the procedure gain little from it and may be slowed down (the expertise reversal effect), so practice with feedback serves them better. Note that the pupil is a novice for this new step, even though they know a related one.",
+            explain: "Novices facing a new multi-step procedure usually do well with a worked example first, because it cuts down unproductive searching. Learners who already know the procedure gain little from it and may be slowed down (the expertise reversal effect), so practice with feedback serves them better. Note that the pupil is a novice for this new step, even though they know a related one.",
           },
           check: [
             {
@@ -1484,7 +1558,7 @@ Worked examples are not only for maths. An onboarding runbook can include one fu
                 "A worked example shows the novices a method to follow (run it, read the error, find the line, test a fix), with reasons, so the second bug becomes a chance to use that method rather than to guess. They are likely to find the next bug and to know how they found it.",
                 "Learners see the answer to this one bug but not the process for finding bugs, so they will be stuck again next time.",
               ],
-              explain: "Unguided problem solving overloads novices. A worked example with reasons, followed by a matched problem, builds a method they can reuse.",
+              explain: "Problem solving with no guidance often overloads novices. A worked example with reasons, followed by a matched problem, builds a method they can reuse.",
             },
             {
               type: "single",
@@ -1497,7 +1571,7 @@ Worked examples are not only for maths. An onboarding runbook can include one fu
               ],
               answer: 2,
               feedback: [
-                "Matching format to supposed learning styles is a myth, and it does not explain why redundant guidance causes errors.",
+                "Matching format to supposed learning styles is not well supported, and it does not explain why redundant guidance causes errors.",
                 "There is no fixed attention-span explanation for this. The problem is redundant guidance, not the analyst's attention.",
                 "Correct. Guidance that helps novices can interfere for learners who already know much of the material.",
                 "The material is not too hard; the support is more than the analyst needs.",
@@ -1519,7 +1593,7 @@ Worked examples are not only for maths. An onboarding runbook can include one fu
             },
           ],
           takeaways: [
-            "Novices learn more from studying worked examples than from unguided problem solving, which fills working memory with search.",
+            "Novices often learn more from studying worked examples than from problem solving with no teaching, which can fill working memory with search.",
             "A good worked example shows each step, the reason for it, and a check, followed by a closely matched problem.",
             "Support that helps novices can hinder experienced learners, so check what learners can already do.",
           ],
@@ -1540,24 +1614,29 @@ The main tool is the **completion problem**: a partly worked example in which th
 
 Chen tutors a first-year module called "Computing for non-specialists". His students come from history, business and languages. Today's procedure is converting a whole number to binary: divide by 2 repeatedly, write down each remainder, then read the remainders from the bottom up.
 
-He prepares four problems, each with less support.
+He prepares five problems. Each hands over one more part of the procedure: reading the answer, then knowing when to stop, then carrying on the divisions, then starting from nothing.
 
 | Problem | Division steps | Reading the answer | What the student does |
 |---|---|---|---|
 | 13 | Shown in full: 13 ÷ 2 = 6 r 1; 6 ÷ 2 = 3 r 0; 3 ÷ 2 = 1 r 1; 1 ÷ 2 = 0 r 1 | Shown: read upwards to get 1101, then check: 8 + 4 + 1 = 13 | Explains each step to a partner |
-| 22 | Shown in full | Left blank | Reads the remainders and writes the answer |
-| 37 | First two steps shown (37 ÷ 2 = 18 r 1; 18 ÷ 2 = 9 r 0) | Left blank | Finishes the divisions and reads the answer |
-| 45 | Nothing shown | Left blank | Solves the whole problem |
+| 22 | Shown in full | Left blank | Reads the remainders, writes the answer and checks it |
+| 25 | All but the last shown (25 ÷ 2 = 12 r 1; 12 ÷ 2 = 6 r 0; 6 ÷ 2 = 3 r 0; 3 ÷ 2 = 1 r 1) | Left blank | Does the last division, sees that 0 means stop, then reads and checks |
+| 37 | First two steps shown (37 ÷ 2 = 18 r 1; 18 ÷ 2 = 9 r 0) | Left blank | Carries on the divisions to 0, then reads and checks |
+| 44 | Nothing shown | Left blank | Solves and checks the whole problem |
+
+Dividing by 2 again and again is one skill, so Chen counts the repeated divisions as one part. The check belongs to every problem, so he does not count it as a part.
+
+He also gives the reason for reading upwards: the first remainder says whether the number is odd or even, so it is the ones digit and goes on the right.
 
 **What happens.** On problem 22, about a third of the group writes 01101. They have read the remainders from the top down. Because only one step was left to them, Chen knows exactly which step went wrong. He points back to the arrow in the first example and asks them to check their answer the same way: 01101 is 8 + 4 + 1 = 13, not 22. One student laughs: "That's the first example again." Everyone corrects it to 10110.
 
-**Pacing.** Most students now complete 37 correctly (100101), so Chen moves on to 45 (101101). If many had failed on 37, he would have added another completion problem at the same level before removing more support.
+**Pacing.** Most students now complete 25 (11001) and 37 (100101) correctly, so Chen moves on to 44 (101100). If many had failed on 37, he would have added another completion problem at the same level before removing more support.
 
 ## Designing completion problems
 
 - **Leave out the step you most want learners to practise**, or the step they will have to do on their own soonest.
 - **Keep everything else correct and visible**, so that the completed steps act as a model.
-- **Remove one piece of support at a time**, so that an error points to a specific step.
+- **Hand over one more part at a time**, so that an error points to a specific step.
 - **Build in a self-check**, such as converting back, so that learners can catch their own mistakes.
 
 ## When to fade
@@ -1600,12 +1679,13 @@ Fading works far beyond arithmetic. A team can onboard new engineers with a firs
             prompt: "An open-source project wants new contributors to write clear bug reports. Put these practice tasks in order, from the most support to the least.",
             items: [
               "Study a complete bug report in which each section is annotated with why it matters",
-              "Complete a report that already has its title, environment, steps and expected result; write the actual result",
-              "Complete a report that has only its title and environment; write the steps, expected result and actual result",
-              "Write a report using a template that contains only the section headings",
+              "Complete a report that already has its title, steps and expected result; write the actual result",
+              "Complete a report that already has its title and steps; write the expected and actual results",
+              "Complete a report that has only its title; write the steps, expected result and actual result",
+              "Write a whole report, title included, in a template that contains only the section headings",
               "Write a report for a real bug on a blank page",
             ],
-            explain: "The sequence starts with a full worked example, then hands over more of the parts each time, starting from the end (backward fading), then removes the content but keeps the structure, and finally removes the structure too. Each step asks the learner to do a little more.",
+            explain: "The sequence starts with a full worked example, then hands over one more section each time, starting from the end (backward fading), until only the headings are left. The last task removes the headings too, so the learner supplies the structure as well.",
           },
           check: [
             {
@@ -1649,7 +1729,7 @@ Fading works far beyond arithmetic. A team can onboard new engineers with a firs
           takeaways: [
             "Fading bridges the gap between studying a worked example and solving problems independently.",
             "Completion problems leave specific steps for the learner, which shows you exactly where understanding breaks down.",
-            "Remove one piece of support at a time, and fade on evidence rather than on the clock.",
+            "Hand over one more part of the procedure at a time, and fade on evidence rather than on the clock.",
           ],
         },
         {
@@ -1709,6 +1789,13 @@ This is the same principle as fading in the previous lesson, applied to reasonin
 ## Where this applies
 
 A senior developer pairing with a junior, a tutor working through an essay plan, a trainer walking through a difficult customer email: each can think aloud. Before your next demonstration, write down three decisions you will make and say each one out loud, with its reason, when you make it.`,
+          resources: [
+            {
+              title: "Cognitive Apprenticeship: Making Thinking Visible (Collins, Brown and Holum, 1991)",
+              url: "https://www.aft.org/ae/winter1991/collins_brown_holum",
+              note: "The article behind modelling, coaching and fading for thinking skills",
+            },
+          ],
           keyTerms: [
             {
               term: "Thinking aloud",
@@ -1851,14 +1938,14 @@ A senior developer pairing with a junior, a tutor working through an essay plan,
             prompt: "What should she do differently in the next session?",
             options: [
               "Reassure the contributor that triage gets easier with practice, and describe her own struggles",
-              "Rehearse even more for a smoother demonstration",
+              "Choose a simpler bug she can explain slowly, so that every step is easy for newcomers to follow",
               "Work on an unfamiliar issue, voicing her doubts and dead ends, and hand the next decision over",
               "Skip the demonstration and give contributors a written triage checklist",
             ],
             answer: 2,
             feedback: [
               "Reassurance and stories of early struggles are kind, but they do not show the contributor how to start, which is what they said they lacked.",
-              "A smoother performance hides even more of the real process and widens the gap the contributor described.",
+              "An easier bug would still look effortless. Contributors would not see what she does when she is unsure, which is the part they are missing.",
               "Showing real uncertainty and recovery makes expert reasoning visible and realistic. Handing over a decision starts the \"we do\" stage, and contributors are more likely to try triage themselves.",
               "A checklist helps with routine steps but not with the judgement calls that make triage hard.",
             ],
@@ -1866,14 +1953,14 @@ A senior developer pairing with a junior, a tutor working through an essay plan,
           },
           {
             type: "order",
-            prompt: "Put Chen's faded sequence for converting numbers to binary in order, from most support to least.",
+            prompt: "A trainer is fading the procedure for working out a sale price. Put these problems in order, from most support to least.",
             items: [
-              "13: all divisions and the final reading shown, with a check",
-              "22: all divisions shown; the learner reads off the answer",
-              "37: the first two divisions shown; the learner finishes and reads off the answer",
-              "45: nothing shown; the learner solves the whole problem",
+              "A 40-pound coat: the discount, the new price and the check are all shown, with reasons",
+              "A 60-pound bag: the discount and the new price are shown; the learner does the check",
+              "An 80-pound pair of boots: the discount is shown; the learner finds the new price and checks it",
+              "A 90-pound watch: only the price and the percentage off are given; the learner does the rest",
             ],
-            explain: "Each problem hands one more part of the procedure to the learner, ending with an independent problem. That is backward fading.",
+            explain: "Each problem hands one more part of the procedure to the learner, starting from the end and finishing with an independent problem. That is backward fading.",
           },
           {
             type: "multi",
@@ -2039,10 +2126,10 @@ After explaining your deployment process to a new hire, ask them to talk you thr
               type: "single",
               prompt: "Which of these is an apply prompt?",
               options: [
-                "\"Does recursion make sense now, or shall I go through it again?\"",
+                "\"Does recursion make sense now, or shall I go through the whole example again?\"",
                 "\"Which term did we use today for a function that calls itself?\"",
-                "\"Can you repeat the definition of recursion I gave earlier?\"",
-                "\"Is a function that calls another function recursive? Why?\"",
+                "\"Can you repeat the definition of recursion that I gave you at the start of today?\"",
+                "\"This function calls a different one, which never calls it back. Is it recursive? Why?\"",
               ],
               answer: 3,
               feedback: [
@@ -2105,7 +2192,9 @@ Her explain-back prompt was a prediction: "If I write a = 5, then b = a, what is
 4. **Re-check** with a fresh case.
 5. **Revise your explanation** so that the next group does not form the same idea.
 
-Telling learners the right answer is usually not enough on its own. A misconception makes sense to the learner, so they may accept your correction, nod, and go on reasoning with the old model. Seeing the old model fail on a case, and the new one succeed, is what shifts it.
+Stating the right answer is often not enough on its own. A misconception makes sense to the learner, so they may accept your correction, nod, and go on reasoning with the old model. Seeing the old model fail on a case, and the new one succeed, often helps to shift it.
+
+When you cannot run a test, name the wrong idea, say that it is wrong and explain why. A meta-analysis of texts written this way (Schroeder and Kucera, 2022) found that they helped more than the other materials they were compared with.
 
 ## Writing a revision note
 
@@ -2123,6 +2212,13 @@ Telling learners the right answer is usually not enough on its own. A misconcept
 ## Where this applies
 
 A team that onboards new engineers with "a branch is a copy of the project" may find that new hires avoid branching because they think it is expensive. The repair is the same: surface the idea, create a branch and show that no files are copied, offer the label model, check again, and then update the onboarding guide.`,
+          resources: [
+            {
+              title: "Refutation Text Facilitates Learning: a Meta-Analysis (Schroeder and Kucera, 2022)",
+              url: "https://doi.org/10.1007/s10648-021-09656-z",
+              note: "Evidence for naming a wrong idea and explaining why it is wrong",
+            },
+          ],
           keyTerms: [
             {
               term: "Misconception",
@@ -2146,7 +2242,7 @@ A team that onboards new engineers with "a branch is a copy of the project" may 
             title: "Diagnose and repair from evidence",
             prompt: `Use evidence from an explanation you have given recently, or use this case.
 
-> A trainer explained photosynthesis to adult learners on a horticulture course: "Plants make their own food using sunlight. They take in water through their roots and nutrients from the soil." Asked "Where does most of the mass of a fully grown tree come from?", the learners answered:
+> A trainer explained photosynthesis to adult learners on a horticulture course: "Plants make their own food using sunlight. They take in water through their roots and nutrients from the soil." Asked "Where does most of the dry mass of a fully grown tree (what is left once all the water is removed) come from?", the learners answered:
 >
 > - **Learner 1:** "From the soil. That's why trees need good soil."
 > - **Learner 2:** "Mostly from the soil, plus the water."
@@ -2175,10 +2271,10 @@ A team that onboards new engineers with "a branch is a copy of the project" may 
 
 **Sample answer outline (the photosynthesis case)**
 
-- Learners 1 and 2: misconception. Two people share it, give reasons ("that's why trees need good soil"), and it is a coherent everyday model. Learner 3: gap; they know they do not know. Learner 4: nearly secure, but unsure and needs confirmation.
+- Learners 1 and 2: misconception. Both say the mass comes from the soil, Learner 1 gives a reason ("that's why trees need good soil"), and it is a coherent everyday model. Learner 2 is right that water matters: a living tree holds a great deal of it, and water supplies the hydrogen in the wood. The soil part is the misconception. Learner 3: gap; they know they do not know. Learner 4: secure, with the right source and the right reason, though they need to hear that they are right.
 - Source: "nutrients from the soil" sits next to "make their own food", so learners reasonably infer that the food, and so the mass, comes from the soil. Carbon dioxide was never mentioned.
-- Repair: elicit ("Where do you think the wood comes from?"); test (a large tree grows from a seed, yet the soil around it does not disappear in proportion; ask what else the tree takes in); replace (most of the mass is carbon taken from carbon dioxide in the air and built into sugars, then into wood; soil supplies water and small amounts of minerals); re-check ("A bean plant grows in a pot of water with added minerals and no soil. Where does its mass come from?").
-- Revision note: (1) name carbon dioxide as an input in the first sentence; (2) call soil minerals "nutrients the plant needs in small amounts", not food; (3) ask the tree-mass question early, as a probe.`,
+- Repair: elicit ("Where do you think the wood comes from?"); test (a large tree grows from a seed, yet the soil around it does not disappear in proportion; ask what else the tree takes in); replace (most of the dry mass comes from carbon dioxide in the air, whose carbon and oxygen are built into sugars and then into wood; hydrogen comes from water; soil supplies small amounts of minerals); re-check ("A bean plant grows in a pot of water with added minerals and no soil. Where does most of its dry mass come from?").
+- Revision note: (1) name carbon dioxide as an input in the first sentence, because Learners 1, 2 and 3 never mentioned it; (2) say that soil minerals are needed only in small amounts and are not food, because Learner 1 linked mass to good soil. Revised opening: "Plants use light to build their own food, sugar, from carbon dioxide in the air and water. The soil adds small amounts of minerals."`,
           },
           check: [
             {
@@ -2246,13 +2342,13 @@ Leo is a peer mentor on a coding bootcamp. Sofia, a learner, tells him that recu
 
 1. **Probe.** She can follow a factorial example but "can't see why it stops". The gap is the base case.
 2. **Core.** "A recursive function solves a problem by calling itself on a smaller version of the same problem, until it reaches a case small enough to answer directly: the base case."
-3. **Cases.** Adding up a list, listing every file in a folder and its subfolders, and counting replies in a nested comment thread: three examples that vary the domain. A near miss: a function that calls a *different* function.
-4. **Analogy, with its limit.** Nesting dolls: each doll holds a smaller one until the smallest, which holds nothing. "It stops working here: with dolls, you are done when you reach the smallest. With recursion, each call still has work to do on the way back."
+3. **Cases.** Adding up a list, listing every file in a folder and its subfolders, and counting replies in a nested comment thread: three examples that vary the domain. A near miss: a function that calls a *different* function, which never calls it back.
+4. **Analogy, with its limit.** Nesting dolls: each doll holds a smaller one until the smallest, which holds nothing. "This works for seeing why it ends; it stops working when you reach the smallest doll. With dolls you are done, but each call still has work to do on the way back."
 5. **Worked example, then fading.** He thinks aloud while tracing the sum of the list 3, 4, 5. It is 3 plus the sum of 4 and 5, which is 4 plus the sum of 5, which is 5 plus the sum of an empty list. That is the base case: 0. On the way back up: 5, then 9, then 12. Next, Sofia completes the "on the way back" steps for the list 2, 6. Then she traces the list 1, 1, 1 alone.
 6. **Explain-back.** "What would happen if there were no base case?" Sofia says, "It would keep calling itself forever. Well, until it crashed." Evidence.
-7. **Revision note.** "Start with the base case and the way back up; Sofia already had the calling-itself part."
+7. **Revision note.** "Sofia couldn't see why it stops, so next time (1) start with the base case and (2) trace the way back up before showing any code. Re-check: what does the function return for an empty list, and why?"
 
-Leo did not use every technique at full length; he chose what the evidence called for.
+Leo did not use every technique at full length; he chose what the evidence called for. Your capstone pack needs more than his notes: a full mapping table, two breaking points and at least three completion problems before the independent one.
 
 ## Common mistakes when you apply this course
 
@@ -2530,23 +2626,23 @@ Use the concept "absolute cell references in a spreadsheet". After your explanat
 **Question 2:** "Now you copy the same formula from C2 across to D2. What will D2 contain?"
 
 - **Learner A:** "\`=C2*$E$1\`. Moving one column right changes B to C, and E1 is still locked."
-- **Learner B:** "\`=B3*$E$1\`, because copying always moves you down a row."
+- **Learner B:** "\`=B3*$E$2\`, because copying always moves everything down a row."
 - **Learner C:** "\`=C2*E1\`. The money signs drop off again."
 
 If you use the provided case, build parts 1 to 4 for absolute references, analyse these six responses in part 5 instead of delivering live, and write part 6 from them.
 
 ### Consent and privacy
 
-You are collecting information about real people. Ask your learner's permission before you start, explain that you are practising your explaining (not testing them), and tell them how you will use their answers. Record responses in notes, without names or identifying details: "Learner A", not a name. Do not make audio or video recordings unless the learner agrees. If your learner is under 18, or is someone your organisation considers vulnerable, follow your organisation's policy and the law where you work, and do not record or collect their responses without the permission that policy requires. If in doubt, use the peer or provided-case route.
+You are collecting information about real people. Ask your learner's permission before you start, explain that you are practising your explaining (not testing them), and tell them how you will use their answers. Record responses in notes, without names or identifying details: "Learner A", not a name. Do not make audio or video recordings unless the learner agrees. If your learner is under 18, or is someone your organisation considers vulnerable, follow your organisation's policy and the law where you work, and do not record or collect their responses without the permission that policy requires. If you are not working through an organisation, do not choose a learner under 18 unless a parent or guardian has agreed and is nearby or on the call. If in doubt, use the peer or provided-case route.
 
 ### Time
 
-Plan for about **180 minutes** in total: concept analysis about 25 minutes; example set about 30 minutes; analogy and limits about 15 minutes; worked example and faded problems about 40 minutes; delivery and explain-back with your learner about 35 minutes, including setting up; analysing the evidence and writing the revision note about 25 minutes; and assembling the pack about 10 minutes.`,
+Plan for about **200 minutes** in total: concept analysis about 25 minutes; example set about 30 minutes; analogy and limits about 15 minutes; worked example and faded problems about 40 minutes; delivery and explain-back with your learner about 35 minutes, including setting up; analysing the evidence and writing the revision note about 25 minutes; running the tests about 20 minutes; and assembling the pack about 10 minutes.`,
     requirements: [
-      "The concept analysis names a specific learner and the prior knowledge the concept depends on, lists at least three essential and three incidental features, and gives a core statement in the learner's words",
+      "The concept analysis names a specific learner and the prior knowledge the concept depends on, lists every essential feature (often between one and four) and at least three incidental features, and gives a core statement in the learner's words",
       "The example set contains at least three examples that vary different incidental features, at least two near misses that each lack one named essential feature, and a stated order with a reason",
       "The analogy has a mapping table of at least four rows, at least two breaking points, and the exact sentence you will use to state its limits",
-      "The worked example shows every step with a reason and a check, and is followed by at least three completion problems that remove support one step at a time and end in an independent problem",
+      "The worked example shows every step with a reason and a check, and is followed by at least three completion problems, each handing over one more part of the procedure than the one before, and then an independent problem",
       "The delivery notes record at least two explain-back prompts, including at least one apply or predict prompt, and the learner's responses, anonymised and gathered with consent (on the provided-case route, analyse the two provided questions and their responses instead)",
       "Each recorded response is classified as secure, slip, gap or misconception, with a justification",
       "The revision note lists at least two specific changes, each linked to a recorded response, and includes the revised version of the changed parts",
@@ -2578,7 +2674,7 @@ Plan for about **180 minutes** in total: concept analysis about 25 minutes; exam
         description: "Write one fully worked example with reasons and a check, then a sequence of completion problems that fades to an independent problem.",
         checks: [
           "Every step in the worked example has a written reason",
-          "Each completion problem removes exactly one more piece of support than the one before",
+          "Each completion problem hands over one more part of the procedure than the one before (a repeated step counts as one part, and a check that belongs to every problem is not counted)",
           "The final problem is independent, and every problem includes a way for the learner to check their answer",
         ],
       },
@@ -2606,18 +2702,18 @@ Plan for about **180 minutes** in total: concept analysis about 25 minutes; exam
     testCases: [
       {
         name: "Near-miss test",
-        steps: "Cover the labels on your near misses. Ask a colleague who knows the subject to say which essential feature each near miss lacks.",
-        expected: "For every near miss, the colleague names the same single essential feature that your concept analysis lists.",
+        steps: "Cover the labels on your near misses. Ask a colleague who knows the subject to say which essential feature each near miss lacks. If you are working alone, set the labels aside for a day and name the features yourself.",
+        expected: "For every near miss, the answer is the same single essential feature that your concept analysis lists.",
       },
       {
         name: "Core statement decision test",
-        steps: "Write a borderline case that is not in your example set. Using only your core statement, decide whether it counts, and ask a second person to do the same.",
-        expected: "You both reach the same correct decision without needing information beyond the core statement.",
+        steps: "Write a borderline case that is not in your example set. Using only your core statement, decide whether it counts, and ask a second person to do the same. If you are working alone, check your decision against a reliable source on the subject.",
+        expected: "The core statement alone gives the correct decision, and the second person or the source agrees.",
       },
       {
         name: "Fading test",
         steps: "Lay the worked example and completion problems side by side and list what the learner must do in each one.",
-        expected: "Each problem asks the learner to do exactly one more step than the previous one, and the last is fully independent.",
+        expected: "Each problem hands over one more part of the procedure than the previous one, counting a repeated step as one part and leaving out a check that belongs to every problem. The last is fully independent.",
       },
       {
         name: "Evidence link test",
@@ -2626,8 +2722,13 @@ Plan for about **180 minutes** in total: concept analysis about 25 minutes; exam
       },
       {
         name: "Analogy limit test",
-        steps: "Show someone unfamiliar with the concept your analogy and its limit sentence, then ask them to name one thing the analogy would get wrong.",
-        expected: "They name a breaking point that matches one of yours, without further explanation from you.",
+        steps: "After sharing your analogy and its limit sentence, ask your learner or peer a question that falls past the limit. If you are working alone, write down the answer the analogy suggests and the true answer.",
+        expected: "The person says that the analogy does not apply here, for the reason in your limit sentence. Working alone, the two answers differ, and your limit sentence warns about that difference.",
+      },
+      {
+        name: "Classification test (provided case only)",
+        steps: "Once you have classified the six provided responses, compare your labels and reasons with the expected result.",
+        expected: "Learner A is secure: both answers separate relative from locked references. Learner B has a misconception: copying shifts every reference down a row, whatever the dollar signs or the direction. Learner C has a misconception: the dollar signs are a money format that disappears. B and C each use the same wrong rule twice, so neither is a slip.",
       },
     ],
     rubric: [
@@ -2650,8 +2751,8 @@ Plan for about **180 minutes** in total: concept analysis about 25 minutes; exam
       {
         criterion: "Worked example and fading",
         levels: {
-          excellent: "Every step has a reason and a check; completion problems remove one piece of support at a time and end in an independent problem; each problem has a self-check",
-          proficient: "Steps and most reasons are present; fading is present but removes more than one step at some point",
+          excellent: "Every step has a reason and a check; completion problems hand over one more part at a time and end in an independent problem; each problem has a self-check",
+          proficient: "Steps and most reasons are present; fading is present but hands over more than one new part at some point",
           developing: "Steps without reasons, or a single example followed directly by an independent problem",
         },
       },
@@ -2672,7 +2773,7 @@ Plan for about **180 minutes** in total: concept analysis about 25 minutes; exam
         },
       },
     ],
-    estimatedMinutes: 180,
+    estimatedMinutes: 200,
     stretch: [
       "Deliver the revised explanation to a second learner and compare their explain-back responses with the first learner's",
       "Turn your pack into a one-page guide or documentation page that a newcomer could use without you in the room",
@@ -2726,7 +2827,7 @@ Plan for about **180 minutes** in total: concept analysis about 25 minutes; exam
         options: [
           "Ask pupils to memorise the eight numbered stages before looking at the diagram",
           "Give pupils more time to flip between the two sides of the sheet",
-          "Print a short label beside each stage on the diagram itself, so that pupils never need to turn the sheet",
+          "Print a short label beside each stage on the diagram itself",
           "Add the missing stages to the diagram to complete the cycle",
         ],
         answer: 2,
@@ -2744,14 +2845,14 @@ Plan for about **180 minutes** in total: concept analysis about 25 minutes; exam
         options: [
           "That it must look random and be hard to type",
           "That it must contain symbols",
-          "That it must be reasonably long",
+          "That it must not be easy to work out from facts about you",
           "That it must be hard for someone else to guess",
         ],
         answers: [0, 1],
         feedback: [
           "Yes. All three looked random, so learners may not realise that a long passphrase of unrelated words can also be strong.",
           "Yes. Every example had symbols, so learners may think symbols are required, when length and unpredictability matter more. A long passphrase of several random words can be strong without symbols.",
-          "No. Length is part of what makes a password strong, so it is essential, not incidental. A long passphrase keeps this feature while dropping the incidental ones.",
+          "No. This is essential. A pet's name or a birthday is weak however it is written, because other people can find it out.",
           "No. This is essential: being hard to guess is what makes a password strong.",
         ],
         explain: "Features shared by every example get treated as essential. Varying them, for example with a long passphrase of ordinary words, shows that length and unpredictability matter, not random-looking characters or symbols.",
@@ -2764,7 +2865,7 @@ Plan for about **180 minutes** in total: concept analysis about 25 minutes; exam
           "\"Good spot: that's where it breaks. DNS answers are only kept for a set time, then looked up again.\"",
           "\"That's a bit too advanced for now; we'll cover how DNS handles changes properly later in the course.\"",
           "\"Don't take the analogy too literally; it's only meant to give you the general picture.\"",
-          "\"Yes, that's why websites rarely change servers.\"",
+          "\"Yes: after a move, people can't reach the site until each of them is told the new number.\"",
         ],
         answer: 0,
         feedback: [
@@ -2803,22 +2904,22 @@ Plan for about **180 minutes** in total: concept analysis about 25 minutes; exam
           "This applies the worked-example effect and fading. Students see the method and its reasons, practise part of it, then do it alone. Most are likely to reach the independent problem able to explain their method.",
           "Without a method, extra time mostly means more unproductive searching, and frustration is likely to grow.",
         ],
-        explain: "Novices learn more from worked examples followed by faded practice than from unguided problem solving, which overloads working memory.",
+        explain: "Novices often learn more from worked examples followed by faded practice than from problem solving with no teaching, which can overload working memory.",
       },
       {
         type: "single",
-        prompt: "In a faded sequence, many learners succeed on the fully worked example and the first completion problem, but fail on the second completion problem at the same newly removed step. What should you do?",
+        prompt: "A volunteer cook teaches bread-making with part-finished recipe cards. The second card leaves learners to decide when the dough has been kneaded enough. Most stop far too early, though everything else goes well. What should the cook do?",
         options: [
-          "Return to the very beginning and reteach the whole procedure until every step is secure",
-          "Remove all remaining support to make learners think harder",
-          "Move on to the independent problem, since learners have already completed most steps correctly",
-          "Revisit the reason for that step and give another completion problem with it left out",
+          "Go back to the first card and teach the whole recipe again, starting from weighing the flour",
+          "Hand out a blank card next, so that learners have to think harder about every stage",
+          "Move on to baking without any cards, since most of the recipe is already going well",
+          "Show again how to test the dough and why, then give another card with that decision left out",
         ],
         answer: 3,
         feedback: [
           "This wastes what learners have already mastered; the evidence points to one step only.",
-          "This increases load just when learners are struggling with a specific step.",
-          "Learners would carry the error into the independent problem, where it is harder to spot.",
+          "This removes all the support just when learners are struggling with one specific decision.",
+          "Learners would carry the error into a whole loaf, where it is harder to tell which step went wrong.",
           "Correct. The sequence has pinpointed one step. Slowing the fading at that step is the most efficient repair.",
         ],
         explain: "Fade on evidence: when learners fail at one newly removed step, revisit and practise that step before removing more support.",
@@ -2845,8 +2946,8 @@ Plan for about **180 minutes** in total: concept analysis about 25 minutes; exam
       {
         type: "fill",
         prompt: "A partly worked example in which the learner fills in the missing steps is called a ____ problem.",
-        accept: ["completion", "completion problem", "a completion"],
-        explain: "Completion problems sit between worked examples and independent problems, and they show exactly which step a learner finds hard.",
+        accept: ["completion", "completion problem", "a completion", "faded", "faded problem", "faded example"],
+        explain: "Completion problems, sometimes called faded examples, sit between worked examples and independent problems, and they show exactly which step a learner finds hard.",
       },
       {
         type: "scenario",
@@ -2869,22 +2970,22 @@ Plan for about **180 minutes** in total: concept analysis about 25 minutes; exam
       },
       {
         type: "scenario",
-        scenario: "A coding-club helper explained that \"a loop repeats code\". In explain-back, several children confidently say that a program with the same three blocks copied out five times \"is a loop because it repeats\".",
+        scenario: "A museum volunteer explained that \"an insect is a tiny animal with lots of legs\". In explain-back, several children confidently say that a spider \"is an insect because it's tiny and has lots of legs\".",
         prompt: "What is the best repair?",
         options: [
-          "Tell the children kindly that they are wrong, and give them the correct definition of a loop to write down",
-          "Accept the answer: both programs repeat",
-          "Move on to nested loops, where the difference between copying and looping will become clear",
-          "Put the copied blocks beside a repeat block, ask what differs, restate the core and check with a new case",
+          "Tell the children kindly that a spider is not an insect, and give them the definition to write down",
+          "Accept the answer for today, because the children reasoned well from the rule they were given",
+          "Move on to bees and butterflies, where the features that make something an insect are clearer",
+          "Put a beetle beside a spider, ask what differs, restate the core and check with a new animal",
         ],
         answer: 3,
         feedback: [
-          "The children may accept the correction without changing their model, because their idea follows sensibly from the helper's original wording.",
-          "This confirms a misconception that will cause trouble when programs need many repetitions.",
-          "Building on a misconception usually deepens confusion rather than revealing it.",
-          "This uses a near miss to test the children's idea and isolate the missing essential feature, revises the core statement that caused the confusion, and checks again. Most children are likely to adopt the better model.",
+          "The children may accept the correction without changing their model, because their idea follows sensibly from the volunteer's original wording.",
+          "Their reasoning is good, but the rule was wrong. Accepting the answer leaves them with a rule that also lets in spiders, mites and centipedes.",
+          "More insects that fit the faulty rule will not show the children that it is faulty. Nothing here makes them compare an insect with a spider.",
+          "This tests the children's idea on the case that breaks it. Counting legs shows six on the beetle and eight on the spider, so the volunteer can replace the rule with \"an adult insect has six legs and a body in three parts\", drop \"tiny\", and see whether the children can use the new rule on another animal.",
         ],
-        explain: "The children's idea follows from the helper's own core statement. Repair means testing it with a near miss, replacing the core statement and re-checking.",
+        explain: "The children's idea follows from the volunteer's own core statement. Repair means testing it against a case it gets wrong, replacing the core statement and re-checking.",
       },
       {
         type: "multi",

@@ -1,0 +1,205 @@
+{
+ "course": "design-an-evidence-informed-lesson",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 25,
+  "educationalClarity": 19,
+  "practicalExercises": 15,
+  "assessmentQuality": 15,
+  "curriculumStructure": 10,
+  "capstoneQuality": 10,
+  "accessibilityPresentation": 5
+ },
+ "total": 99,
+ "rationale": {
+  "technicalAccuracy": "Raised: the wording about Cal's loss is corrected and the new part marks agree with the answer table and totals.",
+  "educationalClarity": "Diagnostic scores and the rehearsal example are now consistent; the reflection lesson still states the results in a way that clashes with the item-level data.",
+  "practicalExercises": "Raised: the worked example the exercises build on is now traceable.",
+  "assessmentQuality": "Raised: final:8 and the evaluation multi-select now have plausible distractors, and their keys and feedback match.",
+  "curriculumStructure": "Raised: the repeated performance-versus-learning explanation was cut to a pointer.",
+  "capstoneQuality": "Raised: the long requirement is split and the ground rules now cover storage and deletion.",
+  "accessibilityPresentation": "Unchanged: plain language, headed sections and readable tables."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 82,
+   "findings": {
+    "critical": 1,
+    "major": 2,
+    "minor": 8
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 92
+  },
+  {
+   "round": "check of the corrections",
+   "total": 99
+  }
+ ],
+ "contentHash": "245b1a6c5653ce27",
+ "reviewedContentHash": "712928796e94982a",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "critical",
+   "where": "sources-of-evidence (body, evidence labels, takeaways, check:1); evidence-informed-practice:assessment:1",
+   "problem": "False finding attributed to a real study, repeated in feedback, so learners are likely to quote it in their capstone rationale. Cheung and Slavin (2016), Educational Researcher 45(5), report larger effects for published articles, small-scale trials, experimenter-made measures and quasi-experiments; they report nothing about short duration. Their report version (ERIC ED567237) states that a minimum study duration of 12 weeks was an inclusion criterion, so brief studies were excluded (checked against the ERIC abstract EJ1106562 and the ED567237 full text).",
+   "status": "fixed",
+   "change": "Removed every duration claim tied to the study (body, evidence label, check option, feedback, explain, takeaway); replaced 'Long study durations' with 'Unpublished reports'."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "analysing-results (worked data); measuring-learning-not-performance (item map); aligning-objectives-activities-assessment",
+   "problem": "The central worked analysis cannot be reproduced from the lesson Dev built and breaks the course's own parallel-forms rule. The diagnostic has six items (10% and 15% of an amount and reverse percentage among them), but the exit ticket has four items ('the final exit ticket has four items') and the item map shows four delayed-check rows, one of them a transfer item the diagnostic does not have. Exit and delayed scores out of 6 are therefore impossible, and 'delayed minus diagnostic' subtracts scores from different tests.",
+   "status": "fixed",
+   "change": "Defined a matched set (increase, decrease, explain; 2 marks each), transfer separate; scores, gains and code exercise unchanged. Bea item 4 changed to 'no' to agree with her 4/6; added an item 4 decision."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project (requirement 5, milestones delayed-check-and-analysis); collecting-evidence-during-the-lesson",
+   "problem": "Immediate gain means exit ticket minus diagnostic, but the course asks only for the delayed check to be parallel to the diagnostic. The diagnostic has four to eight items and the exit ticket is told to have 'two to four items' of different scope, so a learner who follows the brief can produce raw scores that must not be subtracted.",
+   "status": "fixed",
+   "change": "Added matched-set rule to exit-ticket guidance, capstone requirement, design and delayed-check milestones and the recalculation test case."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "managing-load-in-explanations",
+   "problem": "Chandler and Sweller (1991) studied redundancy between diagrams and printed text, not narration of on-screen text. This is the 'wrong source' error the course itself warns against.",
+   "status": "fixed",
+   "change": "Read-aloud example now cites Mayer et al. (2001) only."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "spotting-weak-claims-and-neuromyths:exercise",
+   "problem": "Media multitasking and Ophir et al. (2009) are not taught in this course, and the course that covers attention is not a listed prerequisite, so the learner has to guess the category.",
+   "status": "fixed",
+   "change": "Replaced the item with the 10% claim (Unsupported); removed Ophir from explain."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "motivation-and-agency-in-the-lesson",
+   "problem": "The next sentence says the same thing again with the citation, so the paragraph reads as an editing leftover.",
+   "status": "fixed",
+   "change": "Deleted the first."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "aligning-objectives-activities-assessment",
+   "problem": "The alignment table above already shows the gym membership item, so the story of changing it is confusing: the reader cannot tell which version had reused numbers.",
+   "status": "fixed",
+   "change": "Reworded so the table shows the revised problems."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "writing-the-evidence-rationale (worked example)",
+   "problem": "The row is labelled Contested, while guided-to-independent-practice labels interleaving of similar maths problem types Established. Dev's case is exactly similar maths problem types, so a learner gets two different labels for one decision.",
+   "status": "fixed",
+   "change": "Narrowed the row to similar maths problem types, Established; wider use stated as contested."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project (rubric)",
+   "problem": "Consent, anonymity and safeguarding are ground rules, a requirement and a test case, but no rubric criterion covers them, so an assessor cannot mark an unethical submission down.",
+   "status": "fixed",
+   "change": "Added 'Ethics and privacy' criterion; developing level does not pass."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "final:6; practice-and-retrieval:assessment:0; feedback-motivation-inclusion:assessment:0; final:8",
+   "problem": "Several items repeat one scenario with new wording (recap versus retrieval and how it feels; praise plus a mark and the same errors next time; reused exit-ticket items), so the final assessment adds little beyond the lesson and module checks and can be answered from recall of earlier feedback.",
+   "status": "fixed",
+   "change": "Replaced both with new-application items (review gaps for a ten-week delay; whole-class feedback with no time to act)."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "evaluation:assessment:2; analysing-results:check:1; feedback-motivation-inclusion:assessment:1",
+   "problem": "Some distractors are implausible ('4%', 'Threatening a detention', removing all structure), so the item measures little.",
+   "status": "fixed",
+   "change": "Replaced with 33%, 20% and public-praise-as-pressure, with matching feedback."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "analysing-results",
+   "problem": "The diagnostic scores (2, 4, 1, 2) still cannot be derived from the page: the item table shows only B/C/yes/no, part marks are never listed, and the diagnostic lesson's percentage item is multiple choice with no working asked for.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "analysing-results",
+   "problem": "Bea already scored 4, the criterion, on the diagnostic. Neither the body nor Dev's analysis says so, which overstates what the share meeting the criterion shows.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "analysing-results",
+   "problem": "Losses from exit ticket to delayed check are Ali 1, Bea 0, Cal 2, Dee 1. Cal lost 2 of the 4 marks, which is half, not most.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "lesson-plan-and-rehearsal",
+   "problem": "Module 2 already shows exit-ticket item 2 as the electricity bill (£120 to £90), with no price or discount, yet this later rehearsal is where an item about a price is found faulty and rewritten. The sequence does not fit.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:8",
+   "problem": "The stem says the only problem is no time to respond, and only the key gives pupils time to act, so it can be picked without feedback knowledge.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "evaluation:assessment:3",
+   "problem": "Four of five options are keyed and the single distractor is a plainly unrelated presentation effect, so the item measures little.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "course",
+   "problem": "Performance versus learning, the Bjork et al. (2013) citation and the delayed check are explained again in several lessons (sources, collecting evidence, measuring learning, retrieval), with little added each time.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Requirement 5 is now one very long sentence holding five separate conditions, hard to check off. The rubric's top ethics level also asks for secure storage and deletion, which the capstone ground rules never mention.",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "reflection-and-iteration",
+   "problem": "'Three of four' is the share meeting the criterion, not the share who could do the procedure: analysing-results says every apprentice got the percentage-increase item right on the delayed check, and Cal's score of 2 means he got nothing on decrease or explanation. The later interpretation 'The procedure is secure' also clashes with this opening.",
+   "status": "fixed",
+   "change": "The opening now reports who met the criterion, and the interpretation names percentage increase only."
+  }
+ ],
+ "couldNotVerify": [
+  "Cheung and Slavin was checked against the ERIC abstract EJ1106562; other study findings from background knowledge and internal consistency.",
+  "Unchanged lessons outside the delta were only sampled; the code exercise solution was run against its 5 tests (all pass)."
+ ]
+}

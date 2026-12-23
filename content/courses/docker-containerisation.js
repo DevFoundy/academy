@@ -490,6 +490,8 @@ The last command prints \`hello from a container\`, then the container exits, be
               { name: "user repository on Docker Hub keeps its namespace", check: `parseImageRef("example/app:2").repository === "example/app" && parseImageRef("example/app:2").registry === "docker.io"` },
               { name: "ghcr.io is a registry host", check: `JSON.stringify(parseImageRef("ghcr.io/example-org/orders-api:1.4.2")) === JSON.stringify({ registry: "ghcr.io", repository: "example-org/orders-api", tag: "1.4.2", digest: null })` },
               { name: "registry port is not mistaken for a tag", check: `(() => { const r = parseImageRef("localhost:5000/tools/linter"); return r.registry === "localhost:5000" && r.repository === "tools/linter" && r.tag === "latest"; })()` },
+              { name: "localhost without a port is a registry host", check: `(() => { const r = parseImageRef("localhost/tools/linter"); return r.registry === "localhost" && r.repository === "tools/linter"; })()` },
+              { name: "an explicit docker.io still gets library/", check: `parseImageRef("docker.io/nginx").registry === "docker.io" && parseImageRef("docker.io/nginx").repository === "library/nginx"` },
               { name: "digest without tag", check: `(() => { const d = "sha256:" + "a".repeat(64); const r = parseImageRef("ghcr.io/example-org/api@" + d); return r.digest === d && r.tag === null && r.repository === "example-org/api"; })()` },
               { name: "tag and digest together", check: `(() => { const d = "sha256:" + "b".repeat(64); const r = parseImageRef("redis:7@" + d); return r.tag === "7" && r.digest === d && r.repository === "library/redis"; })()` },
             ],
@@ -548,14 +550,14 @@ The last command prints \`hello from a container\`, then the container exits, be
 
 Follow the official installation pages on docs.docker.com rather than random scripts or your distribution's older packages:
 
-- **macOS and Windows:** install Docker Desktop, which includes the client, a daemon running in a Linux VM, Compose and Buildx.
+- **macOS and Windows:** install Docker Desktop, which includes the client, a daemon running in a Linux VM, Compose and Buildx. It is free for personal use, education and small businesses; larger companies and government bodies need a paid subscription, so check [the licence terms](https://docs.docker.com/subscription-billing/desktop-license/) before installing it at work.
 - **Linux:** install Docker Engine from Docker's own package repository for your distribution, as the "Install Docker Engine" guide describes, or Docker Desktop for Linux.
 
 Then verify both halves:
 
 \`\`\`bash
 docker version          # prints a Client section and a Server section
-docker compose version  # Compose v2 is a plugin: "docker compose", with a space
+docker compose version  # Compose is a plugin (v2 or v5): "docker compose", with a space
 \`\`\`
 
 If \`docker version\` shows the Client section but errors on the Server section, the daemon isn't running or you lack permission to its socket.
@@ -602,7 +604,7 @@ docker stop web && docker rm web
 
 The \`-p\` value is always **host side first, container side second**. \`-p 8080:80\` means "traffic to port 8080 on the host goes to port 80 in the container". Mixing up the order is the most common first-week mistake.
 
-A second, quieter mistake: by default Docker publishes on **all host interfaces** (\`0.0.0.0\`), so anyone on your network can reach the port. On a laptop on public Wi-Fi, bind to loopback instead:
+A second, quieter mistake: by default Docker publishes on **all host interfaces** (\`0.0.0.0\`), so anyone on your network can reach the port. On Linux, published ports also bypass \`ufw\` firewall rules, so don't count on \`ufw\` to block one. On a laptop on public Wi-Fi, bind to loopback instead:
 
 \`\`\`bash
 docker run -d --name web -p 127.0.0.1:8080:80 nginx:alpine
@@ -668,6 +670,7 @@ Defaults: \`hostIp\` is \`"0.0.0.0"\` (all interfaces), \`protocol\` is \`"tcp"\
               { name: "host:container (host first)", check: `JSON.stringify(parsePublish("8080:80")) === JSON.stringify({ hostIp: "0.0.0.0", hostPort: 8080, containerPort: 80, protocol: "tcp" })` },
               { name: "bound to loopback", check: `JSON.stringify(parsePublish("127.0.0.1:8080:80")) === JSON.stringify({ hostIp: "127.0.0.1", hostPort: 8080, containerPort: 80, protocol: "tcp" })` },
               { name: "loopback with random host port", check: `parsePublish("127.0.0.1::80").hostPort === null && parsePublish("127.0.0.1::80").hostIp === "127.0.0.1"` },
+              { name: "tcp suffix", check: `JSON.stringify(parsePublish("127.0.0.1:8080:80/tcp")) === JSON.stringify({ hostIp: "127.0.0.1", hostPort: 8080, containerPort: 80, protocol: "tcp" })` },
               { name: "udp suffix", check: `JSON.stringify(parsePublish("5353:53/udp")) === JSON.stringify({ hostIp: "0.0.0.0", hostPort: 5353, containerPort: 53, protocol: "udp" })` },
             ],
             hints: ["Strip the protocol suffix first.", "Count the colon-separated parts: 1, 2 or 3."],
@@ -772,15 +775,15 @@ Defaults: \`hostIp\` is \`"0.0.0.0"\` (all interfaces), \`protocol\` is \`"tcp"\
               "localhost:5000/tools/linter",
               "example-org/api:2.0",
               "registry.example.com/team/web",
-              "docker-registry/team-api:2.0",
+              "docker-registry:5000/team-api:2.0",
             ],
-            answers: [0, 1, 3],
+            answers: [0, 1, 3, 4],
             feedback: [
               "Correct: ghcr.io contains a dot, so it is a registry host.",
               "Correct: localhost (with or without a port) is treated as a registry host.",
               "example-org has no dot or colon and isn't localhost, so this is a Docker Hub namespace.",
               "Correct: registry.example.com contains dots.",
-              "docker-registry has no dot or colon and isn't localhost, so it is read as a Docker Hub namespace, whatever the name suggests.",
+              "Correct: docker-registry:5000 contains a colon, so it is a host with a port. Without :5000 it would be read as a Docker Hub namespace.",
             ],
             explain: "A first component with a dot, a colon or the name localhost is a registry host; anything else means Docker Hub.",
           },
@@ -846,7 +849,7 @@ Here is a complete Dockerfile for a small Node.js API whose entry point is \`ser
 
 \`\`\`dockerfile
 # syntax=docker/dockerfile:1
-FROM node:22-slim
+FROM node:26-slim
 
 WORKDIR /app
 
@@ -865,7 +868,7 @@ CMD ["node", "server.js"]
 Line by line:
 
 - \`# syntax=docker/dockerfile:1\` asks BuildKit to use the current stable Dockerfile syntax. It is optional but recommended.
-- \`FROM node:22-slim\` picks the **base image**: Debian-based, with Node.js 22 installed, without extras such as compilers.
+- \`FROM node:26-slim\` picks the **base image**: Debian-based, with Node.js 26 installed, without extras such as compilers.
 - \`WORKDIR /app\` sets the working directory for later instructions and for the running container, creating it if needed. Prefer it to \`RUN cd /app\`, which only affects that single \`RUN\`.
 - The first \`COPY\` brings in only the dependency manifests, then \`RUN npm ci --omit=dev\` installs exactly what the lockfile lists, without development dependencies. The next lesson explains why copying these two files first makes rebuilds fast.
 - \`COPY . .\` copies the rest of the build context into \`/app\`.
@@ -878,21 +881,26 @@ Build and run it:
 
 \`\`\`bash
 docker build -t orders-api:dev .
-docker run --rm -p 3000:3000 orders-api:dev
+docker run --rm --init -p 3000:3000 orders-api:dev
 \`\`\`
 
-The final \`.\` in \`docker build\` is the **build context**, the directory whose files \`COPY\` can see. \`-t\` tags the result.
+The final \`.\` in \`docker build\` is the **build context**, the directory whose files \`COPY\` can see. \`-t\` tags the result. \`--init\` lets Ctrl+C stop this small server; Module 3 explains why.
 
 ## Exec form versus shell form
 
 \`CMD\`, \`ENTRYPOINT\` and \`RUN\` accept two forms:
 
 \`\`\`dockerfile
-CMD ["node", "server.js"]     # exec form: a JSON array, run directly
-CMD node server.js            # shell form: run as /bin/sh -c "node server.js"
+# exec form: a JSON array, run directly
+CMD ["node", "server.js"]
+
+# shell form: run as /bin/sh -c "node server.js"
+CMD node server.js
 \`\`\`
 
-For \`RUN\`, shell form is normal and convenient: you get \`&&\`, pipes and variable expansion. For \`CMD\` and \`ENTRYPOINT\`, prefer **exec form**. With shell form, the shell becomes the container's main process, and the Dockerfile reference warns that a shell-form \`ENTRYPOINT\` does not pass Unix signals on to your program. Then \`docker stop\` sends SIGTERM, your app never sees it, and after the grace period Docker kills it with SIGKILL, skipping any graceful shutdown. Exec form also needs double quotes: \`['node', 'server.js']\` with single quotes isn't valid JSON, so Docker falls back to treating it as shell form.
+(These are alternatives: only the last \`CMD\` in a stage counts.) The comments sit on their own lines for a reason. A Dockerfile comment must start the line; a \`#\` later in a line is part of the instruction. Put one after an exec-form array and the line is no longer valid JSON.
+
+For \`RUN\`, shell form is normal and convenient: you get \`&&\`, pipes and variable expansion. For \`CMD\` and \`ENTRYPOINT\`, prefer **exec form**. With shell form, a shell typically becomes the container's main process, and the Dockerfile reference warns that a shell-form \`ENTRYPOINT\` does not pass Unix signals on to your program. Then \`docker stop\` sends SIGTERM, your app never sees it, and after the grace period Docker kills it with SIGKILL, skipping any graceful shutdown. Exec form also needs double quotes: \`['node', 'server.js']\` with single quotes isn't valid JSON, so Docker falls back to treating it as shell form.
 
 ## CMD versus ENTRYPOINT
 
@@ -974,7 +982,7 @@ In a throwaway directory, create \`server.js\` containing \`require("http").crea
           ],
           takeaways: [
             "Each Dockerfile instruction builds on the previous result; RUN, COPY and ADD add layers.",
-            "Use exec form for CMD and ENTRYPOINT so your app receives signals.",
+            "Use exec form for CMD and ENTRYPOINT so your app receives signals; it still has to handle SIGTERM.",
             "EXPOSE documents; -p publishes. ARG is build-time, ENV persists, and neither is safe for secrets.",
           ],
           resources: [
@@ -1020,6 +1028,7 @@ dist
 .env
 .env.*
 !.env.example
+secrets/
 *.pem
 
 # the Dockerfile and ignore file still reach the builder (it needs them),
@@ -1066,7 +1075,7 @@ Output:
 With the \`.dockerignore\` above, only \`src/app.py\` and \`.env.example\` would be copied (plus the Dockerfile and \`.dockerignore\` themselves if they weren't listed). If you have Docker, you can confirm with a two-line Dockerfile, \`FROM busybox\` and \`COPY . /ctx\`, then \`docker build --progress=plain\` with a final \`RUN find /ctx -type f\`.
 
 :::tip Prefer an allow-list for small apps
-For a small service, you can invert the approach: start \`.dockerignore\` with \`*\`, then add \`!src\`, \`!package.json\` and \`!package-lock.json\`. Anything you forget is excluded by default, which is the safer failure.
+For a small service, you can invert the approach: start \`.dockerignore\` with \`*\`, then add \`!src\`, \`!package.json\` and \`!package-lock.json\`. Anything you forget, including \`.env\` and \`secrets/\`, is excluded by default, which is the safer failure.
 :::`,
           keyTerms: [
             { term: "Build context", definition: "The files available to COPY and ADD during a build, usually the directory given at the end of docker build." },
@@ -1136,6 +1145,9 @@ def is_excluded(path, patterns):
               { name: "exception after the rule re-includes", check: `not is_excluded(".env.example", [".env.*", "!.env.example"]) and is_excluded(".env.local", [".env.*", "!.env.example"])` },
               { name: "the last matching line wins", check: `is_excluded(".env.example", ["!.env.example", ".env.*"])` },
               { name: "comments and blanks are ignored; unmatched files are included", check: `not is_excluded("src/app.py", ["# src", "", "*.pem"])` },
+              { name: "trailing slash is ignored", check: `is_excluded("dist/a.js", ["dist/"])` },
+              { name: "a dot in a pattern is a literal dot", check: `is_excluded(".env", [".env"]) and not is_excluded("xenv", [".env"])` },
+              { name: "** in the middle spans zero or more directories", check: `is_excluded("src/t.py", ["src/**/t.py"]) and is_excluded("src/x/y/t.py", ["src/**/t.py"])` },
               { name: "? matches exactly one character", check: `is_excluded("temp1", ["temp?"]) and not is_excluded("temp12", ["temp?"])` },
             ],
             hints: [
@@ -1309,6 +1321,7 @@ In a throwaway Python project, build the "before" Dockerfile with \`docker build
               { name: "code edit with good ordering rebuilds only the last COPY onward", check: `JSON.stringify(rebuiltSteps([{op:"FROM"},{op:"COPY",src:["requirements.txt"]},{op:"RUN"},{op:"COPY",src:["."]},{op:"CMD"}], ["app/routes.py"])) === "[3,4]"` },
               { name: "code edit with COPY . . first rebuilds the install", check: `JSON.stringify(rebuiltSteps([{op:"FROM"},{op:"COPY",src:["."]},{op:"RUN"},{op:"CMD"}], ["app/routes.py"])) === "[1,2,3]"` },
               { name: "requirements change triggers the install", check: `JSON.stringify(rebuiltSteps([{op:"FROM"},{op:"COPY",src:["requirements.txt"]},{op:"RUN"},{op:"COPY",src:["."]}], ["requirements.txt"])) === "[1,2,3]"` },
+              { name: "every source of a COPY is checked", check: `JSON.stringify(rebuiltSteps([{op:"FROM"},{op:"COPY",src:["package.json","package-lock.json"]},{op:"RUN"},{op:"COPY",src:["."]}], ["package-lock.json"])) === "[1,2,3]"` },
               { name: "directory sources match files beneath them only", check: `JSON.stringify(rebuiltSteps([{op:"FROM"},{op:"COPY",src:["app"]},{op:"RUN"}], ["application.md"])) === "[]" && JSON.stringify(rebuiltSteps([{op:"FROM"},{op:"COPY",src:["app"]},{op:"RUN"}], ["app/x.py"])) === "[1,2]"` },
               { name: "an edited RUN line misses even with no file changes", check: `JSON.stringify(rebuiltSteps([{op:"FROM"},{op:"RUN"},{op:"RUN"},{op:"COPY",src:["."]}], [], [2])) === "[2,3]"` },
               { name: "nothing changed means everything is cached", check: `JSON.stringify(rebuiltSteps([{op:"FROM"},{op:"RUN"}], [])) === "[]"` },
@@ -1382,7 +1395,7 @@ A TypeScript API compiles \`src/*.ts\` to \`dist/\` with \`npm run build\`. Deve
 # syntax=docker/dockerfile:1
 
 # ---- build stage: has dev dependencies and the compiler
-FROM node:22-slim AS build
+FROM node:26-slim AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
@@ -1390,8 +1403,12 @@ COPY tsconfig.json ./
 COPY src ./src
 RUN npm run build
 
+# ---- test stage: built only when you ask for it
+FROM build AS test
+RUN npm test
+
 # ---- runtime stage: production dependencies and compiled output only
-FROM node:22-slim AS runtime
+FROM node:26-slim AS runtime
 WORKDIR /app
 ENV NODE_ENV=production
 COPY package.json package-lock.json ./
@@ -1404,12 +1421,14 @@ CMD ["node", "dist/server.js"]
 
 Each \`FROM\` starts a new **stage** with a fresh filesystem. \`AS build\` names a stage, and \`COPY --from=build\` copies specific files out of it. Only the **last stage** becomes the image you tag (unless you choose another with \`--target\`). The compiler, the source \`.ts\` files and the dev dependencies never reach the runtime image.
 
-\`--target\` is handy for running checks in CI against an intermediate stage, for example a \`test\` stage that adds test tools:
+\`--target\` is handy for running checks in CI against an intermediate stage, such as the \`test\` stage above:
 
 \`\`\`bash
-docker build --target build -t orders-api:build .
-docker build -t orders-api:1.0.0 .      # builds the final runtime stage
+docker build --target test --no-cache-filter test .   # runs the tests every time
+docker build -t orders-api:1.0.0 .                    # builds the final runtime stage
 \`\`\`
+
+Keep the runtime stage last, or a plain \`docker build\` would produce the test image. Without \`--no-cache-filter test\`, an unchanged rebuild reuses the cached step and doesn't run the tests.
 
 BuildKit also skips stages the target doesn't depend on, and builds independent stages in parallel.
 
@@ -1419,7 +1438,7 @@ Why not simply uninstall the compiler at the end of a single-stage build? Becaus
 
 | Base | What's inside | Good for | Watch out for |
 |---|---|---|---|
-| Full (\`python:3.12\`, \`node:22\`) | Debian with compilers and many tools | Build stages | Large; more packages to patch |
+| Full (\`python:3.12\`, \`node:26\`) | Debian with compilers and many tools | Build stages | Large; more packages to patch |
 | Slim (\`python:3.12-slim\`) | Debian with a minimal package set | Most runtime stages | You may need to add a system library or two |
 | Alpine (\`python:3.12-alpine\`) | Alpine Linux, very small, musl libc | Small images when your dependencies support musl | Prebuilt binary wheels or native modules built for glibc may not work, or may need compiling |
 | Distroless | Runtime and its libraries; no shell or package manager | Hardened runtimes | No shell for debugging; use a debug variant or an ephemeral debug container |
@@ -1430,12 +1449,17 @@ A common misconception is that the smallest base is always best. Alpine's musl l
 ## Tags and digests in FROM
 
 \`\`\`dockerfile
-FROM python:3.12-slim                         # moves with patch rebuilds
-FROM python:3.12.8-slim-bookworm              # more specific tag, still movable
-FROM python:3.12-slim@sha256:<digest>          # exact bytes; tag kept for readability
+# moves with patch rebuilds
+FROM python:3.12-slim
+
+# more specific tag, still movable
+FROM python:3.12.16-slim-bookworm
+
+# exact bytes; tag kept for readability
+FROM python:3.12-slim@sha256:<digest>
 \`\`\`
 
-Pinning by digest makes builds reproducible, but you then own updates: a digest never receives security fixes. The usual professional setup is to pin digests and let an automated tool (Dependabot or Renovate) open pull requests when a new digest appears, so updates are deliberate, reviewed and tested.
+These are three alternatives, not one Dockerfile. Pinning by digest makes builds reproducible, but you then own updates: a digest never receives security fixes. The usual professional setup is to pin digests and let an automated tool (Dependabot or Renovate) open pull requests when a new digest appears, so updates are deliberate, reviewed and tested.
 
 ## Try it (statically checked)
 
@@ -1528,10 +1552,10 @@ Expect the runtime image to be noticeably smaller than the build image, and \`do
             type: "debug",
             prompt: "This Dockerfile should run the API as a non-root user and shut down gracefully on docker stop. Click the line that prevents graceful shutdown.",
             language: "text",
-            code: "FROM node:22-slim\nWORKDIR /app\nCOPY package.json package-lock.json ./\nRUN npm ci --omit=dev\nCOPY . .\nUSER node\nENTRYPOINT node server.js",
+            code: "FROM node:26-slim\nWORKDIR /app\nCOPY package.json package-lock.json ./\nRUN npm ci --omit=dev\nCOPY . .\nUSER node\nENTRYPOINT node server.js",
             answerLine: 7,
             fix: "ENTRYPOINT [\"node\", \"server.js\"]",
-            explain: "Shell-form ENTRYPOINT runs under /bin/sh -c and doesn't pass signals on to node. Exec form makes node receive SIGTERM.",
+            explain: "Shell-form ENTRYPOINT runs under /bin/sh -c and doesn't pass signals on to node. Exec form makes node receive SIGTERM, which the app must then handle.",
           },
           {
             type: "single",
@@ -1629,10 +1653,12 @@ Expect the runtime image to be noticeably smaller than the build image, and \`do
 | \`docker run\` | (none) | running | \`create\` plus \`start\` in one step |
 | \`docker stop\` | running | exited | SIGTERM, then SIGKILL after a grace period |
 | \`docker kill\` | running | exited | SIGKILL immediately (by default) |
-| \`docker restart\` | running or exited | running | Stop (if running) and start again |
+| \`docker restart\` | created, running or exited | running | Stop (if running) and start again |
 | \`docker rm\` | created or exited | removed | Deletes the container and its writable layer |
 
 \`docker rm\` refuses to remove a running container. \`docker rm -f\` forces it by killing the container first, which skips graceful shutdown, so use it for throwaway experiments rather than services holding data.
+
+\`docker ps -a\` can show two more states you'll meet. **paused**: \`docker pause\` suspends every process, without ending any, until \`docker unpause\`. **restarting**: the container exited and its restart policy (Module 5) is about to start it again.
 
 ## Graceful shutdown
 
@@ -1647,7 +1673,7 @@ process.on("SIGTERM", () => {
 });
 \`\`\`
 
-Remember the previous module: this handler only runs if your process actually receives the signal, so use exec-form \`CMD\`. If your app can't reap child processes or forward signals itself, \`docker run --init\` runs a tiny init process as PID 1 that does both.
+Remember the previous module: this handler only runs if your process actually receives the signal, so use exec-form \`CMD\`. But exec form alone is not enough. Linux treats PID 1 specially: it ignores SIGTERM and SIGINT unless the program installs a handler. An app without one runs until SIGKILL. So handle SIGTERM, or use \`docker run --init\`, which runs a tiny init process as PID 1 that forwards signals and reaps finished child processes.
 
 ## Seeing what a container is doing
 
@@ -1705,8 +1731,8 @@ Because the shell script traps TERM, the container exits cleanly with code 0 ins
             prompt: `Write \`next_state(state, command)\` for the states \`"created"\`, \`"running"\`, \`"exited"\` and \`"removed"\`, following the table in the lesson. Commands: \`"start"\`, \`"stop"\`, \`"kill"\`, \`"restart"\`, \`"rm"\` and \`"rm -f"\`.
 
 - \`start\`: created/exited → running; running stays running.
-- \`stop\` and \`kill\`: running → exited; exited stays exited; created stays created.
-- \`restart\`: running or exited → running.
+- \`stop\` and \`kill\`: running → exited; exited stays exited; created stays created. (The real \`docker kill\` reports an error for a container that isn't running, but the state doesn't change.)
+- \`restart\`: created, running or exited → running.
 - \`rm\`: created or exited → removed; on a running container return \`"error"\`.
 - \`rm -f\`: any existing state → removed.
 - Any command on a \`"removed"\` container returns \`"error"\`.`,
@@ -1720,7 +1746,7 @@ Because the shell script traps TERM, the container exits cleanly with code 0 ins
     if command in ("stop", "kill"):
         return "exited" if state == "running" else state
     if command == "restart":
-        return "running" if state in ("running", "exited") else "error"
+        return "running"
     if command == "rm":
         return "error" if state == "running" else "removed"
     if command == "rm -f":
@@ -1732,7 +1758,11 @@ Because the shell script traps TERM, the container exits cleanly with code 0 ins
               { name: "rm refuses a running container", check: `next_state("running", "rm") == "error"` },
               { name: "rm -f removes a running container", check: `next_state("running", "rm -f") == "removed"` },
               { name: "an exited container can be started again", check: `next_state("exited", "start") == "running" and next_state("exited", "restart") == "running"` },
-              { name: "removed containers are gone", check: `next_state("removed", "start") == "error"` },
+              { name: "removed containers are gone", check: `next_state("removed", "start") == "error" and next_state("removed", "rm -f") == "error"` },
+              { name: "restart also starts created and running containers", check: `next_state("created", "restart") == "running" and next_state("running", "restart") == "running"` },
+              { name: "stop and kill leave a stopped container's state alone", check: `next_state("created", "stop") == "created" and next_state("created", "kill") == "created" and next_state("exited", "stop") == "exited"` },
+              { name: "rm removes created and exited containers", check: `next_state("created", "rm") == "removed" and next_state("exited", "rm") == "removed"` },
+              { name: "rm -f works whatever the state", check: `next_state("created", "rm -f") == "removed" and next_state("exited", "rm -f") == "removed"` },
             ],
             hints: ["Handle the removed state first, then each command."],
           },
@@ -1744,14 +1774,14 @@ Because the shell script traps TERM, the container exits cleanly with code 0 ins
               options: [
                 "Run docker ps -a and docker logs job to see its exit code and output",
                 "Run docker exec with --privileged so it can attach to stopped containers",
-                "Reinstall Docker, because containers shouldn't disappear from docker ps",
+                "Run docker start job, then exec into it quickly before it can stop again",
                 "Add a while true; sleep loop to the CMD so the container never stops",
               ],
               answer: 0,
               feedback: [
                 "Correct: docker ps hides stopped containers. ps -a shows the exit status, and logs still work on a stopped container.",
                 "--privileged grants extra kernel capabilities; it doesn't let exec enter a container whose process has exited.",
-                "A container whose main process finished is supposed to stop. Nothing is broken in Docker.",
+                "Starting it again repeats the failure without explaining it. The first run's logs and exit code are already there to read.",
                 "Keeping a dead app alive with a sleep loop hides the real failure, and a batch job is meant to finish.",
               ],
               explain: "A stopped container still has its logs and exit code. Read them before changing anything.",
@@ -1763,21 +1793,21 @@ Because the shell script traps TERM, the container exits cleanly with code 0 ins
                 "Writing files inside containers isn't allowed unless you add a volume for them",
                 "Docker captures stdout/stderr for docker logs and log drivers",
                 "stdout is faster because it bypasses the kernel",
-                "Log files inside a container are automatically deleted every hour",
+                "Docker clears /var/log inside a container each time it restarts",
               ],
               answer: 1,
               feedback: [
                 "Containers can write files to their writable layer or volumes; it just isn't the best place for logs.",
                 "Correct: docker logs and log drivers read the main process's stdout and stderr. A file in the writable layer is invisible to them and disappears with the container.",
                 "stdout goes through the kernel like any other output; speed isn't the reason.",
-                "Docker doesn't rotate or delete files inside a container's filesystem.",
+                "A restart keeps the writable layer, so the file stays. It is lost only when the container is removed.",
               ],
               explain: "Treat logs as event streams on stdout/stderr; let Docker or the platform collect and ship them.",
             },
           ],
           takeaways: [
             "A container runs as long as its main process does.",
-            "docker stop sends SIGTERM, then SIGKILL after 10 seconds by default; handle SIGTERM to shut down cleanly.",
+            "docker stop sends SIGTERM, then SIGKILL after 10 seconds by default. PID 1 ignores SIGTERM unless you handle it or use --init.",
             "Diagnose with logs, exec and inspect; fix in the Dockerfile, configuration or code, not by hand in a container.",
           ],
           resources: [
@@ -1887,8 +1917,8 @@ The first command should print \`LOG_LEVEL=debug\` and \`GREETING=hello # kept\`
             title: "Parse a docker run env file",
             prompt: `Write \`parse_env_file(text, host_env)\` that returns a dict of the variables a \`docker run --env-file\` would set, following the rules in the lesson:
 
-- Skip blank lines and lines whose first non-space character is \`#\`.
-- \`NAME=value\` sets NAME to everything after the **first** \`=\`, literally (a later \`#\` is part of the value). Strip surrounding whitespace from the name only.
+- Ignore whitespace at the start of a line. Skip blank lines and lines whose first other character is \`#\`.
+- \`NAME=value\` sets NAME to everything after the **first** \`=\`, literally: a later \`#\` and any spaces are part of the value. (Docker rejects a name that contains or ends with a space; you can assume there is none.)
 - A line with just \`NAME\` copies \`host_env[NAME]\` if it exists; otherwise the variable is not set.
 
 Then write \`container_env(image_env, text, host_env)\` that returns the image defaults overridden by the env file values.`,
@@ -1900,12 +1930,12 @@ def container_env(image_env, text, host_env):
             solution: `def parse_env_file(text, host_env):
     result = {}
     for raw in text.splitlines():
-        line = raw.strip()
+        line = raw.lstrip()
         if not line or line.startswith("#"):
             continue
-        if "=" in raw:
-            name, value = raw.split("=", 1)
-            result[name.strip()] = value
+        if "=" in line:
+            name, value = line.split("=", 1)
+            result[name] = value
         elif line in host_env:
             result[line] = host_env[line]
     return result
@@ -1918,6 +1948,8 @@ def container_env(image_env, text, host_env):
               { name: "simple assignments", check: `parse_env_file("A=1\\nB=two", {}) == {"A": "1", "B": "two"}` },
               { name: "comments and blank lines are skipped", check: `parse_env_file("# c\\n\\nA=1", {}) == {"A": "1"}` },
               { name: "a mid-line # is part of the value", check: `parse_env_file("GREETING=hello # kept", {})["GREETING"] == "hello # kept"` },
+              { name: "spaces in a value are kept", check: `parse_env_file("  A= x ", {}) == {"A": " x "}` },
+              { name: "an indented comment is still a comment", check: `parse_env_file("  # note=1\\nB=2", {}) == {"B": "2"}` },
               { name: "split on the first = only", check: `parse_env_file("URL=postgres://u@db/app?sslmode=require", {})["URL"] == "postgres://u@db/app?sslmode=require"` },
               { name: "bare names copy from the host when present", check: `parse_env_file("REGION\\nMISSING", {"REGION": "eu-west"}) == {"REGION": "eu-west"}` },
               { name: "env file overrides image defaults", check: `container_env({"LOG_LEVEL": "info", "PORT": "8000"}, "LOG_LEVEL=debug", {}) == {"LOG_LEVEL": "debug", "PORT": "8000"}` },
@@ -1989,7 +2021,9 @@ def container_env(image_env, text, host_env):
 |---|---|---|---|
 | **Named volume** | Docker's storage area on the host (or in the Docker Desktop VM) | Docker (\`docker volume ...\`) | Database files and other app data |
 | **Bind mount** | A specific host path you choose | You | Live-editing source code in development; mounting config files |
-| **tmpfs mount** | Host memory only | Docker | Scratch space and sensitive temporary files that must never hit disk |
+| **tmpfs mount** | Host memory (swap too, if the host has it) | Docker | Scratch space and temporary files you don't want kept |
+
+A tmpfs mount is not a guarantee that data never touches disk. Docker's documentation warns that the kernel may write tmpfs data to a swap file. If the files are sensitive, use a host with encrypted swap or no swap.
 
 ## Named volumes for data
 
@@ -2025,11 +2059,12 @@ A common misconception is that bind mounts are "just faster volumes" and fine fo
 
 ## Permissions: the UID problem
 
-Files in mounts keep their numeric owner (UID). If your image runs as user \`node\` (UID 1000 in the official Node images) and you bind-mount a host directory owned by another UID, writes fail with "permission denied". Fixes, from best to worst:
+Files in mounts keep their numeric owner (UID). If your image runs as user \`node\` (UID 1000 in the official Node images) and you bind-mount a host directory owned by another UID, writes fail with "permission denied". Two good fixes:
 
 1. Match the container's UID to the files' owner, for example by choosing the user ID in the Dockerfile.
 2. Use a named volume: a new, empty named volume is initialised with the ownership and contents of the image's directory at that path, so preparing the directory in the image (with \`RUN mkdir\` and \`chown\`) usually just works.
-3. Never "fix" it with \`chmod -R 777\`: that makes the data writable by every user and process on the host.
+
+Never "fix" it with \`chmod -R 777\`: that makes the data writable by every user and process on the host.
 
 ## Backing up a volume
 
@@ -2061,7 +2096,7 @@ docker volume rm demo-data                                     # clean up the th
 Two separate containers, both removed after running, yet the second reads what the first wrote. That is persistence decoupled from the container's life.`,
           keyTerms: [
             { term: "Named volume", definition: "Docker-managed storage referenced by name, which persists independently of containers." },
-            { term: "tmpfs mount", definition: "An in-memory mount whose contents are never written to disk and vanish when the container stops." },
+            { term: "tmpfs mount", definition: "An in-memory mount, outside the container's writable layer, that vanishes when the container stops. On a host with swap, its data can still be written to the swap file." },
             { term: "UID", definition: "The numeric user ID that file ownership and permission checks actually use." },
           ],
           exercise: {
@@ -2074,11 +2109,11 @@ Two separate containers, both removed after running, yet the second reads what t
               { text: "Uploaded user files for a self-hosted app on one server", category: "Named volume" },
               { text: "Your local src/ folder, so a dev server reloads on every save", category: "Bind mount" },
               { text: "An nginx.conf from your repository, mounted read-only", category: "Bind mount" },
-              { text: "A temporary directory for decrypted session files that must never touch disk", category: "tmpfs mount" },
+              { text: "A temporary directory for session files that should vanish when the container stops", category: "tmpfs mount" },
               { text: "Scratch space for a container with a read-only root filesystem", category: "tmpfs mount" },
             ],
             explain:
-              "Named volumes are Docker-managed and portable, ideal for data. Bind mounts tie a container to a specific host path, ideal for development and config. tmpfs lives only in memory, ideal for scratch and sensitive temporary files.",
+              "Named volumes are Docker-managed and portable, ideal for data. Bind mounts tie a container to a specific host path, ideal for development and config. tmpfs lives in memory and vanishes when the container stops, ideal for scratch space and temporary files, though the host can still swap it to disk.",
           },
           check: [
             {
@@ -2107,14 +2142,14 @@ Two separate containers, both removed after running, yet the second reads what t
                 "Run chmod -R 777 on the host folder",
                 "Align the container user's UID with the folder owner, or use a named volume",
                 "Run the container with --privileged so it can bypass file permission checks on mounts",
-                "Switch the image to Alpine, which ignores permissions",
+                "Add :rw to the mount so that Docker grants the container write access",
               ],
               answer: 1,
               feedback: [
                 "777 makes the folder writable by every user and process. It hides the problem by removing protection.",
                 "Correct: permission checks use numeric UIDs, so make them match, or let Docker manage ownership with a named volume.",
                 "--privileged grants broad host capabilities and is a security risk; it is not a permissions fix.",
-                "Alpine enforces file permissions like any Linux system.",
+                "Mounts are writable by default. :rw doesn't change who owns the folder, so the same permission check fails.",
               ],
               explain: "File access in mounts is decided by numeric UIDs and permissions. Fix the mismatch rather than widening permissions.",
             },
@@ -2343,15 +2378,15 @@ Return an array of \`[nameA, nameB]\` pairs, in input order (A appears before B 
               "-p 192.168.1.20:8080:80",
               "-p 8080:80/udp",
               "-p 8080:80",
-              "-p 127.0.0.1:8081:80",
+              "-p 127.0.0.1:8080:3000",
               "-p 0.0.0.0:8080:9000",
             ],
-            answers: [0, 1, 3],
+            answers: [0, 1],
             feedback: [
               "Correct: a different specific host IP doesn't overlap 127.0.0.1.",
               "Correct: UDP and TCP on the same port don't conflict.",
               "Without an IP this binds 0.0.0.0, which overlaps 127.0.0.1 on TCP 8080.",
-              "Correct: a different host port never conflicts.",
+              "The container port differs, but the host IP, port and protocol are the same, so the second bind fails.",
               "0.0.0.0 includes 127.0.0.1. The container port differs, but the clash is on host port 8080.",
             ],
             explain: "Host bindings collide only when IP ranges overlap and port and protocol match.",
@@ -2471,6 +2506,35 @@ docker compose down              # stop and remove containers and the network
 
 \`docker compose down\` keeps named volumes, so your data survives. \`docker compose down -v\` also deletes them, which is how you reset a dev database, and how you lose data you meant to keep. Read the command twice before adding \`-v\`.
 
+## Short names for long commands
+
+Many teams wrap these commands in a \`Makefile\`, so everyone types \`make up\`. Each target is a name, a colon, then commands indented with a **tab**, not spaces:
+
+\`\`\`makefile
+.PHONY: up down logs test clean
+
+up:
+\tdocker compose up -d --build --wait
+
+down:
+\tdocker compose down
+
+logs:
+\tdocker compose logs -f api
+
+# needs the Dockerfile stage named "test" from Module 2
+test:
+\tdocker build --target test --no-cache-filter test .
+
+clean:
+\t@printf 'Delete containers AND volumes? Type yes: '; read answer; \\
+\tif [ "$$answer" = yes ]; then docker compose down -v; else echo Cancelled; fi
+\`\`\`
+
+\`.PHONY\` says these names are commands, not files. \`$$\` passes one \`$\` to the shell. \`clean\` asks before it deletes data.
+
+## What up changes
+
 A common misconception is that editing \`compose.yaml\` and running \`docker compose up\` again restarts everything. Compose compares the desired configuration with what is running and **recreates only the services whose configuration changed**. For code changes in a built service, you also need \`--build\`; otherwise the old image is reused.
 
 ## Try it (statically checked; YAML parsed)
@@ -2513,6 +2577,7 @@ A common misconception is that editing \`compose.yaml\` and running \`docker com
               { name: "chains are respected", check: `startup_order({"web": ["api"], "api": ["db"], "db": []}) == ["db", "api", "web"]` },
               { name: "independent services are alphabetical", check: `startup_order({"b": [], "a": [], "c": []}) == ["a", "b", "c"]` },
               { name: "ties are broken alphabetically at each step", check: `startup_order({"worker": ["db"], "api": ["db"], "db": [], "zz": []}) == ["db", "api", "worker", "zz"]` },
+              { name: "always take the first ready service alphabetically", check: `startup_order({"a": ["z"], "b": [], "z": []}) == ["b", "z", "a"]` },
               { name: "cycles raise ValueError", check: `exec("try:\\n    startup_order({'a': ['b'], 'b': ['a']})\\n    _cyc = False\\nexcept ValueError:\\n    _cyc = True", globals()) or _cyc` },
             ],
             hints: [
@@ -2584,6 +2649,8 @@ A common misconception is that editing \`compose.yaml\` and running \`docker com
 A **healthcheck** is a command Docker runs inside the container on a schedule. Exit code 0 means healthy; 1 means unhealthy. The container's health status starts as \`starting\`, becomes \`healthy\` after a passing check, and becomes \`unhealthy\` after a number of consecutive failures.
 
 \`\`\`yaml
+name: orders
+
 services:
   db:
     image: postgres:16
@@ -2592,7 +2659,7 @@ services:
       POSTGRES_DB: orders
       POSTGRES_PASSWORD: example-not-a-real-password
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U orders -d orders"]
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U orders -d orders"]
       interval: 5s
       timeout: 3s
       retries: 5
@@ -2614,6 +2681,8 @@ services:
       cache:
         condition: service_healthy
 \`\`\`
+
+Why \`-h 127.0.0.1\`? On its first run, the Postgres image starts a temporary server that listens only on a Unix socket while it sets up the database. Without \`-h\`, \`pg_isready\` uses that socket and can report ready too early. Checking over TCP avoids that.
 
 The fields, with the defaults from the Dockerfile reference:
 
@@ -2670,11 +2739,28 @@ If the request raises an exception, Python exits with a non-zero code and the ch
 
 ## Healthchecks don't replace retries
 
-A common misconception is that \`service_healthy\` makes the app's own connection handling unnecessary. It only orders *start-up*. Databases restart, networks blip, and in production platforms often don't honour Compose's \`depends_on\` at all. Your application should still retry connections with a backoff and fail clearly after a limit. Use healthchecks for orderly start-up and visible status, and retries for resilience.
+A common misconception is that \`service_healthy\` makes the app's own connection handling unnecessary. It only orders *start-up*. Databases restart, networks blip, and in production platforms often don't honour Compose's \`depends_on\` at all. Your application should still retry connections with a backoff and fail clearly after a limit:
+
+\`\`\`python
+import time
+
+def connect_with_retry(connect, errors=(OSError,), attempts=6, delay=0.5):
+    """Call connect() until it works, doubling the wait after each failure."""
+    for attempt in range(1, attempts + 1):
+        try:
+            return connect()
+        except errors as error:
+            if attempt == attempts:
+                raise RuntimeError("database unreachable, giving up") from error
+            time.sleep(delay)
+            delay *= 2
+\`\`\`
+
+Pass your database driver's connection error in \`errors\`. Use the function whenever the app opens a connection, not only at start-up, so it also survives a database restart. Use healthchecks for orderly start-up and visible status, and retries for resilience.
 
 ## Try it (statically checked; YAML parsed)
 
-Start the stack above with \`docker compose up -d\` and immediately run \`docker compose ps\` a few times: \`db\` shows \`(health: starting)\` and then \`(healthy)\`, and \`api\` is only created once both dependencies are healthy. Then run \`docker inspect --format '{{json .State.Health}}' orders-db-1\` (the container name is project-service-index) to see the log of recent check results. Clean up with \`docker compose down -v\`.`,
+Save the first example in a throwaway folder, replacing \`build: .\` under \`api\` with \`image: nginx:alpine\` so you don't need a Dockerfile. Start it with \`docker compose up -d\` and, in a second terminal, run \`docker compose ps\` a few times: \`db\` shows \`(health: starting)\` and then \`(healthy)\`, and \`api\` only starts once both dependencies are healthy. Then run \`docker inspect --format '{{json .State.Health}}' orders-db-1\` (the container name is project-service-index) to see the log of recent check results. Clean up with \`docker compose down -v\`.`,
           keyTerms: [
             { term: "Health status", definition: "starting, healthy or unhealthy: the result of a container's healthcheck history." },
             { term: "start_period", definition: "Initial grace time during which failing healthchecks don't count towards retries." },
@@ -2806,7 +2892,7 @@ Docker's documentation on merging Compose files describes three behaviours:
 - **Multi-value attributes** \`ports\`, \`expose\`, \`external_links\`, \`dns\`, \`dns_search\` and \`tmpfs\` are **concatenated**. The API ends up publishing both 8000 and 9229.
 - **Keyed attributes** are **merged by key**, with the later file winning on a clash: \`environment\` and \`labels\` by variable or label name, and \`volumes\` and \`devices\` by the mount path inside the container. \`LOG_LEVEL\` becomes \`debug\` and \`RELOAD\` is added.
 
-A common misconception is that the override file *replaces* the whole service definition. It doesn't: it merges into it. That is why a port published in \`compose.yaml\` can't be removed by simply leaving it out of the override; Compose concatenates ports. Keep anything that varies between environments out of the base file.
+A common misconception is that the override file *replaces* the whole service definition. It doesn't: it merges into it. That is why a port published in \`compose.yaml\` can't be removed by simply leaving it out of the override; Compose concatenates ports. To change a list like this from the override, tag it: \`ports: !reset []\` clears it, and \`ports: !override\` followed by a new list replaces it. Better still, keep anything that varies between environments out of the base file.
 
 ## Explicit files for other environments
 
@@ -2902,9 +2988,12 @@ Do not modify the input objects.`,
               { name: "image is replaced", check: `mergeService({image:"a:1"}, {image:"a:dev"}).image === "a:dev"` },
               { name: "ports are concatenated", check: `JSON.stringify(mergeService({ports:["8000:8000"]}, {ports:["9229:9229"]}).ports) === '["8000:8000","9229:9229"]'` },
               { name: "environment is merged by key", check: `JSON.stringify(mergeService({environment:{LOG_LEVEL:"info",PORT:"8000"}}, {environment:{LOG_LEVEL:"debug",RELOAD:"true"}}).environment) === '{"LOG_LEVEL":"debug","PORT":"8000","RELOAD":"true"}'` },
+              { name: "labels are merged by key", check: `JSON.stringify(mergeService({labels:{team:"orders",tier:"web"}}, {labels:{tier:"dev"}}).labels) === '{"team":"orders","tier":"dev"}'` },
+              { name: "expose is concatenated", check: `JSON.stringify(mergeService({expose:["8000"]}, {expose:["9000"]}).expose) === '["8000","9000"]'` },
               { name: "volumes merge by container path", check: `JSON.stringify(mergeService({volumes:["pgdata:/data","./a:/cfg:ro"]}, {volumes:["./local:/data","./x:/extra"]}).volumes) === '["./local:/data","./a:/cfg:ro","./x:/extra"]'` },
               { name: "base-only keys are kept", check: `mergeService({image:"a", restart:"no"}, {image:"b"}).restart === "no"` },
               { name: "inputs are not mutated", check: `(() => { const b = {ports:["1:1"], environment:{A:"1"}}; mergeService(b, {ports:["2:2"], environment:{A:"2"}}); return b.ports.length === 1 && b.environment.A === "1"; })()` },
+              { name: "the base volumes array is not mutated", check: `(() => { const b = {volumes:["pgdata:/data"]}; mergeService(b, {volumes:["./local:/data","./x:/extra"]}); return JSON.stringify(b.volumes) === '["pgdata:/data"]'; })()` },
             ],
             hints: ["Start from a shallow copy of base, then handle each override key by its rule.", "For volumes, split on ':' and compare index 1."],
           },
@@ -2921,7 +3010,7 @@ Do not modify the input objects.`,
               ],
               answer: 0,
               feedback: [
-                "Correct: Compose concatenates ports, so the service asks for 0.0.0.0:8000 and 127.0.0.1:8000 at once. Move the binding out of the base file.",
+                "Correct: Compose concatenates ports, so the service asks for 0.0.0.0:8000 and 127.0.0.1:8000 at once. Move the binding out of the base file, or replace the list with ports: !override.",
                 "Overrides can contain ports; that's why the clash happens.",
                 "Profiles control which services start, not which addresses are allowed.",
                 "ports are concatenated, not replaced, and 127.0.0.1 is a valid host IP.",
@@ -2942,7 +3031,7 @@ Do not modify the input objects.`,
                 "The override file is automatic only when no -f is given.",
                 "Correct: passing -f switches off the automatic override; list it explicitly if you want it.",
                 "Compose doesn't partially apply files.",
-                "Compose files don't list other files to include this way; the -f list decides.",
+                "compose.prod.yaml doesn't list the override. Compose has a separate include element for loading other files, but the automatic override is off whenever you pass -f.",
               ],
               explain: "Automatic override loading happens only without -f. Verify the result with docker compose config.",
             },
@@ -2974,7 +3063,7 @@ Do not modify the input objects.`,
 - **Git.** A committed \`.env\` or \`compose.yaml\` with real passwords stays in history even after you delete it. Commit an \`.env.example\` with dummy values instead, and list real files in \`.gitignore\` and \`.dockerignore\`.
 - **Logs and error pages.** Don't print the environment at start-up.
 
-If a secret leaks, removing it is not enough. **Rotate it**: issue a new credential and revoke the old one.
+If a secret leaks, removing it is not enough. **Rotate it**: issue a new credential and revoke the old one. For Postgres, changing the secret file isn't enough: the image reads it only when the data directory is empty. Change the password in the database first, for example with \`\\password orders\` in \`psql\`, then update the file and recreate the services that read it.
 
 ## Run-time secrets with Compose
 
@@ -3020,7 +3109,29 @@ def read_secret(name: str) -> str:
     return value
 \`\`\`
 
-\`secrets/db_password.txt\` lives only on the machine running Compose and is ignored by Git. Only services that list the secret can read it, and it never appears in \`docker inspect\`'s environment list.
+\`secrets/db_password.txt\` lives only on the machine running Compose. List \`secrets/\` in both \`.gitignore\` and \`.dockerignore\`: the folder sits inside the build context, so \`COPY . .\` would otherwise bake the password into an image layer. Only services that list the secret can read it, and it never appears in \`docker inspect\`'s environment list.
+
+:::warning Permission denied on a secret file
+Compose bind-mounts a file-based secret, so the file keeps its host owner and permissions, and Compose ignores \`uid\`, \`gid\` and \`mode\` for it. On a Linux host, an API running as UID 10001 can't read a file that only UID 1000 may read. Run the API as the file's owner, for example with \`user:\` in Compose, or give the container's UID or group read access. Compose applies those three settings only to secrets with an \`environment:\` source, and current versions refuse that source in a service with \`read_only: true\`.
+:::
+
+## Check the image for a leaked secret
+
+\`docker inspect\` and \`docker history\` show settings and commands, not the files in each layer. Listing the final filesystem misses a file that a later step deleted. So save the image and search every layer for the secret itself:
+
+\`\`\`bash
+check="\$(mktemp -d)"     # outside the build context
+docker image save -o "\$check/image.tar" orders-api:dev
+mkdir "\$check/image" && tar -xf "\$check/image.tar" -C "\$check/image"
+find "\$check/image" -type f | while read -r part; do
+  tar -tf "\$part" 2>/dev/null | grep -E '(^|/)(secrets/|\\.env\$)'
+  { cat "\$part"; tar -xOf "\$part" 2>/dev/null; } |
+    grep -aFf secrets/db_password.txt >/dev/null && echo "LEAK in \$part"
+done
+rm -rf "\${check:?}"     # the folder mktemp made; :? stops if the name is empty
+\`\`\`
+
+It should print nothing, not even an error. A path means a \`secrets/\` folder or \`.env\` file is in a layer; \`LEAK\` means the password is. The password file must hold one line, with no blank lines.
 
 ## Build-time secrets
 
@@ -3028,7 +3139,7 @@ Sometimes the *build* needs a credential, such as a token for a private package 
 
 \`\`\`dockerfile
 # syntax=docker/dockerfile:1
-FROM node:22-slim
+FROM node:26-slim
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN --mount=type=secret,id=npmrc,target=/root/.npmrc npm ci --omit=dev
@@ -3049,13 +3160,13 @@ Reproducible builds need every input pinned:
 |---|---|---|
 | App packages | A lockfile (\`package-lock.json\`, \`poetry.lock\`) or \`requirements.txt\` with exact versions, ideally hashes; install with \`npm ci\` or \`pip install --require-hashes\` | Dependency update pull requests |
 | Base image | A specific tag, plus a digest for exact bytes | Dependabot or Renovate proposals |
-| Service images in Compose | A specific tag such as \`postgres:16.4\`, not \`postgres\` or \`latest\` | The same, reviewed and tested |
+| Service images in Compose | A specific tag such as \`postgres:16.16\`, not \`postgres\` or \`latest\` | The same, reviewed and tested |
 
 \`npm ci\` fails if \`package-lock.json\` and \`package.json\` disagree, instead of silently rewriting the lock as \`npm install\` can. Pinning without updating, however, just freezes old vulnerabilities in place. Pair every pin with an automated, reviewed update process. GitHub's Dependabot can propose updates for ecosystems including npm, pip and Docker base images, configured with a small \`.github/dependabot.yml\` file.
 
 ## Try it (statically checked; YAML parsed)
 
-In a throwaway folder, create \`secrets/db_password.txt\` containing \`example-not-a-real-password\`, add \`secrets/\` to \`.gitignore\`, and start the \`db\` service above with \`docker compose up -d db\`. Then compare \`docker compose exec db cat /run/secrets/db_password\` (the file is there) with \`docker compose exec db env | grep POSTGRES\` (no password in the environment, only the \`_FILE\` path). Finish with \`docker compose down -v\`.`,
+In a throwaway folder, create \`secrets/db_password.txt\` containing \`example-not-a-real-password\`, add \`secrets/\` to \`.gitignore\` and \`.dockerignore\`, and start the \`db\` service above with \`docker compose up -d db\`. Then compare \`docker compose exec db cat /run/secrets/db_password\` (the file is there) with \`docker compose exec db env | grep POSTGRES\` (no password in the environment, only the \`_FILE\` path). Finish with \`docker compose down -v\`.`,
           keyTerms: [
             { term: "Compose secret", definition: "A value Compose mounts as a file, by default under /run/secrets/, only into services that request it." },
             { term: "Build secret", definition: "A credential BuildKit mounts for one RUN step without storing it in any image layer." },
@@ -3103,6 +3214,10 @@ Instructions are case-insensitive. Ignore comment lines starting with \`#\`. Ass
               { name: "harmless ENV is fine", check: `find_leaks("ENV LOG_LEVEL=info PORT=8000") == []` },
               { name: "copying .env or keys is flagged", check: `find_leaks("COPY .env ./\\nCOPY src ./src\\nADD certs/server.pem /etc/ssl/\\nCOPY id_rsa /root/.ssh/") == [1, 3, 4]` },
               { name: "comments are ignored", check: `find_leaks("# ENV SECRET_KEY=x\\nCOPY . .") == []` },
+              { name: "SECRET and KEY names are flagged too", check: `find_leaks("ENV CLIENT_SECRET=x\\nENV SIGNING_KEY=y") == [1, 2]` },
+              { name: "an empty value is not a leak", check: `find_leaks("ENV API_TOKEN=") == []` },
+              { name: "the destination is not a source", check: `find_leaks("COPY env.sample .env") == []` },
+              { name: "every pair on an ENV line is checked", check: `find_leaks("ENV PORT=1 API_KEY=x") == [1]` },
             ],
             hints: ["Split each line on whitespace; the first word is the instruction.", "For COPY and ADD, the last argument is the destination; skip flags such as --chown."],
           },
@@ -3182,7 +3297,7 @@ Instructions are case-insensitive. Ignore comment lines starting with \`#\`. Ass
             type: "debug",
             prompt: "The API should wait until Postgres accepts connections. Click the line that makes the wait ineffective.",
             language: "text",
-            code: "services:\n  db:\n    image: postgres:16\n    healthcheck:\n      test: [\"CMD-SHELL\", \"pg_isready -U orders\"]\n  api:\n    build: .\n    depends_on:\n      db:\n        condition: service_started",
+            code: "services:\n  db:\n    image: postgres:16\n    healthcheck:\n      test: [\"CMD-SHELL\", \"pg_isready -h 127.0.0.1 -U orders\"]\n  api:\n    build: .\n    depends_on:\n      db:\n        condition: service_started",
             answerLine: 10,
             fix: "        condition: service_healthy",
             explain: "service_started only waits for the container to start. service_healthy waits for the healthcheck to pass.",
@@ -3193,14 +3308,14 @@ Instructions are case-insensitive. Ignore comment lines starting with \`#\`. Ass
             options: [
               "image is app:dev",
               "ports contains both 8000:8000 and 9229:9229",
-              "LOG_LEVEL is debug",
+              "LOG_LEVEL is info",
               "ports contains only 9229:9229",
             ],
-            answers: [0, 1, 2],
+            answers: [0, 1],
             feedback: [
               "Correct: single values are replaced.",
               "Correct: ports are concatenated.",
-              "Correct: environment merges by key, and the later file wins.",
+              "environment merges by key and the later file wins, so LOG_LEVEL is debug.",
               "ports are concatenated, not replaced.",
             ],
             explain: "Replace single values, concatenate ports, merge environment by key.",
@@ -3287,10 +3402,12 @@ FROM python:3.12-slim
 RUN groupadd --system --gid 10001 app \\
  && useradd --system --uid 10001 --gid app --no-create-home app
 WORKDIR /app
-COPY --chown=app:app . .
+COPY . .
 USER 10001:10001
 CMD ["python", "-m", "app"]
 \`\`\`
+
+\`COPY . .\` leaves the code owned by root, so a compromised app can read it but not rewrite it. Use \`chown\` only on directories the app must write to.
 
 Using a **numeric** UID in \`USER\` lets platforms verify that the image doesn't run as root without needing to read \`/etc/passwd\`. On a normal Linux system, a non-root process can't bind ports below 1024. Recent Docker Engine versions relax this inside containers, but host networking, other container runtimes and many orchestrators don't, so the portable choice is to listen on a high port such as 8000 or 8080 and map whatever external port you need at run time.
 
@@ -3309,11 +3426,29 @@ docker run -d --name api \\
 - \`--cap-drop ALL\` removes all Linux **capabilities**, the fine-grained pieces of root's power. Docker already drops many by default; dropping all and adding back only what is needed (\`--cap-add\`) is stricter. Most web apps need none.
 - \`--security-opt no-new-privileges\` stops processes from gaining privileges through setuid binaries, so \`su\` and \`sudo\` stop working inside the container.
 
-The Compose equivalents are \`read_only: true\`, \`tmpfs\`, \`cap_drop\`, \`security_opt\` and \`user\`.
+The same settings in Compose:
+
+\`\`\`yaml
+services:
+  api:
+    image: orders-api:1.4.2
+    user: "10001:10001"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges
+    ports:
+      - "127.0.0.1:8000:8000"
+\`\`\`
+
+Apply them to your own API first. Database images often start as root and need some capabilities to prepare their data directory, so test before you harden those.
 
 ## Options that remove isolation
 
-A common misconception is that "it's in a container, so it's sandboxed" whatever the flags. These options effectively hand over the host:
+A common misconception is that "it's in a container, so it's sandboxed" whatever the flags. These options remove isolation. \`--privileged\`, the Docker socket and a mount of \`/\` effectively hand over the host:
 
 - \`--privileged\` gives the container all capabilities and access to host devices.
 - Mounting \`/var/run/docker.sock\` lets the container control the Docker daemon, which means starting a privileged container that mounts the host's root filesystem. Treat it as root on the host.
@@ -3324,7 +3459,7 @@ If a third-party image's instructions ask for one of these, find out exactly why
 
 ## Scanning images and SBOMs
 
-Your image contains hundreds of packages you didn't write. **Image scanners** compare those packages against vulnerability databases. Docker Scout is included with Docker Desktop and available as a CLI plugin for Docker Engine on Linux:
+Your image contains hundreds of packages you didn't write. **Image scanners** compare those packages against vulnerability databases. Docker Scout is included with Docker Desktop and available as a CLI plugin for Docker Engine on Linux. Sign in with \`docker login\` first:
 
 \`\`\`bash
 docker scout quickview orders-api:1.4.2   # summary of vulnerabilities by severity
@@ -3368,7 +3503,7 @@ Each command creates a disposable container (\`--rm\`), so nothing is left behin
               { text: "Bind-mounting the host's / into the container", category: "Weakens isolation" },
             ],
             explain:
-              "Non-root users, read-only filesystems, dropped capabilities and no-new-privileges all shrink what a compromised process can do. Docker socket access, --privileged, host namespaces and broad host mounts hand the container control of the host.",
+              "Non-root users, read-only filesystems, dropped capabilities and no-new-privileges all shrink what a compromised process can do. Docker socket access, --privileged and a mount of the host's / effectively hand the container control of the host. A shared host namespace such as --pid host removes one layer of isolation.",
           },
           check: [
             {
@@ -3472,7 +3607,7 @@ docker run -d --name api --memory 512m --cpus 1.5 --pids-limit 200 orders-api:1.
 docker stats --no-stream                 # current CPU, memory and limits per container
 \`\`\`
 
-- \`--memory\` is a hard limit. If the container's processes exceed it, the kernel's OOM killer ends a process with SIGKILL. The container exits with code **137**, and \`docker inspect --format '{{.State.OOMKilled}}' api\` prints \`true\`.
+- \`--memory\` is a hard limit on RAM. If the host has swap, the container may also use the same amount again as swap; set \`--memory-swap\` to the same value to prevent that. If the container's processes exceed the limit, the kernel's OOM killer ends a process with SIGKILL. The container exits with code **137**, and \`docker inspect --format '{{.State.OOMKilled}}' api\` prints \`true\`.
 - \`--cpus\` caps CPU time. Exceeding it doesn't kill anything; the container is throttled and becomes slower.
 - \`--pids-limit\` caps the number of processes, which stops a fork bomb.
 
@@ -3495,12 +3630,12 @@ Language runtimes need to know about limits too. Modern Java versions read the c
 ## Try it (statically checked)
 
 \`\`\`bash
-docker run --name oom-demo --memory 32m alpine sh -c 'x=a; while true; do x="$x$x"; done'
+docker run --name oom-demo --memory 32m --memory-swap 32m alpine sh -c 'x=a; while true; do x="$x$x"; done'
 docker inspect --format 'exit={{.State.ExitCode}} oom={{.State.OOMKilled}}' oom-demo
 docker rm oom-demo
 \`\`\`
 
-The shell doubles a string until it exceeds 32 MiB. Expect \`exit=137 oom=true\`. Only this throwaway container is affected.`,
+The shell doubles a string until it exceeds 32 MiB. You should typically see \`exit=137 oom=true\`. Only this throwaway container is affected.`,
           keyTerms: [
             { term: "HEALTHCHECK", definition: "A Dockerfile instruction that defines the default healthcheck for containers from the image." },
             { term: "OOM kill", definition: "The kernel ending a process because its cgroup exceeded its memory limit; the container exits with 137." },
@@ -3545,10 +3680,10 @@ def restart_on_daemon_start(policy, manually_stopped):
               { name: "no never restarts", check: `should_restart("no", 1, False, 0) is False` },
               { name: "on-failure ignores clean exits", check: `should_restart("on-failure", 0, False, 0) is False and should_restart("on-failure", 2, False, 0) is True` },
               { name: "on-failure:N stops at the limit", check: `should_restart("on-failure:3", 1, False, 2) is True and should_restart("on-failure:3", 1, False, 3) is False` },
-              { name: "always restarts even after exit 0", check: `should_restart("always", 0, False, 7) is True` },
+              { name: "always and unless-stopped restart even after exit 0", check: `should_restart("always", 0, False, 7) is True and should_restart("unless-stopped", 0, False, 0) is True` },
               { name: "manual stop suspends every policy", check: `should_restart("always", 137, True, 0) is False and should_restart("unless-stopped", 1, True, 0) is False` },
               { name: "daemon restart: always vs unless-stopped", check: `restart_on_daemon_start("always", True) is True and restart_on_daemon_start("unless-stopped", True) is False and restart_on_daemon_start("unless-stopped", False) is True` },
-              { name: "daemon restart: on-failure and no stay down", check: `restart_on_daemon_start("on-failure", False) is False and restart_on_daemon_start("no", False) is False` },
+              { name: "daemon restart: on-failure and no stay down", check: `restart_on_daemon_start("on-failure", False) is False and restart_on_daemon_start("on-failure:3", False) is False and restart_on_daemon_start("no", False) is False` },
             ],
             hints: ["Handle manual stops and policy 'no' first.", "Split 'on-failure:3' on ':' to get the limit."],
           },
@@ -3617,7 +3752,7 @@ A common misconception is that deploying \`:latest\` is fine because "it's alway
 | Commit SHA | \`sha-3f2a1c9\` | Never | Tracing an image back to its exact commit; pre-release testing |
 | \`latest\` | \`latest\` | Yes | Convenience for humans only; never for deployments |
 
-Version numbers follow Semantic Versioning: MAJOR.MINOR.PATCH. Pre-releases such as \`2.0.0-rc.1\` should not move the \`2\` or \`latest\` tags. For deployments, the strongest reference is the **digest** printed by \`docker push\`: pulling \`ghcr.io/example-org/orders-api@sha256:...\` always gives the same bytes.
+Version numbers follow Semantic Versioning: MAJOR.MINOR.PATCH. Pre-releases such as \`2.0.0-rc.1\` should not move the \`2\` or \`latest\` tags. When you patch an older line, such as 1.4.3 after 2.0.0, don't move \`latest\` back to it either. For deployments, the strongest reference is the **digest** printed by \`docker push\`: pulling \`ghcr.io/example-org/orders-api@sha256:...\` always gives the same bytes.
 
 ## Labels: metadata that travels with the image
 
@@ -3632,6 +3767,13 @@ LABEL org.opencontainers.image.source="https://github.com/example-org/orders-api
       org.opencontainers.image.licenses="MIT"
 \`\`\`
 
+Pass the values when you build. Without them, the labels stay \`dev\` and \`unknown\`:
+
+\`\`\`bash
+docker build --build-arg VERSION=1.4.2 \\
+  --build-arg REVISION="\$(git rev-parse HEAD)" -t orders-api:1.4.2 .
+\`\`\`
+
 GitHub's documentation notes that \`org.opencontainers.image.source\` connects a package on ghcr.io to its repository.
 
 ## Authenticating safely
@@ -3639,12 +3781,13 @@ GitHub's documentation notes that \`org.opencontainers.image.source\` connects a
 Never type a token as a command-line argument: it lands in your shell history and may appear in process listings. Pipe it to \`--password-stdin\` instead:
 
 \`\`\`bash
-# GHCR_TOKEN holds a personal access token with only the package scopes you need.
+# GHCR_TOKEN holds a personal access token (classic) with only write:packages.
+# ghcr.io doesn't accept fine-grained personal access tokens.
 # Example values only: do not run this against a real account during the course.
 printf '%s' "\$GHCR_TOKEN" | docker login ghcr.io -u example-user --password-stdin
 
-docker tag orders-api:dev ghcr.io/example-org/orders-api:1.4.2
-docker tag orders-api:dev ghcr.io/example-org/orders-api:sha-3f2a1c9
+docker tag orders-api:1.4.2 ghcr.io/example-org/orders-api:1.4.2
+docker tag orders-api:1.4.2 ghcr.io/example-org/orders-api:sha-3f2a1c9
 docker push ghcr.io/example-org/orders-api:1.4.2
 docker push ghcr.io/example-org/orders-api:sha-3f2a1c9
 \`\`\`
@@ -3653,7 +3796,7 @@ docker push ghcr.io/example-org/orders-api:sha-3f2a1c9
 
 ## Visibility and least privilege
 
-Check a package's visibility before the first push. On ghcr.io, a new package's visibility and access settings are managed separately from the repository, so confirm whether it should be public or private rather than assuming. Give tokens only the scopes they need (pushing packages, not administering the whole account), set an expiry date, and keep them in a password manager or your CI platform's secret store. If a token is ever printed in a log or committed, revoke it immediately and create a new one.
+Check a package's visibility before the first push. On ghcr.io, a new package is private by default, and an image pushed from the command line isn't linked to a repository unless you connect it, for example with the \`source\` label. Confirm whether it should be public or private rather than assuming. Give tokens only the scopes they need (pushing packages, not administering the whole account), set an expiry date, and keep them in a password manager or your CI platform's secret store. If a token is ever printed in a log or committed, revoke it immediately and create a new one.
 
 ## Building for several platforms
 
@@ -3671,16 +3814,16 @@ Each machine pulls the variant for its own architecture automatically.
 Practise pushing without touching any real account by running the official registry image locally, bound to loopback:
 
 \`\`\`bash
-docker run -d --name practice-registry -p 127.0.0.1:5000:5000 registry:2
-docker pull alpine:3.20
-docker tag alpine:3.20 localhost:5000/practice/alpine:3.20
-docker push localhost:5000/practice/alpine:3.20      # prints a digest
-docker image rm localhost:5000/practice/alpine:3.20
-docker pull localhost:5000/practice/alpine:3.20      # pulled back from your registry
+docker run -d --name practice-registry -p 127.0.0.1:5000:5000 registry:3
+docker pull alpine:3.24
+docker tag alpine:3.24 localhost:5000/practice/alpine:3.24
+docker push localhost:5000/practice/alpine:3.24      # prints a digest
+docker image rm localhost:5000/practice/alpine:3.24
+docker pull localhost:5000/practice/alpine:3.24      # pulled back from your registry
 docker rm -f practice-registry
 \`\`\`
 
-Docker treats \`localhost\` registries as allowed over plain HTTP, so no TLS setup is needed for this exercise. Any other registry should use HTTPS.`,
+Docker treats \`localhost\` registries as allowed over plain HTTP, so no TLS setup is needed for this exercise. Any other registry should use HTTPS. If port 5000 is already taken on your machine, publish \`127.0.0.1:5001:5000\` and use \`localhost:5001\` in the image names.`,
           keyTerms: [
             { term: "Semantic Versioning", definition: "MAJOR.MINOR.PATCH version numbers whose changes signal breaking changes, new features and fixes." },
             { term: "OCI labels", definition: "Standard org.opencontainers.image.* metadata keys such as source, version and revision." },
@@ -3693,7 +3836,7 @@ Docker treats \`localhost\` registries as allowed over plain HTTP, so no TLS set
             prompt: `Write \`releaseTags(version, sha)\` that returns the tags to push for a build, following the lesson's scheme:
 
 - Always include the full \`version\` and \`"sha-"\` plus the first 7 characters of \`sha\`.
-- For a stable version \`MAJOR.MINOR.PATCH\` (digits only), also include \`"MAJOR.MINOR"\`, \`"MAJOR"\` and \`"latest"\`.
+- For a stable version \`MAJOR.MINOR.PATCH\` (digits only), assume it is the newest release and also include \`"MAJOR.MINOR"\`, \`"MAJOR"\` and \`"latest"\`.
 - For a pre-release (anything with a \`-\`, such as \`2.0.0-rc.1\`), include only the full version and the SHA tag.
 
 Order: full version, \`MAJOR.MINOR\`, \`MAJOR\`, \`latest\`, then the SHA tag (skipping any that don't apply).`,
@@ -3710,6 +3853,7 @@ Order: full version, \`MAJOR.MINOR\`, \`MAJOR\`, \`latest\`, then the SHA tag (s
             tests: [
               { name: "stable release gets moving tags", check: `JSON.stringify(releaseTags("1.4.2", "3f2a1c9e8b7d6a5f")) === '["1.4.2","1.4","1","latest","sha-3f2a1c9"]'` },
               { name: "pre-release does not move stable tags", check: `JSON.stringify(releaseTags("2.0.0-rc.1", "abcdef1234567")) === '["2.0.0-rc.1","sha-abcdef1"]'` },
+              { name: "any pre-release label counts, not only rc", check: `JSON.stringify(releaseTags("2.0.0-beta.1", "abcdef1234567")) === '["2.0.0-beta.1","sha-abcdef1"]'` },
               { name: "multi-digit parts work", check: `JSON.stringify(releaseTags("10.12.3", "0123456789")) === '["10.12.3","10.12","10","latest","sha-0123456"]'` },
               { name: "SHA tag uses seven characters", check: `releaseTags("0.1.0", "ffffffffff").includes("sha-fffffff")` },
             ],
@@ -3810,7 +3954,7 @@ c=137
 | 127 | The command wasn't found | \`CMD\`/\`ENTRYPOINT\` path, a typo, a binary missing from a slim image |
 | 137 | SIGKILL (128 + 9) | \`OOMKilled\`; or \`docker kill\`; or SIGTERM ignored until the stop timeout |
 | 139 | SIGSEGV (128 + 11), a segmentation fault | Native code built for another libc or architecture |
-| 143 | SIGTERM (128 + 15) | Normal after \`docker stop\` if the app doesn't exit with its own code |
+| 143 | SIGTERM (128 + 15) | Usually a normal \`docker stop\`: the app or an init such as \`--init\` acted on SIGTERM. An app that is PID 1 with no handler ignores it and ends as 137 |
 
 ## Classic "works on my machine" causes
 
@@ -3868,14 +4012,14 @@ Run the exit-code snippet above in any terminal; it needs no Docker. If you have
               options: [
                 "The bind mount of ./ over /app hides the image's node_modules",
                 "The image was built for the wrong CPU architecture",
-                "express needs a newer Docker version than you have",
+                "npm ci --omit=dev left express out when the image was built",
                 "Compose installs dependencies only on the first up, so later runs skip node_modules",
               ],
               answer: 0,
               feedback: [
                 "Correct: a bind mount replaces the image's /app with your folder, which has no (or different) node_modules. Add a volume for /app/node_modules or mount only src.",
                 "An architecture problem would show up as slow emulation, exec format errors or crashes, not a missing module.",
-                "Node modules don't depend on the Docker version.",
+                "--omit=dev skips only development dependencies, and an API needs express at run time. The image has its node_modules; the mount hides it.",
                 "Compose never installs dependencies; the Dockerfile's npm ci does that at build time.",
               ],
               explain: "Mounts hide whatever the image had at that path. Mount narrowly in development.",
@@ -3959,14 +4103,14 @@ Run the exit-code snippet above in any terminal; it needs no Docker. If you have
           },
           {
             type: "multi",
-            prompt: "For release 3.2.1 at commit 9c41e0d..., which tags fit the course's tagging scheme? Select all that apply.",
-            options: ["3.2.1", "3.2", "sha-9c41e0d", "3.2.1-latest", "prod"],
-            answers: [0, 1, 2],
+            prompt: "A team tags each stable release with its full version, moving minor and major version tags for consumers who want patches, and a tag that traces the image to its commit. Which tags fit this scheme for release 3.2.1 at commit 9c41e0d...? Select all that apply.",
+            options: ["3.2.1", "3.2", "sha-9c41e0d", "3", "prod"],
+            answers: [0, 1, 2, 3],
             feedback: [
               "Correct: the immutable full version.",
               "Correct: the minor tag moves to the newest patch.",
               "Correct: traces the image to its commit.",
-              "Mixing a version and latest in one tag is meaningless and not part of the scheme.",
+              "Correct: the major tag moves to the newest 3.x.y release.",
               "An environment name says where an image runs, not what it contains, and it moves with every deployment. It isn't part of the scheme.",
             ],
             explain: "Full version, moving minor/major tags, and an immutable SHA tag.",
@@ -4031,14 +4175,16 @@ Deliver a public or portfolio-ready repository containing:
 - a **Makefile or scripts** for the common tasks;
 - a **README** that explains how to run it, how configuration works, and how to troubleshoot the five most likely failures.
 
-Work only on your own machine or a throwaway VM, use example credentials such as \`example-not-a-real-password\`, and if you publish an image, publish it under your own account or to a local practice registry.`,
+Work only on your own machine or a throwaway VM, use example credentials such as \`example-not-a-real-password\`, and if you publish an image, publish it under your own account or to a local practice registry.
+
+One hazard to plan for: on a Linux host, your non-root API may get "permission denied" on the password file, because a file-based Compose secret keeps its host owner and permissions. Module 4 explains the fix. Describe it in your README.`,
     requirements: [
       "The API image uses a multi-stage Dockerfile: build tooling and dev dependencies are absent from the final stage, and docker history shows no compiler layers",
       "The final image runs as a numeric non-root user (USER with a UID, not 0) and the app listens on a port above 1024",
       "compose.yaml defines api, db (PostgreSQL) and cache (Redis) services; db and cache have healthchecks, and api depends on them with condition: service_healthy",
       "Database data is stored in a named volume and survives docker compose down followed by docker compose up",
       "No secret appears in the image, the Git history, or docker inspect's environment list: the database password is supplied through a Compose secret and read via a _FILE variable",
-      "A .dockerignore excludes .git, .env files, local dependencies and build output",
+      "A .dockerignore excludes .git, .env files, the secrets/ folder, local dependencies and build output",
       "A Makefile (or scripts folder) provides at least up, down, logs, test and clean targets, and clean never deletes volumes without an explicit, documented confirmation",
       "The README documents every environment variable, how to run in development and production modes, and a troubleshooting section covering at least five failure scenarios",
     ],
@@ -4051,7 +4197,7 @@ Work only on your own machine or a throwaway VM, use example credentials such as
           "docker build succeeds and a second build after a code-only change reuses the dependency install layer (shown as CACHED)",
           "docker run --rm <image> id (or whoami) shows a non-root user",
           "docker history <image> shows no compiler or dev-dependency layers in the final image",
-          "The context sent to the builder contains no .env, .git or node_modules/venv folders",
+          "The context sent to the builder contains no .env files and no secrets/, .git or node_modules/venv folders",
         ],
       },
       {
@@ -4106,8 +4252,8 @@ Work only on your own machine or a throwaway VM, use example credentials such as
       },
       {
         name: "Secrets audit",
-        steps: "Run docker inspect on the api and db containers, docker history --no-trunc on the API image, and search the Git history for the password string.",
-        expected: "The password appears in none of them; only the *_FILE paths are visible.",
+        steps: "Run docker inspect on the api and db containers, docker history --no-trunc on the API image, and search the Git history for the password string. Then save the API image and search every layer with the script from the secrets lesson in Module 4.",
+        expected: "The password appears in none of them, and only the *_FILE paths are visible. The layer search prints nothing, not even an error: no layer holds the password, a secrets/ folder or a .env file, even one that a later step deleted.",
       },
       {
         name: "Non-root and read-only",
@@ -4141,8 +4287,8 @@ Work only on your own machine or a throwaway VM, use example credentials such as
         criterion: "Configuration and secrets",
         levels: {
           excellent: "Every setting documented with defaults; secrets delivered as files via Compose secrets and _FILE variables; nothing sensitive in Git, the image or inspect output; .dockerignore and .gitignore cover secrets.",
-          proficient: "Settings documented and secrets kept out of Git and the image, though some passed as environment variables.",
-          developing: "Credentials committed, baked into the image, or undocumented configuration.",
+          proficient: "The database password is delivered as a file and kept out of Git, the image and docker inspect's environment list; some settings lack a documented default.",
+          developing: "Credentials committed, baked into the image or passed as plain environment variables, or undocumented configuration.",
         },
       },
       {
@@ -4372,12 +4518,11 @@ Work only on your own machine or a throwaway VM, use example credentials such as
         prompt: "Order the steps to publish a release image safely.",
         items: [
           "Build the image and run its tests",
-          "Tag it with the full version and a sha- tag",
-          "Log in with a least-privilege token via --password-stdin",
+          "Tag it with the full version and a sha- tag, and log in with a least-privilege token",
           "Push the tags and record the digest",
           "Deploy by version tag or digest, never latest",
         ],
-        explain: "Build and test first, tag immutably, authenticate safely, push and record the digest, then deploy an immutable reference.",
+        explain: "Build and test first. Tagging and logging in can happen in either order, but both must come before the push. The push gives you the digest to record, and only then can you deploy that exact reference.",
       },
       {
         type: "short",

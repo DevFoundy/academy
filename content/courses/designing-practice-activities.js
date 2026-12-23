@@ -291,7 +291,7 @@ Production minutes rise from about 10 to roughly 35 to 45, depending on whether 
                 "Record the session so learners can rewatch the demonstration at their own pace before the quiz",
                 "After a short demonstration, learners build a new form from a specification, then compare it with a model",
                 "Add ten more multiple-choice questions at the end, each one covering a different part of the form the instructor built",
-                "Slow the instructor down and add regular pauses so learners can copy every line accurately before she moves on",
+                "Slow the instructor down and add regular pauses so learners can type along accurately before she moves on",
               ],
               answer: 1,
               feedback: [
@@ -306,9 +306,9 @@ Production minutes rise from about 10 to roughly 35 to 45, depending on whether 
               type: "single",
               prompt: "A colleague says, \"Research proves that expertise is just a matter of putting in enough hours of practice.\" What is the most accurate reply?",
               options: [
-                "Practice has no measurable effect on expertise; inborn talent is what separates experts from everyone else",
+                "Practice matters much less than talent, so it makes more sense to select gifted people than to train them",
                 "It is true for sport and music, so the same hours-based rule must also hold for school subjects and professions",
-                "That is correct: the research shows that accumulated hours of practice explain nearly all differences in performance",
+                "That is broadly right: accumulated hours of practice explain most of the differences in performance in most fields",
                 "Deliberate practice matters, but a meta-analysis found it explains only part of the differences, varying by domain",
               ],
               answer: 3,
@@ -441,7 +441,7 @@ Then she redesigns the practice. Students first label variables in two given exp
               prompt: "Which dimension of alignment did the practice miss most clearly?",
               options: [
                 "Integration",
-                "None: the learners simply needed more hours",
+                "Quantity of practice",
                 "Response",
                 "Conditions",
               ],
@@ -460,14 +460,14 @@ Then she redesigns the practice. Students first label variables in two given exp
               options: [
                 "Given an unfamiliar source and a question, write a short judgement of its reliability with reasons",
                 "Match ten familiar sources from the textbook to the dates on which they were written",
-                "Answer true or false: \"Primary sources are always more reliable than secondary ones\"",
+                "Sort ten sources from the textbook into primary and secondary, then check the answers",
                 "Copy out the five-point source-evaluation checklist from the textbook and learn it by heart for homework",
               ],
               answer: 0,
               feedback: [
                 "Correct: it asks for the same response (a reasoned judgement) with the same cue (a new source and a question).",
                 "Dates may support evaluation, but matching them is recall, not evaluation.",
-                "A single true-or-false item is recognition, and the statement itself is too absolute to be useful.",
+                "Sorting by category does not ask learners to judge reliability for a particular question.",
                 "Copying and memorising a checklist produce no judgement of a source at all.",
               ],
               explain: "The objective asks for evaluation of a source for a question. Only the task of writing a reasoned reliability judgement about an unfamiliar source asks learners to do that with material they have not seen before.",
@@ -620,7 +620,7 @@ Next week she will check each part again.
               prompt: "A practice set has a 75% average success rate. Why might a designer still need to look more closely?",
               options: [
                 "The average can hide items that are far too easy alongside others that are far too hard",
-                "Averages are always misleading, so a designer should never use them to judge a practice set",
+                "An average describes the learners rather than the items, so it says little about the set",
                 "75% is below Rosenshine's recommended figure, so the whole set must be too hard for these learners",
                 "A 75% success rate proves that the set contains desirable difficulties at the right level",
               ],
@@ -650,7 +650,7 @@ Next week she will check each part again.
             prompt: "What best explains the mismatch?",
             options: [
               "Watching built familiarity and confidence, but students never practised the technique",
-              "Confidence ratings are always accurate, so the practical itself must have been unfair to students",
+              "Confidence after the video was a sound measure of skill, so the practical was probably unfair",
               "The video was too short to cover the technique properly, so students missed some key steps",
               "Students were overconfident because the technique is too hard for most of them to learn",
             ],
@@ -725,15 +725,15 @@ Next week she will check each part again.
             options: [
               "Desirable, because the task matches the target performance exactly, which is what aligned practice should do",
               "Undesirable, because without the basics learners search blindly instead of doing the target thinking",
-              "Desirable: struggling is always good for learning, so learners giving up is simply part of the process",
-              "Neither: difficulty has no effect on learning, only the total time spent on the task does",
+              "Desirable, because the struggle makes learners work harder, which tends to strengthen later memory",
+              "Undesirable, because a report this complex should be spread over several shorter sessions",
             ],
             answer: 1,
             feedback: [
               "Alignment matters, but a novice needs part-tasks and support before the full task.",
               "Correct: without prerequisites, novices can only search blindly, which Sweller (1988) linked to overloaded working memory.",
               "Struggle is not always productive. Effort must go into the target thinking, with a reasonable chance of success.",
-              "Difficulty clearly affects learning; the question is whether it is the useful kind.",
+              "Length is not the cause. Spreading the task out does not supply the basics that learners are missing.",
             ],
             explain: "Difficulty is desirable only when learners can succeed with effort and the effort builds the target skill. Here a missing foundation makes it undesirable.",
           },
@@ -865,7 +865,7 @@ He runs the quiz like this:
               type: "single",
               prompt: "A teacher writes the item: \"Which organ pumps blood around the body? (a) Heart (b) Banana (c) Car (d) Cloud\". What is the main problem?",
               options: [
-                "Multiple-choice items can never support learning, however well the options are written",
+                "It is multiple choice, a format that tests recognition and so cannot help learners to remember",
                 "It has more than one correct answer, so learners cannot tell which of the options the teacher wants",
                 "The question is too hard for most learners and should be replaced with an easier one",
                 "The distractors are implausible, so it needs almost no retrieval and reveals no misunderstanding",
@@ -1013,7 +1013,7 @@ She says each answer aloud before flipping, keeps cards she misses in today's pi
                 category: "Answer given away",
               },
             ],
-            explain: "Atomic prompts ask for one idea. Ambiguous prompts have no clear target answer (many things happened in 1066). Prompts that state the answer, or ask learners to confirm a statement that is plainly true, allow recognition without retrieval. The two well-written prompts ask for one specific, checkable answer, and the ice question also requires understanding.",
+            explain: "Atomic prompts ask for one idea. Ambiguous prompts have no clear target answer (many things happened in 1066). Prompts that state the answer allow reading instead of retrieval, and a true-or-false prompt shows the answer and asks only for a judgement. The two well-written prompts ask for one specific, checkable answer, and the ice question also requires understanding.",
           },
           check: [
             {
@@ -1169,14 +1169,14 @@ One explanation goes: "The salt sucks the water out of the potato." The listener
               options: [
                 "Grading: learners would have tried harder and explained more carefully if the explanations were marked",
                 "Time pressure: the activity should have been shorter and more tightly focused",
-                "Nothing: generative activities simply do not work for adult learners in the workplace",
+                "A choice of format: adults explain well only when they can pick how to present ideas",
                 "Enough prior knowledge: learners need initial teaching before they can generate useful explanations",
               ],
               answer: 3,
               feedback: [
                 "Effort cannot produce an explanation of something not yet understood.",
                 "Making it shorter would not give learners the knowledge they lacked.",
-                "Generative activities can work for adults when the conditions are met.",
+                "The lesson's conditions concern prior knowledge and guidance, not a choice of format.",
                 "Correct: generative tasks work after initial understanding, not as a replacement for it.",
               ],
               explain: "Generative activities depend on prior knowledge, specific prompts, a model and a check for accuracy. Here the first condition was missing.",
@@ -1237,7 +1237,7 @@ One explanation goes: "The salt sucks the water out of the potato." The listener
             options: [
               "It only helps if the scores are recorded and returned to pupils afterwards",
               "It can still improve later learning of the material, even though pupils mostly failed it",
-              "It was a waste of time, because pupils could not answer the questions and so learned nothing",
+              "It helps only if pupils can already answer most of the questions before the unit begins",
               "It harmed learning by making pupils remember the wrong answers they guessed on the quiz",
             ],
             answer: 1,
@@ -1281,14 +1281,14 @@ One explanation goes: "The salt sucks the water out of the potato." The listener
               "A model explanation or checklist so learners can check their explanations for accuracy",
               "Remove the activity, because self-explanation does not work for maths",
               "Ask learners to copy the worked example instead, so their notes contain no errors",
-              "Nothing: generating an explanation is enough, whether or not it is right",
+              "A mark for length, so that learners write fuller explanations each time",
             ],
             answer: 0,
             feedback: [
               "Correct: generative activities need a check, because fluent explanations can be wrong.",
               "Self-explanation is well supported; it just needs the right conditions.",
               "Copying removes the generative thinking that makes the activity worthwhile.",
-              "Uncorrected wrong explanations can be learned.",
+              "A longer explanation can still be wrong, and an uncorrected error can be learned.",
             ],
             explain: "Generative activities need prior knowledge, specific prompts, a model and a check for accuracy.",
           },
@@ -1432,7 +1432,7 @@ The second example varies the surface (a coat rather than a fee) and adds a new 
               options: [
                 "It targets the most common error and makes learners explain the reason for a key step",
                 "It makes the example longer, so learners spend more time reading each of its later steps",
-                "It replaces the need for any practice problems once the worked example has been studied",
+                "It lets learners move straight to the final assessment once they have read the example",
                 "It checks whether learners can do the division accurately and quickly without a calculator",
               ],
               answer: 0,
@@ -1497,7 +1497,7 @@ He builds a backward-faded sequence of five problems, each with new values:
 
 Problem 2 might read: "A 9 V supply feeds resistors of 1 Ω and 2 Ω in series. Total resistance: 1 + 2 = 3 Ω. Current: 9 ÷ 3 = 3 A. Now find the voltage across the 2 Ω resistor." *(3 A × 2 Ω = 6 V.)*
 
-Tomasz also sets a **decision rule**. An apprentice moves to the next problem after completing their steps correctly. If they get a step wrong, they check against the worked answer, explain the error in one sentence, and try another problem at the same stage. Fast learners can therefore reach independent problems after four items, while others get more support where they need it.
+Tomasz also sets a **decision rule**. An apprentice moves to the next problem after completing their steps correctly. If they get a step wrong, they check against the worked answer, explain the error in one sentence, and try another problem at the same stage. Fast learners can therefore reach an independent problem at the fourth item, while others get more support where they need it.
 
 He adds one self-explanation prompt to Problem 1: "Why must you find the total resistance before the current?" Learners who skip this reasoning tend to divide by one resistor instead of the total.
 
@@ -1533,17 +1533,19 @@ He adds one self-explanation prompt to Problem 1: "Why must you find the total r
             },
           ],
           exercise: {
-            type: "order",
-            title: "Build a backward-faded sequence",
-            prompt: "A procedure has three steps. Put these practice items in the order a backward-faded sequence would use.",
+            type: "classify",
+            title: "Which sequences are backward-faded?",
+            prompt: "Each item describes what learners do on a run of problems after studying a full worked example. Decide whether the sequence is backward-faded.",
+            categories: ["Backward-faded", "Not backward-faded"],
             items: [
-              "Fully worked example: all three steps shown",
-              "Steps 1 and 2 shown; learner completes step 3",
-              "Step 1 shown; learner completes steps 2 and 3",
-              "Learner completes all three steps",
-              "Learner solves a whole problem in a new context",
+              { text: "Three-step calculation: learners do step 3; then steps 2 and 3; then the whole problem", category: "Backward-faded" },
+              { text: "Three-step calculation: learners do step 1; then steps 1 and 2; then the whole problem", category: "Not backward-faded" },
+              { text: "Email reply with a greeting, an answer and a sign-off: learners write the sign-off; then the answer and sign-off; then the whole reply", category: "Backward-faded" },
+              { text: "Five-step calculation: learners do step 5; then all five steps", category: "Not backward-faded" },
+              { text: "Four-step calculation: learners do step 4 each time, while the numbers get harder", category: "Not backward-faded" },
+              { text: "Four-step calculation: learners do step 4; then 3 and 4; then 2, 3 and 4; then the whole problem, with numbers of similar difficulty", category: "Backward-faded" },
             ],
-            explain: "Backward fading removes the last step first, then the last two, until learners solve whole problems. A final problem in a new context checks that the skill transfers beyond the practised surface.",
+            explain: "Backward fading hands over the last step first, then one more step on each problem. Handing over step 1 first fades from the wrong end, jumping from one step to five removes too much support at once, and harder numbers change the difficulty without changing the support.",
           },
           check: [
             {
@@ -1731,10 +1733,10 @@ Next, he varies the surface while keeping the structure: salaries in a small com
               type: "single",
               prompt: "Gick and Holyoak (1980) found that few people used an analogous story to solve a new problem unless they were given a hint. What should a practice designer conclude?",
               options: [
-                "Learners should only practise with a single, typical example so they are not confused",
+                "One clear, typical example is the safest base, because more stories can confuse learners",
                 "Learners need explicit prompts to compare cases and look for shared structure",
                 "Hints make learners dependent on the teacher and should be avoided in practice",
-                "Analogies never help learners solve new problems, so stories should be left out",
+                "Stories distract from the method, so practice should present new problems without them",
               ],
               answer: 1,
               feedback: [
@@ -1762,8 +1764,8 @@ Next, he varies the surface while keeping the structure: salaries in a small com
             options: [
               "Worked examples are shorter than problems, so learners finish sooner and have more time left over for other topics",
               "Unaided novices often search in ways that use up working memory, so they have little left to learn the pattern",
-              "Novices do not need to practise at all once they have seen a clear, complete example",
-              "Problems are only useful for experts, who already know which method each one needs",
+              "A clear, complete example teaches the method, so later practice can be kept to a minimum",
+              "Solving problems mainly tests what is already known, so it teaches beginners little",
             ],
             answer: 1,
             feedback: [
@@ -1793,7 +1795,7 @@ Next, he varies the surface while keeping the structure: salaries in a small com
             options: [
               "The nurses need longer worked examples that spell out every step of the calculations they already do daily",
               "The expertise reversal effect: guidance that helps novices can be redundant for experienced learners",
-              "Worked examples never help adults, who learn better by solving problems from the very start",
+              "Adults learn better by solving problems, so worked examples suit school pupils more than staff",
               "The nurses are overconfident about their skill and should be made to study every example carefully first",
             ],
             answer: 1,
@@ -1836,7 +1838,7 @@ Next, he varies the surface while keeping the structure: salaries in a small com
             options: [
               "Group B, because comparing cases side by side helps the principle transfer",
               "Neither, because negotiation skills depend on personality and cannot transfer",
-              "Group A, because spacing the cases across days is always better for learning",
+              "Group A, because reading the cases on separate days helps the principle stick",
               "Both groups equally, because they read exactly the same cases in the same depth",
             ],
             answer: 0,
@@ -2324,7 +2326,7 @@ After task 3, he adds a high-road prompt: "Write down the three rules you follow
               options: [
                 "Replace the practical training with a video showing every hoist model being used on real, busy wards",
                 "Add a written test on the parts and safety checks of the training-room hoist",
-                "Give more practice sessions on the same hoist in the same room until every porter is fully fluent with it",
+                "Give more practice sessions on the same hoist in the same room until porters are quick and fluent with it",
                 "Practise on several hoist models in varied rooms, including cramped ones, and state the safety principles common to all",
               ],
               answer: 3,
@@ -2343,14 +2345,14 @@ After task 3, he adds a high-road prompt: "Write down the three rules you follow
                 "Varied practice changes the context of one skill; interleaving mixes different skills or types",
                 "Varied practice is for beginners learning a skill; interleaving is for experts refining several",
                 "Varied practice uses many more problems than interleaving, so it always takes longer to complete",
-                "There is no real difference; the terms are simply two names for the same kind of mixed practice",
+                "Varied practice mixes problem types within a session; interleaving spreads them across weeks",
               ],
               answer: 0,
               feedback: [
                 "Correct: variation trains \"same skill, new look\"; interleaving trains \"which skill is this?\"",
                 "Both can be used at many levels of expertise.",
                 "The number of problems does not distinguish them.",
-                "They are related but answer different design questions.",
+                "Varied practice changes the context of one skill; it does not mix problem types.",
               ],
               explain: "They often appear together, but they train different things: recognising a skill in new contexts, and choosing between skills.",
             },
@@ -2373,14 +2375,14 @@ After task 3, he adds a high-road prompt: "Write down the three rules you follow
               "Group 1 will outperform Group 2, because its homework scores were higher",
               "Group 2 may well outperform Group 1, despite its lower homework scores",
               "Both groups will score the same, because they did the same problems",
-              "Neither group will remember anything after a month",
+              "Group 2 will stay behind unless it later repeats the homework in blocks",
             ],
             answer: 1,
             feedback: [
               "Practice scores are a misleading guide to long-term learning here.",
               "Correct: interleaved practice looked worse during practice but produced much better delayed performance.",
               "Order matters even when the problems are the same.",
-              "Practice of either kind leaves some learning a month later.",
+              "The mixed group did better on the delayed test without any later blocked repeat.",
             ],
             explain: "Interleaving is a desirable difficulty: worse during practice, better later.",
           },
@@ -2433,9 +2435,9 @@ After task 3, he adds a high-road prompt: "Write down the three rules you follow
             scenario: "A language app interleaves practice on a vocabulary list of unrelated nouns with practice on the spelling of numbers. Learners do no better than with blocked practice.",
             prompt: "What is the most likely explanation?",
             options: [
-              "Interleaving only works in mathematics, where problems share similar surface features",
+              "The benefit is specific to mathematics, where problems share similar surface features",
               "The learners did not practise for long enough for the benefits of mixing to appear",
-              "Interleaving never works for language learning, whatever the features being practised",
+              "Language learning depends on repetition, so blocked drills suit it better than mixing",
               "Interleaving helps most with confusable categories, and these items need no useful discrimination",
             ],
             answer: 3,
@@ -2587,9 +2589,9 @@ He also adds a one-click confidence rating to each item. Metcalfe (2017) reviews
               prompt: "What is the main risk of this timing?",
               options: [
                 "Learners may rehearse an incorrect sequence many times before it is corrected",
-                "There is no risk: delayed feedback is always better for long-term retention",
+                "Little risk, since delaying feedback tends to improve long-term retention",
                 "Learners will forget the feedback because it comes at the very end of a long day",
-                "End-of-session feedback is always less accurate than feedback given immediately",
+                "Feedback given at the end of a session is likely to be less accurate and detailed",
               ],
               answer: 0,
               feedback: [
@@ -2605,14 +2607,14 @@ He also adds a one-click confidence rating to each item. Metcalfe (2017) reviews
               prompt: "Which feedback message best follows the guidance in this lesson for a learner who answered a percentage question wrongly?",
               options: [
                 "\"You found the change correctly but divided by the new value. Percentage change uses the original value. Redo it.\"",
-                "\"Don't worry, maths isn't everyone's strength, and I'm sure you'll find other subjects much easier.\"",
+                "\"Percentages are tricky and you are usually careful, so don't worry, you'll get the next one.\"",
                 "\"Wrong. The correct answer to this question is 20%, so you lose the mark for it this time.\"",
                 "\"Great effort! You clearly worked very hard on this one, so keep up the good work next time.\"",
               ],
               answer: 0,
               feedback: [
                 "Correct: it is task-focused, elaborated and gives the learner a chance to use it.",
-                "This is aimed at the self and suggests a fixed limitation, which is unhelpful.",
+                "Kind in tone, but aimed at the person: it says nothing about the error or what to do next.",
                 "It says the answer but not why, so the same error may recur.",
                 "Praise alone gives no information to act on.",
               ],
@@ -2725,7 +2727,7 @@ After hint 4, Chloe's near-twin is: "Balance N₂ + H₂ → NH₃" *(N₂ + 3H�
               options: [
                 "Require an attempt first, replace the one hint with a graded ladder, and add a near-twin after the last rung",
                 "Keep the one-click button but move it to the bottom of the page so learners see it later",
-                "Show the full solution automatically after every problem, so nobody needs to click the button",
+                "Show the full solution automatically after each problem, so learners can compare their method",
                 "Remove hints entirely so learners have to work every problem out for themselves without help",
               ],
               answer: 0,
@@ -2742,7 +2744,7 @@ After hint 4, Chloe's near-twin is: "Balance N₂ + H₂ → NH₃" *(N₂ + 3H�
               prompt: "Pilot data show that 80% of learners reach the bottom-out hint on one particular item. What is the best interpretation?",
               options: [
                 "The learners are simply not trying hard enough on this item before asking for the next hint",
-                "The hints are working perfectly, because so many learners are choosing to use every one of them",
+                "The hint ladder is doing its job, because it gets most learners to a correct answer in the end",
                 "The bottom-out hint should be removed so learners are forced to keep trying",
                 "The item or the teaching before it needs redesigning, perhaps with a worked example first",
               ],
@@ -2794,9 +2796,9 @@ A bare list of answers supports marking but not learning. A better key includes:
 1. **Predict.** Before starting, estimate your score.
 2. **Attempt everything first**, with the key covered. Kornell et al. (2009) found that attempting, even wrongly, can improve later memory for the answer.
 3. **Mark using the key**, reading the explanation for every error.
-4. **Log each error** by type.
-5. **Redo** the missed items a few days later without looking.
-6. **Compare** your prediction with your score, to calibrate future judgements.
+4. **Compare** your prediction with your score, to calibrate future judgements.
+5. **Log each error** by type.
+6. **Redo** the missed items a few days later without looking.
 
 ## Worked example
 
@@ -2866,7 +2868,7 @@ Two patterns stand out. Four of the seven errors are knowledge gaps, two on back
               scenario: "A teacher gives pupils answer keys so they can mark their own homework. Scores are consistently high, but test results on the same topics are much lower.",
               prompt: "What is the most likely problem, and the best fix?",
               options: [
-                "Answer keys always make pupils lazy, so they should be withdrawn and the teacher should mark everything",
+                "Pupils lean on the key, so it should be withdrawn and the teacher should mark the homework instead",
                 "Have pupils swap books and mark a partner's homework instead, using the same answer key as before",
                 "The tests are too hard and should be made easier to match the homework questions",
                 "Pupils check as they go; have them finish before seeing the key, add worked solutions and error notes, and spot-check marking",
@@ -2884,17 +2886,17 @@ Two patterns stand out. Four of the seven errors are knowledge gaps, two on back
               type: "single",
               prompt: "A learner predicts 90% on a practice test and scores 60%. According to Hacker et al. (2000), what pattern does this fit, and what should they do?",
               options: [
-                "All students overestimate equally, whatever their ability, so the prediction step is pointless and can be dropped",
+                "Students of every level overestimate by similar amounts, so the prediction step adds little and can be dropped",
                 "Lower performers tend to overestimate, so they should judge readiness by test results, not feelings",
                 "The test must have been unfair or badly written, so the score should be ignored and the prediction trusted",
-                "The learner is a poor student and should give up on this subject and choose another",
+                "Stronger students tend to overestimate, so this learner can safely reduce their revision",
               ],
               answer: 1,
               feedback: [
                 "Higher performers predicted fairly accurately, so overestimation is not equal across students.",
                 "Correct: overestimation is common among lower performers, so objective checks are more reliable than feelings.",
                 "Nothing suggests unfairness; the gap is useful calibration information.",
-                "This is a self-focused judgement and ignores how practice can improve performance.",
+                "The study found the opposite: lower performers were the ones who tended to overestimate.",
               ],
               explain: "Comparing predictions with results helps learners calibrate. When the gap is large, trust the data.",
             },
@@ -2902,7 +2904,7 @@ Two patterns stand out. Four of the seven errors are knowledge gaps, two on back
           takeaways: [
             "Learners need a standard, a way to compare their work with it and a way to act on the gap.",
             "Answer keys should explain solutions and common errors, and be used only after an attempt.",
-            "Predict, attempt, mark, log, redo and compare: a routine that turns checking into learning.",
+            "Predict, attempt, mark, compare, log and redo: a routine that turns checking into learning.",
           ],
         },
       ],
@@ -2950,7 +2952,7 @@ Two patterns stand out. Four of the seven errors are knowledge gaps, two on back
             prompt: "Which change is most likely to help?",
             options: [
               "Show the solution before the first attempt, so learners never practise an error",
-              "Remove all help so learners must persist until they solve each problem alone",
+              "Take the solutions away so that learners persist until they solve each problem",
               "Add a congratulations message after each solution is shown, to keep learners motivated",
               "Replace the automatic solution with hints the learner requests one at a time, then a near-twin problem",
             ],
@@ -2988,10 +2990,10 @@ Two patterns stand out. Four of the seven errors are knowledge gaps, two on back
             scenario: "A tutor is planning feedback for two activities: a new five-step titration procedure in a lab class, and a mixed review quiz on last term's topics.",
             prompt: "Which plan best fits the guidance in this module?",
             options: [
-              "End-of-set feedback for both, because it is always more effective for retention",
+              "End-of-set feedback for both, because delaying it helps learners retain more",
               "Immediate feedback on each step of the new procedure; end-of-set feedback with explanations on the quiz",
-              "Immediate feedback for both activities, because it is always more effective at stopping errors being rehearsed",
-              "No feedback on the quiz, because it is only review of material already taught",
+              "Immediate feedback for both activities, because it stops errors being rehearsed before they take hold",
+              "Immediate feedback on the new procedure, and a score without comments on the review quiz",
             ],
             answer: 1,
             feedback: [
@@ -3129,14 +3131,14 @@ Luis adds two decision points. After session 3, if fewer than about 70% of learn
                 "Because the unit was not finished in time and the remaining content needed covering",
                 "Because learners need the skill later, and spaced review supports retention",
                 "To give each learner a grade on the unit for their end-of-course certificate",
-                "Because interleaving requires exactly two reviews of every unit once it has ended",
+                "Because interleaving needs the finished unit to be repeated in full later on",
               ],
               answer: 1,
               feedback: [
                 "They are planned review, not catch-up.",
                 "Correct: the best gaps grow with how long learners need to remember (Cepeda et al., 2008).",
                 "The quizzes are low-stakes retrieval practice, not grading.",
-                "There is no fixed number; the reviews are about spacing.",
+                "The reviews are spaced retrieval of the skill, not a full repeat of the unit.",
               ],
               explain: "Planning returns after a unit ends keeps the skill available when it is needed later.",
             },
@@ -3190,10 +3192,10 @@ Imagine Owen, a workplace trainer piloting a five-item practice set for a new ex
 He flags items 1, 3 and 5 using a 0.5 to 0.95 band, then diagnoses each:
 
 - **Item 1** is too easy because the answer is on screen. He rewrites it so learners must choose the right expense category for a described purchase.
-- **Item 3** produced the same wrong answer four times: learners submitted a claim without attaching the receipt image. That pattern is systematic. The item's instruction said "complete the claim" but never mentioned receipts, and the earlier worked example skipped that step. He adds the step to the example and a common-error note to the answer key.
+- **Item 3** produced the same wrong answer four times: learners submitted a claim without attaching the receipt image. That pattern is systematic. The item's instruction said "complete the claim" but never mentioned receipts, and the earlier worked example skipped that step. He rewrites the instruction to say "complete the claim and attach the receipt image", and adds the missing step to the worked example.
 - **Item 5** relies on a screen never taught. That is undesirable difficulty. He adds a short worked example of that screen before the set.
 
-He changes one thing per item, labels the new version, and will pilot it again with a new group before releasing it.
+He records each change, labels the new version, and will pilot it again with a new group before releasing it.
 
 ## Real-world applications
 
@@ -3300,7 +3302,7 @@ function flagItems(scores, low, high) {
               scenario: "In a pilot with eight learners, item 6 has a difficulty of 0.25. Five of the six learners who got it wrong gave the same answer, which is what you get if you ignore a negative sign.",
               prompt: "What is the most useful conclusion?",
               options: [
-                "Nothing can be concluded from a pilot of only eight learners, so wait for a much larger sample",
+                "Eight learners are too few to judge from, so keep the item unchanged until a larger group has tried it",
                 "The error is systematic, so target the misunderstanding about negative signs in the teaching, example or item",
                 "The item is simply too hard for this group and should be deleted from the set",
                 "The learners were careless with signs and should be told to check their work more carefully",
@@ -3318,8 +3320,8 @@ function flagItems(scores, low, high) {
               type: "single",
               prompt: "In a pilot with only two learners, why should you be careful about item difficulty values?",
               options: [
-                "Item difficulty cannot be calculated at all when a pilot has fewer than ten learners taking part",
-                "Two learners will always get every item right, so the difficulty values will all come out as 1",
+                "Item difficulty is a percentage, which has no meaning until at least ten learners have taken part",
+                "Pilot volunteers tend to be keen and able, so the values will come out close to 1 for each item",
                 "Each item's difficulty can only be 0, 0.5 or 1, so the values are rough prompts, not verdicts",
                 "Difficulty values are only meaningful for multiple-choice items, not for open or written questions",
               ],
@@ -3462,7 +3464,7 @@ To apply these ideas to whole courses and live teaching, browse the [Instruction
               options: [
                 "Make the set count towards the final grade, and add a time limit so learners take every item seriously",
                 "Add ten more items of the same type, with full solutions, so learners get extra practice at the method",
-                "Remove all feedback and hints so that learners must work out every item independently, as in an exam",
+                "Hold back feedback and hints until the unit ends, so that practice feels like the real exam",
                 "Interleave confusable types, replace the automatic solution with progressive hints, and show the explained key after the attempt",
               ],
               answer: 3,
@@ -3581,11 +3583,11 @@ To apply these ideas to whole courses and live teaching, browse the [Instruction
           {
             type: "short",
             prompt: "A colleague's pilot shows that one item has a difficulty of 1.00 and another has 0.10. Explain what you would investigate for each item, and how you might revise them.",
-            modelAnswer: "For the item at 1.00, check whether it gives away its answer, uses cues that make retrieval unnecessary, or is simply too easy; revise it to require the target thinking, for example by removing cues or applying the idea to a new case. For the item at 0.10, look at the wrong answers and observation notes: a shared wrong answer suggests a systematic misunderstanding or an ambiguous instruction, and a stall may show a missing prerequisite. Revise the item wording, add a worked example or hint, or reteach the missing step, then pilot again.",
+            modelAnswer: "For the item at 1.00, check whether it gives away its answer, uses cues that make retrieval unnecessary, or is simply too easy; revise it to require the target thinking, for example by removing cues or applying the idea to a new case. For the item at 0.10, look at the wrong answers and observation notes: a shared wrong answer suggests a systematic misunderstanding or an ambiguous instruction, and a stall may show a missing prerequisite. Revise the item wording, add a worked example or hint, or reteach the missing step. Record each revision, then pilot again.",
             keyPoints: [
               "1.00: check for answers given away or missing challenge, and add desirable difficulty",
               "0.10: examine wrong answers and observation for systematic errors, ambiguity or missing prerequisites",
-              "Revise one thing at a time and pilot again",
+              "Record each revision and pilot again",
             ],
             explain: "Item difficulty flags where to look; the wrong answers and observation tell you what to change.",
           },
@@ -3612,8 +3614,8 @@ The Academy cannot inspect your pack. Use the milestones' checks, the test cases
     requirements: [
       "An objective list of 3 to 6 observable objectives, each stating its target performance (response, cues and conditions), with every practice activity in the pack mapped to at least one objective",
       "At least 10 retrieval tasks, including at least 3 items from earlier material and at least 3 that apply ideas to new cases, each with an answer explanation or feedback",
-      "A worked-example-to-independence sequence for one procedure: at least one fully worked example with a self-explanation prompt, at least two backward-faded completion problems, and at least one independent problem in a new context",
-      "An interleaved set of at least 9 items from at least 3 confusable types, with types defined by the decision learners must make and no two consecutive items of the same type unless the repeat is forced and explained",
+      "A worked-example-to-independence sequence for one procedure of three or more steps: at least one fully worked example with a self-explanation prompt, at least two backward-faded completion problems that each hand over one more step until only the first is worked, an independent problem with no worked steps, and a final independent problem in a new context",
+      "An interleaved set of at least 9 items from at least 3 confusable types, with types defined by the decision learners must make and no two consecutive items of the same type unless the repeat is forced and explained, including at least 2 items from earlier material and at least 2 set in different contexts, with a one-sentence rationale",
       "A progressive hint ladder of 3 or 4 rungs for at least two items, each followed by a near-twin problem",
       "A pilot with at least two learners (or a documented self-pilot) recording item-level results, actual wrong answers and observations, with item difficulty calculated and at least three justified revisions made",
     ],
@@ -3641,7 +3643,7 @@ The Academy cannot inspect your pack. Use the milestones' checks, the test cases
       {
         id: "example-to-independence",
         title: "Build the worked-example-to-independence sequence",
-        description: "Choose the procedure in the unit that learners find hardest. Write a fully worked example with labelled steps and a self-explanation prompt aimed at the most common error. Then write backward-faded completion problems that hand over one step at a time, an independent problem, and a final problem in a new context. Write a decision rule for when a learner moves to the next stage. This takes about 70 minutes.",
+        description: "Choose the procedure in the unit that learners find hardest, with at least three steps. Write a fully worked example with labelled steps and a self-explanation prompt aimed at the most common error. Then write backward-faded completion problems (at least two) that each hand over one more step until only the first is worked. Follow them with an independent problem with no worked steps and a final independent problem in a new context. Write a decision rule for when a learner moves to the next stage. This takes about 70 minutes.",
         checks: [
           "The worked example labels the purpose of each step and has at least one \"why\" prompt",
           "Each completion problem removes one more step, starting from the last",
@@ -3651,10 +3653,11 @@ The Academy cannot inspect your pack. Use the milestones' checks, the test cases
       {
         id: "interleaved-set-and-hints",
         title: "Build the interleaved set and the hint design",
-        description: "Identify at least three problem types in the unit that learners confuse, defined by the decision they must make. Write at least 9 items, remove any cues that announce the type, and order them so that no two consecutive items share a type. Note and explain any forced repeat. Then choose the two hardest items in the whole pack and write a 3 or 4 rung hint ladder for each, from orienting to bottom-out, plus a near-twin problem. This takes about 70 minutes.",
+        description: "Identify at least three problem types in the unit that learners confuse, defined by the decision they must make. Write at least 9 items, remove any cues that announce the type, and order them so that no two consecutive items share a type. Note and explain any forced repeat. Include at least 2 items from earlier material and at least 2 set in different contexts, and say why in one sentence. Then choose the two hardest items in the whole pack and write a 3 or 4 rung hint ladder for each, from orienting to bottom-out, plus a near-twin problem. This takes about 70 minutes.",
         checks: [
           "Each type is defined by a decision, not by a chapter or a heading",
           "A list of the item types in order shows no back-to-back repeats, or explains any forced one",
+          "At least 2 items use earlier material and at least 2 use different contexts, with a one-sentence rationale",
           "Each hint ladder starts with an orienting hint and ends with a bottom-out hint that asks for an explanation",
         ],
       },
@@ -3697,8 +3700,8 @@ The Academy cannot inspect your pack. Use the milestones' checks, the test cases
       },
       {
         name: "Fading check",
-        steps: "Lay out the worked example and the completion problems side by side and count the worked steps in each.",
-        expected: "The number of worked steps falls by one at each stage, starting from the last step, and ends with a problem with no worked steps.",
+        steps: "Lay out the worked example, the completion problems and the independent problem side by side and count the worked steps in each.",
+        expected: "The number of worked steps falls by one at each stage, starting from the last step. The final completion problem has one worked step left, and the independent problem has none.",
       },
       {
         name: "Pilot recalculation",
@@ -3772,7 +3775,7 @@ The Academy cannot inspect your pack. Use the milestones' checks, the test cases
         prompt: "Which redesign best applies Module 1?",
         options: [
           "Add a second confirmation box at the end so that staff confirm each section of the policy separately",
-          "Show the same video again every month so the policy stays fresh in every member of staff's mind",
+          "Show the same video again each month so that the policy stays fresh in staff members' minds",
           "Replace most of the video with short realistic decision cases, give feedback, and repeat similar cases later",
           "Make the video longer so it covers every possible situation staff could meet in their work",
         ],
@@ -3904,8 +3907,8 @@ The Academy cannot inspect your pack. Use the milestones' checks, the test cases
         prompt: "Where is interleaving most likely to help?",
         options: [
           "Mixing the Latin names with the soil calculations, because those two units are the most different",
-          "Nowhere, because interleaving only works in mathematics and similar problem-solving subjects",
-          "Mixing all three units, because interleaving always helps whatever kind of material is being learned",
+          "Nowhere yet, because interleaving suits mathematics more than subjects such as these",
+          "Mixing all three units, because switching between different topics helps each one be remembered",
           "Mixing the similar-looking tree species, because learners must tell confusable categories apart",
         ],
         answer: 3,
@@ -3919,23 +3922,23 @@ The Academy cannot inspect your pack. Use the milestones' checks, the test cases
       },
       {
         type: "fill",
-        prompt: "Using the greedy ordering rule from Module 4 (take from the fullest type other than the last one used, breaking ties by listed order), the groups { A: [a1, a2], B: [b1] } produce the order a1, b1, ____.",
+        prompt: "Using the greedy ordering rule from Module 4 (take from the fullest type other than the last one used, breaking ties by listed order), the groups { A: [a1, a2], B: [b1, b2, b3], C: [c1] } produce an order that begins b1, a1, b2, ____.",
         accept: ["a2"],
-        explain: "A has the most items, so a1 comes first. B is the only other type, so b1 is next. Only a2 is left, so it comes last.",
+        explain: "B is fullest, so b1 comes first, then a1 from the fuller of A and C. B gives b2. After a B item, A and C have one each, and the tie goes to A because it is listed first, so a2 is next.",
       },
       {
         type: "single",
         prompt: "A coach has a player practise the same passing skill at different distances, angles and speeds. What is this?",
         options: [
           "Blocked practice, which repeats one item many times without variation",
-          "Deliberate practice, which needs no feedback from the coach at all",
+          "Deliberate practice, which repeats one full skill many times",
           "Interleaved practice, which mixes different skills in one session",
           "Varied practice, which keeps one skill and changes its context",
         ],
         answer: 3,
         feedback: [
           "Blocked practice would repeat the same pass in the same way.",
-          "Deliberate practice includes feedback by definition.",
+          "Deliberate practice is goal-directed work on weaknesses with feedback, not repetition of one full skill.",
           "Interleaving would mix passing with, say, shooting and dribbling.",
           "Correct: the skill stays the same while the conditions vary, which supports transfer.",
         ],
@@ -3946,10 +3949,10 @@ The Academy cannot inspect your pack. Use the milestones' checks, the test cases
         scenario: "After a practice essay, one teacher writes \"Excellent, you're a talented writer!\" Another writes \"Your second paragraph makes a claim without evidence. Add a quotation that supports it, then revise the paragraph.\"",
         prompt: "Which comment is more likely to improve performance, and why?",
         options: [
-          "The first, because positive comments about ability always raise motivation and performance",
-          "Both equally, because any feedback from a teacher improves later performance in writing",
+          "The first, because praise for ability raises motivation, which then raises performance",
+          "Both about equally, because a written response from the teacher is what drives improvement",
           "The second, because it is task-focused, specific and asks the learner to act on it",
-          "Neither, because written feedback on practice essays has no effect on later performance",
+          "Neither, because essay skill develops through writing more essays rather than comments",
         ],
         answer: 2,
         feedback: [
@@ -3967,11 +3970,11 @@ The Academy cannot inspect your pack. Use the milestones' checks, the test cases
           "Predict your score",
           "Attempt every item with the key covered",
           "Mark using the key and read every explanation",
+          "Compare your prediction with your score",
           "Log each error by type",
           "Redo missed items a few days later",
-          "Compare your prediction with your score",
         ],
-        explain: "Predicting first makes calibration possible. Attempting before marking keeps practice as retrieval. Logging and redoing errors turns the marking into further practice.",
+        explain: "Predicting first makes calibration possible, and you compare as soon as you have a score. Attempting before marking keeps practice as retrieval. Logging and redoing errors turns the marking into further practice.",
       },
       {
         type: "scenario",
@@ -3980,8 +3983,8 @@ The Academy cannot inspect your pack. Use the milestones' checks, the test cases
         options: [
           "Investigate item 4: its shared wrong answer suggests a misunderstanding or a flaw in the item or teaching",
           "Conclude that the learners in the pilot were weak, and repeat the pilot with a stronger group",
-          "Do nothing, because the average success rate of the set is already close to the target",
-          "Delete items 1 and 6, because everyone got them right and so they teach the learners nothing",
+          "Leave the set as it is, because its average success rate is already close to the target",
+          "Delete items 1 and 6, because items that the whole group gets right add little practice",
         ],
         answer: 0,
         feedback: [
@@ -3996,15 +3999,15 @@ The Academy cannot inspect your pack. Use the milestones' checks, the test cases
         type: "multi",
         prompt: "Which of these claims would this course label as Established? Select all that apply.",
         options: [
-          "Interleaving improves learning for every kind of material",
+          "Interleaving is mainly a way of spacing topics across weeks",
           "Practice alone, given enough hours, explains expert performance",
-          "The optimal success rate during practice is exactly 80% for all learners and tasks",
+          "Research has settled on 80% as the success rate to aim for in practice",
           "Practising retrieval improves long-term retention more than restudying",
           "Guidance that helps novices can become redundant or harmful as learners gain expertise",
         ],
         answers: [3, 4],
         feedback: [
-          "Incorrect: the benefit depends heavily on the material (Brunmair & Richter, 2019).",
+          "Incorrect: interleaving mixes types within practice; spreading study over weeks is spacing.",
           "Incorrect: this strong claim is unsupported; practice explains an important but incomplete share.",
           "Incorrect: about 80% is useful guidance, not an exact figure that applies to every learner and task.",
           "Correct: the testing effect is robust across many studies.",

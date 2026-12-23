@@ -16,7 +16,7 @@ You practise with runnable JavaScript exercises (token resolution, contrast math
   school: "creative",
   level: "intermediate",
   audience:
-    "Designers and front-end developers who know UX basics and can write HTML and CSS, and now need to build or run a shared design system.",
+    "Designers and front-end developers who know UX basics and can write HTML, CSS and basic JavaScript, and now need to build or run a shared design system.",
   updated: "2026-12",
   tags: [
     "design systems",
@@ -53,6 +53,7 @@ You practise with runnable JavaScript exercises (token resolution, contrast math
     courses: ["uiux-fundamentals", "html-css-foundations"],
     knowledge: [
       "Can write basic HTML and CSS, including flexbox and grid",
+      "Can write basic JavaScript functions that use arrays, objects and loops; some examples use TypeScript and React, which you only need to read",
       "Familiarity with a design tool is helpful but not required",
     ],
   },
@@ -538,6 +539,8 @@ Measuring a system's effect on teams is harder, and it is tempting to quote big 
 Every measure above needs a baseline. Run task tests and the inventory **before** migrating a product to the system, and repeat the same tasks afterwards with similar participants. Without a baseline, an improvement is a story, not evidence.
 :::
 
+If the same people try both versions in one session, practice on the first makes the second look easier. Let half start with the old version and half with the new one, so that this **order effect** does not favour either.
+
 ## Reading results honestly
 
 Small usability studies are excellent at finding problems and weak at proving exact sizes of effects. Say what you saw, show the counts, and avoid claiming precise percentage improvements from eight participants. If you need a precise estimate, plan a larger study or use analytics from real use, and state the method alongside the number.`,
@@ -648,7 +651,7 @@ Write voice as a short list of "this, not that" pairs, which are much easier to 
 The most effective content guidance sits **in the component documentation**, next to the code, where people look when they build. For example:
 
 - **Button:** start with a verb that names the outcome ("Buy ticket", "Swap shift"), in sentence case, no more than three or four words. Avoid "Click here" and "Submit".
-- **Error message:** say what happened and how to fix it, in that order. "Enter a date in the future" rather than "Invalid date".
+- **Error message:** say what happened and how to fix it, in that order. "That date has passed. Enter a date that is today or later" rather than "Invalid date".
 - **Empty state:** explain why it is empty and offer the next action. "You have no saved journeys. Save a journey from the planner to see it here."
 - **Alert:** lead with the consequence for the user, not the system's cause.
 
@@ -692,7 +695,7 @@ Some systems go further and provide **content components**: a standard error sum
             items: [
               { text: "Button: \"Buy ticket\"", category: "Follows the rules" },
               { text: "Button: \"Submit\"", category: "Breaks the rules" },
-              { text: "Error: \"Enter a date that is today or later\"", category: "Follows the rules" },
+              { text: "Error: \"That date has passed. Enter a date that is today or later\"", category: "Follows the rules" },
               { text: "Error: \"Validation failed (code 422)\"", category: "Breaks the rules" },
               { text: "Heading: \"Choose your fare product\"", category: "Breaks the rules" },
               { text: "Code: \"You have \" + n + \" saved journeys\"", category: "Breaks the rules" },
@@ -800,11 +803,10 @@ Some systems go further and provide **content components**: a standard error sum
             items: [
               "Choose the key user journeys to cover",
               "Capture every element instance from screens and code into categories",
-              "Normalise values and count usage of each variant",
-              "Record states and defects for each variant",
+              "Normalise and count values, and record each variant's states and defects",
               "Propose merges, keeps, fixes and questions for each group",
             ],
-            explain: "Scope the journeys, collect instances, normalise and count, record states and issues, then propose consolidation.",
+            explain: "Scope the journeys, collect instances, analyse them (normalise, count, record states and defects), then propose consolidation from that evidence.",
           },
           {
             type: "short",
@@ -901,7 +903,21 @@ When the browser computes \`background\` for \`.button-primary\`, it follows the
 - **A missing reference:** \`{color.action.backgorund}\` (a typo) points at nothing.
 - **A circular reference:** A refers to B, which refers to A. You will handle this in the DTCG lesson.
 
-Resolution also explains why tiers make theming cheap. A dark theme only changes where the **semantic** aliases point. Every component token, and every component, follows automatically.`,
+Resolution also explains why tiers make theming cheap. A dark theme only changes where the **semantic** aliases point. Every component token, and every component, follows automatically, as long as the theme is set on the element that declares the tokens (here \`:root\`).
+
+To theme only part of a page, declare the alias tokens again on that part. Otherwise they keep the value they already resolved to on \`:root\`:
+
+\`\`\`css
+.school {
+  --color-action-background: var(--orange-700);
+  --color-action-background-hover: var(--orange-800);
+  /* Declared again, so they resolve here and not on :root */
+  --button-primary-background: var(--color-action-background);
+  --button-primary-background-hover: var(--color-action-background-hover);
+}
+\`\`\`
+
+This recolours everything in \`.school\` that uses the action colour. To change only the buttons, leave the action tokens alone and point just the two button tokens at orange semantic tokens. Either way, check the button text against the new background.`,
           keyTerms: [
             { term: "Primitive token", definition: "A token naming a raw palette or scale value, never used directly by components." },
             { term: "Semantic token", definition: "A token named for a purpose that aliases a primitive token." },
@@ -1049,14 +1065,16 @@ A dark theme is not an inverted palette. It is a new mapping from semantic token
     --color-text-link: var(--blue-300);
   }
 }
+:root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] {
+  color-scheme: dark;
   --color-surface: var(--neutral-900);
   --color-text-default: var(--neutral-100);
   --color-text-link: var(--blue-300);
 }
 \`\`\`
 
-\`prefers-color-scheme\` follows the operating system setting, and \`data-theme\` lets a user override it in your settings. \`color-scheme\` tells the browser to draw form controls and scrollbars to match.
+\`prefers-color-scheme\` follows the operating system setting, and \`data-theme\` lets a user override it in your settings. \`color-scheme\` tells the browser to draw form controls and scrollbars to match. Each override must set \`color-scheme\` too, or the controls keep following the system setting.
 
 ## Forced colours
 
@@ -1071,11 +1089,11 @@ In Windows high-contrast themes, the browser replaces your colours with a small 
   box-shadow: 0 0 0 3px var(--color-focus-ring);  /* the visible ring in normal mode */
 }
 @media (forced-colors: active) {
-  .status-dot { forced-color-adjust: none; background: CanvasText; }
+  .status-dot { background: CanvasText; }    /* a system colour, so it is kept */
 }
 \`\`\`
 
-The transparent border and outline cost nothing in normal mode, where the box-shadow draws the focus ring. In forced colours the browser drops box-shadows and paints the transparent border and outline in a system colour instead, so buttons keep a visible edge and focus stays visible. Opt out with \`forced-color-adjust: none\` only for small elements whose colour itself carries meaning, and use system colour keywords such as \`CanvasText\` there.`,
+The transparent border and outline cost nothing in normal mode, where the box-shadow draws the focus ring. In forced colours the browser drops box-shadows and paints the transparent border and outline in a system colour instead, so buttons keep a visible edge and focus stays visible. System colour keywords such as \`CanvasText\` are kept, so the status dot stays visible, but its original colour is gone: put its meaning in text or shape as well. Opt out with \`forced-color-adjust: none\` only where the exact colour is the content, such as a colour swatch.`,
           keyTerms: [
             { term: "oklch()", definition: "A CSS colour function using perceptual lightness, chroma and hue." },
             { term: "color-mix()", definition: "A CSS function that blends two colours in a chosen colour space by a percentage." },
@@ -1418,7 +1436,7 @@ Motion tokens cover **duration** and **easing**:
 
 ## One file for all of it
 
-Spacing, sizing, radius, elevation and motion all fit the same three-tier model as colour. Keep them in the same token source, so that a theme or a sub-brand can adjust radius and elevation as easily as colour. The next lesson shows how to store them in the standard format.`,
+Spacing, sizing, radius, elevation and motion all fit the same three-tier model as colour. Keep them in the same token source, so that a theme or a sub-brand can adjust radius and elevation as easily as colour. The next lesson shows how to store sizes, durations and easing curves in the standard format, which also has a type for shadows.`,
           keyTerms: [
             { term: "Spacing scale", definition: "A short, named list of allowed gaps, usually in rem." },
             { term: "Target Size (Minimum)", definition: "WCAG 2.2 SC 2.5.8 (AA): pointer targets at least 24 by 24 CSS pixels, with listed exceptions." },
@@ -1492,7 +1510,7 @@ A token is a JSON object with a \`$value\` (the only required property). Optiona
     "$type": "color",
     "blue": {
       "600": {
-        "$value": { "colorSpace": "oklch", "components": [0.5, 0.14, 255], "hex": "#1a5fb4" }
+        "$value": { "colorSpace": "oklch", "components": [0.4923, 0.1506, 256.36], "hex": "#1a5fb4" }
       }
     },
     "action": {
@@ -1509,6 +1527,9 @@ A token is a JSON object with a \`$value\` (the only required property). Optiona
   },
   "duration": {
     "fast": { "$type": "duration", "$value": { "value": 120, "unit": "ms" } }
+  },
+  "ease": {
+    "standard": { "$type": "cubicBezier", "$value": [0.2, 0, 0, 1] }
   }
 }
 \`\`\`
@@ -1517,7 +1538,7 @@ Things to notice:
 
 - **Type inheritance.** \`color.blue.600\` has no \`$type\` of its own; it inherits \`color\` from the closest parent group that declares one. An alias is different: without its own \`$type\`, it takes the type of the token it references, even inside a group that declares another type. A token whose type cannot be determined is invalid.
 - **Aliases.** \`"{color.blue.600}"\` is a reference: dot-separated path, wrapped in curly braces. A curly-brace reference must point at a complete token, and it resolves to that token's \`$value\`. The format also defines JSON Pointer references with a \`$ref\` property.
-- **Value shapes.** A dimension is \`{ "value": 0.75, "unit": "rem" }\` with \`px\` or \`rem\` as units. A duration uses \`ms\` or \`s\`. A colour is an object with a \`colorSpace\` (such as \`srgb\` or \`oklch\`), \`components\`, and optional \`alpha\` and \`hex\` fallback, defined in the Color module.
+- **Value shapes.** A dimension is \`{ "value": 0.75, "unit": "rem" }\` with \`px\` or \`rem\` as units. A duration uses \`ms\` or \`s\`. A \`cubicBezier\` is an array of four numbers. A colour is an object with a \`colorSpace\` (such as \`srgb\` or \`oklch\`), \`components\`, and optional \`alpha\` and \`hex\` fallback, defined in the Color module.
 - **Names.** Token and group names must not start with \`$\` and must not contain \`{\`, \`}\` or \`.\`, because those characters have meaning in references.
 
 ## Circular references
@@ -1532,7 +1553,7 @@ A build step walks the tree and writes one custom property per token. Aliases be
 // file: tokensToCss.ts
 type Dimension = { value: number; unit: "px" | "rem" };
 type Colour = { colorSpace: string; components: number[]; hex?: string };
-type TokenValue = string | number | Dimension | Colour;
+type TokenValue = string | number | number[] | Dimension | Colour;
 export interface TokenNode {
   $value?: TokenValue;
   $type?: string;
@@ -1547,9 +1568,16 @@ const varName = (path: string[]): string => "--" + path.join("-");
 function toCssValue(value: TokenValue): string {
   if (isAlias(value)) return "var(" + varName(value.slice(1, -1).split(".")) + ")";
   if (typeof value === "string" || typeof value === "number") return String(value);
-  if ("unit" in value) return String(value.value) + value.unit;
-  if (value.colorSpace === "oklch") return "oklch(" + value.components.join(" ") + ")";
-  return value.hex ?? "";
+  if (Array.isArray(value)) {
+    if (typeof value[0] === "number") return "cubic-bezier(" + value.join(", ") + ")";
+  } else if ("unit" in value) {
+    return String(value.value) + value.unit;
+  } else if (value.colorSpace === "oklch") {
+    return "oklch(" + value.components.join(" ") + ")";
+  } else if (value.hex) {
+    return value.hex;
+  }
+  throw new Error("Unsupported value: " + JSON.stringify(value));
 }
 
 export function tokensToCss(tree: TokenNode, path: string[] = []): string[] {
@@ -1566,7 +1594,77 @@ export function tokensToCss(tree: TokenNode, path: string[] = []): string[] {
 }
 \`\`\`
 
-For the file above, this produces \`--color-blue-600: oklch(0.5 0.14 255);\`, \`--color-action-background: var(--color-blue-600);\`, \`--space-3: 0.75rem;\` and so on. A production build would also resolve every alias to check contrast and types, emit the \`hex\` fallback where needed, and write the dark theme's remapped semantic tokens into a separate selector. Open-source tools can do this for you; check that the one you choose supports the 2025.10 value shapes.
+For the file above, this produces \`--color-blue-600: oklch(0.4923 0.1506 256.36);\`, \`--color-action-background: var(--color-blue-600);\`, \`--space-3: 0.75rem;\` and so on. This short version ignores \`alpha\` and the format's reserved \`$root\` tokens (a base value stored inside a group). It also doesn't handle shadow, typography or font-family array values, and throws an error for them. A production build must handle all of these, resolve every alias to check contrast and types, and emit the \`hex\` fallback where needed. Open-source tools can do this for you; check that the one you choose supports the 2025.10 value shapes.
+
+A dimension is one number with one unit, so it cannot hold \`clamp()\`. For fluid sizes, store the minimum and maximum as two tokens and let the build generate the \`clamp()\` expression.
+
+## Storing a second theme
+
+Keep the primitives and the light semantic tokens in \`base.tokens.json\`. In \`dark.tokens.json\`, store **only the semantic tokens that change**, at the same paths. This one assumes the base file also has \`color.blue.100\`, \`color.blue.300\` and \`color.neutral.900\` primitives, a hover background and a white \`color.text.on-action\`:
+
+\`\`\`json
+{
+  "color": {
+    "action": {
+      "background": { "$value": "{color.blue.300}" },
+      "background-hover": { "$value": "{color.blue.100}" }
+    },
+    "text": {
+      "on-action": { "$value": "{color.neutral.900}" }
+    }
+  }
+}
+\`\`\`
+
+Remap both halves of a pair, and every background that shares the text token, including hover: white text on this course's blue-300 is only about 1.9:1.
+
+The build uses the two files in two ways:
+
+\`\`\`typescript
+// file: themes.ts
+import { tokensToCss, type TokenNode } from "./tokensToCss";
+
+const rule = (selector: string, lines: string[]): string =>
+  selector + " {\\n  " + lines.join("\\n  ") + "\\n}";
+
+// CSS: the dark file only needs to override what it changes
+export function themesToCss(base: TokenNode, dark: TokenNode): string {
+  const darkLines = tokensToCss(dark);
+  return [
+    rule(":root", ["color-scheme: light dark;", ...tokensToCss(base)]),
+    "@media (prefers-color-scheme: dark) {\\n" + rule(':root:not([data-theme="light"])', darkLines) + "\\n}",
+    rule(':root[data-theme="light"]', ["color-scheme: light;"]),
+    rule(':root[data-theme="dark"]', ["color-scheme: dark;", ...darkLines]),
+  ].join("\\n\\n");
+}
+
+// Contrast check: merge first, then resolve aliases in the merged tree
+export function mergeTokens(base: TokenNode, theme: TokenNode): TokenNode {
+  const merged: TokenNode = { ...base };
+  for (const [key, value] of Object.entries(theme)) {
+    const old = merged[key] as TokenNode | undefined;
+    const bothGroups =
+      typeof value === "object" && value !== null && !("$value" in value) &&
+      typeof old === "object" && old !== null && !("$value" in old);
+    merged[key] = bothGroups ? mergeTokens(old, value as TokenNode) : value;
+  }
+  return merged;
+}
+\`\`\`
+
+The order matters: \`{color.blue.300}\` does not exist in the dark file, so aliases can only be resolved after merging. Run the contrast script once on the base tree and once on the merged dark tree. To join the two, give every colour token a six-digit \`hex\` value (a colour library can generate it from \`oklch()\`), resolve each approved pair with \`resolveDtcg\` from this lesson's exercise, and pass the two hex values to \`contrastRatio\` from the colour lesson:
+
+\`\`\`javascript
+// pairs: [{ text: "color.text.on-action", background: "color.action.background", minimum: 4.5 }]
+function failingPairs(tree, pairs) {
+  const hex = (path) => resolveDtcg(tree, path).value.hex;
+  return pairs.filter((pair) => contrastRatio(hex(pair.text), hex(pair.background)) < pair.minimum);
+}
+\`\`\`
+
+Call it with the base tree, then with \`mergeTokens(base, dark)\`, and fail the build if either list is not empty.
+
+The DTCG **Resolver Module** standardises this arrangement: **sets** hold shared tokens, a **modifier** such as \`theme\` picks the light or dark files, later files win, and aliases are resolved last.
 
 :::tip Keep the source of truth single
 Generate CSS (and design-tool variables, and native code) from the token file. If people edit generated CSS by hand, the file and the product drift apart, and the next build silently overwrites their change.
@@ -1579,6 +1677,7 @@ Generate CSS (and design-tool variables, and native code) from the token file. I
           resources: [
             { title: "Design Tokens Format Module 2025.10", url: "https://www.designtokens.org/TR/2025.10/format/", note: "Tokens, groups, types, aliases and references" },
             { title: "Design Tokens Color Module 2025.10", url: "https://www.designtokens.org/TR/2025.10/color/", note: "Colour value objects and colour spaces" },
+            { title: "Design Tokens Resolver Module 2025.10", url: "https://www.designtokens.org/TR/2025.10/resolver/", note: "Sets, modifiers and the order in which theme files are combined" },
             { title: "Design tokens technical reports", url: "https://www.designtokens.org/technical-reports/", note: "Current and draft versions of the specification" },
           ],
           exercise: {
@@ -1800,7 +1899,7 @@ Worked example: a 1000px container, 240px minimum, 16px gaps. Three columns need
 
 Both create as many tracks as fit. The difference shows when there are **fewer items than tracks**:
 
-- \`auto-fill\` keeps the empty tracks, so two items in a wide container stay at their minimum width with empty space beside them.
+- \`auto-fill\` keeps the empty tracks, so two items in a wide container each stay one column wide, with empty columns beside them.
 - \`auto-fit\` collapses the empty tracks to zero, so the two items stretch to fill the row.
 
 Use \`auto-fit\` when items should fill the space (cards on a dashboard). Use \`auto-fill\` when items should keep a consistent size regardless of how many there are (a photo grid where a lone photo should not become huge).
@@ -1820,7 +1919,7 @@ Flexbox is better when items have **different natural widths**, such as tags, bu
 .search-row > button { flex: 0 0 auto; }   /* keep its natural width */
 \`\`\`
 
-When there is room, the input and button share a line. When the input cannot have its 18rem, it wraps, and the input then fills its own line. No media query is involved, so it works the same in a sidebar as on a narrow phone.
+When there is room, the input and button share a line. When the input cannot have its 18rem beside the button, the button wraps to the next line and the input fills its own line. No media query is involved, so it works the same in a sidebar as on a narrow phone.
 
 :::warning Misconception: responsive means media queries
 Media queries respond to the **viewport**, but a component does not live in the viewport; it lives in a container. A card list inside a 300px sidebar on a 1400px screen gets the "desktop" media query and breaks. Intrinsic rules respond to the actual space, so they work wherever the component is placed. Reserve media queries for page-level decisions.
@@ -2054,6 +2153,7 @@ First mark an ancestor as a **query container**, then write rules for the compon
 }
 
 .journey-card { display: grid; gap: var(--space-3); }
+.journey-card__map { display: none; } /* shown when there is room */
 
 @container journey (min-width: 32rem) {
   .journey-card {
@@ -2073,6 +2173,16 @@ Key points:
 - **Container query units** such as \`cqi\` (1% of the container's inline size) let sizes scale with the container, as \`vw\` does with the viewport. The zoom advice for fluid type still applies: keep a rem part.
 
 Now the same card works in the full-width results list, in a narrow "saved journeys" sidebar and in a dialog, without the card knowing which.
+
+**Try it yourself.** Write the CSS that turns this rule into a container query, then compare it with the example above:
+
+\`\`\`css
+@media (min-width: 768px) {
+  .stop-card { grid-template-columns: 1fr auto; }
+}
+\`\`\`
+
+You need a wrapper with a \`container-type\`, and an \`@container\` rule with a width in rem. Choose the width from the card's content: 768px described the screen, not the card.
 
 :::note Version note
 Container size queries (\`@container\` with \`container-type\`) are Baseline Widely available: they have worked across the core browsers since February 2023, with MDN noting that some parts have varying support. Container *style* queries are a separate feature; check their MDN support before relying on them.
@@ -2352,7 +2462,7 @@ Rewrite it so that:
           },
           {
             type: "fill",
-            prompt: "To let descendants query an element's width with @container, set the element's container-type to ____.",
+            prompt: "To let descendants query an element's width with @container, without also containing its height, set the element's container-type to ____.",
             accept: ["inline-size"],
             explain: "container-type: inline-size makes the element a query container for its inline size (its width in horizontal writing).",
           },
@@ -2459,7 +2569,7 @@ import type { ButtonHTMLAttributes, ReactNode } from "react";
 type Variant = "primary" | "secondary" | "danger";
 type Size = "medium" | "large";
 
-type CommonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children" | "aria-label"> & {
+type CommonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children" | "aria-label" | "className"> & {
   variant?: Variant;
   size?: Size;
   loading?: boolean;
@@ -2470,19 +2580,23 @@ type IconButtonProps = CommonProps & { children?: never; icon: ReactNode; label:
 export type ButtonProps = TextButtonProps | IconButtonProps;
 
 export function Button(props: ButtonProps) {
-  const { variant = "primary", size = "medium", loading = false, icon, label, children, type = "button", onClick, ...rest } = props;
+  const {
+    variant = "primary", size = "medium", loading = false, icon, label, children,
+    type = "button", onClick, "aria-disabled": ariaDisabled, ...rest
+  } = props;
+  const blocked = loading || ariaDisabled === true || ariaDisabled === "true";
   return (
     <button
       {...rest}
       type={type}
       className={"button button--" + variant + " button--" + size}
-      aria-label={label}
-      aria-disabled={loading || undefined}
-      onClick={loading ? (event) => event.preventDefault() : onClick}
+      aria-label={label && loading ? label + " (loading)" : label}
+      aria-disabled={blocked || undefined}
+      onClick={blocked ? (event) => event.preventDefault() : onClick}
     >
       {icon}
       {children}
-      {loading ? <span className="visually-hidden"> (loading)</span> : null}
+      {loading && !label ? <span className="visually-hidden"> (loading)</span> : null}
     </button>
   );
 }
@@ -2509,8 +2623,9 @@ export function ButtonExamples() {
 Details worth copying:
 
 - **\`type\` defaults to \`"button"\`.** A native \`<button>\` inside a form defaults to \`submit\`, which surprises people when a "Show details" button submits a form.
-- **Native attributes pass through** with \`...rest\`, so consumers can set \`form\`, \`name\` or \`aria-describedby\` without the library adding a prop for each.
-- **Loading keeps the button focusable.** It sets \`aria-disabled\` and ignores clicks, rather than using \`disabled\`, which would drop keyboard focus from a button the user just pressed.
+- **Native attributes pass through** with \`...rest\`, so consumers can set \`form\`, \`name\` or \`aria-describedby\` without the library adding a prop for each. \`aria-label\` is the exception: use \`label\` on icon-only buttons. TypeScript does not flag undeclared hyphenated attributes in JSX, and this component overwrites \`aria-label\`, so one passed directly is silently ignored. \`className\` is left out on purpose, so passing it is a type error: use the public CSS hooks instead.
+- **Loading keeps the button focusable.** It sets \`aria-disabled\` and ignores clicks, rather than using \`disabled\`, which would drop keyboard focus from a button the user just pressed. An \`aria-disabled\` passed by the consumer blocks clicks in the same way.
+- **The loading state is announced for icon-only buttons too.** \`aria-label\` replaces the button's content as its accessible name, so hidden text inside would never be read. The label itself has to change.
 
 ## Slots and composition
 
@@ -2687,7 +2802,7 @@ A system should usually sit in **low** layers, so that product teams can overrid
 
 ## :where() for weightless defaults
 
-\`:where()\` matches like \`:is()\` but contributes **zero specificity**. Base styles written with it are easy to override, even with a single class:
+\`:where()\` matches like \`:is()\` but contributes **zero specificity**. Later layers beat base styles anyway, but inside one layer specificity still counts. There, defaults written with \`:where()\` are easy to override, even with a single element selector:
 
 \`\`\`css
 @layer base {
@@ -2774,12 +2889,12 @@ Pick one approach for the whole system and document it, because mixing them make
               ],
               answer: 0,
               feedback: [
-                "Right. With zero specificity in an earlier layer, any later or more specific rule wins easily.",
-                "`:is()` takes the specificity of its strongest argument, here a class, making the default harder to override.",
-                "A longer selector raises specificity, the opposite of what you want for defaults.",
-                "Excluding one class does not scale; every new override would need another exclusion.",
+                "Right. The components layer beats base whatever the selector, but `:where()` also keeps the default easy to override inside the base layer itself, where layer order does not help.",
+                "Layer order still lets `.footer-link` win, but `:is()` takes the specificity of its strongest argument, here a class. Other rules inside the base layer then find it harder to override.",
+                "Layer order still lets `.footer-link` win, but the longer selector beats simpler element rules inside the base layer, the opposite of what you want for defaults.",
+                "Layer order already lets `.footer-link` win, so the exclusion adds nothing but specificity: `:not()` counts the class inside it.",
               ],
-              explain: "Write defaults with :where() in a low layer so they are easy to override.",
+              explain: "Layer order settles conflicts between layers. Within a layer, specificity still counts, so write defaults with :where() to keep them easy to override there too.",
             },
           ],
           takeaways: [
@@ -2855,7 +2970,7 @@ The native \`disabled\` attribute removes the control from the tab order and ign
 <!-- file: field-error.html -->
 <label for="travel-date">Date of travel</label>
 <input id="travel-date" name="date" aria-invalid="true" aria-describedby="date-error">
-<p id="date-error" class="field__error">Enter a date that is today or later</p>
+<p id="date-error" class="field__error">That date has passed. Enter a date that is today or later</p>
 \`\`\`
 
 ## Motion
@@ -2909,7 +3024,7 @@ Fix the markup so that:
             solution: `<form action="/tickets" method="post">
   <label for="travel-date">Date of travel</label>
   <input id="travel-date" name="date" aria-invalid="true" aria-describedby="date-error">
-  <p id="date-error" class="error">Enter a date that is today or later</p>
+  <p id="date-error" class="error">That date has passed. Enter a date that is today or later</p>
   <div class="actions">
     <button type="submit">Buy ticket</button>
     <button type="button" class="button">Cancel</button>
@@ -3005,7 +3120,10 @@ You get a focusable toggle, Enter and Space support, and the expanded or collaps
 
 \`\`\`javascript
 const dialog = document.getElementById("cancel-dialog");
-document.getElementById("open-cancel").addEventListener("click", () => dialog.showModal());
+document.getElementById("open-cancel").addEventListener("click", () => {
+  dialog.returnValue = ""; // Escape can leave the last value in place, so clear it first
+  dialog.showModal();
+});
 dialog.addEventListener("close", () => {
   if (dialog.returnValue === "cancel") {
     // call the cancellation API here
@@ -3013,7 +3131,7 @@ dialog.addEventListener("close", () => {
 });
 \`\`\`
 
-Opening with \`showModal()\` gives you a lot for free: the dialog sits in the **top layer** above everything else, the rest of the page becomes **inert** (not focusable or clickable), focus moves into the dialog, and **Escape** closes it. A \`<form method="dialog">\` closes it with the pressed button's \`value\` in \`returnValue\`. Your responsibilities: label the dialog (\`aria-labelledby\` pointing at its heading), make sure focus returns to a sensible place when it closes, and test that with a keyboard and a screen reader.
+Opening with \`showModal()\` gives you a lot for free: the dialog sits in the **top layer** above everything else, the rest of the page becomes **inert** (not focusable or clickable), focus moves into the dialog, and **Escape** closes it. A \`<form method="dialog">\` closes it with the pressed button's \`value\` in \`returnValue\`. Your responsibilities: label the dialog (\`aria-labelledby\` pointing at its heading), check where focus goes when it closes, and test that with a keyboard and a screen reader. The browser returns focus to the element that had it before the dialog opened, so you only need focus code when that element has gone or another place makes more sense.
 
 ## popover: non-modal layers
 
@@ -3030,7 +3148,7 @@ The \`popover\` attribute turns any element into a layer shown in the top layer,
 A popover is **not modal**: the rest of the page stays interactive, and focus is not trapped. Use it for menus, toggletips and pickers. Use a modal \`<dialog>\` when the user must respond before continuing.
 
 :::note Version note
-The \`popover\` attribute is Baseline Widely available; it became available across the core browsers in April 2024. Positioning popovers relative to their button with CSS anchor positioning became Baseline Newly available only in 2026, so check support and provide a fallback position.
+The \`popover\` attribute has been Baseline Newly available since January 2025, and is due to become Widely available in July 2027. Check it against the browsers you support. Positioning popovers relative to their button with CSS anchor positioning became Baseline Newly available only in 2026, so check support and provide a fallback position.
 :::
 
 :::warning Misconception: native means no testing
@@ -3121,7 +3239,7 @@ Wrap these elements in components that make the right usage easy: a \`Dialog\` c
           takeaways: [
             "Prefer native elements; ARIA re-creations must re-implement everything the browser gives you.",
             "Use details/summary for disclosures and dialog with showModal() for modal dialogs.",
-            "Label dialogs, manage focus on close, and test with a keyboard and screen reader.",
+            "Label dialogs, check where focus goes on close, and test with a keyboard and screen reader.",
             "Use popover for non-modal layers such as toggletips and menus.",
           ],
         },
@@ -3385,6 +3503,8 @@ if (props.type !== undefined) {
 3. **Support** both old and new for at least one documented period, so teams can migrate on their own schedule.
 4. **Remove** in the next major release, with migration notes.
 
+Parts 2 and 3 run side by side: the warnings appear for as long as both versions are supported.
+
 Tokens can carry deprecation too. The DTCG format has a \`$deprecated\` property that can be \`true\` or a string explaining what to use instead:
 
 \`\`\`json
@@ -3635,6 +3755,39 @@ Common pitfalls:
 
 **Usability testing of components** asks whether people can complete tasks with them, not whether they like them. Test components inside realistic tasks ("change your travel date to Friday"), using the measures from module 1: success, time, errors.
 
+## A worked example: baselines and a scan
+
+[Playwright](https://playwright.dev/docs/test-snapshots) is one tool that can take the screenshots and run axe-core on the same page. This test opens the Button's documentation page in each theme, checks two states against their baselines, and then scans the component:
+
+\`\`\`javascript
+// button.spec.mjs
+import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+
+for (const colorScheme of ["light", "dark"]) {
+  test("Button in the " + colorScheme + " theme", async ({ page }) => {
+    await page.emulateMedia({ colorScheme });
+    await page.goto("http://localhost:8080/button.html");
+    const button = page.getByRole("button", { name: "Buy ticket" });
+
+    await expect(button).toHaveScreenshot("button-default-" + colorScheme + ".png");
+    await button.hover();
+    await expect(button).toHaveScreenshot("button-hover-" + colorScheme + ".png");
+
+    const scan = await new AxeBuilder({ page }).include(".button").analyze();
+    expect(scan.violations).toEqual([]);
+  });
+}
+\`\`\`
+
+To use it:
+
+1. Install both packages, run \`npx playwright install\` to download the browsers, serve your documentation page, and run \`npx playwright test\`. The first run has nothing to compare with, so it saves the screenshots and reports the tests as failed. Look at the images, then commit them: they are your baselines.
+2. Later runs compare against them. \`toHaveScreenshot()\` stops CSS animations by default.
+3. When you change the design on purpose, review the diff, run \`npx playwright test --update-snapshots\`, and commit the new images with the change.
+
+Fonts and rendering differ between operating systems, so create and compare baselines in the same environment, such as your CI image. Add the remaining states and components by extending the loop. A screenshot of the element alone crops an outline drawn outside it, so capture a padded wrapper for the focus state.
+
 ## A test matrix for one component
 
 | Check | Default | Hover | Focus | Loading | Disabled | Dark | Forced colours |
@@ -3671,6 +3824,8 @@ Pair the numbers with conversations. Adoption data says *where* the system is or
           ],
           resources: [
             { title: "ACT Rules (W3C WAI)", url: "https://www.w3.org/WAI/standards-guidelines/act/rules/", note: "How automated and manual accessibility checks are specified" },
+            { title: "Playwright: Visual comparisons", url: "https://playwright.dev/docs/test-snapshots", note: "Creating, comparing and updating screenshot baselines" },
+            { title: "Playwright: Accessibility testing", url: "https://playwright.dev/docs/accessibility-testing", note: "Running axe-core scans inside a test" },
             { title: "Testing Library: About queries", url: "https://testing-library.com/docs/queries/about/", note: "Querying by role and accessible name" },
           ],
           exercise: {
@@ -3812,12 +3967,12 @@ Example: 3 system and 1 local instance in "planner" gives \`{ planner: 75 }\`. A
             type: "order",
             prompt: "Order the stages of deprecating a component prop.",
             items: [
-              "Announce the deprecation with its replacement in a minor release",
-              "Show development-time warnings when the old prop is used",
-              "Support both old and new props for the documented period",
-              "Remove the old prop in the next major release with migration notes",
+              "Choose the replacement and the planned removal version",
+              "Announce the deprecation in a minor release",
+              "Support both props for the documented period, with warnings on the old one",
+              "Remove the old prop in the next major release, with migration notes",
             ],
-            explain: "Announce, warn, support both for a period, then remove in a major release with migration notes.",
+            explain: "The announcement names the replacement and the removal version, so decide those first. Then support both props, with development-time warnings, until a major release removes the old one.",
           },
           {
             type: "short",
@@ -3922,7 +4077,7 @@ You can build components in plain HTML and CSS, or in a framework such as React.
       {
         name: "Theme and contrast check",
         steps: "Run the contrast script, then switch the operating system to dark mode, then set the in-page theme override to light, then enable a forced-colours mode.",
-        expected: "Every approved pair passes its target in both themes; the page follows the system setting unless overridden; buttons and focus indicators remain visible in forced colours.",
+        expected: "Every approved pair passes its target in both themes; the page, including its form controls, follows the system setting unless overridden; buttons and focus indicators remain visible in forced colours.",
       },
       {
         name: "Token change propagates",
@@ -3990,7 +4145,7 @@ You can build components in plain HTML and CSS, or in a framework such as React.
         },
       },
     ],
-    estimatedMinutes: 960,
+    estimatedMinutes: 1800,
     stretch: [
       "Generate design-tool variables from the same token file and show parity in the docs",
       "Add a high-contrast theme alongside light and dark, triggered by an in-page setting",
@@ -4019,7 +4174,7 @@ You can build components in plain HTML and CSS, or in a framework such as React.
           "Stated preference after a demo measures opinion of a demo, not task performance.",
           "One week of tickets is noisy and affected by many factors besides the design.",
         ],
-        explain: "Compare like with like: the same tasks, predefined success criteria, and a baseline measurement.",
+        explain: "Compare like with like: the same tasks, predefined success criteria, and a baseline measurement. If the same people try both versions, let half start with each, so that practice does not favour one.",
       },
       {
         type: "multi",
@@ -4092,8 +4247,8 @@ You can build components in plain HTML and CSS, or in a framework such as React.
       {
         type: "order",
         prompt: "Order these cascade layers from lowest to highest priority, as a design system would usually declare them.",
-        items: ["reset", "tokens", "base", "layouts", "components", "utilities"],
-        explain: "Resets and tokens come first, then element defaults, then layout primitives, then components, and finally utilities, which should win when applied.",
+        items: ["reset", "base", "layouts", "components", "utilities"],
+        explain: "Resets come first, then element defaults, layout primitives and components, and finally utilities, which should win when applied.",
       },
       {
         type: "single",
@@ -4134,13 +4289,13 @@ You can build components in plain HTML and CSS, or in a framework such as React.
       },
       {
         type: "fill",
-        prompt: "WCAG 2.2 success criterion 2.5.8 Target Size (Minimum) expects pointer targets to be at least ____ by 24 CSS pixels, with some exceptions.",
+        prompt: "WCAG 2.2 success criterion 2.5.8 Target Size (Minimum) expects pointer targets to be at least ____ CSS pixels wide and the same number high, with some exceptions.",
         accept: ["24"],
         explain: "SC 2.5.8 (AA, new in WCAG 2.2) sets a 24 by 24 CSS pixel minimum, with exceptions such as sufficient spacing or inline targets.",
       },
       {
         type: "single",
-        prompt: "Version 2.7.3 of the system removes the deprecated `elevated` prop from Card and adds a new `tone` prop. What is the correct next version?",
+        prompt: "The system is at version 2.7.3. The next release removes the deprecated `elevated` prop from Card and adds a new `tone` prop. What should its version be?",
         options: [
           "2.8.0",
           "2.7.4",

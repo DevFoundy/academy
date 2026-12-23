@@ -1,0 +1,226 @@
+{
+ "course": "create-a-complete-mini-course",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 24,
+  "educationalClarity": 19,
+  "practicalExercises": 14,
+  "assessmentQuality": 14,
+  "curriculumStructure": 9,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 5
+ },
+ "total": 94,
+ "rationale": {
+  "technicalAccuracy": "Up from 23: the try-out, baseline and time statements are now consistent; Larkfield's figures add up on a full reread. Stale catalogue text is outside the page.",
+  "educationalClarity": "Up from 18: brief, lessons and worked case now say plainly that Amara builds everything and the learner builds one module.",
+  "practicalExercises": "Unchanged: exercises now ask for the reduced scope; the optional code exercise is untouched.",
+  "assessmentQuality": "Unchanged: keys, feedback and pass rules hold on a full reread.",
+  "curriculumStructure": "Unchanged: ten modules still follow the project; design covers the whole course and build to pilot covers one module.",
+  "capstoneQuality": "Up from 7: brief, requirements, milestones (sum 2400 = estimate), tests, rubric and lessons agree, and all eight objectives still have evidence. Only the 40 hours is tight.",
+  "accessibilityPresentation": "Unchanged: nothing found that matters."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 82,
+   "findings": {
+    "critical": 0,
+    "major": 7,
+    "minor": 10
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 90
+  },
+  {
+   "round": "check of the corrections",
+   "total": 94
+  }
+ ],
+ "contentHash": "35e9011b0bf09c6a",
+ "reviewedContentHash": "7ab9e4decabff992",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "building-the-final-assessment",
+   "problem": "The worked case breaks the course's own rule. The two item specifications cover only outcomes 2.1, 2.2, 1.2, 2.3 and 3.1, so 1.1 and 3.2 have no summative evidence, although lesson building-the-alignment-matrix and capstone requirement 4 demand it for every outcome. The trace table in trace-and-time-budget also omits outcome 1.1 altogether, and no row of the needs analysis supports it, so by the lesson's own test it is a candidate to cut.",
+   "status": "fixed",
+   "change": "Added a third task, two short cases (1.1, 3.2): spec row, pass rule, design-document strategy, pilot criteria, data and results. Trace rows updated (1.1 traced to the take-over need). The ten-decision scenario and its pass rule are unchanged."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "40 hours, with 15 for every lesson, its media, assessment and try-out (milestone content-and-assessment, 900 minutes), is far too little for a piloted 45 to 90 minute course. The course's own worked case takes ten weeks at two days a week, roughly 150 hours. Learners will either plan badly or cut testing.",
+   "status": "fixed",
+   "change": "Text now says about 100 hours (80 to 150), 8 to 12 weeks; milestone minutes now total 6000. project.estimatedMinutes stays 2400 because validate-content rejects more; the text says so."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "course",
+   "problem": "Following the course needs more than three. Pilot lessons say to exclude prototype testers and reviewers, item try-out uses two or three people outside the pilot, and the capstone requires 2 to 3 prototype testers plus a pilot of at least 3 learners. A learner who recruits three cannot complete the capstone as taught.",
+   "status": "fixed",
+   "change": "Prerequisite, scoping criterion, project description, pilot requirement and scoping:assessment:0 now require at least five, ideally six or more."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "accessibility-spot-checks",
+   "problem": "Severity is taught inconsistently. In deciding-what-to-change, photos without text alternatives are rated Critical although that prototype already had a step list beside each photo (storyboard-to-prototype). Here the same fault with the same mitigation is Minor and deferred to launch, even though the pilot includes a text-to-speech user. Learners cannot tell which rating the scale supports.",
+   "status": "fixed",
+   "change": "Both rated Serious; photo 7 is now fix before pilot; retest rule reworded."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "evaluation-report-and-launch-decision",
+   "problem": "This model report leaves out evidence a learner is told to report. The slowest time, 94 minutes, exceeds the 90 minutes of paid time in the scope constraints, and nobody says so (the capstone test case requires this comparison). No scam-sort pass result is given, although the pilot question is whether learners pass the final assessment and 7 of 12 misjudged sample 4.",
+   "status": "fixed",
+   "change": "Added the over-time learner and action, scam sort and short-case pass results, and judged the criterion across all three tasks."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "final:4",
+   "problem": "The final and module assessments largely re-ask earlier items with the setting changed: final:4 repeats deciding-what-to-change:check:0, final:10 repeats pilot-and-evaluation:assessment:5 (same 'baseline' answer), final:12 repeats maintenance-and-retirement:check:0, final:11 repeats pilot-and-evaluation:assessment:1, final:8 repeats quality-and-accessibility-review:assessment:3. The final therefore measures memory of earlier answers more than transfer.",
+   "status": "fixed",
+   "change": "Replaced final:4, 8, 10, 11 and 12 with new-judgement scenarios or multi-select. final:10 changed from fill to scenario."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "scoping-the-project:assessment:2",
+   "problem": "Distractors are often implausible to anyone, for an advanced course: ignore the sponsor, add the module quietly, record secretly, do nothing, make the course compulsory. Most scenario items can be answered by picking the one moderate option without knowing the content (the blind pass agreed on 131 of 136, the five differences being ordering or multi-select items). This also goes against the course's own advice to draw distractors from real errors.",
+   "status": "fixed",
+   "change": "Rewrote one or more implausible distractors and their feedback in: choosing-a-project:check:0, scope-statements:check:0, plan-schedule:check:0, learner-analysis:check:0, interviewing-ethically:check:0, trace-and-time-budget:check:0, recording-design-decisions:check:0, template-and-sign-off:check:0, accessibility-spot-checks:check:1, planning-the-pilot:check:0, maintenance:check:0, launch plan:check:0, deciding-what-to-change:check:0, feedback-and-pass-marks:check:0, item-tryout:check:0, self-review:check:0, expert-review:check:0, portfolio-case-study:check:0; assessments scoping:2, needs:0, needs:2, outcomes:2, design-document:2, developing-content:1, quality:0, pilot:0, launch:0, launch:1; final:0, 3, 7, 9. Keys and lesson check prompts unchanged."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "outcomes-and-alignment:assessment:3",
+   "problem": "Writing the course outcome first and then breaking it down is standard backward design and defensible; only the order in this course's lesson is keyed.",
+   "status": "fixed",
+   "change": "Prompt now names the course's task-analysis order. It is a module assessment, not a lesson check."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "prototype-and-early-test:assessment:2",
+   "problem": "Logging the change and retesting the fix are interchangeable: a team may retest first and log the verified change. No step for making the fix separates them.",
+   "status": "fixed",
+   "change": "Last two items are now make and log critical fixes, then retest; explain updated."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "accessibility-spot-checks",
+   "problem": "False: content/courses/writing-measurable-learning-outcomes.js, the first prerequisite, never mentions WCAG.",
+   "status": "fixed",
+   "change": "Now says several earlier courses."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "storyboard-to-prototype",
+   "problem": "Real photos of a help-point session are shown to testers in week 5, but consent from the people photographed is first described in week 6 (producing-media-within-constraints). No illustrations appear in the media list.",
+   "status": "fixed",
+   "change": "Prototype photos are consented stand-ins; final set shot in week 6; illustrations sentence removed."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "running-the-pilot-and-collecting-data",
+   "problem": "This happens in week 9 while launch is in week 11, so part of that three-month window has not happened yet.",
+   "status": "fixed",
+   "change": "Extract the three months up to week 9, add the remaining weeks before launch with the same definitions."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "building-and-versioning",
+   "problem": "template-and-sign-off says Graham asked for this at the week 4 review and it was added and logged then. Here it is a week 7 change of which he is only informed.",
+   "status": "fixed",
+   "change": "Change-log reason and approver corrected."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "style-guide-and-writing-to-time",
+   "problem": "The signed-off matrix row 2.2 specifies three practice requests, but no change-log entry records the cut, although the next lessons say to log every design change.",
+   "status": "fixed",
+   "change": "Lesson says row 2.2 is updated and logged; change-log row 0.3 added."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "This milestone check is required work that no capstone requirement, brief or milestone description mentions, and it puts a review score in the course change log.",
+   "status": "fixed",
+   "change": "Added to requirements and milestone description; recorded in a separate review note."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "producing-media-within-constraints says WCAG 2.2 AA also needs on-screen actions narrated or audio described; neither this requirement nor the recording test case checks it.",
+   "status": "fixed",
+   "change": "Requirement and test case now include listening without watching."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "style-guide-and-writing-to-time",
+   "problem": "Link now redirects to https://digital.gov/guides/plain-language, and the GOV.UK writing link redirects to guidance.publishing.service.gov.uk (checked by HTTP).",
+   "status": "fixed",
+   "change": "Both links and labels updated to the destinations (200)."
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "project",
+   "problem": "The three figures do not agree: the text says about 100 hours, the ten milestones total 6000 minutes (100 h), but project.estimatedMinutes is 2400. src/views/learn/project.js prints 'about 40 h of work' directly above the brief, and src/core/schema.js:71 adds only 2400 minutes to the course total. A learner planning from the header or the course duration is 60 hours short; the added sentence explains a platform limit instead of removing the conflict.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "item-tryout-and-accessible-assessment",
+   "problem": "The final assessment now has three tasks (scenario, scam sort, two short cases) and the pilot criterion requires passing all three. The same example also says testers 'take both assessment tasks while thinking aloud', so the short cases get no try-out.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "running-the-pilot-and-collecting-data",
+   "problem": "Three months up to week 9 plus the weeks to the week 11 launch is a baseline of about three and a half months, while the evaluation plan compares three months before with three months after.",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "project",
+   "problem": "40 hours is a tight best case rather than a typical figure: for example 6 hours to storyboard, build and test a 10-minute lesson (plan, two sessions and findings included) and 8.5 for the second lesson, media, assessment and try-out. The assumptions are stated, but no range is given, so a first-time builder is likely to overrun.",
+   "status": "fixed",
+   "change": "Project page now says at least 40 hours, 40 to 55 for a first build. The course description, two lessons and the plan requirement agree. Milestone figures unchanged."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "course",
+   "problem": "src/data/catalog.generated.js still holds the old subtitle, summary text and the skill 'Develop, review and pilot a complete mini-course', so the catalogue promises a different course from the one opened.",
+   "status": "fixed",
+   "change": "The catalogue has been rebuilt; the old text is gone from it."
+  }
+ ],
+ "couldNotVerify": [
+  "The 40-hour figure and task times are judgements, not measured data",
+  "External URLs were not rechecked this round"
+ ]
+}

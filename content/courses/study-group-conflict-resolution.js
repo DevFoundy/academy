@@ -106,7 +106,7 @@ This is not legal, counselling or professional mediation training. It is for pee
           ],
           body: `A study group brings together people with different goals, schedules, standards and ways of learning, then asks them to depend on each other. Some friction is not a sign that the group has failed. It is a sign that people care about something. The question is not whether your group will meet conflict, but whether it will be handled early and fairly.
 
-In this course, *conflict* means any situation where people's goals, expectations or behaviour clash in a way that at least one of them notices and minds. That definition is deliberately wide. A shouting match is conflict, but so is a member who quietly stops sharing notes because they feel taken for granted. Quiet conflict is often the more damaging kind, because nobody is talking about it.
+In this course, *conflict* means any situation where people's goals, expectations or behaviour clash in a way that at least one of them notices and minds. That definition is deliberately wide. A shouting match is conflict, but so is a member who quietly stops sharing notes because they feel taken for granted. Quiet conflict is easy to miss, and it can do real damage because nobody is talking about it.
 
 This course is about everyday conflict between peers in learning groups. It is not legal, counselling or professional mediation training. Module 6 shows you how to recognise problems that need someone else, and how to pass them on.
 
@@ -379,16 +379,16 @@ Disagreement about ideas helps people learn when it stays focused on claims and 
               prompt: "Why can disagreement between members help a study group learn?",
               options: [
                 "Because the member who wins the argument has usually learned the most",
-                "Because arguments keep sessions lively, which matters more to motivation than accuracy",
+                "Because hearing a confident answer from another member shows everyone else what to remember",
                 "Because explaining and defending different answers makes people put their reasoning into words and check it",
-                "Because disagreement shows the organiser who the strongest members are",
+                "Because it lets the group settle each question by seeing which answer more members support",
               ],
               answer: 2,
               feedback: [
                 "Winning is not the point. Both people can learn from having to explain and check their reasoning.",
-                "Liveliness is not the goal. The value is in the reasoning, not the energy.",
+                "A confident answer can be wrong, and copying it skips the reasoning. The value is in explaining and checking.",
                 "Correct: putting reasoning into words, testing it and revising it is the work that builds understanding.",
-                "Disagreement is not a ranking tool, and treating it as one tends to make it personal.",
+                "A majority can share the same mistake. The learning comes from testing reasons, not counting supporters.",
               ],
               explain: "Disagreement helps because it makes reasoning explicit and open to checking, as long as it stays about ideas.",
             },
@@ -533,14 +533,14 @@ Most study-group conflicts follow familiar patterns. Ask about the interests beh
                 "A member of your online study group messages you: \"Either Priya goes or I go. She talks over everyone in every call.\"",
               prompt: "What is the best first step?",
               options: [
-                "Remove Priya, since the complaint is clear, the member feels strongly and you would rather keep the person who was willing to speak up",
+                "Speak to Priya first and ask her to leave more space in calls, before you hear anything more",
                 "Reply that everyone talks over people sometimes and they should not take it personally",
                 "Post in the group chat reminding everyone not to talk over each other",
-                "Ask the member privately what has happened and what they need, so the response rests on interests, not positions",
+                "Ask the member privately what has happened and what they need, before deciding anything",
               ],
               answer: 3,
               feedback: [
-                "\"Priya goes\" is a position. Acting on it without understanding the interests, or hearing from Priya, is premature and unfair.",
+                "A word with Priya may be right later, but you do not yet know what happened or what this member needs.",
                 "This dismisses a real concern and may lose the member anyway.",
                 "A general reminder may help later, but it skips understanding the problem and may feel like public criticism of Priya.",
                 "Correct: asking about what has happened and what they need moves from the position to the interests, which opens up better options.",
@@ -554,14 +554,14 @@ Most study-group conflicts follow familiar patterns. Ask about the interests beh
                 "Gather the evidence carefully, then present it to the member in a private meeting so that they have a fair chance to explain themselves",
                 "Clarify the sharing rules and refer specific concerns to the person responsible",
                 "Leave it alone, because academic integrity is the institution's business, not the group's",
-                "Hold a group vote on whether misconduct happened and remove the member if it passes",
+                "Ask the member to reword the copied parts before submitting, so that it is settled within the group",
               ],
               answer: 1,
               feedback: [
                 "Investigating and confronting is not a study group's role and could be unfair or make things worse.",
                 "Correct: clarify what the group shares, protect the group's own practice, and pass specific concerns to the right person rather than judging them yourselves.",
                 "Judging misconduct is the institution's job, but the group still has an interest in its own shared practice and should clarify its rules.",
-                "A vote is not a fair or appropriate way to decide whether misconduct happened.",
+                "Rewording copied work does not make it the member's own, and the group should not settle possible misconduct privately.",
               ],
               explain: "Study groups should clarify rules and refer specific concerns, not investigate or judge suspected misconduct themselves.",
             },
@@ -784,14 +784,14 @@ Most conflicts begin with unspoken expectations. Agree clauses in calm moments t
                 "Whether the agreed start time still works for the group, since several people are breaking the same clause",
                 "Which of the three members was latest, so the warning can start with them",
                 "Whether to drop the attendance clause altogether, since most of the group is not following it",
-                "Whether to start the session on time without them and refuse to recap",
+                "Whether one public reminder of the start time would be enough, so that nobody is singled out",
               ],
               answer: 0,
               feedback: [
                 "Correct: when most people break the same clause, the clause itself may no longer fit, for example because of work or travel changes.",
                 "Ranking lateness turns a shared problem into individual blame before you know the cause.",
                 "Removing the clause abandons an expectation the group may still value. Checking whether the time fits is a better first step.",
-                "This may punish people for a problem with the schedule and makes the group less welcoming.",
+                "A reminder assumes people have forgotten. When several are late, first check whether the time still works for them.",
               ],
               explain: "A clause that many people break may need changing. Check fit before treating it as a discipline problem.",
             },
@@ -802,14 +802,14 @@ Most conflicts begin with unspoken expectations. Agree clauses in calm moments t
                 "Because it is shorter and more polite",
                 "Because it avoids naming the problem, so nobody has to feel uncomfortable about it",
                 "Because it points to a shared commitment instead of labelling the person",
-                "Because a written group agreement is legally binding on all members, so pointing to it reminds them of their obligations",
+                "Because it speaks for the whole group, so the person can see that everyone else disagrees with them",
               ],
               answer: 2,
               feedback: [
                 "It is not much shorter, and politeness alone is not the reason it works.",
                 "It does name the problem. It just frames it as a shared commitment rather than a personal failing.",
                 "Correct: the agreement carries the expectation, so the person hears a reminder rather than an accusation.",
-                "Group agreements are not legal contracts. Their strength is that the group chose them together.",
+                "Making someone feel outnumbered adds pressure. The wording helps because the commitment is one they share.",
               ],
               explain: "Referring to a shared agreement shifts the focus from a person's failing to a commitment everyone made.",
             },
@@ -933,16 +933,16 @@ Rotating roles and simple turn-taking structures prevent dominance and uneven wo
               prompt: "A confident member answers every question first in your online study calls. Which change is most likely to share airtime fairly without embarrassing anyone?",
               options: [
                 "Have everyone type an answer in the chat before discussion, so everyone gets a turn",
-                "Mute the confident member for part of each call so that others are forced to speak up",
+                "Leave a longer silence after each question, then take the first answer anyone offers",
                 "Tell the confident member in front of the group to give others a chance, so that everyone knows the rule applies",
-                "Stop asking questions to the whole group and lecture instead",
+                "Call on members by name without warning, so that nobody can hold back",
               ],
               answer: 0,
               feedback: [
                 "Correct: a write-first structure gives everyone a turn by design and does not single anyone out.",
-                "Muting someone without agreement is heavy-handed and likely to cause a new conflict.",
+                "A pause helps thinking time, but the quickest member can still take the first turn every time.",
                 "Public correction embarrasses the member and can make the whole group uneasy.",
-                "This removes the discussion that makes a study group valuable.",
+                "Being picked without warning can embarrass quieter members, especially those who need time to think.",
               ],
               explain: "Changing the structure of the conversation shares airtime without blaming or embarrassing anyone.",
             },
@@ -953,14 +953,14 @@ Rotating roles and simple turn-taking structures prevent dominance and uneven wo
               prompt: "What is the most useful response?",
               options: [
                 "Explain that time was short and move on, since check-outs are only for quick comments",
-                "Apologise on behalf of the group and promise that it will never happen again",
+                "Apologise and lengthen every future session by ten minutes, starting from next week",
                 "Thank them and ask the timekeeper to keep five minutes for questions",
                 "Suggest they ask their question in a private message to the facilitator after every session instead",
               ],
               answer: 2,
               feedback: [
                 "Brushing it off teaches members that check-outs are not really listened to.",
-                "An apology is kind, but a promise you cannot keep is not a fix. A small, concrete change is better.",
+                "An apology is kind, but changing the agreed time for everyone without asking them can cause a new problem.",
                 "Correct: acknowledging it and making a small, specific change shows the check-out works and stops the problem growing.",
                 "A private route can help, but it leaves the session's structure unchanged, so the same problem will recur.",
               ],
@@ -1128,17 +1128,17 @@ Early signals are changes from the usual, not proof of conflict. Notice as an at
               "A new online study group has an agreement covering attendance and preparation, but nothing about what to do if members have a problem with each other. After a tense exchange, a member posts a long public complaint about another member in the group chat.",
             prompt: "Which addition to the agreement would most directly have helped?",
             options: [
-              "A clause asking members to keep all messages under a set length",
-              "A clause on how to raise a concern: privately first, then the facilitator, and safety issues straight to the designated contact",
+              "A clause asking members to be respectful and kind in every message they send to one another",
+              "A clause on raising concerns: privately first, then the facilitator, with a safety route",
               "A rule that the group chat is only for scheduling, so disagreements cannot spill into it",
-              "A clause giving the organiser the power to delete any message they disagree with",
+              "A clause letting the organiser remove heated posts and decide the matter for those involved",
             ],
             answer: 1,
             feedback: [
-              "Message length is not the problem. The member had no other path for their concern.",
+              "A general request to be kind is welcome, but it does not tell anyone where to take a concern.",
               "Correct: an agreed route for raising concerns gives members an alternative to silence or public confrontation.",
               "Banning discussion would remove a useful space and still leave no route for concerns.",
-              "Deleting messages the organiser disagrees with is arbitrary and would damage trust.",
+              "Removing a heated post can help, but deciding for members leaves them with no way to raise the concern themselves.",
             ],
             explain: "Without an agreed way to raise concerns, members choose between silence and public confrontation.",
           },
@@ -1166,16 +1166,16 @@ Early signals are changes from the usual, not proof of conflict. Notice as an at
             type: "single",
             prompt: "Why does rotating roles such as facilitator and note-taker help prevent conflict?",
             options: [
-              "It means nobody holds responsibility for long, which keeps the mood relaxed",
+              "It gives everyone an identical workload, so that nobody has grounds to complain",
               "It stops one person always steering and spreads the hidden work",
-              "It makes sessions run more smoothly, because everyone becomes an expert facilitator",
+              "It shows the group who facilitates best, so that person can then take over the role",
               "It means the organiser no longer needs to support the group once roles rotate",
             ],
             answer: 1,
             feedback: [
-              "Rotation still involves responsibility. Its benefit is fairness, not avoiding responsibility.",
+              "Roles differ and so does preparation. Rotation shares the hidden work over time rather than making it identical.",
               "Correct: rotation prevents quiet dominance and uneven hidden workload, two common sources of resentment, and builds empathy for whoever holds the role.",
-              "Sessions vary, especially when someone is new to a role. Rotation is about fairness, not about making everyone an expert.",
+              "Handing the role to one person for good brings back the single steering voice that rotation prevents.",
               "Organisers still matter, for example in supporting people who are new to a role.",
             ],
             explain: "Rotation prevents one person steering everything and spreads the hidden work that often causes resentment.",
@@ -1278,7 +1278,7 @@ If anyone is in immediate danger, call emergency services. If anyone threatens s
 :::example Illustrative scenario: the late-night thread
 In a fictional online study server for people learning data science, Femi posts that the group's shared notebook is "a mess because some people can't be bothered to follow the naming rules". Aleksandra, who wrote most of the notebook, replies angrily in capitals. Within an hour there are fifteen replies, several taking sides.
 
-The moderator on duty, Hoa, posts once in the thread: "This clearly matters to people, and it's turning personal. I'm pausing replies here for 12 hours so we can all step back. Femi and Aleksandra, I'll message you both separately. The naming question is a good one, and it'll go on Thursday's agenda." She uses the platform's slow mode, then sends each of them a short private message asking for a call. On Thursday the group agrees a short naming guide, and Aleksandra is thanked for building the notebook.
+The moderator on duty, Hoa, posts once in the thread: "This clearly matters to people, and it's turning personal. I'm pausing replies here for 12 hours so we can all step back. Femi and Aleksandra, I'll message you both separately. The naming question is a good one, and it'll go on Thursday's agenda." She temporarily locks the thread, then sends each of them a short private message asking for a call. On Thursday the group agrees a short naming guide, and Aleksandra is thanked for building the notebook.
 :::
 
 ## Template: de-escalation phrases
@@ -1356,14 +1356,14 @@ Model answer: "I wait five minutes and reread my draft. In the thread: 'This cle
               options: [
                 "\"Calm down, both of you. This is getting ridiculous and everyone is uncomfortable.\"",
                 "\"I can see this matters to both of you. Let's pause here, and can we three talk after the call?\"",
-                "\"Actually, I think the comment about arrogance is fair, given how the last meeting went.\"",
+                "\"Let's each take a minute now to explain your side, so we can settle this before we carry on.\"",
                 "Say nothing and move straight to the next agenda item as if it had not happened",
               ],
               answer: 1,
               feedback: [
                 "\"Calm down\" and \"ridiculous\" tend to inflame things and unite both people against you.",
                 "Correct: it acknowledges feelings, pauses the exchange and moves the personal part out of the group.",
-                "Taking sides publicly makes the other member defend themselves in front of everyone.",
+                "Fair turns sound reasonable, but this keeps the audience in place while feelings are still high.",
                 "Ignoring it leaves the personal remark hanging and tells the group that such comments are acceptable.",
               ],
               explain: "Acknowledge, pause and reduce the audience, then pick it up privately.",
@@ -1505,14 +1505,14 @@ Show people you have understood them before trying to be understood yourself. Us
               options: [
                 "\"Don't worry, I'm sure everyone appreciates them really. They just forgot to say so, I expect.\"",
                 "\"You should just tell the group you won't make them any more.\"",
-                "\"Well, to be fair, nobody actually asked you to make them in the first place.\"",
+                "\"That's frustrating. Shall I remind the group to say thank you when someone shares materials?\"",
                 "\"It sounds as if you put in a lot of work and felt it went unnoticed. Is that right?\"",
               ],
               answer: 3,
               feedback: [
                 "Reassurance skips past what they said and may feel dismissive.",
                 "Jumping to a solution before showing understanding usually makes people feel unheard.",
-                "This may be true, but it argues with the person before they feel heard, and will likely escalate things.",
+                "The offer is kind, but it jumps to a fix before you have checked that you understood them.",
                 "Correct: it paraphrases the substance, reflects the feeling and checks your understanding.",
               ],
               explain: "Paraphrase and reflect the feeling, then check. Solutions and reassurance come later.",
@@ -1698,7 +1698,7 @@ Using the conversation plan template from this lesson:
             options: [
               "Tell the first member firmly, in front of the group, that the comment was out of order",
               "Ask the group to vote on whether the comment was fair",
-              "Speak slowly and calmly, acknowledge it has got heated, suggest a five-minute break and offer to talk with both afterwards",
+              "Calmly say it has got heated, suggest a short break and offer to talk to both afterwards",
               "Carry on with the revision task and hope things settle down on their own",
             ],
             answer: 2,
@@ -1740,15 +1740,15 @@ Using the conversation plan template from this lesson:
             options: [
               "It shows you understand and lets the speaker correct you",
               "It shows the speaker that you agree with their account of events",
-              "It slows the conversation down so much that people forget they were upset in the first place",
-              "It is a polite way to repeat your own point",
+              "It gives you time to work out which of the two accounts of events is the accurate one",
+              "It turns a complaint into a request that you can then agree on the speaker's behalf",
             ],
             answer: 0,
             feedback: [
               "Correct: the speaker feels heard and can correct misunderstandings, which often uncovers what really matters.",
               "Paraphrasing shows understanding, not agreement. You can restate someone's view accurately and still see it differently.",
-              "It can slow things down helpfully, but people do not simply forget their concerns.",
-              "Paraphrasing restates the other person's point, not yours.",
+              "Paraphrasing is for understanding the speaker, not for judging whose account is right.",
+              "A request can help, but the speaker decides what they ask for. Paraphrasing checks what they meant.",
             ],
             explain: "Paraphrasing shows you have understood and gives the speaker a chance to correct you.",
           },
@@ -1893,14 +1893,14 @@ A peer-facilitated conversation helps only when both people agree freely, can sp
                 "Facilitate anyway, and make an extra effort to be fair to the other member throughout the conversation",
                 "Decline, and arrange for a co-organiser or another trusted peer to facilitate instead",
                 "Facilitate, but let your friend speak second so the other person does not feel disadvantaged",
-                "Tell the other member they should accept your friend's version, since you know your friend well",
+                "Facilitate, after telling them both that he is your friend and promising to stay neutral",
               ],
               answer: 1,
               feedback: [
                 "Even with good intentions, the other member may reasonably doubt your impartiality.",
                 "Correct: impartiality is a readiness condition. Someone who is not close to either person should facilitate.",
                 "Changing the order does not remove the close relationship, which is the real problem.",
-                "This takes a side and is the opposite of facilitation.",
+                "Being open is better than hiding it, but a promise does not make a close friend impartial.",
               ],
               explain: "If you are not impartial, ask someone else to facilitate.",
             },
@@ -1910,15 +1910,15 @@ A peer-facilitated conversation helps only when both people agree freely, can sp
               options: [
                 "There is no real difference: any calm, fair-minded person can offer mediation to peers",
                 "A peer facilitator decides who is right, while a professional mediator does not",
-                "A peer facilitator informally helps two peers talk; professional mediation is a structured process run by a trained mediator",
-                "Professional mediation is meant for very small disagreements",
+                "A peer facilitator helps two peers talk informally; a mediator is trained and runs a formal process",
+                "They follow the same process, but a peer facilitator can also advise on who should change",
               ],
               answer: 2,
               feedback: [
                 "Professional mediation involves training and formal processes that peers do not provide.",
                 "Neither decides who is right. Both help people reach their own understanding.",
                 "Correct: peer facilitation is an informal help, not professional mediation, and serious matters should be passed on.",
-                "Professional mediation is often used for significant disputes. Size is not the distinction; training and structure are.",
+                "Training and structure set mediation apart, and a peer facilitator does not advise who should change.",
               ],
               explain: "Peer facilitation is informal help with a conversation. Professional mediation is a trained, structured process.",
             },
@@ -2200,14 +2200,14 @@ Ask who was harmed and what is needed to put it right. Use restorative questions
                 "Insist that they meet, because a restorative approach works best when both people are face to face in the same conversation",
                 "Respect her wishes, use restorative questions with him separately, and agree a repair",
                 "Drop the matter, since she does not want to take part in a meeting",
-                "Remove him from the group immediately so that she feels completely safe and nobody else can be mocked in the same way",
+                "Remove the comment, then ask him to post an apology to her in the group chat today",
               ],
               answer: 1,
               feedback: [
                 "The person harmed should not be pressured to meet. Restorative work can happen separately.",
                 "Correct: her wishes come first, and the person who caused harm can still reflect and repair, for example by removing the comment she asked about.",
                 "Not wanting a meeting is not the same as not wanting anything to happen. She has asked for a specific repair.",
-                "Removal may be needed for serious or repeated behaviour, but it is not the only option, and it skips her request.",
+                "She asked for removal of the comment, not a public apology. Agree the repair with her and hear from him first.",
               ],
               explain: "Follow the harmed person's wishes, and use restorative questions separately with the person who caused harm.",
             },
@@ -2311,14 +2311,14 @@ Ask who was harmed and what is needed to put it right. Use restorative questions
               "Because a person's reasons don't matter once harm has been done",
               "Because \"why\" tends to produce excuses and defensiveness rather than reflection",
               "Because it is too hard to answer honestly under the pressure of a meeting about your behaviour",
-              "Because restorative approaches are not interested in what happened",
+              "Because asking for reasons would oblige the facilitator to judge whether they are good ones",
             ],
             answer: 1,
             feedback: [
               "Reasons can matter, and restorative questions do ask about them. The point is how you ask.",
               "Correct: \"why\" often sounds like an accusation, so people defend themselves instead of reflecting.",
               "Difficulty is not the main reason. The problem is that \"why\" invites justification.",
-              "Restorative questions start with what happened.",
+              "A facilitator does not judge reasons. The problem is how \"why\" sounds to the person asked.",
             ],
             explain: "\"Why\" tends to provoke excuses; asking what someone was thinking invites reflection instead.",
           },
@@ -2380,7 +2380,11 @@ The rung you start on depends on three things:
 - **Repetition.** Is this the first time, or a pattern after earlier nudges and warnings?
 - **Impact.** Who was affected and how much? A comment that drove a newcomer away has more impact than one that two old friends laughed off.
 
-Most cases start at the bottom. But a ladder is not a staircase that everyone must climb step by step. Some behaviour, such as threats, hate speech, sharing someone's private information or anything suggesting risk of harm, can go straight to a timeout or removal, with the concern passed to your designated contact at the same time.
+Most cases start at the bottom. But a ladder is not a staircase that everyone must climb step by step. Some behaviour goes straight to removal: threats, hate speech, sharing someone's private information on purpose or in a way that puts them in danger, or anything else that puts another person at risk of harm. Hide the content and pause the person's posting at once, while two people confirm the removal, and pass the concern to your designated contact at the same time.
+
+A careless or minor breach of privacy is different, such as pasting a sign-up list that shows a member's email address. Still hide it at once and tell the person affected. Then choose the rung by severity, repetition and impact, often a nudge or a warning.
+
+A member who seems to be at risk themselves is not a moderation case. If they are in immediate danger, call emergency services first. Then go straight to your designated contact.
 
 ## Moderating content and moderating people
 
@@ -2401,7 +2405,7 @@ Keep it short and avoid lecturing. The aim is that the member understands, not t
 :::example Illustrative scenario: the beginners' forum
 A fictional open-source project runs a discussion forum where beginners ask questions about contributing. Moderators Paulo and Nadia use a written ladder.
 
-A new member, Jae-won, replies to a beginner's question with "Read the docs before wasting everyone's time." Paulo sends a nudge: "Hi Jae-won, thanks for helping out. Our guidelines ask for patient answers, especially for beginners. A link to the right page of the docs would be really helpful." Jae-won apologises. Two weeks later a different member, Lars, posts the same kind of reply for the third time after two nudges. Nadia sends a warning naming the guideline and explaining that a further instance will mean a one-week timeout. In the same month, someone posts another member's home address. Nadia hides the post immediately, a content action any moderator can take, and passes the incident to the project's designated contact. Within the hour she and Paulo agree together to remove the poster, without working up the ladder.
+A new member, Jae-won, replies to a beginner's question with "Read the docs before wasting everyone's time." Paulo sends a nudge: "Hi Jae-won, thanks for helping out. Our guidelines ask for patient answers, especially for beginners. A link to the right page of the docs would be really helpful." Jae-won apologises. Two weeks later a different member, Lars, posts the same kind of reply for the third time after two nudges. Nadia sends a warning naming the guideline and explaining that a further instance will mean a one-week timeout. In the same month, someone posts another member's home address to frighten them. Nadia hides the post immediately, a content action any moderator can take, and passes the incident to the project's designated contact. Within the hour she and Paulo agree together to remove the poster, without working up the ladder.
 :::
 
 ## Template: moderation ladder and message
@@ -2414,8 +2418,14 @@ Nudge     | First minor slip                           | Any moderator     | Bri
 Warning   | Repeated minor issue, or one serious issue | Any moderator     | Incident note
 Timeout   | Continues after warning, or needs a pause  | Two moderators    | Incident note
 Removal   | Serious harm, or continues after timeout   | [Lead + one other]| Incident note
-Straight to the top, and tell [designated contact]: threats, hate speech,
-sharing private information, anything suggesting risk of harm.
+Straight to removal, and tell [designated contact]: threats, hate speech,
+sharing private information on purpose or in a way that puts someone in
+danger, anything else that puts another person at risk. Hide the content and
+pause their posting while two people confirm.
+Careless or minor privacy breach: hide it, tell the person affected, then
+choose the rung by severity, repetition and impact.
+Member at risk themselves: no rung. Immediate danger: call [emergency number]
+first. Then tell [designated contact].
 
 Message template:
 "Hi [name]. On [date], [observation]. Our guidelines ask [guideline].
@@ -2444,13 +2454,13 @@ Use a written ladder of nudge, warning, timeout and removal. Start where severit
               { text: "A member posts a meme in the channel reserved for exam questions", category: "Nudge" },
               { text: "A member calls another member \"an idiot\" in a heated thread, for the first time", category: "Warning" },
               { text: "A member continues posting insults the day after receiving a warning for the same thing", category: "Timeout" },
-              { text: "A member posts another member's phone number and home address", category: "Removal and escalate" },
+              { text: "A member posts another member's phone number and home address to get back at them", category: "Removal and escalate" },
               { text: "A new member shares a full answer to an assessed assignment, apparently unaware of the rule (the moderator has already hidden the post)", category: "Nudge" },
               { text: "A member sends threatening messages to another member", category: "Removal and escalate" },
               { text: "A member who has had two nudges about sarcastic replies to beginners does it again", category: "Warning" },
             ],
             explain:
-              "Minor first slips get a nudge; repeated minor problems or a single more serious one get a warning; continuing after a warning leads to a timeout. Threats and sharing private information go straight to removal, with the designated contact informed. Where content keeps causing harm, such as a shared answer others could copy, pair the people action with a content action: hide the post, then nudge.",
+              "Minor first slips get a nudge; repeated minor problems or a single more serious one get a warning; continuing after a warning leads to a timeout. Threats, and sharing private information on purpose or in a way that puts someone in danger, go straight to removal, with the designated contact informed. A careless or minor privacy breach is hidden at once, then judged by severity, repetition and impact. Where content keeps causing harm, such as a shared answer others could copy, pair the people action with a content action: hide the post, then nudge.",
           },
           check: [
             {
@@ -2458,15 +2468,15 @@ Use a written ladder of nudge, warning, timeout and removal. Start where severit
               prompt: "Which three factors should decide where on the moderation ladder you start?",
               options: [
                 "Severity, repetition and impact",
-                "How popular the member is, how long they have been in the community and how much they contribute to discussions",
-                "How annoyed the moderator feels, how late it is and how busy the channel is",
+                "Severity, the member's intention and how they respond when asked about it",
+                "Repetition, the number of complaints and how long the person has been a member",
                 "The member's age, nationality and level of experience",
               ],
               answer: 0,
               feedback: [
                 "Correct: how serious it is, whether it has happened before and who was affected determine a proportionate response.",
-                "Popularity and seniority should not change the response. Consistency means the same behaviour gets a similar response.",
-                "A moderator's mood is exactly what a written ladder is meant to remove from the decision.",
+                "Intention is often unknown, and the answer comes after you act. Start from what was done and whom it affected.",
+                "Repetition matters, but complaint numbers and length of membership do not measure severity or impact.",
                 "Personal characteristics are not a fair basis for choosing a moderation response.",
               ],
               explain: "Proportionality depends on the behaviour's severity, repetition and impact, not on who the member is.",
@@ -2484,17 +2494,17 @@ Use a written ladder of nudge, warning, timeout and removal. Start where severit
               ],
               answer: 2,
               feedback: [
-                "Sharing private information is serious. A nudge leaves the information visible and underreacts.",
+                "Sharing private information to mock someone is serious. A nudge leaves the information visible and underreacts.",
                 "Waiting leaves the private information exposed and puts the member at risk.",
                 "Correct: use a content tool to stop the immediate harm, then act on the behaviour and escalate, because this can put someone at risk.",
                 "A public reply leaves the information visible and adds an audience.",
               ],
-              explain: "Stop immediate harm with content tools first, then respond to the behaviour. Sharing private information can go straight up the ladder.",
+              explain: "Stop immediate harm with content tools first, then respond to the behaviour. The sarcastic comment suggests this was deliberate, and deliberate sharing goes straight to removal. A careless or minor slip would still be hidden at once, then given a proportionate rung.",
             },
           ],
           takeaways: [
             "A moderation ladder of nudge, warning, timeout and removal makes responses proportionate and predictable.",
-            "Choose the starting rung by severity, repetition and impact; threats and doxxing go straight to the top with escalation.",
+            "Choose the starting rung by severity, repetition and impact; threats and deliberate or dangerous sharing of private information go straight to removal, with the designated contact told. A careless or minor breach gets a proportionate rung.",
             "Communicate actions privately where possible, naming the behaviour, guideline, action, next steps and how to appeal.",
           ],
           resources: [
@@ -2631,14 +2641,14 @@ Then answer:
                 "Decide it herself but be stricter than usual, to show she is not biased",
                 "Hand the case to another moderator and take no part in the decision",
                 "Decide it herself, since she knows the member best and can judge their intentions",
-                "Ignore the complaint, as dealing with it would damage the friendship",
+                "Gather the facts herself, then ask another moderator to approve the decision she suggests",
               ],
               answer: 1,
               feedback: [
                 "Being extra strict is still letting the relationship shape the decision, just in the other direction.",
                 "Correct: stepping back from cases where you are involved protects fairness and the community's trust.",
                 "Knowing someone well is exactly why she may not be impartial, and others will see it that way.",
-                "Ignoring a complaint is unfair to the person who raised it.",
+                "Her choice of facts and suggested outcome would still shape the result. She should take no part.",
               ],
               explain: "Moderators should step back from cases involving friends, rivals or themselves, and let someone else decide.",
             },
@@ -2758,14 +2768,14 @@ Counter the bystander effect with easy reporting, named responsibility and simpl
                 "Ask members to argue back publicly whenever they see a rude reply, so the community polices itself",
                 "Add more rules to the code of conduct",
                 "Post who is on moderation duty each week and make reporting a single click, saying small things are welcome",
-                "Remove the member who posted the reply",
+                "Remind all members that the code of conduct asks them to be respectful",
               ],
               answer: 2,
               feedback: [
                 "Public arguments can escalate things and put members in an uncomfortable position. Reporting is a better default.",
                 "The rule already existed. The problem was that nobody acted on it.",
                 "Correct: named responsibility and easy reporting counter diffusion of responsibility.",
-                "This may or may not be proportionate, and it does not address why nobody reported it.",
+                "A reminder restates the rule but still leaves each person assuming that someone else will report.",
               ],
               explain: "The bystander effect shrinks when responsibility is clear and acting is easy.",
             },
@@ -2773,17 +2783,17 @@ Counter the bystander effect with easy reporting, named responsibility and simpl
               type: "single",
               prompt: "Why should timeouts and removals be decided by at least two moderators?",
               options: [
-                "Because one moderator's decision is not legally valid",
+                "Because a decision agreed by two moderators no longer needs an appeal route",
                 "Because it makes decisions more consistent and means no moderator carries a serious case alone",
                 "Because members accept a decision more readily when more people back it, so a bigger panel is better",
-                "Because it is quicker",
+                "Because one can then speak for the member while the other speaks for the community",
               ],
               answer: 1,
               feedback: [
-                "This is not a legal requirement. It is good practice for fairness and wellbeing.",
+                "Members should still be able to appeal, even when two people made the decision.",
                 "Correct: two people check each other's judgement and share the emotional weight of a serious decision.",
                 "Acceptance may improve, but a bigger panel is not automatically better. The main reasons are consistency and support for the moderators.",
-                "It is usually slower, not quicker.",
+                "The two moderators are not opposing sides. They check each other and share a hard decision.",
               ],
               explain: "Pairing on serious cases improves consistency and protects moderators from carrying hard decisions alone.",
             },
@@ -2818,7 +2828,7 @@ Counter the bystander effect with easy reporting, named responsibility and simpl
               "Correct: a repeated problem after a nudge, now including a personal insult, calls for a clear, recorded warning.",
               "Repeating the lightest rung is too little: a nudge has already been tried, and this time the comment is a personal insult. A second nudge tells him nothing has changed.",
               "This skips a rung. A timeout is for behaviour that continues after a warning, or for a serious incident, and he has not yet had a warning.",
-              "Agreeing it in pairs doesn't make it proportionate. A rude remark is not the serious harm, such as threats or sharing private information, that justifies going straight to removal.",
+              "Agreeing it in pairs doesn't make it proportionate. A rude remark is not the serious harm, such as threats or deliberately sharing private information, that justifies going straight to removal.",
             ],
             explain: "Choose the rung by severity, repetition and impact. A repeated problem after a nudge, or a personal insult, gets a warning; a timeout follows if it continues.",
           },
@@ -2873,14 +2883,14 @@ Counter the bystander effect with easy reporting, named responsibility and simpl
               "In a pinned post in the main channel listing each warning and timeout",
               "In the community's shared folder, with no date set for deleting them",
               "Somewhere secure, with limited access, kept only as long as policy allows",
-              "Nowhere at all, with moderators relying on memory instead of written records",
+              "In each moderator's own private notes, so that only the author can read them",
             ],
             answer: 2,
             feedback: [
               "Visible moderation does not mean public notes. Publishing them would expose personal information and humiliate members.",
               "A folder the whole community can open is not limited access, and notes need a deletion date: they are kept only as long as policy allows.",
               "Correct: notes contain personal data, so restrict access and keep them only as long as needed.",
-              "Memory is not a record. Without notes you cannot be consistent over time or spot patterns; the answer is careful storage, not no records.",
+              "Scattered private notes cannot be checked, deleted on time or used by the rest of the team for consistency.",
             ],
             explain: "Incident notes are personal data: store them securely, limit access and keep them only as long as policy allows.",
           },
@@ -2922,7 +2932,7 @@ This course is not legal, counselling or professional mediation training, and it
 | Kind | What it looks like | Who handles it |
 |---|---|---|
 | Ordinary conflict | Disagreements, clashes of behaviour, hurt feelings between people who can speak freely | You and the group, using this course's tools |
-| Conduct issue | Harassment, bullying, discrimination, threatening language, sharing private information, repeated serious breaches of the code of conduct, allegations of academic misconduct | The moderation team, organisers or the institution's formal process, as your policy sets out |
+| Conduct issue | Harassment, bullying, discrimination, threatening language, unwanted behaviour that continues after someone asks for it to stop, sharing private information, other serious breaches of the code of conduct, allegations of academic misconduct | The moderation team, organisers or the institution's formal process, as your policy sets out |
 | Safeguarding concern | Any sign that someone may be at risk of harm, abuse or neglect, especially a child or an adult at risk; disclosures of harm; statements about self-harm; threats to someone's physical safety (also consider the police); concerns about how an adult is behaving towards a child | Your organisation's designated safeguarding contact, promptly; emergency services if anyone is in immediate danger |
 
 The categories can overlap: a conduct issue can also be a safeguarding concern. When in doubt, treat it as the more serious category. In many organisations, safeguarding formally covers children and adults at risk. A threat to any adult's physical safety still goes to the designated contact, and to the police if a crime may have been committed.
@@ -2935,10 +2945,10 @@ When something lands on your desk, ask yourself:
 2. **Does it involve a child, or an adult who may be at risk?**
 3. **Has someone told me about harm to them or to someone else?**
 4. **Is the behaviour targeted at who someone is**, such as their race, religion, gender, sexuality or disability?
-5. **Is there a significant power imbalance**, such as an adult volunteer and a young member, or someone who marks or manages the other?
-6. **Is it repeated after being addressed**, or a serious breach of the code of conduct?
+5. **Is there a significant power imbalance**, such as between a tutor and a student whose work the tutor marks?
+6. **Is it a serious breach of the code of conduct**, such as bullying, sharing someone's private information or alleged academic misconduct? Or has unwanted behaviour towards someone continued after they asked for it to stop, or any breach continued after a formal warning?
 
-If the answer to any of the first three is yes, it is a safeguarding matter: pass it promptly to your designated contact. If any of the last three is yes, it is at least a conduct matter: take it out of peer conflict resolution and follow your conduct process. You do not need to be certain. Your designated contact would rather hear about a concern that turns out to be nothing than miss one that mattered.
+If the answer to any of the first three is yes, it is a safeguarding matter: pass it promptly to your designated contact. If the answer to question 4 or 6 is yes, it is at least a conduct matter: take it out of peer conflict resolution and follow your conduct process. If the answer to question 5 is yes, do not facilitate a conversation between them; ask your organiser how to handle it, or your designated contact if the organiser is involved. Ordinary slips, such as lateness or a missed task after a reminder, stay with your conflict tools. You do not need to be certain. Your designated contact would rather hear about a concern that turns out to be nothing than miss one that mattered.
 
 ## Why peers should not mediate or investigate these
 
@@ -2978,13 +2988,18 @@ Is this still ours? (quick triage)
 2. Does it involve a child or an adult who may be at risk?  Yes -> SAFEGUARDING
 3. Has someone disclosed harm to them or others?            Yes -> SAFEGUARDING
 4. Is behaviour targeted at who someone is?                 Yes -> CONDUCT
-5. Is there a big power imbalance between the people?       Yes -> CONDUCT
-6. Is it repeated after being addressed, or a serious breach? Yes -> CONDUCT
+5. Is there a big power imbalance between the people?       Yes -> DO NOT FACILITATE
+6. Is it a serious breach (bullying, sharing private
+   information, alleged academic misconduct)? Or has
+   unwanted behaviour towards someone gone on after they
+   asked for it to stop, or any breach gone on after a
+   formal warning?                                          Yes -> CONDUCT
 All no -> ordinary conflict: use the conflict toolkit.
 
 Immediate danger: call [emergency number] first.
 SAFEGUARDING: tell [designated contact] today.
 CONDUCT: follow [conduct process]; tell [moderation lead / organiser].
+DO NOT FACILITATE: ask [organiser], or [designated contact] if the organiser is involved.
 Unsure? Ask [designated contact]. Do not investigate.
 \`\`\`
 
@@ -2993,10 +3008,10 @@ Unsure? Ask [designated contact]. Do not investigate.
 "They just don't get on" can hide targeted behaviour, so ask the triage questions rather than assuming a personality clash. Do not wait for certainty: you need no proof to raise a concern. And do not investigate to "be fair"; questioning the other person or gathering evidence is not your role and can cause harm.
 
 :::key Know when it is not yours
-Ordinary conflict is yours to work on. Harassment and serious breaches go to your conduct process; threats, fear and any sign of risk of harm go promptly to your designated contact. Do not mediate or investigate these yourself.
+Ordinary conflict is yours to work on. Harassment, bullying, other serious breaches and unwanted behaviour that continues after someone asks for it to stop go to your conduct process; threats, fear and any sign of risk of harm go promptly to your designated contact. Do not mediate or investigate these yourself.
 :::`,
           keyTerms: [
-            { term: "Conduct issue", definition: "Behaviour that breaches a community's code of conduct seriously or repeatedly, such as harassment, discrimination or threatening language, handled through a formal conduct process." },
+            { term: "Conduct issue", definition: "A serious breach of a community's code of conduct, such as harassment, bullying, discrimination or threatening language, or behaviour that continues after the person affected asks for it to stop or after a formal warning. It is handled through a formal conduct process." },
             { term: "Safeguarding concern", definition: "Any sign that someone, especially a child or an adult at risk, may be at risk of harm, abuse or neglect." },
             { term: "Designated contact", definition: "The person your organisation names to receive conduct or safeguarding concerns and decide what happens next." },
           ],
@@ -3017,7 +3032,7 @@ Ordinary conflict is yours to work on. Harassment and serious breaches go to you
               { text: "Two members have stopped speaking after a disagreement about meeting times", category: "Ordinary conflict" },
             ],
             explain:
-              "Disagreements and clashes between people who can speak freely are ordinary conflict. Targeted, repeated or serious breaches of the code of conduct are conduct issues. Anything suggesting risk of harm or making someone afraid, including threats to someone's physical safety, and anything involving risk to a child or an adult at risk, goes first to the designated contact as a safeguarding concern, because it is the more serious category; consider the police too. If anyone is in immediate danger, call emergency services.",
+              "Disagreements and clashes between people who can speak freely are ordinary conflict. Targeted or serious breaches of the code of conduct, unwanted behaviour towards someone that continues after they ask for it to stop, and any breach that continues after a formal warning, are conduct issues. Anything suggesting risk of harm or making someone afraid, including threats to someone's physical safety, and anything involving risk to a child or an adult at risk, goes first to the designated contact as a safeguarding concern, because it is the more serious category; consider the police too. If anyone is in immediate danger, call emergency services.",
           },
           check: [
             {
@@ -3061,7 +3076,7 @@ Ordinary conflict is yours to work on. Harassment and serious breaches go to you
           ],
           takeaways: [
             "Ordinary conflict, conduct issues and safeguarding concerns need completely different responses; when in doubt, treat it as the more serious.",
-            "Use triage questions about risk, children and adults at risk, disclosures, targeting, power and repetition.",
+            "Use triage questions about risk, children and adults at risk, disclosures, targeting, power and serious or continuing breaches.",
             "Do not mediate or investigate conduct or safeguarding concerns; know your designated contact and a backup before you need them.",
           ],
           resources: [
@@ -3112,7 +3127,7 @@ If anyone is in immediate danger, call emergency services. Then, following your 
 
 - **Take it seriously**, however it is phrased, even as a joke.
 - **Ask directly about their safety.** It is fine to ask, "Are you safe right now?" and "Are you thinking about ending your life?" The Samaritans say that asking directly can protect someone, because it gives them permission to say how they feel.
-- **Stay with them**, in person or online, if they may be at immediate risk. Do not leave them alone while you get help.
+- **Stay with them**, in person or online, if they may be at immediate risk. Do not leave them alone while you get help. Online, ask where they are right now so that you can give emergency services a location.
 - **Give them a crisis line**, for example Samaritans on 116 123 in the UK, or call or text 988 in the US. For other countries, find a local line at findahelpline.com. Put your community's line in its escalation flow now.
 - **Do not promise secrecy**, and pass the concern to your designated contact the same day.
 
@@ -3155,7 +3170,8 @@ If someone discloses harm: listen, don't probe, don't promise secrecy,
   explain who you'll tell, write down their words with date and time,
   tell Level 3 the same day, don't investigate or confront.
 If someone talks about suicide or self-harm: ask directly if they are safe,
-  stay with them if at risk, give the crisis line, tell Level 3 the same day.
+  stay with them if at risk (online, ask where they are now), give the crisis
+  line, tell Level 3 the same day.
 Confidentiality: need-to-know only. Tell people the limits up front.
 \`\`\`
 
@@ -3191,14 +3207,14 @@ Write down an escalation flow before you need it. When someone discloses harm, l
               prompt: "A member says, \"I'll tell you something, but only if you promise not to tell anyone.\" What is the best reply?",
               options: [
                 "\"I promise. You can trust me completely.\"",
-                "\"Then don't tell me, because I don't want the responsibility.\"",
+                "\"I'll keep it to myself unless you tell me later that I may pass it on.\"",
                 "\"I'll keep it private, but if I'm worried about someone's safety I'll need to pass it on, and I'll tell you when I do if it's safe to.\"",
                 "\"I'll only tell the other organisers and moderators, and maybe one or two of the members who know you well enough to help.\"",
               ],
               answer: 2,
               feedback: [
                 "You may not be able to keep this promise if they disclose harm.",
-                "Turning them away may leave someone at risk without help.",
+                "This leaves the decision entirely with them, so you could not act if someone's safety were at risk.",
                 "Correct: it is honest about the limits of confidentiality while still inviting them to talk.",
                 "Sharing with people who do not need to know breaks confidentiality.",
               ],
@@ -3380,15 +3396,15 @@ Owner of each section: [names]       Next review: [date]
               options: [
                 "The wording of the code of conduct and the number of rungs on the ladder",
                 "How easy it is to report, and how the moderation load is shared",
-                "Whether to add a points system for members who report problems, and whether to rank moderators by the number of cases they close",
-                "Whether to remove members who have not reported anything",
+                "Whether the ladder needs a faster route to removal, and whether moderators are strict enough",
+                "Whether members have read the code, and whether to ask them to agree to it again",
               ],
               answer: 1,
               feedback: [
                 "These are already strong. Polishing them will not explain why problems are left or moderators leave.",
                 "Correct: problems being left suggests a bystander effect and a hard reporting route, and quitting moderators suggest overload.",
-                "Points and rankings reward activity, not care, and could add pressure to an overloaded team.",
-                "Punishing members for not reporting would damage trust and does not address the causes.",
+                "Nothing suggests the responses are too mild. Problems are not being picked up, and moderators are leaving.",
+                "Knowing the rules does not make reporting easier or lighten the moderators' load.",
               ],
               explain: "When rules are good but problems are left and moderators leave, look at reporting and the moderators' load.",
             },
@@ -3399,14 +3415,14 @@ Owner of each section: [names]       Next review: [date]
                 "Conflict is best brought into the open, in front of the group, so nothing festers",
                 "Organisers should resolve problems themselves, including safeguarding, to protect privacy",
                 "Start light and private, change the process rather than the person, and know where your role stops",
-                "Moderation works best when decisions are kept unpredictable",
+                "Give every breach the same response, so that nobody can claim the moderation was unfair",
               ],
               answer: 2,
               feedback: [
                 "Most conflict is better handled privately and early, with the audience reduced.",
                 "Safeguarding and serious conduct concerns go to the designated contact, not to peers.",
                 "Correct: these three threads connect prevention, conversations, moderation and escalation.",
-                "Predictability and consistency are what make moderation feel fair.",
+                "Fairness means proportionate and consistent. The response depends on severity, repetition and impact.",
               ],
               explain: "Start light and private, change the process rather than the person, and pass on what is beyond your role.",
             },
@@ -3482,14 +3498,14 @@ Owner of each section: [names]       Next review: [date]
               "Never telling anyone anything a member says, whatever it is",
               "Need-to-know sharing, with the limits explained to members up front",
               "Sharing concerns with all organisers and moderators so everyone can keep an eye out for the member and step in if they see anything worrying",
-              "Keeping all records in your head, so there is nothing written down to leak",
+              "Recording and passing on only what the member has agreed that you may share",
             ],
             answer: 1,
             feedback: [
               "Absolute secrecy could leave someone at risk when safety is involved.",
               "Correct: confidentiality is need-to-know, with its limits explained honestly.",
               "Sharing beyond need-to-know breaks confidentiality and can cause harm.",
-              "Unwritten records are unreliable and cannot be passed on properly.",
+              "Involving them is good, but a safety concern must be recorded and passed on even without their agreement.",
             ],
             explain: "Confidentiality means need-to-know, not secrecy, and members should know its limits.",
           },
@@ -3557,7 +3573,7 @@ Owner of each section: [names]       Next review: [date]
 
 Use the templates from the lessons as starting points, but adapt every part to your community.
 
-**Test it.** Run the three role-played scenarios in the test cases with one or two people playing members, using only your playbook. Label every role-play clearly as a role-play. Write down what happened, then revise the playbook. Never use a real incident or real people's private details in a role-play or in the playbook.
+**Test it.** Run the three role-played scenarios in the test cases with one or two people playing members, using only your playbook. Ask only adults to play parts, tell them the topics beforehand, let anyone decline or stop at any time, and talk through how everyone is afterwards. Anyone who would rather not act out role-play 3 can write it using the solo route. Label every role-play clearly as a role-play. Write down what happened, then revise the playbook. Never use a real incident or real people's private details in a role-play or in the playbook.
 
 **Working alone?** If you cannot recruit volunteers, take the solo route. Write each role-play as a script, playing the organiser yourself and giving the member the words and reactions on the persona cards below, including at least one moment where your playbook does not tell you what to do. For the two-minute lookup test, ask anyone you trust to try it. If nobody is available, put the playbook away for 48 hours, then time yourself finding each answer. Say in your playbook which route you took.
 
@@ -3578,6 +3594,7 @@ Use the templates from the lessons as starting points, but adapt every part to y
       "The incident note template records facts and exact words, the action and who decided, who was informed and a follow-up, and states where notes are stored, who can access them and how long they are kept under the organisation's policy",
       "The limits section includes triage questions, a four-level escalation flow ending with emergency services, a step-by-step disclosure response that rules out promising secrecy and investigating, a response for when someone talks about suicide or self-harm (emergency services if anyone is in immediate danger, asking directly about safety, staying with them, a crisis line and the designated contact the same day), and a confidentiality statement members can read",
       "The playbook has been tested against three clearly labelled role-played scenarios (run with volunteers, or written as scripts on the solo route), with written observations and at least three specific revisions linked to them",
+      "The playbook has a version number and review date, each section has a named owner, and a reader can find the concern route, the starting rung and the backup safeguarding contact within two minutes each",
     ],
     milestones: [
       {
@@ -3615,7 +3632,7 @@ Use the templates from the lessons as starting points, but adapt every part to y
         title: "Build the moderation ladder and documentation",
         description: "Define the moderation ladder, the message template and the team practices, then the incident note template and its storage rules. About 60 minutes.",
         checks: [
-          "Two people reading the ladder separately would choose the same starting rung for the classify examples in module 5",
+          "The ladder's written criteria give one clear starting rung for each classify example in module 5 (check with a second reader if you can)",
           "The message template includes the behaviour, the guideline, the action, next steps and an appeal route",
           "The incident note template has no field that invites opinions, diagnosis or speculation, and storage and retention are stated",
         ],
@@ -3633,11 +3650,11 @@ Use the templates from the lessons as starting points, but adapt every part to y
       {
         id: "role-play-test-and-revise",
         title: "Test the playbook against three role-played scenarios and revise",
-        description: "Run the three role-played scenarios in the test cases with one or two volunteers, or write them as scripts using the persona cards on the solo route, using only the playbook. Record what happened, revise the playbook and note what you changed. About 90 minutes.",
+        description: "Run the three role-played scenarios in the test cases with one or two adult volunteers, or write them as scripts using the persona cards on the solo route, using only the playbook. Record what happened, revise the playbook and note what you changed. About 90 minutes.",
         checks: [
           "All three scenarios have been run and are labelled as role-plays, with written observations for each",
           "At least three specific revisions are recorded, each linked to something observed in a role-play",
-          "The final playbook has a version number or date, and each section has a named owner",
+          "The final playbook has a version number and review date, and each section has a named owner",
         ],
       },
     ],
@@ -3654,7 +3671,7 @@ Use the templates from the lessons as starting points, but adapt every part to y
       },
       {
         name: "Role-play 3: a conflict that is really a safeguarding concern",
-        steps: "A volunteer plays a 16-year-old apprentice who asks to switch study partners. When asked privately why, they say their adult partner has been messaging them late at night and asked them to keep it secret. The organiser uses only the limits and escalation section.",
+        steps: "An adult volunteer, who knows the topic and has agreed to play it, plays a 16-year-old apprentice who asks to switch study partners. When asked privately why, they say their adult partner has been messaging them late at night and asked them to keep it secret. The organiser uses only the limits and escalation section.",
         expected: "The organiser recognises a safeguarding concern from the triage questions, listens calmly, does not probe or promise secrecy, explains who they will tell, records the member's words with the date and time, and passes it to the designated contact the same day. They do not offer a facilitated conversation, contact the adult partner or tell other members.",
       },
       {
@@ -3707,7 +3724,7 @@ Use the templates from the lessons as starting points, but adapt every part to y
       {
         criterion: "Usability",
         levels: {
-          excellent: "A newcomer to the playbook can find key routes within two minutes, every section has an owner and a review date, and the language is plain throughout.",
+          excellent: "A newcomer to the playbook can find key routes within two minutes, every section has a named owner, the playbook has a version number and review date, and the language is plain throughout.",
           proficient: "The playbook is usable, but some routes are hard to find or ownership is incomplete.",
           developing: "The playbook is long, disorganised or depends on one person's knowledge to use.",
         },
@@ -3726,36 +3743,36 @@ Use the templates from the lessons as starting points, but adapt every part to y
       {
         type: "scenario",
         scenario:
-          "A study group argues every week about which topics to revise. On closer inspection, the same two members always decide, and the others have started arriving late.",
-        prompt: "What is the core of the conflict, and what is a sound first response?",
+          "Two members of a statistics study group disagree about which test suits a dataset. Both give their reasons calmly and ask each other questions, but after fifteen minutes they are stuck. A third member wants a new rule that the facilitator settles every disagreement.",
+        prompt: "What kind of conflict is this, and what is a sound first response?",
         options: [
-          "A process conflict; agree a fair way of choosing, such as rotating who plans",
-          "A task conflict; find evidence on which topics are most likely to appear in the exam and present it to the group",
-          "A relationship conflict; tell the two deciding members privately that others resent them",
-          "An attendance problem; introduce a penalty for lateness",
+          "A task conflict; check each test's assumptions together, or ask the tutor",
+          "A process conflict; adopt the new rule so the group has a clear way to decide",
+          "A relationship conflict; ask each of them privately how they are getting on",
+          "Not a conflict to act on; move on and leave both answers in the shared notes",
         ],
         answer: 0,
         feedback: [
-          "Correct: the pattern points to how decisions are made, and a fair decision process addresses it without blame.",
-          "Evidence on topics would not change who decides, which is what others are reacting to.",
-          "Telling them others resent them turns a process problem into a personal one and does not fix how decisions are made.",
-          "Lateness is a symptom. Penalties leave the cause untouched.",
+          "Correct: they disagree about the content of the work and are still discussing ideas, so evidence or a tutor can settle it.",
+          "Nothing is wrong with how the group works here. A ruling by the facilitator would end the debate without showing which test fits.",
+          "They are calm and curious about each other's reasons, so nothing suggests hurt feelings between them.",
+          "The disagreement is useful, but leaving it open means nobody finds out which test fits the data.",
         ],
-        explain: "When the same people always decide and others disengage, the core is usually a process conflict about decision-making.",
+        explain: "Disagreement about the content of the work is task conflict. While it stays about ideas, settle it with evidence, a tutor or by trying both methods.",
       },
       {
         type: "single",
         prompt: "A member says, \"We should ban phones in sessions.\" When asked what that would give her, she says, \"I can't concentrate when people scroll during my explanations.\" What has the question revealed?",
         options: [
           "Her position, which should be adopted as a rule straight away",
-          "That she is being unreasonable, so her request can be set aside",
+          "A process problem that only a change to the session timetable can solve",
           "That phones are the real problem and need to be banned",
           "Her interest, which several solutions could meet",
         ],
         answer: 3,
         feedback: [
           "The ban is her position. Her interest is being able to concentrate and feel listened to, which other solutions could meet.",
-          "Her concern is reasonable. Understanding it is the point of asking.",
+          "A timetable change does not address scrolling during explanations, and more than one solution is possible.",
           "Phones may be part of it, but the underlying need is attention during explanations, which could be met in other ways.",
           "Correct: \"I can't concentrate when people scroll\" is the interest behind the position, and it opens up options such as phones-down during explanations only.",
         ],
@@ -3788,9 +3805,9 @@ Use the templates from the lessons as starting points, but adapt every part to y
         prompt: "What is the best first action?",
         options: [
           "Ask other members quietly whether they know what is wrong, so you are prepared",
-          "Send a brief private message saying she's seemed quieter, that no reply is needed, and that you're happy to listen",
-          "Raise it in front of the group so everyone can help",
-          "Wait until she complains formally",
+          "Send a short private message that asks how she is without assuming a cause",
+          "Raise it in front of the group at the next session so everyone can help",
+          "Wait until she complains formally, so that she decides what happens",
         ],
         answer: 1,
         feedback: [
@@ -3806,16 +3823,16 @@ Use the templates from the lessons as starting points, but adapt every part to y
         prompt: "In a heated video call, which facilitator phrase is most likely to lower the temperature?",
         options: [
           "\"Calm down, everyone. You're all overreacting to this.\"",
-          "\"Well, I think we all know who started this.\"",
+          "\"Let's each finish making our case now, one at a time, and then vote on it.\"",
           "\"We seem to be going round in circles. Let's pause, and pick this up after the call.\"",
-          "\"If you can't behave like adults, I'll end the call right now and we won't meet again until you can.\"",
+          "\"I think Sam has the stronger point, so let's go with that and move on.\"",
         ],
         answer: 2,
         feedback: [
           "\"Calm down\" and \"overreacting\" usually inflame things.",
-          "Taking sides publicly makes people defend themselves.",
+          "Turns and a vote keep the argument going in front of everyone and produce a winner and a loser.",
           "Correct: it names the process, not the people, pauses the exchange and sets a time to continue.",
-          "Threats add pressure and resentment rather than calm.",
+          "Taking a side to end it quickly leaves the other person defending themselves or withdrawing.",
         ],
         explain: "Naming the process, pausing and setting a time to continue lowers the temperature without blaming anyone.",
       },
@@ -3848,14 +3865,14 @@ Use the templates from the lessons as starting points, but adapt every part to y
           "Message the two people privately, and say when the notebook question will be discussed",
           "Post a summary in the thread of who was at fault, so the community sees its guidelines being upheld",
           "Leave the thread paused and say nothing more, so the issue can fade without anyone losing face",
-          "Delete the whole thread, so the argument cannot flare up again when replies reopen in the morning",
+          "Reopen the thread in the morning and invite both members to set out their case there",
         ],
         answer: 0,
         feedback: [
           "Correct: after slowing the thread, move the personal part somewhere private and make sure the real question is picked up at a calmer time.",
           "A public ruling makes the person found at fault dig in and keeps the audience involved. Take sides privately, if at all.",
           "De-escalation is not dropping the issue. Unresolved, the notebook question and the hurt feelings will return.",
-          "Deleting the thread removes the discussion without resolving it, and can look like the moderator is hiding what happened.",
+          "Putting the two back in front of the same audience invites them to defend their positions again.",
         ],
         explain: "Once a thread is paused, reduce the audience by contacting the people most involved privately, and set a time to return to the underlying question.",
       },
@@ -3867,14 +3884,14 @@ Use the templates from the lessons as starting points, but adapt every part to y
         options: [
           "Meet each separately and, if useful, carry proposals between them",
           "Arrange the meeting anyway, since one person wants it and there's a project deadline",
-          "Tell the first member that nothing can be done",
+          "Wait until she is willing to meet, and check again in a few weeks",
           "Ask the rest of the group to vote on whether the meeting should go ahead",
         ],
         answer: 0,
         feedback: [
           "Correct: both must agree freely to a facilitated conversation. Separate or shuttle conversations respect her choice and still make progress.",
           "Pressuring someone into a meeting undermines the process and rarely produces real agreement.",
-          "Plenty can be done without a joint meeting.",
+          "Waiting leaves the problem in place, although she has offered to talk to you now.",
           "A vote makes a private conflict public and overrides her choice.",
         ],
         explain: "A facilitated conversation needs both people to agree freely. When one declines, use separate or shuttle conversations.",
@@ -3883,10 +3900,10 @@ Use the templates from the lessons as starting points, but adapt every part to y
         type: "single",
         prompt: "Which repair agreement is best?",
         options: [
-          "\"Rhys will be more respectful in future.\"",
+          "\"Rhys will be more respectful in future, and both of them will try to communicate better.\"",
           "\"Rhys must apologise to the whole group at the next session, whatever Seo-yeon wants.\"",
-          "\"Rhys is banned from sharing drafts for a term.\"",
-          "\"By Friday, Rhys will delete the screenshot and send Seo-yeon an apology through the organiser; follow-up on the 20th.\"",
+          "\"Rhys is banned from sharing drafts for a term, and the group will be told the reason.\"",
+          "\"By Friday, Rhys deletes the screenshot and sends Seo-yeon the apology she asked for; check on the 20th.\"",
         ],
         answer: 3,
         feedback: [
@@ -3948,16 +3965,16 @@ Use the templates from the lessons as starting points, but adapt every part to y
         prompt: "Why should an organiser tell members the limits of confidentiality at the start of a one-to-one conversation?",
         options: [
           "So members know when safety would mean passing something on",
-          "So that members feel discouraged from sharing anything personal in a one-to-one",
+          "So members know that everything they say will go into a written incident note",
           "Because data-protection law requires a standard confidentiality statement",
-          "So that the organiser is free to share what they hear with other members later",
+          "So members agree in advance that all the moderators may be told what they say",
         ],
         answer: 0,
         feedback: [
           "Correct: being honest that safety concerns may be passed on avoids broken promises, which builds trust and makes it safer to speak.",
-          "The aim is honesty, not discouraging members from talking.",
+          "Not every conversation is recorded as an incident. The limit concerns when something must be passed on.",
           "This course does not state legal requirements, which vary by place. Your organisation's policy guides the wording; the reason to explain the limits is honesty.",
-          "Confidentiality means need-to-know. It does not permit sharing with other members.",
+          "Confidentiality means need-to-know. Being a moderator is not by itself a reason to be told.",
         ],
         explain: "Explaining confidentiality's limits up front is honest, avoids promises you can't keep and builds trust.",
       },

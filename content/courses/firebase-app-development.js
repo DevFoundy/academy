@@ -7,9 +7,9 @@ export default {
   summary: "Build web apps on Firebase with the modular JavaScript SDK: Authentication and custom claims, Firestore data modelling, Security Rules you can test, Cloud Functions, Cloud Storage and Hosting, all runnable for free on the Local Emulator Suite.",
   description: `Firebase lets the browser talk straight to a hosted database. That makes apps fast to build, and it moves your security model into a small policy language, Security Rules, that most tutorials barely test. This course teaches Firebase the way production teams use it: rules first, roles from verified tokens, data models that respect Firestore's limits and billing, and server code where clients can't be trusted.
 
-You will work with the modular JavaScript SDK and the Firebase Local Emulator Suite on a \`demo-\` project, so you need no Google account, no billing account and no deploy. Every rules sample and client-SDK sample in the lessons was run against the emulators in December 2026, and features that need the paid Blaze plan are flagged where they appear.
+You will work with the modular JavaScript SDK and the Firebase Local Emulator Suite on a \`demo-\` project, so you need no Google account, no billing account and no deploy. Samples that a lesson describes as confirmed were run against the emulators in December 2026; prove the rest with the emulator tests you learn to write. Features that need the paid Blaze plan are flagged where they appear.
 
-Each lesson explains why a pattern works, corrects a common misconception and gives you practice. Firebase itself can't run in the in-app runner, so the code exercises model Firebase decisions as small JavaScript functions (a rules decision, a fan-out plan, an index check), and rules debugging uses click-the-faulty-line questions. The capstone is a team task board with role-based access through custom claims, validated Firestore rules backed by an emulator test suite, and a Cloud Functions trigger, all running locally.`,
+Each lesson explains why a pattern works, corrects a common misconception and gives you practice. Firebase itself can't run in the in-app runner, so the code exercises model Firebase decisions as small JavaScript functions (a rules decision, a fan-out plan, an index check), and rules debugging uses click-the-faulty-line questions. The capstone is a team task board with role-based access through custom claims, validated Firestore rules backed by an emulator test suite, and Cloud Functions triggers and callables, all running locally.`,
   school: "programming",
   track: "Backend & Cloud",
   level: "intermediate",
@@ -140,6 +140,10 @@ Each lesson explains why a pattern works, corrects a common misconception and gi
       definition: "A collection that lives under a document, such as boards/{boardId}/tasks.",
     },
     {
+      term: "Collection group query",
+      definition: "A query across every collection with the same ID; it needs its own rule and an index with collection group scope.",
+    },
+    {
       term: "Composite index",
       definition: "A manually defined Firestore index over several fields, needed for queries that combine range filters or sorts across fields.",
     },
@@ -258,12 +262,12 @@ Many real systems mix both. Firestore holds per-user app state with rules, while
 
 ## A worked example
 
-A team task board needs: sign-in, boards shared by a few people, tasks that update live on everyone's screen, a counter of open tasks, and an admin who can manage roles.
+A team task board needs: sign-in, boards shared by a few people, tasks that update live on everyone's screen, a count of tasks on each board, and an admin who can grant the admin role.
 
 - Sign-in: Authentication.
 - Boards and tasks: Firestore documents, with rules that check board membership.
 - Live updates: Firestore listeners.
-- The counter: a Cloud Function that runs when a task is created, so clients cannot fake it.
+- The counter: Cloud Functions that run when a task is created or deleted. Rules also stop clients writing the count, so nobody can fake it.
 - Role management: a callable function that only admins may call, which sets **custom claims** on a user's token.
 
 You will build exactly this in the capstone, running entirely on your own machine with the Firebase Local Emulator Suite.`,
@@ -523,16 +527,70 @@ This keeps test data and test users out of production, and lets you try rules ch
             "Name the emulator's differences from production that affect testing",
             "Recognise modular versus namespaced (compat) code",
           ],
-          body: `You can build and test a complete Firebase app without a Google account, a billing account or an internet connection. The **Firebase Local Emulator Suite** runs local versions of Authentication, Firestore, Cloud Storage, Cloud Functions, Hosting and more. Your app talks to them exactly as it would to production, and they enforce your Security Rules.
+          body: `You can build and test a complete Firebase app without a Google account, a billing account or an internet connection. The **Firebase Local Emulator Suite** runs local versions of Authentication, Firestore, Cloud Storage, Cloud Functions, Hosting and more. Your app talks to them much as it would to production. They enforce your Security Rules too, but only once \`firebase.json\` tells them where the rules are.
 
 ## Installing and starting
 
 The CLI is the npm package \`firebase-tools\`. The emulators need Node.js and a Java runtime; check the install page for the current minimum versions ([Install, configure and integrate Local Emulator Suite](https://firebase.google.com/docs/emulator-suite/install_and_configure)).
 
 \`\`\`bash
-npm install --save-dev firebase-tools
+npm install firebase
+npm install --save-dev firebase-tools vite
+\`\`\`
+
+A small project looks like this:
+
+\`\`\`
+firebase.json            which rules, functions and ports to use
+firestore.rules
+firestore.indexes.json
+storage.rules
+index.html               the page; loads src/main.js as a module
+src/main.js
+functions/package.json   server code has its own dependencies
+functions/index.js
+\`\`\`
+
+\`npx firebase init\` can create the Firebase files for you, or you can write \`firebase.json\` by hand:
+
+\`\`\`json
+{
+  "firestore": { "rules": "firestore.rules", "indexes": "firestore.indexes.json" },
+  "storage": { "rules": "storage.rules" },
+  "functions": { "source": "functions" },
+  "emulators": {
+    "firestore": { "port": 8080 },
+    "auth": { "port": 9099 },
+    "storage": { "port": 9199 },
+    "functions": { "port": 5001 }
+  }
+}
+\`\`\`
+
+:::warning No rules path means open access
+Without this rules configuration, the install page says, the Firestore and Storage emulators "will run with open data security". Every request then succeeds, and you may believe your rules work when they were never loaded. Check that a request your rules should deny really is denied.
+:::
+
+The functions folder needs its own \`package.json\`. Run \`npm install\` inside \`functions/\` once:
+
+\`\`\`json
+{
+  "name": "functions",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "engines": { "node": "22" },
+  "dependencies": { "firebase-admin": "^14.7.0", "firebase-functions": "^7.4.1" }
+}
+\`\`\`
+
+Start the emulators in one terminal. In another, run \`npx vite\`, a bundler and development server that lets the browser load imports such as \`firebase/app\`:
+
+\`\`\`bash
 npx firebase emulators:start --only firestore,auth,storage,functions --project demo-tasks
 \`\`\`
+
+Leave out any product you don't use, both here and in \`firebase.json\`.
 
 \`emulators:exec\` starts the emulators, runs one command (such as your test suite) and shuts them down when the command finishes. That suits continuous integration well:
 
@@ -598,6 +656,10 @@ const snap = await getDoc(doc(db, "boards", "b1"));
               definition: "A CLI command that starts emulators, runs one script and then shuts them down.",
             },
             {
+              term: "firebase.json",
+              definition: "The project file that points the CLI and emulators at your rules, indexes, functions and ports.",
+            },
+            {
               term: "Tree-shaking",
               definition: "A bundler removing code you never import, which the modular SDK enables.",
             },
@@ -633,6 +695,10 @@ const snap = await getDoc(doc(db, "boards", "b1"));
               {
                 name: "prefix must be at the start",
                 check: "productsHittingProduction('my-demo-app', ['auth'], []).length === 1",
+              },
+              {
+                name: "the hyphen is part of the prefix",
+                check: "productsHittingProduction('demoapp', ['auth'], []).length === 1",
               },
             ],
             hints: [
@@ -680,13 +746,14 @@ const snap = await getDoc(doc(db, "boards", "b1"));
             {
               type: "fill",
               prompt: "To make sure local tests can never reach real data, use a project ID that starts with the prefix ____ .",
-              accept: ["demo-", "demo"],
-              explain: "Projects whose IDs start with demo- have no live resources, so code can only talk to the emulators.",
+              accept: ["demo-"],
+              explain: "Projects whose IDs start with demo- have no live resources, so code can only talk to the emulators. The hyphen matters: demoapp would be an ordinary project ID.",
             },
           ],
           takeaways: [
             "Use a demo- project with the emulators for learning, tests and CI.",
             "Connect every service to its emulator before the first request.",
+            "Point firebase.json at your rules files; without them the emulators allow everything.",
             "The emulator doesn't track composite indexes or enforce every production limit.",
             "Write new code with the modular SDK; compat exists only for migration.",
           ],
@@ -752,15 +819,15 @@ const snap = await getDoc(doc(db, "boards", "b1"));
           },
           {
             type: "order",
-            prompt: "Put these steps for a safe local test run in order.",
+            prompt: "Put these steps for a safe local test run in the order they happen.",
             items: [
               "Choose a project ID that starts with demo-",
               "Configure that project's emulator ports and rules files in firebase.json",
               "Run firebase emulators:exec with your test command",
-              "In the test code, connect each SDK service to its emulator",
+              "The test code starts and connects each SDK service to its emulator",
               "Read the test results after the emulators shut down",
             ],
-            explain: "Pick a demo- project so nothing can reach production, configure the emulators, then let emulators:exec start them and run your tests. Your test code connects each service before making requests, and the emulators stop when the command exits.",
+            explain: "Pick a demo- project so nothing can reach production, configure the emulators, then let emulators:exec start them and run your tests. Once it is running, your test code connects each service before making requests, and the emulators stop when the command exits.",
           },
           {
             type: "single",
@@ -834,12 +901,18 @@ async function logIn(email, password) {
     await signInWithEmailAndPassword(auth, email, password);
   } catch (err) {
     // err.code is a string such as "auth/invalid-credential"
-    showMessage("That email and password don't match an account.");
+    if (err.code === "auth/network-request-failed") {
+      showMessage("We couldn't reach the server. Check your connection and try again.");
+    } else if (err.code === "auth/too-many-requests") {
+      showMessage("Too many attempts. Wait a while, then try again.");
+    } else {
+      showMessage("That email and password don't match an account.");
+    }
   }
 }
 \`\`\`
 
-Show one generic message for every failed sign-in. With **email enumeration protection** enabled, a failed email and password sign-in returns the generic error \`auth/invalid-credential\` rather than saying whether the email exists. It is on by default for projects created on or after 15 September 2023 ([email enumeration protection](https://docs.cloud.google.com/identity-platform/docs/admin/email-enumeration-protection)). The local emulator may still return a more specific code such as \`auth/wrong-password\`, so never build UI logic that depends on telling those cases apart.
+Show one generic message whenever the email or password is rejected. Network failures and rate limits get their own messages, or people with the right password will think it is wrong. With **email enumeration protection** enabled, a failed email and password sign-in returns the generic error \`auth/invalid-credential\` rather than saying whether the email exists. It is on by default for projects created on or after 15 September 2023 ([email enumeration protection](https://docs.cloud.google.com/identity-platform/docs/admin/email-enumeration-protection)). The local emulator may still return a more specific code such as \`auth/wrong-password\`, so never build UI logic that depends on telling those cases apart.
 
 ## Federated sign-in with Google
 
@@ -945,6 +1018,14 @@ When we ran these calls against the Auth emulator, the listener fired with \`nul
                 name: "signed in on private route",
                 check: "guard('signedIn', { path: '/boards', private: true }) === 'render'",
               },
+              {
+                name: "signed in on another public page stays there",
+                check: "guard('signedIn', { path: '/', private: false }) === 'render'",
+              },
+              {
+                name: "every private route is guarded",
+                check: "guard('signedOut', { path: '/settings', private: true }) === 'redirect:/sign-in'",
+              },
             ],
             hints: ["Handle the unknown state before anything else."],
           },
@@ -979,7 +1060,7 @@ When we ran these calls against the Auth emulator, the listener fired with \`nul
               answer: 1,
               feedback: [
                 "This confirms whether an address is registered, which is exactly the leak protection exists to prevent.",
-                "Correct: one generic message for all failures reveals nothing about which accounts exist.",
+                "Correct: one generic message for every rejected email or password reveals nothing about which accounts exist.",
                 "This confirms the account exists and tells an attacker how many guesses remain.",
                 "Revealing sign-in methods also confirms the account exists; enumeration protection stops this API from answering.",
               ],
@@ -989,7 +1070,7 @@ When we ran these calls against the Auth emulator, the listener fired with \`nul
           takeaways: [
             "Use the modular auth functions and key all data on the UID.",
             "Treat auth state as asynchronous: unknown, signed out, signed in.",
-            "Show one generic message for failed sign-ins.",
+            "Show one generic message when credentials are rejected, and separate ones for network errors and rate limits.",
             "Client-side route guards are convenience, not security.",
           ],
         },
@@ -1044,7 +1125,7 @@ async function requireUser(req) {
 
 ## What the claims mean
 
-If you ever have to verify tokens without the Admin SDK, the docs list the header and payload checks you must perform. The payload checks are the ones that catch logic mistakes:
+If you ever have to verify tokens without the Admin SDK, the docs list the header and payload checks you must perform. In the header, \`alg\` must be \`RS256\` and \`kid\` must name one of Google's current public keys. The payload checks are the ones that catch logic mistakes:
 
 | Claim | Must be |
 |---|---|
@@ -1053,6 +1134,7 @@ If you ever have to verify tokens without the Admin SDK, the docs list the heade
 | \`exp\` (expiry) | In the future |
 | \`iat\` (issued at) | In the past |
 | \`sub\` (subject) | A non-empty string; it equals the user's UID |
+| \`auth_time\` (sign-in time) | In the past |
 
 The audience check matters more than people think. A token that another Firebase project issued has a valid Google signature, but it was minted for *that* project. If you skip \`aud\`, users of someone else's app can call your API.
 
@@ -1077,7 +1159,7 @@ In our emulator run, \`verifyIdToken\` on a token from the Auth emulator returne
 
 ## Worked example: checking decoded claims
 
-Suppose a library hands you a payload whose signature is already verified, and you must apply the payload rules yourself. Order the checks from cheapest to most specific: is \`sub\` present, does \`aud\` match, does \`iss\` match, is \`exp\` in the future, and is \`iat\` not in the future. Return the first failure so that your logs explain *why* a token was rejected. You'll write exactly this function in the exercise.`,
+Suppose a library hands you a payload whose signature is already verified, and you must apply the payload rules yourself. Order the checks from cheapest to most specific: is \`sub\` present, does \`aud\` match, does \`iss\` match, is \`exp\` in the future, and is \`iat\` not in the future. Return the first failure so that your logs explain *why* a token was rejected. You'll write this function in the exercise, which leaves out \`auth_time\` to keep it short.`,
           keyTerms: [
             {
               term: "verifyIdToken",
@@ -1096,7 +1178,7 @@ Suppose a library hands you a payload whose signature is already verified, and y
             type: "code",
             language: "javascript",
             title: "Check decoded token claims",
-            prompt: "A library has already verified a Firebase ID token's **signature** and gives you the decoded payload. Write `checkClaims(payload, projectId, nowSec)`. It applies the payload rules from the lesson and returns the **first** failure as a string, or `\"ok\"`.\n\nCheck in this order:\n1. `sub` must be a non-empty string, else `\"bad-sub\"`;\n2. `aud` must equal `projectId`, else `\"bad-aud\"`;\n3. `iss` must equal `\"https://securetoken.google.com/\" + projectId`, else `\"bad-iss\"`;\n4. `exp` must be greater than `nowSec`, else `\"expired\"`;\n5. `iat` must be less than or equal to `nowSec`, else `\"issued-in-future\"`.\n\nTimes are in seconds. In real code, use the Admin SDK's `verifyIdToken`, which does all of this and checks the signature.",
+            prompt: "A library has already verified a Firebase ID token's **signature** and gives you the decoded payload. Write `checkClaims(payload, projectId, nowSec)`. It applies five of the payload rules from the lesson (`auth_time` is left out) and returns the **first** failure as a string, or `\"ok\"`.\n\nCheck in this order:\n1. `sub` must be a non-empty string, else `\"bad-sub\"`;\n2. `aud` must equal `projectId`, else `\"bad-aud\"`;\n3. `iss` must equal `\"https://securetoken.google.com/\" + projectId`, else `\"bad-iss\"`;\n4. `exp` must be greater than `nowSec`, else `\"expired\"`;\n5. `iat` must be less than or equal to `nowSec`, else `\"issued-in-future\"`.\n\nTimes are in seconds. In real code, use the Admin SDK's `verifyIdToken`, which does all of this and checks the signature.",
             starter: "function checkClaims(payload, projectId, nowSec) {\n  // your code\n}",
             solution: "function checkClaims(payload, projectId, nowSec) {\n  if (typeof payload.sub !== \"string\" || payload.sub.length === 0) return \"bad-sub\";\n  if (payload.aud !== projectId) return \"bad-aud\";\n  if (payload.iss !== \"https://securetoken.google.com/\" + projectId) return \"bad-iss\";\n  if (!(payload.exp > nowSec)) return \"expired\";\n  if (!(payload.iat <= nowSec)) return \"issued-in-future\";\n  return \"ok\";\n}",
             tests: [
@@ -1127,6 +1209,26 @@ Suppose a library hands you a payload whose signature is already verified, and y
               {
                 name: "missing sub",
                 check: "checkClaims({ aud: 'demo-tasks', iss: 'https://securetoken.google.com/demo-tasks', exp: 2000, iat: 900 }, 'demo-tasks', 1000) === 'bad-sub'",
+              },
+              {
+                name: "sub must be a string",
+                check: "checkClaims({ sub: 42, aud: 'demo-tasks', iss: 'https://securetoken.google.com/demo-tasks', exp: 2000, iat: 900 }, 'demo-tasks', 1000) === 'bad-sub'",
+              },
+              {
+                name: "issuer of another Firebase project",
+                check: "checkClaims({ sub: 'u1', aud: 'demo-tasks', iss: 'https://securetoken.google.com/other-app', exp: 2000, iat: 900 }, 'demo-tasks', 1000) === 'bad-iss'",
+              },
+              {
+                name: "issued this very second is fine",
+                check: "checkClaims({ sub: 'u1', aud: 'demo-tasks', iss: 'https://securetoken.google.com/demo-tasks', exp: 2000, iat: 1000 }, 'demo-tasks', 1000) === 'ok'",
+              },
+              {
+                name: "missing exp counts as expired",
+                check: "checkClaims({ sub: 'u1', aud: 'demo-tasks', iss: 'https://securetoken.google.com/demo-tasks', iat: 900 }, 'demo-tasks', 1000) === 'expired'",
+              },
+              {
+                name: "exp is checked before iat",
+                check: "checkClaims({ sub: 'u1', aud: 'demo-tasks', iss: 'https://securetoken.google.com/demo-tasks', exp: 500, iat: 1500 }, 'demo-tasks', 1000) === 'expired'",
               },
             ],
             hints: ["Return as soon as one check fails.", "Use !(a > b) so that missing values also fail."],
@@ -1223,7 +1325,7 @@ There are two common ways to store roles:
 | Good for | Few, global, rarely changing roles (admin, staff) | Per-resource roles (editor of board B), many groups |
 | Size | Limited (1000 bytes total) | Grows with the data |
 
-The capstone uses both. A global \`role: "admin"\` claim covers organisation administrators, and a \`boards/{boardId}/members/{uid}\` document covers per-board roles. A user can sit on hundreds of boards, and that would never fit in a claim.
+The capstone uses both. A global \`role: "admin"\` claim covers organisation administrators, who may read every board and delete any task but may not edit tasks or manage members. A \`boards/{boardId}/members/{uid}\` document covers per-board roles. A user can sit on hundreds of boards, and that would never fit in a claim.
 
 ## Who may grant roles?
 
@@ -1244,7 +1346,26 @@ export const setRole = onCall(async (request) => {
 });
 \`\`\`
 
-How does the *first* admin get created? Not through this function. Set it once from a trusted script that you run with administrator credentials (or, locally, against the emulator). In our verification, a non-admin calling \`setRole\` received \`functions/permission-denied\`, and an unknown role received \`functions/invalid-argument\`.
+How does the *first* admin get created? Not through this function. Set it once from a trusted script that you run with administrator credentials or, locally, against the emulator:
+
+\`\`\`javascript
+// functions/make-admin.mjs
+import { initializeApp } from "firebase-admin/app";
+import { getAuth } from "firebase-admin/auth";
+
+initializeApp({ projectId: "demo-tasks" });
+const user = await getAuth().getUserByEmail(process.argv[2]);
+await getAuth().setCustomUserClaims(user.uid, { role: "admin" });
+\`\`\`
+
+\`\`\`bash
+cd functions
+FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099 node make-admin.mjs ada@example.com
+\`\`\`
+
+The Admin SDK uses the Auth emulator only when \`FIREBASE_AUTH_EMULATOR_HOST\` is set, with no \`http://\` ([Connect your app to the Authentication Emulator](https://firebase.google.com/docs/emulator-suite/connect_auth)). A script that also reads or writes Firestore needs \`FIRESTORE_EMULATOR_HOST=127.0.0.1:8080\` too.
+
+In our verification, a non-admin calling \`setRole\` received \`functions/permission-denied\`, and an unknown role received \`functions/invalid-argument\`.
 
 Note also that \`setCustomUserClaims\` *replaces* the user's whole claims object. If users can hold several claims, read the existing claims first and merge them, or you will silently remove privileges.`,
           keyTerms: [
@@ -1265,25 +1386,41 @@ Note also that \`setCustomUserClaims\` *replaces* the user's whole claims object
             type: "code",
             language: "javascript",
             title: "Claims-based permission check",
-            prompt: "Model the capstone's role checks. Write `can(claims, membership, action)`:\n\n- `claims` is the decoded token claims object (it may have `role: \"admin\"`);\n- `membership` is the caller's board membership document (`{ role: \"owner\" | \"editor\" | \"viewer\" }`) or `null` if they aren't a member;\n- `action` is one of `\"read\"`, `\"editTask\"` or `\"manageMembers\"`.\n\nRules:\n- An admin claim allows everything.\n- `read`: any member.\n- `editTask`: owners and editors.\n- `manageMembers`: owners only.\n- Anything else, including unknown actions, is denied (return `false`).",
+            prompt: "Model the capstone's role checks. Write `can(claims, membership, action)`:\n\n- `claims` is the decoded token claims object (it may have `role: \"admin\"`);\n- `membership` is the caller's board membership document (`{ role: \"owner\" | \"editor\" | \"viewer\" }`) or `null` if they aren't a member;\n- `action` is one of `\"read\"`, `\"editTask\"`, `\"deleteAnyTask\"` or `\"manageMembers\"`.\n\nRules:\n- `read`: any member, or an admin.\n- `editTask`: owners and editors.\n- `deleteAnyTask` (a task someone else created): admins only.\n- `manageMembers`: owners only.\n- Any other action is denied for everyone, admins included (return `false`).\n\nAn admin who is also a member has both sets of rights.",
             starter: "function can(claims, membership, action) {\n  // your code\n}",
-            solution: "function can(claims, membership, action) {\n  if (claims && claims.role === \"admin\") return true;\n  if (!membership) return false;\n  const allowed = {\n    read: [\"owner\", \"editor\", \"viewer\"],\n    editTask: [\"owner\", \"editor\"],\n    manageMembers: [\"owner\"],\n  };\n  return Boolean(allowed[action] && allowed[action].includes(membership.role));\n}",
+            solution: "function can(claims, membership, action) {\n  const isAdmin = Boolean(claims) && claims.role === \"admin\";\n  const role = membership ? membership.role : null;\n  if (action === \"read\") return isAdmin || [\"owner\", \"editor\", \"viewer\"].includes(role);\n  if (action === \"editTask\") return [\"owner\", \"editor\"].includes(role);\n  if (action === \"deleteAnyTask\") return isAdmin;\n  if (action === \"manageMembers\") return role === \"owner\";\n  return false;\n}",
             tests: [
               {
-                name: "admin can manage members of any board",
-                check: "can({ role: 'admin' }, null, 'manageMembers') === true",
+                name: "admin can read any board",
+                check: "can({ role: 'admin' }, null, 'read') === true",
+              },
+              {
+                name: "admin alone cannot edit tasks or manage members",
+                check: "can({ role: 'admin' }, null, 'editTask') === false && can({ role: 'admin' }, null, 'manageMembers') === false",
+              },
+              {
+                name: "admin who owns the board can manage members",
+                check: "can({ role: 'admin' }, { role: 'owner' }, 'manageMembers') === true",
+              },
+              {
+                name: "only admins delete other people's tasks",
+                check: "can({ role: 'admin' }, null, 'deleteAnyTask') === true && can({}, { role: 'owner' }, 'deleteAnyTask') === false && can({}, { role: 'editor' }, 'deleteAnyTask') === false",
+              },
+              {
+                name: "owner can read, edit and manage members",
+                check: "can({}, { role: 'owner' }, 'read') === true && can({}, { role: 'owner' }, 'editTask') === true && can({}, { role: 'owner' }, 'manageMembers') === true",
               },
               {
                 name: "viewer can read",
                 check: "can({}, { role: 'viewer' }, 'read') === true",
               },
               {
-                name: "viewer cannot edit",
-                check: "can({}, { role: 'viewer' }, 'editTask') === false",
+                name: "viewer cannot edit or manage members",
+                check: "can({}, { role: 'viewer' }, 'editTask') === false && can({}, { role: 'viewer' }, 'manageMembers') === false",
               },
               {
-                name: "editor can edit",
-                check: "can({}, { role: 'editor' }, 'editTask') === true",
+                name: "editor can read and edit",
+                check: "can({}, { role: 'editor' }, 'read') === true && can({}, { role: 'editor' }, 'editTask') === true",
               },
               {
                 name: "editor cannot manage members",
@@ -1291,11 +1428,11 @@ Note also that \`setCustomUserClaims\` *replaces* the user's whole claims object
               },
               {
                 name: "non-member denied",
-                check: "can({}, null, 'read') === false",
+                check: "can({}, null, 'read') === false && can({}, null, 'editTask') === false",
               },
               {
-                name: "unknown action denied",
-                check: "can({}, { role: 'owner' }, 'deleteProject') === false",
+                name: "unknown action denied, even for admins and owners",
+                check: "can({}, { role: 'owner' }, 'deleteProject') === false && can({ role: 'admin' }, null, 'deleteProject') === false && can({}, { role: 'owner' }, 'constructor') === false",
               },
               {
                 name: "a member role claim is not admin",
@@ -1303,8 +1440,8 @@ Note also that \`setCustomUserClaims\` *replaces* the user's whole claims object
               },
             ],
             hints: [
-              "Check the admin claim first.",
-              "A lookup table from action to allowed roles keeps it readable.",
+              "Work out isAdmin and the membership role once, before you look at the action.",
+              "Handle each action in turn, and finish with return false.",
             ],
           },
           check: [
@@ -1365,7 +1502,7 @@ Note also that \`setCustomUserClaims\` *replaces* the user's whole claims object
 
 ## Email enumeration protection
 
-Attackers like to learn which email addresses have accounts, because that makes phishing and password guessing cheaper. With **email enumeration protection** on, failed sign-ins return a generic \`INVALID_LOGIN_CREDENTIALS\` error, which the web SDK surfaces as \`auth/invalid-credential\`. \`fetchSignInMethodsForEmail\` no longer reveals sign-in methods, and password-reset flows no longer reveal whether an address exists. It is on by default for projects created on or after 15 September 2023. Older projects should turn it on and then remove any UI that relied on the old, specific errors.
+Attackers like to learn which email addresses have accounts, because that makes phishing and password guessing cheaper. With **email enumeration protection** on, failed sign-ins return a generic \`INVALID_LOGIN_CREDENTIALS\` error, which the web SDK surfaces as \`auth/invalid-credential\`. \`fetchSignInMethodsForEmail\` no longer reveals sign-in methods, and password-reset flows no longer reveal whether an address exists. Sign-up is the gap that remains: trying to register an address that already has an account still returns an \`EMAIL_EXISTS\` error, so Google suggests protecting sign-up with App Check or reCAPTCHA ([email enumeration protection](https://docs.cloud.google.com/identity-platform/docs/admin/email-enumeration-protection)). The setting is on by default for projects created on or after 15 September 2023. Older projects should turn it on and then remove any UI that relied on the old, specific errors.
 
 ## Password policy
 
@@ -1379,7 +1516,7 @@ The docs also state that new users are always required to choose a compliant pas
 ## Multi-factor authentication and Identity Platform
 
 :::warning Plan and billing (as of December 2026)
-Multi-factor authentication, blocking functions, SAML and OpenID Connect providers, user activity and audit logging, and multi-tenancy are unlocked by upgrading to **Firebase Authentication with Identity Platform** ([Firebase Authentication overview](https://firebase.google.com/docs/auth)). The upgrade changes billing: on the Blaze plan, Identity Platform is priced per monthly active user above a no-cost tier, and the docs tell you to understand the billing implications before you upgrade. The same page states that Spark (no-cost) projects have a limit of 3,000 daily active users for most sign-in providers. Check the current figures on that page before you plan.
+Multi-factor authentication, blocking functions, SAML and OpenID Connect providers, user activity and audit logging, and multi-tenancy are unlocked by upgrading to **Firebase Authentication with Identity Platform** ([Firebase Authentication overview](https://firebase.google.com/docs/auth)). The upgrade changes billing: on the Blaze plan, Identity Platform is priced per monthly active user above a no-cost tier, and the docs tell you to understand the billing implications before you upgrade. The same page states that no-cost (Spark) projects that upgrade are limited to 3,000 daily active users for most sign-in providers. Check the current figures on that page before you plan.
 :::
 
 MFA in Firebase needs verified email addresses. Without verification, someone could register with another person's email, add their own second factor and lock the real owner out. The web SDK supports SMS as a second factor, and its sign-in examples also show TOTP (authenticator apps). The docs advise telling users that standard SMS rates apply, and SMS is the weaker of the two factors, as covered in Cybersecurity Fundamentals. Check the pricing on the [Firebase Authentication overview](https://firebase.google.com/docs/auth) before you enable it.
@@ -1511,7 +1648,7 @@ App Check raises the cost of abuse, but a determined attacker can still drive a 
             },
           ],
           takeaways: [
-            "Enable email enumeration protection and keep sign-in errors generic.",
+            "Enable email enumeration protection, keep sign-in errors generic, and protect sign-up, which still reveals existing addresses.",
             "MFA and blocking functions need the Identity Platform upgrade, which changes billing.",
             "App Check reduces abuse from non-app clients; monitor before enforcing, and keep rules strict.",
           ],
@@ -1588,7 +1725,7 @@ App Check raises the cost of abuse, but a determined attacker can still drive a 
           },
           {
             type: "single",
-            prompt: "Which sign-in error code does the web SDK surface for a wrong password when email enumeration protection is enabled?",
+            prompt: "Which sign-in error code does the current web SDK surface for a wrong password when email enumeration protection is enabled?",
             options: [
               "auth/wrong-password",
               "auth/user-not-found",
@@ -1600,7 +1737,7 @@ App Check raises the cost of abuse, but a determined attacker can still drive a 
               "This specific code is what enumeration protection hides. The emulator may still return it, which is why UIs mustn't depend on it.",
               "This would reveal that an account doesn't exist, which protection prevents.",
               "Correct: the server returns INVALID_LOGIN_CREDENTIALS, which the SDK maps to auth/invalid-credential.",
-              "The server error is named INVALID_LOGIN_CREDENTIALS, but the SDK maps it to auth/invalid-credential.",
+              "This echoes the server error, INVALID_LOGIN_CREDENTIALS, but the current SDK maps that to auth/invalid-credential.",
             ],
             explain: "With protection on, failures are generic. Build UI around one generic message.",
           },
@@ -1698,7 +1835,7 @@ Design A works for ten comments and fails for ten thousand. Every comment also r
 
 Both \`boards/{boardId}/tasks/{taskId}\` and a top-level \`tasks/{taskId}\` with a \`boardId\` field can work.
 
-- **Subcollection:** the path itself says which board a task belongs to, so rules can check membership straight from the path (\`boards/$(boardId)/members/...\`). Collection group queries (\`collectionGroup(db, "tasks")\`) can still query across all boards when you need to.
+- **Subcollection:** the path itself says which board a task belongs to, so rules can check membership straight from the path (\`boards/$(boardId)/members/...\`). A collection group query (\`collectionGroup(db, "tasks")\`) can still search across boards, but it needs its own rule, \`match /{path=**}/tasks/{taskId}\`, with a condition the query satisfies, and usually an index with collection group scope ([Securely query data](https://firebase.google.com/docs/firestore/security/rules-query)). Module 4 shows one for finding a user's boards.
 - **Top-level:** querying across boards is natural, but every rule and every query must trust and filter on the \`boardId\` field.
 
 The capstone uses subcollections, because the membership check follows the path.
@@ -1936,6 +2073,18 @@ A board screen needs: "my open tasks, earliest due first". The query is \`where(
                 name: "sort only",
                 check: "indexAdvice({ filters: [], orderBy: ['title'] }) === 'automatic'",
               },
+              {
+                name: "range on one field, sort on another",
+                check: "indexAdvice({ filters: [{ field: 'dueAt', op: '<' }], orderBy: ['title'] }) === 'composite'",
+              },
+              {
+                name: "array-contains on its own",
+                check: "indexAdvice({ filters: [{ field: 'labels', op: 'array-contains' }], orderBy: [] }) === 'automatic'",
+              },
+              {
+                name: "array-contains merges with an equality",
+                check: "indexAdvice({ filters: [{ field: 'labels', op: 'array-contains' }, { field: 'status', op: '==' }], orderBy: [] }) === 'automatic'",
+              },
             ],
             hints: [
               "Split filters into equality and range groups first.",
@@ -1990,7 +2139,7 @@ A board screen needs: "my open tasks, earliest due first". The query is \`where(
 Copy data when:
 
 - it is read far more often than it changes (display names, board titles);
-- the reader would otherwise need many extra reads (a list of 50 tasks would need 50 user reads);
+- the reader would otherwise need many extra reads (a list of 50 tasks would need 50 user reads), or isn't allowed to make them (with owner-only profiles, nobody else can read a user document);
 - slightly stale data is acceptable for a short time.
 
 Keep a single source of truth when the data changes constantly, must be exactly right (balances, permissions), or is large.
@@ -2026,6 +2175,7 @@ await runTransaction(db, async (tx) => {
   const snap = await tx.get(ref);
   if (!snap.exists()) throw new Error("Task was deleted");
   if (snap.data().status === "done") throw new Error("Task already finished");
+  if (snap.data().assigneeId) throw new Error("Task already assigned");
   tx.update(ref, { assigneeId: uid, updatedAt: serverTimestamp() });
 });
 \`\`\`
@@ -2037,12 +2187,12 @@ The rules of transactions ([Transactions and batched writes](https://firebase.go
 - Transactions **fail when the client is offline**. Batched writes don't.
 
 :::warning Misconception: "A read then an update is good enough"
-\`getDoc\` followed by \`updateDoc\` leaves a gap. Two people can both read "unassigned" and both assign themselves, so the second write silently wins. The transaction above closes the gap: if the task changes between the read and the commit, Firestore retries the function with fresh data.
+\`getDoc\` followed by \`updateDoc\` leaves a gap. Two people can both read "unassigned" and both assign themselves, so the second write silently wins. The transaction above closes the gap in two parts. If the task changes between the read and the commit, Firestore retries the function with fresh data. The retry then reads \`assigneeId\` again, finds the first person and stops. Without that check, the retry would simply overwrite them: a transaction protects only the conditions your function re-checks.
 :::
 
 ## Counters
 
-A counter such as "open tasks on this board" is a classic denormalised value. Clients could update it with \`increment(1)\`, but then any client could also set it to anything the rules allow. A more trustworthy design is a Cloud Function triggered on task creation, which you'll build in Module 5. Firestore's best practices also note that the maximum rate at which one document can be updated depends heavily on the workload, and recommend load testing. A counter that many users bump constantly may need a different design, such as distributed counters ([Firestore best practices](https://firebase.google.com/docs/firestore/best-practices)).
+A counter such as "tasks on this board" is a classic denormalised value. Clients could update it with \`increment(1)\`, but then any client could also set it to anything the rules allow. A more trustworthy design denies clients any change to the count and uses Cloud Functions triggered when a task is created or deleted, which you'll build in Module 5. Firestore's best practices also note that the maximum rate at which one document can be updated depends heavily on the workload, and recommend load testing. A counter that many users bump constantly may need a different design, such as distributed counters ([Firestore best practices](https://firebase.google.com/docs/firestore/best-practices)).
 
 ## Planning a fan-out
 
@@ -2089,6 +2239,10 @@ Before you write any fan-out code, list the writes: the source-of-truth document
                 name: "exactly at the limit is fine",
                 check: "Array.isArray(planRename('u1', 'X', { displayName: 'Ada' }, [{ id: 'b1', ownerId: 'u1', ownerName: 'Ada' }], 2))",
               },
+              {
+                name: "another owner with the same name is left alone",
+                check: "JSON.stringify(planRename('u1', 'Ada L.', { displayName: 'Ada' }, [{ id: 'b2', ownerId: 'u2', ownerName: 'Ada' }], 10)) === JSON.stringify([{ path: 'users/u1', data: { displayName: 'Ada L.' } }])",
+              },
             ],
             hints: ["Build the array, then compare its length with maxOps at the end."],
           },
@@ -2106,11 +2260,11 @@ Before you write any fan-out code, list the writes: the source-of-truth document
               answer: 1,
               feedback: [
                 "Plain updates don't compare against what you read earlier, so nothing rejects the second one.",
-                "Correct: a transaction re-runs if the task changes between its read and its commit.",
+                "Correct: a transaction re-runs if the task changes before it commits, and its check of assigneeId then stops the second editor.",
                 "Field updates overwrite; they don't merge into arrays. Batches also can't read.",
                 "Indexes are unrelated to concurrent writes on one document.",
               ],
-              explain: "Read-decide-write logic needs runTransaction. Batches are for atomic writes without reads.",
+              explain: "Read-decide-write logic needs runTransaction, with the deciding check inside the function so that a retry repeats it. Batches are for atomic writes without reads.",
             },
             {
               type: "single",
@@ -2134,7 +2288,7 @@ Before you write any fan-out code, list the writes: the source-of-truth document
           takeaways: [
             "Copy data that is read often and changes rarely; never copy permissions for rules to trust.",
             "Batched writes are atomic, write-only and work offline.",
-            "Transactions read before they write, may retry and fail offline.",
+            "Transactions read before they write, may retry and fail offline; check the value you depend on inside the function.",
             "Large fan-outs and trusted counters belong in Cloud Functions.",
           ],
         },
@@ -2192,17 +2346,17 @@ From [Firestore pricing](https://firebase.google.com/docs/firestore/pricing), as
 
 - A listener is charged **one read for each document in the initial result set**, then one read each time a document in the result set is **added or updated**.
 - A document that leaves the result set because it *changed* costs a read; a **deleted** document does not.
-- If a listener is disconnected for **more than 30 minutes**, re-listening is billed as if it were a brand-new query, meaning the whole result set again.
+- Reconnecting depends on offline persistence. With persistence **off** (the web default), every disconnect and reconnect is billed as a brand-new query, meaning the whole result set again. With persistence **on**, that happens only after **more than 30 minutes** disconnected.
 - Every query costs at least **one read**, even if it returns nothing.
 - Reads that Security Rules perform with \`get()\` or \`exists()\` are billed too.
 
 :::warning Misconception: "Listeners are free after the first load"
-A board listener on 500 tasks costs 500 reads when it opens. If a phone user's app reconnects ten times a day after long gaps, that is 5,000 reads a day for one person, before anyone edits anything. Narrow listeners with \`where\` and \`limit\`, detach them with \`unsubscribe()\` when a screen closes, and don't listen to data the screen doesn't show.
+A board listener on 500 tasks costs 500 reads when it opens. If a web user's connection drops and returns ten times a day with persistence off, that is another 5,000 reads a day for one person, before anyone edits anything. Narrow listeners with \`where\` and \`limit\`, detach them with \`unsubscribe()\` when a screen closes, and don't listen to data the screen doesn't show.
 :::
 
 ## Worked example: estimating reads
 
-A listener opens on 40 tasks (40 reads). Three tasks are edited and stay in the result (3 reads). One is moved to \`done\` and drops out (1 read). One is deleted (0 reads). The phone then goes offline for 45 minutes and reconnects while 38 tasks match (38 reads, because more than 30 minutes have passed). The total is 82 reads. Had the gap been 10 minutes, the reconnect would cost only the changes made in the meantime.
+A listener opens on 40 tasks (40 reads). Three tasks are edited and stay in the result (3 reads). One is moved to \`done\` and drops out (1 read). One is deleted (0 reads). The device then goes offline for 45 minutes and reconnects while 38 tasks match (38 reads, with or without persistence). The total is 82 reads. Had the gap been 10 minutes, the setting would decide: with persistence on, you pay only for the changes made in the meantime; with it off, you pay the 38 reads again.
 
 Free daily quota on Firestore, as of December 2026, is 50,000 document reads and 20,000 writes and 20,000 deletes per day, with 1 GiB stored ([usage and limits](https://firebase.google.com/docs/firestore/quotas)). That is plenty for learning, and it can disappear quickly in production if listeners are careless.`,
           keyTerms: [
@@ -2223,25 +2377,33 @@ Free daily quota on Firestore, as of December 2026, is 50,000 document reads and
             type: "code",
             language: "javascript",
             title: "Estimate listener reads",
-            prompt: "Model the documented listener billing rules. Write `listenerReads(events)`, which sums the billed reads for a list of events:\n\n- `{ type: \"open\", size }`: initial result set; `size` reads, with a minimum of 1 (an empty query still costs a read);\n- `{ type: \"added\" }` or `{ type: \"changed\" }`: 1 read;\n- `{ type: \"left\" }` (a document changed and no longer matches): 1 read;\n- `{ type: \"deleted\" }`: 0 reads;\n- `{ type: \"reconnect\", minutesOffline, size }`: if `minutesOffline > 30`, it is billed like a new query (`size` reads, minimum 1); otherwise 0 (changes made meanwhile arrive as separate events).",
+            prompt: "Model the documented listener billing rules. Write `listenerReads(events)`, which sums the billed reads for a list of events:\n\n- `{ type: \"open\", size }`: initial result set; `size` reads, with a minimum of 1 (an empty query still costs a read);\n- `{ type: \"added\" }` or `{ type: \"changed\" }`: 1 read;\n- `{ type: \"left\" }` (a document changed and no longer matches): 1 read;\n- `{ type: \"deleted\" }`: 0 reads;\n- `{ type: \"reconnect\", persistence, minutesOffline, size }`: if `persistence` is `false`, or `minutesOffline > 30`, it is billed like a new query (`size` reads, minimum 1); otherwise 0 (changes made meanwhile arrive as separate events).",
             starter: "function listenerReads(events) {\n  // your code\n}",
-            solution: "function listenerReads(events) {\n  let total = 0;\n  for (const e of events) {\n    if (e.type === \"open\") total += Math.max(e.size, 1);\n    else if (e.type === \"added\" || e.type === \"changed\" || e.type === \"left\") total += 1;\n    else if (e.type === \"reconnect\" && e.minutesOffline > 30) total += Math.max(e.size, 1);\n  }\n  return total;\n}",
+            solution: "function listenerReads(events) {\n  let total = 0;\n  for (const e of events) {\n    if (e.type === \"open\") total += Math.max(e.size, 1);\n    else if (e.type === \"added\" || e.type === \"changed\" || e.type === \"left\") total += 1;\n    else if (e.type === \"reconnect\" && (!e.persistence || e.minutesOffline > 30)) total += Math.max(e.size, 1);\n  }\n  return total;\n}",
             tests: [
               {
                 name: "lesson worked example: 82 reads",
-                check: "listenerReads([{ type: 'open', size: 40 }, { type: 'changed' }, { type: 'changed' }, { type: 'changed' }, { type: 'left' }, { type: 'deleted' }, { type: 'reconnect', minutesOffline: 45, size: 38 }]) === 82",
+                check: "listenerReads([{ type: 'open', size: 40 }, { type: 'changed' }, { type: 'changed' }, { type: 'changed' }, { type: 'left' }, { type: 'deleted' }, { type: 'reconnect', persistence: true, minutesOffline: 45, size: 38 }]) === 82",
               },
               {
-                name: "short reconnect is free",
-                check: "listenerReads([{ type: 'open', size: 10 }, { type: 'reconnect', minutesOffline: 10, size: 10 }]) === 10",
+                name: "short reconnect is free with persistence on",
+                check: "listenerReads([{ type: 'open', size: 10 }, { type: 'reconnect', persistence: true, minutesOffline: 10, size: 10 }]) === 10",
+              },
+              {
+                name: "short reconnect is a new query with persistence off",
+                check: "listenerReads([{ type: 'open', size: 10 }, { type: 'reconnect', persistence: false, minutesOffline: 10, size: 10 }]) === 20",
+              },
+              {
+                name: "a billed reconnect to an empty result costs one read",
+                check: "listenerReads([{ type: 'reconnect', persistence: true, minutesOffline: 45, size: 0 }]) === 1 && listenerReads([{ type: 'reconnect', persistence: false, minutesOffline: 1, size: 0 }]) === 1",
               },
               {
                 name: "empty result still costs one read",
                 check: "listenerReads([{ type: 'open', size: 0 }]) === 1",
               },
               {
-                name: "exactly 30 minutes is not a new query",
-                check: "listenerReads([{ type: 'reconnect', minutesOffline: 30, size: 5 }]) === 0",
+                name: "exactly 30 minutes is not a new query with persistence on",
+                check: "listenerReads([{ type: 'reconnect', persistence: true, minutesOffline: 30, size: 5 }]) === 0",
               },
               {
                 name: "deletions are free",
@@ -2290,7 +2452,7 @@ Free daily quota on Firestore, as of December 2026, is 50,000 document reads and
           ],
           takeaways: [
             "Listeners bill one read per document initially, then per added or updated document.",
-            "Re-listening after more than 30 minutes offline is billed as a new query.",
+            "With persistence off, every reconnect is billed as a new query; with it on, only one after more than 30 minutes.",
             "Web offline persistence is off by default; enable it deliberately.",
             "Narrow listeners and unsubscribe when screens close.",
           ],
@@ -2356,14 +2518,14 @@ Free daily quota on Firestore, as of December 2026, is 50,000 document reads and
           },
           {
             type: "order",
-            prompt: "Order the operations inside a transaction that assigns a task only if it isn't finished.",
+            prompt: "Order the operations inside a transaction that assigns a task only if it is unfinished and unassigned.",
             items: [
               "Read the task document with tx.get",
               "Throw if the task no longer exists",
-              "Throw if the task's status is done",
+              "Throw if its status is done or it already has an assignee",
               "Call tx.update to set assigneeId and updatedAt",
             ],
-            explain: "All reads come first, then decisions, then writes. If the document changes before commit, Firestore re-runs the whole function.",
+            explain: "All reads come first, then decisions, then writes. The existence check comes before any check of the task's fields, because a missing task has none. If the document changes before commit, Firestore re-runs the whole function.",
           },
           {
             type: "single",
@@ -2372,11 +2534,11 @@ Free daily quota on Firestore, as of December 2026, is 50,000 document reads and
             answer: 2,
             feedback: [
               "That counts only the initial load.",
-              "That forgets the reconnect after more than 30 minutes.",
-              "Correct: 25 + 2 + 0 for the delete + 24 for the long reconnect.",
+              "That forgets the reconnect, which is billed as a new query.",
+              "Correct: 25 + 2 + 0 for the delete + 24 for the reconnect.",
               "Deleted documents are not billed.",
             ],
-            explain: "Initial result set, plus added or updated documents, plus a full re-query after more than 30 minutes disconnected.",
+            explain: "Initial result set, plus added or updated documents, plus a full re-query on reconnecting. After 50 minutes that applies whether offline persistence is on or off; after a short gap it would apply only with persistence off.",
           },
           {
             type: "single",
@@ -2485,7 +2647,7 @@ Use the granular methods whenever they need different conditions. Creating a tas
 ## request and resource
 
 - \`request.auth\`: the caller's identity, or \`null\` if signed out. \`request.auth.uid\` is the UID, and \`request.auth.token\` holds the ID token claims, including custom claims.
-- \`resource.data\`: the document **as it is now**, before the write. It is \`null\` on create.
+- \`resource.data\`: the document **as it is now**, before the write. On create there is no stored document, so \`resource\` itself is \`null\` and reading \`resource.data\` is an error.
 - \`request.resource.data\`: the document **as it would be** if the write succeeded. It is the whole merged document, not just the fields sent in an update.
 - \`request.time\`: the server's time for the request.
 
@@ -2566,9 +2728,9 @@ How does a path such as \`/boards/launch/tasks/t1\` match \`/boards/{boardId}/ta
               type: "debug",
               language: "text",
               prompt: "Users should read and write only their own profile. In testing, Bob can read Alice's profile. Click the line responsible.",
-              code: "rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /users/{userId} {\n      allow read, write: if request.auth != null && request.auth.uid == userId;\n    }\n    match /{document=**} {\n      allow read: if request.auth != null;\n    }\n  }\n}",
-              answerLine: 8,
-              fix: "      allow read: if false;",
+              code: "rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /users/{userId} {\n      allow read, write: if request.auth != null && request.auth.uid == userId;\n    }\n    match /{document=**} { allow read: if request.auth != null; }\n  }\n}",
+              answerLine: 7,
+              fix: "    match /{document=**} { allow read: if false; }",
               explain: "The recursive wildcard matches every document, and any matching allow wins. So any signed-in user can read every profile, whatever the careful rule above says. Remove the catch-all block, or never grant access in it. This was confirmed in the emulator.",
             },
             {
@@ -2577,14 +2739,14 @@ How does a path such as \`/boards/launch/tasks/t1\` match \`/boards/{boardId}/ta
               options: [
                 "The incoming document the client is trying to create",
                 "An empty map, so field checks on it always pass",
-                "Null, because the document doesn't exist yet",
+                "Unreadable, because resource is null here",
                 "The caller's user profile loaded by Firestore",
               ],
               answer: 2,
               feedback: [
                 "That is request.resource.data.",
                 "It isn't an empty map; reading fields from it errors and denies the request.",
-                "Correct: on create there is no stored document, so check request.resource.data instead.",
+                "Correct: there is no stored document, so reading resource.data errors and denies. Check request.resource.data instead.",
                 "Rules never load profiles automatically; use get() for that.",
               ],
               explain: "resource is the stored document, and request.resource is the result of the write. On create, only request.resource exists.",
@@ -2605,7 +2767,23 @@ How does a path such as \`/boards/launch/tasks/t1\` match \`/boards/{boardId}/ta
             "Explain the cost and call limits of get() and exists()",
             "Use getAfter() for batched setups, and protect immutable fields",
           ],
-          body: `Most Firebase apps need only a handful of authorisation patterns. Each one has a cost and a failure mode worth knowing. All the rules in this lesson were run against the Firestore emulator; the verification suite is listed in the course references.
+          body: `Most Firebase apps need only a handful of authorisation patterns. Each one has a cost and a failure mode worth knowing. Where the lesson says the emulator confirmed something, we ran it. Prove the rest with your own tests, which the last lesson of this module shows you how to write.
+
+## Start with a permission table
+
+Write down who may do what before you write any rules. This is the capstone's policy, and every board rule in this module follows it:
+
+| Action | Admin claim | Owner | Editor | Viewer | Non-member |
+|---|---|---|---|---|---|
+| Read the board, its members and tasks | Yes | Yes | Yes | Yes | No |
+| Create a task, or edit any task | No | Yes | Yes | No | No |
+| Delete a task they created | Yes | Yes | Yes | No | No |
+| Delete someone else's task | Yes | No | No | No | No |
+| Rename the board | No | Yes | No | No | No |
+| Invite, change or remove members | No | Yes | No | No | No |
+| Change \`ownerId\` or \`taskCount\`, or delete the board | No | No | No | No | No |
+
+The last row is work for server code only. Any signed-in user may create a board and becomes its owner. An admin who is also a member has both sets of rights.
 
 ## Pattern 1: owner-only
 
@@ -2622,7 +2800,7 @@ match /notes/{noteId} {
 }
 \`\`\`
 
-Note the split between \`resource\` and \`request.resource\`. The read rule checks the stored owner. The create rule checks the owner in the **incoming** data, so nobody can create a note "owned" by someone else.
+Note the split between \`resource\` and \`request.resource\`. The read rule checks the stored owner. The create rule checks the owner in the **incoming** data, so nobody can create a note "owned" by someone else. The next lesson adds a check on what a profile may contain.
 
 ## Pattern 2: role from a custom claim
 
@@ -2636,7 +2814,7 @@ This costs nothing extra, because the claim travels in the token. It also has a 
 
 ## Pattern 3: membership documents with get() and exists()
 
-Per-resource roles live in Firestore: \`boards/{boardId}/members/{uid}\` with a \`role\` field. Rules read them with \`exists()\` and \`get()\`:
+Per-resource roles live in Firestore: \`boards/{boardId}/members/{uid}\` with a \`role\` and a copy of the \`uid\`. Rules read them with \`exists()\` and \`get()\`:
 
 \`\`\`
 match /boards/{boardId} {
@@ -2648,11 +2826,13 @@ match /boards/{boardId} {
     return request.auth != null && get(memberPath()).data.role in ['owner', 'editor'];
   }
 
-  allow read: if isMember();
+  allow read: if isMember() || isAdmin();
 
   match /tasks/{taskId} {
-    allow read: if isMember();
-    allow create, update: if canEdit();
+    allow read: if isMember() || isAdmin();
+    allow create, update: if canEdit();   // replaced in the next lesson
+    allow delete: if isAdmin()
+      || (canEdit() && resource.data.createdBy == request.auth.uid);
   }
 }
 \`\`\`
@@ -2663,29 +2843,68 @@ If the member document doesn't exist, \`get(...).data\` is an error, and the err
 
 :::warning Cost and limits (as of December 2026)
 - Each document that rules read with \`get()\` or \`exists()\` is **billed as a document read**, even when the request is then denied. Each dependent document is billed once per evaluation, even if the rules reference it several times ([Firestore pricing](https://firebase.google.com/docs/firestore/pricing)).
-- Rules may make at most **10** such document access calls for a single-document request or a query, and **20** for multi-document reads, transactions and batched writes, with each operation still capped at 10 ([usage and limits](https://firebase.google.com/docs/firestore/quotas)). Exceeding either limit denies the request.
+- Rules may make at most **10** such document access calls for a single-document request or a query, and **20** for multi-document reads, transactions and batched writes, with each operation still capped at 10 ([usage and limits](https://firebase.google.com/docs/firestore/quotas)). Exceeding either limit denies the request. Some calls are cached, for example repeated reads of one document, and cached calls don't count.
 
 Our verification runs on the emulator could not observe billing, so these figures come from the docs.
 :::
 
 ## Pattern 4: state after the write with getAfter()
 
-Creating a board and its owner's membership document should happen in one batch. But the membership rule wants to check that the board's \`ownerId\` is the caller, and the board doesn't exist yet. \`get()\` sees the stored state; \`getAfter()\` sees the state **as if the whole batch had committed**:
+Creating a board and its owner's membership document should happen in one batch, and each rule needs to see the other document. But neither exists yet. \`get()\` sees the stored state; \`getAfter()\` sees the state **as if the whole batch had committed**. These rules go inside \`match /boards/{boardId}\` from Pattern 3:
 
 \`\`\`
-match /boards/{boardId}/members/{memberId} {
-  allow write: if request.auth != null && (
-    request.auth.token.role == 'admin' ||
-    getAfter(/databases/$(database)/documents/boards/$(boardId)).data.ownerId == request.auth.uid
-  );
+function boardPath() { return /databases/$(database)/documents/boards/$(boardId); }
+function isOwner() {
+  return request.auth != null && get(boardPath()).data.ownerId == request.auth.uid;
+}
+function validBoard(data) {
+  return data.keys().hasOnly(['name', 'ownerId', 'ownerName', 'taskCount'])
+    && data.keys().hasAll(['name', 'ownerId', 'taskCount'])
+    && data.name is string && data.name.size() > 0 && data.name.size() <= 100
+    && (!('ownerName' in data)
+      || (data.ownerName is string && data.ownerName.size() <= 100));
+}
+
+allow create: if request.auth != null
+  && validBoard(request.resource.data)
+  && request.resource.data.ownerId == request.auth.uid
+  && request.resource.data.taskCount == 0
+  && getAfter(memberPath()).data.role == 'owner';
+allow update: if request.auth != null
+  && resource.data.ownerId == request.auth.uid
+  && validBoard(request.resource.data)
+  && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'ownerName']);
+
+match /members/{memberId} {
+  function validMember(data, roles) {
+    return data.keys().hasOnly(['uid', 'role'])
+      && data.keys().hasAll(['uid', 'role'])
+      && data.uid == memberId
+      && data.role in roles;
+  }
+  allow read: if isMember() || isAdmin();
+  allow create: if request.auth != null
+    && memberId == request.auth.uid
+    && getAfter(boardPath()).data.ownerId == request.auth.uid
+    && validMember(request.resource.data, ['owner']);
+  allow update: if isOwner() && memberId != request.auth.uid
+    && validMember(request.resource.data, ['editor', 'viewer']);
+  allow delete: if isOwner() && memberId != request.auth.uid;
 }
 \`\`\`
 
-In the emulator, a batch that created \`boards/bk\` with \`ownerId: "kim"\` and \`boards/bk/members/kim\` succeeded. An editor trying to promote themselves to owner was denied.
+Read them against the table:
+
+- The counter must start at 0, and \`affectedKeys()\` lets an update touch only the name fields. So not even the owner can fake \`taskCount\` or hand over \`ownerId\` ([Control access to specific fields](https://firebase.google.com/docs/firestore/security/rules-fields)).
+- Nobody can store the role \`owner\` except the board's creator, on their own document, and that document can't then be changed. "Owner" therefore means the same person in \`ownerId\` and in the members collection.
+- A client can never create someone else's member document. Members are keyed by UID, and an owner knows only an email address, so invitations go through a callable function (Module 5).
+- There is no \`allow delete\` for boards. Server code deletes them with \`recursiveDelete\`, because a leftover subcollection would belong to whoever reused the ID.
+
+An earlier emulator run confirmed the \`getAfter()\` step: a batch that created \`boards/bk\` with \`ownerId: "kim"\` and \`boards/bk/members/kim\` succeeded, and an editor trying to promote themselves to owner was denied. The validation around it is for your own tests to prove.
 
 ## Pattern 5: immutable fields
 
-Updates must not let a caller rewrite who created something:
+Updates must not let a caller rewrite who created something. This rule takes the place of the short one in Pattern 3; it doesn't sit beside it, because any matching allow wins:
 
 \`\`\`
 allow update: if canEdit()
@@ -2694,16 +2913,58 @@ allow update: if canEdit()
 
 Without the second line, any editor could set \`createdBy\` to their own UID and then delete the task under a "creator may delete" rule. That privilege escalation takes one line to prevent, and the emulator confirmed it does.
 
+## Pattern 6: "my boards" with a collection group rule
+
+A member can't list their boards by querying \`boards\`: \`isMember()\` depends on each board's ID, so the query can't guarantee it, and it is denied. Query the member documents instead. This is why each one stores its \`uid\`:
+
+\`\`\`
+// beside match /boards/{boardId}, not inside it
+match /{path=**}/members/{memberId} {
+  allow read: if request.auth != null && resource.data.uid == request.auth.uid;
+}
+\`\`\`
+
+\`\`\`javascript
+import { collectionGroup, query, where, getDocs } from "firebase/firestore";
+
+const mine = await getDocs(
+  query(collectionGroup(db, "members"), where("uid", "==", uid)));
+const boardIds = mine.docs.map((d) => d.ref.parent.parent.id);
+\`\`\`
+
+Then read or listen to each board by ID. The rule covers every collection called \`members\`, at any depth, so keep that name for this purpose. In production the query also needs an index on \`uid\` with collection group scope. Declare it in \`firestore.indexes.json\`; the first three entries keep the automatic indexes:
+
+\`\`\`json
+{
+  "indexes": [],
+  "fieldOverrides": [{
+    "collectionGroup": "members",
+    "fieldPath": "uid",
+    "indexes": [
+      { "order": "ASCENDING", "queryScope": "COLLECTION" },
+      { "order": "DESCENDING", "queryScope": "COLLECTION" },
+      { "arrayConfig": "CONTAINS", "queryScope": "COLLECTION" },
+      { "order": "ASCENDING", "queryScope": "COLLECTION_GROUP" }
+    ]
+  }]
+}
+\`\`\`
+
 ## Choosing a pattern
 
 - Personal data: owner-only by path.
 - Organisation-wide roles: custom claims.
 - Per-group roles: membership documents, accepting the extra billed reads.
-- Multi-document setup: \`getAfter()\` inside a batch.`,
+- Multi-document setup: \`getAfter()\` inside a batch.
+- Finding a user's own documents across groups: a collection group rule on a stored UID.`,
           keyTerms: [
             {
               term: "Membership document",
               definition: "A document such as boards/{boardId}/members/{uid} whose existence and role grant access.",
+            },
+            {
+              term: "affectedKeys()",
+              definition: "The set of fields a write adds, removes or changes, found by comparing the new document with the stored one.",
             },
             {
               term: "$( ) interpolation",
@@ -2743,7 +3004,7 @@ Without the second line, any editor could set \`createdBy\` to their own UID and
                 check: "canWriteTask('update', { uid: 'olivia', token: {} }, { role: 'owner' }, { createdBy: 'ed' }, { createdBy: 'ed' }) === true",
               },
               {
-                name: "editor cannot delete others' task",
+                name: "owner cannot delete others' task",
                 check: "canWriteTask('delete', { uid: 'olivia', token: {} }, { role: 'owner' }, { createdBy: 'ed' }, null) === false",
               },
               {
@@ -2757,6 +3018,22 @@ Without the second line, any editor could set \`createdBy\` to their own UID and
               {
                 name: "non-member denied",
                 check: "canWriteTask('update', { uid: 'm', token: {} }, null, { createdBy: 'm' }, { createdBy: 'm' }) === false",
+              },
+              {
+                name: "editor cannot delete others' task",
+                check: "canWriteTask('delete', { uid: 'ed', token: {} }, { role: 'editor' }, { createdBy: 'olivia' }, null) === false",
+              },
+              {
+                name: "editor and owner delete their own tasks",
+                check: "canWriteTask('delete', { uid: 'ed', token: {} }, { role: 'editor' }, { createdBy: 'ed' }, null) === true && canWriteTask('delete', { uid: 'olivia', token: {} }, { role: 'owner' }, { createdBy: 'olivia' }, null) === true",
+              },
+              {
+                name: "removed member or viewer cannot delete an old task",
+                check: "canWriteTask('delete', { uid: 'ed', token: {} }, null, { createdBy: 'ed' }, null) === false && canWriteTask('delete', { uid: 'ed', token: {} }, { role: 'viewer' }, { createdBy: 'ed' }, null) === false",
+              },
+              {
+                name: "admin who isn't a member cannot create or update",
+                check: "canWriteTask('create', { uid: 'ada', token: { role: 'admin' } }, null, null, { createdBy: 'ada' }) === false && canWriteTask('update', { uid: 'ada', token: { role: 'admin' } }, null, { createdBy: 'ed' }, { createdBy: 'ed' }) === false",
               },
             ],
             hints: ["Compute canEdit and isAdmin once at the top.", "Return false for unknown operations."],
@@ -2812,7 +3089,8 @@ Without the second line, any editor could set \`createdBy\` to their own UID and
             "Owner-only rules compare the path or a field with request.auth.uid, using request.resource on create.",
             "Custom claims cost nothing in rules; membership get() and exists() calls cost a read each and are capped.",
             "Interpolate variables in paths with $( ).",
-            "Use getAfter() for batched setup and keep ownership fields immutable.",
+            "Use getAfter() for batched setup, and keep ownership fields and server-written counters out of clients' reach.",
+            "A collection group query needs its own {path=**} rule, a matching where clause and an index.",
           ],
         },
         {
@@ -2827,10 +3105,10 @@ Without the second line, any editor could set \`createdBy\` to their own UID and
 
 ## The task validator
 
-This is the validator from the capstone. Every condition was tested against the emulator with valid and invalid writes:
+This is the validator from the capstone. Every condition was tested against the emulator with valid and invalid writes. Its create and update rules **replace** the short \`allow create, update: if canEdit();\` line from the previous lesson. Delete that line: any matching allow wins, so leaving it in would switch the validation off. Keep the read and delete rules:
 
 \`\`\`
-match /boards/{boardId}/tasks/{taskId} {
+match /tasks/{taskId} {              // inside match /boards/{boardId}
   function validTask(data) {
     return data.keys().hasOnly(['title', 'status', 'assigneeId', 'createdBy', 'createdAt', 'updatedAt'])
       && data.keys().hasAll(['title', 'status', 'createdBy', 'createdAt', 'updatedAt'])
@@ -2841,12 +3119,12 @@ match /boards/{boardId}/tasks/{taskId} {
       && data.updatedAt == request.time;
   }
 
-  allow create: if canEdit(boardId)
+  allow create: if canEdit()
     && validTask(request.resource.data)
     && request.resource.data.createdBy == request.auth.uid
     && request.resource.data.createdAt == request.time;
 
-  allow update: if canEdit(boardId)
+  allow update: if canEdit()
     && validTask(request.resource.data)
     && request.resource.data.createdBy == resource.data.createdBy
     && request.resource.data.createdAt == resource.data.createdAt;
@@ -2861,11 +3139,32 @@ What each part does:
 - **\`in [...]\`**: an enumeration for \`status\`.
 - **\`== request.time\`**: the client must send \`serverTimestamp()\`. A timestamp the client made up fails.
 
+The validator doesn't check that \`assigneeId\` names a member of the board, so the client should cope with an assignee it can't find.
+
 :::warning Misconception: "hasAll is enough"
 \`hasAll\` only checks that required keys are *present*. It says nothing about extra keys. Swap \`hasOnly\` for \`hasAll\` and a write with \`isAdmin: true\` sails through; the emulator confirmed it. You almost always need both.
 :::
 
 \`request.resource.data\` on an update is the **merged** document, so \`validTask\` checks the complete result, not only the fields being sent. That is why an update that forgets to send a fresh \`updatedAt\` fails: the merged document still carries the old timestamp, which is no longer equal to \`request.time\`.
+
+## Every collection needs a validator
+
+An owner check alone lets people store anything in their own documents. The previous lesson's rules validate boards and members. Profiles need the same care, so the capstone's \`users\` rule replaces the short version you saw first:
+
+\`\`\`
+match /users/{userId} {
+  function isSelf() { return request.auth != null && request.auth.uid == userId; }
+  function validUser(data) {
+    return data.keys().hasOnly(['displayName'])
+      && data.displayName is string
+      && data.displayName.size() > 0 && data.displayName.size() <= 100;
+  }
+  allow read, delete: if isSelf();
+  allow create, update: if isSelf() && validUser(request.resource.data);
+}
+\`\`\`
+
+If \`displayName\` is missing, reading it is an error, so the write is denied.
 
 ## Rules are not filters
 
@@ -2945,6 +3244,14 @@ Rules have their own limits, such as the cap on document access calls and limits
               {
                 name: "stale or client timestamp",
                 check: "validTask({ title: 'a', status: 'todo', createdBy: 'ed', createdAt: 5, updatedAt: 8 }, 9) === false",
+              },
+              {
+                name: "missing createdBy or createdAt rejected",
+                check: "validTask({ title: 'a', status: 'todo', createdAt: 5, updatedAt: 9 }, 9) === false && validTask({ title: 'a', status: 'todo', createdBy: 'ed', updatedAt: 9 }, 9) === false",
+              },
+              {
+                name: "missing title or updatedAt rejected",
+                check: "validTask({ status: 'todo', createdBy: 'ed', createdAt: 5, updatedAt: 9 }, 9) === false && validTask({ title: 'a', status: 'todo', createdBy: 'ed', createdAt: 5 }, undefined) === false",
               },
             ],
             hints: [
@@ -3029,9 +3336,9 @@ The library gives you contexts, each with its own Firestore client:
 await testEnv.clearFirestore();
 await testEnv.withSecurityRulesDisabled(async (ctx) => {
   const db = ctx.firestore();
-  await setDoc(doc(db, "boards/b1"), { name: "Launch", ownerId: "olivia" });
-  await setDoc(doc(db, "boards/b1/members/ed"), { role: "editor" });
-  await setDoc(doc(db, "boards/b1/members/vic"), { role: "viewer" });
+  await setDoc(doc(db, "boards/b1"), { name: "Launch", ownerId: "olivia", taskCount: 0 });
+  await setDoc(doc(db, "boards/b1/members/ed"), { uid: "ed", role: "editor" });
+  await setDoc(doc(db, "boards/b1/members/vic"), { uid: "vic", role: "viewer" });
 });
 
 const task = (uid) => ({ title: "Ship it", status: "todo", createdBy: uid,
@@ -3060,9 +3367,10 @@ A useful checklist per collection:
 3. A signed-out visitor is denied.
 4. Each validation condition rejects one bad write (extra key, missing key, wrong type, too long, bad enum value, client-made timestamp).
 5. Immutable fields can't change on update.
-6. Queries with and without the required \`where\` clause behave as expected.
+6. Fields that only the server may write, such as \`taskCount\`, can't be set or changed by a client, not even the owner.
+7. Queries with and without the required \`where\` clause behave as expected.
 
-The capstone's suite has 30 Firestore cases and 6 Storage cases following this list, and all of them pass against the emulator. When you change a rule, run the suite. When you fix a bug, add a test that reproduces it first.
+The capstone asks for at least 20 cases that follow this list. When you change a rule, run the suite. When you fix a bug, add a test that reproduces it first.
 
 ## Running it
 
@@ -3101,10 +3409,9 @@ The same library covers Cloud Storage: pass a \`storage\` block to \`initializeT
             prompt: "Put the steps of a rules test file in the order they should run.",
             items: [
               "Call initializeTestEnvironment with a demo- project ID and the rules file",
-              "Clear Firestore so earlier runs can't affect results",
+              "Clear Firestore, so that seeding starts from an empty database",
               "Seed boards and memberships with withSecurityRulesDisabled",
-              "Create contexts for an editor, a viewer and a signed-out visitor",
-              "Assert allowed writes with assertSucceeds and denied ones with assertFails",
+              "Act as the seeded users: assertSucceeds for allowed writes, assertFails for denied ones",
               "Call testEnv.cleanup() to release the emulator connections",
             ],
             explain: "Set up the environment, reset state, seed data with rules disabled, act as specific users, assert both outcomes, and clean up. Seeding through rules would make the setup depend on the rules you are testing.",
@@ -3143,7 +3450,7 @@ The same library covers Cloud Storage: pass a \`storage\` block to \`initializeT
                 "Yes: the allowed path.",
                 "Yes: the role check.",
                 "Yes: the hasOnly validation.",
-                "No: that's tooling, not a rule behaviour (the capstone disables the UI anyway).",
+                "No: that's tooling, not a rule behaviour.",
                 "No: the Admin SDK bypasses Security Rules, so this passes whatever the rule says.",
               ],
               explain: "Test identity, role and each validation condition, with both outcomes.",
@@ -3198,7 +3505,7 @@ The same library covers Cloud Storage: pass a \`storage\` block to \`initializeT
           },
           {
             type: "single",
-            prompt: "As of December 2026, what happens if a single-document request's rules make 11 `get()`/`exists()` calls?",
+            prompt: "As of December 2026, what happens if a single-document request's rules make 11 uncached `get()`/`exists()` calls, each to a different document?",
             options: [
               "The 11th call is skipped and evaluation continues",
               "The request is denied with a permission error",
@@ -3208,7 +3515,7 @@ The same library covers Cloud Storage: pass a \`storage\` block to \`initializeT
             answer: 1,
             feedback: [
               "Calls aren't skipped; exceeding the limit fails the evaluation.",
-              "Correct: the documented limit is 10 for single-document requests and queries, and exceeding it denies.",
+              "Correct: the documented limit is 10 for single-document requests and queries, and exceeding it denies. Only cached calls are left out of the count.",
               "There's no double billing; the request is denied.",
               "The 10-call limit applies to single-document requests and queries alike.",
             ],
@@ -3290,27 +3597,34 @@ The examples use the second-generation API (\`firebase-functions/v2/...\`). We r
 **1. Event triggers** run when something happens, such as a Firestore document being created:
 
 \`\`\`javascript
-import { onDocumentCreated } from "firebase-functions/v2/firestore";
+import { onDocumentCreated, onDocumentDeleted } from "firebase-functions/v2/firestore";
 import { initializeApp } from "firebase-admin/app";
 import { getFirestore, FieldValue } from "firebase-admin/firestore";
 
 initializeApp();
 const db = getFirestore();
 
-export const onTaskCreated = onDocumentCreated("boards/{boardId}/tasks/{taskId}", async (event) => {
-  const { boardId } = event.params;
+const TASK = "boards/{boardId}/tasks/{taskId}";
+
+async function countOnce(event, change) {
   const marker = db.doc(\`processedEvents/\${event.id}\`);
-  const board = db.doc(\`boards/\${boardId}\`);
+  const board = db.doc(\`boards/\${event.params.boardId}\`);
   await db.runTransaction(async (tx) => {
     const seen = await tx.get(marker);
+    const boardSnap = await tx.get(board);
     if (seen.exists) return;                       // a retried delivery: already counted
     tx.set(marker, { at: FieldValue.serverTimestamp() });
-    tx.update(board, { taskCount: FieldValue.increment(1) });
+    if (boardSnap.exists) tx.update(board, { taskCount: FieldValue.increment(change) });
   });
-});
+}
+
+export const onTaskCreated = onDocumentCreated(TASK, (event) => countOnce(event, 1));
+export const onTaskDeleted = onDocumentDeleted(TASK, (event) => countOnce(event, -1));
 \`\`\`
 
-Other Firestore triggers are \`onDocumentUpdated\`, \`onDocumentDeleted\` and \`onDocumentWritten\`.
+The delete trigger matters as much as the create trigger. Without it, the first deleted task leaves the count too high for good. The \`boardSnap.exists\` check covers a board that is being deleted along with its tasks.
+
+Other Firestore triggers are \`onDocumentUpdated\` and \`onDocumentWritten\`.
 
 **2. Callable functions** (\`onCall\`) are called from your app with \`httpsCallable\`. The SDK sends the user's ID token, and the function receives the verified identity as \`request.auth\` (see the \`setRole\` function in Module 2).
 
@@ -3329,7 +3643,7 @@ Firebase documents two properties of event delivery ([Cloud Firestore triggers](
 - Events are delivered **at least once**: a single event may cause more than one invocation.
 - **Ordering is not guaranteed**: rapid changes can trigger invocations in an unexpected order.
 
-So every trigger must be **idempotent**: running it twice must have the same effect as running it once. A naive \`increment(1)\` would double-count on a retry. The function above records each \`event.id\` in a marker document inside the same transaction as the increment. A retry finds the marker and does nothing. In our emulator run, three task creations produced a \`taskCount\` of exactly 3.
+So every trigger must be **idempotent**: running it twice must have the same effect as running it once. A naive \`increment(1)\` would double-count on a retry. The function above records each \`event.id\` in a marker document inside the same transaction as the increment. A retry finds the marker and does nothing. In our emulator run of the create trigger, three task creations produced a \`taskCount\` of exactly 3. Increments and decrements can also arrive in any order and still reach the right total.
 
 :::warning Misconception: "Writing back to the triggering document is harmless"
 A function that updates the document that triggered it, such as an \`onDocumentWritten\` handler that sets \`updatedAt\`, triggers itself again, and possibly forever. The docs warn about this infinite loop. Exit early when nothing needs to change, or write to a different document as the counter above does.
@@ -3342,6 +3656,38 @@ Inside functions, \`getFirestore()\` from \`firebase-admin\` has full access. Th
 - Validate \`request.data\` in callables as carefully as rules validate client writes.
 - Check \`request.auth\` and the claims you need before acting.
 - Never let a callable write a client-supplied path without checking it, as in \`db.doc(request.data.path).set(...)\`.
+
+## Worked example: inviting a member
+
+A board owner knows a colleague's email address, not their UID, and the rules stop clients creating other people's member documents. A callable bridges the gap:
+
+\`\`\`javascript
+import { onCall, HttpsError } from "firebase-functions/v2/https";
+import { getAuth } from "firebase-admin/auth";
+
+export const inviteMember = onCall(async (request) => {
+  if (!request.auth) throw new HttpsError("unauthenticated", "Sign in first.");
+  const { boardId, email, role } = request.data ?? {};
+  if (typeof boardId !== "string" || !/^[\\w-]+$/.test(boardId)
+    || typeof email !== "string" || !["editor", "viewer"].includes(role)) {
+    throw new HttpsError("invalid-argument", "Check the board, email and role.");
+  }
+  const board = await db.doc(\`boards/\${boardId}\`).get();
+  if (!board.exists || board.data().ownerId !== request.auth.uid) {
+    throw new HttpsError("permission-denied", "Only the owner can invite.");
+  }
+  const user = await getAuth().getUserByEmail(email).catch((err) => {
+    if (err.code === "auth/user-not-found") return null;
+    throw err;
+  });
+  if (user && user.uid !== request.auth.uid) {
+    await board.ref.collection("members").doc(user.uid).set({ uid: user.uid, role });
+  }
+  return { message: "If that address has an account, it now has access." };
+});
+\`\`\`
+
+It repeats the checks the rules would make: the caller owns the board, the role is on the list, and the owner's own document is never touched. The reply is the same whether or not the account exists. The owner can still find out by looking for a new member in the list, so for a public app, store a pending invitation that the other person accepts. Before you rely on email addresses in production, also check \`user.emailVerified\`, or someone could register an address they don't own and receive its invitations.
 
 ## Callable errors
 
@@ -3439,6 +3785,7 @@ Callable functions can require App Check tokens. Our emulator logs show the call
           takeaways: [
             "Deploying functions needs Blaze; the emulator runs them free.",
             "Triggers may run more than once and out of order, so make them idempotent.",
+            "A counter needs a trigger for deletes as well as creates.",
             "Never write back to the triggering document without an exit condition.",
             "The Admin SDK bypasses rules, so validate auth and input in every callable.",
           ],
@@ -3616,7 +3963,7 @@ Values in \`.env\` are plain configuration: they end up in your deployment and o
           body: `Cloud Storage for Firebase stores files: avatars, attachments and exports. Clients upload and download directly with the SDK, and **Storage Security Rules** guard every request, just as Firestore rules do.
 
 :::warning Plan requirement (as of December 2026)
-Firebase's storage FAQ states that provisioning a new default Cloud Storage bucket requires the **Blaze** plan, and that since **3 February 2026** the Blaze requirement also applies to using Cloud Storage for Firebase, including keeping access to existing \`PROJECT_ID.appspot.com\` default buckets. Projects that stay on Spark lose read and write access to those buckets, although the data is not deleted. Blaze still includes a no-cost usage quota. New default buckets are named \`PROJECT_ID.firebasestorage.app\` ([storage changes FAQ](https://firebase.google.com/docs/storage/faqs-storage-changes-announced-sept-2024)). The Storage **emulator** needs none of this, and the capstone uses it.
+Firebase's storage FAQ states that provisioning a new default Cloud Storage bucket requires the **Blaze** plan, and that since **3 February 2026** the Blaze requirement also applies to using Cloud Storage for Firebase, including keeping access to existing \`PROJECT_ID.appspot.com\` default buckets. Projects that stay on Spark lose read and write access to those buckets, although the data is not deleted. Blaze still includes a no-cost usage quota. New default buckets are named \`PROJECT_ID.firebasestorage.app\` ([storage changes FAQ](https://firebase.google.com/docs/storage/faqs-storage-changes-announced-sept-2024)). The Storage **emulator** needs none of this, so you can practise locally for free. In the capstone, Storage is a stretch goal.
 :::
 
 ## Uploading from the client
@@ -3646,7 +3993,7 @@ service firebase.storage {
       allow create, update: if request.auth != null
         && request.auth.uid == userId
         && request.resource.size < 2 * 1024 * 1024
-        && request.resource.contentType.matches('image/.*');
+        && request.resource.contentType in ['image/png', 'image/jpeg', 'image/webp'];
       allow delete: if request.auth != null && request.auth.uid == userId;
     }
   }
@@ -3663,11 +4010,13 @@ If you write a single \`allow write\` rule that checks \`request.resource.size\`
 
 ## Why check the content type
 
-Without the \`contentType\` check, a user could upload \`avatar.html\` containing a script. If your app ever serves user uploads from a domain that shares cookies or origin with your app, that becomes a stored cross-site scripting risk (see [Cybersecurity Fundamentals](#/course/cybersecurity-fundamentals)). In the emulator, the rule without the check accepted a \`text/html\` upload, and the rule with it denied the same upload. Remember that the content type is declared by the client, so it limits honest mistakes and simple abuse. For untrusted files that need real inspection, process them server-side.
+Without the \`contentType\` check, a user could upload \`avatar.html\` containing a script. If your app ever serves user uploads from a domain that shares cookies or origin with your app, that becomes a stored cross-site scripting risk (see [Cybersecurity Fundamentals](#/course/cybersecurity-fundamentals)). In the emulator, a rule without the check accepted a \`text/html\` upload, and a rule that required an image type denied it.
+
+List the exact types you accept. A pattern such as \`image/.*\` looks tidy, but it also lets in \`image/svg+xml\`, and an SVG file can contain script that runs when someone opens it directly. PNG, JPEG and WebP files are plain pixels, which is all an avatar needs. Remember that the content type is declared by the client, so it limits honest mistakes and simple abuse. For untrusted files that need real inspection, process them server-side.
 
 ## Tested behaviour
 
-With \`@firebase/rules-unit-testing\` and the Storage emulator, the rules above:
+We tested these rules with \`@firebase/rules-unit-testing\` and the Storage emulator, using an earlier \`image/.*\` check in place of the list of types. They:
 
 - allowed the owner to upload a PNG;
 - denied another user uploading to the owner's path;
@@ -3675,6 +4024,8 @@ With \`@firebase/rules-unit-testing\` and the Storage emulator, the rules above:
 - denied a file over 2 MiB;
 - allowed any signed-in user to read;
 - allowed the owner to delete.
+
+When you test your own copy, add an SVG upload (denied) and another user deleting the file (denied).
 
 ## Size, cost and privacy
 
@@ -3697,9 +4048,9 @@ Files are billed for storage and download bandwidth. Set size limits in rules, r
             type: "code",
             language: "javascript",
             title: "Mirror the avatar Storage rules",
-            prompt: "Model the lesson's Storage rules. Write `canStorage(op, auth, path, file)`:\n\n- `op` is `\"read\"`, `\"create\"`, `\"update\"` or `\"delete\"`;\n- `auth` is `null` or `{ uid }`;\n- `path` is like `\"users/alice/avatar/me.png\"`; only paths of exactly the form `users/{userId}/avatar/{fileName}` are covered, and everything else is denied;\n- `file` is the incoming file `{ size, contentType }` for create and update, and `null` otherwise.\n\nRules: signed-in users may read. The owner (`auth.uid === userId`) may create or update if `size < 2 * 1024 * 1024` and `contentType` starts with `\"image/\"`. The owner may delete.",
+            prompt: "Model the lesson's Storage rules. Write `canStorage(op, auth, path, file)`:\n\n- `op` is `\"read\"`, `\"create\"`, `\"update\"` or `\"delete\"`;\n- `auth` is `null` or `{ uid }`;\n- `path` is like `\"users/alice/avatar/me.png\"`; only paths of exactly the form `users/{userId}/avatar/{fileName}` are covered, and everything else is denied;\n- `file` is the incoming file `{ size, contentType }` for create and update, and `null` otherwise.\n\nRules: signed-in users may read. The owner (`auth.uid === userId`) may create or update if `size < 2 * 1024 * 1024` and `contentType` is exactly `\"image/png\"`, `\"image/jpeg\"` or `\"image/webp\"`. Only the owner may delete.",
             starter: "function canStorage(op, auth, path, file) {\n  // your code\n}",
-            solution: "function canStorage(op, auth, path, file) {\n  const parts = path.split(\"/\");\n  if (parts.length !== 4 || parts[0] !== \"users\" || parts[2] !== \"avatar\" || !parts[1] || !parts[3]) return false;\n  if (!auth) return false;\n  const owner = auth.uid === parts[1];\n  if (op === \"read\") return true;\n  if (op === \"delete\") return owner;\n  if (op === \"create\" || op === \"update\") {\n    return owner && !!file && file.size < 2 * 1024 * 1024 && /^image\\//.test(file.contentType || \"\");\n  }\n  return false;\n}",
+            solution: "function canStorage(op, auth, path, file) {\n  const parts = path.split(\"/\");\n  if (parts.length !== 4 || parts[0] !== \"users\" || parts[2] !== \"avatar\" || !parts[1] || !parts[3]) return false;\n  if (!auth) return false;\n  const owner = auth.uid === parts[1];\n  if (op === \"read\") return true;\n  if (op === \"delete\") return owner;\n  if (op === \"create\" || op === \"update\") {\n    return owner && !!file && file.size < 2 * 1024 * 1024 && [\"image/png\", \"image/jpeg\", \"image/webp\"].includes(file.contentType);\n  }\n  return false;\n}",
             tests: [
               {
                 name: "owner uploads a small PNG",
@@ -3728,6 +4079,22 @@ Files are billed for storage and download bandwidth. Set size limits in rules, r
               {
                 name: "uncovered path denied",
                 check: "canStorage('read', { uid: 'alice' }, 'users/alice/docs/cv.pdf', null) === false",
+              },
+              {
+                name: "other user and signed-out visitor cannot delete",
+                check: "canStorage('delete', { uid: 'bob' }, 'users/alice/avatar/me.png', null) === false && canStorage('delete', null, 'users/alice/avatar/me.png', null) === false",
+              },
+              {
+                name: "JPEG and WebP allowed",
+                check: "canStorage('create', { uid: 'alice' }, 'users/alice/avatar/a.jpg', { size: 10, contentType: 'image/jpeg' }) === true && canStorage('create', { uid: 'alice' }, 'users/alice/avatar/a.webp', { size: 10, contentType: 'image/webp' }) === true",
+              },
+              {
+                name: "SVG and made-up types denied",
+                check: "canStorage('create', { uid: 'alice' }, 'users/alice/avatar/a.svg', { size: 10, contentType: 'image/svg+xml' }) === false && canStorage('create', { uid: 'alice' }, 'users/alice/avatar/a.png', { size: 10, contentType: 'text/image' }) === false",
+              },
+              {
+                name: "path must have exactly the right shape",
+                check: "canStorage('read', { uid: 'alice' }, 'users/alice/avatar/a/b.png', null) === false && canStorage('read', { uid: 'alice' }, 'x/alice/avatar/a.png', null) === false",
               },
             ],
             hints: [
@@ -3766,7 +4133,7 @@ Files are billed for storage and download bandwidth. Set size limits in rules, r
           ],
           takeaways: [
             "Put the owner's UID in storage paths and compare it in rules.",
-            "Check size and content type on create and update; handle delete separately.",
+            "Check size and an exact list of content types on create and update, and leave SVG out; handle delete separately.",
             "As of December 2026, Cloud Storage for Firebase needs the Blaze plan; the emulator is free.",
             "Prefer getBytes() or getBlob() for private files, and treat download URLs as sensitive.",
           ],
@@ -3801,7 +4168,7 @@ Use separate Firebase projects for development, staging and production, as Modul
 
 ## Cost control
 
-Firebase bills mostly by operations: document reads, writes and deletes, storage, bandwidth and function invocations. The biggest surprises usually come from reads, through unbounded listeners, re-listens after long disconnects, rules \`get()\` calls and queries with no \`limit\`.
+Firebase bills mostly by operations: document reads, writes and deletes, storage, bandwidth and function invocations. The biggest surprises usually come from reads, through unbounded listeners, re-listens after disconnects, rules \`get()\` calls and queries with no \`limit\`.
 
 :::warning Budget alerts are not caps (as of December 2026)
 Firebase's pricing-plans page states that budget alerts **do not cap your usage or charges**. They notify you so that you can take action ([Firebase pricing plans](https://firebase.google.com/docs/projects/billing/firebase-pricing-plans)). The same page recommends spend caps for some products, including Cloud Functions for Firebase; a cap pauses new usage of that service once the budget is reached. Set budget alerts on every Blaze project on day one, and check that page for which products currently support caps.
@@ -3821,9 +4188,9 @@ Data minimisation is the cheapest security control: data you never store can't l
 
 When a user deletes their account, delete their data too. Deleting the Authentication user does **not** delete their Firestore documents or Storage files. A server-side routine should:
 
-1. Find everything keyed on the UID: \`users/{uid}\`, files under \`users/{uid}/\`, and the UID's membership documents and tasks.
+1. Find everything keyed on the UID: \`users/{uid}\`, files under \`users/{uid}/\`, the UID's membership documents, and tasks where \`createdBy\` or \`assigneeId\` is the UID. Collection group queries find these across all boards, including boards the user has left.
 2. Delete or anonymise it. Shared items such as tasks on a team board may be kept with the creator anonymised, if your privacy policy says so.
-3. Delete the Auth user last, so a failure can be retried.
+3. Delete the Auth user last, so a failure can be retried. For the same reason, anonymise the tasks on a board before you delete the membership document that led you to it.
 
 In our emulator verification, the Admin SDK's \`recursiveDelete\` removed \`users/{uid}\` and everything beneath it, and \`deleteUser\` removed the account.
 
@@ -3833,7 +4200,7 @@ Firebase's "Delete User Data" extension automates this for data keyed on a user 
 
 ## Worked example: a deletion plan
 
-For user \`u1\` who owns \`boards/b1\`, is a member of \`b2\`, and has an avatar, the plan is: delete \`users/u1\` recursively; delete \`users/u1/avatar/*\` in Storage; delete \`boards/b2/members/u1\`; decide on \`b1\` (transfer ownership or delete the board with its subcollections); finally delete the Auth user. The exercise has you generate this plan as data, so that it can be reviewed and tested before anything is deleted.`,
+For user \`u1\` who owns \`boards/b1\`, is a member of \`b2\`, and has an avatar, the plan is: delete \`users/u1\` recursively; delete \`users/u1/avatar/*\` in Storage; anonymise \`u1\`'s tasks on \`b2\`, then delete \`boards/b2/members/u1\`; decide on \`b1\` (transfer ownership and anonymise \`u1\`'s tasks there, or delete the board with its subcollections); finally delete the Auth user. Tasks on boards that \`u1\` has already left aren't reachable through memberships, so a separate pass finds them with the collection group queries above and anonymises them before the Auth user goes. The exercise has you generate the plan for current boards as data, so that it can be reviewed and tested before anything is deleted.`,
           keyTerms: [
             {
               term: "Live channel",
@@ -3852,13 +4219,13 @@ For user \`u1\` who owns \`boards/b1\`, is a member of \`b2\`, and has an avatar
             type: "code",
             language: "javascript",
             title: "Generate an account-deletion plan",
-            prompt: "Write `deletionPlan(uid, data)`, which returns an ordered array of step strings for deleting a user's data. `data` is `{ boards: [{ id, ownerId, memberIds }], hasAvatar }`.\n\nSteps, in this order:\n1. `\"recursive-delete users/<uid>\"`;\n2. if `hasAvatar`, `\"delete-files users/<uid>/avatar/\"`;\n3. for each board (in array order) where the user is in `memberIds` but **not** the owner: `\"delete-doc boards/<id>/members/<uid>\"`;\n4. for each board the user owns: `\"review-owned boards/<id>\"` (transfer ownership or delete; a human or policy decides);\n5. last: `\"delete-auth-user <uid>\"`.",
+            prompt: "Write `deletionPlan(uid, data)`, which returns an ordered array of step strings for deleting a user's data. It covers the boards the user is on now; tasks on boards they have left need the separate collection group pass from the lesson. `data` is `{ boards: [{ id, ownerId, memberIds }], hasAvatar }`.\n\nSteps, in this order:\n1. `\"recursive-delete users/<uid>\"`;\n2. if `hasAvatar`, `\"delete-files users/<uid>/avatar/\"`;\n3. for each board (in array order) where the user is in `memberIds` but **not** the owner, two steps together: `\"anonymise-tasks boards/<id>\"`, then `\"delete-doc boards/<id>/members/<uid>\"`;\n4. for each board the user owns: `\"review-owned boards/<id>\"` (transfer ownership or delete; a human or policy decides);\n5. last: `\"delete-auth-user <uid>\"`.",
             starter: "function deletionPlan(uid, data) {\n  // your code\n}",
-            solution: "function deletionPlan(uid, data) {\n  const steps = [\"recursive-delete users/\" + uid];\n  if (data.hasAvatar) steps.push(\"delete-files users/\" + uid + \"/avatar/\");\n  for (const b of data.boards) {\n    if (b.ownerId !== uid && b.memberIds.includes(uid)) steps.push(\"delete-doc boards/\" + b.id + \"/members/\" + uid);\n  }\n  for (const b of data.boards) {\n    if (b.ownerId === uid) steps.push(\"review-owned boards/\" + b.id);\n  }\n  steps.push(\"delete-auth-user \" + uid);\n  return steps;\n}",
+            solution: "function deletionPlan(uid, data) {\n  const steps = [\"recursive-delete users/\" + uid];\n  if (data.hasAvatar) steps.push(\"delete-files users/\" + uid + \"/avatar/\");\n  for (const b of data.boards) {\n    if (b.ownerId !== uid && b.memberIds.includes(uid)) {\n      steps.push(\"anonymise-tasks boards/\" + b.id);\n      steps.push(\"delete-doc boards/\" + b.id + \"/members/\" + uid);\n    }\n  }\n  for (const b of data.boards) {\n    if (b.ownerId === uid) steps.push(\"review-owned boards/\" + b.id);\n  }\n  steps.push(\"delete-auth-user \" + uid);\n  return steps;\n}",
             tests: [
               {
                 name: "lesson example",
-                check: "JSON.stringify(deletionPlan('u1', { hasAvatar: true, boards: [{ id: 'b1', ownerId: 'u1', memberIds: ['u1', 'u2'] }, { id: 'b2', ownerId: 'u2', memberIds: ['u2', 'u1'] }] })) === JSON.stringify(['recursive-delete users/u1', 'delete-files users/u1/avatar/', 'delete-doc boards/b2/members/u1', 'review-owned boards/b1', 'delete-auth-user u1'])",
+                check: "JSON.stringify(deletionPlan('u1', { hasAvatar: true, boards: [{ id: 'b1', ownerId: 'u1', memberIds: ['u1', 'u2'] }, { id: 'b2', ownerId: 'u2', memberIds: ['u2', 'u1'] }] })) === JSON.stringify(['recursive-delete users/u1', 'delete-files users/u1/avatar/', 'anonymise-tasks boards/b2', 'delete-doc boards/b2/members/u1', 'review-owned boards/b1', 'delete-auth-user u1'])",
               },
               {
                 name: "no avatar, no boards",
@@ -3869,11 +4236,15 @@ For user \`u1\` who owns \`boards/b1\`, is a member of \`b2\`, and has an avatar
                 check: "deletionPlan('u1', { hasAvatar: false, boards: [{ id: 'b3', ownerId: 'u2', memberIds: ['u2'] }] }).length === 2",
               },
               {
+                name: "each shared board is anonymised, then left",
+                check: "JSON.stringify(deletionPlan('u1', { hasAvatar: false, boards: [{ id: 'b2', ownerId: 'u2', memberIds: ['u2', 'u1'] }, { id: 'b4', ownerId: 'u3', memberIds: ['u1'] }] })) === JSON.stringify(['recursive-delete users/u1', 'anonymise-tasks boards/b2', 'delete-doc boards/b2/members/u1', 'anonymise-tasks boards/b4', 'delete-doc boards/b4/members/u1', 'delete-auth-user u1'])",
+              },
+              {
                 name: "auth user deleted last",
                 check: "(() => { const s = deletionPlan('u1', { hasAvatar: true, boards: [{ id: 'b1', ownerId: 'u1', memberIds: ['u1'] }] }); return s[s.length - 1] === 'delete-auth-user u1'; })()",
               },
             ],
-            hints: ["Loop over boards twice: memberships first, then owned boards."],
+            hints: ["Loop over boards twice: shared boards first (two steps each), then owned boards."],
           },
           check: [
             {
@@ -3926,7 +4297,7 @@ For user \`u1\` who owns \`boards/b1\`, is a member of \`b2\`, and has an avatar
         questions: [
           {
             type: "scenario",
-            scenario: "A board's `taskCount` is maintained by an `onDocumentCreated` trigger that runs `board.update({ taskCount: FieldValue.increment(1) })`. Over time the count drifts above the real number of tasks.",
+            scenario: "A board's `taskCount` is maintained by an `onDocumentCreated` trigger that runs `board.update({ taskCount: FieldValue.increment(1) })`. No tasks are ever deleted, yet the logs show some event IDs handled twice, and the count drifts above the real number of tasks.",
             prompt: "What is the best fix?",
             options: [
               "Let clients update taskCount as well, so it self-corrects over time",
@@ -4000,23 +4371,22 @@ For user \`u1\` who owns \`boards/b1\`, is a member of \`b2\`, and has an avatar
             answer: 1,
             feedback: [
               "The UID check prevents writing to other users' paths.",
-              "Correct: without contentType.matches('image/.*'), a text/html upload is accepted. Confirmed in the emulator.",
+              "Correct: with no check on contentType, a text/html upload is accepted. Confirmed in the emulator.",
               "The size check applies to the whole incoming file.",
               "The rule requires a matching UID, so signed-out requests are denied.",
             ],
-            explain: "Check content type as well as size and owner, and never serve user uploads from your app's origin.",
+            explain: "Check content type against an exact list of image types (without SVG, which can carry script) as well as size and owner, and never serve user uploads from your app's origin.",
           },
           {
             type: "order",
-            prompt: "Put the lesson's account-deletion plan in order, so that a failure part-way can be retried safely.",
+            prompt: "An account-deletion routine has already anonymised the user's tasks on boards they have left. For the boards they are on now, it finds shared boards through the user's membership documents, and starts again from the top if a step fails. Put its steps in an order that is safe to retry.",
             items: [
-              "Recursively delete the user's profile document and its subcollections",
-              "Delete the user's files under their Storage path",
-              "Remove their membership documents from shared boards",
-              "Transfer or delete boards they own, per policy",
-              "Delete the Authentication user",
+              "Query the user's membership documents to list their shared boards",
+              "Anonymise the tasks they created or were assigned on those boards",
+              "Delete the membership documents that the query relied on",
+              "Delete the Authentication user once every other step has succeeded",
             ],
-            explain: "Delete the Auth user last. If anything fails earlier, the routine can run again with the same UID; deleting the account first would orphan data that's then hard to find.",
+            explain: "You need the list of boards before you can clean them. If you deleted the memberships before anonymising, a retry could no longer find the boards. The Auth user goes last, so that the routine can run again with the same UID after any failure.",
           },
           {
             type: "single",
@@ -4044,30 +4414,50 @@ For user \`u1\` who owns \`boards/b1\`, is a member of \`b2\`, and has an avatar
     title: "Team task board on Firebase",
     brief: `Build a team task board for a small organisation, as a web app using the **modular JavaScript SDK**, running entirely on the **Firebase Local Emulator Suite** with a \`demo-\` project. You need no Google account, no billing account and no deploy.
 
-People sign in with email and password. A user can create boards. The board owner invites members as **editors** or **viewers**. Editors create and update tasks; viewers only read. Organisation **admins**, identified by a \`role: "admin"\` custom claim, can read any board and delete any task. A callable function lets admins grant roles. A Firestore trigger keeps an accurate \`taskCount\` on each board.
+People sign in with email and password. A user can create boards. The board owner invites members by email address as **editors** or **viewers**. Editors create and update tasks; viewers only read. Organisation **admins**, identified by a \`role: "admin"\` custom claim, can read any board and delete any task. Callable functions let admins grant the admin role and let owners invite members. Firestore triggers keep \`taskCount\` on each board in step as tasks are created and deleted.
 
-The data model is \`users/{uid}\`, \`boards/{boardId}\` (with \`name\`, \`ownerId\` and \`taskCount\`), \`boards/{boardId}/members/{uid}\` (with \`role\`), and \`boards/{boardId}/tasks/{taskId}\` (with \`title\`, \`status\`, an optional \`assigneeId\`, \`createdBy\`, \`createdAt\` and \`updatedAt\`).
+The data model is \`users/{uid}\` (with \`displayName\`), \`boards/{boardId}\` (with \`name\`, \`ownerId\`, \`taskCount\` and an optional \`ownerName\`), \`boards/{boardId}/members/{uid}\` (with \`uid\` and \`role\`), and \`boards/{boardId}/tasks/{taskId}\` (with \`title\`, \`status\`, an optional \`assigneeId\`, \`createdBy\`, \`createdAt\` and \`updatedAt\`).
+
+Your rules and functions must match this policy, the same one the Security Rules module uses:
+
+| Action | Admin claim | Owner | Editor | Viewer | Non-member |
+|---|---|---|---|---|---|
+| Read the board, its members and tasks | Yes | Yes | Yes | Yes | No |
+| Create a task, or edit any task | No | Yes | Yes | No | No |
+| Delete a task they created | Yes | Yes | Yes | No | No |
+| Delete someone else's task | Yes | No | No | No | No |
+| Rename the board | No | Yes | No | No | No |
+| Invite, change or remove members | No | Yes | No | No | No |
+| Change \`ownerId\` or \`taskCount\`, or delete the board | No | No | No | No | No |
+
+The last row is work for server code only. An admin who is also a member has both sets of rights. Any signed-in user may create a board, and only the user may read or write their own profile.
+
+Members and tasks store UIDs, and profiles are private to their owner, so the member list and assignee labels may show UIDs. That keeps the rules small; showing names is a stretch goal.
 
 Security matters more than polish. Your rules must authorise **and** validate every write, and an emulator test suite must prove both the allowed and the denied cases. Deployment is an optional stretch goal and needs the Blaze plan.`,
     requirements: [
       "The app initialises Firebase with placeholder config on a demo- project and connects Auth, Firestore and Functions to the emulators before any request",
-      "Sign-up, sign-in and sign-out work, routing waits for the first onAuthStateChanged callback, and failed sign-ins show one generic message",
-      "Creating a board writes the board and the owner's membership document in one batched write, allowed by a getAfter() rule",
-      "Firestore rules enforce: members read a board and its tasks; owners and editors create and update tasks; only owners manage members; admins (custom claim) read any board and delete any task",
+      "Sign-up, sign-in and sign-out work, routing waits for the first onAuthStateChanged callback, rejected credentials show one generic message, and network errors and rate limits show their own",
+      "Creating a board writes the board (with taskCount 0) and the owner's membership document in one batched write, allowed by getAfter() rules",
+      "Firestore rules enforce every row of the permission table, including that owners and editors may delete tasks they created and that no client can change ownerId or taskCount",
+      "Boards, members and profiles are validated in rules: allowed and required keys, types and lengths, a member uid that matches the document ID, and roles limited to editor or viewer for everyone but the board's creator",
+      "An inviteMember callable checks that the caller owns the board, looks up the email address and writes the member document; its reply is the same whether or not the account exists",
+      "The board list comes from a collection group query on members, filtered by the caller's uid and allowed by its own rule, with the index declared in firestore.indexes.json",
       "Task writes are validated in rules: hasOnly and hasAll keys, title string of 1–200 characters, status in todo/doing/done, optional string assigneeId, createdBy equal to the caller on create and immutable on update, and timestamps equal to request.time",
       "An emulator test suite using @firebase/rules-unit-testing covers at least 20 cases, including at least one denied case for every rule condition",
       "A callable setRole function grants roles only when the caller has the admin claim and the role is in an allowed list; the client forces a token refresh to pick up new claims",
-      "An onDocumentCreated trigger maintains boards/{boardId}.taskCount idempotently using event IDs",
+      "onDocumentCreated and onDocumentDeleted triggers maintain boards/{boardId}.taskCount idempotently using event IDs",
       "Task lists use a narrow query with limit(), and listeners are unsubscribed when the view closes",
     ],
     milestones: [
       {
         id: "setup",
         title: "Project and emulator setup",
-        description: `Create firebase.json with Firestore, Auth, Functions (and optionally Storage) emulators on a demo- project, and a minimal web page that initialises the modular SDK and connects to them.`,
+        description: `Create firebase.json with the rules paths and the Firestore, Auth, Functions (and optionally Storage) emulators for a demo- project, and a minimal web page that initialises the modular SDK and connects to them.`,
         checks: [
           "npx firebase emulators:exec --project demo-<name> \"node -e 1\" starts and stops cleanly with no login",
           "The page signs up a test user against the Auth emulator, and the user appears in the emulator's data",
+          "With no allow statements in firestore.rules yet, a read from the page is denied, which proves the rules file is loaded",
         ],
       },
       {
@@ -4077,27 +4467,31 @@ Security matters more than polish. Your rules must authorise **and** validate ev
         checks: [
           "Allowed cases pass with assertSucceeds and denied cases pass with assertFails",
           "Temporarily replacing a task rule with allow write: if true makes at least one test fail",
+          "Tests show that a new board can't start with a taskCount other than 0, that its owner can't change the count later, and that an admin who isn't a member can't edit tasks or manage members",
+          "A member finds their boards with the collection group query, and the same query without its where clause is denied",
           "A query on another collection that doesn't match its rule's constraint is denied in a test",
         ],
       },
       {
         id: "client-app",
         title: "Board and task UI",
-        description: `Build sign-in, board creation (batched), member management for owners, and a live task list with create, update and assign (using a transaction).`,
+        description: `Build sign-in, board creation (batched), a list of the user's boards, member management for owners, and a live task list with create, update and assign (using a transaction).`,
         checks: [
           "Two browser windows signed in as different members see task changes live",
           "A viewer's attempt to create a task shows a permission error message rather than failing silently",
-          "Assigning a task uses runTransaction and refuses tasks that are already done",
+          "Assigning a task uses runTransaction and refuses tasks that are already done or already assigned",
+          "When two clients assign the same task at once, one succeeds, the other sees an error, and the first assignment stays",
         ],
       },
       {
         id: "functions",
-        title: "Functions: roles and counters",
-        description: `Add a callable setRole (admin only) and an idempotent onTaskCreated trigger. Bootstrap the first admin from a script that uses the Admin SDK against the emulator.`,
+        title: "Functions: roles, invitations and counters",
+        description: `Add the callables setRole (admin only) and inviteMember (board owner only), and the idempotent triggers onTaskCreated and onTaskDeleted. Bootstrap the first admin from a script that uses the Admin SDK against the emulator.`,
         checks: [
           "A non-admin calling setRole receives functions/permission-denied",
           "After an admin grants a role, the target user sees it after getIdTokenResult(true)",
-          "Creating three tasks results in taskCount 3",
+          "Creating three tasks results in taskCount 3, and deleting one brings it to 2",
+          "An editor calling inviteMember receives functions/permission-denied",
         ],
       },
     ],
@@ -4129,24 +4523,39 @@ Security matters more than polish. Your rules must authorise **and** validate ev
       },
       {
         name: "Trigger is idempotent",
-        steps: "Create three tasks on a board and wait for the trigger; inspect processedEvents and taskCount.",
-        expected: "taskCount is 3, and there is one marker document per event.",
+        steps: "Create three tasks on a board and wait for the trigger, then delete one and wait again; inspect processedEvents and taskCount.",
+        expected: "taskCount is 3, then 2, and there are four marker documents, one per event.",
+      },
+      {
+        name: "Nobody can fake the counter",
+        steps: "As a signed-in user, commit a batch that creates a board with taskCount 0 and your own valid owner member document; it should succeed. Repeat it for a new board with taskCount 999. Then, as the owner of a valid board, update taskCount to 5.",
+        expected: "The batch with 999 and the update are both denied: a new board must start at 0, and an owner may change only the name fields.",
+      },
+      {
+        name: "Two people assign the same task",
+        steps: "Start the assign transaction for one unassigned task from two signed-in clients at the same moment.",
+        expected: "One transaction succeeds and the other fails with an error; assigneeId holds the one that succeeded.",
+      },
+      {
+        name: "Roles can't be escalated",
+        steps: "As an editor, update your own member document to role owner. As the owner, try to give another member the role owner.",
+        expected: "Both are denied: only owners manage members, and the owner role belongs to the board's creator alone.",
       },
     ],
     rubric: [
       {
         criterion: "Authorisation rules",
         levels: {
-          excellent: "Every collection has granular rules covering identity, membership roles and admin claims, using getAfter() for batched setup and immutable ownership fields; there are no catch-all rules.",
-          proficient: "Rules enforce membership and roles correctly for all main operations, with minor gaps such as a missing immutability check.",
+          excellent: "Every collection has granular rules covering identity, membership roles and admin claims, using getAfter() for batched setup and immutable ownership fields; the only recursive wildcard is the members collection group rule.",
+          proficient: "Rules enforce membership and roles correctly for all main operations, with minor gaps that give nobody extra access, such as a denied case left untested.",
           developing: "Rules rely on request.auth != null alone in places, or include a broad wildcard rule.",
         },
       },
       {
         criterion: "Data validation",
         levels: {
-          excellent: "Task and board writes check allowed and required keys, types, lengths, enums and server timestamps, and the client validates the same limits from a shared module.",
-          proficient: "Tasks are validated thoroughly; boards or members are validated lightly.",
+          excellent: "Task, board, member and profile writes check allowed and required keys, types, lengths, enums and server timestamps, and the client validates the same limits from a shared module.",
+          proficient: "Tasks are validated thoroughly; boards, members or profiles have small gaps, such as a missing length limit.",
           developing: "Validation is missing or only done in the client.",
         },
       },
@@ -4161,8 +4570,8 @@ Security matters more than polish. Your rules must authorise **and** validate ev
       {
         criterion: "Server code",
         levels: {
-          excellent: "setRole authenticates, authorises and validates; the trigger is idempotent with event markers; no secrets are in code; errors use HttpsError codes.",
-          proficient: "Functions work and check admin status, but idempotency or input validation is incomplete.",
+          excellent: "setRole and inviteMember authenticate, authorise and validate; the create and delete triggers are idempotent with event markers; no secrets are in code; errors use HttpsError codes.",
+          proficient: "Functions work and check who is calling, but idempotency or input validation is incomplete.",
           developing: "Functions trust client-supplied UIDs or roles, or double-count on retries.",
         },
       },
@@ -4177,7 +4586,8 @@ Security matters more than polish. Your rules must authorise **and** validate ev
     ],
     estimatedMinutes: 720,
     stretch: [
-      "Add Cloud Storage task attachments under boards/{boardId}/tasks/{taskId}/ with Storage rules for size, content type and access, plus Storage rules tests",
+      "Add Cloud Storage task attachments under boards/{boardId}/tasks/{taskId}/ with Storage rules for size, an exact list of content types and access, plus Storage rules tests",
+      "Show names instead of UIDs: store a displayName in each member document, written by inviteMember and the board-creation batch, and extend the member validator and its tests to match",
       "Add App Check with the debug provider locally, and document an enforcement plan",
       "Create a separate staging project and deploy rules, indexes and Hosting to a preview channel (requires a real project; Functions deploy requires Blaze)",
       "Write an account-deletion callable that follows the course's deletion plan, with tests",
@@ -4341,7 +4751,7 @@ Security matters more than polish. Your rules must authorise **and** validate ev
         prompt: "Order the parts of a rules test in @firebase/rules-unit-testing.",
         items: [
           "initializeTestEnvironment with the rules and a demo- project",
-          "clearFirestore to reset data",
+          "clearFirestore, so that seeding starts from an empty database",
           "Seed data inside withSecurityRulesDisabled",
           "assertSucceeds and assertFails as specific users",
           "cleanup to release resources",
@@ -4387,7 +4797,7 @@ Security matters more than polish. Your rules must authorise **and** validate ev
       {
         type: "short",
         prompt: "A user asks you to delete their account from your Firebase task board. Describe what your deletion routine does, in what order, and why.",
-        modelAnswer: "A server-side routine (a callable or admin script using the Admin SDK) finds everything keyed on the UID. It recursively deletes users/{uid}, deletes the user's files under their Storage path, removes their membership documents from shared boards, and transfers or deletes boards they own according to policy, anonymising shared tasks if the privacy policy allows keeping them. It deletes the Authentication user last, so that if any step fails the routine can be retried with the same UID. Deleting the Auth user alone leaves Firestore and Storage data behind.",
+        modelAnswer: "A server-side routine (a callable or admin script using the Admin SDK) finds everything keyed on the UID. It recursively deletes users/{uid}, deletes the user's files under their Storage path, anonymises or deletes the tasks they created or were assigned, including on boards they have left, as the privacy policy says, and then removes their membership documents. It transfers or deletes boards they own according to policy. It deletes the Authentication user last, so that if any step fails the routine can be retried with the same UID. Deleting the Auth user alone leaves Firestore and Storage data behind.",
         keyPoints: [
           "Deleting the Auth user does not delete Firestore or Storage data",
           "Runs server-side with the Admin SDK (recursiveDelete for subcollections)",

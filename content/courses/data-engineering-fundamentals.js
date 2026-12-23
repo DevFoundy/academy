@@ -412,7 +412,7 @@ df.to_csv("customers.csv", index=False)
 df.to_json("customers.jsonl", orient="records", lines=True)
 
 from_csv = pd.read_csv("customers.csv")
-from_jsonl = pd.read_json("customers.jsonl", lines=True, dtype={"postcode": str})
+from_jsonl = pd.read_json("customers.jsonl", lines=True, dtype=False)  # keep the types stored in the file
 print("CSV postcode:  ", from_csv["postcode"].tolist(), from_csv["postcode"].dtype)
 print("JSONL postcode:", from_jsonl["postcode"].tolist())
 print("CSV joined dtype:", from_csv["joined"].dtype)
@@ -436,7 +436,9 @@ values touched, column layout: 1000
 same total: True
 \`\`\`
 
-The CSV round trip silently turned the postcode "01234" into the integer 1234. That is not a pandas bug; the file simply had no way to say "this is text". You can fix it on read (\`dtype={"postcode": str}\`), but every reader of the file has to know to do that. Note too that the date came back as a plain string column, not a date.
+The CSV round trip silently turned the postcode "01234" into the integer 1234. That is not a pandas bug; the file simply had no way to say "this is text". You can fix it on read (\`dtype={"postcode": str}\`), but every reader of the file has to know to do that.
+
+The JSON file does record that the postcode is a string. Even so, pandas tries to convert string columns by default, and without \`dtype=False\` it would return 1234 here too. The difference is that JSON Lines has a stored type to keep, while CSV has none, so there you must name the type yourself. Note too that the CSV date came back as a plain string column, not a date.
 
 ## Rows versus columns
 
@@ -478,14 +480,14 @@ Ignore blank lines completely (they are neither records nor bad). A line that pa
             starter: `import json
 
 def parse_jsonl(text):
-    records = [json.loads(line) for line in text.splitlines()]
+    records = [json.loads(line) for line in text.split("\\n")]
     return records, []
 `,
             solution: `import json
 
 def parse_jsonl(text):
     records, bad = [], []
-    for number, line in enumerate(text.splitlines(), start=1):
+    for number, line in enumerate(text.split("\\n"), start=1):
         if not line.strip():
             continue
         try:
@@ -505,7 +507,7 @@ def parse_jsonl(text):
               { name: "ignores blank lines but keeps numbering", check: `parse_jsonl('{"a": 1}\\n\\n[1, 2]') == ([{"a": 1}], [3])` },
               { name: "non-object values are bad", check: `parse_jsonl('42\\n"x"') == ([], [1, 2])` },
             ],
-            hints: ["`enumerate(text.splitlines(), start=1)` gives 1-based line numbers.", "Catch `json.JSONDecodeError`, then check `isinstance(value, dict)`."],
+            hints: ["`enumerate(text.split(\"\\n\"), start=1)` gives 1-based line numbers. Avoid `splitlines()`: it also splits on rare characters, such as U+2028, that may appear inside a JSON string.", "Catch `json.JSONDecodeError`, then check `isinstance(value, dict)`."],
           },
           check: [
             {
@@ -723,14 +725,14 @@ def minimise(records, allowed, retention_days, today):
             scenario: "A job loads each day's orders into `daily_orders` with `INSERT` statements. When it fails halfway and is retried, some orders appear twice.",
             options: [
               "Add a retry limit of three attempts",
-              "Delete and rebuild that day's partition inside one transaction, or upsert by order id",
+              "Upsert each order by its order id",
               "Run the job twice a day",
               "Write the rows in a random order",
             ],
             answer: 1,
             feedback: [
               "Limiting retries reduces how often duplicates happen but each retry can still duplicate rows.",
-              "Correct. Replacing the partition or writing by key makes a rerun leave the table exactly as one run would.",
+              "Correct. Writing by key makes a rerun leave the table exactly as one run would. Replacing the whole day's partition in one transaction would work too.",
               "More runs means more chances to duplicate rows.",
               "Order does not matter; the problem is that rows are inserted again.",
             ],
@@ -777,7 +779,7 @@ def minimise(records, allowed, retention_days, today):
           {
             type: "fill",
             prompt: "Keeping only the fields a stated purpose needs, usually with an allow-list, is called data ____.",
-            accept: ["minimisation", "minimization"],
+            accept: ["minimisation", "minimization", "data minimisation", "data minimization"],
             explain: "Data minimisation limits collection and storage to what the purpose needs, which reduces both risk and cost.",
           },
           {
@@ -885,6 +887,8 @@ Read the output carefully, because each line teaches something.
 - **Be exact about allowed values.** "PAID" fails because the contract says "paid". You could normalise case before checking, but do that deliberately, in the contract, not by accident in one consumer.
 - **Decide what unknown fields mean.** Order x3 carries a \`promo\` field the contract does not mention. Here that counts as an error, which is strict. Some teams log unknown fields as a warning instead and ignore them. What you must not do is copy them through silently, because that is how unreviewed personal data ends up in a warehouse (module 1, lesson 4).
 
+This validator assumes every raw value is text. JSON can deliver real numbers, booleans and lists: \`int(2.9)\` quietly gives 2, \`int(True)\` gives 1 and \`int([1])\` raises \`TypeError\`. For JSON input, check \`isinstance\` first, reject booleans and non-whole numbers, and catch \`TypeError\` as well as \`ValueError\`.
+
 ## Missing is not the same as empty
 
 The validator treats \`None\` and \`""\` both as missing. That is a choice, and a contract should state it. In some sources an empty string is a legitimate value (a customer with no middle name); in others it is how a broken export writes null. A common misconception is that "missing" is one thing. In practice you will meet null, the empty string, "N/A", "-", 0 and 1900-01-01 all used to mean "unknown". The contract should list which markers mean missing for each field, and the parser should convert them to one representation (\`None\`) early.
@@ -901,7 +905,7 @@ Validate as close to ingestion as possible, before any join or aggregate. A bad 
             type: "code",
             language: "python",
             title: "Validate a record against a contract",
-            prompt: `Write \`validate(record, contract)\` that returns a **list of error strings** (empty if the record is valid).
+            prompt: `Write \`validate(record, contract)\` that returns a **list of error strings** (empty if the record is valid). Assume the values of contract fields are text, as in a CSV file, or \`None\`.
 
 The contract maps each field name to a rule dictionary with:
 
@@ -1206,7 +1210,7 @@ The append-only table doubled on the second delivery. The upserted table has exa
 
 Two details carry the correctness:
 
-- **Deduplicate within the batch first.** The batch holds two versions of order 1. Upserting them one after the other would work only if they happened to be in time order. \`latest_per_key\` removes that dependency.
+- **Deduplicate within the batch first.** The batch holds two versions of order 1. With an unguarded upsert, the last row written would win, whatever its time. The guard below fixes that, but deduplicating first is still worthwhile. PostgreSQL raises an error if one \`INSERT ... ON CONFLICT DO UPDATE\` statement would update the same row twice, and this step is where a tie-breaker for equal timestamps belongs. The demonstration leaves the tie-breaker out; you add one, \`seq\`, in the exercise.
 - **Never let an older version overwrite a newer one.** The \`WHERE excluded.updated > orders.updated\` clause means a replayed old batch cannot roll order 1 back from \`refunded\` to \`paid\`. Without it, reprocessing last week's file would silently undo this week's changes.
 
 ISO 8601 timestamps in the same format and time zone compare correctly as strings, which is why \`>\` works here. Mixing formats or zones breaks that; the next lesson deals with time zones.
@@ -1305,7 +1309,7 @@ def upsert(table, rows):
           objectives: [
             "Convert local timestamps to UTC and recognise ambiguous and non-existent local times",
             "Explain event time, processing time and why events arrive late",
-            "Use a watermark with allowed lateness to decide when a period is final",
+            "Use a watermark with a chosen delay to decide when a period is final",
           ],
           body: `Almost every pipeline groups events by time: orders per day, sessions per hour. Time looks simple and is a reliable source of bugs, for two separate reasons: clocks disagree about what time it is, and events do not arrive in the order they happened.
 
@@ -1329,14 +1333,14 @@ for text in ["2026-03-29 01:30", "2026-10-25 01:30"]:
         status = "ok" if back == naive else "does not exist"
         print(text, f"fold={fold}", "->", local.astimezone(timezone.utc).strftime("%H:%M UTC"), status)
 
-# Watermark: everything up to (latest event time - allowed lateness) is final.
-allowed = timedelta(minutes=10)
+# Watermark: everything up to (latest event time - watermark delay) is final.
+delay = timedelta(minutes=10)
 arrivals = ["12:00", "12:07", "12:21", "12:04", "12:30", "12:15"]
 watermark = None
 for t in arrivals:
     ts = datetime.fromisoformat(f"2026-12-01T{t}")
     late = watermark is not None and ts <= watermark
-    candidate = ts - allowed
+    candidate = ts - delay
     watermark = candidate if watermark is None else max(watermark, candidate)
     print(t, "LATE" if late else "on time", "| watermark now", watermark.strftime("%H:%M"))
 \`\`\`
@@ -1364,7 +1368,7 @@ That creates a problem. If you publish "sales for 1 December" at 00:05 on 2 Dece
 
 ## Watermarks
 
-A **watermark** is the pipeline's statement that it has probably seen all events up to a given event time. A simple version is "the latest event time seen, minus an **allowed lateness**". The second half of the demonstration uses ten minutes of allowed lateness. After the 12:21 event arrives, the watermark moves to 12:11: the pipeline now treats everything before 12:11 as complete. When an event stamped 12:04 turns up afterwards, it is **late**.
+A **watermark** is the pipeline's statement that it has probably seen all events up to a given event time. A simple version is "the latest event time seen, minus a **watermark delay**". The second half of the demonstration uses a delay of ten minutes. After the 12:21 event arrives, the watermark moves to 12:11: the pipeline now treats everything up to 12:11 as complete. When an event stamped 12:04 turns up afterwards, it is **late**.
 
 Late does not mean wrong. You have three honest options:
 
@@ -1372,7 +1376,9 @@ Late does not mean wrong. You have three honest options:
 2. **Update the closed period** (reprocess that day's partition) and mark the published figure as revised.
 3. **Route it to a correction** that is applied in the next batch.
 
-The misconception is that a larger allowed lateness is always safer. It delays every result, and there will always be some event later still. Choose the lateness from measured delays (for example, the delay that 99.9% of events beat) and handle the remainder explicitly.
+The misconception is that a larger watermark delay is always safer. It holds back every result, and there will always be some event later still. Choose the delay from measured arrival times (for example, the delay that 99.9% of events beat) and handle the remainder explicitly.
+
+Some texts, including one of this course's review questions, loosely call this delay "allowed lateness". In Apache Flink and Apache Beam, **allowed lateness** is a separate setting: how long after the watermark passes the end of a window late events may still update its result. It does not hold back the first result.
 
 ## Batch pipelines have the same problem
 
@@ -1381,7 +1387,8 @@ Batch jobs face late data too: yesterday's file may be missing a few records tha
             { term: "UTC", definition: "Coordinated Universal Time, a single reference clock with no daylight saving changes." },
             { term: "Event time", definition: "When an event actually happened, as recorded by its source." },
             { term: "Processing time", definition: "When the pipeline received or processed an event." },
-            { term: "Allowed lateness", definition: "How far behind the latest event time a record may arrive and still count as on time." },
+            { term: "Watermark delay", definition: "How far the watermark trails the latest event time seen, so that slightly late records still count as on time." },
+            { term: "Allowed lateness", definition: "In Flink and Beam, how long after the watermark passes a window's end late events may still update its result." },
           ],
           exercise: {
             type: "code",
@@ -1389,26 +1396,26 @@ Batch jobs face late data too: yesterday's file may be missing a few records tha
             title: "Normalise to UTC and flag late events",
             prompt: `Events arrive as ISO strings **with offsets**, for example \`"2026-12-01T13:05:00+01:00"\`.
 
-Write \`classify(arrivals, allowed_minutes)\` that processes events in arrival order and returns a list of \`"on_time"\` or \`"late"\`, one per event.
+Write \`classify(arrivals, delay_minutes)\`, where \`delay_minutes\` is the watermark delay. It processes events in arrival order and returns a list of \`"on_time"\` or \`"late"\`, one per event.
 
 - Convert each timestamp to UTC (\`datetime.fromisoformat(s).astimezone(timezone.utc)\`).
 - The watermark starts as \`None\`. An event is **late** if the watermark is not \`None\` and the event's UTC time is **at or before** the watermark.
-- After classifying each event, set the watermark to the greater of its current value and \`event_time - allowed_minutes\`.`,
+- After classifying each event, set the watermark to the greater of its current value and the event's UTC time minus \`delay_minutes\` minutes.`,
             starter: `from datetime import datetime, timedelta, timezone
 
-def classify(arrivals, allowed_minutes):
+def classify(arrivals, delay_minutes):
     return ["on_time" for _ in arrivals]
 `,
             solution: `from datetime import datetime, timedelta, timezone
 
-def classify(arrivals, allowed_minutes):
-    allowed = timedelta(minutes=allowed_minutes)
+def classify(arrivals, delay_minutes):
+    delay = timedelta(minutes=delay_minutes)
     watermark = None
     out = []
     for s in arrivals:
         t = datetime.fromisoformat(s).astimezone(timezone.utc)
         out.append("late" if watermark is not None and t <= watermark else "on_time")
-        candidate = t - allowed
+        candidate = t - delay
         watermark = candidate if watermark is None else max(watermark, candidate)
     return out
 `,
@@ -1442,7 +1449,7 @@ def classify(arrivals, allowed_minutes):
             {
               type: "scenario",
               prompt: "What is the main cost of raising allowed lateness from 10 minutes to 6 hours?",
-              scenario: "A team keeps finding a handful of late events after each hourly report is published, so they propose increasing allowed lateness to 6 hours.",
+              scenario: "A team keeps finding a handful of late events after each hourly report is published, so they propose increasing allowed lateness to 6 hours. They use the term for the watermark delay: the time subtracted from the latest event time to set the watermark.",
               options: [
                 "Results wait about six hours and some events still arrive later",
                 "Late events will now be counted twice in each of the hourly totals",
@@ -1452,16 +1459,16 @@ def classify(arrivals, allowed_minutes):
               answer: 0,
               feedback: [
                 "Correct. The watermark trails by six hours, so results wait that long, and the tail of very late events does not disappear.",
-                "Allowed lateness decides when a period is final; it does not duplicate events.",
+                "The watermark delay decides when a period is final; it does not duplicate events.",
                 "The watermark still only moves forward; it simply trails further behind.",
-                "Allowed lateness changes how long you wait, not which clock you group by.",
+                "The watermark delay changes how long you wait, not which clock you group by.",
               ],
-              explain: "Lateness trades completeness for delay. Pick it from measured arrival delays and handle the remaining late events explicitly.",
+              explain: "Here the team says allowed lateness but means the watermark delay. The separate Flink and Beam setting called allowed lateness would not hold back the first result. A longer delay buys completeness at the cost of later results. Pick it from measured arrival delays and handle the remaining late events explicitly.",
             },
           ],
           takeaways: [
             "Convert to UTC on ingestion; local times can be ambiguous or impossible around clock changes.",
-            "Group by event time, and use a watermark with allowed lateness to decide when a period is final.",
+            "Group by event time, and use a watermark with a measured delay to decide when a period is final.",
             "Late events need an explicit policy: count and drop, revise the period, or apply a correction.",
           ],
         },
@@ -1539,7 +1546,7 @@ def classify(arrivals, allowed_minutes):
             type: "fill",
             prompt: "The pipeline's estimate that all events up to a given event time have arrived is called the ____.",
             accept: ["watermark", "event-time watermark", "event time watermark"],
-            explain: "A watermark, usually the latest event time minus allowed lateness, marks when a period can be treated as final.",
+            explain: "A watermark, usually the latest event time minus a chosen delay, marks when a period can be treated as final.",
           },
           {
             type: "order",
@@ -1744,7 +1751,7 @@ dim = [{"sk": 1, "customer_id": "c1", "segment": "standard", "valid_from": "2026
 def scd2_update(dim, customer_id, segment, as_of):
     cur = next(r for r in dim if r["customer_id"] == customer_id and r["current"])
     if cur["segment"] == segment:
-        return dim  # no change, no new version: reruns stay idempotent
+        return dim  # no change, no new version: repeating the latest change is safe
     cur["valid_to"], cur["current"] = as_of, False
     dim.append({"sk": max(r["sk"] for r in dim) + 1, "customer_id": customer_id,
                 "segment": segment, "valid_from": as_of, "valid_to": HIGH, "current": True})
@@ -1770,14 +1777,16 @@ order on 2026-03-02 -> standard
 order on 2026-09-09 -> premium
 \`\`\`
 
-The update closes version 1 on 15 June and opens version 2 the same day. Because \`valid_to\` is exclusive, every date falls into exactly one version: no gaps, no overlaps. The second call with the same change does nothing, which keeps the load idempotent; without that check, each rerun would add another "premium" version.
+The update closes version 1 on 15 June and opens version 2 the same day. Because \`valid_to\` is exclusive, every date from the first \`valid_from\` onwards falls into exactly one version: no gaps, no overlaps. Facts dated earlier match nothing, so check for them. The second call with the same change does nothing, so repeating the latest change is safe; without that check, each rerun would add another "premium" version.
+
+This simple version assumes changes arrive in date order. Replaying an older change after a newer one would create overlapping versions. For backfills, rebuild the customer's versions from the full, sorted change history instead of applying changes one at a time.
 
 ## Joining facts to the right version
 
 There are two ways to connect facts to a type 2 dimension:
 
 1. **Store the surrogate key in the fact** when it is loaded. An order placed in March gets \`sk = 1\` and keeps it forever. Reports by segment then show history as it was.
-2. **Join on the business key and date**: \`fact.customer_id = dim.customer_id AND dim.valid_from <= fact.order_date < dim.valid_to\`. This is what \`segment_on\` does.
+2. **Join on the business key and date**: \`fact.customer_id = dim.customer_id AND dim.valid_from <= fact.order_date AND fact.order_date < dim.valid_to\`. This is what \`segment_on\` does. Write the two date tests separately in SQL. Python reads \`a <= b < c\` as a range, but SQL does not: SQLite runs it without an error and here it would match every version.
 
 Both give the March order "standard" and the September order "premium". The common bug is joining on \`customer_id\` alone: with two versions in the dimension, every fact row for c1 matches twice and revenue doubles. That is the fan-out the previous lesson's reconciliation check exists to catch.
 
@@ -1800,7 +1809,7 @@ Type 2 dimensions grow with every change and keep old values indefinitely, inclu
             title: "Apply a type 2 change",
             prompt: `A dimension is a list of dictionaries with keys \`sk\`, \`customer_id\`, \`segment\`, \`valid_from\`, \`valid_to\` and \`current\`. Dates are ISO strings; the open end date is \`"9999-12-31"\`.
 
-Write \`apply_change(dim, customer_id, segment, as_of)\` that updates \`dim\` in place and returns it:
+Write \`apply_change(dim, customer_id, segment, as_of)\` that updates \`dim\` in place and returns it. Assume each customer's changes arrive in date order.
 
 1. If the customer has **no** rows yet, append a new current row with \`sk\` one higher than the largest existing \`sk\` (or 1 if \`dim\` is empty), \`valid_from = as_of\`, \`valid_to = "9999-12-31"\`.
 2. If the current row already has this segment, change nothing.
@@ -1971,7 +1980,7 @@ Incremental logic depends on the ordering column being trustworthy. If a source'
             title: "Rebuild recent daily revenue partitions",
             prompt: `The \`shop\` database has \`orders\` (\`id\`, \`customer_id\`, \`ordered_on\`, \`status\`), \`order_items\` (\`order_id\`, \`product_id\`, \`quantity\`) and \`products\` (\`id\`, \`price\`, ...).
 
-Your incremental job's high-water mark is \`'2025-10-01'\`. Write a query that rebuilds the daily revenue partitions **after** that date: return one row per \`ordered_on\` with the revenue \`SUM(quantity * price)\`, excluding orders whose status is \`'cancelled'\`.
+Your job uses a fixed lookback window: every run rebuilds all daily revenue partitions **after** \`'2025-09-01'\`, so late orders inside the window are picked up. Write the query that recomputes those partitions: return one row per \`ordered_on\` with the revenue \`SUM(quantity * price)\`, excluding orders whose status is \`'cancelled'\`.
 
 (The shop stores only each product's *current* price. A real fact table would store the price paid on each line; here, use \`products.price\`.)`,
             starter: `SELECT o.ordered_on, SUM(oi.quantity) AS revenue
@@ -1982,10 +1991,10 @@ GROUP BY o.ordered_on;`,
 FROM orders o
 JOIN order_items oi ON oi.order_id = o.id
 JOIN products p ON p.id = oi.product_id
-WHERE o.ordered_on > '2025-10-01'
+WHERE o.ordered_on > '2025-09-01'
   AND o.status <> 'cancelled'
 GROUP BY o.ordered_on;`,
-            hints: ["Join `products` to get the price.", "ISO dates compare correctly as text, so `o.ordered_on > '2025-10-01'` works.", "Filter the status in the WHERE clause, before grouping."],
+            hints: ["Join `products` to get the price.", "ISO dates compare correctly as text, so `o.ordered_on > '2025-09-01'` works.", "Filter the status in the WHERE clause, before grouping."],
           },
           check: [
             {
@@ -2357,19 +2366,21 @@ with DAG("orders_daily", start_date=datetime(2026, 12, 1), schedule="@daily", ca
     extract >> validate
 \`\`\`
 
+Check what your tool means by a run's date. This course uses **logical date** for the period a run processes. In Airflow 3, a plain \`@daily\` run is dated by the moment it fires: the run at 00:00 on 2 December has logical date 2 December and should process 1 December. Use \`CronDataIntervalTimetable\` if you want the date to be the start of the day being processed.
+
 A misconception worth correcting: the orchestrator does not make a pipeline reliable. It schedules and retries what you give it. Correctness still lives in the tasks: deterministic transforms, guarded upserts, partition replacement.
 
 ## Backfills
 
 A **backfill** runs the DAG for past dates. Orchestrators make it a single command, which makes it easy to do damage at scale. Before a backfill:
 
-1. Confirm every task in the range is idempotent and partitioned by date, so each date's run replaces only that date.
-2. Decide which tasks to include: the changed task and everything downstream of it.
+1. Decide which tasks to include: the changed task and everything downstream of it.
+2. Confirm each of those tasks is idempotent and partitioned by date, so each date's run replaces only that date.
 3. Run a small range first (one day, one week) and reconcile counts against the existing data.
 4. Limit concurrency so the backfill does not starve the daily run or overload sources.
 5. Tell consumers that historical figures will change, and why.
 
-Each past run must also use the **parameters of its date**: the run for 1 December reads 1 December's partition, not "today". Tasks that call \`now()\` inside their logic cannot be backfilled correctly. Pass the logical date in as a parameter instead.`,
+Each past run must also use the **parameters of its date**: the run responsible for 1 December reads 1 December's partition, not "today". Tasks that call \`now()\` inside their logic cannot be backfilled correctly. Pass the logical date in as a parameter instead.`,
           keyTerms: [
             { term: "Orchestrator", definition: "A system that schedules tasks, runs them in dependency order, retries failures and records history." },
             { term: "Topological order", definition: "An ordering of DAG tasks in which every task comes after all of its dependencies." },
@@ -2616,8 +2627,8 @@ Return a **sorted list** of failing test names, using these formats: \`"unique:<
 For a deterministic pipeline, an output is fully determined by:
 
 1. **the input data** (exact content, not just a file name);
-2. **the code version** (for example, a git commit);
-3. **the parameters** (logical date, thresholds, allowed lateness).
+2. **the code version** (for example, a git commit), including pinned Python and library versions, such as a lock file;
+3. **the parameters** (logical date, thresholds, watermark delay).
 
 Record all three for every run and you can rerun any historical output and get the same bytes, or explain exactly why it differs.
 
@@ -2766,11 +2777,11 @@ def fingerprint(rows):
 
 **Freshness** is how old the newest data in a table is. Consumers care about it more than almost anything else, so agree a **service level** with them in writing ("orders are no more than 12 hours old by 09:00") and monitor exactly that.
 
-Measure freshness from the data itself (the latest event time, or the latest successful load), not from the fact that the job ran. A job that "succeeds" while loading zero rows looks healthy to the orchestrator and is stale to every reader.
+Measure freshness from the data itself (the latest event time, or the load time stamped on the newest row), not from the fact that the job ran. A job that "succeeds" while loading zero rows looks healthy to the orchestrator and is stale to every reader.
 
 ## Volume
 
-**Volume** monitoring compares how many rows arrived with how many usually arrive. A drop can mean a source outage, a broken filter or a lost partition; a spike can mean duplicates or a replayed file. A simple robust approach compares today with the same period in recent history using a z-score (how many standard deviations today is from the mean).
+**Volume** monitoring compares how many rows arrived with how many usually arrive. A drop can mean a source outage, a broken filter or a lost partition; a spike can mean duplicates or a replayed file. A simple approach compares today with the same period in recent history using a z-score (how many standard deviations today is from the mean).
 
 ## Schema drift
 
@@ -2782,8 +2793,8 @@ from datetime import datetime
 from statistics import mean, stdev
 
 now = datetime.fromisoformat("2026-12-08T09:00")
-last_loaded = datetime.fromisoformat("2026-12-07T23:40")
-age_h = (now - last_loaded).total_seconds() / 3600
+newest_event = datetime.fromisoformat("2026-12-07T23:40")
+age_h = (now - newest_event).total_seconds() / 3600
 print(f"freshness: {age_h:.1f} h old ->", "OK" if age_h <= 12 else "STALE")
 
 history = [1012, 987, 1034, 998, 1021, 1005, 990]   # rows per day, last 7 days
@@ -2809,7 +2820,7 @@ The table is fresh enough, but today's 612 rows sit about 23 standard deviations
 ## Making monitors useful
 
 - **Use history, not fixed numbers, where behaviour varies.** Weekends and holidays have different volumes. Compare Saturday with recent Saturdays.
-- **The z-score is fragile with little history.** With seven days of data, the standard deviation is a rough estimate, and one past outage in the window inflates it and hides the next one. Use more history, or robust statistics such as the median and percentiles, once you have them.
+- **The z-score is fragile with little history.** With seven days of data, the standard deviation is a rough estimate, and one past outage in the window inflates it and hides the next one. Use more history, or robust statistics such as the median and percentiles, once you have them. If every day in the history has the same count, the standard deviation is 0 and the z-score is undefined, so handle that case explicitly.
 - **Alert on symptoms consumers feel.** "Dashboard data older than the agreed 12 hours" is actionable. A hundred low-level warnings a day are not; people stop reading them.
 - **Route alerts to owners.** Every table should have a named owning team, and every alert should say which table, which check, the observed value and the expected range.
 
@@ -2836,7 +2847,7 @@ Volume, freshness and drift results, together with validation pass rates (module
 - \`"new"\`: sorted list of fields in \`observed\` but not in \`expected\`
 - \`"retyped"\`: sorted list of fields in both whose types differ
 
-\`expected\` and \`observed\` map field names to type names.`,
+\`expected\` and \`observed\` map field names to type names. Assume \`history\` holds at least two counts that are not all equal, so the standard deviation is never 0.`,
             starter: `from statistics import mean, stdev
 
 def run_monitors(age_hours, max_age_hours, history, today, expected, observed):
@@ -3008,7 +3019,7 @@ def run_monitors(age_hours, max_age_hours, history, today, expected, observed):
 
 The tempting approach is to run each identifier through a cryptographic hash such as SHA-256. Hashes are one-way functions: you cannot compute the input from the output. So surely a hashed member number is safe?
 
-The misconception is that "one-way" means "irreversible in practice". A hash cannot be inverted mathematically, but anyone can **compute it forward** for every possible input and look for a match. Identifiers usually come from small spaces: six-digit member numbers have one million possibilities; phone numbers, postcodes and dates of birth are not much larger; email addresses can be guessed from leaked lists.
+The misconception is that "one-way" means "irreversible in practice". A hash cannot be inverted mathematically, but anyone can **compute it forward** for every possible input and look for a match. Identifiers usually come from small spaces: six-digit member numbers have one million possibilities. There are only tens of thousands of plausible dates of birth, around two million UK postcodes and at most a billion UK mobile numbers, all quick for a computer to search. Email addresses can be guessed from leaked lists.
 
 \`\`\`python
 # Demonstrated (Python 3.13)
@@ -3042,13 +3053,16 @@ The brute-force search tries every six-digit number until one hashes to the leak
 
 ## Keyed hashing with HMAC
 
-An **HMAC** (hash-based message authentication code) mixes a **secret key** into the hash. With the key, the same identifier always gives the same token, so joins and counts still work. Without the key, nobody can compute tokens for candidate identifiers, so the brute-force search is impossible. In effect, the key holder can re-identify and everyone else cannot.
+An **HMAC** (hash-based message authentication code) mixes a **secret key** into the hash. With the key, the same identifier always gives the same token, so joins and counts still work. Without the key, nobody can compute tokens for candidate identifiers, so the search above fails, provided the key itself cannot be guessed. The key holder can still re-identify people.
+
+Normalise the identifier first (trim spaces, use one letter case, one phone format) and record the rule. Any difference in spelling gives a different token, which splits one customer into two.
 
 That moves the problem to **key management**:
 
-- Store the key in a secrets manager, never in code, notebooks or the dataset (the demonstration's hard-coded key is for illustration only).
+- Generate the key randomly, for example with \`secrets.token_hex(32)\`. It gives 64 text characters, so it fits in an environment variable; call \`.encode()\` before passing it to \`hmac\`. Never use a word, phrase or project name: an attacker who knows one person's identifier and token can test guessed keys offline.
+- Store the key in a secrets manager, never in code, notebooks or the dataset (the demonstration's readable, hard-coded keys are for illustration only).
 - Restrict who and what can use it: usually only the pipeline step that pseudonymises.
-- Use **different keys for different purposes**. If the marketing and research datasets share a key, their tokens match and the datasets can be joined, which may break the purpose limits you promised. A per-purpose key makes such joins impossible by design.
+- Use **different keys for different purposes**. If the marketing and research datasets share a key, their tokens match and the datasets can be joined, which may break the purpose limits you promised. A per-purpose key stops joins on the token; also remove shared identifiers such as order ids, which would still link the datasets.
 - Plan rotation: changing the key changes every token, which breaks longitudinal analysis, so decide in advance how re-keying is done.
 
 Truncating the token (16 hex characters here) keeps it short. Check that collisions are acceptably unlikely for the number of people you hold; 64 bits is ample for millions of identifiers.
@@ -3064,7 +3078,7 @@ The best place is at ingestion, in the minimising step from module 1: identifier
             { term: "Pseudonymisation", definition: "Replacing direct identifiers with consistent tokens; the data remains personal data." },
             { term: "Brute-force search", definition: "Computing the hash of every candidate input until one matches a target hash." },
             { term: "HMAC", definition: "A keyed hash: tokens can only be computed by someone who holds the secret key." },
-            { term: "Per-purpose key", definition: "A separate pseudonymisation key for each use, so datasets for different purposes cannot be joined." },
+            { term: "Per-purpose key", definition: "A separate pseudonymisation key for each use, so datasets for different purposes cannot be joined on the token." },
           ],
           exercise: {
             type: "code",
@@ -3145,7 +3159,7 @@ def pseudonymise(records, field, key):
           ],
           takeaways: [
             "Plain hashes of identifiers can be reversed by hashing every candidate value.",
-            "Use HMAC with a secret, per-purpose key held in a secrets manager.",
+            "Normalise identifiers, then use HMAC with a randomly generated, per-purpose key held in a secrets manager.",
             "Pseudonymised data is still personal data and needs the same protection.",
           ],
           resources: [
@@ -3240,13 +3254,15 @@ Keep **access logs** (who queried which table, when) and review grants regularly
             type: "code",
             language: "python",
             title: "Redact secrets from log lines",
-            prompt: `Write \`redact(line)\` that replaces the **value** of any \`key=value\` pair whose whole key is \`password\`, \`token\`, \`api_key\` or \`secret\` (in any letter case; \`max_token\` is a different key) with \`[REDACTED]\`, keeping the key as written. A value runs until the next whitespace or the end of the line. Everything else in the line stays the same.`,
+            prompt: `Write \`redact(line)\` that replaces the **value** of any \`key=value\` pair whose whole key is \`password\`, \`token\`, \`api_key\` or \`secret\` (in any letter case; \`max_token\` is a different key) with \`[REDACTED]\`, keeping the key as written. Pairs are separated by whitespace, and \`x-token\` and \`page.token\` are different keys too. A value runs until the next whitespace or the end of the line. Everything else in the line stays the same.
+
+This exact-key rule is for practice. A real log filter should also cover keys such as \`db.password\` and secrets inside URLs.`,
             starter: `def redact(line):
     return line.replace("password", "[REDACTED]")
 `,
             solution: `import re
 
-PATTERN = re.compile(r"\\b(password|token|api_key|secret)=\\S*", re.IGNORECASE)
+PATTERN = re.compile(r"(?<!\\S)(password|token|api_key|secret)=\\S*", re.IGNORECASE)
 
 def redact(line):
     return PATTERN.sub(lambda m: m.group(1) + "=[REDACTED]", line)
@@ -3257,8 +3273,9 @@ def redact(line):
               { name: "handles several secrets in one line", check: `redact("token=t1 secret=s2 host=x") == "token=[REDACTED] secret=[REDACTED] host=x"` },
               { name: "leaves other keys alone", check: `redact("user=etl host=db timeout=30") == "user=etl host=db timeout=30"` },
               { name: "does not redact keys that merely end with a secret word", check: `redact("max_token=4096 host=db") == "max_token=4096 host=db"` },
+              { name: "treats hyphenated and dotted keys as different keys", check: `redact("x-token=9 page.token=4 token=t1") == "x-token=9 page.token=4 token=[REDACTED]"` },
             ],
-            hints: ["A regular expression with a group for the key lets you rebuild `key=[REDACTED]`.", "`\\S*` matches up to the next whitespace; `\\b` stops matches in the middle of a longer key."],
+            hints: ["A regular expression with a group for the key lets you rebuild `key=[REDACTED]`.", "`\\S*` matches up to the next whitespace; `(?<!\\S)` requires the key to start the line or follow a space."],
           },
           check: [
             {
@@ -3286,7 +3303,7 @@ def redact(line):
               options: [
                 "Yes: the data is unreadable without keys",
                 "Yes, as long as TLS is also enabled",
-                "No: authorised queries are decrypted automatically, so access must be narrowed",
+                "No: authorised queries are decrypted automatically",
                 "No: encryption at rest should be replaced by hashing",
               ],
               answer: 2,
@@ -3347,7 +3364,7 @@ after dtype tuning: 9 MB
 {'DE': 1010802958, 'ES': 1008079010, 'FR': 1012687146, 'GB': 1009918258, 'IT': 1011339196}
 \`\`\`
 
-A million rows took 67 MB, and choosing sensible types (32-bit integers where the values fit, and a **categorical** type for the repeated country codes) cut that to 9 MB. A laptop with 16 GB of memory could hold hundreds of millions of such rows. Storing the same data in a compressed columnar format on disk is typically smaller again.
+A million rows took 67 MB, and choosing sensible types (32-bit integers where the values fit, and a **categorical** type for the repeated country codes) cut that to 9 MB. The first figure was measured without pyarrow. With pyarrow installed, pandas 3 stores text more compactly and it is about 26 MB. A laptop with 16 GB of memory could hold hundreds of millions of such rows. Storing the same data in a compressed columnar format on disk is typically smaller again.
 
 ## When a single machine is enough
 
@@ -3404,7 +3421,7 @@ Measurements on a sample can mislead. String columns vary in length, real data h
               type: "single",
               prompt: "A team plans a Spark cluster for a pipeline that processes about 2 GB of new data per day in a nightly batch with a six-hour window. What should you suggest first?",
               options: [
-                "Measure the data's in-memory size and try a single-machine run",
+                "Measure the data, then try a single machine",
                 "Start with the cluster in case data grows",
                 "Switch to a streaming engine instead",
                 "Buy more storage for the warehouse",
@@ -3634,7 +3651,7 @@ Write (1) a short incident summary for the dashboard's users and (2) two or thre
           },
           {
             type: "fill",
-            prompt: "Replacing identifiers with consistent tokens that the key holder can still link back to people is called ____, and the result is still personal data.",
+            prompt: "In data protection law, replacing identifiers with stand-ins that the key holder can still link back to people is called ____, and the result is still personal data.",
             accept: ["pseudonymisation", "pseudonymization"],
             explain: "Pseudonymisation reduces exposure of identifiers but does not anonymise data.",
           },
@@ -3657,21 +3674,25 @@ Write (1) a short incident summary for the dashboard's users and (2) two or thre
 
 **Scenario.** A shop's checkout writes order events as JSON Lines, one file per day. Events can be duplicated, arrive a day late, contain malformed values, and include customer emails. Analysts want a star schema for revenue reporting; a data scientist wants a customer table they can safely join to features. Your pipeline must be correct, safe to rerun and honest about its limits.
 
-**Data.** Write a generator script that creates at least five days of events with a fixed random seed: about 500 to 2,000 events per day, each with \`event_id\`, \`order_id\`, \`line\`, \`customer_email\`, \`country\`, \`sku\`, \`category\`, \`quantity\`, \`unit_price_pence\`, \`status\` and an \`event_time\` with a UTC offset. Deliberately inject problems at known rates: exact duplicates, newer versions of the same order line, missing or negative quantities, unknown country codes, malformed JSON lines, and events that land in the next day's file.
+**Data.** Write a generator script that creates at least five days of events with a fixed random seed: about 500 to 2,000 events per day, each with \`event_id\`, \`order_id\`, \`line\`, \`customer_email\`, \`country\`, \`sku\`, \`category\`, \`quantity\`, \`unit_price_pence\`, \`status\`, an \`ordered_at\` (when the order was placed, which never changes) and an \`event_time\` (when this version of the line was created). Both times carry a UTC offset. Deliberately inject problems at known rates: exact duplicates, newer versions of the same order line, missing or negative quantities, unknown country codes, malformed JSON lines, and events that land in the next day's file.
 
-**Pipeline.** Ingest one day at a time (the logical date is a parameter); parse and validate against a written contract; quarantine failures with reasons; deduplicate by \`(order_id, line)\` keeping the latest version; pseudonymise emails with HMAC and a key read from an environment variable; build \`dim_customer\`, \`dim_product\` and \`fact_order_line\`, rebuilding every event-date partition the day's data touches; run data tests; write a quality report and a run manifest.
+**Pipeline.** Ingest one day at a time (the logical date is a parameter); parse and validate against a written contract; quarantine failures with reasons; deduplicate by \`(order_id, line)\` keeping the latest version by \`event_time\`, then \`event_id\`; normalise emails and pseudonymise them with HMAC and a key read from an environment variable; build \`dim_customer\`, \`dim_product\` and \`fact_order_line\`, rebuilding every order-date partition the day's data touches; run data tests; write a quality report and a run manifest. Keep one row per customer and one per product, taking attributes from the valid event with the greatest \`(event_time, event_id)\` among all days ingested so far, so that the dimensions do not depend on run order either.
 
-**Proof.** Running the pipeline twice for the same day, or for all days in any order, must produce byte-identical outputs.`,
+**Dates.** Partition facts by the UTC date of \`ordered_at\`, not \`event_time\`. If a line is paid on day 1 and refunded on day 2, the refund replaces the line in day 1's partition, so the line is never counted twice.
+
+**Where raw emails may live.** Quarantined records keep their original values so they can be fixed and replayed, and those values can include emails. Write them to a restricted folder with a stated retention period, separate from the published outputs (star schema, quality report and manifest).
+
+**Proof.** Running the pipeline twice in a row for the same day must produce byte-identical outputs, so do not write the time of the run into them. Running all days in any order must produce byte-identical final tables (the star schema). Manifests and quality reports describe one run, so their contents may differ when the days run in a different order.`,
     requirements: [
       "A seeded generator creates at least five days of JSON Lines events with documented, injected defects",
-      "Records are validated against a written contract; failures go to a quarantine file with machine-readable reasons",
+      "Records are validated against a written contract; failures go to a restricted quarantine folder with machine-readable reasons and a stated retention period",
       "Duplicates are resolved by (order_id, line) using event time with a deterministic tie-breaker",
-      "Emails are replaced by HMAC tokens with a key read from an environment variable; no raw email reaches the star schema",
+      "Emails are normalised by a documented rule, then replaced by HMAC tokens with a randomly generated key (for example, from `secrets.token_hex(32)`) read from an environment variable; no raw email reaches the published outputs",
       "The star schema has a documented grain, and revenue reconciles with the deduplicated valid events",
-      "Late events update the partition of their event date, not the run date",
+      "Late events update the partition of their order date, not the run date",
       "Data tests (unique, not null, accepted values, relationships) run before outputs are published",
-      "Each run writes a quality report and a manifest with input and output fingerprints, code version and parameters",
-      "Rerunning any day, or all days in a different order, gives identical output fingerprints",
+      "Each run writes a quality report and a manifest with input and output fingerprints, code version, Python version and parameters",
+      "Rerunning any day, or all days in a different order, gives identical final table fingerprints",
       "A README includes a limitations statement and instructions to reproduce the results",
     ],
     milestones: [
@@ -3690,7 +3711,7 @@ Write (1) a short incident summary for the dashboard's users and (2) two or thre
         title: "Ingest, validate and quarantine",
         description: "Parse JSON Lines defensively, validate each record, convert times to UTC and quarantine failures.",
         checks: [
-          "Malformed lines are recorded with their line numbers rather than crashing the run",
+          "Malformed lines are recorded with their line numbers, and wrongly typed JSON values (such as a list or 2.9 for quantity) are quarantined, without crashing the run",
           "Quarantine counts per rule match the injected defect rates within reason",
           "A batch threshold stops the run when failures exceed a stated limit",
         ],
@@ -3701,17 +3722,17 @@ Write (1) a short incident summary for the dashboard's users and (2) two or thre
         description: "Keep the latest version per order line, replace emails with HMAC tokens, and load partitions idempotently.",
         checks: [
           "No (order_id, line) appears twice in the fact table",
-          "Searching every output file for an '@' character finds no raw email",
-          "Running the same day twice leaves output fingerprints unchanged",
+          "Searching every published file (star schema, quality report, manifest) for an '@' character finds no raw email; quarantined raw records sit in a separate restricted folder with a stated retention period",
+          "Running the same day twice in a row leaves output fingerprints unchanged",
         ],
       },
       {
         id: "star-schema-late-data",
         title: "Star schema and late data",
-        description: "Build the dimensions and fact table, rebuild every event-date partition touched by a run, and reconcile revenue.",
+        description: "Build the dimensions and fact table, rebuild every order-date partition touched by a run, and reconcile revenue.",
         checks: [
           "The grain is stated in the README and a uniqueness test enforces it",
-          "A late event from day 2 found in day 3's file changes day 2's partition",
+          "A late event for an order placed on day 2, found in day 3's file, changes day 2's partition",
           "Total revenue in the fact table equals the total from the deduplicated valid events",
         ],
       },
@@ -3722,7 +3743,7 @@ Write (1) a short incident summary for the dashboard's users and (2) two or thre
         checks: [
           "Deliberately breaking one record makes the matching data test fail",
           "The quality report shows received, quarantined, deduplicated and loaded counts per day",
-          "Processing all days in reverse order produces the same final fingerprints as in forward order",
+          "Processing all days in reverse order produces the same final table fingerprints as in forward order",
         ],
       },
     ],
@@ -3739,12 +3760,12 @@ Write (1) a short incident summary for the dashboard's users and (2) two or thre
       },
       {
         name: "Late event",
-        steps: "Generate an event with an event_time on day 2 that appears only in day 3's file, then run days 2 and 3.",
+        steps: "Generate an event with an ordered_at on day 2 that appears only in day 3's file, then run days 2 and 3.",
         expected: "The event's revenue appears in day 2's partition, and the manifest for day 3 lists day 2 as a rebuilt partition.",
       },
       {
         name: "No raw identifiers",
-        steps: "Search every file in the output directory for the '@' character and for one known generated email.",
+        steps: "Search every file in the published output directory (not the restricted quarantine folder) for the '@' character and for one known generated email.",
         expected: "No matches; the same customer has the same token on every day.",
       },
       {
@@ -3773,9 +3794,9 @@ Write (1) a short incident summary for the dashboard's users and (2) two or thre
       {
         criterion: "Privacy and security",
         levels: {
-          excellent: "Allow-listed fields, HMAC tokens with a key from the environment, no raw identifiers in outputs, and retention discussed.",
+          excellent: "Allow-listed fields, HMAC tokens with a key from the environment, no raw identifiers in published outputs, and a restricted quarantine folder with a stated retention period.",
           proficient: "Emails are pseudonymised with HMAC, but minimisation or key handling is incomplete.",
-          developing: "Plain hashes, hard-coded keys or raw emails in outputs.",
+          developing: "Plain hashes, hard-coded keys or raw emails in published outputs.",
         },
       },
       {
@@ -3789,7 +3810,7 @@ Write (1) a short incident summary for the dashboard's users and (2) two or thre
     ],
     estimatedMinutes: 600,
     stretch: [
-      "Add a type 2 customer dimension that tracks country changes, and join facts to the version valid on the order date",
+      "Add a type 2 customer dimension that tracks country changes, rebuilt from each customer's full, sorted change history so that run order does not matter, and join facts to the version valid on the order date",
       "Build a point-in-time feature table of each customer's order count in the 30 days before a list of prediction dates",
       "Add volume and freshness monitors that compare each day with the previous days and write alerts to the quality report",
     ],
@@ -3802,8 +3823,8 @@ Write (1) a short incident summary for the dashboard's users and (2) two or thre
         prompt: "Which change gives identical results on every rerun?",
         scenario: "A pipeline keeps 'the most recently received' record per order id. Two reruns of the same day produce different revenue figures.",
         options: [
-          "Choose the latest version by source timestamp, breaking ties with a sequence number",
-          "Run the job at the same time each night",
+          "Pick by source timestamp, then sequence number",
+          "Always start the job at the same time each night",
           "Use more retries on the extract task",
           "Load the records in parallel",
         ],
@@ -3865,11 +3886,11 @@ Write (1) a short incident summary for the dashboard's users and (2) two or thre
       },
       {
         type: "single",
-        prompt: "An event stamped 12:04 arrives when the watermark is at 12:11 and allowed lateness is 10 minutes. What should a pipeline that reports money do?",
+        prompt: "An event stamped 12:04 arrives when the watermark is at 12:11 and the watermark delay is 10 minutes. What should a pipeline that reports money do?",
         options: [
           "Ignore it; it is late",
-          "Count it in the current hour instead",
-          "Apply it to its own period, revising that period's figure",
+          "Count it in the current hour, when it arrived",
+          "Apply it to its own period, marked as revised",
           "Reset the watermark to 12:04",
         ],
         answer: 2,
@@ -3886,8 +3907,8 @@ Write (1) a short incident summary for the dashboard's users and (2) two or thre
         prompt: "What is the most likely cause of the inflated totals?",
         scenario: "After adding a type 2 customer dimension, revenue by region for customers who moved region is twice what it should be. Other customers' totals are correct.",
         options: [
-          "The fact table's grain is wrong",
-          "The join uses customer_id without the validity interval or surrogate key",
+          "The fact table has more than one grain",
+          "The join matches on customer_id alone",
           "Region should be a type 1 attribute",
           "Revenue is stored in pence",
         ],
@@ -3931,13 +3952,13 @@ Write (1) a short incident summary for the dashboard's users and (2) two or thre
         type: "order",
         prompt: "Order these tasks of a backfill after fixing a bug in `dim_product`.",
         items: [
-          "Confirm the affected tasks are idempotent and partitioned by date",
           "List dim_product and every task downstream of it",
+          "Confirm the listed tasks are idempotent and partitioned by date",
           "Run one week first and reconcile counts with the existing data",
           "Run the remaining range with limited concurrency",
           "Tell consumers which historical figures changed and why",
         ],
-        explain: "Check safety, choose tasks, trial a small range, run the rest carefully, then communicate.",
+        explain: "Choose the tasks, check they are safe to rerun, trial a small range, run the rest carefully, then communicate.",
       },
       {
         type: "multi",
@@ -3984,7 +4005,7 @@ Write (1) a short incident summary for the dashboard's users and (2) two or thre
         options: [
           "Truncate the hash to 16 characters",
           "Add a public salt to the phone number before hashing",
-          "Rebuild the key with HMAC using a secret, research-specific key, and restrict who can use the key",
+          "HMAC the number with a secret, research-only key",
           "Encrypt the table at rest",
         ],
         answer: 2,

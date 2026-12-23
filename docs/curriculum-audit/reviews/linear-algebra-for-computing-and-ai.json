@@ -1,0 +1,272 @@
+{
+ "course": "linear-algebra-for-computing-and-ai",
+ "reviewer": "AI review, by a reviewer separate from the one who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "full first review, then a check of the corrections by the same reviewer",
+ "scores": {
+  "technicalAccuracy": 24,
+  "educationalClarity": 18,
+  "practicalExercises": 14,
+  "assessmentQuality": 14,
+  "curriculumStructure": 9,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 4
+ },
+ "total": 92,
+ "rationale": {
+  "technicalAccuracy": "All 35 code blocks run and match their printed output; no wrong key. One prompt overstates how safe a fixed starting vector is.",
+  "educationalClarity": "Silent rank failures, dangling pages and evaluation order are now explained. Lesson 1 and lesson 18 are the longest at about 1,200 words of prose against about 1,000 on average, which is acceptable; lesson 18 is the densest.",
+  "practicalExercises": "Every wrong solution from the first review now fails, apart from one that checks only the first row of a ragged matrix. The new PCA exercise is worthwhile, but three wrong versions of first_component pass.",
+  "assessmentQuality": "Repeated item replaced, ambiguous order fixed, misleading scenario corrected; answers recomputed.",
+  "curriculumStructure": "NumPy is introduced before it is needed and the overview is accurate. A few array functions are still used unexplained.",
+  "capstoneQuality": "Tolerances now suit ordinary data and the integer trap is explained; each main task is shown in a lesson first.",
+  "accessibilityPresentation": "The projection picture is on the page with a description; regression and image plots still need a local run."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 82,
+   "findings": {
+    "critical": 0,
+    "major": 10,
+    "minor": 12
+   }
+  },
+  {
+   "round": "check of the corrections",
+   "total": 92,
+   "findings": {
+    "critical": 0,
+    "major": 0,
+    "minor": 3
+   }
+  }
+ ],
+ "contentHash": "d4bd7017fd11257a",
+ "reviewedContentHash": "78605cf9a570c237",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "rank-null-space-solution-sets:exercise",
+   "problem": "No test needs a row swap. A rank function that never swaps (it treats a zero at M[r][c] as \"no pivot\") passes all six tests, yet returns 1 for [[0, 1], [1, 0]], whose rank is 2. Run: work-linear-algebra-for-computing-and-ai/mut.py. Looking below row r for a pivot is what hint 2 asks for, and it is untested.",
+   "status": "fixed",
+   "change": "Added test 'needs a row swap'. Proof: the never-swaps mutant passed before and now fails; solution and a row-insertion rank pass."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "orthogonal-projections:exercise",
+   "problem": "Exact float equality rejects a correct solution. Normalising a to a unit vector and using (u · b)u, which this lesson's common mistakes describe, fails the first two tests because of rounding in the last digit (run in mut.py). The regression, QR and PageRank exercises all use a tolerance.",
+   "status": "fixed",
+   "change": "First two tests now use a 1e-9 tolerance plus a length check. Proof: the unit-vector solution failed before and now passes; two wrong scalings still fail."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "matrix-multiplication-composition:exercise",
+   "problem": "A solution with the wrong shape rule passes all five tests: raising ValueError when rows(A) != columns(B). That code refuses the valid product (2 × 3)(3 × 4). Every successful test has a square result, so the inner/outer confusion this lesson sets out to cure is not caught. Run in mut.py.",
+   "status": "fixed",
+   "change": "Added a (2 x 3)(3 x 4) test. Proof: the wrong shape rule now fails; a zip solution passes."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "gaussian-elimination:exercise",
+   "problem": "Two stated requirements are untested. (1) A solver that only looks one row down for a pivot passes every test but reports the invertible matrix [[0,0,1],[0,1,0],[1,0,0]] as singular. (2) A solver that overwrites A and b also passes every test. Both run in mut.py.",
+   "status": "fixed",
+   "change": "Added tests for a pivot two rows down and for unchanged inputs. Proof: both wrong solvers now fail; Gauss-Jordan passes."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "bases-orthogonality-least-squares:assessment:2",
+   "problem": "This teaches that NumPy detects a duplicated feature. Usually it does not. For 1,000 simulated tables (30 rows, price in pounds to 2 decimals, pence = 100 × pounds, intercept), np.linalg.inv(A.T @ A) raised in only 71 cases with NumPy 2.5.5. In the other 929 it returned coefficients with no error, and the median residual norm was 22 times the best possible. The course never warns about this: lesson 13 says only \"Dependent columns make AᵀA singular\".",
+   "status": "fixed",
+   "change": "Scenario now says 'On this data'; warning and rank check added to the explanation and to lesson 13. Proof: own simulation of 1,000 tables: inv and solve each raised 61 times, matrix_rank gave 2 in all 1,000, median residual 22 times the best."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "svd-and-pca",
+   "problem": "Out of date for the best-known library. scikit-learn's PCA has had a covariance_eigh solver since 1.5, and its default svd_solver=\"auto\" uses it (it forms the covariance matrix) when there are fewer than 1000 features and more than 10 times as many samples. Source: https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.PCA.html. The same page says this solver doubles the condition number, so the accuracy point stands but the claim about libraries does not.",
+   "status": "fixed",
+   "change": "Claim replaced with scikit-learn's documented default. Proof: PCA docstring in installed scikit-learn 1.10.0."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "A trap the course never mentions. Fraction(v) keeps a NumPy int64 as its numerator, so an integer table loaded with NumPy makes the \"exact\" solver overflow. With the course's own solve() on the 4 × 4 normal equations of a 50-row integer table, the result was [-23.93, 0.60, 3.18, 0.43] instead of [338.88, 0.14, 0.0031, -1.86], with only an overflow RuntimeWarning (cap.py). The learner's code is right and the milestone fails.",
+   "status": "fixed",
+   "change": ".tolist() warning added to milestone 1 and to the elimination test case. Proof: reproduced the int64 overflow; correct with .tolist()."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "The capstone's fixed absolute tolerances fail for correct work on ordinary data. On a simulated house table (area, year, income, price; 200 rows) correct code gave a three-way difference of 7.7e-7 (limit 1e-8), a Fraction-solver difference of 8.3e-7 (limit 1e-9) and centred column means of 2.8e-11 (limit 1e-12). Iris, wine and diabetes pass. The brief invites learners to bring their own data, and nothing explains a failure (cap.py).",
+   "status": "fixed",
+   "change": "Regression now on standardised columns, with conversion back to original units; means check is relative to the column's largest absolute value; Gram-Schmidt compared up to sign. Proof: six tables pass every tolerance, and converted predictions agree."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "svd-and-pca:exercise",
+   "problem": "The capstone's two main tasks are never practised. This lesson's only exercise is putting six sentences in order. Its checked code calls svd with compute_uv=False, so it never builds Aₖ or the scores XVₖ. Aₖ appears only in an optional plotting block marked not-run; scores, a component plot and standardising are never shown in code. The capstone then asks for Aₖ at several k, directly measured errors, standardised PCA, score plots and a comparison with covariance eigenvectors.",
+   "status": "fixed",
+   "change": "Lesson 18 code now builds A_k, measures its error, computes scores, compares with eigh, standardises and plots scores. The ordering task became a plain-Python code exercise (standardise, scores, first component, rank-one). Proof: outputs generated by running; six wrong versions fail, a differently written one passes."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "course",
+   "problem": "NumPy is used from lesson 1 but is neither taught here nor listed as a prerequisite, and the one prerequisite course, python-for-beginners, never mentions it (searched content/courses/python-for-beginners.js: 0 matches). Learners meet axis, keepdims, broadcasting such as (R.T * s).T, column_stack, default_rng, boolean arrays and einsum with no explanation, then must write NumPy unaided in the capstone.",
+   "status": "fixed",
+   "change": "Lesson 1 gained a short NumPy section with real output, replacing its matplotlib block; prerequisite note says so; einsum replaced with (X * (A @ X)).sum(axis=0), same output."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "course",
+   "problem": "Not true. Lessons 11, 12, 13, 15, 16, 17 and 18 show only NumPy in the lesson body. No plain-Python eigenvalue or SVD method appears in any of them, apart from the 2 × 2 quadratic in lesson 15's predict exercise.",
+   "status": "fixed",
+   "change": "Overview now claims only what the course has and lists the algorithms learners write."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "linear-combinations-span-independence",
+   "problem": "Wrong module. Regression is in Module 4 (lesson 13), as lesson 9 itself says: \"Module 4 shows that least squares then has many best fits\".",
+   "status": "fixed",
+   "change": "Module 3 changed to Module 4 in that sentence only."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "vectors-as-data:exercise",
+   "problem": "Only a shorter first vector is tested. Code that checks len(u) < len(v) passes, and still truncates silently when u is longer, which is the fault the prompt warns about (mut.py).",
+   "status": "fixed",
+   "change": "Added the reversed-length test; the one-sided check now fails."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "matrix-vector-products:exercise",
+   "problem": "Only a vector that is too long is tested. Code that raises only when len(row) < len(x) passes, and gives a silent wrong answer for a vector that is too short (mut.py).",
+   "status": "fixed",
+   "change": "Added a too-short vector test; the one-sided check now fails."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "diagonalisation-and-markov-chains:exercise",
+   "problem": "The iters argument is never tested. A solution that ignores it and always runs 100 steps passes (mut.py).",
+   "status": "fixed",
+   "change": "Added a test with iters=1; the version that ignores iters now fails."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "diagonalisation-and-markov-chains",
+   "problem": "Pages with no outgoing links are not mentioned. Their column in M is zero, so M is not stochastic and the ranks no longer sum to 1: the course's pagerank on [[0, 0], [1, 0]] sums to 0.214. The capstone's PageRank stretch task, a graph from \"your own bookmarks or a wiki\", will usually contain such pages.",
+   "status": "fixed",
+   "change": "Added the 1/n rule for pages with no links to lesson 16 and the stretch task. Proof: the reviewer's example sums to 0.214 without it; filled columns sum to 1."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "matrix-multiplication-composition",
+   "problem": "Suggests that frameworks reorder a chain for you. In Python A @ B @ x is evaluated left to right, so it forms AB first, the slow order in this very example. You must add brackets or call a function such as multi_dot.",
+   "status": "fixed",
+   "change": "Replaced with Python's left-to-right rule and np.linalg.multi_dot."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "vectors:assessment:4",
+   "problem": "More than one order is valid. ‖u − tv‖² ≥ 0 and its expansion hold for v = 0 too; the case is needed only before dividing by ‖v‖². So 2, 3, 1, 4, 5 is also a correct proof, but scoring requires an exact match (src/core/scoring.js).",
+   "status": "fixed",
+   "change": "Item reworded so v = 0 is settled before every later step."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "eigenvalues-and-decompositions:assessment:1",
+   "problem": "Same numbers and same calculation as lesson 18 practice problem 2, whose solution gives 125/130 ≈ 96.15%. It tests memory of that solution.",
+   "status": "fixed",
+   "change": "New values 8, 6, 3, 1; key is now 3 components; options and feedback rewritten. Proof: cumulative shares 58.2%, 90.9%, 99.1%, 100% computed."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "At the smallest size allowed, 64 × 64, k = 50 needs 50 × 129 = 6,450 numbers against 4,096 for the image itself. Neither the lesson nor the brief says that truncation saves space only while k < mn/(m + n + 1).",
+   "status": "fixed",
+   "change": "Break-even added to lesson 18 and the requirement. Proof: 31.75 for 64 x 64, so k = 50 costs more than the image."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "orthogonal-projections",
+   "problem": "The central picture of the lesson, b, its projection and the right angle, is visible only to learners who install matplotlib and run the block. Lessons 1, 13 and 18 do the same. Only lessons 3 and 7 show a picture on the page.",
+   "status": "fixed",
+   "change": "Text diagram of b, p, e and the right angle added to lesson 12 with a description in words. Lessons 13 and 18 keep optional local plots."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "symmetric-matrices-spectral-theorem",
+   "problem": "Incomplete. A positive definite Hessian marks a strict local minimum only where the gradient is zero. x² has a positive second derivative everywhere and one minimum.",
+   "status": "fixed",
+   "change": "Reworded to require a zero gradient."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "final:9",
+   "problem": "Reader's doubt: independence could be checked before or after forming the products",
+   "status": "fixed",
+   "change": "Item now says 'before computing any products'."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "svd-and-pca:exercise",
+   "problem": "Three wrong versions of first_component pass all seven tests: one that handles only two columns, one that stops after 5 iterations, and one that starts from (1, 0, …, 0). Every first_component test has two columns and converges at once (chk.py).",
+   "status": "fixed",
+   "change": "Added the three-column and slow-convergence tests. Proof: the two-column, 5-iteration and (1, 0, ...) versions passed before and now fail; the solution, a Gram-matrix version and a random start pass."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "svd-and-pca:exercise",
+   "problem": "Suggests that (1, 2, …, n) is safe. It has the same weakness: for the centred data [[-2, 1], [0, 0], [2, -1]] it is orthogonal to the answer and the model solution stops with ZeroDivisionError.",
+   "status": "fixed",
+   "change": "Added the caution about fixed starts. Proof: the solution raises ZeroDivisionError on [[-2, 1], [0, 0], [2, -1]]."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "course",
+   "problem": "Lessons 17 and 18 still use np.stack, np.meshgrid and a true/false array in arithmetic, 0.5 * (X > 0.3), without explanation.",
+   "status": "fixed",
+   "change": "Added code comments for np.stack, np.meshgrid and (X > 0.3). Comments only; examples audit passes."
+  }
+ ],
+ "executed": [
+  "Every Python block in the 18 lessons, in order, on NumPy 2.5.5: all printed outputs match apart from trailing spaces; the 5 not-run plot blocks run with the Agg backend",
+  "All 10 model solutions against their tests, and both predict exercises",
+  "About 30 wrong or differently written solutions across the 10 code exercises (mut.py)",
+  "Numeric answers for the worked examples, practice problems, checks, module and final questions recomputed in NumPy: 0 mismatches (calc.py, calc2.py). Proof-step, ordering, definition and short-answer items were checked by reading",
+  "Capstone checks on iris, wine, diabetes and two simulated tables, raw and standardised (cap.py, fix.py)",
+  "1,000 simulated duplicate-column regressions",
+  "Option length and key position counts: the key is the single longest option in 10 of 44 questions"
+ ],
+ "notChecked": [
+  "Rendering in the live site",
+  "Whether 360 minutes suits real learners; no lesson times appear in the file",
+  "Theorems the course quotes without proof were judged from knowledge, not looked up"
+ ]
+}

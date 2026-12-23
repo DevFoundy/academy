@@ -450,18 +450,18 @@ When you choose a learning tool or plugin, ask the vendor how it behaves with a 
               prompt: "What is the best fix?",
               scenario: "A course page has a \"Next lesson\" control built as `<span class=\"next\" onclick=\"go()\">Next lesson</span>`. A keyboard-only learner (learner-0107, synthetic) reports they cannot move on.",
               options: [
-                "Make the text bold so it stands out",
+                "Add `role=\"button\"` to the span so it is announced as a control",
                 "Replace it with a link: `<a href=\"/lessons/4\">Next lesson</a>`",
                 "Add `aria-label=\"Next lesson\"` to the span",
-                "Add a tooltip that says \"click here\"",
+                "Add `tabindex=\"0\"` to the span so that Tab can reach it",
               ],
               answer: 1,
               explain: "Moving to another page is navigation, so a native link provides the role, focus and keyboard behaviour without extra code.",
               feedback: [
-                "Visual emphasis does not change keyboard access or the role.",
+                "A role changes what is announced. It adds no focus and no keyboard behaviour.",
                 "Correct. A native `<a href>` is focusable, announced as a link and activated with Enter.",
                 "The span already has visible text; an aria-label does not make it focusable or keyboard operable.",
-                "A tooltip adds nothing for keyboard or screen reader users and \"click here\" is a vague label.",
+                "Tab would reach the span, but pressing Enter would still do nothing and it is not announced as a link.",
               ],
             },
           ],
@@ -542,7 +542,7 @@ Many countries have laws that require public bodies, education providers or busi
 
 - In the UK, the Equality Act 2010 sets general duties, and the Public Sector Bodies (Websites and Mobile Applications) (No. 2) Accessibility Regulations 2018 cover public sector websites and mobile apps. GOV.UK guidance on the regulations (last updated September 2024) says these must meet WCAG 2.2 Level AA and publish an accessibility statement. Primary and secondary schools and nurseries are partially exempt, but must still make the content people need to use their services accessible, such as a form for school meal preferences, and must still publish a statement.
 - In the United States, a 2024 Department of Justice rule under Title II of the Americans with Disabilities Act adopts WCAG 2.1 Level AA for web content and mobile apps of state and local governments, which includes public schools, community colleges and public universities. Compliance dates are phased by population size and have been revised: after an interim final rule published on 20 April 2026, ada.gov lists 26 April 2027 for entities serving a total population of 50,000 or more, and 26 April 2028 for smaller entities and special district governments. Dates can change again, so check ada.gov.
-- In the European Union, the European Accessibility Act sets accessibility requirements for a range of products and services, including e-books, e-commerce and banking services. Member States had to bring it into national law by June 2022; check the European Commission's pages and your national law for what applies to you and from when.
+- In the European Union, the European Accessibility Act sets accessibility requirements for a range of products and services, including e-books, e-commerce and banking services. Member States had to bring it into national law by June 2022, and its requirements have applied since 28 June 2025, with some transition periods. Check the European Commission's pages and your national law for what applies to you.
 
 :::warning Common mistake
 "We meet WCAG, so we are legally safe and every learner is included." Conformance is strong evidence of good practice, but laws differ between countries and change over time, and a page can conform while still being hard to use for a particular learner. This course is not legal advice; ask your institution's accessibility or legal team which rules apply to you.
@@ -862,6 +862,8 @@ When you build a course, decide alt text while you write the lesson, not afterwa
 - the microscope photo (\`id="microscope"\`) has meaningful, non-empty alt text that does **not** start with "Image of"
 - the search button's icon (\`id="search-icon"\`) has alt text that describes the action, containing the word "Search"
 - the results chart (\`id="results-chart"\`) sits inside a \`<figure>\` with a \`<figcaption>\`, and the same figure contains a \`<table>\` of the data with at least two column headers marked \`<th scope="col">\`
+- the chart's \`alt\` gives its main message: it names the highest group and its score (include "Group C" and "77")
+- the table holds all three values in \`<td>\` cells, each written with "%"
 
 Use these synthetic results for the table: Group A 64%, Group B 71%, Group C 77%.`,
             starter: `<h2>Week 3: Preparing a slide</h2>
@@ -929,6 +931,29 @@ Use these synthetic results for the table: Group A 64%, Group B 71%, Group C 77%
                 description: "The figure contains a data table with column headers",
                 selector: "figure table th[scope=\"col\"]",
                 min: 2,
+              },
+              {
+                description: "The chart alt gives the highest score",
+                selector: "img#results-chart[alt*=\"77\"]",
+              },
+              {
+                description: "The chart alt names the highest group",
+                selector: "img#results-chart[alt*=\"group c\" i]",
+              },
+              {
+                description: "The table holds Group A's value",
+                selector: "figure table td",
+                text: "64%",
+              },
+              {
+                description: "The table holds Group B's value",
+                selector: "figure table td",
+                text: "71%",
+              },
+              {
+                description: "The table holds Group C's value",
+                selector: "figure table td",
+                text: "77%",
               },
             ],
             hints: [
@@ -1050,7 +1075,7 @@ Today we look at how temperature affects reaction rate.
 Walk through it: \`controls\` gives every learner keyboard-operable play, pause and volume controls; \`kind="captions"\` tells the player these are captions, not subtitles; \`srclang\` and \`label\` let learners choose the track; and the transcript link sits right below the player with descriptive link text.
 :::
 
-Avoid \`autoplay\`. Audio that starts on its own talks over a screen reader, and 1.4.2 Audio Control requires a way to pause or stop audio that plays automatically for more than three seconds.
+Avoid \`autoplay\`. Audio that starts on its own talks over a screen reader, and 1.4.2 Audio Control requires a way to pause or stop audio that plays automatically for more than three seconds, or to control its volume separately from the system volume.
 
 :::warning Common mistake
 Publishing automatic captions without editing them. Speech recognition often gets technical vocabulary, names and formulas wrong, which are exactly the words learners need. Treat auto-captions as a first draft and have someone correct them before release.
@@ -1255,7 +1280,7 @@ Learning platforms let teachers pick theme colours. A small contrast function li
             type: "code",
             language: "javascript",
             title: "Optional coding extension: Build a contrast checker for course themes",
-            prompt: `**Optional coding extension.** This exercise needs basic JavaScript (functions, if/else, arrays and objects). Not writing code? Do this instead: take three colour pairs from a course theme you use (or #767676, #999999 and #ffffff text, each on a #0b5394 or #ffffff background), measure each ratio with a contrast checker, such as the one in your browser's developer tools, and record in a table: the pair, its ratio, normal or large text, and whether it meets 4.5:1 or 3:1 without rounding.
+            prompt: `**Optional coding extension.** This exercise needs basic JavaScript (functions, if/else, arrays and objects). Not writing code? Do this instead: take three colour pairs from a course theme you use (or these three pairs: #767676 on #ffffff, #999999 on #ffffff and #ffffff on #0b5394), measure each ratio with a contrast checker, such as the one in your browser's developer tools, and record in a table: the pair, its ratio, normal or large text, and whether it meets 4.5:1 or 3:1 without rounding.
 
 A course theme editor needs to warn teachers about low-contrast colour pairs. Colours arrive as strings in the form \`"#rrggbb"\` (six hex digits, upper or lower case).
 
@@ -1544,7 +1569,7 @@ Every page in a learning platform repeats the same header, course menu and bread
 </body>
 \`\`\`
 
-The link must be the first focusable element. It can be visually hidden until it receives focus, but it must appear when focused.
+Make the link the first focusable element, so one press of Tab reaches it. It can be visually hidden until it receives focus, but it must appear when focused. 2.4.1 Bypass Blocks can also be met with headings or landmarks, but a skip link is what helps sighted keyboard users.
 
 :::example Making a drag-and-drop activity operable
 A sequencing activity asks learners to drag four steps of the water cycle into order. With only dragging, it fails 2.1.1 for keyboard users and 2.5.7 for pointer users who cannot drag. A robust alternative keeps the list as an ordered list and adds a "Move up" and a "Move down" button to each item:
@@ -1575,15 +1600,21 @@ A short script makes the buttons work. One click listener on the list handles ev
     const button = event.target.closest("button");
     if (!button) return;
     const item = button.closest("li");
-    if (button.textContent === "Move up" && item.previousElementSibling) {
+    const up = button.textContent === "Move up";
+    let moved = false;
+    if (up && item.previousElementSibling) {
       list.insertBefore(item, item.previousElementSibling);
-    } else if (button.textContent === "Move down" && item.nextElementSibling) {
+      moved = true;
+    } else if (!up && item.nextElementSibling) {
       list.insertBefore(item.nextElementSibling, item);
+      moved = true;
     }
     button.focus();
     const items = Array.from(list.children);
     const name = item.firstChild.textContent.trim();
-    status.textContent = name + " moved to position " + (items.indexOf(item) + 1) + " of " + items.length;
+    status.textContent = moved
+      ? name + " moved to position " + (items.indexOf(item) + 1) + " of " + items.length
+      : name + (up ? " is already first" : " is already last");
   });
 </script>
 \`\`\`
@@ -1622,7 +1653,7 @@ Before publishing a course page, put your mouse away and complete the page's mai
 - the \`<main>\` element has \`id="main-content"\`
 - the clickable \`<div>\` is replaced by a real \`<button>\` with the text "Start quiz", and no \`div\` or \`span\` has an \`onclick\` attribute
 - no element has a positive \`tabindex\`
-- the CSS no longer contains \`outline: none\`, and instead styles \`:focus-visible\`
+- the CSS no longer removes the outline (no \`outline: none\`, \`outline: 0\` or \`outline: 0px\`), and instead styles \`:focus-visible\`
 - each step in the ordering activity (\`#cycle-steps\`) has a "Move up" and a "Move down" button as a keyboard and single-pointer alternative to dragging`,
             starter: `<!DOCTYPE html>
 <html lang="en">
@@ -1665,7 +1696,7 @@ Before publishing a course page, put your mouse away and complete the page's mai
   </header>
   <main id="main-content">
     <h1>Week 4: The water cycle</h1>
-    <p>Put the steps in the right order. Drag them, or use the Move up and Move down buttons.</p>
+    <p>Put the steps in the right order using the Move up and Move down buttons.</p>
     <ol id="cycle-steps">
       <li>Condensation <button type="button">Move up</button> <button type="button">Move down</button></li>
       <li>Evaporation <button type="button">Move up</button> <button type="button">Move down</button></li>
@@ -1706,6 +1737,83 @@ Before publishing a course page, put your mouse away and complete the page's mai
                 description: "The CSS no longer removes the outline",
                 selector: "style",
                 text: "outline: none",
+                min: 0,
+                max: 0,
+              },
+              {
+                description: "No outline:none written without a space",
+                selector: "style",
+                text: "outline:none",
+                min: 0,
+                max: 0,
+              },
+              {
+                description: "No outline: 0; declaration",
+                selector: "style",
+                text: "outline: 0;",
+                min: 0,
+                max: 0,
+              },
+              {
+                description: "No outline:0; declaration",
+                selector: "style",
+                text: "outline:0;",
+                min: 0,
+                max: 0,
+              },
+              {
+                description: "No outline: 0 followed by a space, such as outline: 0 !important",
+                selector: "style",
+                text: "outline: 0 ",
+                min: 0,
+                max: 0,
+              },
+              {
+                description: "No outline:0 followed by a space",
+                selector: "style",
+                text: "outline:0 ",
+                min: 0,
+                max: 0,
+              },
+              {
+                description: "No outline: 0 at the end of a line",
+                selector: "style",
+                text: "outline: 0\n",
+                min: 0,
+                max: 0,
+              },
+              {
+                description: "No outline:0 at the end of a line",
+                selector: "style",
+                text: "outline:0\n",
+                min: 0,
+                max: 0,
+              },
+              {
+                description: "No outline: 0 straight before a closing brace",
+                selector: "style",
+                text: "outline: 0}",
+                min: 0,
+                max: 0,
+              },
+              {
+                description: "No outline:0 as the last declaration",
+                selector: "style",
+                text: "outline:0}",
+                min: 0,
+                max: 0,
+              },
+              {
+                description: "No outline: 0px",
+                selector: "style",
+                text: "outline: 0px",
+                min: 0,
+                max: 0,
+              },
+              {
+                description: "No outline:0px written without a space",
+                selector: "style",
+                text: "outline:0px",
                 min: 0,
                 max: 0,
               },
@@ -1797,7 +1905,7 @@ Before publishing a course page, put your mouse away and complete the page's mai
 **2.2.1 Timing Adjustable** (Level A) says that for each time limit set by the content, at least one of these is true:
 
 - **Turn off:** the learner can turn the limit off before meeting it.
-- **Adjust:** the learner can adjust it over a range of at least ten times the default.
+- **Adjust:** the learner can adjust it, before meeting it, over a range of at least ten times the default.
 - **Extend:** the learner is warned before time runs out, given at least 20 seconds to extend it with a simple action, and can extend it at least ten times.
 
 There are exceptions: real-time events such as a live auction, limits longer than 20 hours, and limits that are **essential**, meaning that extending them would invalidate the activity.
@@ -1836,13 +1944,16 @@ The \`prefers-reduced-motion\` media query lets you respect a learner's operatin
 
 \`\`\`css
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
 }
 \`\`\`
+
+The iteration count matters. Without it, an infinite animation keeps looping every 0.01 milliseconds and can flicker.
 
 ## Real-world application
 
@@ -1931,18 +2042,18 @@ function meetsTimingAdjustable(policy) {
               prompt: "Which change best meets 2.2.1 and the learners' needs?",
               scenario: "A history course has a 15-minute timed quiz on the causes of a war. It tests understanding, not speed. Two synthetic learners have agreed extra-time accommodations, which the teacher keeps forgetting to apply.",
               options: [
-                "Turn on webcam proctoring so the time limit can be shortened and enforced fairly",
+                "Give everyone a fixed 25 minutes so nobody needs a separate setting",
                 "Apply stored accommodations automatically and allow extension or turning off",
                 "Keep the limit, and send the teacher an automatic reminder to adjust it before each quiz",
-                "Remove the quiz from the course",
+                "Warn everyone one minute before the end, then submit automatically",
               ],
               answer: 1,
               explain: "The limit is not essential, so it should be adjustable, and stored accommodations should apply automatically.",
               feedback: [
-                "Surveillance adds barriers and privacy risk and does nothing to make the timing adjustable.",
+                "A longer fixed limit still cannot be adjusted, and it may be too short for some learners.",
                 "Correct: speed is not being assessed, so the limit should be adjustable, and stored accommodations should not depend on memory.",
                 "A reminder still relies on someone acting each time, and other learners still cannot adjust the limit.",
-                "Removing assessment avoids the problem instead of solving it.",
+                "A warning with no way to extend the limit does not meet 2.2.1.",
               ],
             },
             {
@@ -2114,7 +2225,7 @@ After:
 >
 > Check your work against the week 2 marking rubric (link: "Week 2 marking rubric") before you submit.
 
-The second version gives the action, the deadline with its time zone, numbered steps and a rubric link named for where it goes. It is shorter as well as clearer.
+The second version gives the action, the deadline with its time zone, numbered steps and a rubric link named for where it goes. It is longer, but far clearer.
 :::
 
 ## The criteria behind it
@@ -2130,7 +2241,7 @@ The second version gives the action, the deadline with its time zone, numbered s
 | 3.2.4 Consistent Identification | AA | The same function has the same name everywhere ("Submit", not "Send" on one page) |
 | 3.2.6 Consistent Help | A | Help links, such as "Contact your tutor", stay in the same relative place |
 
-Screen reader users often list all links on a page to navigate. A list of "click here, click here, read more" tells them nothing, which is why link text should make sense on its own.
+Screen reader users often list all links on a page to navigate. A list of "click here, click here, read more" tells them nothing, which is why link text should make sense on its own. At Level A, 2.4.4 lets the surrounding sentence or table cell supply the purpose. Requiring the link text alone to do so is 2.4.9 Link Purpose (Link Only), Level AAA. It is still the better habit.
 
 Language markup changes how speech synthesis pronounces words. Without \`lang="fr"\`, an English voice reads a French quotation with English pronunciation, which can make it unintelligible:
 
@@ -2322,7 +2433,7 @@ Connect the error message to the field with \`aria-describedby\` and mark the fi
          aria-invalid="true" aria-describedby="learner-id-error">
   <p id="learner-id-error">Error: enter your learner ID in the format learner-0042.</p>
 
-  <p role="status">Answer to question 1 saved.</p>
+  <p role="status"></p> <!-- the autosave script writes "Answer to question 1 saved." here -->
   <button type="submit">Review answers</button>
 </form>
 \`\`\`
@@ -2662,6 +2773,15 @@ When you review a plugin or template, open the browser's accessibility inspector
               {
                 description: "The menu toggle is a button with aria-expanded and aria-controls",
                 selector: "nav button#menu-toggle[aria-expanded][aria-controls=\"module-list\"]",
+              },
+              {
+                description: "The module list is a <ul> with id=\"module-list\"",
+                selector: "ul#module-list",
+              },
+              {
+                description: "At least two <h2> section headings",
+                selector: "h2",
+                min: 2,
               },
               {
                 description: "Exactly one <h1>",
@@ -3093,6 +3213,12 @@ Three short manual tests find most serious problems:
 2. **Screen reader.** Use one you can access, such as NVDA on Windows or VoiceOver on macOS or iOS. List the headings and landmarks, tab through the form and listen to how each control is announced: name, role and state. Trigger an error and a save message and check they are announced.
 3. **Zoom and reflow.** Zoom to 200% and then 400%. 1.4.10 Reflow (Level AA) expects content to work at a width equivalent to 320 CSS pixels, which is what a 1280-pixel-wide window becomes at 400%, without scrolling in two directions.
 
+The basic screen reader commands for test 2:
+
+- **NVDA:** start it with Ctrl+Alt+N (needs the desktop shortcut) and quit with Insert+Q, then Enter. Press H for the next heading, D for the next landmark and Insert+F7 for a list of elements. Ctrl silences speech.
+- **VoiceOver on macOS:** press Command+F5 to turn it on or off. Press Control+Option+U to open the rotor, then use the arrow keys to browse headings or landmarks.
+- **VoiceOver on iPhone:** turn it on or off in Settings > Accessibility > VoiceOver. Swipe right for the next item and double-tap to activate it. Rotate two fingers on the screen, like a dial, until you hear "Headings", then swipe up or down to move between headings. You can add other rotor items in the VoiceOver settings, under Rotor.
+
 ## Recording findings
 
 A finding someone else can act on has:
@@ -3452,7 +3578,7 @@ Close every audit with two lists: the remediation plan, which brings the course 
 
 **1. Why accessibility matters in digital learning.** The social model places disability in the mismatch between people and design, which gives you something to fix. Barriers can be permanent, temporary or situational, and the same fix often serves all three. Learners use screen readers, magnification, switch access, voice control, captions and keyboard-only input, and assistive technology reads the accessibility tree: role, name, state and value. WCAG 2.2 has four principles (POUR), thirteen guidelines and testable success criteria at Levels A, AA and AAA. Level AA is the usual target, and laws in many countries refer to WCAG.
 
-**2. Perceivable.** Alt text conveys an image's purpose in context; decorative images get \`alt=""\`; charts and diagrams need a short alt plus a data table or description. Prerecorded lectures need captions and audio description or a descriptive transcript, and describing visuals as you present is the cheapest way to provide description. Colour must never be the only cue. Text needs 4.5:1 contrast (3:1 for large text), calculated with relative luminance and (L1 + 0.05) / (L2 + 0.05), never rounded.
+**2. Perceivable.** Alt text conveys an image's purpose in context; decorative images get \`alt=""\`; charts and diagrams need a short alt plus a data table or description. Prerecorded lectures need captions and, at Level AA, audio description (1.2.5); a descriptive transcript alone meets only Level A (1.2.3). Describing visuals as you present is the cheapest way to provide description. Colour must never be the only cue. Text needs 4.5:1 contrast (3:1 for large text), calculated with relative luminance and (L1 + 0.05) / (L2 + 0.05), never rounded.
 
 **3. Operable.** Everything works with the keyboard, focus is visible, never trapped and never fully hidden, and a skip link bypasses repeated navigation. Drag-and-drop needs a single-pointer alternative and targets need to be at least 24 by 24 CSS pixels or meet an exception. Time limits must be adjustable unless essential, and time accommodations should be stored per learner and applied automatically. Moving content needs a pause control and nothing may flash more than three times a second.
 
@@ -3712,9 +3838,11 @@ Here is the current page. It is entirely fictional and contains no real learner 
 
 The chart shows a synthetic population survey: rabbits 120 in year 1, 95 in year 2 and 60 in year 3; foxes 8, 11 and 14 over the same years. The quiz timer cannot be paused or extended, and speed is not what the quiz measures.
 
+No image, video or transcript files are provided, so the page will show broken media. That is expected. Write a short sample \`captions.vtt\` and transcript yourself (three or four cues about food webs are enough) and link them from your page. You are assessed on the markup and the text alternatives, not on the recording.
+
 Produce three deliverables:
 
-1. **An audit report** listing every finding with an id, the WCAG 2.2 success criterion (number, name and level), a severity rating (critical, high, medium or low, with the definitions from this course), the impact on learners and a recommended fix. Note which findings an automated tool would catch and which needed manual checks.
+1. **An audit report** listing every finding with an id, the WCAG 2.2 success criterion (number, name and level), a severity rating (critical, high, medium or low, with the definitions from this course), the impact on learners and a recommended fix. Note which findings an automated tool would catch and which needed manual checks. A link that makes sense only with its sentence, such as "here", can pass 2.4.4: if you report it, cite 2.4.9 Link Purpose (Link Only), Level AAA, and label it best practice.
 2. **A remediated HTML page** that fixes every finding, using semantic HTML first and ARIA only where needed.
 3. **A remediation plan** that groups the fixes, orders them by priority, assigns an owner role, effort and target, and says how each will be verified. Include at least two UDL opportunities beyond conformance.
 
@@ -3810,7 +3938,7 @@ Use only synthetic data throughout. If you test with other people, do not record
       {
         name: "Timer accommodation",
         steps: "Review the quiz timing design in the plan or prototype.",
-        expected: "The time limit can be turned off, adjusted by at least ten times or extended with warning, and stored learner accommodations apply automatically.",
+        expected: "The time limit can be turned off or adjusted by at least ten times before it starts, or extended with warning, and stored learner accommodations apply automatically.",
       },
     ],
     rubric: [
@@ -3863,7 +3991,7 @@ Use only synthetic data throughout. If you test with other people, do not record
         },
       },
     ],
-    estimatedMinutes: 150,
+    estimatedMinutes: 270,
     stretch: [
       "Write a short accessibility statement for the page, listing any known remaining issues and how learners can request alternatives",
       "Turn your contrast function into a small command-line or browser tool that checks every colour pair in a theme file",
@@ -3897,7 +4025,7 @@ Use only synthetic data throughout. If you test with other people, do not record
         type: "single",
         prompt: "What does a screen reader rely on to announce \"Submit quiz, button\"?",
         options: [
-          "The page's URL",
+          "The button's id attribute, such as submit-quiz",
           "The CSS class name, such as .submit-button",
           "The button's colour and the icon drawn inside it",
           "The accessibility tree's role and name",
@@ -3905,7 +4033,7 @@ Use only synthetic data throughout. If you test with other people, do not record
         answer: 3,
         explain: "The browser exposes role and accessible name through the accessibility tree.",
         feedback: [
-          "The URL does not describe controls.",
+          "An id serves scripts and styles; it is not announced as a name or role.",
           "Class names are not exposed to assistive technology.",
           "Colour and drawn icons are not exposed as a role or name.",
           "Correct: the browser exposes role and accessible name through the accessibility tree, which the screen reader reads.",
@@ -3937,20 +4065,20 @@ Use only synthetic data throughout. If you test with other people, do not record
       },
       {
         type: "single",
-        prompt: "A purely decorative divider image should have which markup?",
+        prompt: "A custom score slider can be set by dragging its handle or with the arrow keys. Pointer users have no way to set it without dragging. Which criterion does this fail?",
         options: [
-          "<img src=\"line.svg\" alt=\"\">",
-          "<img src=\"line.svg\" alt=\"line\">",
-          "<img src=\"line.svg\">",
-          "<img src=\"line.svg\" alt=\"decorative image of a line\">",
+          "2.5.7 Dragging Movements",
+          "2.1.1 Keyboard",
+          "2.4.7 Focus Visible",
+          "2.5.8 Target Size (Minimum)",
         ],
         answer: 0,
-        explain: "An empty alt tells assistive technology to skip the image.",
+        explain: "2.5.7 asks for a single-pointer way to do the job without dragging. Keyboard support meets 2.1.1 but does not help a pointer user who cannot drag.",
         feedback: [
-          "Correct: an empty alt tells assistive technology to skip a purely decorative image.",
-          "This adds noise for an image with no information.",
-          "Missing alt fails 1.1.1.",
-          "Verbose and still noise.",
+          "Correct: pointer users need a way without dragging, such as plus and minus buttons.",
+          "The arrow keys already operate the slider, so this keyboard requirement is met.",
+          "Nothing in the description says the focus indicator is hidden.",
+          "Target size concerns how big the handle is, not whether it must be dragged.",
         ],
       },
       {
@@ -3981,20 +4109,20 @@ Use only synthetic data throughout. If you test with other people, do not record
       },
       {
         type: "single",
-        prompt: "Body text has a computed contrast ratio of 4.48:1 against its background. What is the correct verdict for 1.4.3?",
+        prompt: "Which of these links fails 2.4.4 Link Purpose (In Context)?",
         options: [
-          "Pass, because it rounds to 4.5",
-          "It cannot be judged until the text is also tested against the AAA 7:1 threshold",
-          "Fail, because 4.48 is below 4.5 and ratios are not rounded",
-          "Pass, because 3:1 applies to all text",
+          "\"here\" in the sentence \"The week 3 transcript is available here\"",
+          "\"PDF\" in a table row whose header cell reads \"Week 3 lab manual\"",
+          "\"Read more\" alone in its own paragraph, under a decorative banner",
+          "\"Rubric\" in a list item that reads \"Week 2 marking: Rubric\"",
         ],
         answer: 2,
-        explain: "Normal text needs at least 4.5:1, and values are never rounded up.",
+        explain: "At Level A the surrounding sentence, table headers or list item can supply a link's purpose. A lone \"Read more\" has no such context.",
         feedback: [
-          "Rounding is not allowed.",
-          "AA has its own threshold, so the AAA level is not needed for this verdict.",
-          "Correct: normal text needs at least 4.5:1 and ratios are not rounded up, so 4.48 fails.",
-          "3:1 is for large-scale text only.",
+          "The sentence says what the link opens, so it passes at Level A.",
+          "The row header supplies the purpose of a link in a table cell.",
+          "Correct: nothing in the link, its paragraph or a list or table says what it opens.",
+          "The list item text supplies the purpose.",
         ],
       },
       {
@@ -4013,20 +4141,20 @@ Use only synthetic data throughout. If you test with other people, do not record
       {
         type: "scenario",
         prompt: "Which design best meets 2.2.1 Timing Adjustable?",
-        scenario: "A 20-minute knowledge quiz (speed is not assessed) is used by learners with stored time accommodations of 1.25 and 1.5, and some learners with untimed assessments.",
+        scenario: "A course site signs learners out after 15 minutes without a page load. On the essay assignment page, typing does not count as activity, so a learner who writes slowly with a switch device is signed out mid-essay. The site owner wants to keep a time-out for security.",
         options: [
-          "Require webcam monitoring for learners with extra time, to protect integrity",
-          "Keep a fixed 20 minutes for fairness",
-          "Give everyone a fixed 30 minutes instead of 20",
-          "Apply stored accommodations automatically and let anyone extend or turn off the limit",
+          "Save the draft on the server, then sign learners out at 15 minutes with no warning",
+          "Show a countdown clock on the page so that learners can plan around the 15 minutes",
+          "Raise the time-out to 60 minutes on every page so that most essays can be finished",
+          "Warn two minutes before sign-out and let one key press extend it, as often as needed",
         ],
         answer: 3,
-        explain: "The limit is not essential, so it must be adjustable, and stored accommodations should apply automatically.",
+        explain: "A session time-out is a time limit. One way to meet 2.2.1 is to warn the learner, give at least 20 seconds to extend the limit with a simple action, and allow at least ten extensions. Saving the draft as well is good practice.",
         feedback: [
-          "Surveillance is intrusive, adds barriers and does not address timing.",
-          "A fixed non-essential limit fails 2.2.1.",
+          "Saving the draft limits the damage, but the learner still cannot turn off, adjust or extend the limit.",
+          "A clock makes the limit visible, but it gives the learner no way to change it.",
           "A longer fixed limit is still not adjustable, and may still be too short for some learners.",
-          "Correct: the limit is not essential, so it must be adjustable, and stored accommodations should apply automatically.",
+          "Correct: a warning, enough time to respond and a simple, repeatable extension meet 2.2.1 while the time-out stays in place.",
         ],
       },
       {
@@ -4048,21 +4176,22 @@ Use only synthetic data throughout. If you test with other people, do not record
         ],
       },
       {
-        type: "single",
-        prompt: "What does the first rule of ARIA advise?",
+        type: "scenario",
+        prompt: "Which entry maps the autoplay problem correctly?",
+        scenario: "An audit of a course page finds `<video src=\"week5.mp4\" autoplay></video>`. The recording is a 12-minute narrated lecture, and the page offers no way to pause it or change its volume.",
         options: [
-          "Prefer native HTML over repurposing elements with ARIA",
-          "Add ARIA roles to interactive elements so their purpose is announced",
-          "Add ARIA to native elements to make their roles explicit",
-          "Use ARIA attributes in place of HTML ones, since screen readers prefer ARIA",
+          "1.4.2 Audio Control (A): sound starts by itself with no way to stop it",
+          "2.3.1 Three Flashes (A): moving pictures start without being asked for",
+          "3.2.1 On Focus (A): playback starts before the learner chooses it",
+          "1.2.2 Captions (Prerecorded) (A): the sound starts before captions show",
         ],
         answer: 0,
-        explain: "Native elements bring roles and behaviour; ARIA should fill gaps HTML cannot.",
+        explain: "1.4.2 covers audio that plays automatically for more than three seconds without a way to pause, stop or separately control it.",
         feedback: [
-          "Correct: native elements bring roles and keyboard behaviour; ARIA should fill gaps HTML cannot.",
-          "Unnecessary ARIA can override good native semantics.",
-          "Native elements already expose their roles; repeating them is redundant and can introduce mistakes.",
-          "Screen readers read the same accessibility tree either way; native HTML is preferred because it brings behaviour too.",
+          "Correct: the narration runs far longer than three seconds and cannot be paused or turned down.",
+          "2.3.1 is about flashing more than three times in a second, not about autoplay.",
+          "3.2.1 is about a change of context when an element receives focus. Nothing here depends on focus.",
+          "1.2.2 asks for captions to exist. It does not govern when playback starts.",
         ],
       },
       {

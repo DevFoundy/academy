@@ -6,7 +6,7 @@ export default {
   subtitle: "Derivatives, gradients and backpropagation, derived and checked",
   summary:
     "The calculus underneath model training: limits, derivative rules, gradients, Jacobians, convergence of gradient descent, the gradients of standard losses, backpropagation derived on a computational graph, and integrals as expectations.",
-  description: `Every time a model trains, a computer evaluates thousands of derivatives. This course teaches the mathematics behind that: what a derivative is, why the rules for computing one are true, how they extend to functions of many variables, and how backpropagation computes every gradient in a network at the cost of about one extra pass.
+  description: `Every time a model trains, a computer evaluates thousands of derivatives. This course teaches the mathematics behind that: what a derivative is, why the rules for computing one are true, how they extend to functions of many variables, and how backpropagation computes every gradient in a network at a small constant multiple of the cost of one forward pass.
 
 You start with functions and rates of change measured with numbers, build the derivative from a limit, and justify the rules you will rely on: the power, product and chain rules. You then move to partial derivatives, gradients and Jacobians, and use them to analyse gradient descent: why it converges on a quadratic when the step size is below 2/L, and why it diverges when it is not. You derive the gradients of mean squared error, logistic regression and softmax with cross-entropy, then derive backpropagation on a computational graph and build a small automatic-differentiation engine in plain Python. The course ends with integrals as limits of Riemann sums and expectations as integrals.
 
@@ -438,18 +438,18 @@ The table suggests that sin(x)/x → 1 as x → 0. The SymPy lines confirm the h
                 "σ(z) = 1/(1 + exp(−z))",
                 "ReLU(z) = max(0, z)",
                 "The step function H(z), equal to 0 for z < 0 and 1 for z ≥ 0",
-                "g(z) = |z|/z for z ≠ 0, with g(0) = 0",
+                "f(z) = |z|",
                 "f(z) = z²",
               ],
-              answers: [0, 1, 4],
+              answers: [0, 1, 3, 4],
               feedback: [
                 "Yes: the sigmoid is continuous everywhere, with σ(0) = 0.5.",
                 "Yes: both one-sided limits at 0 are 0, which equals ReLU(0).",
                 "No: the left limit is 0 and the right limit is 1, so there is a jump.",
-                "No: the one-sided limits are −1 and 1, so the limit does not exist at 0.",
+                "Yes: both one-sided limits at 0 are 0, which equals |0|. The corner at 0 does not break continuity.",
                 "Yes: polynomials are continuous everywhere.",
               ],
-              explain: "Sigmoid, ReLU and z² have a limit at 0 equal to their value. The step function and |z|/z jump at 0.",
+              explain: "Sigmoid, ReLU, |z| and z² have a limit at 0 equal to their value. The step function jumps at 0.",
             },
           ],
           takeaways: [
@@ -723,7 +723,7 @@ def tangent_at(f, a):
               "lim_{x→3} f(x) = 6",
               "f is continuous at x = 3",
               "Defining f(3) = 6 would make f continuous at 3",
-              "Substituting x = 3 shows the limit is 0/0, which equals 1",
+              "The limit at 3 does not exist, because f(3) is undefined",
               "For x ≠ 3, f(x) = x + 3",
             ],
             answers: [0, 2, 4],
@@ -731,7 +731,7 @@ def tangent_at(f, a):
               "True: cancelling gives x + 3, which tends to 6.",
               "False: f(3) is undefined, so f cannot be continuous there.",
               "True: then f(3) would equal the limit, so the hole is removed.",
-              "False: 0/0 is undefined and is a signal to simplify, not a value.",
+              "False: a limit ignores the point itself, so it can exist where f is undefined. Here it is 6.",
               "True: (x − 3)(x + 3)/(x − 3) = x + 3 when x ≠ 3.",
             ],
             explain: "The function is x + 3 with a hole at 3. The limit is 6; filling the hole with 6 makes it continuous.",
@@ -785,7 +785,7 @@ def tangent_at(f, a):
     return slope, intercept`,
             answerLine: 3,
             fix: "    intercept = f(a) - slope * a",
-            explain: "Write h₀ for the value of f at a. The tangent is y = h₀ + slope·(x − a) = slope·x + (h₀ − slope·a), so the intercept subtracts slope·a.",
+            explain: "At x = a the tangent meets the graph, so slope·a + intercept equals the value of f at a. Rearranging, the intercept is that value minus slope·a.",
           },
           {
             type: "short",
@@ -1140,7 +1140,7 @@ after one step with rate 0.1: w = 1.8667
 ## Common mistakes
 
 - **Forgetting the inner derivative.** The derivative of (3x + 1)⁵ is 15(3x + 1)⁴, not 5(3x + 1)⁴. This is the single most common calculus bug in hand-written gradients.
-- **Evaluating the outer derivative at x instead of f(x).** For sin(x²) the outer derivative is cos(x²), not cos(x).
+- **Evaluating the outer derivative at x instead of f(x).** For (x² + 1)³ the outer derivative is 3(x² + 1)², not 3x².
 - **Differentiating with respect to the data.** In dL/dw, the data x and y are constants.
 - **Dropping the 1/n.** The derivative of a mean is the mean of the derivatives; forgetting 1/n scales every step by n.
 
@@ -1238,7 +1238,7 @@ The number e ≈ 2.71828 can be defined as the base for which the limit lim_{h�
 (e^(x+h) − eˣ)/h = eˣ · (eʰ − 1)/h  →  eˣ · 1 = eˣ
 \`\`\`
 
-So exp is its own derivative. With the chain rule, the derivative of exp(a·x) is a·exp(a·x), and the derivative of exp(−z) is −exp(−z).
+So exp is its own derivative. With the chain rule, the derivative of exp(a·x) is a·exp(a·x), and the derivative of exp(−z) is −exp(−z). Since 2 = exp(log 2), 2ˣ = exp(x·log 2), and its derivative is log 2 · 2ˣ ≈ 0.693 · 2ˣ.
 
 ## The logarithm
 
@@ -1266,7 +1266,7 @@ Now split it into two factors:
 
 The second factor is 1 − σ(z) because (1 + exp(−z) − 1)/(1 + exp(−z)) = 1 − 1/(1 + exp(−z)). This form is cheap: once you have computed σ(z) in the forward pass, its derivative costs one subtraction and one multiplication.
 
-Since σ(1 − σ) is a product of two numbers that add to 1, it is largest when both equal 1/2, at z = 0. So σ′(z) ≤ 1/4 for every z, and it decays fast: σ′(5) ≈ 0.0066. In a deep network the chain rule multiplies one such factor per layer. Ten sigmoid layers contribute a factor of at most (1/4)¹⁰ ≈ 10⁻⁶, so early layers barely learn. This is the **vanishing gradient** problem.
+Since σ(1 − σ) is a product of two numbers that add to 1, it is largest when both equal 1/2, at z = 0. So σ′(z) ≤ 1/4 for every z, and it decays fast: σ′(5) ≈ 0.0066. In a deep network the chain rule multiplies one such factor per layer. Ten sigmoid layers contribute a factor of at most (1/4)¹⁰ ≈ 10⁻⁶. The weights multiply in as well, so large weights can offset this or even make gradients explode, but with weights of ordinary size the σ′ factors usually win and the early layers barely learn. This is the **vanishing gradient** problem.
 
 ## tanh and softplus
 
@@ -1274,7 +1274,7 @@ Two relatives are worth knowing. tanh(z) = (exp(z) − exp(−z))/(exp(z) + exp(
 
 ## ReLU
 
-ReLU(z) = max(0, z) is z for z > 0 and 0 for z < 0, so its derivative is 1 for z > 0 and 0 for z < 0. At z = 0 the derivative does not exist (Lesson 3). Libraries choose a value there, usually 0. Any value in [0, 1] is a valid **subgradient**: the slope of a line through (0, 0) that stays on or below the graph. Since an input of exactly 0.0 is rare with real-valued data, the choice almost never matters. ReLU's derivative is 1 on the active side, so it does not shrink the gradient the way the sigmoid does, which is a main reason it became the default.
+ReLU(z) = max(0, z) is z for z > 0 and 0 for z < 0, so its derivative is 1 for z > 0 and 0 for z < 0. At z = 0 the derivative does not exist (Lesson 3). Libraries choose a value there, usually 0. Any value in [0, 1] is a valid **subgradient**: the slope of a line through (0, 0) that stays on or below the graph. In exact arithmetic an input of exactly 0 is rare, but in the 32-bit and 16-bit arithmetic used for training it does occur, and the choice can change the gradients. [One study](https://arxiv.org/abs/2106.12915) suggests that 0 works best for plain SGD. ReLU's derivative is 1 on the active side, so it does not shrink the gradient the way the sigmoid does, which is a main reason it became the default.
 
 ## Worked example
 
@@ -1457,7 +1457,7 @@ def relu_prime(z):
                 "The sigmoid is smooth everywhere; ReLU is the activation with a corner.",
                 "The weights, not the inputs, are the variables; their gradients are not zero by definition.",
               ],
-              explain: "Gradients reaching early layers pass through many sigmoid derivatives, each at most 0.25, so they vanish.",
+              explain: "Gradients reaching early layers pass through many sigmoid derivatives, each at most 0.25. Unless large weights offset these factors, the gradients vanish.",
             },
             {
               type: "single",
@@ -1475,7 +1475,7 @@ def relu_prime(z):
           ],
           takeaways: [
             "exp is its own derivative; (log x)′ = 1/x follows by differentiating exp(log x) = x.",
-            "σ′ = σ(1 − σ) ≤ 1/4, so stacked sigmoids shrink gradients: the vanishing gradient problem.",
+            "σ′ = σ(1 − σ) ≤ 1/4, so stacked sigmoids tend to shrink gradients: the vanishing gradient problem.",
             "ReLU′ is 1 for positive inputs and 0 for negative ones, with 0 as the usual convention at 0.",
           ],
         },
@@ -1720,15 +1720,15 @@ plt.show()
               "f′(x) = 4x³ − 4x",
               "x = 0 is a local maximum",
               "f is convex on its whole domain",
-              "The minima are at x = 1 and x = −1",
+              "The only minimum is at x = 1",
               "The second-derivative test is inconclusive at 0",
             ],
-            answers: [0, 1, 3],
+            answers: [0, 1],
             feedback: [
               "True: power rule on each term.",
               "True: f″(0) = −4 < 0.",
               "False: f″(0) = −4 < 0, so f curves down near 0.",
-              "True: f′(±1) = 0 and f″(±1) = 8 > 0.",
+              "False: x = −1 is a minimum too, since f′(±1) = 0 and f″(±1) = 8 > 0.",
               "False: f″(x) = 12x² − 4, so f″(0) = −4, which is conclusive.",
             ],
             explain: "f′ = 4x(x − 1)(x + 1) and f″ = 12x² − 4: maxima where f″ < 0 (x = 0), minima where f″ > 0 (x = ±1); f is not convex.",
@@ -2118,7 +2118,7 @@ plt.show()
 ## Common mistakes
 
 - **Using a direction that is not a unit vector.** D_u f = ∇f · **u** only for ‖**u**‖ = 1. Normalise first.
-- **Thinking the gradient points at the minimum.** It points in the locally steepest direction, which for elongated contours can be far from the direction of the minimum. Lesson 12 shows the zig-zag this causes.
+- **Thinking the gradient points at the minimum.** It points uphill, towards higher values. Even −∇f, the steepest descent direction, can aim far from the minimum when the contours are elongated. Lesson 12 shows the zig-zag this causes.
 - **Stepping along +∇L.** That climbs. Gradient descent subtracts the gradient.
 - **Forgetting the gradient's shape.** ∇L has one entry per parameter, matching **w**.
 
@@ -2216,17 +2216,17 @@ def directional_derivative(f, v, u):
                 "It is perpendicular to the level set of f through the point",
                 "Its length is the largest directional derivative at the point",
                 "It points directly at the minimum of f",
-                "It is a single number when f has many inputs",
+                "It has one entry for each input variable of f",
               ],
-              answers: [0, 1, 2],
+              answers: [0, 1, 2, 4],
               feedback: [
                 "True: by Cauchy–Schwarz, ∇f · u is largest when u is parallel to ∇f.",
                 "True: moving along the level set gives zero rate, so that direction is perpendicular to ∇f.",
                 "True: the maximum of ∇f · u over unit vectors is ‖∇f‖.",
-                "False: it points in the locally steepest direction, which for elongated contours is not towards the minimum.",
-                "False: the gradient has one entry per input variable.",
+                "False: ∇f points uphill, towards higher values. Even −∇f, the steepest descent direction, need not aim at the minimum when the contours are elongated.",
+                "True: it collects the partial derivatives, one per input.",
               ],
-              explain: "Steepest ascent direction, length equal to the steepest rate, perpendicular to contours; it is a vector, and it need not point at the minimum.",
+              explain: "Steepest ascent direction, length equal to the steepest rate, perpendicular to contours; it is a vector with one entry per input. It points uphill, not at the minimum.",
             },
           ],
           takeaways: [
@@ -2412,6 +2412,7 @@ def neuron_grads(w1, w2, b, x1, x2, y):
             tests: [
               { name: "worked example values", check: "all(abs(u - v) < 1e-6 for u, v in zip(neuron_grads(0.5, -0.25, 0.1, 1, 2, 1), (0.225645, -0.236918, -0.473835, -0.236918)))" },
               { name: "dw1 matches a central difference", check: "abs(neuron_grads(0.3, 0.7, -0.2, 1.5, -0.5, 0)[1] - (neuron_grads(0.3 + 1e-6, 0.7, -0.2, 1.5, -0.5, 0)[0] - neuron_grads(0.3 - 1e-6, 0.7, -0.2, 1.5, -0.5, 0)[0]) / 2e-6) < 1e-8" },
+              { name: "dw2 matches a central difference", check: "abs(neuron_grads(0.3, 0.7, -0.2, 1.5, -0.5, 0)[2] - (neuron_grads(0.3, 0.7 + 1e-6, -0.2, 1.5, -0.5, 0)[0] - neuron_grads(0.3, 0.7 - 1e-6, -0.2, 1.5, -0.5, 0)[0]) / 2e-6) < 1e-8" },
               { name: "db matches a central difference", check: "abs(neuron_grads(0.3, 0.7, -0.2, 1.5, -0.5, 0)[3] - (neuron_grads(0.3, 0.7, -0.2 + 1e-6, 1.5, -0.5, 0)[0] - neuron_grads(0.3, 0.7, -0.2 - 1e-6, 1.5, -0.5, 0)[0]) / 2e-6) < 1e-8" },
             ],
             hints: [
@@ -2909,9 +2910,9 @@ eta=0.21  factor=-1.10  errors:  -1.100   1.210  -1.331   1.464  -1.611   1.772
 
 ## Common mistakes
 
-- **Assuming a smaller learning rate is always safe and fine.** It is safe, but with η far below 1/L progress along flat directions crawls.
+- **Assuming a smaller learning rate is always better.** It is stable, but with η far below 1/L progress along flat directions crawls.
 - **Using the wrong curvature.** The limit is set by the largest eigenvalue of the Hessian, not the average and not the smallest.
-- **Expecting monotone loss with any convergent step.** For 1/L < η < 2/L the parameters overshoot; on a quadratic the loss still falls, but the iterates alternate sides.
+- **Expecting the weights to approach from one side at every stable step.** For 1/L < η < 2/L the parameters overshoot; on a quadratic the loss still falls, but the iterates alternate sides.
 - **Blaming the gradient for divergence.** A correct gradient with η > 2/L diverges. Check the step size first.
 
 ## Practice problems
@@ -2966,6 +2967,8 @@ def max_stable_lr(eigenvalues):
             tests: [
               { name: "returns steps + 1 iterates", check: "len(gradient_descent(lambda w: [w[0], 10 * w[1]], [1.0, 1.0], 0.15, 10)) == 11" },
               { name: "first step matches the update rule", check: "all(abs(u - v) < 1e-12 for u, v in zip(gradient_descent(lambda w: [w[0], 10 * w[1]], [1.0, 1.0], 0.15, 1)[1], [0.85, -0.5]))" },
+              { name: "path keeps w0 and every iterate", check: "(lambda p: list(p[0]) == [1.0, 1.0] and all(abs(u - v) < 1e-12 for u, v in zip(p[1], [0.85, -0.5])) and all(abs(u - v) < 1e-12 for u, v in zip(p[2], [0.7225, 0.25])))(gradient_descent(lambda w: [w[0], 10 * w[1]], [1.0, 1.0], 0.15, 2))" },
+              { name: "the caller's w0 is not changed", check: "(lambda s: (gradient_descent(lambda w: [w[0], 10 * w[1]], s, 0.15, 3), s)[1] == [1.0, 1.0])([1.0, 1.0])" },
               { name: "converges with lr = 0.15", check: "max(abs(c) for c in gradient_descent(lambda w: [w[0], 10 * w[1]], [1.0, 1.0], 0.15, 200)[-1]) < 1e-10" },
               { name: "diverges with lr = 0.21", check: "abs(gradient_descent(lambda w: [w[0], 10 * w[1]], [1.0, 1.0], 0.21, 60)[-1][1]) > 100" },
               { name: "stability limit is 2/10", check: "abs(max_stable_lr([1, 10]) - 0.2) < 1e-12 and abs(max_stable_lr([2, 4]) - 0.5) < 1e-12" },
@@ -3346,7 +3349,7 @@ central: [-0.341   0.2424  0.0986]
 ## Common mistakes
 
 - **Sign errors.** The gradient is p − y, not y − p. With y − p, gradient descent pushes the wrong way.
-- **Taking log 0.** If p rounds to exactly 0 or 1, the loss is infinite. Libraries compute cross-entropy from the logits, with log Σ exp shifted by the maximum, instead of from p.
+- **Taking log 0.** For z = 40, p rounds to exactly 1, and in Python \`math.log(1 - p)\` then raises a ValueError, even when its coefficient 1 − y is 0. Compute the loss from z instead. Substituting p = σ(z) gives ℓ = log(1 + exp(z)) − y·z, and the equal form ℓ = max(z, 0) − y·z + log(1 + exp(−|z|)) cannot overflow. \`math.log1p(x)\` computes log(1 + x) accurately. Libraries do the same for softmax, with log Σ exp shifted by the maximum.
 - **Multiplying by σ′ again.** The p(1 − p) factor has already cancelled. Adding it back gives the weak squared-error-style gradient.
 - **Forgetting that the softmax gradient touches every logit.** Even wrong classes get gradient pⱼ, not 0.
 
@@ -3379,7 +3382,7 @@ central: [-0.341   0.2424  0.0986]
 - grad_w is the list (1/n) Σᵢ (pᵢ − yᵢ)**x**ᵢ,
 - grad_b is (1/n) Σᵢ (pᵢ − yᵢ).
 
-Use \`math.exp\` and \`math.log\`. For the worked example, \`logistic_loss_grad([0.5, -0.5], 0.0, [[1, 2]], [1])\` returns about \`(0.974077, [-0.622459, -1.244919], -0.622459)\`.`,
+Compute each example's loss from z with the stable form ℓ = max(z, 0) − y·z + log(1 + exp(−|z|)), and p with the two-branch sigmoid from Lesson 6, so that very confident predictions such as z = 40 or z = −800 do not crash. Use \`math.exp\` and \`math.log1p\`. For the worked example, \`logistic_loss_grad([0.5, -0.5], 0.0, [[1, 2]], [1])\` returns about \`(0.974077, [-0.622459, -1.244919], -0.622459)\`.`,
             starter: `import math
 
 
@@ -3400,17 +3403,20 @@ def logistic_loss_grad(w, b, X, y):
     grad_b = 0.0
     for xi, yi in zip(X, y):
         z = sum(wj * xj for wj, xj in zip(w, xi)) + b
-        p = 1 / (1 + math.exp(-z))
-        loss += -(yi * math.log(p) + (1 - yi) * math.log(1 - p))
+        p = 1 / (1 + math.exp(-z)) if z >= 0 else math.exp(z) / (1 + math.exp(z))
+        loss += max(z, 0) - yi * z + math.log1p(math.exp(-abs(z)))
         for j in range(len(w)):
             grad_w[j] += (p - yi) * xi[j]
         grad_b += p - yi
     return loss / n, [g / n for g in grad_w], grad_b / n
 `,
             tests: [
-              { name: "worked example", check: "abs(logistic_loss_grad([0.5, -0.5], 0.0, [[1, 2]], [1])[0] - 0.974077) < 1e-6 and all(abs(u - v) < 1e-6 for u, v in zip(logistic_loss_grad([0.5, -0.5], 0.0, [[1, 2]], [1])[1], [-0.622459, -1.244919]))" },
+              { name: "worked example", check: "abs(logistic_loss_grad([0.5, -0.5], 0.0, [[1, 2]], [1])[0] - 0.974077) < 1e-6 and all(abs(u - v) < 1e-6 for u, v in zip(logistic_loss_grad([0.5, -0.5], 0.0, [[1, 2]], [1])[1], [-0.622459, -1.244919])) and abs(logistic_loss_grad([0.5, -0.5], 0.0, [[1, 2]], [1])[2] + 0.622459) < 1e-6" },
               { name: "averages over examples", check: "abs(logistic_loss_grad([0.0], 0.0, [[1], [3]], [1, 0])[2] - 0.0) < 1e-12 and abs(logistic_loss_grad([0.0], 0.0, [[1], [3]], [1, 0])[1][0] - 0.5) < 1e-12" },
               { name: "grad_w matches a central difference", check: "abs(logistic_loss_grad([0.2, -0.1], 0.3, [[1, 2], [0, -1], [2, 1]], [1, 0, 1])[1][1] - (logistic_loss_grad([0.2, -0.1 + 1e-6], 0.3, [[1, 2], [0, -1], [2, 1]], [1, 0, 1])[0] - logistic_loss_grad([0.2, -0.1 - 1e-6], 0.3, [[1, 2], [0, -1], [2, 1]], [1, 0, 1])[0]) / 2e-6) < 1e-8" },
+              { name: "grad_b matches a central difference", check: "abs(logistic_loss_grad([0.2, -0.1], 0.3, [[1, 2], [0, -1], [2, 1]], [1, 0, 1])[2] - (logistic_loss_grad([0.2, -0.1], 0.3 + 1e-6, [[1, 2], [0, -1], [2, 1]], [1, 0, 1])[0] - logistic_loss_grad([0.2, -0.1], 0.3 - 1e-6, [[1, 2], [0, -1], [2, 1]], [1, 0, 1])[0]) / 2e-6) < 1e-8" },
+              { name: "a very confident prediction does not crash", check: "abs(logistic_loss_grad([1.0], 0.0, [[40]], [1])[0]) < 1e-12 and abs(logistic_loss_grad([1.0], 0.0, [[40]], [0])[0] - 40) < 1e-9" },
+              { name: "a very negative score does not overflow", check: "abs(logistic_loss_grad([1.0], 0.0, [[-800]], [0])[0]) < 1e-12" },
             ],
             hints: [
               "Accumulate the loss and the gradients in one loop, then divide by n at the end.",
@@ -3677,18 +3683,18 @@ def minibatch_grad(xs, ys, w, idx):
                 "A uniformly random mini-batch gives an unbiased estimate of the full gradient",
                 "Larger batches give less noisy gradient estimates",
                 "One epoch with batch size m takes n/m steps",
-                "Each SGD step lowers the training loss",
-                "Sorting the data by label before batching improves the estimate",
+                "A single SGD step can raise the training loss",
+                "With noisy data and a constant step size, SGD settles exactly at the minimum",
               ],
-              answers: [0, 1, 2],
+              answers: [0, 1, 2, 3],
               feedback: [
                 "True: averaged over all equally likely batches, the batch gradient equals the full gradient.",
                 "True: the spread shrinks roughly like 1/√m.",
                 "True: n examples split into batches of m.",
-                "False: a single noisy step can increase the loss; the trend over many steps falls.",
-                "False: sorted batches are not random samples, so their gradients are biased.",
+                "True: one noisy step can increase the loss; it is the trend over many steps that falls.",
+                "False: the gradient noise never disappears, so the weights keep jittering around the minimum unless the step size decays.",
               ],
-              explain: "Random mini-batches are unbiased, with noise falling as the batch grows; individual steps are noisy, and shuffling matters.",
+              explain: "Random mini-batches are unbiased, with noise falling as the batch grows. Individual steps are noisy and can raise the loss, and a constant step size leaves the weights jittering.",
             },
           ],
           takeaways: [
@@ -3865,7 +3871,7 @@ Check by expanding: f = ab + b², so ∂f/∂a = b = 3 and ∂f/∂b = a + 2b = 
 
 You could instead push derivatives forwards: pick one input, say a, and compute ∂v/∂a for every node in the forward order. That is **forward-mode** differentiation. It gives the derivative of every output with respect to **one input** per pass. Reverse mode gives the derivative of **one output** with respect to every input per pass.
 
-Training has one scalar loss and millions of parameters. Forward mode would need a pass per parameter. Reverse mode needs one backward pass, whose cost is a small constant multiple of the forward pass, typically two to three times, because each node does a fixed amount of extra work. This is why training is feasible at all.
+Training has one scalar loss and millions of parameters. Forward mode would need a pass per parameter. Reverse mode needs one backward pass, whose cost is a small constant multiple of the forward pass (about twice the multiplications for the network in Lesson 17), because each node does a fixed amount of extra work. This is why training is feasible at all.
 
 In Jacobian terms (Lesson 11), the gradient of L = g_k ∘ … ∘ g_1 is the transpose of the product J_k ⋯ J_1, where J_k is a 1 × m row. Reverse mode multiplies from the left: (J_k J_{k−1}) is again a row, and each step is a cheap row-times-matrix product. Forward mode multiplies from the right and carries a full matrix.
 
@@ -4125,7 +4131,7 @@ def neuron_grads():
           takeaways: [
             "A computational graph splits a function into elementary operations with known local derivatives.",
             "The backward pass computes adjoints v̄ = Σ ū·∂u/∂v in reverse order, accumulating over routes.",
-            "Reverse mode gives the full gradient of a scalar loss in one backward pass, at a few times the cost of the forward pass.",
+            "Reverse mode gives the full gradient of a scalar loss in one backward pass, at a small constant multiple of the cost of the forward pass.",
           ],
         },
         {
@@ -4169,7 +4175,9 @@ For deeper networks the pattern repeats. With layer l computing **z**ₗ = Wₗ*
 ∂L/∂Wₗ = δₗ aₗ₋₁ᵀ        ∂L/∂bₗ = δₗ
 \`\`\`
 
-The transpose Wᵀ appears because the backward pass multiplies by the Jacobian W from the left, as in Lesson 11. Each layer costs one matrix–vector product backwards for δ, and one outer product for the weight gradient: roughly twice the forward cost.
+The transpose Wᵀ appears because the backward pass multiplies by the Jacobian W from the left, as in Lesson 11. Each layer costs one matrix–vector product backwards for δ, and one outer product for the weight gradient: about twice the multiplications of the forward pass.
+
+This recursion is also where the vanishing gradients of Lesson 6 come from. Every step back multiplies by f′(**z**ₗ), at most 1/4 for a sigmoid, and by the weights. Large weights can offset the small factors, or make the gradients explode.
 
 ## Gradient checking
 
@@ -4180,11 +4188,12 @@ g_num = (ℓ(θ + h·e) − ℓ(θ − h·e)) / (2h),     h ≈ 10⁻⁵
 relative error = ‖g_analytic − g_num‖ / (‖g_analytic‖ + ‖g_num‖)
 \`\`\`
 
-where e is a unit vector for one parameter. The relative error is scale-free. In double precision with smooth activations, a correct implementation typically gives around 10⁻⁸ or smaller; anything above about 10⁻⁴ deserves investigation. Practical rules:
+where e is a unit vector for one parameter. The norms run over one parameter group, such as all of W₁. The relative error is scale-free. In double precision with smooth activations, a correct implementation typically gives around 10⁻⁸ or smaller; anything above about 10⁻⁴ deserves investigation. Practical rules:
 
 - Check in float64, on a tiny network and a handful of examples. It is slow: two forward passes per parameter.
 - Turn off randomness such as dropout, or the two evaluations differ.
 - Avoid points where ReLU inputs are near 0: the kink makes the central difference unreliable there.
+- If both gradients are close to 0, the ratio means little: 0/0 is undefined, and rounding dominates. Look at the difference itself, and count anything below about 10⁻⁹ as agreement.
 - Check each parameter group separately. A large error in W₁ but not **w**₂ points straight at the hidden-layer part of the backward pass.
 
 ## Worked example
@@ -4260,16 +4269,17 @@ Y = np.array([0, 1, 1, 0], dtype=float)
 rng = np.random.default_rng(0)
 W1, b1 = rng.normal(0, 1, (4, 2)), np.zeros(4)
 w2, b2 = rng.normal(0, 1, 4), 0.0
+lr = 1.0
 for epoch in range(1, 2001):
     A = sig(X @ W1.T + b1)
     P = sig(A @ w2 + b2)
     loss = -np.mean(Y * np.log(P) + (1 - Y) * np.log(1 - P))
     D2 = (P - Y) / 4
     D1 = np.outer(D2, w2) * A * (1 - A)
-    W1 -= D1.T @ X
-    b1 -= D1.sum(axis=0)
-    w2 -= A.T @ D2
-    b2 -= D2.sum()
+    W1 -= lr * D1.T @ X
+    b1 -= lr * D1.sum(axis=0)
+    w2 -= lr * A.T @ D2
+    b2 -= lr * D2.sum()
     if epoch in (1, 10, 50, 100, 200, 500, 1000, 2000):
         print(f"epoch {epoch:>4}  loss {loss:.4f}  " + "#" * round(10 * (np.log10(loss) + 3)))
 print("predictions:", np.round(P, 2))
@@ -4288,6 +4298,14 @@ predictions: [0.   0.99 1.   0.  ]
 \`\`\`
 
 From epoch 10 to epoch 100 the loss stays between about 0.62 and 0.69, close to log 2 ≈ 0.69, the cost of answering 0.5 for everything. It then falls steeply once the hidden units specialise.
+
+## Starting weights
+
+The code draws its starting weights at random, and it has to. Suppose every hidden unit starts with the same incoming and outgoing weights. Each unit then computes the same activation, receives the same entry of δ₁ and makes the same update, so the units stay identical for ever. H copies of one unit do no more than one unit can, and one sigmoid unit cannot fit XOR. An all-zero start is worse: on XOR every gradient is exactly 0, and the loss stays at log 2. Random weights break this **symmetry**. The biases can start at 0.
+
+Size matters too. The code and the figures below use standard normal weights, \`random.gauss(0, 1)\` in plain Python. With a standard deviation of 0.01 the units start almost identical, and in a test of 200 starts with 3 hidden units none got below 0.05 in 5,000 steps.
+
+Some random starts still stall or learn slowly. With 3 hidden units and 5,000 steps, 56 of 60 seeds got below a loss of 0.05 at learning rate 1, but only 26 of 60 at rate 0.1. If the loss stalls although the gradient check passes, the gradient is not to blame: try another seed, 4 to 8 hidden units, or a learning rate near 1.
 
 ## Common mistakes
 
@@ -4416,6 +4434,7 @@ def backward(x, y, W1, b1, w2, b2):
             "Backpropagation in vector form: δₗ = (Wₗ₊₁ᵀδₗ₊₁) ⊙ f′(zₗ) and ∂L/∂Wₗ = δₗaₗ₋₁ᵀ.",
             "Gradient checking compares analytic gradients with central differences; use the relative error, float64 and h ≈ 10⁻⁵.",
             "Checking parameter groups separately localises a backpropagation bug to one layer.",
+            "Start hidden weights at random values: identical hidden units get identical gradients and never separate.",
           ],
         },
         {
@@ -4676,15 +4695,15 @@ def expectation(g, density, a, b, n):
             prompt: "Which statements about reverse-mode differentiation are true? Select all that apply.",
             options: [
               "One backward pass gives the gradient with respect to every parameter",
-              "Adjoints from different children are added",
+              "Adjoints from different children are multiplied",
               "The backward pass reuses values stored during the forward pass",
               "It gives a numerical approximation with error proportional to h²",
               "It needs one pass per parameter",
             ],
-            answers: [0, 1, 2],
+            answers: [0, 2],
             feedback: [
               "True: that is why it suits one scalar loss and many parameters.",
-              "True: this is the sum over routes of the multivariable chain rule.",
+              "False: factors multiply along one route, but contributions from different children are added.",
               "True: local derivatives such as s(1 − s) need the forward values.",
               "False: it is exact up to rounding; h² describes central differences.",
               "False: that describes forward mode for a scalar loss.",
@@ -4761,14 +4780,14 @@ def expectation(g, density, a, b, n):
   ],
   project: {
     title: "A tiny automatic-differentiation engine, verified",
-    brief: `Machine learning libraries compute gradients with reverse-mode automatic differentiation. In this project you build a small version yourself, in plain Python with only the \`math\` module, and use it to train two models. Nothing is trusted without evidence: every gradient your engine produces must pass a gradient check against central differences.
+    brief: `Machine learning libraries compute gradients with reverse-mode automatic differentiation. In this project you build a small version yourself, in plain Python using only the standard library modules \`math\` and \`random\`, and use it to train two models. Nothing is trusted without evidence: every gradient your engine produces must pass a gradient check against central differences.
 
 You will extend the \`Value\` class from Lesson 16 into a scalar autodiff engine, train logistic regression on a small data set, train a two-layer network on XOR, and write a short report explaining the calculus behind each component: which local derivative each operation uses, why adjoints accumulate, and how you chose the learning rate. The result is a portfolio piece that shows you understand backpropagation from the chain rule up.`,
     requirements: [
       "A Value class supporting +, −, ×, division, integer powers, exp, log, sigmoid and ReLU, each with the correct local derivative (ReLU′(0) = 0)",
       "backward() computes adjoints in reverse topological order and accumulates contributions from every child",
       "A zero_grad step (or equivalent) so that repeated training steps do not add stale gradients",
-      "A gradient-check function that compares every parameter's gradient with a central difference (h = 10⁻⁵) and reports the relative error",
+      "A gradient-check function that compares every parameter's gradient with a central difference (h = 10⁻⁵) and reports the relative error of each parameter group, using the norm formula from Lesson 17",
       "Logistic regression with average binary cross-entropy, trained by gradient descent using only the engine's gradients",
       "A two-layer network with at least 3 hidden units, trained on XOR to an average cross-entropy below 0.05",
       "A written report (about 500–800 words) deriving σ′ = σ(1 − σ), ∂ℓ/∂z = p − y and the backpropagation rule for δ, and explaining the learning rate chosen with reference to the 2/L condition",
@@ -4787,7 +4806,7 @@ You will extend the \`Value\` class from Lesson 16 into a scalar autodiff engine
       {
         id: "gradient-checker",
         title: "Gradient checker",
-        description: "Write the central-difference checker and run it on random expressions built from every operation.",
+        description: "Write the central-difference checker and run it on random expressions built from every operation. Keep the inputs of log and division away from 0, and the inputs of ReLU away from its kink.",
         checks: [
           "Relative error below 10⁻⁷ for at least five random expressions that use every operation",
           "A deliberately broken local derivative (for example sigmoid with s(1 + s)) is flagged with relative error above 10⁻³",
@@ -4806,9 +4825,9 @@ You will extend the \`Value\` class from Lesson 16 into a scalar autodiff engine
       {
         id: "two-layer-network",
         title: "Two-layer network on XOR",
-        description: "Train a network with sigmoid hidden units on XOR and gradient-check it before training.",
+        description: "Train a network with sigmoid hidden units on XOR and gradient-check it before training. Start from random weights such as random.gauss(0, 1), not from zeros or tiny values (Lesson 17). If the loss stalls although the gradient check passes, change the seed, use 4 to 8 hidden units or set the learning rate near 1.",
         checks: [
-          "Gradient check passes (relative error below 10⁻⁷) for every parameter at the initial weights",
+          "Gradient check passes for each parameter group (W₁, b₁, w₂, b₂) at the initial weights: relative error below 10⁻⁷ or, where both gradients are close to 0, a difference below 10⁻⁹",
           "Average cross-entropy falls below 0.05, and all four predictions are on the correct side of 0.5",
         ],
       },
@@ -4976,7 +4995,7 @@ You will extend the \`Value\` class from Lesson 16 into a scalar autodiff engine
           "If every eigenvalue of H is positive, the point is a local minimum",
           "If H has eigenvalues of both signs, the point is a saddle",
           "If H has a zero eigenvalue, the point is a maximum",
-          "The gradient is perpendicular to H",
+          "If every eigenvalue of H is positive, the point is the global minimum",
         ],
         answers: [0, 1, 2],
         feedback: [
@@ -4984,9 +5003,9 @@ You will extend the \`Value\` class from Lesson 16 into a scalar autodiff engine
           "True: the second-order approximation curves upwards in every direction.",
           "True: the function curves up along some directions and down along others.",
           "False: a zero eigenvalue makes the test inconclusive, as f″ = 0 does in one variable.",
-          "False: this mixes a vector and a matrix; there is no such property.",
+          "False: H describes the curvature near this one point. A lower minimum may lie elsewhere unless the loss is convex.",
         ],
-        explain: "The Hessian is symmetric; positive eigenvalues mean a minimum, mixed signs a saddle, and zero eigenvalues are inconclusive.",
+        explain: "The Hessian is symmetric; positive eigenvalues mean a local minimum, mixed signs a saddle, and zero eigenvalues are inconclusive.",
       },
       {
         type: "scenario",
@@ -5048,12 +5067,12 @@ def mse_grad(X, y, w):
         prompt: "Order the steps of reverse-mode differentiation on a computational graph.",
         items: [
           "Run the forward pass and store every node's value",
-          "Before any backward step, set the adjoint of the output to 1 and every other adjoint to 0",
-          "Then visit the remaining nodes in reverse topological order",
-          "Add each node's adjoint times each local derivative into its parents' adjoints",
-          "Read the gradient from the adjoints of the input nodes",
+          "With the values stored, set the adjoint of the output to 1 and every other adjoint to 0",
+          "Start at the output: add its adjoint times each local derivative into its parents' adjoints",
+          "Do the same at each earlier node, once all of its children have passed theirs back",
+          "When every node has been visited, read the gradient from the adjoints of the input nodes",
         ],
-        explain: "Forward values first; seed the output with 1; then sweep backwards, accumulating; the inputs' adjoints are the gradient.",
+        explain: "Forward values first; seed the output with 1; then sweep backwards from the output in reverse topological order, accumulating; the inputs' adjoints are the gradient.",
       },
       {
         type: "scenario",

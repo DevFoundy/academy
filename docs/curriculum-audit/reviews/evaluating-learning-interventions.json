@@ -1,0 +1,231 @@
+{
+ "course": "evaluating-learning-interventions",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 24,
+  "educationalClarity": 19,
+  "practicalExercises": 14,
+  "assessmentQuality": 13,
+  "curriculumStructure": 10,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 5
+ },
+ "total": 94,
+ "rationale": {
+  "technicalAccuracy": "Cheung & Slavin and Kraft statements now match the sources as known; design effect, DiD trend item, budget item, case-study and capstone statistics recomputed and correct.",
+  "educationalClarity": "Raised: the design effect is now taught, practised, summarised and sourced. Dense in places.",
+  "practicalExercises": "Raised: clustering is now practised (solution passes all seven tests, starter fails) and the predict exercise uses new numbers (prints 0.42).",
+  "assessmentQuality": "The two feedback strings are fixed; reading the whole course found an ordering item that prints its own answer.",
+  "curriculumStructure": "Logical progression from questions through design, measurement and synthesis to decisions; nothing that matters.",
+  "capstoneQuality": "The plan now requires the design effect; the Part 2 future-trial estimate still omits it.",
+  "accessibilityPresentation": "Headings, tables and the sectioned capstone brief are clear; nothing that matters."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 84,
+   "findings": {
+    "critical": 1,
+    "major": 8,
+    "minor": 5
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 92
+  },
+  {
+   "round": "check of the corrections",
+   "total": 94
+  }
+ ],
+ "contentHash": "b670008851f55058",
+ "reviewedContentHash": "4b714b445f7dc3d1",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "critical",
+   "where": "threats-to-validity",
+   "problem": "Labelled Established but misattributed. Cheung & Slavin (2016) did not analyse duration as a moderator: inclusion criterion 8 REQUIRED a minimum study duration of 12 weeks. The abstract names publication type, sample size, measure type and design only (read from the authors' PDF, bestevidence.org/wp-content/uploads/2021/02/cheung-slavin-2017-features-affect-es.pdf). The same claim appears in choosing-outcome-measures and in the resource description.",
+   "status": "fixed",
+   "change": "Removed duration claim; added published articles."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "choosing-outcome-measures",
+   "problem": "Same false attribution: duration was not a finding; studies under 12 weeks were excluded (bar elementary science).",
+   "status": "fixed",
+   "change": "Replaced 'short durations' with publication in journals."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "course",
+   "problem": "Resource description repeats the duration claim the study does not support.",
+   "status": "fixed",
+   "change": "Resource note lists publication type, sample size, measure type and design."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "interpreting-effect-sizes",
+   "problem": "Kraft (2020) states: 'less than 0.05 is small, 0.05 to less than 0.20 is medium, and 0.20 or greater is large' (read from the paper). The table, takeaway and classify exercise put exactly 0.20 in Medium. The course itself has a 0.20 effect (cost option B).",
+   "status": "fixed",
+   "change": "Fixed table, worked example, misconception, exercise categories, explain, takeaway and feedback strings."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "gain-scores-and-regression-to-the-mean:check:0",
+   "problem": "False. Regression to the mean is an expected (average) tendency; a particular selected group can fall on retest through chance or harm. Same sentence in final:4 feedback.",
+   "status": "fixed",
+   "change": "Reworded to 'likely' and 'probably'."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "final:4",
+   "problem": "Same false 'guarantees' statement.",
+   "status": "fixed",
+   "change": "final:4 replaced with a new item; no 'guarantees some rise' remains."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "randomised-controlled-trials",
+   "problem": "Worked example allocates schools (step 2) before the pre-test (step 3). The lesson's own exercise requires pre-test BEFORE allocation and explains it 'cannot be influenced by knowing the group'. A learner gets two opposite sequences.",
+   "status": "fixed",
+   "change": "Swapped steps 2 and 3."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "uncertainty-power-and-sample-size",
+   "problem": "Advanced course teaches cluster randomisation and requires a sample size estimate in the capstone, but never gives the design effect or intraclass correlation (no occurrence of either in the course). A learner who chooses a class- or school-randomised design cannot size it.",
+   "status": "fixed",
+   "change": "Added design effect formula, ICC definition and illustrative calculation."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "final:12",
+   "problem": "Near copy of cost-and-cost-effectiveness:check:1 (same effects 0.10/0.25, both costs doubled, same key logic). Likewise final:4 repeats the regression check, final:9 the meta-analysis check and final:2 designs assessment:4. The final mostly tests recognition of items already seen, not transfer.",
+   "status": "fixed",
+   "change": "Replaced all four: diverging pre-trends, randomised low scorers, subgroup by outcome type, fixed budget (200x0.10=20; 50x0.25=12.5)."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "course",
+   "problem": "Many distractors are giveaways: 65 of 249 single/scenario distractors contain always/never/proves/only/nothing and similar, against 8 of 83 keys (counted by script). Examples: 'Cost-effectiveness cannot be compared without knowing pupils' names' (final:12).",
+   "status": "fixed",
+   "change": "Rewrote the implausible distractors in lesson checks, assessments and final, with feedback where needed. Not every absolute word removed."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "running-an-evaluation:assessment:5",
+   "problem": "Implementation before results is equally normal (delivery then outcomes); blind answer did this. Key is only right relative to the Module 7 list.",
+   "status": "fixed",
+   "change": "Prompt now names the lesson's suggested structure."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "levels-of-outcome",
+   "problem": "Merges two experiments in Roediger & Karpicke (2006): confidence ratings were in Experiment 2 (tests at 5 minutes and one week); the two-day result is from Experiment 1.",
+   "status": "fixed",
+   "change": "Now 'did better a week later'."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "case-study-reading-tutoring-pilot",
+   "problem": "How tutored pupils were chosen is missing from the plan; 'nominated by staff' first appears in the critique, and synthesis:assessment:1 depends on it.",
+   "status": "fixed",
+   "change": "Design paragraph says staff nominated the 40 pupils."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "decisions-under-uncertainty",
+   "problem": "The pilot tutored 40 pupils across three schools; 120 per group in six schools means 240 eligible pupils (40 per school). Nothing supports that number.",
+   "status": "fixed",
+   "change": "Stated the six schools have about 240 eligible pupils (fictional case)."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "levels-of-outcome:check:1",
+   "problem": "The corrected distractor is now about teachers giving answers trainers want out of politeness, a recognised social-desirability effect. The old feedback still answers a dishonesty claim and does not address the new option.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "reliability-and-validity:check:0",
+   "problem": "The option says larger raw gains give a larger effect size. The feedback never says why raw points do not (the SD grows with test length too) and partly concedes the claim.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The course now teaches the design effect and offers cluster designs, but the capstone requirement, milestone and test cases ask only for the individual-randomisation formula. A cluster plan can pass with a sample several times too small.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "uncertainty-power-and-sample-size",
+   "problem": "The new idea is stated in one paragraph and is never practised or assessed (no exercise, check or assessment item uses it). No source is named for ICC values.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "case-study-reading-tutoring-pilot:exercise",
+   "problem": "The worked example just above already prints 2.7 / 8.21 ≈ 0.33, so the predict exercise can be answered by copying.",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "major",
+   "where": "implementation:assessment:5",
+   "problem": "Each item in this ordering question already prints its cost per 0.1 SD, so the learner only sorts the shown numbers and never calculates or compares cost-effectiveness.",
+   "status": "fixed",
+   "change": "Removed cost per 0.1 SD from the items; the four calculations are in the explanation."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Northgate allocated whole classes, but this Part 2 future-trial estimate asks only for attrition, not the design effect that the plan and lesson now require for cluster designs.",
+   "status": "fixed",
+   "change": "Added the design effect if whole classes would be allocated, in the milestone and its check; the test case says its figures assume individual allocation. Northgate itself was individually randomised, contrary to the finding."
+  },
+  {
+   "round": "blind answers",
+   "severity": "minor",
+   "where": "",
+   "problem": "same-number-right (added check)",
+   "status": "fixed",
+   "change": "Fidelity question now has 4 right answers (responsiveness replaces cost); the inflation question in the final has 2."
+  },
+  {
+   "round": "blind answers",
+   "severity": "minor",
+   "where": "effect-sizes:assessment:3",
+   "problem": "Too many select-all questions had exactly one wrong option.",
+   "status": "fixed",
+   "change": "Added a second wrong option, about equal sample sizes."
+  }
+ ],
+ "couldNotVerify": [
+  "Kraft (2020) and Guskey (2002) were not re-fetched; checked against own knowledge. Cheung and Slavin (2016) abstract was re-checked on ERIC."
+ ]
+}

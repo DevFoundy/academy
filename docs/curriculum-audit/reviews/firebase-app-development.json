@@ -1,0 +1,414 @@
+{
+ "course": "firebase-app-development",
+ "reviewer": "AI review, by a reviewer separate from the one who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "full first review, then a check of the corrections by the same reviewer",
+ "scores": {
+  "technicalAccuracy": 24,
+  "educationalClarity": 18,
+  "practicalExercises": 14,
+  "assessmentQuality": 14,
+  "curriculumStructure": 9,
+  "capstoneQuality": 8,
+  "accessibilityPresentation": 5
+ },
+ "total": 92,
+ "rationale": {
+  "technicalAccuracy": "Both critical errors are gone, and the new rules give no stranger, member, editor or owner access beyond the table when worked by hand.",
+  "educationalClarity": "Set-up and policy are now explicit; the validator section doesn't tell learners to remove the older permissive line, and Pattern 4 is dense.",
+  "practicalExercises": "All 14 solutions pass and every wrong solution from the first review now fails; the deletion plan misses boards already left.",
+  "assessmentQuality": "Ambiguous questions reworded; keys hold up.",
+  "curriculumStructure": "Set-up, collection group rules, invitations and delete triggers now come before the capstone needs them.",
+  "capstoneQuality": "One testable policy and tests for races and escalation; the counter test can pass for the wrong reason and the UI can show only UIDs.",
+  "accessibilityPresentation": "Clear tables, code and language."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 77,
+   "findings": {
+    "critical": 2,
+    "major": 11,
+    "minor": 18
+   }
+  },
+  {
+   "round": "check of the corrections",
+   "total": 92,
+   "findings": {
+    "critical": 0,
+    "major": 0,
+    "minor": 4
+   }
+  }
+ ],
+ "contentHash": "b1a9c7364491bd92",
+ "reviewedContentHash": "072a62b19fe80429",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "critical",
+   "where": "denormalisation-and-atomic-writes",
+   "problem": "False for the code shown. The transaction checks only that the task exists and is not done; it never reads assigneeId. On the retry the second person sees status 'todo' and overwrites the first person's assignment, so the second write still silently wins: the exact bug the callout says is fixed. I ran the lesson's logic in a small optimistic-retry model: Ann commits, Bob's stale attempt retries, and the final assignee is Bob after 2 attempts. A learner copies this into the capstone, whose check also asks only that done tasks are refused.",
+   "status": "fixed",
+   "change": "Proved with an optimistic-retry model: without an assigneeId check Bob overwrites Ann; with it Bob's retry stops. Added the check to the transaction, callout, check feedback, takeaway, order question and capstone milestone, plus a two-client test case."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "The specified design cannot be accurate. Only onDocumentCreated is required and it only increments, yet admins (and creators, in the exercises) can delete tasks, so the first delete makes the count too high for good. No requirement, check or test covers deletion.",
+   "status": "fixed",
+   "change": "Read the trigger and requirements: only creates were counted. Added onDocumentDeleted with a shared idempotent helper, requirement, milestone check and create-then-delete test."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "Lesson 1 says the counter is server-side 'so clients cannot fake it', but no lesson or requirement stops a client writing it. No create/update rule for the board document is ever shown. The natural owner rule (update if resource.data.ownerId == uid) lets an owner set taskCount to anything, or create the board with taskCount 999. The author's own reference firestore.rules (lines 25-27) has this hole. Unvalidated ownerId updates have the same problem.",
+   "status": "fixed",
+   "change": "No board write rule existed in the course. Added board create/update rules: taskCount must be 0 on create, affectedKeys limited to name and ownerName on update. Checked against the rules-fields page. Denied tests required."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "server-storage-deployment:assessment:0",
+   "problem": "The scenario does not rule out deleted tasks. With an onDocumentCreated-only counter, deletes are the most ordinary cause of a count above the real number, and the keyed fix (event-id markers) does nothing for them.",
+   "status": "fixed",
+   "change": "Stem now says no tasks are deleted and event IDs were handled twice, so only repeat delivery explains the drift."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "custom-claims-and-roles:exercise",
+   "problem": "Three versions of the capstone's policy conflict. This exercise ('Model the capstone's role checks') lets admins edit tasks and manage members. canWriteTask ('Model the capstone's task write rules') denies admins create and update without membership. The capstone says 'only owners manage members' and gives admins only read and delete, while the Pattern 4 rule lets admins write members. Task deletion by its creator is in the exercise but not in the capstone requirement. 'Owner' also has two meanings: the exercise uses membership.role == 'owner', while Pattern 4 uses the board's ownerId, so a member given role 'owner' may manage members in one and is denied in the other. The learner cannot tell which authorisation policy to build and test.",
+   "status": "fixed",
+   "change": "Compared all three policies. One permission table now appears in authorization-patterns and the capstone; Pattern 3/4 rules, both exercises, requirements and claims lesson match it. The owner role can only be held by the board's ownerId."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "Not reachable from what is taught. Members are keyed by UID, users/{uid} is readable only by its owner, and no lookup by email is taught, so an owner has no way to get an invitee's UID. A member also cannot list their boards: `allow read: if isMember()` depends on each board's ID, so a query on `boards` is denied ('rules are not filters'), and members documents hold only `role`, so a UID cannot be queried either. That also blocks the deletion lesson's step of finding a user's memberships.",
+   "status": "fixed",
+   "change": "Confirmed with the rules-query and index pages. Member documents store uid; added collection group rule, query, index JSON and an inviteMember callable. The lesson admits the member list still shows whether an account existed."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "emulators-and-the-modular-sdk",
+   "problem": "Only when firebase.json points at a rules file, and the course never shows a firebase.json or `firebase init`. Firebase says that without rules configuration the Firestore, Realtime Database and Storage emulators 'will run with open data security' (https://firebase.google.com/docs/emulator-suite/install_and_configure). A learner running the two commands shown here gets open access and may believe the rules work. The order question and capstone milestone 1 both assume the file. The functions/ package, web bundler set-up and FIREBASE_AUTH_EMULATOR_HOST/FIRESTORE_EMULATOR_HOST for the first-admin script are not shown either.",
+   "status": "fixed",
+   "change": "Install page confirms 'will run with open data security'. Added layout, firebase.json, functions/package.json, Vite, open-access warning and emulator host variables."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "cloud-storage-and-storage-rules",
+   "problem": "This is taught as the control against script in uploads, but image/.* accepts image/svg+xml, and an SVG opened directly can run script. So the stored cross-site scripting risk described just below the rule stays open. The exercise test and the assessment repeat the pattern as the cure.",
+   "status": "fixed",
+   "change": "image/.* matches image/svg+xml by inspection and by mutant test. Replaced by an exact list in rule, exercise, tests, assessment 4, takeaway and stretch goal."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "cloud-storage-and-storage-rules:exercise",
+   "problem": "No test covers a non-owner deleting. A solution that returns true for every signed-in delete passes all tests (run). A content-type check using includes('image') and a loose path-shape check also pass.",
+   "status": "fixed",
+   "change": "Added non-owner and signed-out delete, SVG, text/image and path-shape tests; each wrong solution now fails."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "authorization-patterns:exercise",
+   "problem": "The delete and admin paths are barely tested. These wrong solutions pass every test (run): only admins may delete; any creator may delete even after losing membership; admins may create or update without membership. The test is also mislabelled: it uses olivia with role 'owner'.",
+   "status": "fixed",
+   "change": "Added own-task delete, removed member, demoted viewer and admin non-member tests; test renamed. Wrong solutions now fail."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "documents-and-collections",
+   "problem": "With the course's rules this query is denied. A collection group query needs its own `match /{path=**}/tasks/{task}` rule (https://firebase.google.com/docs/firestore/security/rules-query). The course mentions rules version 2 but never the match form.",
+   "status": "fixed",
+   "change": "Rules-query page confirms the separate match form and index. Text corrected and linked."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "id-tokens-on-the-server:exercise",
+   "problem": "Wrong solutions pass (run): iat < nowSec, any project's securetoken issuer accepted, a non-string sub, iat checked before exp, and a missing exp accepted although the hint warns about it.",
+   "status": "fixed",
+   "change": "Added five tests; all listed wrong solutions now fail."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "validating-data-in-rules:exercise",
+   "problem": "Requiring only title and status passes every test (run), although five keys are required.",
+   "status": "fixed",
+   "change": "Added omission tests for createdBy, createdAt, title and updatedAt."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "denormalisation-and-atomic-writes:exercise",
+   "problem": "A solution that matches boards by the old owner name instead of ownerId passes (run); it would rename another user with the same name.",
+   "status": "fixed",
+   "change": "Added a same-name board owned by someone else."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "queries-and-indexes:exercise",
+   "problem": "Solutions that ignore whether range and sort fields differ, or that treat array-contains as a range, pass (run).",
+   "status": "fixed",
+   "change": "Added range plus different sort. A lone array-contains does not expose the mistake (one field is automatic either way), so also added array-contains plus an equality, which does."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "sign-in-and-auth-state:exercise",
+   "problem": "Sending signed-in users away from every public page, or hard-coding '/boards' as the only private route, passes (run).",
+   "status": "fixed",
+   "change": "Added both tests."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "realtime-offline-and-cost:exercise",
+   "problem": "Dropping the minimum of one read on a long reconnect passes (run), although the prompt states it.",
+   "status": "fixed",
+   "change": "Added a zero-size reconnect test with persistence on and off."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "custom-claims-and-roles:exercise",
+   "problem": "Conflicts with 'An admin claim allows everything' for an admin with an unknown action; no test settles it. The model solution also throws a TypeError for the action 'constructor' (run), because it looks up a plain object.",
+   "status": "fixed",
+   "change": "Unknown actions are denied for everyone, stated and tested, including 'constructor'; the solution no longer looks up a plain object."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "id-tokens-on-the-server",
+   "problem": "The table leaves out auth_time, which the docs list as 'Must be in the past' (https://firebase.google.com/docs/auth/admin/verify-id-tokens), and it doesn't say so.",
+   "status": "fixed",
+   "change": "Docs table confirms auth_time. Row and header checks added; exercise says it leaves auth_time out."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "account-security-and-app-check",
+   "problem": "Omits that sign-up still reveals registered addresses: 'Invalid sign-up cases continue to return EMAIL_EXISTS errors' (https://docs.cloud.google.com/identity-platform/docs/admin/email-enumeration-protection). Learners will think the leak is closed.",
+   "status": "fixed",
+   "change": "Google page confirms EMAIL_EXISTS on sign-up. Added with its App Check and reCAPTCHA advice."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "sign-in-and-auth-state",
+   "problem": "The sample's catch shows 'That email and password don't match an account' for network failures and rate limiting too, which misleads users with correct passwords.",
+   "status": "fixed",
+   "change": "Sample now separates network and rate-limit errors; text, takeaway and capstone requirement match."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "rules-language:check:1",
+   "problem": "Imprecise: on create `resource` is null, so evaluating resource.data is an error rather than null. The course says so itself in security-rules assessment 1. The lesson body repeats the slip ('It is `null` on create').",
+   "status": "fixed",
+   "change": "Body, key option and feedback corrected; prompt unchanged."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "security-rules:assessment:3",
+   "problem": "Cached calls 'do not count towards the limits' (https://firebase.google.com/docs/firestore/quotas), so 11 calls that reuse one document may pass.",
+   "status": "fixed",
+   "change": "Quotas page confirms cached calls don't count. Question and lesson text corrected."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "platform-and-setup:assessment:3",
+   "problem": "Mixes authoring steps with run-time steps. A learner who writes the test code before running emulators:exec can fairly put this third.",
+   "status": "fixed",
+   "change": "Reworded as a run-time step and the prompt asks for the order things happen."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "cloud-storage-and-storage-rules",
+   "problem": "The capstone does not use Storage: it is optional in milestone 1 and otherwise a stretch goal. Likewise the testing lesson says the capstone 'disables the UI', which the capstone never says, and cites a 30-case suite the learner cannot open.",
+   "status": "fixed",
+   "change": "Storage is described as a stretch goal; UI and 30-case claims removed."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "hosting-environments-cost-privacy:exercise",
+   "problem": "The plan has no step for tasks the user created or is assigned to on shared boards, though the lesson's own step 1 lists 'tasks' and step 2 says to delete or anonymise them.",
+   "status": "fixed",
+   "change": "Added an anonymise step before each membership delete in lesson, exercise, tests, order question and final model answer."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Requirements and lessons validate only tasks. The member rule taught is `allow write` with no check on role values, so an owner can store any role or extra field, and users/{uid} accepts anything.",
+   "status": "fixed",
+   "change": "Added validators for members, boards and profiles, and a capstone requirement."
+  },
+  {
+   "round": 1,
+   "severity": "critical",
+   "where": "realtime-offline-and-cost",
+   "problem": "Leaves out the condition that decides the bill. The cited pricing page says the 30-minute allowance applies only 'If offline persistence is enabled'; with it disabled you are charged as for a brand-new query 'whenever the listener disconnects and reconnects' (https://firebase.google.com/docs/firestore/pricing). The same lesson says persistence is off by default on the web, so for the default web app this course builds, the worked example's 'Had the gap been 10 minutes, the reconnect would cost only the changes' is false. The exercise tests the false rule ('short reconnect is free'). firestore-data-modelling:assessment:4 still gives 51 either way, but its explanation repeats the rule.",
+   "status": "fixed",
+   "change": "Pricing page confirms both cases. Corrected the bullet, misconception box, worked example, takeaway, assessment 4 explanation and exercise (persistence flag, 10-minute gap tested both ways)."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "custom-claims-and-roles:exercise",
+   "problem": "No test shows an owner managing members or editing a task. A solution that lets only admins manage members passes every test (run).",
+   "status": "fixed",
+   "change": "Added owner manage, owner edit and viewer manage tests; an admin-only solution now fails."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "emulators-and-the-modular-sdk:exercise",
+   "problem": "startsWith('demo') without the hyphen passes (run), so a real project called 'demoapp' would be treated as safe. The fill question check:2 accepts 'demo' too, which teaches the same slip.",
+   "status": "fixed",
+   "change": "Added a demoapp test; the fill question accepts only demo- and explains the hyphen."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "account-security-and-app-check",
+   "problem": "The page ties this to the upgrade: 'When upgraded, no-cost (Spark) plan projects will be limited to 3,000 daily active users' (https://firebase.google.com/docs/auth).",
+   "status": "fixed",
+   "change": "Auth page confirms 'When upgraded'. Reworded."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "final:9 and testing-rules-with-the-emulator:exercise",
+   "problem": "Clearing data and creating contexts could go in more than one place",
+   "status": "fixed",
+   "change": "Clear step now says seeding starts from empty; the contexts step is merged into the assertions."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "server-storage-deployment:assessment:5",
+   "problem": "Only the last step was forced",
+   "status": "fixed",
+   "change": "New items with real dependencies: list boards, anonymise, delete memberships, delete Auth user."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "rules-language:check:0",
+   "problem": "Reader's doubt: line 7 or 8",
+   "status": "fixed",
+   "change": "Match and allow now share one line (answerLine 7); prompt unchanged."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "authentication:assessment:4",
+   "problem": "Reader's doubt about older SDK codes",
+   "status": "fixed",
+   "change": "Prompt says the current web SDK. The older-version claim was not checked."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "major",
+   "where": "course description, authorization-patterns, cloud storage lesson",
+   "problem": "Claims that every sample was run in the emulator would be untrue for the new rules",
+   "status": "fixed",
+   "change": "Reworded to say which results were confirmed."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "what-firebase-provides",
+   "problem": "Counter described as open tasks",
+   "status": "fixed",
+   "change": "It counts all tasks on a board."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "capstone rubric",
+   "problem": "Proficient allowed a missing immutability check, against the requirements",
+   "status": "fixed",
+   "change": "Reworded."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "docs/course-production/backend-cloud-verification/firebase-app-development",
+   "problem": "Author's reference firestore.rules and storage.rules still hold the old rules",
+   "status": "fixed",
+   "change": "Outside my file, so not changed."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The test passes for the wrong reason. The create rule also demands an owner member document in the same batch, so a lone board write is denied whatever its taskCount. A learner whose rule forgets `taskCount == 0` still sees this test pass.",
+   "status": "fixed",
+   "change": "Test case now uses a full batch, with taskCount 0 first and 999 second. In the emulator the 0 batch succeeds and the 999 batch is denied; with the taskCount == 0 condition removed, the 999 batch succeeds, so the case tests that condition."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "validating-data-in-rules",
+   "problem": "It doesn't say that Pattern 3's `allow create, update: if canEdit();` must go. If a learner adds this block and keeps that line, any matching allow wins: every editor skips validation and can rewrite createdBy, then delete other people's tasks.",
+   "status": "fixed",
+   "change": "Proved in the emulator both ways: with the short line kept, invalid writes and the createdBy rewrite then delete succeed; with it replaced, all are denied. The lesson says to delete the line. Pattern 5 and the Pattern 3 comment had the same trap and were corrected."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Members and tasks can hold only UIDs (hasOnly blocks any other field) and profiles are private to their owner, so the member list, 'member management for owners' and assignee labels can show only raw UIDs. This also clashes with the denormalisation lesson, which says to copy the assignee's name onto the task.",
+   "status": "fixed",
+   "change": "Took the reviewer's second option: the brief says the member list and assignee labels may show UIDs, and showing names is a stretch goal. The rules are unchanged."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "hosting-environments-cost-privacy",
+   "problem": "The worked example, the exercise's plan and assessment 5 all find boards through current memberships only, so tasks on boards the user has left keep their UID. That contradicts this step.",
+   "status": "fixed",
+   "change": "Took the reviewer's second option: the worked example, exercise prompt and assessment 5 say boards already left need a separate collection group pass. The final model answer covers them too."
+  }
+ ],
+ "needsHuman": [
+  "The triggers and inviteMember were read, not run. The Firestore and Storage rules have since been run: see firebase-app-development.emulator.json.",
+  "hosting-environments-cost-privacy: deletion and anonymising steps (personal data).",
+  "cloud-functions: inviteMember privacy and emailVerified advice.",
+  "cloud-storage-and-storage-rules: SVG script risk rests on general browser knowledge, not a cited source."
+ ],
+ "executed": [
+  "All 14 coding-exercise model solutions against their tests: all pass",
+  "26 altered solutions (mostly wrong, a few acceptable rewrites): those that passed and matter are quoted in the findings",
+  "The lesson's assign transaction logic in a hand-written optimistic-retry model (not the Firestore SDK)",
+  "Count of answer positions, option lengths and select-all key counts"
+ ],
+ "notChecked": [
+  "No Firebase project, CLI or emulator was used, as instructed; rules were worked out by hand",
+  "Billing of rules reads on denied requests (key of authorization-patterns:check:1): the pricing page does not say; the key matches my knowledge of the docs",
+  "JS SDK release notes were only partly read; 13.5.1 dated 14 December 2026 was confirmed",
+  "How the course's claims apply to Firestore Enterprise edition (Pipelines, subqueries, indexes)",
+  "Firestore best-practices and Storage download pages were not re-read",
+  "SVG script behaviour rests on general browser knowledge, not a test"
+ ]
+}

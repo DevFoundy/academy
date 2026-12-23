@@ -1,0 +1,262 @@
+{
+ "course": "llm-evaluation-observability",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 24,
+  "educationalClarity": 20,
+  "practicalExercises": 15,
+  "assessmentQuality": 15,
+  "curriculumStructure": 10,
+  "capstoneQuality": 10,
+  "accessibilityPresentation": 5
+ },
+ "total": 99,
+ "rationale": {
+  "technicalAccuracy": "Raised from 23: the repeated-testing claim agrees with a fresh simulation, time per output token is defined per token, and the judge uses a different model from the drafter. One mark lost for the superseded model ID in the tracing sketch.",
+  "educationalClarity": "Raised from 18: repeated trials are now reduced to one paired result per case, and the incident example rolls back and preserves traces before counting impact.",
+  "practicalExercises": "All reference solutions pass, all starters fail at least one test, and five differently arranged Wilson implementations also pass the exact-equality tests. Prompts state edge cases fully.",
+  "assessmentQuality": "Raised from 14: all 30 accepted percentile answers were run and give 50, and the comparing-variants feedback no longer overstates the chance of a lucky result. No wrong or ambiguous key found.",
+  "curriculumStructure": "Order is sound: error analysis, data and statistics come before graders, gates, telemetry and operations, and corrected material is introduced before it is tested.",
+  "capstoneQuality": "Raised from 9: rollback and an incident contact are now in the system card requirement and the milestone check, matching the top rubric level.",
+  "accessibilityPresentation": "Clean formatting, consistent tables, key terms and plain language; all 21 resource links resolve."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 88,
+   "findings": {
+    "critical": 0,
+    "major": 5,
+    "minor": 14
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 94
+  },
+  {
+   "round": "check of the corrections",
+   "total": 99
+  }
+ ],
+ "contentHash": "328efafa0184d851",
+ "reviewedContentHash": "1ac4383bed264d4c",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "online-evaluation-and-feedback",
+   "problem": "The takeaway ('Estimate rates from uniform or stratified samples') and the check:1 explanation tell learners to estimate overall quality from this sample, but nothing in the course says to weight strata by their traffic share. A fixed number per slice over-represents small slices, so the pooled rate is biased. Computed example: three languages at 90/6/4% of traffic with pass rates 97/97/70% have a true rate of 95.9%, while a pooled equal-allocation sample gives 88%. The capstone stretch goal asks for exactly this estimate.",
+   "status": "fixed",
+   "change": "Added the weighting rule to the lesson, takeaway, check:1 explain, key term and the capstone stretch goal."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "safe-rollouts",
+   "problem": "Shadowing is recommended for a system that can call tools, with no warning that the shadow copy must not execute side effects. Cogwheel is due to gain a store-credit tool: a shadow run wired to the real tool would issue a second credit. The lesson's only cautions are cost, no user reaction, and privacy. The agent-evaluation lesson bans write access to production only in the context of evaluation runs.",
+   "status": "fixed",
+   "change": "Added the instruction to stub or sandbox writing tools in the shadow copy; matched the takeaway and key term."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "online-evaluation-and-feedback",
+   "problem": "The course's judge must quote sentences from the reply and article as evidence. Attaching the explanation to production traces therefore copies reply text, possibly with personal data, into telemetry even when content capture is off. The privacy lesson lists 'grader verdicts' as safe metadata and never separates the label from the explanation. The convention defines gen_ai.evaluation.explanation as a free-form string (gen_ai.evaluation.result.md).",
+   "status": "fixed",
+   "change": "Lesson now records score or label by default and treats the explanation as content. Privacy lesson's metadata and content lists and the online-evaluation takeaway updated to match."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "observability:assessment:0",
+   "problem": "The accept list only allows len(ordered). `math.ceil(0.9 * len(values))` and `math.ceil(90 / 100 * len(values))` are correct (sorting keeps the length; `values` is in scope) and print 50, but scoring.js compares strings after removing whitespace, so they are marked wrong. `math.ceil(0.9 * 5)` is also correct and rejected.",
+   "status": "fixed",
+   "change": "Mirrored every accepted len(ordered) form with len(values), and added the forms using 5."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "foundations:assessment:3",
+   "problem": "Equivalent forms with the whole fraction in parentheses, such as `1 + (z * z / n)` or `1 + (z ** 2 / n)`, are rejected by the whitespace-only string comparison.",
+   "status": "fixed",
+   "change": "Added forms with the fraction in parentheses, in both term orders."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "evaluation-in-the-loop:assessment:1",
+   "problem": "`1 + k` is correct and rejected.",
+   "status": "fixed",
+   "change": "Added '1 + k' and '0, 1 + k'."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "drift-and-alerting:check:0",
+   "problem": "Computed: with a true rate of 96%, the probability of 7 or fewer passes in 9 is 0.048. That is below the 5% level the course uses in module 3, so 'could easily be chance' is wrong for a single window. The real reason is that an hourly rule tests about 24 times a day.",
+   "status": "fixed",
+   "change": "Replaced the feedback with the repeated-testing reason."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "regression-suites-and-ci",
+   "problem": "The worked gate decision has 'A pull request' fail on supported_rate, which the course grades with an LLM judge, yet pull requests run only the smoke tier with code graders. A learner can't build the gate as described. A 0.01 tolerance is also at most one case at 50 to 100 cases.",
+   "status": "fixed",
+   "change": "Full tier also runs on pull requests that change prompts, models or retrieval; added which tier gates judge metrics; worked example and takeaway matched. Also changed check:0's scenario to 'ten prompt changes' and the feedback on its smoke-tier option, which the new wording made wrong. The check prompt is unchanged."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "incident-response",
+   "problem": "The sequence puts preserving evidence before mitigation, and the operating-in-production:assessment:5 model answer says 'Evidence should be preserved first'. The feedback on check:0 says to 'stop the harm first, then investigate, preserve evidence'. For a live data leak the check is right.",
+   "status": "fixed",
+   "change": "Swapped steps 3 and 4, and aligned the takeaway, model answer and check:0 feedback."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "llm-as-judge",
+   "problem": "The rubric table in the same lesson defines supported as 'appears in the article or order record'. This prompt neither mentions nor passes the order record, so a reply that correctly quotes an order date or price is failed.",
+   "status": "fixed",
+   "change": "Added the order record to the criterion, prompt, function signature and format call, and to the 'Ask for evidence' bullet."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "llm-as-judge",
+   "problem": "Claude Opus 5.5 defaults to adaptive thinking when `thinking` is omitted, as here (thinking configuration page), and max_tokens caps the whole output, thinking included. At 1,024 tokens a judge that also quotes evidence can be cut off, and if no text block is returned `next(...)` raises an unexplained StopIteration. The call was not run (no API key).",
+   "status": "fixed",
+   "change": "max_tokens is 8000, a stop_reason check raises a clear error, and the text after the code explains both."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "tracing-llm-applications:check:1",
+   "problem": "The option is tested here, and again in observability:assessment:2, but the lesson never mentions hashing. The privacy lesson, which comes later, names 'a keyed hash' without explaining why an unkeyed one is unsafe.",
+   "status": "fixed",
+   "change": "Added opaque IDs, why a plain hash is unsafe, and keyed hashes to the tracing lesson's tip."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "privacy-preserving-logging",
+   "problem": "The limits omit the redactor's own misses on phone and card numbers. Run on the lesson's code: '555-123-4567', '(212) 555-0100' and '+44 (0)7700 900123' pass through unredacted, and '0044 7700 900123' is labelled [CARD]. A card typed with a double space ('4111  1111 1111 1111') is not redacted at all, and 'order 55120 4111 1111 1111 1111' becomes 'order [CARD] 1111', losing the order number and leaking the last four digits. A learner reusing the pattern for US customers would leak every locally formatted number.",
+   "status": "fixed",
+   "change": "Added the misses to the lesson, giving the real cause for +44 (0)7700 900123 (brackets, not the prefix, which the suggested wording implied). Added a known-miss note to the exercise prompt and updated the takeaway."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "final:6",
+   "problem": "The stem never says how many pairs were run, and the course teaches that small counterfactual sets and single runs are noisy, so 'random noise across a few pairs' is arguable. The feedback then asks for the confirmation the key treats as unnecessary.",
+   "status": "fixed",
+   "change": "Stem now gives 300 pairs, each run several times, with a consistent difference; the noise option and its feedback were rewritten."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "error-analysis",
+   "problem": "Step 2 tells learners to note only the first thing that went wrong, but this open-coding example records two failures and the text then counts both.",
+   "status": "fixed",
+   "change": "Step 4 now says to reread and tag every failure; the t44 note and the later paragraph were matched to it."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "safety-and-red-teaming",
+   "problem": "The 2026 edition was published in August 2026 (project README: 'Current release: 2026 — published August 4, 2026'), so the course teaches the superseded list. In the 2026 list 'System Prompt Leakage' no longer appears and 'Hidden Context Exposure' does.",
+   "status": "fixed",
+   "change": "Replaced the 2025 list with the 2026 list."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "governance-and-documentation",
+   "problem": "NIST released a draft successor, the Super Intelligence Risk Management Framework (SI RMF 2.0, NIST SP 2400-101 initial public draft), in December 2026, with comments open until 8 February 2027 (nist.gov framework page). Version 1.0 is still the published version, so the lesson is not wrong, but a learner following the link will see the new name.",
+   "status": "fixed",
+   "change": "Added a note on the draft, saying the lesson uses version 1.0."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "With a random mock at a 20% obey rate, all five trials pass about 33% of the time (0.8^5), so the stated expected result would not occur. The test works only if the mock is scripted.",
+   "status": "fixed",
+   "change": "The mock is now scripted to obey on exactly one of the five calls."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The required minimum of 60 cases, shared between a development and a held-out split and several slices, can't give 'enough cases each': the course's own table puts 25 cases at about ±20 points. A learner who meets the requirement can't tell what the excellent level needs.",
+   "status": "fixed",
+   "change": "The excellent level now refers to the coverage plan's target counts and to stating which slices are too small; the proficient level was reworded so the two don't overlap."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "comparing-variants",
+   "problem": "Overstated for the situation described (picking a winner). The 64% figure needs 20 independent tests and counts significant losses too; for a better result it is at most about 40% (1 - 0.975^20). Simulated with this lesson's sign test, 20 equal variants against one shared baseline: a significant winner appeared in about 14-20% of experiments and a result in either direction in 28-38% (80 and 400 cases). check:0 feedback repeats it ('a result near 0.04 is quite likely by luck alone').",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "llm-as-judge",
+   "problem": "The same lesson says to use a different model as judge from the one that generated the output, but the tracing lesson shows Cogwheel's draft_reply running on claude-opus-5-5, the same model as this judge. A learner copying both gets the self-preference set-up the course warns about.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "metrics-latency-and-cost",
+   "problem": "A streamed chunk can hold several tokens, so the gap between chunks is not time per token. The OpenTelemetry GenAI conventions keep them apart: time_per_output_token is (request duration - time to first token) / output tokens after the first; time_per_output_chunk is the gap between chunks.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "comparing-variants",
+   "problem": "The course tells learners to run about five trials per case, and to compare models with repeated trials, but the paired method only accepts one pass or fail per case. Nothing says how to combine them; entering each trial as a case would break the independence rule taught in statistics-for-evals.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "incident-response",
+   "problem": "The example counts affected drafts and customers before rolling back, while step 2 of the same lesson says counting every affected customer can wait until the harm has stopped. It also shows no evidence preservation.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "observability:assessment:0",
+   "problem": "The correction is incomplete. scoring.js only strips whitespace, so correct forms such as math.ceil((90 / 100) * len(ordered)), math.ceil(len(ordered) * (90 / 100)) and math.ceil(90 / 100 * 5) are still marked wrong. The Wilson question received the parenthesised forms.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The excellent level of Operational readiness needs a documented rollback, but no requirement, milestone check or test case asks for one (only the incident contact is mentioned), so a learner who meets every requirement can miss the top level without knowing why.",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "tracing-llm-applications",
+   "problem": "The ID still works, but Anthropic's models overview now lists claude-opus-5-6 as the current Opus model (checked 23 December 2026). The sample trace, the span-name example, this sketch and the JavaScript span list all use the older ID.",
+   "status": "fixed",
+   "change": "Changed claude-opus-5-5 to claude-opus-5-6 in all four places in the lesson."
+  }
+ ],
+ "couldNotVerify": [
+  "The live Anthropic judge call and the OpenTelemetry instrumentation sketch were read and checked against documentation, not executed (no API key or exporter).",
+  "The third-round update was made by a second reviewer who checked only the changed passages and what they touch; the other lessons were not reread, so unchanged scores rest on the earlier full or delta review."
+ ]
+}

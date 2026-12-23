@@ -1,0 +1,251 @@
+{
+ "course": "digital-classroom-accessibility",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 24,
+  "educationalClarity": 20,
+  "practicalExercises": 14,
+  "assessmentQuality": 15,
+  "curriculumStructure": 10,
+  "capstoneQuality": 10,
+  "accessibilityPresentation": 5
+ },
+ "total": 98,
+ "rationale": {
+  "technicalAccuracy": "The reduced-motion selector is fixed; the revision recap still blurs the Level AA audio description requirement.",
+  "educationalClarity": "Raised: the iPhone VoiceOver commands close the gap in the screen reader test.",
+  "practicalExercises": "Raised: the earlier alt-text and outline:0px false passes are fixed (checked statically); two HTML exercises still have gaps in what they grade.",
+  "assessmentQuality": "Raised: final:9 is now a new session time-out scenario with a sound key and distractors.",
+  "curriculumStructure": "Logical POUR sequence ending in audit and remediation; nothing that matters.",
+  "capstoneQuality": "Raised: the brief now says media is not supplied and what the learner should write.",
+  "accessibilityPresentation": "Headings, tables and non-code alternatives are clear."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 88,
+   "findings": {
+    "critical": 0,
+    "major": 2,
+    "minor": 14
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 93
+  },
+  {
+   "round": "check of the corrections",
+   "total": 98
+  }
+ ],
+ "contentHash": "bfceb1105ebce5a3",
+ "reviewedContentHash": "daccf22e5ac2ea52",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "timing-motion-and-flashing",
+   "problem": "The snippet shortens duration but leaves animation-iteration-count alone. An `animation: x 2s infinite` then keeps looping with a 0.01ms period, so each rendered frame can sample a different point of the cycle and flicker, for exactly the learners who asked for less motion (CSS Animations: duration and iteration-count are independent). The widely used reset sets iteration count to 1. Not run: no headless browser was available.",
+   "status": "fixed",
+   "change": "Added animation-iteration-count: 1 !important and one sentence why."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "alt-text-for-learning-images:exercise",
+   "problem": "No check looks at the chart image's alt text. The starter's alt=\"chart\" (the defect the lesson warns against) passes every check once the image is wrapped in a figure with a caption and table. The prompt also never asks for chart alt text, and the table values are not checked (two empty th cells pass).",
+   "status": "fixed",
+   "change": "Prompt now asks for chart alt with 77 and three % values; added alt check and three td value checks. Traced: starter fails, solution passes."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "keyboard-focus-and-skip-links:exercise",
+   "problem": "The model solution removed draggable=\"true\" and has no drag code, so its own instruction tells learners to use dragging that does not exist. It also teaches removing the pointer method, when 2.5.7 asks for an alternative alongside it.",
+   "status": "fixed",
+   "change": "Instruction now names only the buttons."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "keyboard-focus-and-skip-links",
+   "problem": "The line runs even when nothing moved: pressing 'Move up' on the first item announces '<name> moved to position 1 of N', which is false.",
+   "status": "fixed",
+   "change": "Status says moved only when moved; otherwise already first/last."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "keyboard-focus-and-skip-links:exercise",
+   "problem": "The check is a literal substring match on 'outline: none'. `outline:none` or `outline: 0` leaves focus invisible and passes.",
+   "status": "fixed",
+   "change": "Added checks for outline:none, outline: 0;, outline:0;, outline: 0 }, outline:0}; prompt says no outline: 0. A 0 followed only by a newline still slips through."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "keyboard-focus-and-skip-links",
+   "problem": "WCAG 2.4.1 does not require a skip link to be first, or a skip link at all (headings and landmarks are also sufficient techniques). The sentence states good practice as a requirement.",
+   "status": "fixed",
+   "change": "Reworded as good practice and named the alternatives."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "plain-language-and-consistency",
+   "problem": "False for the example shown: the 'before' brief is about 33 words, the 'after' version about 55 to 60.",
+   "status": "fixed",
+   "change": "Now says longer, but far clearer."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "plain-language-and-consistency",
+   "problem": "Next to 2.4.4 (A, In Context) this hides that context counts at Level A: 'The transcript is available here' passes 2.4.4 and fails only 2.4.9 Link Purpose (Link Only), AAA. The capstone page has exactly that link and grades correct criterion and level mapping.",
+   "status": "fixed",
+   "change": "Added the Level A/AAA distinction to the lesson; capstone brief says how to map the 'here' link."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "accessible-quiz-forms",
+   "problem": "The example ships the status region already filled. Text present at load is not announced and shows 'saved' before anything was saved; the lesson itself says the element should exist before its text changes, and the exercise solution uses an empty one.",
+   "status": "fixed",
+   "change": "Region now empty with a comment."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "timing-motion-and-flashing",
+   "problem": "WCAG 2.2.1 Adjust reads 'before encountering it'; without that, mid-quiz adjustment with no warning would seem to qualify.",
+   "status": "fixed",
+   "change": "Added to lesson and capstone timer test case."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "captions-transcripts-description",
+   "problem": "1.4.2 also accepts a volume control independent of the system volume.",
+   "status": "fixed",
+   "change": "Added the alternative."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "wcag-structure-and-law",
+   "problem": "Omits the date that matters to readers: the European Accessibility Act's requirements have applied since 28 June 2025.",
+   "status": "fixed",
+   "change": "Added date and transition note."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "colour-and-contrast:exercise",
+   "problem": "The non-code alternative is garbled: it includes white on white (1:1) and does not say which three pairs to measure.",
+   "status": "fixed",
+   "change": "Named the three pairs."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "auditing-a-course-page",
+   "problem": "A beginner is asked to list headings and landmarks and tab a form with a screen reader, but no lesson gives any command or how to start or stop one.",
+   "status": "fixed",
+   "change": "Added a short command list for both."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Automated plus keyboard, screen reader and zoom audit, 12 to 15 written findings, a full page rewrite, a plan and a retest of every finding are unlikely to fit in 2.5 hours for a beginner.",
+   "status": "fixed",
+   "change": "estimatedMinutes 150 to 270."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "course",
+   "problem": "Several scored items have distractors no learner would pick (webcam proctoring, remove the quiz, the page's URL, make the text bold), and several ideas are tested three times (ratios not rounded, empty alt, first rule of ARIA), so the final discriminates weakly and adds little over the lesson checks.",
+   "status": "fixed",
+   "change": "Replaced weak distractors (span, timing x2, URL); replaced final empty-alt, 4.48 and first-rule-of-ARIA items with 2.5.7, 2.4.4 and 1.4.2 applied items."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "timing-motion-and-flashing",
+   "problem": "The reset selects only *, so animations and transitions on ::before and ::after still run for learners who ask for reduced motion.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "alt-text-for-learning-images:exercise",
+   "problem": "The only check is alt*=\"77\": alt=\"chart 77\" passes all 12 checks (run with the repository's runHtmlChecks), so the named group is never tested.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "keyboard-focus-and-skip-links:exercise",
+   "problem": "The checks are literal substrings: adding :focus{outline:0px} to the model solution still passes all 13 checks (run), leaving focus invisible.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "auditing-a-course-page",
+   "problem": "iOS is offered but the command list covers only NVDA and macOS; a learner with only an iPhone cannot run test 2.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:9",
+   "problem": "The final 2.2.1 scenario repeats the timing lesson's check (stored accommodations, same keyed answer, near-identical warn-then-submit and fixed-time distractors), so it tests recognition of an item already seen.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "No caption file, lecture script or transcript is supplied, and the brief does not say whether placeholders or invented content are acceptable, so this cannot be graded consistently.",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "course-summary-and-revision",
+   "problem": "The course targets Level AA, where 1.2.5 requires audio description; a descriptive transcript only satisfies 1.2.3 at Level A. The media lesson says so, but this recap drops the distinction.",
+   "status": "fixed",
+   "change": "Recap separates 1.2.5 (AA) from 1.2.3 (A)."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "semantic-html-and-aria:exercise",
+   "problem": "No check selects h2 or ul#module-list, so two stated requirements are never graded: a page with no h2 and a div#module-list can pass (by reading the check selectors).",
+   "status": "fixed",
+   "change": "Added checks for two h2 headings and ul#module-list. The list is not required to sit inside nav, as the prompt does not clearly say so."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "keyboard-focus-and-skip-links:exercise",
+   "problem": "The banned texts are literal substrings, so `:focus { outline: 0 !important }` and `outline:0 none` pass although the prompt bans `outline: 0` (simulated statically). A `0` followed directly by a newline also slips through, by reading the checks.",
+   "status": "fixed",
+   "change": "Outline checks now also catch 0 followed by a space, a new line or a closing brace. They remain text searches."
+  }
+ ],
+ "couldNotVerify": [
+  "ADA Title II revised dates and GOV.UK guidance date were not re-fetched.",
+  "European Accessibility Act dates were not re-fetched.",
+  "NVDA and VoiceOver commands were not tested or checked against vendor documentation.",
+  "WCAG 2.2.1, 1.4.2 and 2.4.4 were re-checked on W3C; other WCAG statements were checked against own knowledge.",
+  "JavaScript code exercises were not run.",
+  "Changed HTML checks verified statically and by reading the harness, not in a browser."
+ ]
+}

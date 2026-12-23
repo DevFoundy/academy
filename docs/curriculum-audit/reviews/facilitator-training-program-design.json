@@ -1,0 +1,1519 @@
+{
+ "course": "facilitator-training-program-design",
+ "reviewer": "AI review, by a reviewer separate from the one who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "full first review, then a check of the corrections by the same reviewer",
+ "scores": {
+  "technicalAccuracy": 23,
+  "educationalClarity": 18,
+  "practicalExercises": 14,
+  "assessmentQuality": 13,
+  "curriculumStructure": 9,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 5
+ },
+ "total": 91,
+ "rationale": {
+  "technicalAccuracy": "Safeguarding advice now agrees with NSPCC guidance and research has primary sources. Small gaps remain on adults at risk and on the scope of the report-first rule.",
+  "educationalClarity": "The practice/assessment and gate rules are clear and consistent. How long a new lead needs an experienced partner is not settled.",
+  "practicalExercises": "Varied, consistent exercises with corrected samples and clear gate definitions.",
+  "assessmentQuality": "Keys and feedback are sound and give no length cue. The final no longer tests microteaching, modelling or coaching, and one question still repeats a lesson check.",
+  "curriculumStructure": "The sequence is now consistent; the shadowing lesson mostly describes work before sign-off inside an after-sign-off module.",
+  "capstoneQuality": "The provided case, timings, tests and time estimate now work, and a timed session plan is modelled in the lessons.",
+  "accessibilityPresentation": "Clear tables, plain language and working links."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 81,
+   "findings": {
+    "critical": 1,
+    "major": 12,
+    "minor": 15
+   }
+  },
+  {
+   "round": "check of the corrections",
+   "total": 91,
+   "findings": {
+    "critical": 0,
+    "major": 0,
+    "minor": 5
+   }
+  }
+ ],
+ "contentHash": "4da520e5f3843e6c",
+ "reviewedContentHash": "a00712305ef689c8",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "critical",
+   "where": "programme-map; readiness-criteria; evaluating-the-programme:assessment:0; competency-framework",
+   "problem": "The course's main worked programme for a children's club never mentions vetting or background checks, and never says a club needs a second adult. A search of the whole course for vetting, background check, DBS, police, criminal and two adults finds nothing. Clubs are 'each led by a volunteer club lead' (competency-framework), new volunteers visit a live club in week 3, before the week 4 boundaries and disclosure practice, and the gate list for 'leading a club independently' (readiness-criteria) has no check of either kind. The module 8 question then describes 20 children with one lead and treats it only as an obstacle to circulating; its feedback makes a helper something to consider. NSPCC recommends at least two adults present even with small groups, one adult to eight children at 9 to 12 and one to ten at 13 to 18, and vetting checks for volunteers in roles with contact with children. A programme lead who copies this model could send unchecked volunteers to supervise children alone. Sources: https://learning.nspcc.org.uk/research-resources/briefings/recommended-adult-child-ratios-working-with-children and https://learning.nspcc.org.uk/safeguarding-child-protection/safer-recruitment",
+   "status": "fixed",
+   "change": "Searched the course: no mention of checks, references or a second adult. NSPCC ratio and safer recruitment pages confirm at least two adults, 1:8 for ages 9-12, 1:10 for 13-18, and vetting. Checks are now a precondition for any contact, not a sign-off gate, because trainees visit clubs in week 3. Two checked adults at every session and no new volunteer leading alone are stated in the safeguarding lesson and applied in the Codeworks map, readiness criteria, framework, module 2 and 7 lessons, the 20-children question, final and capstone."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "safeguarding-and-boundaries",
+   "problem": "This lists teaching signs of abuse as a mistake. Current guidance says the opposite: people who work with children need to be able to recognise the physical, behavioural and emotional signs (https://learning.nspcc.org.uk/child-abuse-and-neglect/recognising-and-responding-to-abuse). It also undercuts the lesson's own first duty, 'Be alert to signs that someone may be at risk', which nothing in the lesson or the Riverside session plan teaches. A learner would cut necessary content.",
+   "status": "fixed",
+   "change": "NSPCC says people who work with children must recognise signs. Mistake rewritten; signs added to the Notice duty, the Riverside session, Codeworks evening 2, the refresher and the capstone."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "safeguarding-and-boundaries",
+   "problem": "The training scenario shows a volunteer doing what the same library forbids. In module 1 its policy forbids helping with bank details; this lesson's boundary table lists 'not handling participants' passwords or bank details'; Gwen gets 'not yet' for helping with a bank form. Malik never points out the breach, so trainees rehearse a disclosure on top of a normalised boundary violation.",
+   "status": "fixed",
+   "change": "Confirmed against module 1 and the boundary table. Mrs K scenario now starts with a photo attachment."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "microteaching; readiness-criteria; collecting-data-and-iterating",
+   "problem": "The course tells trainers to promise this, then uses the practice records as assessment evidence. The Codeworks map lists Microteaching 1 and 2 as evidence points; readiness-criteria uses the disclosure rehearsal as evidence for a gate; module 8 says 'Microteaching and rehearsal notes; scenario responses (already collected for readiness)'. Dev promises 'Nothing from today goes to your manager', yet the later review reports that 'Microteaching records show most engineers reached Ready'. Following the course means making trainees a promise the programme breaks.",
+   "status": "fixed",
+   "change": "Confirmed in four places. One rule: practice rounds never count towards sign-off; separate announced assessments do. Dev's promise, the map, evidence tables, module 8 row and samples agree; only unnamed group patterns are reported."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "sign-off-decisions; readiness-criteria",
+   "problem": "The outcome definitions overlap. 'Not yet' applies when 'one or more gate criteria [are] not met', but gates include core facilitation: Codeworks makes 'Running practice at Ready' a gate, the bootcamp exercise makes the learner keeping the keyboard a gate, and Gwen gets 'not yet' for failing to guide at Ready. A safe trainee who is at Developing on core practice therefore fits both 'Ready with support' and 'Not yet'.",
+   "status": "fixed",
+   "change": "Overlap confirmed. Safety gates and core-practice gates defined, with one outcome for each case; Codeworks, bootcamp, Gwen, Mei and the workshop leader labelled."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "assessing-readiness:assessment:1; final:10",
+   "problem": "The stem contradicts the question it continues, whose key keeps gates 'only for safety and the core of the role'. If running practice is core, it is a gate and has not been met. By the lesson's table, 'Not yet, because running practice is core to the role and is not yet at Ready' is defensible, and 'Ready to lead' literally means 'Meets all gate criteria'. final:10 depends on the same undefined distinction, though its 'no further role' wording makes the 'not yet' option weaker.",
+   "status": "fixed",
+   "change": "Stem, options and feedback rewritten to the two-gate rule; final:10 matched."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "sign-off-decisions:check:0",
+   "problem": "The key treats the public-channels policy as a gate, and the trainee breached it twice, so the gate is not met. The lesson's table then allows only 'not yet', and the next question's feedback says safety gates 'must be met before any sign-off'. The feedback offers an outcome the course rules out.",
+   "status": "fixed",
+   "change": "Feedback now gives 'not yet' when the policy gate is unmet."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "ongoing-support:assessment:0; shadowing-and-co-facilitation; programme-map",
+   "problem": "The course gives two incompatible sequences. In module 2 and final:3, shadowing and co-facilitation come before sign-off, and module 6 requires an observed real session first. In module 7, Northside's 'newly signed-off' assistant shadows, then leads only an opening segment. Someone signed off as ready to lead cannot sensibly be shadowing for the first time.",
+   "status": "fixed",
+   "change": "Early stages now come before sign-off and repeat only for a new setting or 'ready with support'. Luis is a trainee with a separate assessor; the shadowing question is about a trainee."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "This milestone check gives the wrong order. Backward design decides evidence first while planning; on the map, practice comes before the evidence it prepares for, as in the course's own Codeworks map and final:2. A learner who follows the check would schedule assessment before practice.",
+   "status": "fixed",
+   "change": "Milestone check rewritten: evidence chosen first, placed after the practice that prepares for it."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "The provided case has no usable policy. It says only that the college's policy 'names a designated contact for adults at risk'. It gives no code of conduct, reporting deadline, out-of-hours or backup contact, enforcement body or independent route. Provided-case learners cannot build the required escalation map from it, and the Escalation map test ('where your organisation's policy (or the provided case) says it belongs') cannot be marked.",
+   "status": "fixed",
+   "change": "Fictional Eastfield policy extract added with urgency levels, contacts, deputy, independent route, enforcement and boundaries."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "The provided pilot timings do not work. There are four trainees, so 'groups of three or four' can only be one group of four. Four people teaching twice for five minutes is 4 x 2 x 5 = 40 minutes, the whole slot, leaving no time for preparation, feedback or changeovers. The session therefore breaks the course's own protocol. Trainee C also has no microteaching result.",
+   "status": "fixed",
+   "change": "Recalculated: 4 + 4 x 9 = 40 minutes. One group of four, two-minute episodes; Trainee C result added."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "The test passes unreliable rubrics. With three or four levels, one level apart on every look-for includes Developing against Ready, the sign-off boundary. levels-and-uses:check:0 treats exactly that split as proof that the descriptors must be rewritten.",
+   "status": "fixed",
+   "change": "Test now treats a difference, especially Developing/Ready, as a reason to rewrite and retry."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "No lesson shows how to write a timed plan for a training session, and there is no complete example. The nearest, Dev's 75-minute conduct session, lists five activities with no timings; the programme map is by week. The provided pilot notes, the only minute-by-minute outline, do not add up. The capstone needs two such plans plus a safety module session plan.",
+   "status": "fixed",
+   "change": "Dev's 75-minute session is now a full timed plan with outcome, materials and accessibility. Timings add up to 75."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "feedback-for-trainees:check:0",
+   "problem": "The feedback puts talking to him about the contact before reporting. The course's own escalation map says a safeguarding concern is recorded and reported the same day. It does not say to contact the designated contact before a detailed conversation, or to keep the messages, which matters when the concern is about an adult's conduct with a child.",
+   "status": "fixed",
+   "change": "Lesson text, option, feedback, explanation, key term and takeaway now say: stop the contact, keep the messages, record, report the same day, leave questioning to the designated contact."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "safeguarding-and-boundaries",
+   "problem": "The rehearsed line promises something the volunteer cannot guarantee: the designated contact may need to involve social care or the police. The same lesson warns against 'a promise facilitators cannot keep'.",
+   "status": "fixed",
+   "change": "Rehearsed line no longer promises that only one person will be told."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "programme-map; readiness-criteria",
+   "problem": "The Codeworks sign-off breaks the course's own fairness rules. The final observation is by a coach and runs straight into sign-off, although module 4 separates coaching from evaluation and module 6 lists 'The coach as sole assessor' as a mistake. No independent assessor appears in Jonah's case either.",
+   "status": "fixed",
+   "change": "Week 6 is observed by an assessor who is not the coach; Jonah's case matches."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "programme-map",
+   "problem": "The volunteers offered 'about an hour of reading'. Week 1 puts policies, a club-session video, a reflection and written scenario responses into that hour, and the load check counts only 'about an hour of reading'. The scenario responses, an evidence point, are left out of the time budget.",
+   "status": "fixed",
+   "change": "Preparation hour split 40/10/10; scenario responses moved to evening 2 and the load recounted."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "programme-map:exercise",
+   "problem": "The sample's time budget leaves out work in its own evidence list, which also has 'observed solo workshop (week 5)'.",
+   "status": "fixed",
+   "change": "Observed workshop added to the sample's time."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "refreshers",
+   "problem": "The sum works only if most of the cycle is ignored. 90 minutes plus twelve 10-minute scenarios is 3.5 hours. That leaves 30 minutes for the update, the case on the new form, planning and debriefing the observation, and observing a peer in return, and it excludes the rest of each monthly call.",
+   "status": "fixed",
+   "change": "Recalculated as 1.5 + 2 + 2 = 5.5 hours, plus the rest of any calls."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "microteaching",
+   "problem": "Round one had six steps. Dropping one leaves five, so a pause after every step is five pauses, not four, unless the last is not counted. The look-for is a count, so the example should be exact.",
+   "status": "fixed",
+   "change": "Six steps less one is five, so five pauses."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The listed times do add up to 780, but several required tasks have no time: designing the rehearsal with role cards, the two-observer check, the escalation map test and the second-rater rubric test, all needing another person. Fifteen minutes to revise and assemble a nine-part document with at least three changes is not realistic, nor is 90 minutes for a needs analysis from three sources including one that shows behaviour.",
+   "status": "fixed",
+   "change": "Tasks and times added; the list sums to 1,005. Prose and estimatedMinutes changed together."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "training-needs-analysis",
+   "problem": "A frequency claim stated as fact with no source. The course cites nothing for it.",
+   "status": "fixed",
+   "change": "Unsourced frequency claim removed."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "inclusive-facilitation",
+   "problem": "Two empirical claims, about how common the design is and how it compares with every alternative, with no source.",
+   "status": "fixed",
+   "change": "Both unsourced claims softened."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "course",
+   "problem": "For an advanced course, the sourcing is thin. Five of the 13 resources are Wikipedia articles, covering backward design, microteaching, communities of practice, Kirkpatrick and needs analysis. Learning styles, deliberate practice and the expertise reversal effect are presented as research findings with no source at all, so learners cannot check them.",
+   "status": "fixed",
+   "change": "Three papers, Lave and Wenger, and Kirkpatrick Partners added; DOIs confirmed with Crossref. One Wikipedia link replaced, four kept. Three NSPCC pages added."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "microteaching",
+   "problem": "Runs two Carpentries exercises together. The 90-second introduction is followed by a separate three-minute live-coding round; it is the live-coding exercise that is re-taught ('repeat the previous live coding exercise, re-teaching the same content'). Source: https://carpentries.github.io/instructor-training/aio.html",
+   "status": "fixed",
+   "change": "Carpentries page confirms the live-coding round is the one re-taught. Corrected; the unverified reason for short preparation was removed."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "final:4; final:6; final:10; final:2",
+   "problem": "Much of the final repeats earlier questions with new names, so it tests recall of the answer. final:4 repeats microteaching:check:0; final:6 repeats observation-and-coaching:assessment:0; final:10 repeats assessing-readiness:assessment:1; final:2 repeats outcomes-and-structure:assessment:3; final:8 repeats safeguarding-and-boundaries:check:0. In each, the keyed action is the same.",
+   "status": "fixed",
+   "change": "final:2, final:4 and final:6 replaced with tasks that combine modules: an unsafe programme map, mixed sign-off evidence, and choosing a change from evaluation findings."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "conduct-and-escalation:check:1; not-yet-ready:check:0; final:9; inclusive-facilitation:check:1",
+   "problem": "Some wrong options are not plausible to an advanced learner: this one, 'Stop contacting him and let him drift away', 'by a show of hands' and 'Putting diversity posters...'. They leave those questions with three real choices.",
+   "status": "fixed",
+   "change": "All four weak options replaced with believable mistakes and new feedback."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "feedback-for-trainees",
+   "problem": "An internal course code shown to learners. The lesson's first paragraph links the same course by name.",
+   "status": "fixed",
+   "change": "Internal code replaced with the course link."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "outcomes-and-structure:assessment:4",
+   "problem": "Blind note: only one right answer in a select-all question",
+   "status": "fixed",
+   "change": "One option replaced with a second correct one; key now has two answers."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "major",
+   "where": "assessing-readiness:assessment:1",
+   "problem": "Blind note: 'Not yet' was defensible",
+   "status": "fixed",
+   "change": "Settled with finding 5."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "ongoing-support:assessment:3",
+   "problem": "Blind note: two stages could be swapped",
+   "status": "fixed",
+   "change": "Co-lead item now says responsibility for the whole session is shared."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "needs-and-competencies:assessment:3",
+   "problem": "Blind note: coined term is guessable",
+   "status": "fixed",
+   "change": "No change: the term is taught in the lesson and its key terms."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "conduct-and-escalation",
+   "problem": "Escalation map did not separate safeguarding from conduct contacts, or cover concerns about the contact",
+   "status": "fixed",
+   "change": "Both added."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "major",
+   "where": "observation-tools; not-yet-ready; communities-of-practice; summary-and-next-steps",
+   "problem": "Observers, alternative roles and rural leads could bypass checks or the second adult",
+   "status": "fixed",
+   "change": "Each passage now agrees with the rule."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final",
+   "problem": "The replacements removed the final's only questions on the microteaching round, the alignment matrix and preparing a coaching debrief. Four of 14 questions (2, 4, 8, 9) are now about safeguarding or conduct, while nothing tests modelling with commentary, running a microteaching round or a coaching cycle, the course's central skills. final:8 also still repeats safeguarding-and-boundaries:check:0.",
+   "status": "fixed",
+   "change": "Confirmed. final:8, 9 and 10 now test modelling, a microteaching round and a coaching debrief. Only final:2 and final:4 cover safeguarding or conduct. The repeats of earlier questions in final:8 and final:10 are gone."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "safeguarding-and-boundaries; readiness-criteria; shadowing-and-co-facilitation",
+   "problem": "The second-adult rule has two versions. This lesson and shadowing-and-co-facilitation ('A new lead works with an experienced one') require an experienced lead. Esi's criteria for Jonah require only 'a second checked adult', and the last stage is 'Leads the session without backup'. No passage says when a signed-off lead stops being new.",
+   "status": "fixed",
+   "change": "Confirmed. One rule in the safeguarding and shadowing lessons: until sign-off and for a first period set by policy after it, one of the checked adults is an experienced lead; then any checked adult. Applied to Jonah."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "feedback-for-trainees; not-yet-ready",
+   "problem": "The new rule, report before any detailed conversation, covers every breach of the code or policy. Other cases do not follow it: Gwen's bank form and the workshop leader who laughed at a dismissive comment go straight to a not-yet conversation with no report.",
+   "status": "fixed",
+   "change": "Confirmed. Report-first now covers safeguarding concerns and serious breaches; lesser lapses are raised and logged the same day, and doubtful cases are reported. Key term, takeaway, Gwen's case and the workshop-leader exercise agree."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "shadowing-and-co-facilitation",
+   "problem": "The sequence is now right, but the lesson opens the module 'Ongoing support after sign-off', begins with 'Sign-off is not the end of training', and its whole worked example takes place before sign-off. Little shows support after it.",
+   "status": "fixed",
+   "change": "Confirmed. Opening states the lesson's scope; Luis's first month after sign-off added."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "safeguarding-and-boundaries",
+   "problem": "The new section covers children only, though the lesson defines safeguarding as including adults at risk and its worked example is about them. Nothing says whether Riverside's volunteers need checks.",
+   "status": "fixed",
+   "change": "Confirmed. Checks for roles with adults at risk added to the safeguarding lesson."
+  }
+ ],
+ "needsHuman": [
+  {
+   "where": "description",
+   "passages": [
+    "[unchanged] This is an **Advanced** course for that person. It assumes you can already plan and run a beginner workshop and that you understand inclusive group learning. It moves you up a level: from facilitating a session to designing the programme that prepares other people to facilitate well, safely and inclusively. You will analyse training needs, build a competency framework with observable behaviours and levels, plan a programme with backward design, teach facilitation skills through modelling, microteaching, deliberate practice and rehearsal of difficult moments, observe and coach trainees, train them on conduct, safeguarding, boundaries and inclusion, make fair readiness decisions, support new facilitators after sign-off, and evaluate the whole programme."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "tags:6",
+   "passages": [
+    "[unchanged] safeguarding"
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "objectives:5",
+   "passages": [
+    "[unchanged] Design training on codes of conduct, escalation routes, safeguarding and boundaries that follows your organisation's policy and the law where you work"
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "prerequisites:knowledge:1",
+   "passages": [
+    "[unchanged] Familiarity with inclusive facilitation practices and with your organisation's conduct and safeguarding policies"
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "resources:17",
+   "passages": [
+    "[changed] Recommended adult to child ratios for working with children (NSPCC Learning)",
+    "[changed] https://learning.nspcc.org.uk/research-resources/briefings/recommended-adult-child-ratios-working-with-children",
+    "[changed] UK guidance on having at least two adults present and on minimum ratios by age"
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "resources:18",
+   "passages": [
+    "[changed] Safer recruitment (NSPCC Learning)",
+    "[changed] https://learning.nspcc.org.uk/safeguarding-child-protection/safer-recruitment"
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "resources:19",
+   "passages": [
+    "[changed] Recognising and responding to abuse (NSPCC Learning)",
+    "[changed] https://learning.nspcc.org.uk/child-abuse-and-neglect/recognising-and-responding-to-abuse",
+    "[changed] UK guidance on signs of abuse, responding to a child, making notes and reporting"
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "glossary:Readiness criteria",
+   "passages": [
+    "[changed] The standards a trainee must meet, shown through observed practice, before they facilitate with a given level of independence. Safety gates, core-practice gates and developmental criteria are treated differently."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "glossary:Shadowing",
+   "passages": [
+    "[changed] A trainee observing an experienced facilitator in a real session, with a focus agreed in advance. In a children's setting, required checks come first."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "glossary:Checked adult",
+   "passages": [
+    "[changed] Checked adult",
+    "[changed] In this course, an adult whose references and background checks, as required by the organisation's policy and the law, are complete before they have any contact with children."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "glossary:Designated contact",
+   "passages": [
+    "[unchanged] Designated contact",
+    "[unchanged] The named person your organisation's policy says must receive safeguarding concerns. The exact title varies by organisation and country."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "needs-and-competencies:training-needs-analysis:body > Worked example: Riverside Libraries",
+   "passages": [
+    "[unchanged] 3. **He describes the gap in behaviour.** In three of the four sessions, volunteers take the participant's phone and complete the task for them. Several comment cards say \"lovely volunteer, but I couldn't do it again at home\". Two volunteers helped participants type bank details into a form, which the library's policy forbids.",
+    "[unchanged] 5. **He reports back.** Training will cover guiding without taking over, and the boundaries of the volunteer role. The room booking and the desk card go to Joanne as operational fixes."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "needs-and-competencies:competency-framework:body > A typical set of domains",
+   "passages": [
+    "[unchanged] 1. **Preparing**: plans a session with a clear outcome; checks the room, equipment and accessibility.",
+    "[changed] 6. **Safety and conduct**: introduces the code of conduct, keeps to boundaries, recognises possible signs of harm and reports them through the escalation route."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "needs-and-competencies:competency-framework:body > Worked example: Codeworks Clubs",
+   "passages": [
+    "[changed] Codeworks runs after-school coding clubs for children aged 9 to 13 in libraries and schools, each led by a volunteer club lead with at least one other checked adult in the room. (\"Checked\" means that the references and background checks required by policy and law are complete; Module 5 explains why.) Esi, the volunteer coordinator, inherited a \"club lead profile\" with eleven qualities, including \"enthusiastic\", \"good with children\", \"tech-savvy\" and \"patient\".",
+    "[unchanged] 4. **She writes one competency in full.** \"Running practice\" becomes: gives task instructions in no more than three steps and checks that one child can repeat them; circulates to every pair at least once in each practice block; helps stuck children with a question or a pointed hint before showing; keeps hands off the child's keyboard unless the child asks.",
+    "[unchanged] 5. **She checks it with two leads.** One points out that \"no more than three steps\" does not suit the first session of a new project. Esi changes it to \"breaks instructions into short steps and checks that one child can repeat them\"."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "needs-and-competencies:levels-and-uses:body > What should change between levels",
+   "passages": [
+    "[changed] - **Independence**: does the facilitator need prompts, a script or a co-facilitator's help, or do they run the session without them? In a children's setting, independent never means being the only adult."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "needs-and-competencies:assessment:1",
+   "passages": [
+    "[unchanged] A needs analysis for a library's digital-skills volunteers finds three things: volunteers complete tasks for participants instead of guiding them; there is no Wi-Fi in two branches; and new volunteers are not told what they must not help with, such as entering bank details.",
+    "[unchanged] Focus training on guiding without taking over and leave the boundaries for volunteers to pick up on the job",
+    "[unchanged] Boundaries learned on the job are learned through mistakes, and a mistake with someone's bank details could harm a participant. This is exactly what initial training should cover.",
+    "[unchanged] Branches with working Wi-Fi can benefit from training now. Delaying everything for an unrelated infrastructure problem leaves the skills and boundaries gaps open for longer."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "outcomes-and-structure:backward-design:body",
+   "passages": [
+    "[unchanged] Most facilitator training is designed forwards. Someone gathers useful content (theories of learning, tips for questioning, a safeguarding slide), arranges it into a day, and hopes trainees can facilitate afterwards. **Backward design** reverses the order. You decide what trainees must be able to do, then how you will know they can, and only then what they will do in training."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "outcomes-and-structure:backward-design:check:0",
+   "passages": [
+    "[unchanged] You inherit a one-day induction for adult-education volunteer tutors. It covers the history of the organisation, adult learning theory, the curriculum, safeguarding and a quiz. Tutors rate it highly, but coordinators report that new tutors talk for most of each lesson and rarely let learners practise."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "outcomes-and-structure:outcomes-and-evidence:body > Anatomy of an outcome",
+   "passages": [
+    "[unchanged] | Know the safeguarding policy | Given three written scenarios, identify which require a report to the designated contact and describe how to record each one |"
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "outcomes-and-structure:outcomes-and-evidence:body > Matching evidence to outcomes",
+   "passages": [
+    "[unchanged] | Written or spoken scenario responses | Rare, high-stakes events such as disclosures or serious conduct breaches | Shows judgement, not live performance |",
+    "[unchanged] Rare events need special attention. You cannot wait for a trainee to meet a safeguarding disclosure before signing them off. For those outcomes, combine scenario responses with rehearsal so that you have evidence of judgement and of the first few sentences a trainee would say."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "outcomes-and-structure:outcomes-and-evidence:body > Worked example: Harbour University",
+   "passages": [
+    "[unchanged] | Identify when a student concern must be passed on, and to whom | Safety and conduct | Responses to four written scenarios | Case discussion; university wellbeing team input |"
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "outcomes-and-structure:outcomes-and-evidence:check:0",
+   "passages": [
+    "[unchanged] Your draft programme for coding-club leads includes the outcome \"Respond appropriately if a child discloses something worrying\". Your only planned evidence is a ten-question multiple-choice quiz at the end of the course.",
+    "[unchanged] Make the quiz longer and harder, with more disclosure situations and policy questions",
+    "[unchanged] Wait until a lead meets a real disclosure, then review with them how they handled it",
+    "[unchanged] Naming the behaviours (listen, do not promise secrecy, record, report to the designated contact) makes the outcome assessable, scenarios show judgement, and rehearsal shows what the lead would actually say. Leads go into clubs having practised the first few sentences, which is what matters most in the moment."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "outcomes-and-structure:programme-map:body > Phases most programmes need",
+   "passages": [
+    "[changed] The phases overlap in practice, but the direction matters: trainees should move from watching, to practising in safe conditions, to practising with real participants under support, to facilitating independently. Where participants are children, all required checks and references come before the first contact of any kind, including shadowing."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "outcomes-and-structure:programme-map:body > Design principles",
+   "passages": [
+    "[changed] - **Offer different entry routes.** Your needs analysis may show that some trainees, such as qualified teachers, already meet several outcomes. Let them show evidence and skip foundations they do not need, but never the parts specific to your setting, such as your safeguarding route, and never the required checks."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "outcomes-and-structure:programme-map:body > Worked example: Codeworks Clubs",
+   "passages": [
+    "[changed] 1. **She lists the evidence from her alignment matrix.** Scenario responses on conduct and safeguarding, an announced disclosure rehearsal, and two readiness observations, one of them in a real club. Practice rounds are not on the list, because trainees are told they do not count towards sign-off.",
+    "[changed] 2. **She places the evidence first.** The observed club session must happen in week six, so supported practice must start by week three. Before that, checks must be complete and trainees must know the signs of abuse, the boundaries and the reporting route.",
+    "[changed] | Before week 1 | References and background checks required by policy and law, started at recruitment | Completed checks recorded; no club visit without them |",
+    "[changed] | 1 | Online preparation, one hour: policies and approved material on signs of abuse (40 minutes), a video extract of a club (10), a reflection (10) | — |",
+    "[changed] | 2 | Evening 1: modelled club opening with commentary; microteaching of openings. Evening 2: signs of abuse, boundaries, the reporting route and first-response practice | Scenario responses on conduct and safeguarding (evening 2) |",
+    "[changed] | 4 | Saturday: modelled practice time; microteaching of helping without taking over; rehearsal of difficult moments. Then a separate, announced assessment | Readiness observation 1 (a practice block with peers); disclosure rehearsal |",
+    "[changed] 4. **She checks safety.** Every club has at least two checked adults, and trainees are extra to that number. A trainee whose checks are not back, or who missed evening 2, waits for a later club visit.",
+    "[changed] 5. **She checks the load.** Two evenings, one Saturday morning, three club visits and an hour of preparation. The club visits use the weekly slot that leads have already committed to, so the training fits what volunteers offered, and every live session includes practice.",
+    "[changed] 6. **She checks the dependencies.** Shadowing, co-facilitation and the observed club need experienced leads and real clubs in weeks 3, 5 and 6, so she books those slots before recruiting trainees. She also shows the draft map to two current leads, who point out that week 4 falls in a school holiday. No club visit is planned for that week, so the Saturday can stay where it is."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "outcomes-and-structure:programme-map:exercise",
+   "passages": [
+    "[changed] - In a children's setting, required checks and the reporting route completed before any contact, and at least two checked adults at every session.",
+    "[unchanged] - An entry route that recognises prior experience but keeps setting-specific content such as conduct and safeguarding procedures."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "outcomes-and-structure:programme-map:check:0",
+   "passages": [
+    "[unchanged] A youth charity's manager wants new volunteer session leaders trained in one Saturday, from 9 am to 5 pm, and then sent to lead sessions alone the following week. Volunteers have said they could also give two hours on a weekday evening.",
+    "[changed] Keep the Saturday, but require completed checks and a coached co-led session before anyone leads",
+    "[changed] Reading and watching may help with knowledge, but they do not provide practice or feedback, and new volunteers would still be alone with young people.",
+    "[changed] A day packed with content leaves little time for practice. Volunteers will be overloaded, then face their first real session alone with nobody to catch problems and no second adult to protect the young people.",
+    "[changed] Using the Saturday for foundations with practice throughout respects the manager's constraint, and a co-led real session with a coached debrief adds the missing step. References and the checks that policy and law require are finished before anyone meets the young people. Leading then means running the session, never being the only adult: at least two checked adults are present, and new leaders work with an experienced one.",
+    "[changed] When time is constrained, protect practice in the live session and add supported practice before anyone leads. With children or young people, checks come before any contact, and no new volunteer leads alone."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "outcomes-and-structure:programme-map:check:1",
+   "passages": [
+    "[unchanged] Reading the organisation's code of conduct and safeguarding policy"
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "outcomes-and-structure:programme-map:takeaways",
+   "passages": [
+    "[changed] With children, complete checks and teach the reporting route before any contact, and have at least two checked adults at every session."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "outcomes-and-structure:assessment:3",
+   "passages": [
+    "[unchanged] Reading across each row of an alignment matrix checks that every outcome has both evidence and practice. An outcome with evidence but no practice tests trainees on something the programme never taught."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "outcomes-and-structure:assessment:4",
+   "passages": [
+    "[unchanged] Experienced trainees can show evidence to skip foundations but still complete setting-specific safeguarding content",
+    "[changed] Yes. Different entry routes respect prior experience without skipping what is specific to your setting. No route skips required checks."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "teaching-facilitation-skills:deliberate-practice-and-rehearsal:objectives",
+   "passages": [
+    "[unchanged] Design a role-play rehearsal of a difficult moment with safeguards for participants"
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "teaching-facilitation-skills:deliberate-practice-and-rehearsal:body > Rehearsing difficult moments",
+   "passages": [
+    "[unchanged] Some of the most important facilitation skills are needed rarely: a participant who dominates, a harmful remark, a parent who is angry at pick-up, a disclosure. **Rehearsal** through structured role play lets trainees practise these before they happen for real. A good rehearsal has:"
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "teaching-facilitation-skills:deliberate-practice-and-rehearsal:exercise",
+   "passages": [
+    "[unchanged] 5. List the safeguards you will use and how you will close the rehearsal.",
+    "[unchanged] - Safeguards: invented scenario, opt-out roles, no slurs voiced, explicit exit from role, and a check-in afterwards.",
+    "[unchanged] | Strong | Needs-based moment, clear look-for and role card, graded levels, replay built in, full safeguards |",
+    "[unchanged] | Developing | Clear scenario but no levels or no replay, or safeguards limited to \"be sensitive\" |",
+    "[unchanged] - Safeguards: invented student; observers can swap roles; everyone steps out of role; debrief on what worked."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "teaching-facilitation-skills:assessment:3",
+   "passages": [
+    "[unchanged] Which safeguards belong in a role-play rehearsal of a difficult moment? Select all that apply.",
+    "[unchanged] Rehearsal prepares people for hard moments without causing harm. Invented scenarios, optional acting, careful casting and a clear exit from role are standard safeguards."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "observation-and-coaching:observation-tools:body > Setting up fairly",
+   "passages": [
+    "[changed] - In a children's session, make sure the observer has completed the same required checks as any other adult there."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "observation-and-coaching:coaching-cycles:body > Common mistakes",
+   "passages": [
+    "[unchanged] - **Debriefing days later.** Memories fade and the evidence feels abstract. Aim for the same day or the next."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "observation-and-coaching:coaching-cycles:check:1",
+   "passages": [
+    "[unchanged] Correct. Shared focus builds ownership and makes the debrief a joint investigation."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "observation-and-coaching:feedback-for-trainees:body > Safety comes first, and it is not optional",
+   "passages": [
+    "[changed] Most feedback is an invitation: here is what we saw, here is an idea, what do you think? Some is not. If a trainee did something that breaches your code of conduct or safeguarding policy, such as messaging a young participant privately or ignoring a harmful remark, act the same day. Stop the behaviour, write down the facts and report to the person your policy names, before any detailed conversation with the trainee. Leave questioning to that person, and ask them what you may say and when. If the concern came from something a child told you, do not raise it with the person concerned at all: report it straight away and let the designated contact decide what happens. Do not bury the concern among developmental points or let it wait for the next cycle."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "observation-and-coaching:feedback-for-trainees:body > Common mistakes",
+   "passages": [
+    "[unchanged] - **Misconception: \"safety concerns can wait for the formal review\".** Concerns about conduct or safeguarding are raised immediately, through the proper route."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "observation-and-coaching:feedback-for-trainees:keyTerms",
+   "passages": [
+    "[changed] Clear direction about a breach of conduct or safeguarding policy. The breach is reported through the proper route first, and is never offered as an optional suggestion."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "observation-and-coaching:feedback-for-trainees:exercise",
+   "passages": [
+    "[unchanged] - Support: \"Let's rehearse two checks before your next session. I'll look at this again in two weeks.\""
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "observation-and-coaching:feedback-for-trainees:check:0",
+   "passages": [
+    "[unchanged] During a coaching observation of a trainee youth-club session leader, you see him swap personal social media details with a 14-year-old participant who asked for help with a project. Your organisation's policy forbids private contact with participants. The rest of the session is excellent.",
+    "[changed] Stop the contact, report it the same day and hold the coaching feedback",
+    "[unchanged] Coaching does not override safeguarding. Leaving it out puts the young person at risk and leaves you outside your organisation's policy.",
+    "[changed] A breach of a safeguarding boundary is not a developmental option. Tell him plainly to stop the contact and not to delete anything, make sure he is not alone with participants, record what you saw and report to the designated contact the same day. Leave any questioning to them, and ask what happens next, including whether he may continue in the role. Coaching feedback can wait.",
+    "[unchanged] A brief mention at the end of praise suggests it is minor. He may not stop the contact, and the young person remains exposed to a risk the policy is there to prevent.",
+    "[changed] Safeguarding concerns about an adult's conduct are stopped, recorded and reported the same day. Developmental feedback waits until the designated contact says how to proceed. Follow your organisation's policy and the law where you work."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "observation-and-coaching:feedback-for-trainees:takeaways",
+   "passages": [
+    "[changed] Conduct and safeguarding concerns come first: stop the behaviour, record the facts and report the same day through your organisation's process."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "safety-boundaries-inclusion:id",
+   "passages": [
+    "[unchanged] safety-boundaries-inclusion"
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "safety-boundaries-inclusion:title",
+   "passages": [
+    "[unchanged] Training facilitators on safety, boundaries and inclusion"
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "safety-boundaries-inclusion:summary",
+   "passages": [
+    "[unchanged] Design the parts of your programme that prepare facilitators to uphold a code of conduct, follow escalation and safeguarding routes, keep professional boundaries and facilitate inclusively."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "safety-boundaries-inclusion:conduct-and-escalation:body > Three jobs, three different skills",
+   "passages": [
+    "[unchanged] | Respond in the moment | Names the behaviour, restates the expectation, redirects; separates people or stops the activity if anyone is at risk | Words that come out under pressure, and judgement about when to stop |"
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "safety-boundaries-inclusion:conduct-and-escalation:body > An escalation map",
+   "passages": [
+    "[unchanged] | Immediate danger | Medical emergency, violence, threat to someone's safety | Make people safe; call emergency services | Then the coordinator or designated contact, as policy says |",
+    "[changed] | Same day | Harassment, a safeguarding concern, a serious conduct breach | Respond in the moment; record facts; report before leaving | Designated contact for a safeguarding concern; coordinator for other conduct |",
+    "[changed] Your map must come from your organisation's policy, not from this table. It should also include a route that **does not run through the facilitator**, for when a participant wants to report the facilitator themselves, and say who to tell if the concern is about the coordinator or designated contact."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "safety-boundaries-inclusion:conduct-and-escalation:body > Worked example: Lattice Software",
+   "passages": [
+    "[changed] One card causes debate: a senior attendee repeatedly calls a junior colleague \"the intern\". Handle and log it, or report the same day? The group agrees that a repeated, demeaning pattern should be reported, and Dev confirms what the policy says. The line they rehearse is: \"Let's use names. Sam, what did your group decide?\" Dev reviews the individual answers before sign-off, and two engineers who placed a harassment scenario in \"after the session\" get a follow-up conversation."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "safety-boundaries-inclusion:conduct-and-escalation:exercise",
+   "passages": [
+    "[unchanged] Immediate danger: make safe and call emergency services",
+    "[unchanged] Same day: respond, record and report before leaving",
+    "[unchanged] A child has a severe allergic reaction during the session",
+    "[unchanged] Immediate danger: make safe and call emergency services",
+    "[unchanged] A child tells the lead that an adult outside the club has been sending them messages that frighten them",
+    "[unchanged] Same day: respond, record and report before leaving",
+    "[unchanged] Same day: respond, record and report before leaving",
+    "[unchanged] An adult the lead does not know tries to collect a child and becomes aggressive when questioned",
+    "[unchanged] Immediate danger: make safe and call emergency services",
+    "[unchanged] Immediate danger needs safety first and emergency help. Safeguarding concerns and conduct breaches by adults are reported the same day, even if the lead responded in the moment. Minor, resolved disruption and low-level patterns are logged so that the coordinator can spot trends."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "safety-boundaries-inclusion:safeguarding-and-boundaries:id",
+   "passages": [
+    "[unchanged] safeguarding-and-boundaries"
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "safety-boundaries-inclusion:safeguarding-and-boundaries:title",
+   "passages": [
+    "[unchanged] Safeguarding responsibilities and professional boundaries"
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "safety-boundaries-inclusion:safeguarding-and-boundaries:objectives",
+   "passages": [
+    "[unchanged] Describe the facilitator's role in safeguarding as noticing, responding, recording and referring",
+    "[unchanged] Design safeguarding training around your organisation's route and realistic scenarios",
+    "[unchanged] Teach the professional boundaries that protect participants and facilitators"
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "safety-boundaries-inclusion:safeguarding-and-boundaries:body",
+   "passages": [
+    "[unchanged] **Safeguarding** means protecting people, especially children and adults at risk, from harm. In a facilitator programme, it is the topic where getting the training wrong has the most serious consequences. It is also the topic most often reduced to \"read the policy and sign here\"."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "safety-boundaries-inclusion:safeguarding-and-boundaries:body > Before anyone works with children",
+   "passages": [
+    "[changed] - **Checks first.** References and the background checks required by your policy and the law are complete before a volunteer has any contact with children, including shadowing and helping.",
+    "[changed] - **At least two checked adults at every session.** Trainees are extra to that number. In the UK, the NSPCC recommends at least two adults even with small groups, and at least one adult to eight children aged 9 to 12, or one to ten aged 13 to 18. Some groups and activities need more.",
+    "[changed] - **No new volunteer leads alone.** They work with an experienced, checked lead. Even after sign-off, \"independent\" means running the session, not being the only adult."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "safety-boundaries-inclusion:safeguarding-and-boundaries:body > The facilitator's role",
+   "passages": [
+    "[unchanged] Most organisations describe a facilitator's safeguarding role in similar terms:",
+    "[changed] - **Notice.** Know the common physical, behavioural and emotional signs of abuse and neglect, and be alert to concerning behaviour by adults. Do not wait to be told before passing on a concern.",
+    "[unchanged] - **Respond.** If someone tells you something, listen calmly, do not promise to keep it secret, and do not investigate or ask leading questions.",
+    "[unchanged] - **Refer.** Pass the concern promptly to the **designated contact** named in your policy, or to emergency services if someone is in immediate danger.",
+    "[unchanged] Facilitators do not decide whether abuse has happened, and they do not diagnose. The designated contact's title varies. In schools in England, for example, the role is called the Designated Safeguarding Lead, which is a UK-specific term. Use whatever your organisation calls it."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "safety-boundaries-inclusion:safeguarding-and-boundaries:body > Boundaries",
+   "passages": [
+    "[unchanged] **Professional boundaries** are the limits that keep the relationship between facilitator and participant safe and clear. Training should be specific, because \"use common sense\" means different things to different people. Common areas include:",
+    "[unchanged] | Contact outside sessions | Through official channels only; no private messaging or personal social media |",
+    "[changed] | Being alone with a participant | With children, keep a second checked adult present; with adults, avoid one-to-one situations out of sight of others |",
+    "[unchanged] | Gifts, favours and lifts | Follow policy; usually decline or log |",
+    "[unchanged] | Tasks outside the role | For example, not handling participants' passwords or bank details |"
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "safety-boundaries-inclusion:safeguarding-and-boundaries:body > Worked example: Riverside Libraries",
+   "passages": [
+    "[unchanged] Malik is designing the safeguarding session for digital-skills volunteers, whose participants are adults, some of whom may be at risk.",
+    "[unchanged] 1. **Preparation.** Volunteers read the library's policy and a one-page summary of the route. Malik checks the summary with the library's designated contact.",
+    "[changed] 2. **Signs.** Using the library's approved material, volunteers look at common signs of abuse and neglect, including financial abuse. Malik repeats one message: a sign is a reason to report, not proof.",
+    "[changed] 5. **Recording.** Each volunteer writes a record of the rehearsed conversation on the library's form. Malik compares them: two include opinions (\"clearly financial abuse\"); he shows how to record words and facts instead.",
+    "[changed] 6. **The route card.** Every volunteer leaves with a card naming the designated contact, how to reach them, and what to do if they are unavailable.",
+    "[changed] 7. **Looking after volunteers.** Malik explains that hearing a disclosure can be upsetting and tells them who they can talk to afterwards."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "safety-boundaries-inclusion:safeguarding-and-boundaries:body > Common mistakes",
+   "passages": [
+    "[changed] - **Teaching diagnosis, or leaving out signs altogether.** Facilitators need to know common signs of abuse and neglect, but a sign is a reason to report, not proof. Teach them to notice, record and refer, not to decide what happened or investigate."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "safety-boundaries-inclusion:safeguarding-and-boundaries:body > Where this applies",
+   "passages": [
+    "[unchanged] Coding clubs for children, adult education, university wellbeing concerns and online mentoring all need training built from the organisation's own policy, practised through scenarios, and refreshed regularly (Module 7)."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "safety-boundaries-inclusion:safeguarding-and-boundaries:keyTerms",
+   "passages": [
+    "[unchanged] Safeguarding",
+    "[unchanged] Protecting people, especially children and adults at risk, from harm, including through clear routes for raising concerns.",
+    "[unchanged] Designated contact",
+    "[unchanged] The person your organisation's policy names to receive safeguarding concerns. The title varies by organisation and country.",
+    "[unchanged] Professional boundaries"
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "safety-boundaries-inclusion:safeguarding-and-boundaries:exercise",
+   "passages": [
+    "[unchanged] Within the role or crossing a boundary?",
+    "[unchanged] Usually crosses a boundary",
+    "[unchanged] Following a participant on a personal social media account so they can share their projects",
+    "[unchanged] Usually crosses a boundary",
+    "[changed] Staying with a participant in the main room until their parent arrives, with another checked adult present",
+    "[unchanged] Giving a participant a lift home because it is raining",
+    "[unchanged] Usually crosses a boundary",
+    "[unchanged] Telling a participant who discloses something worrying that you will keep it secret",
+    "[unchanged] Usually crosses a boundary",
+    "[unchanged] Writing down what a participant said, in their words, and passing it to the designated contact the same day",
+    "[unchanged] Boundaries keep contact visible, official and accountable. Private social media contact, lifts and promises of secrecy create situations that put participants and facilitators at risk. Visible official channels, supervised waiting and prompt, factual referral are what most policies expect."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "safety-boundaries-inclusion:safeguarding-and-boundaries:check:0",
+   "passages": [
+    "[unchanged] You are designing safeguarding training for new coding-club leads. Your manager suggests saving time by having leads complete a generic online safeguarding course and sign the policy, with no live session.",
+    "[unchanged] Agree, because the online course covers safeguarding and signing confirms that leads have read the policy",
+    "[unchanged] Refuse to use the online course and design all of the safeguarding training from scratch",
+    "[changed] Leads may understand safeguarding in general but not know who to call, what form to use, or what to say. Nobody has practised recognising signs or responding either. In a real disclosure, that gap is where things go wrong.",
+    "[changed] This keeps the efficiency of the generic course and adds what it cannot provide: your route, forms and contacts, scenarios about possible signs of abuse, and practice saying the first few sentences. Leads are much more likely to respond well and refer correctly."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "safety-boundaries-inclusion:safeguarding-and-boundaries:check:1",
+   "passages": [
+    "[unchanged] Which of these should a safeguarding training session teach trainee facilitators to do when someone discloses a concern? Select all that apply.",
+    "[unchanged] No. Investigating is not the facilitator's role and leading questions can affect later processes.",
+    "[unchanged] No. This is a promise you cannot keep. Explain honestly that you cannot keep it secret and will pass it to the right person.",
+    "[unchanged] Facilitators notice, respond, record and refer. They do not investigate or promise secrecy. Details depend on your organisation's policy and the law where you work."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "safety-boundaries-inclusion:safeguarding-and-boundaries:takeaways",
+   "passages": [
+    "[changed] Before any contact with children, complete the required checks and references. Keep at least two checked adults at every session, and never let a new volunteer lead alone.",
+    "[changed] Train facilitators to recognise signs, respond, record and refer, not to investigate or diagnose.",
+    "[unchanged] Teach specific boundaries, and never present one country's rules as universal: follow your organisation's policy and the law where you work."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "safety-boundaries-inclusion:inclusive-facilitation:body > Model it in the training",
+   "passages": [
+    "[unchanged] - adjustments offered to everyone, without requiring people to disclose a reason."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "safety-boundaries-inclusion:inclusive-facilitation:body > Respect your trainees' experience",
+   "passages": [
+    "[unchanged] Your trainees are diverse too. Some may have experienced exclusion themselves. That experience can be valuable, but never expect a trainee to teach others about their identity or to represent a group. If someone chooses to share, thank them and let it be their choice. Rehearsals should follow the safeguards in Module 3."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "safety-boundaries-inclusion:inclusive-facilitation:keyTerms",
+   "passages": [
+    "[unchanged] A change to how a session runs that removes a barrier for a participant, offered without requiring disclosure of a reason."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "safety-boundaries-inclusion:assessment:0",
+   "passages": [
+    "[unchanged] A new club lead, three weeks after sign-off, calls you. A child told her last week that an older cousin \"does things that scare me\". The lead reassured the child, promised to keep it between them, and has told nobody until now. She wanted to \"get more details first\".",
+    "[unchanged] Refer it to the designated contact now and help her record the child's words",
+    "[unchanged] Investigating is not the lead's role, and further questioning could distress the child and affect later processes. The delay continues.",
+    "[unchanged] Safeguarding concerns go promptly to the designated contact, whatever the delay so far. The programme lead then examines why training did not produce the right response. Follow your organisation's policy and the law where you work."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "safety-boundaries-inclusion:assessment:1",
+   "passages": [
+    "[unchanged] In a scenario-sorting activity, most trainee workshop leaders place \"a participant repeatedly makes sexual comments to another participant\" in the \"log for the next check-in\" category, because \"I'd tell them to stop in the moment\".",
+    "[unchanged] Harassment would go unrecorded, patterns would stay invisible, and the person targeted might not be protected beyond that session."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "safety-boundaries-inclusion:assessment:3",
+   "passages": [
+    "[unchanged] The person your organisation's policy names to receive safeguarding concerns is called the designated ____ in this course. Titles vary between organisations and countries.",
+    "[unchanged] designated contact",
+    "[unchanged] safeguarding lead",
+    "[unchanged] This course uses \"designated contact\" as a general term. Your organisation may use a different title, such as Designated Safeguarding Lead, which is a UK-specific term in English schools."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "safety-boundaries-inclusion:assessment:5",
+   "passages": [
+    "[unchanged] A trainee library volunteer asks in training: \"If an older participant gives me their bank card PIN so I can help them faster, is that OK as long as I don't write it down?\"",
+    "[unchanged] Handling a participant's PIN or bank details is outside the volunteer role in most policies. The volunteer learns the boundary, the reason for it, and words to use to guide the participant to enter it themselves, so they can protect the participant and themselves without embarrassing anyone.",
+    "[unchanged] Boundary training should state the rule from your policy, explain why it exists, and rehearse what to say. Follow your organisation's policy and the law where you work."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "assessing-readiness:readiness-criteria:objectives",
+   "passages": [
+    "[changed] Separate safety gates, core-practice gates and developmental criteria"
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "assessing-readiness:readiness-criteria:body",
+   "passages": [
+    "[unchanged] At some point every programme has to answer a hard question: is this person ready to facilitate? Answering it with \"they attended everything\" or \"they seem good\" is unfair to trainees, who deserve to know the standard, and unsafe for participants, who deserve facilitators who meet it."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "assessing-readiness:readiness-criteria:body > What readiness means",
+   "passages": [
+    "[changed] With children, two things sit outside the criteria because they are never up for assessment. Required checks and references are complete before any contact, and at least two checked adults are present at every session. \"Independent\" means leading without prompts, not being the only adult."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "assessing-readiness:readiness-criteria:body > Gate and developmental criteria",
+   "passages": [
+    "[changed] | Safety gate | Must be met before any sign-off. If one is unmet, the outcome is \"not yet\". | Applies the escalation and safeguarding route; keeps to boundaries; runs a session that is safe for participants |"
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "assessing-readiness:readiness-criteria:body > Worked example: Codeworks Clubs",
+   "passages": [
+    "[changed] Esi writes readiness criteria for leading a club, with a second checked adult always present. Checks were completed before trainees first visited a club.",
+    "[changed] | Recognises possible signs of harm and responds to three safeguarding scenarios in line with policy and route | Safety gate | Scenario responses; announced disclosure rehearsal |",
+    "[changed] | Keeps to the boundaries in the club-lead code | Safety gate | Observations; coordinator check-ins |",
+    "[changed] | Introduces the code of conduct and responds to a breach as trained | Safety gate | Readiness observation; announced rehearsal |"
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "assessing-readiness:readiness-criteria:body > Common mistakes",
+   "passages": [
+    "[changed] - **Misconception: \"safety can be learned on the job\".** Safety gates must be met before any sign-off, and until then a trainee works only alongside an experienced lead. With children, even that waits until checks are complete."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "assessing-readiness:readiness-criteria:keyTerms",
+   "passages": [
+    "[changed] A readiness criterion that must be met before someone is ready to lead. A safety gate must be met for any sign-off; a core-practice gate at Developing can lead to \"ready with support\"."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "assessing-readiness:readiness-criteria:exercise",
+   "passages": [
+    "[unchanged] Follows the bootcamp's process for reporting a learner's wellbeing concern",
+    "[unchanged] Keeps to the policy of no private messaging with learners",
+    "[changed] Following the wellbeing route and the messaging policy are safety gates, because they protect learners. Letting the learner keep the keyboard is a core-practice gate, because learners doing their own debugging is what the programme exists to build. Questioning variety, precise timing and analogies matter but can keep developing after sign-off with support."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "assessing-readiness:readiness-criteria:check:0",
+   "passages": [
+    "[unchanged] This makes participants responsible for quality control, and some harms, such as missed safeguarding concerns, are invisible to them.",
+    "[unchanged] Attendance shows commitment, not readiness. Participants may meet facilitators who do not know the safeguarding route, and problems will be found after they have caused harm.",
+    "[changed] This staged option gives the programme the facilitators it needs while protecting participants. Trainees who are not yet ready still contribute, co-facilitating with an experienced lead once any checks the role requires are complete, and have a clear route to sign-off.",
+    "[changed] Readiness can be staged. Gates and completed checks protect participants; co-facilitation lets not-yet-ready trainees contribute safely while they develop."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "assessing-readiness:readiness-criteria:check:1",
+   "passages": [
+    "[unchanged] Because safeguarding policy always requires at least two observations before sign-off"
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "assessing-readiness:readiness-criteria:takeaways",
+   "passages": [
+    "[changed] Keep gates few and firm. An unmet safety gate means \"not yet\"; a core-practice gate at Developing means \"ready with support\"."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "assessing-readiness:sign-off-decisions:body > Three outcomes, not two",
+   "passages": [
+    "[changed] | Ready to lead | Meets every safety gate, and every core-practice gate is at Ready | Development targets; ongoing support (Module 7) |",
+    "[changed] | Ready with support | Meets every safety gate, but a core-practice gate is still at Developing | Co-facilitation or check-ins for a set period, then review (with children, always co-facilitation with an experienced, checked lead) |",
+    "[changed] | Not yet | A safety gate is unmet, or a core-practice gate is at Not yet or still short after a full support plan | Development plan and re-assessment date (next lesson) |"
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "assessing-readiness:sign-off-decisions:body > Bias and conflicts of interest",
+   "passages": [
+    "[unchanged] Readiness decisions are vulnerable to familiar errors. The **halo effect** lets a strength in one area, such as charm or subject expertise, colour judgements in others. **Similarity bias** favours trainees who facilitate the way the assessor does. **Leniency** creeps in when assessors like the trainee or the programme is short of people. The course [Mentor Feedback Calibration](#/course/mentor-feedback-calibration) teaches how to calibrate assessors against each other; here, the practical safeguards are written reasons tied to evidence, a second opinion, and declaring conflicts of interest. An assessor who is the trainee's friend, line manager or co-facilitator should declare it and, where possible, step aside."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "assessing-readiness:sign-off-decisions:body > Worked example: Harbour University",
+   "passages": [
+    "[changed] 1. **The evidence for Mei.** Two observed tutorials show running practice and checking understanding at Ready, with excellent explanations. In her written scenario responses, though, she said she would \"keep an eye on\" a student who mentioned feeling unsafe in a shared flat, rather than passing it to the university's wellbeing team as the route requires. That is a safety gate.",
+    "[changed] 4. **The decision.** Ready to lead, with the reasons recorded: teaching evidence, the initial scenario error, the follow-up evidence. The record shows why a safety gate that was first missed is now met."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "assessing-readiness:sign-off-decisions:check:0",
+   "passages": [
+    "[unchanged] You are the only coach for a small open-source mentoring programme and also its assessor. A trainee mentor you have coached for six weeks, and like very much, has strong review comments but twice replied to newcomers in private messages, against the project's policy of keeping mentoring in public channels.",
+    "[unchanged] Sign the trainee off, because their reviews are excellent and the private messages were well-meant",
+    "[unchanged] Indefinite delay leaves the trainee in limbo and the programme without a decision. It also avoids the boundary issue rather than addressing it.",
+    "[unchanged] The halo effect is at work: strong reviews are not evidence of keeping to boundaries. Newcomers may continue to be contacted privately, which the policy exists to prevent.",
+    "[changed] Writing down the evidence against each criterion, treating the private-message policy as a safety gate and asking another maintainer to review the evidence protect against the halo effect and your own liking for the trainee. If the evidence shows the policy gate is not met, the outcome is \"not yet\", with a plan and a re-assessment date, however strong the reviews are. The trainee gets a decision you can explain, and the boundary is taken seriously."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "assessing-readiness:sign-off-decisions:check:1",
+   "passages": [
+    "[unchanged] The trainee meets the safety gates, but co-facilitates or has check-ins for a set period"
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "assessing-readiness:not-yet-ready:body > Alternative roles",
+   "passages": [
+    "[changed] Not every trainee who is not yet ready needs to stop contributing. Depending on your programme, they might work as a helper or co-facilitator under an experienced lead, look after a welcome desk or logistics, help prepare materials, or support online. Present these as genuine roles, not consolation prizes, and be clear about which ones still lead to sign-off. Any role that brings contact with children needs the same completed checks and the same two checked adults present."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "assessing-readiness:not-yet-ready:body > When the route should end",
+   "passages": [
+    "[unchanged] Sometimes, after a fair plan and real support, a trainee still cannot meet a gate criterion, especially one about safety or boundaries. It is then kinder and safer to end their route to independent facilitation, explain the decision with evidence, and offer another way to contribute if one fits. A trainee whose behaviour raises a conduct or safeguarding concern is a different matter: follow your organisation's policy and the law where you work, not the development process."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "assessing-readiness:not-yet-ready:body > Worked example: Riverside Libraries",
+   "passages": [
+    "[unchanged] Gwen is warm, popular and reliable. But in both readiness observations she completed tasks for participants, and in one she helped a participant fill in a bank form, against library policy.",
+    "[changed] 1. **The decision.** Not yet: a safety gate is unmet (staying within the volunteer role), and so is a core-practice gate (guiding without taking over, at Not yet).",
+    "[unchanged] 3. **The plan.** Targets: guiding at Ready across two sessions; correct handling of three boundary scenarios. Support: four co-facilitated sessions with Bridget using the \"point, don't touch\" look-for; a rehearsal on declining bank-related tasks. Re-assessment in six weeks by Joanne, not Bridget."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "assessing-readiness:not-yet-ready:exercise",
+   "passages": [
+    "[changed] A trainee workshop leader at a software company has been observed twice. Evidence: excellent demonstrations; in both workshops she did not introduce the code of conduct; when a participant made a dismissive comment about a colleague's question, she laughed and moved on. Both are safety gates."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "assessing-readiness:assessment:0",
+   "passages": [
+    "[unchanged] Without gates, a volunteer who does not know the safeguarding route could be signed off."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "assessing-readiness:assessment:1",
+   "passages": [
+    "[changed] This continues the previous question. With the revised criteria, a volunteer has met every safety gate but is at \"Developing\" on running practice, which is a core-practice gate. This is her first assessment, and you use a three-outcome model.",
+    "[changed] Ready to lead, because all the safety gates that protect participants have been met",
+    "[changed] \"Not yet\" is for an unmet safety gate, or a core-practice gate that is at Not yet or still short after a full support plan. At Developing, on a first assessment, she can contribute with support.",
+    "[changed] \"Ready with support\" fits trainees who meet every safety gate but are at Developing on a core-practice gate."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "ongoing-support:shadowing-and-co-facilitation:body > Learning by taking part",
+   "passages": [
+    "[changed] In a children's setting, required checks come before the first stage, and at least two checked adults are in the room at every stage, including the last. A new lead works with an experienced one."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "ongoing-support:shadowing-and-co-facilitation:body > The co-facilitation agreement",
+   "passages": [
+    "[unchanged] - **Incidents**: who responds to a conduct or safeguarding concern, and who stays with the group."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "ongoing-support:shadowing-and-co-facilitation:body > Worked example: Northside Bootcamp",
+   "passages": [
+    "[unchanged] 2. **The agreement.** Before Luis co-leads in week 2, he and Amira, the experienced TA, write a five-line agreement: Luis leads the clinic, Amira covers the two back tables; signal for time is a raised hand; Amira steps in only if a learner is distressed or Luis signals; any wellbeing concern goes to Amira, who follows the reporting route; ten-minute debrief straight after."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "ongoing-support:shadowing-and-co-facilitation:body > Common mistakes",
+   "passages": [
+    "[changed] - **Misconception: \"pairing new facilitators with the most senior person is always best\".** The most senior person may be the busiest or the hardest to question. A recently signed-off peer who remembers the early stages can be a better partner, with a senior person available. In a children's club, an experienced, checked lead must still be in the room."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "ongoing-support:shadowing-and-co-facilitation:exercise",
+   "passages": [
+    "[changed] Imagine a trainee facilitator in a programme you know, co-facilitating their first real session with an experienced colleague. If the participants are children, assume that all required checks are complete.",
+    "[changed] - Incident responsibility that follows the organisation's route and, with children, never leaves one adult alone with the group."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "ongoing-support:shadowing-and-co-facilitation:takeaways",
+   "passages": [
+    "[changed] Shadowing and co-facilitation normally come before sign-off. With children, checks come first and at least two checked adults are always present."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "ongoing-support:communities-of-practice:body > Activities that build practice",
+   "passages": [
+    "[unchanged] | Resource bank | Shared, reviewed session plans, activities and role cards | Saves preparation time; spreads good materials |"
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "ongoing-support:communities-of-practice:body > Worked example: OpenMeadow",
+   "passages": [
+    "[unchanged] After six months the channel carries questions between calls, and the phrase bank is used in most first reviews."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "ongoing-support:refreshers:body > Why refresh",
+   "passages": [
+    "[unchanged] - **Rare events fade.** Few facilitators meet a safeguarding disclosure or a serious conduct breach often enough to stay practised."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "ongoing-support:refreshers:body > Three kinds of refresher",
+   "passages": [
+    "[unchanged] | Scheduled | At a fixed interval, often set by policy | An annual safeguarding refresher with new scenarios and a rehearsal of the first response |"
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "ongoing-support:refreshers:body > Worked example: Codeworks Clubs",
+   "passages": [
+    "[changed] 1. **Scheduled.** Each September, a 90-minute safeguarding and conduct refresher, built around signs of abuse, three new scenarios and a rehearsal. Esi also confirms that each adult's checks are still current under the policy. Leads who joined during the year attend too, as a check that their training stuck."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "ongoing-support:refreshers:exercise",
+   "passages": [
+    "[unchanged] - Likely to fade or drift: referring wellbeing concerns; letting students work rather than lecturing."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "ongoing-support:refreshers:check:0",
+   "passages": [
+    "[unchanged] Your organisation changes its safeguarding reporting route in February: concerns now go to a new designated contact through an online form. Your annual refresher is in October."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "ongoing-support:assessment:0",
+   "passages": [
+    "[unchanged] Skip shadowing and let the new volunteer start alone"
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "evaluating-the-programme:kirkpatricks-four-levels:body > Using the levels critically",
+   "passages": [
+    "[unchanged] - **Levels 1 and 2 crowd out 3 and 4.** Reaction forms and end-of-course checks are easy, so they dominate. Behaviour and results need planning, time and access to real sessions, so they are often skipped, even though they matter most."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "evaluating-the-programme:kirkpatricks-four-levels:exercise",
+   "passages": [
+    "[unchanged] Trainees' written answers to three safeguarding scenarios at the end of training"
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "evaluating-the-programme:collecting-data-and-iterating:body > Ethics and care",
+   "passages": [
+    "[unchanged] - **Children and adults at risk.** Follow your organisation's policy and the law where you work, including any permission required before collecting information from them."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "evaluating-the-programme:collecting-data-and-iterating:body > Worked example: Riverside Libraries",
+   "passages": [
+    "[unchanged] 1. **Decisions.** Should the safeguarding session change? Do new volunteers need more co-facilitation?",
+    "[unchanged] 3. **Findings.** Volunteers rate the safeguarding session as the most useful. Observations show guiding without taking over holds for most volunteers, but slips at busy drop-ins. The incident log shows two concerns in the year, both referred correctly the same day. Participant follow-up shows that those who did the task themselves in the session mostly managed it at home.",
+    "[unchanged] 4. **Changes.** Keep the safeguarding session. Add a rehearsal of managing a busy room to the Saturday session. Extend co-facilitation from two to three sessions for volunteers in the busiest branches."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "evaluating-the-programme:collecting-data-and-iterating:exercise",
+   "passages": [
+    "[unchanged] 4. Note the ethical safeguards you will use, especially for small groups and any participants who are children or adults at risk.",
+    "[unchanged] - Ethics: consent and purpose, separation from individual judgement, anonymity in small groups, data minimisation, and following policy and law for children and adults at risk."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "evaluating-the-programme:summary-and-next-steps:body > Worked example: Codeworks, year two",
+   "passages": [
+    "[unchanged] 3. **Learning and reaction.** Trainees found the disclosure rehearsal hardest and most useful.",
+    "[changed] 4. **Change log.** Three changes, no more: add a microteaching round on checking understanding; pair rural leads with a remote buddy and a monthly online check-in (support for the lead, not a replacement for the second checked adult in the room); keep the rehearsal unchanged. Each change has a check planned for next year's observations and retention records."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "evaluating-the-programme:summary-and-next-steps:body > Recap",
+   "passages": [
+    "[changed] | 5. Safety, boundaries, inclusion | With children, checks before contact, at least two checked adults and no new volunteer leading alone; teach signs, the three conduct jobs, your escalation route, notice-respond-record-refer and specific boundaries; thread inclusion through everything |"
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "evaluating-the-programme:summary-and-next-steps:body > Self-check",
+   "passages": [
+    "[unchanged] - state your organisation's escalation and safeguarding route, and say what a facilitator must not promise?"
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "evaluating-the-programme:assessment:0",
+   "passages": [
+    "[changed] A reminder blames leads for a system problem. Circulating among 20 children alone is hard however well trained you are, and one adult with 20 children is unsafe.",
+    "[changed] Redesigning everything ignores evidence that the training works and does nothing about unsafe staffing.",
+    "[changed] This reads the levels critically: learning happened, but the setting blocks it. One adult with 20 children is also a safeguarding problem to report at once, and the clubs should not run that way. The NSPCC recommends at least two adults, and at least one to eight children aged 9 to 12, so 20 children of that age need at least three checked adults.",
+    "[changed] Kirkpatrick's levels are not a causal chain. When behaviour falls short despite good learning, examine the conditions as well as the training. Unsafe staffing is acted on straight away, not at the next review."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "project:brief > What you will produce",
+   "passages": [
+    "[changed] 3. **Programme map and alignment matrix.** Phases from preparation to ongoing support, with outcomes, evidence and activities aligned by backward design and a realistic time budget. If participants are children, show that required checks, references and the reporting route come before any contact, and that at least two checked adults are at every session.",
+    "[changed] 7. **Readiness criteria.** Safety gates, core-practice gates and developmental criteria, evidence, the three outcomes (ready to lead, ready with support, not yet) and a fair process with a second opinion and an appeal route.",
+    "[changed] 8. **Safety and conduct module plan.** A session plan for training on your code of conduct, escalation route, signs of possible abuse or neglect, safeguarding responsibilities and boundaries, built on your organisation's policy (or the provided case), with an escalation map, scenarios and a rehearsal with safeguards. Trainees learn to recognise and report, not to investigate.",
+    "[unchanged] 9. **Evaluation plan.** Decision-led questions at all four of Kirkpatrick's levels, with Level 4 focused on participants, data sources, timing and ethical safeguards."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "project:brief > The provided case: Eastfield Adult College peer tutors",
+   "passages": [
+    "[unchanged] - *Learner comment cards:* \"My helper was so patient\"; \"I wish I'd done it myself\"; \"One helper asked for my email password so he could fix it.\"",
+    "[changed] - *Who can start:* all learners are aged 18 or over. References and any background checks the role requires are complete before a peer tutor supports a table. Peer tutors work only while a course tutor is in the room.",
+    "[changed] - *Code of conduct:* treat everyone with respect; no harassment or demeaning remarks; ask before touching anyone's device.",
+    "[changed] - *Boundaries:* contact learners only through the college office; never give out or ask for a personal phone number; never ask for, type or write down a password, PIN or bank detail; no one-to-one support out of sight of others.",
+    "[changed] | Immediate danger | Make people safe and call emergency services | Then the course tutor and the designated contact |",
+    "[changed] | Safeguarding concern, harassment or serious breach | Record the facts and report before leaving the building; do not investigate | Safeguarding concerns: designated contact (Head of Student Services), or the deputy (evening duty manager) if unavailable. Harassment and other breaches: course coordinator |",
+    "[changed] - *Concerns about a peer tutor or course tutor:* go straight to the designated contact, not through that person. Concerns about the designated contact go to the Vice Principal.",
+    "[unchanged] - 1:20 to 1:30, feedback forms. All four rated the session highly. Comments: \"More rehearsals please\"; \"The paper handout was too long\"; \"Scary but useful\"; \"I'd like to see what to do about passwords.\""
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "project:brief > Consent and privacy",
+   "passages": [
+    "[unchanged] You are observing and collecting information about real people. Before the pilot, explain to trainees that you are testing your training design, not assessing them; ask for their consent to take notes; and tell them how you will use and store the notes. Refer to trainees as Trainee A, B and so on in everything you write, and leave out identifying details. Make audio or video recordings only if everyone present agrees, keep them private to the group, and delete them once you have written your notes. If you are a manager or senior colleague of any trainee, say so, make clear that the pilot has no bearing on their performance review, and let them decline without consequence. Do not run the pilot with anyone under 18, and do not record or collect information about children or adults at risk; any real sessions referred to in your design must follow your organisation's policy and the law where you work. If in doubt, use the peers or provided-case route."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "project:requirements:2",
+   "passages": [
+    "[changed] The programme map and alignment matrix show that every outcome has evidence and a practice activity, every live session includes practice, and the total time fits the trainees' stated availability; if participants are children, required checks and references come before any contact, at least two checked adults are at every session, and no new volunteer leads alone"
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "project:requirements:5",
+   "passages": [
+    "[changed] The safety and conduct module plan teaches trainees to recognise and report possible signs of abuse, not to investigate, and includes an escalation map built from the organisation's policy (or the provided case), at least four scenarios, a rehearsal of a first response with stated safeguards, and makes clear that trainees follow the organisation's policy and the law where they work; the evaluation plan sets decision-led questions at all four Kirkpatrick levels with Level 4 focused on participants"
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "project:milestones:programme-design",
+   "passages": [
+    "[changed] You chose the evidence points before the activities, and on the map each one comes after the practice that prepares for it; the readiness observation comes after supported practice, and any required checks come before contact with children"
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "project:milestones:practice-and-observation",
+   "passages": [
+    "[unchanged] The rehearsal design includes role cards, pause and rewind, and the safeguards from Module 3"
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "project:milestones:safety-readiness-evaluation",
+   "passages": [
+    "[changed] The escalation map includes a route that does not go through the facilitator, and the module plan covers signs of possible abuse and how to report them",
+    "[changed] Your gate list is short, usually no more than about five, and every gate is labelled as a safety gate or a core-practice gate; required checks are listed separately, as a condition for starting"
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "project:rubric:1",
+   "passages": [
+    "[changed] Outcomes state behaviour, conditions and standard; every outcome has evidence and practice; the map is spaced, realistic and moves from modelled to supported to independent practice, with any required checks before contact with children"
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "project:rubric:2",
+   "passages": [
+    "[unchanged] Session plans use modelling with planned pause points and look-fors, microteaching with structured feedback and a re-teach, and rehearsals with graded difficulty and full safeguards",
+    "[unchanged] Practice is described in general terms (\"trainees will role-play\") without structure, feedback or safeguards"
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "project:rubric:3",
+   "passages": [
+    "[unchanged] Observation and readiness are clear and evidence-based, but the process lacks one fairness safeguard or the gate list is too long"
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "project:rubric:4",
+   "passages": [
+    "[unchanged] Safety, boundaries and inclusion",
+    "[changed] The module is built on the organisation's actual route, teaches recognising and reporting rather than investigating, separates in-the-moment response from enforcement, includes an independent route, specific boundaries, rehearsal with safeguards, and defers to policy and law; any children's sessions have completed checks and at least two checked adults; inclusion is threaded throughout the programme",
+    "[unchanged] The module covers the route and boundaries with scenarios, but rehearsal or the independent route is missing, or inclusion appears in one session only",
+    "[changed] Safety is covered by reading and signing a policy, legal duties are presented as universal, or the design lets an unchecked or new volunteer work with children alone"
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "final:2",
+   "passages": [
+    "[changed] A youth charity shows you its draft map for volunteers who will lead sessions for 11-year-olds. Week 1: read the policies; recruitment checks are requested. Week 2: shadow a real session. Week 3: live training with microteaching, signs of abuse and the reporting route. Week 4: co-lead with an experienced leader. Week 5: observed session, then a decision.",
+    "[changed] Move the visit to after the checks are complete and the reporting route has been taught",
+    "[changed] In week 2, volunteers would meet children before their checks are back and before they know the signs of abuse or whom to tell. Required checks, references and the reporting route come before any contact, including shadowing. At least two checked adults are then present at every session.",
+    "[changed] This removes supported practice before the readiness observation, and the unsafe visit in week 2 is still there.",
+    "[changed] This happens to remove the early visit, but it also loses shadowing. Volunteers would still co-lead without anyone confirming that their checks are complete.",
+    "[changed] A map can look well sequenced and still be unsafe. In a children's setting, checks and the reporting route come before the first contact. Follow your organisation's policy and the law where you work."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "final:4",
+   "passages": [
+    "[changed] A trainee library volunteer is at Ready on guiding without taking over in two observations, and participants praise him. In a written scenario about possible financial abuse, he says he would question the relative before telling anyone. In two follow-up scenarios he gives the same answer.",
+    "[changed] Not yet, with rehearsal of the reporting route and a re-assessment date",
+    "[changed] Following the safeguarding route is a safety gate, not a developmental criterion. A target after sign-off leaves participants at risk now.",
+    "[changed] \"Ready with support\" is for a core-practice gate at Developing. Here the core practice is at Ready, and it is a safety gate that is unmet.",
+    "[changed] Applying the safeguarding route is a safety gate, and three answers show a pattern rather than a slip. Questioning the relative is investigating, and it could put the person at more risk. Strong guiding does not outweigh that.",
+    "[changed] Weigh each criterion on its own evidence. An unmet safety gate means \"not yet\", however strong the facilitation is. Volunteers recognise and report concerns; they do not investigate."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "final:8",
+   "passages": [
+    "[unchanged] Your organisation's safeguarding training for new volunteers is a generic online module plus signing the policy. A volunteer later tells you she heard a worrying disclosure from a participant, promised to keep it secret, and did not know who to tell.",
+    "[unchanged] Make the online module longer, with an extra unit on disclosures and secrecy",
+    "[unchanged] A live session built on your own route, with a route card naming the designated contact, scenarios and rehearsal of the first few sentences, including how to avoid promising secrecy, means volunteers will know who to call and will have practised what to say. The next volunteer who hears a disclosure is far more likely to respond and refer correctly.",
+    "[unchanged] Safeguarding training needs your organisation's route and rehearsal of the first response, not just exposure to the policy. Follow your organisation's policy and the law where you work."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "final:10",
+   "passages": [
+    "[changed] A trainee club lead has completed all required checks and meets every safety gate. At her first assessment, two observations show running practice, a core-practice gate, at Developing: she circulates when reminded by the session script, but not otherwise. Your programme uses three readiness outcomes.",
+    "[changed] Ready to lead, because every one of the safety gates has been met",
+    "[changed] Ready with support: co-facilitate with an experienced, checked lead, then review",
+    "[changed] She meets the safety gates, can contribute now beside an experienced lead, and gets support on the core skill. A review date stops the arrangement drifting.",
+    "[changed] \"Not yet\" is for an unmet safety gate, or a core-practice gate at Not yet or still short after a full support plan. Holding her back entirely loses a capable volunteer.",
+    "[changed] \"Ready with support\" fits trainees who meet every safety gate but are at Developing on a core-practice gate. In a children's club, that means co-facilitating, never leading alone."
+   ],
+   "reason": "Safety or safeguarding text: needs review by a safeguarding specialist"
+  },
+  {
+   "where": "safeguarding-and-boundaries:body",
+   "text": "- **No new volunteer leads alone.** Until sign-off, and for a first period set by your policy after it, one of the checked adults is an experienced lead. After that, the second adult may be any checked adult. Even then,"
+  },
+  {
+   "where": "safeguarding-and-boundaries:body",
+   "text": "If a session cannot be staffed this way, it does not run.\n\nIf your participants include adults at risk, follow your policy and the law on which checks each role needs, and complete them before contact."
+  },
+  {
+   "where": "shadowing-and-co-facilitation:body",
+   "text": "at every stage, including the last. Until sign-off, and for a first period set by your policy after it, one of them is an experienced lead."
+  },
+  {
+   "where": "readiness-criteria:body",
+   "text": "with a development target for checking understanding that his coach will pick up after sign-off. For his first term, the period Codeworks policy sets, the second checked adult in the room is an experienced lead."
+  },
+  {
+   "where": "feedback-for-trainees:body",
+   "text": "If a trainee did something that raises a safeguarding concern or seriously breaches your code of conduct, such as messaging a young participant privately or harassing someone, act the same day. Stop the behaviour, write down the facts and report to the person your policy names, before any detailed conversation with the trainee. Leave questioning to that person, and ask them what you may say and when. "
+  },
+  {
+   "where": "feedback-for-trainees:body",
+   "text": "let the designated contact decide what happens.\n\nFor a lesser lapse, such as skipping the code of conduct or letting a dismissive comment pass, raise it plainly the same day, say what must happen instead, and log it. If you are unsure which kind it is, report it. Do not bury either kind"
+  },
+  {
+   "where": "feedback-for-trainees:keyTerms",
+   "text": "A serious breach or safeguarding concern is reported through the proper route first; a lesser lapse is raised the same day and logged. Neither is offered as an optional suggestion."
+  },
+  {
+   "where": "feedback-for-trainees:takeaways",
+   "text": "Safeguarding concerns and serious conduct breaches come first: stop the behaviour, record the facts and report the same day. Raise lesser lapses plainly the same day and log them."
+  },
+  {
+   "where": "not-yet-ready:body",
+   "text": "in one she helped a participant fill in a bank form, against library policy. The observer stopped that and reported it to Joanne the same day; Joanne confirmed that it could be handled through the readiness process."
+  },
+  {
+   "where": "not-yet-ready:exercise",
+   "text": "she laughed and moved on. The observer raised both with her the same day and logged them. Both are safety gates."
+  }
+ ],
+ "executed": [
+  "No code in the course, so no code exercises to test.",
+  "Script over all 111 auto-scored and short questions: key position in 77 single/scenario questions is 20/20/15/22; the key is longest in 15 and shortest in 11; mean key length is 1.01 times the wrong options. The 16 multi questions have 1 to 4 right answers.",
+  "Recalculated: capstone times (sum 780), pilot timings, Codeworks weekly load, refresher hours, microteaching round timings and pause counts, paired-observation agreement counts.",
+  "Searched the course text for vetting, background check, DBS, police, criminal and two adults: no matches for any of these.",
+  "Fetched all 13 resource links: all resolve. Compared Carpentries claims (groups of three, 90 seconds, self-feedback first, two-by-two grid, rubric as guide, redo as correction, CoC committee, never teach alone, Dreyfus stages, lesson study) with the live pages: supported except as noted.",
+  "Checked Kirkpatrick level definitions and planning from Level 4 against kirkpatrickpartners.com, and communities of practice against Wikipedia: supported."
+ ],
+ "notChecked": [
+  "That the Carpentries keep preparation time short 'because imperfect attempts give more to discuss': the five-minute preparation is on the page, but I did not find the stated reason.",
+  "Learning styles, deliberate practice, expertise reversal and the tailor's hems example: judged from knowledge of the literature, not checked against the original papers. I believe they are fairly stated.",
+  "How the live page renders and marks these questions: reviewed from the exported text only."
+ ]
+}

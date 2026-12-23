@@ -28,10 +28,10 @@ The five modules cover the analysis toolkit, advanced data structures, strings a
   objectives: [
     "Solve recurrences with the master theorem and recursion trees, and check the result empirically",
     "Explain amortised, expected and worst-case costs and the lower bound for comparison sorting",
-    "Build and analyse heaps, AVL trees, B-trees and union-find structures",
+    "Implement heaps and union-find, and explain how AVL trees and B-trees stay balanced",
     "Answer prefix, range and pattern-matching queries with tries, segment trees, Fenwick trees, KMP and Rabin-Karp",
     "Design greedy, dynamic-programming and divide-and-conquer algorithms with correctness arguments",
-    "Implement advanced graph algorithms: topological order, strongly connected components, minimum spanning trees, general shortest paths and maximum flow",
+    "Implement topological order, minimum spanning trees, Bellman-Ford and maximum flow, and trace strongly connected components and Floyd-Warshall",
     "Explain P, NP and NP-completeness and choose between approximation, heuristics and exact exponential search",
   ],
   prerequisites: {
@@ -136,7 +136,9 @@ Comparing a with b^d avoids floating-point logarithms entirely, which is handy i
 The number of calls alone does not decide the cost. T(n) = 4T(n/4) + n makes four calls but is still Θ(n log n), because a = 4 = 4^1 = b^d. What matters is how a compares with b^d, not a on its own.
 :::
 
-The theorem has limits. It does not apply when subproblems have unequal sizes, as in T(n) = T(n/3) + T(2n/3) + n. For that, draw the recursion tree: every full level still sums to n and the deepest path has log base 3/2 of n levels, so the answer is Θ(n log n).
+The theorem has limits. It does not apply when subproblems have unequal sizes, as in T(n) = T(n/3) + T(2n/3) + n. For that, draw the recursion tree: every full level still sums to n and the deepest path has log base 3/2 of n levels, which gives the upper bound O(n log n). The shallowest leaf is about log3 n levels down and every level above it is full, which gives the matching lower bound, so the answer is Θ(n log n).
+
+It also has gaps between its cases. In T(n) = 2T(n/2) + n log n, f(n) is larger than n but not by a polynomial factor such as n^0.1, so the basic theorem does not apply. The recursion tree gives Θ(n log² n).
 
 ## Worked example
 
@@ -213,6 +215,7 @@ Use exact integer comparison, not floating-point logarithms. The starter compare
               { name: "one half-size call with linear work: root", check: "dominant(1, 2, 1) == 'root'" },
               { name: "four quarter-size calls with linear work: balanced", check: "dominant(4, 4, 1) == 'balanced'" },
               { name: "Strassen-like 7 calls on halves with quadratic work: leaves", check: "dominant(7, 2, 2) == 'leaves'" },
+              { name: "exact where a floating-point logarithm is not", check: "dominant(125, 5, 3) == 'balanced' and dominant(5**40 + 1, 5, 40) == 'leaves' and dominant(5**40 - 1, 5, 40) == 'root'" },
             ],
             hints: [
               "The comparison is between a and b to the power d.",
@@ -594,43 +597,48 @@ Randomisation costs a call to the generator per step and makes timing vary betwe
           exercise: {
             type: "code",
             language: "python",
-            title: "Quickselect with a seeded generator",
-            prompt: `Write \`quickselect(items, k, rng)\` that returns the k-th smallest value in the non-empty list \`items\` (k = 0 is the minimum, k = len(items) − 1 the maximum). Choose each pivot with \`rng.randrange(...)\`, where \`rng\` is a \`random.Random\` object, and keep only the side that contains the answer.
+            title: "The k smallest items with quickselect",
+            prompt: `Adapt quickselect. Write \`k_smallest(items, k, rng)\` that returns a list of the k smallest values in \`items\`, in **any order**, where 0 ≤ k ≤ len(items). Duplicates count separately: the 2 smallest of [5, 1, 1] are [1, 1].
 
-Duplicates must be handled: the 2nd smallest of [5, 1, 1] is 1. Do not sort the list. The starter just returns \`items[k]\`, which is only right for sorted input.`,
+Choose each pivot with \`rng\`, a \`random.Random\` object. Partition around it, then continue on **one side only**, keeping the values you already know belong in the answer. Do not sort, and do not change \`items\`. The tests check the answer and that you used \`rng\`; they do not measure the running time. The starter returns the first k items, whatever their size.`,
             starter: `import random
 
 
-def quickselect(items, k, rng):
-    return items[k]
+def k_smallest(items, k, rng):
+    return items[:k]
 `,
             solution: `import random
 
 
-def quickselect(items, k, rng):
-    while True:
+def k_smallest(items, k, rng):
+    kept = []
+    while k > 0:
         pivot = items[rng.randrange(len(items))]
         less = [x for x in items if x < pivot]
         equal = [x for x in items if x == pivot]
         if k < len(less):
             items = less
-        elif k < len(less) + len(equal):
-            return pivot
+        elif k <= len(less) + len(equal):
+            return kept + less + equal[:k - len(less)]
         else:
+            kept += less + equal
             k -= len(less) + len(equal)
             items = [x for x in items if x > pivot]
+    return kept
 `,
             tests: [
-              { name: "finds the median of an unsorted list", check: "quickselect([71, 45, 98, 62, 88, 45, 30, 77, 59], 4, random.Random(1)) == 62" },
-              { name: "single element", check: "quickselect([42], 0, random.Random(2)) == 42" },
-              { name: "handles duplicates (ties)", check: "quickselect([5, 1, 1], 1, random.Random(3)) == 1 and quickselect([5, 1, 1], 2, random.Random(3)) == 5" },
-              { name: "all values equal", check: "quickselect([7, 7, 7, 7], 3, random.Random(4)) == 7" },
-              { name: "minimum and maximum on reversed input", check: "quickselect(list(range(100, 0, -1)), 0, random.Random(5)) == 1 and quickselect(list(range(100, 0, -1)), 99, random.Random(5)) == 100" },
-              { name: "agrees with sorting for every k", check: "all(quickselect([9, 3, 7, 3, 1, 8, 2], k, random.Random(k)) == sorted([9, 3, 7, 3, 1, 8, 2])[k] for k in range(7))" },
+              { name: "four smallest of an unsorted list", check: "sorted(k_smallest([71, 45, 98, 62, 88, 45, 30, 77, 59], 4, random.Random(1))) == [30, 45, 45, 59]" },
+              { name: "k = 0 gives an empty list", check: "k_smallest([4, 2], 0, random.Random(2)) == [] and k_smallest([], 0, random.Random(2)) == []" },
+              { name: "k = len(items) gives everything", check: "sorted(k_smallest([5, 1, 1], 3, random.Random(3))) == [1, 1, 5]" },
+              { name: "duplicates count separately", check: "k_smallest([5, 1, 1], 2, random.Random(3)) == [1, 1] and k_smallest([7, 7, 7, 7], 3, random.Random(4)) == [7, 7, 7]" },
+              { name: "agrees with sorting for every k and several seeds", check: "all(sorted(k_smallest([9, 3, 7, 3, 1, 8, 2], k, random.Random(s))) == sorted([9, 3, 7, 3, 1, 8, 2])[:k] for k in range(8) for s in range(10))" },
+              { name: "leaves the input list unchanged", check: "(lambda a: (k_smallest(a, 3, random.Random(5)), a)[1])([9, 3, 7, 3, 1]) == [9, 3, 7, 3, 1]" },
+              { name: "pivots come from rng", check: "(lambda r: (sorted(k_smallest(list(range(50, 0, -1)), 10, r)), r.getstate() != random.Random(9).getstate()))(random.Random(9)) == (list(range(1, 11)), True)" },
             ],
             hints: [
-              "Partition into less, equal and greater lists around a random pivot.",
-              "If k is inside the 'equal' block, the pivot is the answer. Otherwise continue in less, or in greater with k reduced by len(less) + len(equal).",
+              "Partition into less, equal and greater lists around a random pivot, as quickselect does.",
+              "If k is smaller than len(less), every answer is in less: continue there and keep nothing yet.",
+              "If k goes past less and equal, all of both belong in the answer. Keep them, reduce k by their number, and continue in greater.",
             ],
           },
           check: [
@@ -639,18 +647,18 @@ def quickselect(items, k, rng):
               prompt: "Which statements about randomised quicksort on n distinct keys are true? Select all that apply.",
               options: [
                 "Its expected running time is O(n log n) for every input, including sorted input",
+                "Its worst-case running time is O(n log n), as pivots are random",
                 "It always returns a correctly sorted list",
-                "Its worst-case running time is O(n log n)",
-                "It is a Monte Carlo algorithm because it uses random numbers",
+                "It compares any two given keys with each other at most once",
               ],
-              answers: [0, 1],
+              answers: [0, 2, 3],
               feedback: [
                 "Correct: the expectation is over the pivot choices, so it holds for any fixed input.",
-                "Correct: randomness affects only the running time, which makes it a Las Vegas algorithm.",
                 "The worst case is still Θ(n²) if every pivot happens to be extreme; it is just very unlikely.",
-                "Monte Carlo algorithms may give wrong answers; randomised quicksort never does, so it is Las Vegas.",
+                "Correct: randomness affects only the running time, which makes it a Las Vegas algorithm.",
+                "Correct: two keys meet only when one of them is the pivot, and the pivot is not in either sublist afterwards.",
               ],
-              explain: "Randomised quicksort is a Las Vegas algorithm: always correct, expected O(n log n) on every input, worst case Θ(n²).",
+              explain: "Randomised quicksort is a Las Vegas algorithm: always correct, expected O(n log n) on every input, worst case Θ(n²). The expected count comes from the fact that each pair of keys is compared at most once.",
             },
             {
               type: "single",
@@ -724,7 +732,7 @@ The bound is about the *worst* input. An algorithm can be very fast on some inpu
 
 ## Worked example
 
-How many comparisons does any comparison sort need, in the worst case, for small n? The minimum height is the smallest whole number h with 2^h ≥ n!, which is ⌈log2 n!⌉. The program below computes it next to n log2 n.
+What lower bound does the decision tree give for small n? The height must be at least the smallest whole number h with 2^h ≥ n!, which is ⌈log2 n!⌉. The program below computes it next to n log2 n.
 
 \`\`\`python
 import math
@@ -743,7 +751,7 @@ for n in [3, 4, 5, 10, 12, 100]:
 100 ... 525 664
 \`\`\`
 
-Reading it line by line: sorting 3 items needs at least 3 comparisons on some input (the insertion-sort tree above is optimal). Sorting 4 needs 5, and 12 needs 29. For n = 100 the bound is 525 comparisons, and n log2 n = 664 is a fair estimate of the same order, because log2(n!) ≈ n log2 n − 1.44n.
+Reading it line by line: sorting 3 items needs at least 3 comparisons on some input (the insertion-sort tree above is optimal). Sorting 4 needs at least 5, and 5 is achievable. For 12 the bound says at least 29, but the true minimum is known to be 30: a lower bound is not always reachable. For n = 100 the bound is 525 comparisons, and n log2 n = 664 is a fair estimate of the same order, because log2(n!) ≈ n log2 n − 1.44n.
 
 ## The bound holds on average, too
 
@@ -777,7 +785,7 @@ Counting sort is only practical when k is not much larger than n. Sorting 10 num
 
 for n in [2, 6, 8]:
     print(n, math.ceil(math.log2(math.factorial(n))))`,
-            prompt: "Predict the exact output: the minimum worst-case number of comparisons any comparison sort needs for 2, 6 and 8 items.",
+            prompt: "Predict the exact output: the decision-tree lower bound on worst-case comparisons for sorting 2, 6 and 8 items.",
             accept: ["2 1\n6 10\n8 16"],
             explain: "2! = 2 so one comparison suffices. 6! = 720 and 2^10 = 1024 ≥ 720 > 512, so h = 10. 8! = 40320 and 2^16 = 65536 ≥ 40320 > 32768, so h = 16.",
           },
@@ -884,14 +892,14 @@ for n in [2, 6, 8]:
             type: "fill",
             prompt: "The minimum worst-case number of comparisons needed by any comparison sort on 5 items is ____.",
             accept: ["7"],
-            explain: "5! = 120. 2^6 = 64 < 120 ≤ 128 = 2^7, so the decision tree needs height at least 7.",
+            explain: "5! = 120. 2^6 = 64 < 120 ≤ 128 = 2^7, so the decision tree needs height at least 7. For 5 items this bound is achievable.",
           },
           {
             type: "code",
             prompt: "Complete the potential-method calculation for one binary-counter increment that resets t trailing ones. Real cost is t + 1 and Φ is the number of 1-bits.",
             language: "python",
             code: "def amortised(t):\n    real = t + 1\n    delta_phi = ____\n    return real + delta_phi",
-            accept: ["1 - t", "-t + 1", "(1 - t)", "1-t", "-t+1"],
+            accept: ["1 - t", "-t + 1", "(1 - t)", "(-t + 1)", "-(t - 1)"],
             explain: "The increment clears t ones and sets one zero, so the number of 1-bits changes by 1 − t, and the amortised cost is (t + 1) + (1 − t) = 2.",
           },
           {
@@ -1031,7 +1039,7 @@ print(heapq.nsmallest(3, [42, 7, 19, 3, 88, 7, 51]))
 [3, 7, 7]
 \`\`\`
 
-The two priority-1 tasks came out alphabetically because the strings broke the tie. If the second field cannot be compared, or you want first-in-first-out among equals, insert a running counter as the middle field, as the heapq documentation recommends. For a max-heap, push negated priorities.
+The two priority-1 tasks came out alphabetically because the strings broke the tie. If the second field cannot be compared, or you want first-in-first-out among equals, insert a running counter as the middle field, as the heapq documentation recommends. For a max-heap, push negated numeric priorities, or use \`heappush_max\` and \`heappop_max\` in Python 3.14 or later.
 
 ## Cost and trade-offs
 
@@ -1087,6 +1095,8 @@ Steps: save \`heap[0]\`, move the last element to index 0, then sift it down by 
               { name: "returns the minimum", check: "heapPop([1, 4, 2, 9, 8, 7]) === 1" },
               { name: "repeated pops come out sorted", check: "(() => { const h = [1, 4, 2, 9, 8, 7]; const out = []; while (h.length) out.push(heapPop(h)); return out.join(',') === '1,2,4,7,8,9'; })()" },
               { name: "handles duplicate values", check: "(() => { const h = [2, 2, 3, 5, 2]; const out = []; while (h.length) out.push(heapPop(h)); return out.join(',') === '2,2,2,3,5'; })()" },
+              { name: "a deeper heap stays valid after every pop", check: "(() => { const h = [1, 2, 9, 3, 4, 10, 11, 5, 6, 7]; const out = []; while (h.length) { out.push(heapPop(h)); for (let i = 1; i < h.length; i++) if (h[(i - 1) >> 1] > h[i]) return false; } return out.join(',') === '1,2,3,4,5,6,7,9,10,11'; })()" },
+              { name: "follows the steps instead of sorting the array", check: "(() => { const h = [1, 4, 2, 9, 8, 7]; heapPop(h); return h.join(',') === '2,4,7,9,8'; })()" },
             ],
             hints: [
               "After moving the last element to the root, compare it with children at 2i + 1 and 2i + 2.",
@@ -1116,13 +1126,13 @@ Steps: save \`heap[0]\`, move the last element to index 0, then sift it down by 
               type: "fill",
               prompt: "In an array-based binary heap, the parent of the node at index 11 is at index ____.",
               accept: ["5"],
-              explain: "parent = (i − 1) // 2 = 10 // 2 = 5. Its children are 2·5 + 1 = 11 and 12.",
+              explain: "With the root at index 0, parent = (i − 1) // 2 = 10 // 2 = 5. Its children are 2·5 + 1 = 11 and 12.",
             },
           ],
           takeaways: [
             "A binary heap is a complete tree stored in an array: children at 2i + 1 and 2i + 2.",
             "Push and pop are O(log n) worst case; peek is O(1); bottom-up heapify is O(n).",
-            "heapq is a min-heap on a list; use tuples with a counter for ties and negation for a max-heap.",
+            "heapq is a min-heap on a list; use tuples with a counter for ties, and negated numbers (or the _max functions from Python 3.14) for a max-heap.",
           ],
         },
         {
@@ -1277,7 +1287,7 @@ For 100,000 sorted keys the AVL tree has height 17, the minimum possible, since 
 
 ## Cost and trade-offs
 
-Each node stores an extra height (or colour bit), and every update pays O(log n) bookkeeping on the way back up. In exchange, worst-case search drops from O(n) to O(log n). If you only need lookups by exact key, a hash table is usually faster on average. Balanced trees earn their place when you also need ordered operations: the next larger key, all keys in a range, or the minimum, each in O(log n).`,
+Each node stores an extra height (or colour bit), and every update pays O(log n) bookkeeping on the way back up. In exchange, worst-case search drops from O(n) to O(log n). If you only need lookups by exact key, a hash table is usually faster on average. Balanced trees earn their place when you also need ordered operations: the next larger key or the minimum in O(log n), or all k keys in a range in O(log n + k).`,
           exercise: {
             type: "code",
             language: "python",
@@ -1321,6 +1331,9 @@ The starter checks only the immediate children, which misses deeper problems.`,
               { name: "a three-node chain is unbalanced", check: "is_avl((10, None, (20, None, (30, None, None)))) is False" },
               { name: "detects a BST violation deeper than one level", check: "is_avl((20, (10, None, (25, None, None)), (30, None, None))) is False" },
               { name: "rejects duplicate keys", check: "is_avl((10, (10, None, None), None)) is False" },
+              { name: "a small key deep in the right subtree is invalid", check: "is_avl((10, (5, None, None), (20, (7, None, None), None))) is False" },
+              { name: "balanced at the root but not at every node", check: "is_avl((10, (5, (3, (1, None, None), None), None), (15, (12, None, None), (20, None, (25, None, None))))) is False" },
+              { name: "balance factors of 1 and -1 are allowed", check: "is_avl((10, (5, (3, None, None), None), (20, (15, None, None), (30, None, (40, None, None))))) is True" },
             ],
             hints: [
               "Pass the allowed range (low, high) down the recursion so that deep nodes are checked against every ancestor.",
@@ -1342,7 +1355,7 @@ The starter checks only the immediate children, which misses deeper problems.`,
               feedback: [
                 "A single right rotation fixes the left-left case; here the key went into the left child's right subtree, so the tree would stay unbalanced.",
                 "Correct: this is the left-right case, which needs a double rotation and puts 40 at the top.",
-                "A left rotation at 50 would make the left side even heavier.",
+                "50 has no right child here, so it cannot be rotated left; the weight has to move from left to right.",
                 "Recolouring is a red-black tree operation; AVL trees fix imbalance with rotations.",
               ],
               explain: "The new key is in the left child's right subtree (left-right case): rotate left at 30, then right at 50, giving 40 with children 30 and 50.",
@@ -1377,7 +1390,7 @@ The starter checks only the immediate children, which misses deeper problems.`,
           title: "B-trees and designing for disks and caches",
           objectives: [
             "Explain why node fan-out matters when memory is read in pages",
-            "Insert into a B-tree, including splitting a full node",
+            "Trace an insertion into a B-tree, including splitting a full node",
             "Estimate B-tree height from page size, entry size and number of keys",
           ],
           keyTerms: [
@@ -1643,7 +1656,7 @@ parent after finds [0, 0, 0, 0, 4, 4]
 3. union(1, 3): find(1) = 0 and find(3) = 2. Both ranks are 1, so root 2 goes under 0 and rank[0] becomes 2.
 4. find(3) walks 3 → 2 → 0, then compresses: parent[3] becomes 0. The last line shows 3 now points directly at the root.
 
-How much does this matter? In a test that links 2000 items into a chain and then does 2000 random finds, naive unions (no rank, no compression) followed 2,014,911 parent links in total. With union by rank and path compression the same operations followed 3,998.
+How much does this matter? In a test that links 2000 items into a chain and then does 2000 random finds, naive unions (no rank, no compression) follow about 2 million parent links in total. With union by rank and path compression the same operations follow only a few thousand.
 
 ## Variants you will meet
 
@@ -1661,7 +1674,7 @@ The structure needs two integer arrays, O(n) space. Its weakness is that it only
             title: "Count connected groups as links arrive",
             prompt: `Write \`count_groups(n, links)\` where items are 0..n−1 and \`links\` is a list of pairs \`(a, b)\`. Return a list with the number of separate groups **after each link** is applied.
 
-Use union-find with path compression and union by rank (or size). A link inside an existing group does not change the count. With no links, return an empty list. The starter decrements the count for every link, even redundant ones.`,
+Use union-find with path compression and union by rank (or size). A link inside an existing group does not change the count. With no links, return an empty list. The last test uses 20,000 items in a chain, so plain parent links with neither improvement will run out of time. The starter decrements the count for every link, even redundant ones.`,
             starter: `def count_groups(n, links):
     groups = n
     result = []
@@ -1702,7 +1715,8 @@ Use union-find with path compression and union by rank (or size). A link inside 
               { name: "redundant link does not merge", check: "count_groups(3, [(0, 1), (1, 0), (1, 2)]) == [2, 2, 1]" },
               { name: "two separate components stay separate", check: "count_groups(6, [(0, 1), (2, 3), (1, 3), (4, 5)]) == [5, 4, 3, 2]" },
               { name: "a cycle-closing edge is ignored", check: "count_groups(4, [(0, 1), (1, 2), (2, 0), (2, 3)]) == [3, 2, 2, 1]" },
-              { name: "a long chain stays fast and correct", check: "count_groups(5000, [(i, i + 1) for i in range(4999)])[-1] == 1" },
+              { name: "a long chain is correct", check: "count_groups(5000, [(i, i + 1) for i in range(4999)])[-1] == 1" },
+              { name: "stays fast on 20,000 linked items", check: "all(count_groups(20000, chain + [(0, 19999), (19999, 0)] * 10000)[-1] == 1 for chain in ([(i, i + 1) for i in range(19999)], [(i + 1, i) for i in range(19999)]))" },
             ],
             hints: [
               "Keep parent and rank lists, and a find function that compresses the path.",
@@ -1780,16 +1794,16 @@ Use union-find with path compression and union by rank (or size). A link inside 
             prompt: "Which statements about AVL and red-black trees are correct? Select all that apply.",
             options: [
               "A rotation changes subtree heights but keeps the in-order sequence of keys",
+              "An AVL tree must keep every level full except the last one",
               "Both guarantee O(log n) search in the worst case",
-              "An AVL tree must have every level completely full",
-              "A red-black tree is always shorter than the AVL tree on the same keys",
+              "A red-black tree can be taller than an AVL tree holding the same keys",
             ],
-            answers: [0, 1],
+            answers: [0, 2, 3],
             feedback: [
               "Correct: that is why rotations are safe repairs.",
+              "Balance factors of ±1 leave room for gaps higher up: an AVL tree of height 4 can have only 7 nodes, with a gap above its last level.",
               "Correct: AVL height is at most about 1.44 log2 n, red-black height at most 2 log2(n + 1).",
-              "AVL trees allow balance factors of ±1, so levels need not be full.",
-              "The red-black bound is looser, so red-black trees can be taller, not always shorter.",
+              "Correct: the red-black height bound is looser, 2 log2(n + 1) against about 1.44 log2 n.",
             ],
             explain: "Rotations preserve order; both trees have logarithmic worst-case height; neither requires perfect balance; AVL is the more strictly balanced of the two.",
           },
@@ -1835,7 +1849,7 @@ Use union-find with path compression and union by rank (or size). A link inside 
     {
       id: "strings-and-range-queries",
       title: "Strings and range queries",
-      summary: "Search by prefix with tries, answer range queries under updates with segment and Fenwick trees, and match patterns in linear time with KMP and Rabin-Karp.",
+      summary: "Search by prefix with tries, answer range queries under updates with segment and Fenwick trees, and match patterns with KMP and Rabin-Karp.",
       lessons: [
         {
           id: "tries",
@@ -1979,7 +1993,7 @@ Choose a trie when prefix structure is part of the question. Choose a set when y
 - \`insert(word)\`: store a word. Inserting the same word twice stores it once.
 - \`count_prefix(prefix)\`: return how many **distinct** stored words start with \`prefix\`. The empty prefix matches every word, and a word counts as a prefix of itself.
 
-To make \`count_prefix\` O(len(prefix)), keep a counter on each node of how many distinct words pass through it, and only increase the counters when a word is genuinely new. The starter counts words by scanning a list, and it double-counts duplicates.`,
+To make \`count_prefix\` O(len(prefix)), keep a counter on each node of how many distinct words pass through it, and only increase the counters when a word is genuinely new. One test checks that \`count_prefix\` never goes back to read the stored words. The starter counts words by scanning a list, and it double-counts duplicates.`,
             starter: `class Trie:
     def __init__(self):
         self.words = []
@@ -2026,6 +2040,7 @@ To make \`count_prefix\` O(len(prefix)), keep a counter on each node of how many
               { name: "empty prefix counts every distinct word", check: "(lambda t: ([t.insert(w) for w in ['a', 'ab', 'ab', 'b']], t.count_prefix(''))[1])(Trie()) == 3" },
               { name: "missing prefix returns 0", check: "(lambda t: ([t.insert(w) for w in ['dog', 'do']], t.count_prefix('cow'))[1])(Trie()) == 0" },
               { name: "a word is a prefix of itself; longer prefix narrows", check: "(lambda t: ([t.insert(w) for w in ['do', 'dog', 'dodge']], (t.count_prefix('do'), t.count_prefix('dog'), t.count_prefix('dogs')))[1])(Trie()) == (3, 1, 0)" },
+              { name: "count_prefix does not scan the stored words", check: "(lambda log: (lambda W, t: ([t.insert(W(w)) for w in ['car', 'card', 'cat']], log.clear(), t.count_prefix('car'), len(log))[2:])(type('W', (str,), {m: (lambda f: lambda *a: (log.append(1), f(*a))[1])(getattr(str, m)) for m in ('startswith', 'find', 'index', '__getitem__', '__iter__')}), Trie()))([]) == (2, 0)" },
             ],
             hints: [
               "Store each node as a dict with children, a count and an end-of-word flag, or as a small class.",
@@ -2057,18 +2072,18 @@ To make \`count_prefix\` O(len(prefix)), keep a counter on each node of how many
               prompt: "Which tasks does a trie handle better than a hash set? Select all that apply.",
               options: [
                 "Listing every stored word that starts with \"pre\"",
+                "Checking for one exact word with the least memory",
                 "Finding the longest stored prefix of an IP address",
-                "Checking whether one exact word is stored, using as little memory as possible",
-                "Counting how many stored keys are exactly equal to a query",
+                "Listing all the stored words in alphabetical order",
               ],
-              answers: [0, 1],
+              answers: [0, 2, 3],
               feedback: [
                 "Correct: walk to the prefix node and collect its subtree, without scanning other words.",
-                "Correct: walk as deep as the address matches; the last marked node passed is the longest prefix.",
                 "Plain tries usually use more memory per key than a hash set, and exact lookup is O(L) in both.",
-                "Exact-match counting is a hash-set strength; the trie offers no advantage there.",
+                "Correct: walk as deep as the address matches; the last marked node passed is the longest prefix.",
+                "Correct: visiting children in order gives sorted output, while a hash set has to be sorted first.",
               ],
-              explain: "Tries shine when the question is about prefixes. For exact membership a hash set is simpler and usually smaller.",
+              explain: "Tries shine when the question is about prefixes or order. For exact membership a hash set is simpler and usually smaller.",
             },
           ],
           takeaways: [
@@ -2197,7 +2212,7 @@ Recursive textbook versions allocate up to 4n nodes. The iterative layout above 
 |---|---|---|---|---|
 | plain array | none | O(1) | O(n) | none |
 | prefix sums | O(n) | O(n) | O(1) | n |
-| segment tree | O(n) | O(log n) | O(log n) | n to 4n |
+| segment tree | O(n) | O(log n) | O(log n) | 2n to 4n |
 
 Segment trees suit workloads with many interleaved updates and queries: leaderboards, monitoring dashboards over sliding windows, and competitive programming problems. If the array never changes, prefix sums are simpler and faster. For sums only, the Fenwick tree in the next lesson does the same job with less code and memory.`,
           exercise: {
@@ -2250,6 +2265,8 @@ The starter stores the list but never updates it, and it has no \`tree\` attribu
 `,
             tests: [
               { name: "uses a 2n-slot tree array", check: "len(MinSegmentTree([5, 3, 8, 6]).tree) == 8" },
+              { name: "internal nodes hold minimums, also after an update", check: "(lambda s: (s.tree[1:8], s.update(4, 9), s.tree[1:8])[::2])(MinSegmentTree([5, 3, 8, 6, 1, 4, 7, 2])) == ([1, 3, 1, 3, 6, 1, 2], [2, 3, 2, 3, 6, 4, 2])" },
+              { name: "query reads the stored node for its segment", check: "(lambda s: (s.tree.__setitem__(5, -9), s.query(2, 4))[1])(MinSegmentTree([5, 3, 8, 6, 1, 4, 7, 2])) == -9" },
               { name: "single element", check: "MinSegmentTree([7]).query(0, 1) == 7" },
               { name: "range minimum", check: "MinSegmentTree([5, 3, 8, 6, 1, 4, 7, 2]).query(2, 6) == 1 and MinSegmentTree([5, 3, 8, 6, 1, 4, 7, 2]).query(5, 8) == 2" },
               { name: "update changes later answers", check: "(lambda s: (s.update(4, 9), s.query(2, 6))[1])(MinSegmentTree([5, 3, 8, 6, 1, 4, 7, 2])) == 4" },
@@ -2429,7 +2446,7 @@ The Fenwick tree is smaller, faster in practice and harder to get wrong for sums
 - \`prefix(i)\`: sum of positions 1..i (\`prefix(0)\` is 0).
 - \`rangeSum(l, r)\`: sum of positions l..r inclusive.
 
-Use \`i & -i\` to move between entries. The starter's methods do nothing useful.`,
+Use \`i & -i\` to move between entries, and keep the constructor's \`tree\` array: the tests look at its entries. The starter's methods do nothing useful.`,
             starter: `class Fenwick {
   constructor(n) {
     this.tree = new Array(n + 1).fill(0);
@@ -2471,6 +2488,8 @@ Use \`i & -i\` to move between entries. The starter's methods do nothing useful.
               { name: "an empty prefix is 0", check: "new Fenwick(5).prefix(0) === 0" },
               { name: "single position", check: "(() => { const f = new Fenwick(1); f.add(1, 9); return f.prefix(1) === 9 && f.rangeSum(1, 1) === 9; })()" },
               { name: "prefix sums of the sales example", check: "(() => { const f = new Fenwick(8); [5, 3, 8, 6, 1, 4, 7, 2].forEach((v, k) => f.add(k + 1, v)); return f.prefix(7) === 34 && f.prefix(8) === 36; })()" },
+              { name: "each entry covers its lowbit range", check: "(() => { const f = new Fenwick(8); [5, 3, 8, 6, 1, 4, 7, 2].forEach((v, k) => f.add(k + 1, v)); return f.tree.join(',') === '0,5,8,8,22,1,5,7,36'; })()" },
+              { name: "prefix(4) reads only entry 4", check: "(() => { const f = new Fenwick(8); f.tree = [0, 1, 1, 1, 50, 1, 1, 1, 1]; return f.prefix(4) === 50 && f.prefix(7) === 52; })()" },
               { name: "range sum is inclusive at both ends", check: "(() => { const f = new Fenwick(8); [5, 3, 8, 6, 1, 4, 7, 2].forEach((v, k) => f.add(k + 1, v)); return f.rangeSum(3, 6) === 19; })()" },
               { name: "updates, including negative deltas", check: "(() => { const f = new Fenwick(8); [5, 3, 8, 6, 1, 4, 7, 2].forEach((v, k) => f.add(k + 1, v)); f.add(4, 4); f.add(1, -5); return f.rangeSum(1, 4) === 21 && f.prefix(8) === 35; })()" },
             ],
@@ -2513,7 +2532,7 @@ Use \`i & -i\` to move between entries. The starter's methods do nothing useful.
           objectives: [
             "Explain why naive matching can cost O(nm)",
             "Compute the KMP failure function and use it to match in O(n + m) worst case",
-            "Implement Rabin-Karp with a rolling hash and explain its expected and worst-case costs",
+            "Explain how Rabin-Karp uses a rolling hash, and its expected and worst-case costs",
           ],
           keyTerms: [
             { term: "Failure function", definition: "For each position in the pattern, the length of the longest proper prefix that is also a suffix of the pattern up to there." },
@@ -2608,6 +2627,8 @@ def naive_comparisons(text, pattern):
 
 def rabin_karp(text, pattern, base=256, mod=101):
     m = len(pattern)
+    if m > len(text):
+        return [], 0
     high = pow(base, m - 1, mod)
     p_hash = t_hash = 0
     for i in range(m):
@@ -2647,7 +2668,7 @@ print(rabin_karp(text, "at", mod=1_000_000_007))
 4. With modulus 7, Rabin-Karp finds all four "at"s but also hits 2 spurious windows it must reject. With a large prime, the spurious hits disappear.
 
 :::warning Misconception: "Rabin-Karp is linear because hashing is O(1)"
-Rolling the hash is O(1), but each hit costs O(m) to verify. With a poor modulus or adversarial text, many windows collide and the worst case is O(nm). With a large random prime the expected time is O(n + m). Skipping verification makes the algorithm faster but turns it into a Monte Carlo algorithm that can report false matches.
+Rolling the hash is O(1), but each hit costs O(m) to verify. With a poor modulus or adversarial text, many windows collide and the worst case is O(nm). With a large random prime the expected time is O(n + m) plus O(m) for each true match, so it is linear only when matches are few. Skipping verification makes the algorithm faster but turns it into a Monte Carlo algorithm that can report false matches.
 :::
 
 ## Real systems and trade-offs
@@ -2662,7 +2683,7 @@ KMP gives a worst-case guarantee with no randomness. Since Python 3.10, CPython'
 - \`failure(pattern)\`: the KMP failure list for a non-empty pattern.
 - \`find_all(text, pattern)\`: every start index where the non-empty \`pattern\` occurs in \`text\`, in increasing order, **including overlapping matches**. Return \`[]\` if the pattern is longer than the text.
 
-Use the failure function so that the text index never moves backwards. The starter's failure list is all zeros and its search skips overlapping matches.`,
+Use the failure function so that the text index never moves backwards. The tests check your results, not how the text index moves, but a \`failure\` that tries every prefix length will run out of time on the long pattern. The starter's failure list is all zeros and its search skips overlapping matches.`,
             starter: `def failure(pattern):
     return [0] * len(pattern)
 
@@ -2708,6 +2729,8 @@ def find_all(text, pattern):
               { name: "pattern longer than text", check: "find_all('ab', 'abc') == []" },
               { name: "single-character pattern and no match", check: "find_all('banana', 'a') == [1, 3, 5] and find_all('banana', 'x') == []" },
               { name: "matches the worked example", check: "find_all('abababacababaca', 'ababaca') == [2, 8]" },
+              { name: "may need to fall back more than once", check: "find_all('aabaa', 'aaa') == [] and find_all('aaabaaab', 'aaab') == [0, 4]" },
+              { name: "failure is linear on a long pattern", check: "failure('b' + 'a' * 20000) == [0] * 20001" },
             ],
             hints: [
               "In failure(), k is the length of the current matched prefix; on a mismatch fall back with k = fail[k - 1].",
@@ -2732,7 +2755,7 @@ def find_all(text, pattern):
                 "Verification prevents false matches, and real matches always share the pattern's hash, so none are missed.",
                 "The hash is computed from the text without changing it.",
               ],
-              explain: "With a known small modulus an attacker can force hash collisions. Each costs O(m) to verify, so the expected O(n + m) bound no longer holds. Use a large random modulus or a worst-case-linear method such as KMP.",
+              explain: "With a known small modulus an attacker can force hash collisions. Each costs O(m) to verify, so the expected cost of O(n + m), plus O(m) per true match, no longer holds. Use a large random modulus or a worst-case-linear method such as KMP.",
             },
             {
               type: "fill",
@@ -2744,7 +2767,7 @@ def find_all(text, pattern):
           takeaways: [
             "Naive matching can cost O(nm) on repetitive text.",
             "KMP's failure function lets the text pointer move only forward, giving O(n + m) worst case.",
-            "Rabin-Karp compares rolling hashes and verifies hits: expected O(n + m), worst case O(nm).",
+            "Rabin-Karp compares rolling hashes and verifies hits: expected O(n + m) with a large random prime when matches are few, worst case O(nm).",
           ],
         },
       ],
@@ -2794,26 +2817,26 @@ def find_all(text, pattern):
             prompt: "Complete the Fenwick tree query loop so that it moves to the entry just before the current range.",
             language: "python",
             code: "def prefix(tree, i):\n    total = 0\n    while i > 0:\n        total += tree[i]\n        i ____\n    return total",
-            accept: ["-= i & -i", "-= (i & -i)", "= i - (i & -i)", "&= i - 1", "&= (i - 1)", "= i & (i - 1)"],
+            accept: ["-= i & -i", "-= (i & -i)", "-= -i & i", "-= (-i & i)", "= i - (i & -i)", "= i - (-i & i)", "-= lowbit(i)", "= i - lowbit(i)", "&= i - 1", "&= (i - 1)", "= i & (i - 1)", "= i & i - 1", "= (i - 1) & i", "^= i & -i", "^= (i & -i)", "&= ~(i & -i)"],
             explain: "Subtracting the lowest set bit (equivalently i & (i − 1)) jumps to the index just before tree[i]'s range.",
           },
           {
             type: "multi",
             prompt: "Which statements about string matching are true? Select all that apply.",
             options: [
-              "KMP runs in O(n + m) time in the worst case",
+              "KMP moves its text pointer back after a long partial match",
+              "KMP's failure function depends on the text being searched",
               "Rabin-Karp must verify each hash hit to avoid false matches",
               "Rabin-Karp's worst case is O(n + m) whatever the modulus",
-              "KMP's failure function depends on the text being searched",
             ],
-            answers: [0, 1],
+            answers: [2],
             feedback: [
-              "Correct: the text pointer never moves back, and fallbacks are bounded by forward steps.",
-              "Correct: equal hashes can come from different strings.",
-              "Many collisions force many O(m) verifications, so the worst case is O(nm).",
+              "Only the pattern shifts: the text pointer never moves back, which is why KMP is O(n + m) in the worst case.",
               "It is computed from the pattern alone, in O(m), before reading the text.",
+              "Correct: equal hashes can come from different strings.",
+              "Many collisions or true matches force many O(m) verifications, so the worst case is O(nm).",
             ],
-            explain: "KMP is worst-case linear with a pattern-only preprocessing step. Rabin-Karp is expected linear and must verify hits.",
+            explain: "KMP is worst-case linear with a pattern-only preprocessing step. Rabin-Karp must verify hits, so it is expected linear only when true matches are few and the modulus is a large random prime.",
           },
           {
             type: "order",
@@ -2980,6 +3003,8 @@ Use the earliest-finish greedy rule: sort by end time, then keep a meeting if it
               { name: "a long meeting must not block short ones", check: "max_meetings([(1, 10), (2, 3), (4, 5), (6, 7)]) == 3" },
               { name: "identical meetings (ties) count once", check: "max_meetings([(1, 3), (1, 3), (1, 3)]) == 1" },
               { name: "the day example", check: "max_meetings([(9, 12), (10, 11), (11, 13), (12, 14), (13, 15), (8, 9)]) == 4" },
+              { name: "a short meeting can clash with two that both fit", check: "max_meetings([(1, 4), (3, 5), (4, 7)]) == 2" },
+              { name: "fewest clashes first is not optimal either", check: "max_meetings([(0, 3), (3, 6), (6, 9), (9, 12), (5, 7), (2, 4), (2, 4), (2, 4), (8, 10), (8, 10), (8, 10)]) == 4" },
             ],
             hints: [
               "Only the sort key needs to change.",
@@ -2991,14 +3016,14 @@ Use the earliest-finish greedy rule: sort by end time, then keep a meeting if it
               type: "single",
               prompt: "In the exchange argument for interval scheduling, why can the first meeting of an optimal schedule be replaced by the meeting that finishes earliest?",
               options: [
-                "The earliest-finishing meeting ends no later, so it cannot clash with anything that came after the replaced one",
-                "The earliest-finishing meeting is always the shortest",
+                "It ends no later than the meeting it replaces",
+                "It is always the shortest of the meetings on offer",
                 "Optimal schedules always start with that meeting anyway",
                 "Every meeting overlaps the earliest-finishing one",
               ],
               answer: 0,
               feedback: [
-                "Correct: the swap keeps the schedule valid and the same size.",
+                "Correct: it cannot clash with anything that came after the replaced meeting, so the schedule stays valid and the same size.",
                 "It may be long; finishing first is about its end time, not its length.",
                 "Not necessarily; the argument shows that some optimal schedule can be changed to start with it.",
                 "Overlap with every meeting would make the problem trivial; in general many meetings do not overlap it.",
@@ -3010,14 +3035,14 @@ Use the earliest-finish greedy rule: sort by end time, then keep a meeting if it
               scenario: "A country issues coins of 1, 3 and 4 units. A vending machine gives change by always handing out the largest coin that fits.",
               prompt: "What happens when it gives 6 units of change?",
               options: [
-                "It hands out 4 + 1 + 1, three coins, although 3 + 3 needs only two",
+                "It hands out 4 + 1 + 1, one coin too many",
                 "It hands out 3 + 3, the fewest possible coins",
                 "It cannot make 6 and gives up",
                 "It hands out six 1-unit coins",
               ],
               answer: 0,
               feedback: [
-                "Correct: {1, 3, 4} is not a canonical system, so the greedy rule is not optimal.",
+                "Correct: that is three coins where 3 + 3 needs two. {1, 3, 4} is not a canonical system, so the greedy rule is not optimal.",
                 "Greedy takes 4 first because it is the largest coin that fits, which rules out 3 + 3.",
                 "With a 1-unit coin every amount can be made.",
                 "Greedy starts with the largest coin, not the smallest.",
@@ -3150,13 +3175,13 @@ BDAB 4
 GTAB
 \`\`\`
 
-LCS is not unique: BCBA and BCAB also have length 4. The tie-breaking rule in the code decides which one you get. Unix \`diff\` and git's default diff algorithm (Myers' algorithm) compute a shortest edit script between files, which is equivalent to finding a longest common subsequence of their lines.
+LCS is not unique: BCBA and BCAB also have length 4. The tie-breaking rule in the code decides which one you get. Unix \`diff\` and git's default diff algorithm (Myers' algorithm) are based on finding a shortest edit script between files (by default they may settle for a slightly longer one to save time). That is equivalent to finding a longest common subsequence of their lines.
 
 ## How to recognise a DP problem
 
 Two properties signal that dynamic programming will work:
 
-- **Optimal substructure**: an optimal answer is built from optimal answers to smaller subproblems. The cheapest edit script for two strings ends with a cheapest edit script for shorter prefixes.
+- **Optimal substructure**: an optimal answer is built from optimal answers to smaller subproblems. The cheapest edit script for two strings begins with a cheapest edit script for shorter prefixes, followed by one last edit or match.
 - **Overlapping subproblems**: the same subproblems come up again and again. Plain recursion for edit distance would recompute d(i, j) along exponentially many paths; the table computes each of the (m + 1)(n + 1) states once.
 
 If subproblems do not overlap, as in merge sort, plain divide and conquer is enough. If optimal substructure fails, as for the *longest simple path* in a general graph, a table of sub-answers cannot be trusted and DP does not apply in this simple form.
@@ -3178,7 +3203,7 @@ Memoisation is one way to *evaluate* a DP. The design is the state and transitio
 
 ## Cost and trade-offs
 
-Both edit distance and LCS take O(mn) time and O(mn) space with full tables. For two 10,000-line files that is 100 million cells, which is why production diff tools use algorithms such as Myers', whose running time depends on the size of the difference rather than on the product of the lengths.`,
+Both edit distance and LCS take O(mn) time and O(mn) space with full tables of numbers. The memoised \`lcs\` above also builds a string in every state, which can cost up to a factor of min(m, n) more; store lengths and trace back to reach O(mn). For two 10,000-line files that is 100 million cells, which is why production diff tools use algorithms such as Myers', whose running time depends on the size of the difference rather than on the product of the lengths.`,
           exercise: {
             type: "code",
             language: "javascript",
@@ -3369,10 +3394,10 @@ The one-row version uses O(W) space instead of O(nW), but it no longer contains 
 
 ## Pseudo-polynomial time
 
-O(nW) looks polynomial, but W is a *number*, and the input only spends about log2 W bits to write it. Doubling the number of digits in W squares its value and squares the table. If W = 10^12, the table has a trillion columns per row, even though the input is tiny. An algorithm that is polynomial in the numeric value but exponential in its bit length is called **pseudo-polynomial**.
+O(nW) looks polynomial, but W is a *number*, and the input only spends about log2 W bits to write it. Doubling the number of digits in W roughly squares its value, so the table grows by a factor of about W. If W = 10^12, the table has a trillion columns per row, even though the input is tiny. An algorithm that is polynomial in the numeric value but exponential in its bit length is called **pseudo-polynomial**.
 
 :::warning Misconception: "knapsack has a polynomial DP, so it is not a hard problem"
-The decision version of 0/1 knapsack is NP-complete (module 5). The DP is fast only when W is small, for example capacities in whole kilograms up to a few thousand. With capacities measured in grams across large lorries, or with values in the billions, the table becomes impossible to build.
+The decision version of 0/1 knapsack is NP-complete (module 5). The DP is fast only when W is small, for example capacities in whole kilograms up to a few thousand. With capacities measured in grams across large lorries, or any capacity in the billions, the table becomes impractical to build. The size of the item values does not affect it.
 :::
 
 ## Cost and trade-offs
@@ -3435,9 +3460,9 @@ Each item is used at most once. Build the full table and trace back to find the 
               type: "single",
               prompt: "Why is the O(nW) knapsack algorithm called pseudo-polynomial?",
               options: [
-                "Its running time grows with the numeric value W, which is exponential in the number of bits needed to write W",
-                "It only works for small n",
-                "It gives approximate answers",
+                "Its time grows with the value of W, not its bit length",
+                "It is polynomial only while the number of items stays small",
+                "It returns a value near the optimum, not the exact one",
                 "It runs in polynomial time only on average",
               ],
               answer: 0,
@@ -3454,9 +3479,9 @@ Each item is used at most once. Build the full table and trace back to find the 
               scenario: "A delivery firm loads parcels into vans by weight in grams. Each van takes up to 1,500,000 grams and there are 300 parcels per van.",
               prompt: "Is the O(nW) DP table a sensible approach as written?",
               options: [
-                "It needs about 450 million cells per van, so consider coarser units, a value-based DP or a heuristic",
-                "Yes, since 300 parcels is a small n",
-                "No, since knapsack can only be solved by trying all subsets",
+                "Hardly: it needs about 450 million cells per van",
+                "Yes: 300 parcels per van is a small value of n",
+                "No: only trying every subset solves knapsack exactly",
                 "Yes, as long as the parcels are sorted by weight first",
               ],
               answer: 0,
@@ -3466,7 +3491,7 @@ Each item is used at most once. Build the full table and trace back to find the 
                 "The DP is an exact alternative to enumerating subsets; it is just limited by W.",
                 "Sorting does not change the table size of nW.",
               ],
-              explain: "The table has n × W = 450 million cells. Scaling units (for example to 100-gram steps) or other methods keep it practical.",
+              explain: "The table has n × W = 450 million cells. Coarser units (for example 100-gram steps), a DP over value or a heuristic keep it practical.",
             },
           ],
           takeaways: [
@@ -3479,7 +3504,7 @@ Each item is used at most once. Build the full table and trace back to find the 
           id: "divide-and-conquer",
           title: "Divide and conquer beyond sorting: Karatsuba multiplication",
           objectives: [
-            "Explain how Karatsuba multiplication replaces four half-size products with three",
+            "Implement Karatsuba multiplication, which replaces four half-size products with three",
             "Derive its O(n^1.585) running time from the recurrence",
             "Describe when the faster algorithm actually wins and name a system that uses it",
           ],
@@ -3532,14 +3557,14 @@ Multiply 1234 × 5678 with p = 100:
 4. (a + b)(c + d) = 46 × 134 = 6164, so ad + bc = 6164 − 672 − 2652 = 2840.
 5. Result: 672 × 10,000 + 2840 × 100 + 2652 = 6,720,000 + 284,000 + 2652 = 7,006,652.
 
-The program below runs the same recursion down to single digits and counts the single-digit products.
+The program below runs the same recursion until one number is a single digit and counts the single-digit products. When one number is a single digit and the other has k digits, that is k products.
 
 \`\`\`python
 count = [0]
 
 def karatsuba(x, y):
     if x < 10 or y < 10:
-        count[0] += 1
+        count[0] += len(str(x)) * len(str(y))
         return x * y
     half = max(len(str(x)), len(str(y))) // 2
     p = 10 ** half
@@ -3558,11 +3583,11 @@ print(karatsuba(x, y) == x * y, "single-digit products:", count[0], "schoolbook:
 \`\`\`
 
 \`\`\`output
-7006652 7006652 single-digit products: 11
-True single-digit products: 33 schoolbook: 64
+7006652 7006652 single-digit products: 14
+True single-digit products: 36 schoolbook: 64
 \`\`\`
 
-For 4 digits the recursion used 11 single-digit products instead of the schoolbook 16; for 8 digits, 33 instead of 64. The ideal counts are 3² = 9 and 3³ = 27; the extras appear because a + b can carry into an extra digit, making some subproblems slightly larger. The gap widens with size: at 1024 digits the ideal count is 3^10 = 59,049 against 1024² = 1,048,576.
+For 4 digits the recursion used 14 single-digit products instead of the schoolbook 16; for 8 digits, 36 instead of 64. The ideal counts are 3² = 9 and 3³ = 27; the extras appear because a + b can carry into an extra digit, making some subproblems slightly larger. The gap widens with size: at 1024 digits the ideal count is 3^10 = 59,049 against 1024² = 1,048,576.
 
 :::warning Misconception: "the asymptotically faster algorithm is always faster"
 Karatsuba does more additions, subtractions and bookkeeping per level. For small numbers the schoolbook method wins. Real implementations use a **cut-off**: CPython's integer multiplication uses the schoolbook method for small integers and switches to Karatsuba only above a size threshold. For very large numbers, libraries such as GMP switch again to methods based on the fast Fourier transform.
@@ -3580,7 +3605,7 @@ Pushing the same idea further, Toom-Cook methods split numbers into three or mor
 
 ## Another example: closest pair of points
 
-Given n points in the plane, find the two closest. Checking all pairs is Θ(n²). Divide and conquer sorts the points by x, splits them at the median, solves each half, and then checks only points within distance δ of the dividing line, where δ is the best distance found in the halves. A geometric packing argument shows each such point needs comparing with only a constant number of neighbours in y-order, so the combine step is O(n). The recurrence T(n) = 2T(n/2) + O(n) gives O(n log n).
+Given n points in the plane, find the two closest. Checking all pairs is Θ(n²). Divide and conquer sorts the points by x, splits them at the median, solves each half, and then checks only points within distance δ of the dividing line, where δ is the best distance found in the halves. A geometric packing argument shows each such point needs comparing with only a constant number of neighbours in y-order, so the combine step is O(n), provided the points are also kept sorted by y, for example by merging the two halves as merge sort does. The recurrence T(n) = 2T(n/2) + O(n) gives O(n log n).
 
 ## Cost and trade-offs
 
@@ -3591,17 +3616,54 @@ Given n points in the plane, find the two closest. Checking all pairs is Θ(n²)
 
 Divide and conquer wins when you can cut the number of subproblems or make the combine step cheaper. It costs recursion overhead and extra memory for temporary results, so practical code stops recursing below a tuned cut-off and uses the simple method there.`,
           exercise: {
-            type: "predict",
-            title: "Counting Karatsuba's products",
+            type: "code",
             language: "python",
-            code: `def mults(n):
-    return 1 if n == 1 else 3 * mults(n // 2)
+            title: "Karatsuba with a cut-off",
+            prompt: `Write \`karatsuba(x, y, small)\` that returns x × y for non-negative integers.
 
-for n in [2, 16, 64]:
-    print(n, mults(n), n * n)`,
-            prompt: "`mults(n)` counts the single-digit products of an idealised Karatsuba on n-digit numbers (n a power of 2). Predict the exact output, which compares it with the schoolbook count n * n.",
-            accept: ["2 3 4\n16 81 256\n64 729 4096"],
-            explain: "mults(n) = 3^(log2 n): 3^1 = 3, 3^4 = 81 and 3^6 = 729, against 4, 256 and 4096 for the schoolbook method.",
+\`small(a, b)\` multiplies two numbers and stands in for the schoolbook method. Follow these rules:
+
+- When both numbers are below 1000, return \`small(x, y)\`.
+- Otherwise split both numbers at the same power of ten, about half the digits of the longer one, and use **three** recursive products.
+- Use \`*\` yourself only to multiply by a power of ten.
+
+The tests record every call to \`small\`, so they can see how large the products are and how their number grows: about 27 times more for 192 digits than for 24, where four products would need 64 times more. The starter gives correct answers but makes four recursive products, so it saves nothing.`,
+            starter: `def karatsuba(x, y, small):
+    if x < 1000 and y < 1000:
+        return small(x, y)
+    half = max(len(str(x)), len(str(y))) // 2
+    p = 10 ** half
+    a, b = divmod(x, p)
+    c, d = divmod(y, p)
+    ac = karatsuba(a, c, small)
+    bd = karatsuba(b, d, small)
+    mid = karatsuba(a, d, small) + karatsuba(b, c, small)
+    return ac * p * p + mid * p + bd
+`,
+            solution: `def karatsuba(x, y, small):
+    if x < 1000 and y < 1000:
+        return small(x, y)
+    half = max(len(str(x)), len(str(y))) // 2
+    p = 10 ** half
+    a, b = divmod(x, p)
+    c, d = divmod(y, p)
+    ac = karatsuba(a, c, small)
+    bd = karatsuba(b, d, small)
+    mid = karatsuba(a + b, c + d, small) - ac - bd
+    return ac * p * p + mid * p + bd
+`,
+            tests: [
+              { name: "small numbers go straight to small()", check: "(lambda log: (karatsuba(7, 8, lambda a, b: (log.append((a, b)), a * b)[1]), len(log)))([]) == (56, 1)" },
+              { name: "zero and numbers of different lengths", check: "karatsuba(0, 123456, lambda a, b: a * b) == 0 and karatsuba(7, 987654321, lambda a, b: a * b) == 6913580247" },
+              { name: "the worked example", check: "karatsuba(1234, 5678, lambda a, b: a * b) == 7006652" },
+              { name: "agrees with * on many pairs", check: "all(karatsuba(x, y, lambda a, b: a * b) == x * y for x in range(0, 60000, 1777) for y in range(3, 9000000, 700001))" },
+              { name: "every product passed to small() is below 1000", check: "(lambda log: (karatsuba(31415926, 27182818, lambda a, b: (log.append((a, b)), a * b)[1]), len(log) > 0 and all(0 <= v < 1000 for pair in log for v in pair)))([]) == (31415926 * 27182818, True)" },
+              { name: "three recursive products at every level, not two or four", check: "(lambda calls: 15 * calls(24) < calls(192) < 56 * calls(24))(lambda n: (lambda x, y, log: len(log) if karatsuba(x, y, lambda a, b: (log.append(1), a * b)[1]) == x * y else 0)(int(str(7**400)[:n]), int(str(11**400)[:n]), []))" },
+            ],
+            hints: [
+              "You already compute ac and bd. One more product, (a + b)(c + d), contains everything else you need.",
+              "ad + bc = (a + b)(c + d) − ac − bd, so mid needs one recursive call and two subtractions.",
+            ],
           },
           check: [
             {
@@ -3627,14 +3689,14 @@ for n in [2, 16, 64]:
               scenario: "A developer replaces schoolbook multiplication with a pure recursive Karatsuba for every integer, including 2-digit ones, and the benchmark gets slower.",
               prompt: "What is the most likely explanation?",
               options: [
-                "Below a cut-off, Karatsuba's extra additions and recursion cost more than the products they save",
+                "On small numbers its overhead outweighs its savings",
                 "Karatsuba is slower than schoolbook at every size",
                 "The recurrence was wrong: Karatsuba is really Θ(n²)",
                 "Python cannot recurse on integers",
               ],
               answer: 0,
               feedback: [
-                "Correct: asymptotic gains only appear for large n; real implementations switch methods at a tuned size.",
+                "Correct: the extra additions and recursion cost more than the products they save. Real implementations switch methods at a tuned size.",
                 "For large enough numbers Karatsuba wins, which is why CPython uses it above a threshold.",
                 "3T(n/2) + O(n) solves to Θ(n^1.585), which is genuinely smaller than n².",
                 "Recursion on integers works; the overhead is the issue, not a language limit.",
@@ -3656,14 +3718,14 @@ for n in [2, 16, 64]:
             type: "single",
             prompt: "Which greedy rule always maximises the number of non-overlapping meetings in one room?",
             options: [
-              "Pick the meeting that finishes earliest, then repeat on the meetings that start after it ends",
+              "Pick the meeting that finishes earliest",
               "Pick the shortest meeting first",
               "Pick the meeting that starts earliest",
               "Pick the meeting that overlaps the fewest others",
             ],
             answer: 0,
             feedback: [
-              "Correct: the exchange argument shows some optimal schedule starts with the earliest-finishing meeting.",
+              "Correct: take it, then repeat on the meetings that start once it ends. The exchange argument shows some optimal schedule starts with the earliest-finishing meeting.",
               "A short meeting can overlap two others that would both fit, as in the (1,4), (3,5), (4,7) example.",
               "One long early meeting can block many short ones.",
               "This sounds reasonable but has known counterexamples; it lacks an exchange-argument proof.",
@@ -3748,7 +3810,7 @@ for n in [2, 16, 64]:
           title: "Topological sort and strongly connected components",
           objectives: [
             "Produce a topological order with Kahn's algorithm and detect cycles",
-            "Find strongly connected components with Kosaraju's two-pass algorithm",
+            "Trace Kosaraju's two-pass algorithm for strongly connected components",
             "State the O(V + E) cost of both and explain where they are used",
           ],
           keyTerms: [
@@ -4027,7 +4089,7 @@ Both classic algorithms are greedy, and the cut property is what makes their gre
 
 ## Kruskal's algorithm
 
-Sort all edges by weight. Go through them in order and keep an edge if it joins two different components, which [union-find](#/course/advanced-algorithms-data-structures) checks in near-constant amortised time. Each kept edge is the lightest crossing the cut between its own component and everything else, so the cut property applies.
+Sort all edges by weight. Go through them in order and keep an edge if it joins two different components, which union-find (module 2) checks in near-constant amortised time. Each kept edge is the lightest crossing the cut between its own component and everything else, so the cut property applies.
 
 Cost: sorting dominates at **O(E log E)**, which is the same as O(E log V) because E ≤ V². The union-find work is O(E α(V)).
 
@@ -4061,6 +4123,7 @@ edges = [
 
 def kruskal(vertices, edges):
     parent = {v: v for v in vertices}
+    size = {v: 1 for v in vertices}
     def find(x):
         while parent[x] != x:
             parent[x] = parent[parent[x]]
@@ -4070,7 +4133,10 @@ def kruskal(vertices, edges):
     for w, u, v in sorted(edges):
         ru, rv = find(u), find(v)
         if ru != rv:
-            parent[ru] = rv
+            if size[ru] < size[rv]:
+                ru, rv = rv, ru
+            parent[rv] = ru
+            size[ru] += size[rv]
             tree.append((u, v, w))
     return tree
 
@@ -4113,7 +4179,7 @@ Kruskal, step by step through the sorted edges:
 4. B-C (5): B and C already connected, skip (it would close a cycle).
 5. E-F (6): keep. Five edges for six vertices: done, total 19. B-D (10) and D-F (11) are never needed.
 
-Prim from A happens to add the same edges in the same order. That is not guaranteed in general, but the total weight always matches. This \`find\` uses *path halving* (each node jumps to its grandparent), a one-pass variant of path compression.
+Prim from A happens to add the same edges in the same order. That is not guaranteed in general, but the total weight always matches. This \`find\` uses *path halving* (each node jumps to its grandparent), a one-pass variant of path compression, and the unions attach the smaller tree under the larger.
 
 :::warning Misconception: "the MST contains the shortest path between every pair of vertices"
 The MST minimises the *total* weight, not individual routes. Here the MST route from B to D is B-A-C-E-D, costing 4 + 2 + 3 + 4 = 13, while the direct edge B-D costs 10. For shortest routes use Dijkstra or Bellman-Ford.
@@ -4129,8 +4195,10 @@ The Prim code above is the "lazy" version: it never removes an edge from the hea
 |---|---|---|
 | time | O(E log E) | O(E log V) |
 | main structure | sorted edge list + union-find | adjacency lists + heap |
-| suits | sparse graphs, edges given as a list | dense graphs, adjacency available |
+| suits | sparse graphs, edges given as a list | sparse graphs, adjacency lists available |
 | disconnected input | gives a minimum spanning forest | spans only the start's component |
+
+On dense graphs, where E is close to V², Prim with a plain array of best edges instead of a heap takes O(V²), which beats both.
 
 If the graph is disconnected, no spanning tree exists. Kruskal naturally returns a minimum spanning *forest*, one tree per component; Prim must be restarted from each unreached vertex. MSTs are used in network design, in clustering (remove the k − 1 heaviest MST edges to get k clusters), and as a building block of the 2-approximation for metric travelling-salesperson tours.`,
           exercise: {
@@ -4187,14 +4255,14 @@ Use Kruskal's algorithm with union-find. Parallel edges and ties may occur. The 
               prompt: "Kruskal's algorithm skips an edge. What must be true of that edge?",
               options: [
                 "Its endpoints already share a component",
-                "It is heavier than every edge kept so far",
+                "It is lighter than some edge kept so far",
                 "One of its endpoints has no other edges",
                 "It is the heaviest edge in the whole graph",
               ],
               answer: 0,
               feedback: [
                 "Correct: adding it would close a cycle, and a spanning tree has no cycles.",
-                "Edges are processed in sorted order, so every later edge is at least as heavy; weight alone is never the reason to skip.",
+                "Edges are processed in sorted order, so no kept edge is heavier than the one being examined.",
                 "An edge to an otherwise isolated vertex is essential and is always kept.",
                 "Many edges can be skipped, not only the heaviest one.",
               ],
@@ -4205,7 +4273,7 @@ Use Kruskal's algorithm with union-find. Parallel edges and ties may occur. The 
               scenario: "A city has a minimum spanning tree of its road network. A planner uses the tree's path between two districts as the fastest route between them.",
               prompt: "What is wrong with this?",
               options: [
-                "An MST minimises total weight, not the distance between any particular pair",
+                "An MST minimises total weight, not each pair's distance",
                 "Nothing: every path in an MST is a shortest path",
                 "MSTs only exist for directed graphs",
                 "The MST path is always longer than the shortest path",
@@ -4445,14 +4513,14 @@ Relax every edge n − 1 times, then do one more pass: if any edge still relaxes
               type: "single",
               prompt: "Why does Bellman-Ford run V − 1 rounds of relaxation?",
               options: [
-                "A shortest simple path has at most V − 1 edges, and round k fixes every path of up to k edges",
+                "A shortest simple path has at most V − 1 edges",
                 "Each round settles exactly one vertex, as in Dijkstra",
                 "It needs one round per negative edge",
                 "V − 1 is the number of edges in any graph",
               ],
               answer: 0,
               feedback: [
-                "Correct: by induction, after V − 1 rounds every shortest simple path has been relaxed in order.",
+                "Correct: round k settles every shortest path of up to k edges, so after V − 1 rounds every shortest simple path has been relaxed in order.",
                 "Bellman-Ford does not settle vertices one at a time; a round can fix many.",
                 "The number of rounds depends on path length, not on how many edges are negative.",
                 "Graphs can have any number of edges; V − 1 is the edge count of a spanning tree.",
@@ -4477,7 +4545,7 @@ Relax every edge n − 1 times, then do one more pass: if any edge still relaxes
           title: "Maximum flow and minimum cut",
           objectives: [
             "Model a capacity problem as a flow network",
-            "Run Ford-Fulkerson with BFS (Edmonds-Karp) on a residual graph",
+            "Implement Ford-Fulkerson with BFS (Edmonds-Karp) on a residual graph",
             "State the max-flow min-cut theorem and read a minimum cut from the final residual graph",
           ],
           keyTerms: [
@@ -4599,24 +4667,74 @@ A single small edge only limits paths that use it. Flow splits and recombines ac
 
 Faster algorithms exist, such as Dinic's and push-relabel methods, and production solvers use them. Max flow reaches far beyond pipes: bipartite matching (students to projects, with capacity-1 edges), image segmentation (a min cut separates foreground from background pixels) and network reliability (a min cut is the cheapest set of links whose failure disconnects two sites).`,
           exercise: {
-            type: "order",
-            title: "One round of Edmonds-Karp",
-            prompt: "Put the steps of one augmentation round of the Edmonds-Karp algorithm in order.",
-            items: [
-              "Run BFS from the source over residual edges with positive capacity",
-              "If the sink was not reached, stop: the current flow is maximum",
-              "Walk the BFS parent links back from the sink to recover the path",
-              "Find the bottleneck: the smallest residual capacity on the path",
-              "Subtract the bottleneck from each forward residual, add it to each reverse residual and to the total flow value",
+            type: "code",
+            language: "python",
+            title: "Maximum flow from an edge list",
+            prompt: `Write \`max_flow(n, edges, source, sink)\` for vertices 0..n−1. Each edge is \`(u, v, capacity)\`, directed from u to v, with an integer capacity of at least 0, and source ≠ sink. Return the value of the maximum flow.
+
+Use Edmonds-Karp: build the residual graph, find each augmenting path with BFS, and update both directions along it. Unlike the lesson's dictionary, an edge list can hold **parallel edges**: add their capacities. There may also be edges in **both directions** between two vertices, so keep both. The tests check the flow value, not how you choose each path.
+
+The starter returns the smaller of the capacity leaving the source and the capacity entering the sink. That is only an upper bound.`,
+            starter: `from collections import deque
+
+
+def max_flow(n, edges, source, sink):
+    leaving = sum(c for u, v, c in edges if u == source)
+    entering = sum(c for u, v, c in edges if v == sink)
+    return min(leaving, entering)
+`,
+            solution: `from collections import deque
+
+
+def max_flow(n, edges, source, sink):
+    residual = [{} for _ in range(n)]
+    for u, v, c in edges:
+        residual[u][v] = residual[u].get(v, 0) + c
+        residual[v].setdefault(u, 0)
+    flow = 0
+    while True:
+        parent = {source: None}
+        queue = deque([source])
+        while queue and sink not in parent:
+            u = queue.popleft()
+            for v, spare in residual[u].items():
+                if spare > 0 and v not in parent:
+                    parent[v] = u
+                    queue.append(v)
+        if sink not in parent:
+            return flow
+        path, v = [], sink
+        while parent[v] is not None:
+            path.append((parent[v], v))
+            v = parent[v]
+        bottleneck = min(residual[u][v] for u, v in path)
+        for u, v in path:
+            residual[u][v] -= bottleneck
+            residual[v][u] += bottleneck
+        flow += bottleneck
+`,
+            tests: [
+              { name: "the lesson's network", check: "max_flow(6, [(0, 1, 16), (0, 2, 13), (1, 3, 12), (2, 1, 4), (2, 4, 14), (3, 2, 9), (3, 5, 20), (4, 3, 7), (4, 5, 4)], 0, 5) == 23" },
+              { name: "no edges, or no path to the sink", check: "max_flow(2, [], 0, 1) == 0 and max_flow(4, [(0, 1, 5), (2, 3, 5), (3, 1, 2)], 0, 3) == 0" },
+              { name: "a bottleneck in the middle", check: "max_flow(4, [(0, 1, 9), (1, 2, 2), (2, 3, 8)], 0, 3) == 2" },
+              { name: "parallel edges add up", check: "max_flow(3, [(0, 1, 2), (0, 1, 3), (1, 2, 4), (1, 2, 5)], 0, 2) == 5" },
+              { name: "edges in both directions", check: "max_flow(4, [(0, 1, 3), (0, 2, 3), (1, 2, 2), (2, 1, 2), (1, 3, 1), (2, 3, 5)], 0, 3) == 6" },
+              { name: "earlier flow must be cancelled", check: "max_flow(8, [(0, 1, 1), (1, 2, 1), (2, 7, 1), (0, 3, 1), (3, 4, 1), (4, 2, 1), (1, 5, 1), (5, 6, 1), (6, 7, 1)], 0, 7) == 2" },
+              { name: "source and sink can be any vertices", check: "max_flow(3, [(2, 0, 4), (0, 1, 3), (1, 2, 7)], 2, 1) == 3" },
+              { name: "handles large capacities", check: "max_flow(4, [(0, 1, 10**9), (0, 2, 10**9), (1, 2, 1), (1, 3, 10**9), (2, 3, 10**9)], 0, 3) == 2 * 10**9" },
             ],
-            explain: "BFS finds a shortest augmenting path (or proves none exists), the path is traced back, its bottleneck computed, and then the residuals in both directions and the flow value are updated together.",
+            hints: [
+              "Keep one dictionary of residual capacities per vertex. For each edge, add c to residual[u][v] and make sure residual[v][u] exists, starting at 0.",
+              "Run BFS over edges with spare capacity and store each vertex's parent. If the sink has no parent, the flow is maximum.",
+              "Walk the parents back from the sink, find the smallest spare capacity, subtract it forwards and add it backwards.",
+            ],
           },
           check: [
             {
               type: "single",
               prompt: "Why does the residual graph contain reverse edges?",
               options: [
-                "They let a later augmenting path cancel flow that was sent along a poor route earlier",
+                "They let a later path cancel flow sent earlier",
                 "They make the graph undirected so BFS can run",
                 "They store the original capacities for the final answer",
                 "They double the maximum flow",
@@ -4695,7 +4813,7 @@ That direction is backwards. Reducing your problem *to* SAT shows your problem i
 
 ## How to cope
 
-**1. Exact search on small inputs.** Exponential algorithms are fine when n is small. Trying all 2^n subsets costs about a million steps at n = 20, but about 10^12 at n = 40 and 10^18 at n = 60. Branch-and-bound, dynamic programming over subsets and good pruning push the limit further.
+**1. Exact search on small inputs.** Exponential algorithms are fine when n is small. Trying all 2^n subsets costs about a million steps at n = 20, but about 10^12 at n = 40 and 10^18 at n = 60. Branch-and-bound, dynamic programming over subsets and good pruning push the limit further. An exponential number of candidates does not rule out exact answers in practice: specialised travelling-salesperson solvers often prove an optimal tour of around a hundred stops within seconds. But they have no useful worst-case guarantee, and much larger instances can take far longer.
 
 **2. Approximation algorithms with a guarantee.** For **vertex cover** (choose the fewest vertices so every edge has at least one chosen end), a simple algorithm is within a factor 2 of optimal: repeatedly take an uncovered edge and add *both* its ends. The edges picked share no endpoints, any cover needs at least one end of each, so the optimum is at least half of what you took.
 
@@ -4804,7 +4922,7 @@ Route planners, chip designers and airline schedulers all face NP-hard problems 
               type: "single",
               prompt: "Why is the \"take both ends of an uncovered edge\" algorithm a 2-approximation for vertex cover?",
               options: [
-                "The picked edges share no endpoints, so any cover needs one end of each, while the algorithm takes two",
+                "Any cover needs one end of each picked edge, and those edges share no ends",
                 "It always finds the optimal cover on graphs with fewer than 100 vertices",
                 "It checks all subsets of size up to 2",
                 "Every graph has a vertex cover of exactly half its vertices",
@@ -4833,7 +4951,7 @@ Route planners, chip designers and airline schedulers all face NP-hard problems 
             type: "single",
             prompt: "Which algorithm should a build tool use to order compilation steps given \"X before Y\" rules, and report circular dependencies?",
             options: [
-              "Kahn's topological sort, reporting a cycle when vertices are left over",
+              "Kahn's topological sort, checking for leftovers",
               "Prim's algorithm from the first target",
               "Floyd-Warshall over the dependency graph",
               "Edmonds-Karp from the first step to the last",
@@ -4852,7 +4970,7 @@ Route planners, chip designers and airline schedulers all face NP-hard problems 
             scenario: "A currency trading desk models exchange rates as a graph with edge weights −log(rate). A cycle of trades that ends with more money than it started with is an arbitrage opportunity.",
             prompt: "Which algorithm detects such an opportunity?",
             options: [
-              "Bellman-Ford: arbitrage is a negative cycle, found by a successful extra round of relaxation",
+              "Bellman-Ford with an extra round of relaxation",
               "Dijkstra's algorithm, as the weights are logarithms",
               "Kruskal's algorithm on the currency graph",
               "Kahn's algorithm, as cycles are left over",
@@ -4870,25 +4988,25 @@ Route planners, chip designers and airline schedulers all face NP-hard problems 
             type: "multi",
             prompt: "Which running times are correct? Select all that apply.",
             options: [
-              "Bellman-Ford: O(VE)",
-              "Floyd-Warshall: O(V³)",
               "Edmonds-Karp: O(V + E)",
-              "Kruskal: O(V)",
+              "Floyd-Warshall: O(V²)",
+              "Bellman-Ford: O(VE)",
+              "Kruskal: O(V + E)",
             ],
-            answers: [0, 1],
+            answers: [2],
             feedback: [
-              "Correct: V − 1 rounds over E edges.",
-              "Correct: a triple loop over the vertices.",
               "Edmonds-Karp is O(VE²); O(V + E) is a single BFS.",
-              "Kruskal sorts the edges, so it is O(E log E).",
+              "O(V²) is the space for its matrix; the triple loop over the vertices takes O(V³) time.",
+              "Correct: V − 1 rounds over E edges.",
+              "Kruskal sorts the edges first, so it is O(E log E).",
             ],
             explain: "Bellman-Ford O(VE), Floyd-Warshall O(V³), Edmonds-Karp O(VE²), Kruskal O(E log E).",
           },
           {
             type: "fill",
-            prompt: "In the worked max-flow example, the minimum cut separates {s, a, b, d} from {c, t}. Its capacity, and therefore the maximum flow, is ____.",
+            prompt: "A flow network has edges s→a 16, s→b 13, a→c 12, b→a 4, b→d 14, c→b 9, c→t 20, d→c 7 and d→t 4. Its minimum cut separates {s, a, b, d} from {c, t}. Its capacity, and therefore the maximum flow, is ____.",
             accept: ["23"],
-            explain: "Edges from the source side to the sink side: a→c 12, d→c 7, d→t 4. 12 + 7 + 4 = 23.",
+            explain: "Edges from the source side to the sink side: a→c 12, d→c 7, d→t 4. 12 + 7 + 4 = 23. The edge c→b points back into the source side, so it does not count.",
           },
           {
             type: "order",
@@ -4903,13 +5021,13 @@ Route planners, chip designers and airline schedulers all face NP-hard problems 
           },
           {
             type: "short",
-            prompt: "A delivery company needs good routes for 80 stops every morning within one minute of computing time. Explain why exact optimisation is unrealistic and describe a sensible approach.",
-            modelAnswer: "Finding an optimal tour is NP-hard, and exact search grows exponentially, so 80 stops are far beyond brute force. Use a fast heuristic, such as a nearest-neighbour or MST-based starting tour improved by local search (for example 2-opt swaps), stopped when the time budget runs out. Where the distances obey the triangle inequality, an approximation algorithm can bound how far the answer is from optimal.",
+            prompt: "A delivery company needs a good route through 20,000 stops every morning within one minute of computing time. Explain why you should not rely on finding a proven optimum, and describe a sensible approach.",
+            modelAnswer: "Finding an optimal tour is NP-hard, and the number of tours grows factorially, so trying them all is hopeless. Good exact solvers often handle around a hundred stops in seconds, but they have no useful worst-case guarantee, so you cannot rely on a proven optimum for 20,000 stops in a minute. Use a fast heuristic, such as a nearest-neighbour or MST-based starting tour improved by local search (for example 2-opt swaps), stopped when the time budget runs out. Where the distances are symmetric and obey the triangle inequality, an approximation algorithm can bound how far the answer is from optimal.",
             keyPoints: [
               "The routing problem is NP-hard, so no known algorithm finds optimal tours in polynomial time",
-              "Exact search on 80 stops is infeasible because the number of possible tours grows factorially",
+              "Trying every tour is infeasible because their number grows factorially, and exact solvers have no useful time guarantee at this size",
               "A heuristic or local search gives good answers within a time budget",
-              "Approximation guarantees are available when distances satisfy the triangle inequality",
+              "Approximation guarantees are available when distances are symmetric and satisfy the triangle inequality",
             ],
           },
         ],
@@ -5024,7 +5142,7 @@ Use only the Python standard library (\`heapq\`, \`collections\`, \`random\` wit
       {
         name: "Bellman-Ford worst-case benchmark",
         steps: "For n = 50, 100, 200 build the path roads [(i, i+1, 1) for i in range(n-2, -1, -1)] (listed in reverse) and count relaxation checks from depot 0 with early exit.",
-        expected: "2401, 9801 and 39601 checks, equal to (n − 1)², so doubling n multiplies the count by about 4.",
+        expected: "2401, 9801 and 39601 checks, equal to (n − 1)², so doubling n multiplies the count by about 4. These count the n − 1 relaxation rounds only. If you also count the final negative-cycle pass, expect n(n − 1): 2450, 9900 and 39800.",
       },
       {
         name: "Dijkstra and Bellman-Ford agree",
@@ -5103,7 +5221,7 @@ Use only the Python standard library (\`heapq\`, \`collections\`, \`random\` wit
         prompt: "What is the best explanation?",
         options: [
           "Appending to a list is O(n) every time",
-          "An occasional append resizes and copies the list; amortised O(1) does not bound a single append",
+          "One append can still trigger a full resize and copy",
           "Python lists are linked lists, so appends walk the list",
           "The garbage collector sorts the list periodically",
         ],
@@ -5177,7 +5295,7 @@ Use only the Python standard library (\`heapq\`, \`collections\`, \`random\` wit
         prompt: "Complete the Fenwick tree update so that it climbs to every entry whose range contains position i.",
         language: "python",
         code: "def add(tree, i, delta):\n    while i < len(tree):\n        tree[i] += delta\n        i ____",
-        accept: ["+= i & -i", "+= (i & -i)", "= i + (i & -i)"],
+        accept: ["+= i & -i", "+= (i & -i)", "+= -i & i", "+= (-i & i)", "= i + (i & -i)", "= i + (-i & i)", "= (i & -i) + i", "+= lowbit(i)", "= i + lowbit(i)"],
         explain: "Adding the lowest set bit moves to the next entry whose range covers i.",
       },
       {
@@ -5204,18 +5322,18 @@ Use only the Python standard library (\`heapq\`, \`collections\`, \`random\` wit
       },
       {
         type: "scenario",
-        scenario: "A tool marks every road in a city map as either part of a minimum spanning tree or not. A user asks which roads to close for repairs so that the remaining network stays connected at the lowest maintenance cost.",
+        scenario: "A tool marks every road in a city map as either part of a minimum spanning tree, weighted by yearly maintenance cost, or not. A user asks which roads the city could give up so that the remaining network stays connected at the lowest total maintenance cost.",
         prompt: "Which statement is accurate?",
         options: [
           "The MST path between any two districts is also their shortest route",
-          "Close every road in the MST, as they are the cheapest",
+          "Give up every road in the MST, as they are the cheapest",
           "Keeping only the MST roads keeps everything connected at minimum total maintenance cost",
           "MSTs only apply to directed road networks",
         ],
         answer: 2,
         feedback: [
           "MST paths need not be shortest: in the lesson example the MST route from B to D costs 13, while the direct road costs 10.",
-          "Closing the MST roads would likely disconnect the city.",
+          "The MST roads are the ones to keep; giving them all up would disconnect parts of the city.",
           "Correct: the MST is the cheapest connected, cycle-free subset of roads.",
           "MSTs are defined for undirected graphs.",
         ],
@@ -5246,7 +5364,7 @@ Use only the Python standard library (\`heapq\`, \`collections\`, \`random\` wit
         options: [
           "X is NP-hard",
           "SAT is in P",
-          "X is no harder than SAT, which places X in NP if the reduction preserves answers",
+          "X is no harder than SAT",
           "X cannot be solved by any algorithm",
         ],
         answer: 2,

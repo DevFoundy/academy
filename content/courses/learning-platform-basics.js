@@ -91,7 +91,7 @@ All learner data in this course is synthetic. Short JavaScript examples appear t
     {
       title: "Art. 20 GDPR: Right to data portability",
       url: "https://gdpr-info.eu/art-20-gdpr/",
-      note: "The legal basis for receiving personal data in a machine-readable format",
+      note: "When people can receive their personal data in a machine-readable format",
     },
     {
       title: "Learning management system (Wikipedia)",
@@ -872,6 +872,14 @@ function activeLearners(enrolments, sectionId) {
 Here is the core of a platform schema. It runs in SQLite as written.
 
 \`\`\`sql
+CREATE TABLE users (id TEXT PRIMARY KEY, name TEXT NOT NULL);
+CREATE TABLE courses (id TEXT PRIMARY KEY, title TEXT NOT NULL);
+CREATE TABLE activities (
+  id TEXT PRIMARY KEY,
+  course_id TEXT NOT NULL REFERENCES courses(id),
+  title TEXT NOT NULL
+);
+
 CREATE TABLE sections (
   id TEXT PRIMARY KEY,
   course_id TEXT NOT NULL REFERENCES courses(id),
@@ -898,7 +906,25 @@ CREATE TABLE submissions (
   score REAL,
   UNIQUE (user_id, activity_id, attempt)
 );
+
+CREATE TABLE grades (
+  user_id TEXT NOT NULL REFERENCES users(id),
+  activity_id TEXT NOT NULL REFERENCES activities(id),
+  score REAL NOT NULL,
+  feedback TEXT,
+  released_at TEXT,
+  PRIMARY KEY (user_id, activity_id)
+);
+
+CREATE TABLE completions (
+  user_id TEXT NOT NULL REFERENCES users(id),
+  activity_id TEXT NOT NULL REFERENCES activities(id),
+  completed_at TEXT NOT NULL,
+  PRIMARY KEY (user_id, activity_id)
+);
 \`\`\`
+
+SQLite enforces the \`REFERENCES\` rules only after you run \`PRAGMA foreign_keys = ON;\` on the connection.
 
 Each constraint encodes a rule from the domain:
 
@@ -906,6 +932,7 @@ Each constraint encodes a rule from the domain:
 - The \`CHECK\` on \`role\` keeps out values such as \`'Teacher'\` or \`'tutor'\` that the permission code would not recognise.
 - \`UNIQUE (user_id, activity_id, attempt)\` stops two "attempt 2" rows for the same person and activity.
 - \`score REAL\` is nullable on purpose: \`NULL\` means "submitted but not graded yet", which is different from a score of 0.
+- Submission, grade and completion have separate tables. \`submissions.score\` is the mark for one attempt. \`grades\` holds the single result of the grading method, and its \`released_at\` stays \`NULL\` until the learner may see it. A row in \`completions\` records that the completion rule was met.
 
 ## The practice dataset: school
 
@@ -1040,14 +1067,14 @@ ORDER BY c.code;`,
               type: "single",
               prompt: "Why does the submissions table allow score to be NULL?",
               options: [
-                "Scores are stored on a separate grades table, so the column is usually empty",
+                "The score belongs in the grades table, so this column is only a spare copy",
                 "NULL lets the database store and search the score column faster",
                 "It means submitted but not graded, which is not a score of 0",
                 "NULL is treated as 0 in SQL arithmetic, so ungraded work simply counts as zero",
               ],
               answer: 2,
               feedback: [
-                "In this schema the score is stored on the submission itself.",
+                "The grades table holds only the single result of the grading method. Each attempt's own mark is stored in submissions.score once it has been marked.",
                 "Nullability is about meaning, not speed.",
                 "Correct: a missing grade and a zero grade mean very different things to a learner.",
                 "NULL is not 0. Treating it as 0 would wrongly fail ungraded work.",
@@ -1099,19 +1126,19 @@ Here are some submission records for Riverbend's cells quiz:
 
 \`\`\`json
 [
-  { "learnerId": "learner-0042", "activityId": "act-cells-quiz", "attempt": 1, "score": 6 },
-  { "learnerId": "learner-0042", "activityId": "act-cells-quiz", "attempt": 2, "score": 9 },
-  { "learnerId": "learner-0042", "activityId": "act-cells-quiz", "attempt": 3, "score": 7 },
-  { "learnerId": "learner-0043", "activityId": "act-cells-quiz", "attempt": 1, "score": null }
+  { "userId": "learner-0042", "activityId": "act-cells-quiz", "attempt": 1, "score": 6 },
+  { "userId": "learner-0042", "activityId": "act-cells-quiz", "attempt": 2, "score": 9 },
+  { "userId": "learner-0042", "activityId": "act-cells-quiz", "attempt": 3, "score": 7 },
+  { "userId": "learner-0043", "activityId": "act-cells-quiz", "attempt": 1, "score": null }
 ]
 \`\`\`
 
 An instructor's dashboard needs a status for each learner. The function below works it out:
 
 \`\`\`javascript
-function submissionStatus(submissions, learnerId, activityId) {
+function submissionStatus(submissions, userId, activityId) {
   const mine = submissions.filter(
-    (s) => s.learnerId === learnerId && s.activityId === activityId
+    (s) => s.userId === userId && s.activityId === activityId
   );
   if (mine.length === 0) return "not submitted";
   if (mine.some((s) => s.score !== null)) return "graded";
@@ -1122,6 +1149,8 @@ function submissionStatus(submissions, learnerId, activityId) {
 - For \`learner-0042\` it returns \`"graded"\`: there are three attempts and at least one has a score.
 - For \`learner-0043\` it returns \`"awaiting grading"\`: one attempt, no score yet.
 - For \`learner-0044\`, who has no records, it returns \`"not submitted"\`.
+
+A learner with one marked and one unmarked attempt also shows as \`"graded"\` here. A marking queue should instead check whether any attempt has \`score === null\`.
 
 The order of the checks matters. Testing for "no submissions" first means the later checks can assume there is at least one.
 :::
@@ -1167,39 +1196,39 @@ When a learner says "I submitted it but the platform says I haven't completed it
             type: "code",
             language: "javascript",
             title: "Final grade from several attempts",
-            prompt: `Write \`finalGrade(submissions, learnerId, activityId, method)\`.
+            prompt: `Write \`finalGrade(submissions, userId, activityId, method)\`.
 
 - Consider only this learner's submissions for this activity that **have a score** (ignore \`score: null\`).
 - If there are none, return \`null\`.
 - If \`method\` is \`"highest"\`, return the highest score.
 - If \`method\` is \`"latest"\`, return the score of the graded submission with the largest \`attempt\` number.`,
             starter: `const submissions = [
-  { learnerId: "learner-0042", activityId: "act-cells-quiz", attempt: 1, score: 6 },
-  { learnerId: "learner-0042", activityId: "act-cells-quiz", attempt: 3, score: 7 },
-  { learnerId: "learner-0042", activityId: "act-cells-quiz", attempt: 2, score: 9 },
-  { learnerId: "learner-0043", activityId: "act-cells-quiz", attempt: 1, score: null },
-  { learnerId: "learner-0044", activityId: "act-cells-quiz", attempt: 1, score: 8 },
-  { learnerId: "learner-0044", activityId: "act-cells-quiz", attempt: 2, score: null },
+  { userId: "learner-0042", activityId: "act-cells-quiz", attempt: 1, score: 6 },
+  { userId: "learner-0042", activityId: "act-cells-quiz", attempt: 3, score: 7 },
+  { userId: "learner-0042", activityId: "act-cells-quiz", attempt: 2, score: 9 },
+  { userId: "learner-0043", activityId: "act-cells-quiz", attempt: 1, score: null },
+  { userId: "learner-0044", activityId: "act-cells-quiz", attempt: 1, score: 8 },
+  { userId: "learner-0044", activityId: "act-cells-quiz", attempt: 2, score: null },
 ];
 
-function finalGrade(submissions, learnerId, activityId, method) {
+function finalGrade(submissions, userId, activityId, method) {
   // 1. keep this learner's graded submissions for this activity
   // 2. return null if there are none
   // 3. apply the grading method
   return 0;
 }`,
             solution: `const submissions = [
-  { learnerId: "learner-0042", activityId: "act-cells-quiz", attempt: 1, score: 6 },
-  { learnerId: "learner-0042", activityId: "act-cells-quiz", attempt: 3, score: 7 },
-  { learnerId: "learner-0042", activityId: "act-cells-quiz", attempt: 2, score: 9 },
-  { learnerId: "learner-0043", activityId: "act-cells-quiz", attempt: 1, score: null },
-  { learnerId: "learner-0044", activityId: "act-cells-quiz", attempt: 1, score: 8 },
-  { learnerId: "learner-0044", activityId: "act-cells-quiz", attempt: 2, score: null },
+  { userId: "learner-0042", activityId: "act-cells-quiz", attempt: 1, score: 6 },
+  { userId: "learner-0042", activityId: "act-cells-quiz", attempt: 3, score: 7 },
+  { userId: "learner-0042", activityId: "act-cells-quiz", attempt: 2, score: 9 },
+  { userId: "learner-0043", activityId: "act-cells-quiz", attempt: 1, score: null },
+  { userId: "learner-0044", activityId: "act-cells-quiz", attempt: 1, score: 8 },
+  { userId: "learner-0044", activityId: "act-cells-quiz", attempt: 2, score: null },
 ];
 
-function finalGrade(submissions, learnerId, activityId, method) {
+function finalGrade(submissions, userId, activityId, method) {
   const graded = submissions.filter(
-    (s) => s.learnerId === learnerId && s.activityId === activityId && s.score !== null
+    (s) => s.userId === userId && s.activityId === activityId && s.score !== null
   );
   if (graded.length === 0) return null;
   if (method === "highest") return Math.max(...graded.map((s) => s.score));
@@ -1229,7 +1258,7 @@ function finalGrade(submissions, learnerId, activityId, method) {
               },
             ],
             hints: [
-              "Filter on three conditions: learnerId, activityId and score !== null.",
+              "Filter on three conditions: userId, activityId and score !== null.",
               "Math.max(...array) gives the largest number in an array.",
               "For latest, don't rely on the order of the array. Use reduce to keep the submission with the larger attempt number.",
             ],
@@ -1608,7 +1637,7 @@ Amara (synthetic, \`learner-0042\`) clicks "Inside a cell" in Year 9 Science.
 The order of steps 2 to 5 matters. Authentication comes first because nothing else can be decided without knowing who is asking. Authorisation comes before content is prepared, so unauthorised users never receive it.
 
 :::example Worked example: the server side in code
-This simplified handler implements steps 2 to 8 using in-memory data instead of a real database:
+This simplified handler sketches steps 2 to 8 using in-memory data instead of a real database. It leaves out the role check in step 4, prerequisites in step 5 and completion marking in step 7:
 
 \`\`\`javascript
 function openActivity(request, db) {
@@ -1649,6 +1678,8 @@ The date comparison works because both values are ISO 8601 strings in the same f
 | **404 Not Found** | "There is nothing here" | Activity deleted or a mistyped link |
 
 Getting these right matters for support. A learner who sees "not found" when the real problem is "not yet released" will assume the course is broken.
+
+HTTP also lets a server answer 404 instead of 403, to hide that something exists. Some systems do this for sensitive resources. In this course, the platform's convention is 403 when a signed-in user may not open an activity.
 
 :::warning Common mistake
 A common mistake is to record the "viewed" event, or mark completion, *before* checking authorisation and release conditions. Then a learner who opens a locked activity, or a user who is not enrolled, gets tracking records for content they never saw, and completion reports become untrustworthy. Track only after every check has passed.
@@ -1771,7 +1802,7 @@ Picture the nightly reminder run at Riverbend: for every activity due in the nex
 - can **retry** when the email service is briefly unavailable;
 - can be **spread across workers** when the volume grows.
 
-Retries create a new risk. If a job sends 300 emails, crashes, and is retried, learners may get the same reminder twice. Jobs must be **idempotent**: running them again must not repeat effects that already happened. The usual technique is to record a key for every action taken, such as \`learner-0042:act-essay\`, and skip any action whose key is already recorded.
+Retries create a new risk. If a job sends 300 emails, crashes, and is retried, learners may get the same reminder twice. Jobs must be **idempotent**: running them again must not repeat effects that already happened. The usual technique is to record a key for every action taken, such as \`learner-0042:act-essay\`, and skip any action whose key is already recorded. Sending and recording are two separate steps, so a crash between them can still repeat one message. Record the key as soon as the send succeeds. If the receiving service accepts an idempotency key, pass yours so that it can reject the repeat.
 
 :::example Worked example: deciding who gets a reminder
 Suppose \`now\` is \`2026-09-30T18:00:00Z\` and the job considers these activities:
@@ -1915,15 +1946,20 @@ function remindersToSend(activities, learners, completions, sent, nowIso) {
             {
               type: "single",
               prompt: "A reminder job crashed halfway through and was restarted. What property stops learners receiving the same reminder twice?",
-              options: ["Authentication", "Accessibility", "Idempotency", "Rostering"],
+              options: [
+                "Automatic retries, so a failed run always finishes",
+                "Parallel workers, so each one handles fewer learners",
+                "Idempotency, so sends already recorded are skipped",
+                "A longer timeout, so slow sends have time to finish",
+              ],
               answer: 2,
               feedback: [
-                "Authentication concerns who a user is, not repeated job effects.",
-                "Accessibility is important, but it is not about repeated actions.",
+                "Retries get the job finished, but a retry with no record of earlier sends is what causes the repeats.",
+                "Splitting the work makes the run faster. A restarted worker would still resend its share unless sends are recorded.",
                 "Correct: an idempotent job records what it has done and skips it on a rerun.",
-                "Rostering syncs enrolments; it does not prevent duplicate messages.",
+                "A longer timeout may prevent some failures, but it does nothing about messages sent before a crash.",
               ],
-              explain: "Idempotent jobs can be retried safely because repeating them does not repeat effects that already happened.",
+              explain: "Idempotent jobs can be retried safely because a rerun skips the sends already recorded. A crash between sending and recording can still repeat one message, so record each key as soon as the send succeeds.",
             },
             {
               type: "scenario",
@@ -2019,11 +2055,11 @@ function remindersToSend(activities, learners, completions, sent, nowIso) {
           {
             type: "scenario",
             scenario: "A learner who is not enrolled in Year 10 History pastes a link to one of its activities into the browser.",
-            prompt: "Which response should the platform give?",
+            prompt: "Under this course's convention, which response should the platform give?",
             options: ["404 Not Found", "403 Forbidden", "401 Unauthorized", "200 OK with the content"],
             answer: 1,
             feedback: [
-              "The activity exists; 404 would mislead support staff.",
+              "Some systems send 404 to hide that an activity exists. This course's convention is 403, so that support staff are not misled.",
               "Correct: the user is known but not allowed to view this activity.",
               "401 is for requests without valid authentication; this learner is signed in.",
               "Returning the content would bypass enrolment-based authorisation.",
@@ -2960,7 +2996,7 @@ Before a term starts, walk through your course as a learner, on a phone, using o
 
 - declares its language on the \`html\` element;
 - has exactly one \`h1\` for the week's title;
-- has \`h2\` headings for **activities**, **announcements** and **help** (for example "This week's activities", "Announcements" and "Getting help");
+- has three \`h2\` headings whose text includes the words **activities**, **announcements** and **help** (for example "This week's activities", "Announcements" and "Getting help");
 - lists the activities in an ordered list (\`ol\`) with at least three items;
 - gives the cell diagram meaningful, non-empty alt text;
 - uses descriptive link text, including a link whose text mentions the **quiz**, and no link that says "click here".`,
@@ -3193,7 +3229,7 @@ Before signing, find out what happens to your data, including when you leave:
 
 - **Export.** Can you export courses, enrolments, submissions, grades and logs in documented, machine-readable formats? Ask for a test export during the trial, and try to open it.
 - **Exit terms.** How long after the contract ends can you retrieve data, and when is it deleted?
-- **Personal data rights.** In the EU and UK, Article 20 of the GDPR gives individuals a right to receive personal data they provided "in a structured, commonly used and machine-readable format". Your platform needs to support requests like this.
+- **Personal data rights.** In the EU and UK, people have a right of access to their personal data (Article 15 of the GDPR). There is also a narrower right to data portability (Article 20). It covers data the person provided, processed by automated means on the basis of consent or a contract. It does not cover processing for a public-interest task, which publicly funded schools often rely on. Ask how the platform supports both rights, and check your lawful basis with whoever is responsible for data protection.
 - **Privacy.** Where is data stored, who can access it, how long is it kept, and what does the contract say about the vendor's use of it? Learner data, especially children's, deserves the strictest answers. This course only orients you; [Privacy-Aware Learning Analytics](#/course/privacy-aware-learning-analytics) goes into the detail.
 
 ## Real-world application
@@ -3316,7 +3352,7 @@ Write down your exit plan *before* you choose. If you cannot describe how you wo
             {
               title: "Art. 20 GDPR: Right to data portability",
               url: "https://gdpr-info.eu/art-20-gdpr/",
-              note: "The text of the data portability right",
+              note: "The text of the portability right and the conditions that limit it",
             },
           ],
         },
@@ -3748,7 +3784,7 @@ Answers in brief: (1) submitted, not graded, not complete; (2) least privilege, 
 
 **2. A working mini course model** in JavaScript (\`course-model.js\` plus a test file) that represents one Riverbend course and implements its core rules: completion, progress, release conditions and scoped permissions. It runs with Node.js and needs no framework. Tests can use \`node:test\` and \`node:assert\`, or plain \`console.assert\`.
 
-**Testing your model.** Node.js (version 20 or later) has a built-in test runner, so you need no framework. Put three files in one folder:
+**Testing your model.** Node.js (version 22 or later) has a built-in test runner, so you need no framework. Put three files in one folder:
 
 \`\`\`json
 { "type": "module" }
@@ -3758,10 +3794,13 @@ That is \`package.json\`; it lets \`.js\` files use \`import\` and \`export\`. T
 
 \`\`\`js
 export function isComplete(activity, record) {
-  if (!record) return false;
-  if (activity.completion === "view") return record.viewed === true;
-  if (activity.completion === "grade") return typeof record.grade === "number" && record.grade >= activity.passGrade;
-  return false;
+  if (!activity.criteria || activity.criteria.length === 0) return null; // not tracked
+  const r = record || {};
+  return activity.criteria.every((criterion) => {
+    if (criterion === "view") return r.viewed === true;
+    if (criterion === "passGrade") return typeof r.grade === "number" && r.grade >= activity.passMark;
+    return false; // add "submit", "grade" and "manual" here
+  });
 }
 \`\`\`
 
@@ -3773,14 +3812,18 @@ import assert from "node:assert";
 import { isComplete } from "./course-model.js";
 
 test("a view activity is complete once viewed", () => {
-  assert.strictEqual(isComplete({ completion: "view" }, { viewed: true }), true);
-  assert.strictEqual(isComplete({ completion: "view" }, null), false);
+  assert.strictEqual(isComplete({ criteria: ["view"] }, { viewed: true }), true);
+  assert.strictEqual(isComplete({ criteria: ["view"] }, null), false);
 });
 
-test("a graded activity needs the pass grade", () => {
-  const quiz = { completion: "grade", passGrade: 60 };
+test("a graded activity needs the pass mark", () => {
+  const quiz = { criteria: ["passGrade"], passMark: 60 };
   assert.strictEqual(isComplete(quiz, { grade: 59 }), false);
   assert.strictEqual(isComplete(quiz, { grade: 60 }), true);
+});
+
+test("an untracked activity returns null", () => {
+  assert.strictEqual(isComplete({ criteria: [] }, { viewed: true }), null);
 });
 \`\`\`
 
@@ -3926,7 +3969,7 @@ Use synthetic data only, with ids such as \`learner-0042\` and invented names ma
         },
       },
     ],
-    estimatedMinutes: 480,
+    estimatedMinutes: 600,
     stretch: [
       "Add a remindersToSend background job with an idempotency key, and test that running it twice sends nothing new",
       "Add a guardian role with a relationship check so guardians can view only their linked learner's progress",
@@ -4033,13 +4076,13 @@ GROUP BY c.id, c.code;`,
       {
         type: "scenario",
         scenario: "A learner signed in this morning. They open an activity in a course they are not enrolled in.",
-        prompt: "Which HTTP status should the platform return?",
+        prompt: "Under this course's convention, which HTTP status should the platform return?",
         options: ["500 Internal Server Error", "403 Forbidden", "404 Not Found", "401 Unauthorized"],
         answer: 1,
         feedback: [
           "Nothing has gone wrong on the server; this is an expected refusal.",
           "Correct: the user is authenticated but not allowed.",
-          "The activity exists, so 404 would mislead.",
+          "The activity exists. Some systems hide that with 404, but this course's convention is 403.",
           "401 is for missing or invalid authentication.",
         ],
         explain: "403 means the server knows who the user is and refuses the action.",
@@ -4071,24 +4114,29 @@ GROUP BY c.id, c.code;`,
       {
         type: "code",
         language: "javascript",
-        prompt: "Complete the line so that an activity counts as complete only when all of its criteria are met.",
-        code: "return activity.criteria.____((c) => meetsCriterion(c, activity, record));",
-        accept: ["every"],
-        explain: "every returns true only when the callback is true for every criterion; some would accept any single one.",
+        prompt: "Complete the first line of isComplete so that an activity with no criteria is reported as untracked: neither complete nor incomplete.",
+        code: "if (!activity.criteria || activity.criteria.length === 0) return ____;",
+        accept: ["null"],
+        explain: "null means the activity is not tracked, so progress leaves it out. Returning false would show it as unfinished, and true would count it as done.",
       },
       {
         type: "scenario",
-        scenario: "A course has 6 required activities and 3 optional ones. A learner has completed 3 required and all 3 optional activities.",
-        prompt: "What should the progress bar show?",
-        options: ["33%", "67%", "50%", "100%"],
+        scenario: "A course has 6 required activities and 3 optional ones. A learner has completed 3 required and all 3 optional activities. A new platform shows her progress as 67%.",
+        prompt: "Which counting rule is the platform using?",
+        options: [
+          "Required completions divided by all activities",
+          "Required completions divided by required activities",
+          "All completions divided by all activities",
+          "All completions divided by required activities",
+        ],
         answer: 2,
         feedback: [
-          "33% counts 3 completions against all 9 activities.",
-          "67% counts all 6 completions against 9 activities, including optional ones.",
-          "Correct: 3 of 6 required activities is 50%.",
-          "Optional work does not make up for missing required work.",
+          "That gives 3 / 9, or 33%.",
+          "That is the rule the course recommends, and it gives 3 / 6, or 50%.",
+          "Correct: 6 / 9 is 67%, so optional work is being counted.",
+          "That gives 6 / 6, or 100%, with half the required work still to do.",
         ],
-        explain: "Progress is completed required activities divided by required activities: 3 / 6 = 50%.",
+        explain: "6 completions out of 9 activities is 67%. Progress should count required activities only: 3 / 6 = 50%.",
       },
       {
         type: "single",

@@ -511,7 +511,9 @@ A random row split reports 0.990 accuracy on labels that are pure noise. The gro
 
 **Target leakage** is a feature that encodes the answer: a "refund issued" flag in a fraud model, or a discharge code that is only assigned after the diagnosis. The fix is the prediction-time rule from the first lesson: for each feature, ask when it is recorded.
 
-**Train-test contamination** happens when anything is *fitted* on data that includes the test rows: scaling, imputation, feature selection, target encoding, even deduplication decisions. The classic case is choosing features on the whole dataset and then cross-validating.
+**Train-test contamination** happens when anything is *fitted* on data that includes the test rows: scaling, imputation, feature selection, target encoding. The classic case is choosing features on the whole dataset and then cross-validating.
+
+The runs below use **cross-validation**: the data is cut into five parts (folds), the model is trained on four and tested on the fifth, and this repeats until every part has been the test set once. The printed score is the mean of the five. Module 3 returns to it in detail.
 
 \`\`\`python
 # Demonstrated (Python 3.13, numpy 2.5, scikit-learn 1.10)
@@ -596,6 +598,7 @@ print(len(train_idx), len(test_idx), sum(labels[i] for i in test_idx))
               { name: "test set keeps the class ratio (1 positive of 5)", check: "sum(labels[i] for i in stratified_split(labels, 0.25, 0)[1]) == 1" },
               { name: "every row used exactly once", check: "sorted(stratified_split(labels, 0.25, 0)[0] + stratified_split(labels, 0.25, 0)[1]) == list(range(20))" },
               { name: "same seed gives the same split", check: "stratified_split(labels, 0.25, 7) == stratified_split(labels, 0.25, 7)" },
+              { name: "different seeds give different splits", check: "len({tuple(stratified_split([0] * 30 + [1] * 10, 0.2, s)[1]) for s in range(5)}) > 1" },
               { name: "works for a different dataset", check: "(lambda L: sum(L[i] for i in stratified_split(L, 0.2, 3)[1]))([0] * 30 + [1] * 10) == 2" },
             ],
             hints: [
@@ -712,7 +715,7 @@ Never choose the seed that gives the best number. That is tuning on the test set
 Every result you keep should come with:
 
 1. The code version (a git commit hash).
-2. A **fingerprint** of the data: a hash of the file or of the loaded array, plus row and column counts.
+2. A **fingerprint** of the data: a hash of the file or of the loaded arrays (features *and* labels), plus row and column counts.
 3. Library versions, pinned in a lock file.
 4. The full configuration, saved as data, not buried in code.
 5. The seeds used.
@@ -724,7 +727,8 @@ import json, subprocess, hashlib, pathlib
 config = json.loads(pathlib.Path("config.json").read_text())
 commit = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
 data_hash = hashlib.sha256(pathlib.Path(config["data_path"]).read_bytes()).hexdigest()
-run_dir = pathlib.Path("runs") / commit[:8]
+config_hash = hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest()
+run_dir = pathlib.Path("runs") / f"{commit[:8]}-{config_hash[:8]}"   # a new config gets its own folder
 run_dir.mkdir(parents=True, exist_ok=True)
 (run_dir / "run.json").write_text(json.dumps({"config": config, "commit": commit, "data_sha256": data_hash}, indent=2))
 \`\`\`
@@ -910,9 +914,9 @@ print(sum(assign(i, 20) == "test" for i in ids))
               "Fix the unit and time of prediction",
               "Define the target and how its labels are obtained",
               "Compute a trivial baseline on held-out data",
-              "Estimate the cost of each error type and set a success criterion",
+              "Set the success criterion: how far a model must beat the baseline score to be worth deploying",
             ],
-            explain: "The decision defines the prediction time, which defines what the target and features can be. The baseline and costs then define what success looks like.",
+            explain: "The decision fixes the prediction time, which limits what the target and features can be. The baseline needs a defined target, and the success criterion comes last because it is stated as an improvement over the baseline.",
           },
         ],
       },
@@ -934,7 +938,9 @@ print(sum(assign(i, 20) == "test" for i in ids))
 
 ## Fixed rules and fitted steps
 
-A **fixed rule** does the same thing to every row regardless of the rest of the data: parse dates, convert units, trim whitespace, map "N/A" and "-" to missing, set a heart rate of 0 to missing because it is impossible, drop exact duplicate records. You can apply fixed rules before splitting, because they learn nothing.
+A **fixed rule** does the same thing to every row regardless of the rest of the data: parse dates, convert units, trim whitespace, map "N/A" and "-" to missing, set a heart rate of 0 to missing because it is impossible. You can apply fixed rules before splitting, because they learn nothing.
+
+Removing exact duplicate records is a special case. It compares rows, but it learns no statistic, and it stops copies of one record from landing on both sides of the split. Do it before splitting.
 
 A **fitted step** computes something from the data and then applies it: fill missing values with the median, scale by the standard deviation, choose which categories exist, pick the best features. Fitted steps must learn from training rows only, and then be applied unchanged to validation and test rows. At prediction time you will have one new row and no test set to average over, so the training statistics are all you will ever have.
 
@@ -954,9 +960,11 @@ Before choosing an imputation, ask why values are missing. Statisticians use thr
 
 - **Missing completely at random (MCAR):** a sensor dropped readings at random. Simple imputation does little harm.
 - **Missing at random (MAR):** missingness depends on other observed columns, for example older customers skip an optional field more often. Imputation that uses other columns can help.
-- **Missing not at random (MNAR):** missingness depends on the missing value itself or on the outcome. People with very high incomes skip the income question; a test is not ordered because the doctor already knows the answer.
+- **Missing not at random (MNAR):** even after you account for the observed columns, missingness still depends on something you did not record, often the missing value itself. People with very high incomes skip the income question.
 
-In the MNAR case the *fact* that a value is missing is information. The median fills the gap with a typical value and throws that information away. Adding a 0/1 **missing indicator** column keeps it.
+Missingness can also track the outcome: a test is not ordered because the doctor already suspects the answer. The model cannot see the outcome at prediction time, but it can see the gap.
+
+In cases like these the *fact* that a value is missing is information. The median fills the gap with a typical value and throws that information away. Adding a 0/1 **missing indicator** column keeps it.
 
 \`\`\`python
 # Demonstrated (Python 3.13, numpy 2.5, scikit-learn 1.10)
@@ -969,7 +977,7 @@ from sklearn.pipeline import make_pipeline
 
 X, y = make_classification(n_samples=1000, n_features=6, n_informative=3, random_state=0)
 rng = np.random.default_rng(0)
-# Missing not at random: feature 0 goes missing far more often for class 1
+# Informative missingness: feature 0 goes missing far more often for class 1
 p_missing = np.where(y == 1, 0.6, 0.1)
 X[rng.random(len(y)) < p_missing, 0] = np.nan
 print("missing share by class:", [round(float(np.isnan(X[y == c, 0]).mean()), 2) for c in (0, 1)])
@@ -1024,7 +1032,7 @@ def fit(train):
     return {"median": 0.0, "mean": 0.0, "std": 1.0}
 
 def transform(values, params):
-    return values
+    return [0.0 for v in values]
 
 params = fit(train)
 print(params)
@@ -1285,8 +1293,8 @@ print(one_hot("pro", cats), one_hot("enterprise", cats))
               prompt: "Complete the encoder so an unseen category becomes all zeros instead of raising an error.",
               language: "python",
               code: `enc = OneHotEncoder(handle_unknown="____")`,
-              accept: ["ignore", "infrequent_if_exist"],
-              explain: "handle_unknown=\"ignore\" encodes unseen categories as all zeros. \"infrequent_if_exist\" maps them to the infrequent category when one has been defined, and otherwise also to zeros.",
+              accept: ["ignore", "infrequent_if_exist", "warn"],
+              explain: "handle_unknown=\"ignore\" encodes unseen categories as all zeros. \"infrequent_if_exist\" maps them to the infrequent category when one has been defined, and otherwise also to zeros. \"warn\" does the same as \"infrequent_if_exist\" and also issues a warning.",
             },
           ],
           takeaways: [
@@ -1570,7 +1578,7 @@ Read the output in two parts. The five fold scores, from 0.732 to 0.782, are hon
 ## Working with pipelines
 
 - Access a fitted step with \`model.named_steps["clf"]\` or \`model[-1]\`, for example to read coefficients.
-- Refer to nested parameters with double underscores when tuning, such as \`clf__C\` or \`prep__num__impute__strategy\`. Module 3 uses this with \`GridSearchCV\`.
+- Refer to nested parameters with double underscores when tuning, such as \`clf__alpha\` or \`prep__num__impute__strategy\`. Module 3 uses this with \`GridSearchCV\`.
 - Columns not listed in the \`ColumnTransformer\` are dropped by default (\`remainder="drop"\`). That is a safety feature: an ID column cannot sneak in.
 - Custom steps can be added with \`FunctionTransformer\`, as long as they follow the fixed-rule-or-fitted-step discipline.
 
@@ -1597,7 +1605,7 @@ People who learn preprocessing outside pipelines often call \`fit_transform\` on
               { text: "Build the bag-of-words vocabulary", category: "Inside the pipeline (learns from data)" },
               { text: "Lowercase and strip whitespace from category labels", category: "Safe before splitting (fixed rule)" },
             ],
-            explain: "A step is safe before splitting only if it transforms each row the same way regardless of the other rows. Anything that computes a statistic, a vocabulary or a selection from the data is fitted and must sit inside the pipeline.",
+            explain: "A transformation is safe before splitting only if it treats each row the same way regardless of the other rows. Anything that computes a statistic, a vocabulary or a selection from the data is fitted and must sit inside the pipeline.",
           },
           check: [
             {
@@ -1684,7 +1692,7 @@ People who learn preprocessing outside pipelines often call \`fit_transform\` on
           },
           {
             type: "multi",
-            prompt: "A pipeline is ImputeMedian → OneHot/Scale (ColumnTransformer) → LogisticRegression, evaluated with cross_val_score. Which statements are true? Select all that apply.",
+            prompt: "A pipeline is a ColumnTransformer (numeric columns: median imputer, then scaler; categorical columns: one-hot encoder) followed by LogisticRegression, evaluated with cross_val_score. Which statements are true? Select all that apply.",
             options: [
               "The imputer's medians are recomputed on every training fold",
               "The validation fold's categories are added to the encoder",
@@ -1754,7 +1762,7 @@ print(model.score(X_test_s, y_test))`,
           title: "Regularised linear and logistic models",
           objectives: [
             "Explain how L2 (ridge) and L1 (lasso) penalties change a linear model",
-            "Relate alpha in Ridge and Lasso to C in LogisticRegression",
+            "Set the penalty strength of LogisticRegression with alpha, and read older code that uses C",
             "Train a logistic regression by gradient descent, with and without a penalty",
           ],
           body: `Linear models are the first model to try on tabular data, and often the last one you need. They are fast, they give calibrated-ish probabilities in the logistic case, and their coefficients can be inspected. Their weakness is the one [Introduction to AI](#/course/intro-to-ai) showed for any flexible model: with many features and few rows, they fit noise. **Regularisation** is the fix.
@@ -1803,13 +1811,15 @@ ridge alpha=10       train R2 0.643  test R2 0.307  non-zero coefs 65/65
 lasso alpha=1        train R2 0.622  test R2 0.356  non-zero coefs 37/65
 \`\`\`
 
-Read the pattern, not just the winner. Training R² *falls* as the penalty grows (0.657, 0.643, 0.622) while test R² *rises* (0.225, 0.307, 0.356). That is the bias-variance trade in one table: a little worse on the data you have, better on data you don't. Lasso kept 37 of 65 coefficients. The alpha values here were picked for illustration; in a real project you would choose them with cross-validation, as the tuning lesson shows.
+Read the pattern, not just the winner. Compared with plain least squares, both penalised models have *lower* training R² (0.643 and 0.622 against 0.657) and *higher* test R² (0.307 and 0.356 against 0.225). That is the bias-variance trade in one table: a little worse on the data you have, better on data you don't. Lasso kept 37 of 65 coefficients. Do not compare the two alpha values with each other: scikit-learn scales the squared error differently in \`Ridge\` and \`Lasso\`, so the same number means a different strength. The values here were picked for illustration; in a real project you would choose them with cross-validation, as the tuning lesson shows.
 
 Two practical rules follow from the penalty. First, **scale features** before a penalised model, or the penalty treats a feature measured in thousands differently from one measured in fractions. Second, do not read lasso's choices as "the true causes". With correlated features, lasso picks one more or less arbitrarily and drops its partners.
 
-## Logistic regression and C
+## Logistic regression: alpha now, C in older code
 
-Logistic regression models the probability of class 1 as \`sigmoid(w · x + b)\`, where \`sigmoid(z) = 1 / (1 + e^(−z))\`. It is trained by minimising **log loss**, which punishes confident wrong probabilities heavily. scikit-learn's \`LogisticRegression\` is L2-regularised by default, and its strength is set by **C**, the *inverse* of the penalty strength. Larger C means *less* regularisation. This is the opposite direction to \`alpha\`, and mixing them up is a common tuning bug.
+Logistic regression models the probability of class 1 as \`sigmoid(w · x + b)\`, where \`sigmoid(z) = 1 / (1 + e^(−z))\`. It is trained by minimising **log loss**, which punishes confident wrong probabilities heavily. scikit-learn's \`LogisticRegression\` is L2-regularised by default. From scikit-learn 1.10 its strength is set by \`alpha\` (default 1.0), in the same direction as Ridge: larger alpha means *more* regularisation.
+
+Before 1.10 the strength was set by **C**, the *inverse* of the penalty strength (\`alpha = 1/C\`), so larger C means *less* regularisation. C is deprecated in \`LogisticRegression\` and will be removed in 1.14. You will still meet it in older code, and support vector machines such as \`SVC\` still use it. Mixing up the two directions is a common tuning bug.
 
 ## Gradient descent, by hand
 
@@ -1824,7 +1834,7 @@ The exercise asks you to implement exactly this on six points. You will see the 
           keyTerms: [
             { term: "Ridge (L2)", definition: "A linear model penalised by the sum of squared coefficients; shrinks all coefficients." },
             { term: "Lasso (L1)", definition: "A linear model penalised by the sum of absolute coefficients; sets many to exactly zero." },
-            { term: "C", definition: "In LogisticRegression, the inverse of regularisation strength; larger C means a weaker penalty." },
+            { term: "C", definition: "The inverse of regularisation strength (alpha = 1/C), so larger C means a weaker penalty. Used by SVC and by older LogisticRegression code; LogisticRegression uses alpha from scikit-learn 1.10." },
             { term: "Log loss", definition: "The mean negative log of the probability a model gave to the true class." },
           ],
           exercise: {
@@ -1914,7 +1924,7 @@ print([round(v, 3) for v in w], round(b, 3), round(log_loss(w, b, data), 4))
               prompt: "A LogisticRegression with C=100 scores 0.99 on training data and 0.81 on validation data. Which change most directly targets the problem?",
               options: [
                 "Raise C to 1000",
-                "Lower C to around 1 and compare validation scores",
+                "Lower C to around 1 (alpha = 1)",
                 "Remove the feature scaling step",
                 "Train for more iterations with max_iter set to 10000",
               ],
@@ -1925,7 +1935,7 @@ print([round(v, 3) for v in w], round(b, 3), round(log_loss(w, b, data), 4))
                 "Without scaling, the penalty acts unevenly on features; it does not address overfitting.",
                 "More iterations helps convergence, not overfitting.",
               ],
-              explain: "In LogisticRegression, C is the inverse of the penalty strength, so reducing C regularises more.",
+              explain: "C is the inverse of the penalty strength, so reducing C regularises more. C is deprecated in LogisticRegression from scikit-learn 1.10: there, C=100 is written alpha=0.01, and the fix is to raise alpha towards 1.",
             },
             {
               type: "multi",
@@ -1950,7 +1960,7 @@ print([round(v, 3) for v in w], round(b, 3), round(log_loss(w, b, data), 4))
           ],
           takeaways: [
             "Regularisation trades a little training fit for better test performance; ridge shrinks, lasso shrinks and selects.",
-            "Choose alpha or C by cross-validation, and remember C is the inverse of the penalty strength.",
+            "Choose alpha by cross-validation. Where you meet C, in SVC or older LogisticRegression code, remember it is the inverse of the penalty strength.",
             "Scale features before penalised models, and do not read lasso's selections as causes.",
           ],
           resources: [
@@ -1966,7 +1976,7 @@ print([round(v, 3) for v in w], round(b, 3), round(log_loss(w, b, data), 4))
             "Contrast the variance of a single deep tree with a random forest",
             "Describe what gradient boosting adds and when to prefer it",
           ],
-          body: `Decision trees and their ensembles are the workhorses of tabular machine learning. They handle mixed feature types, need no scaling, capture interactions on their own, and gradient-boosted trees win many tabular benchmarks. They also overfit eagerly if left alone.
+          body: `Decision trees and their ensembles are the workhorses of tabular machine learning. They work with numeric and encoded categorical features side by side, need no scaling, capture interactions on their own, and gradient-boosted trees win many tabular benchmarks. They also overfit eagerly if left alone.
 
 ## How a tree grows
 
@@ -2149,7 +2159,7 @@ Suppose you try 20 combinations whose true performance is identical. Their cross
 
 **Nested cross-validation** measures the whole procedure instead. An *outer* loop splits the data into folds. For each outer split, an *inner* \`GridSearchCV\` tunes on the outer training part only, and the tuned model is scored on the outer test fold, which the search never saw. The mean of the outer scores estimates "how well does *tune-then-train* perform on new data?".
 
-Here is one small, noisy synthetic dataset: 100 rows, 50 features, 5 informative, 10% of labels flipped, and a 20-combination SVM grid.
+Here is one small, noisy synthetic dataset: 100 rows, 50 features, 5 informative, 10% of labels flipped, and a 20-combination SVM grid. A support vector machine (\`SVC\`) separates classes with the widest margin it can. With its default RBF kernel the boundary can curve. \`C\` is the inverse of regularisation strength. \`gamma\` sets how far each training point's influence reaches: a larger \`gamma\` means a shorter reach and a more wiggly boundary.
 
 \`\`\`python
 # Demonstrated (Python 3.13, scikit-learn 1.10)
@@ -2188,7 +2198,7 @@ On this dataset the score used to pick the winner says 0.780, and the nested est
 
 ## Cost of the search
 
-Nested CV with 5 outer folds, 5 inner folds and 20 combinations fits 500 models. On small tabular data that takes seconds; on large data it can take hours. Random search, coarser grids, and successive-halving searches (\`HalvingGridSearchCV\`, still marked experimental in scikit-learn) reduce the cost. A laptop is enough for everything in this course.`,
+Nested CV with 5 outer folds, 5 inner folds and 20 combinations fits 505 models: 500 in the searches, plus one refit of the winner in each outer fold. On small tabular data that takes seconds; on large data it can take hours. Random search, coarser grids, and successive-halving searches (\`HalvingGridSearchCV\`, still marked experimental in scikit-learn) reduce the cost. A laptop is enough for everything in this course.`,
           keyTerms: [
             { term: "Hyperparameter", definition: "A setting chosen before training, such as C or max_depth, rather than learned from the training loss." },
             { term: "k-fold cross-validation", definition: "Rotating through k folds, training on k − 1 and validating on the remaining one, then averaging." },
@@ -2261,7 +2271,7 @@ for train_idx, test_idx in kfold_indices(10, 3):
               code: `grid = {"____": [0.01, 0.1, 1, 10]}
 search = GridSearchCV(pipe, grid, cv=5)`,
               accept: ["clf__C"],
-              explain: "Pipeline parameters are named <step>__<parameter>, so the classifier's C is clf__C.",
+              explain: "Pipeline parameters are named <step>__<parameter>, so the classifier's C is clf__C. That fits a classifier such as SVC. For LogisticRegression in scikit-learn 1.10 and later, tune clf__alpha instead.",
             },
           ],
           takeaways: [
@@ -2323,7 +2333,7 @@ At the default threshold, the model flags only 17 cases and finds 8.5% of positi
 
 Using the expected-cost formula from Module 1, the best threshold is the one with the lowest total cost on **validation** data:
 
-1. Get predicted scores for validation rows (out-of-fold predictions from cross-validation work well).
+1. Get predicted scores for validation rows. Out-of-fold predictions work well: \`cross_val_predict(pipe, X_train, y_train, cv=5, method="predict_proba")[:, 1]\` gives each training row a score from a model that did not see it. (It needs plain k-fold, where each row is validated exactly once, not repeated k-fold.)
 2. For each candidate threshold, count false positives and false negatives.
 3. Compute cost = cost_fp × FP + cost_fn × FN.
 4. Pick the threshold with the lowest cost, then confirm it on the test set once.
@@ -2522,7 +2532,7 @@ print(recall_score(y_te, model.predict(X_te)))`,
           },
           {
             type: "single",
-            prompt: "In a pipeline whose final step is named \"model\", LogisticRegression is tuned over C = [0.01, 0.1, 1, 10]. The search picks C = 10, the largest value tried. What should you do next?",
+            prompt: "In a pipeline whose final step is named \"model\", an SVC is tuned over C = [0.01, 0.1, 1, 10]. The search picks C = 10, the largest value tried. What should you do next?",
             options: [
               "Accept 10 as the best possible value and move straight on to the test set",
               "Extend the grid above 10 and search again on the training data",
@@ -2755,6 +2765,8 @@ positives   1%: ROC-AUC 0.768  PR-AUC 0.082
 
 ROC-AUC barely moves (0.785 to 0.768, sampling noise) while PR-AUC collapses from 0.824 to 0.082. The model's ranking is just as good; what changed is that at 1% prevalence even a small false positive *rate* means many false positives per true one. The misconception is "ROC-AUC 0.77 is decent, so the model is useful". At 1% prevalence its flags would mostly be false alarms. Report PR-AUC (and precision at your operating point) when positives are rare, and always state the prevalence it was measured at.
 
+To draw the curves themselves, use \`RocCurveDisplay.from_predictions(y_te, score)\` and \`PrecisionRecallDisplay.from_predictions(y_te, score)\` from \`sklearn.metrics\`. Both need matplotlib installed; save the result with \`plt.savefig("roc.png")\` after \`import matplotlib.pyplot as plt\`. On the ROC plot, a better model bends further towards the top-left corner, and random ordering follows the diagonal. On the precision-recall plot, better means closer to the top right, and random ordering is a flat line at the prevalence.
+
 ## Calibration
 
 A model is **calibrated** if, among cases given a score of 0.3, about 30% are positive. Ranking metrics ignore this; decisions based on expected cost depend on it. Some models are poorly calibrated by construction. Naive Bayes multiplies evidence as if features were independent, which pushes scores towards 0 and 1 when features are correlated.
@@ -2789,7 +2801,9 @@ naive Bayes + isotonic: ROC-AUC 0.828  Brier 0.168
   actual share  : [0.16, 0.28, 0.48, 0.68, 0.94]
 \`\`\`
 
-Each line pair is a **reliability table**: the mean predicted probability in each fifth of the scores, and the share of positives actually found there. Raw naive Bayes says 0.04 where the truth is 0.28, and 0.9 where it is 0.68: badly overconfident. After isotonic calibration, fitted with internal cross-validation, the two rows nearly match, and the **Brier score** (mean squared error of the probabilities; lower is better) falls from 0.203 to 0.168. ROC-AUC is unchanged at 0.828, because calibration here rescales scores without reordering them.
+Each line pair is a **reliability table**: the mean predicted probability in each fifth of the scores, and the share of positives actually found there. Raw naive Bayes says 0.04 where the truth is 0.28, and 0.9 where it is 0.68: badly overconfident. After isotonic calibration, fitted with internal cross-validation, the two rows nearly match, and the **Brier score** (mean squared error of the probabilities; lower is better) falls from 0.203 to 0.168. ROC-AUC is still 0.828 to three decimals, because calibration here changes the values of the scores far more than their order.
+
+Isotonic calibration does not guarantee that. It fits a step function, which gives some different scores the same value, and averaging the models from the internal folds can swap a few cases. ROC-AUC can therefore move slightly. A single sigmoid (Platt) calibrator is strictly increasing, so it keeps the ranking, and ROC-AUC, exactly.
 
 Calibrate on data the model was not trained on (CalibratedClassifierCV does this with internal folds), and recheck calibration after deployment, because shift breaks it first.`,
           keyTerms: [
@@ -2890,7 +2904,7 @@ print(auc(roc_points(scores, labels)))
               feedback: [
                 "Correct: low scores are too low and high scores too high compared with reality.",
                 "The actual share still rises with the score, so the ranking is better than random.",
-                "Correct: a monotonic recalibration keeps the order of scores, so ranking metrics stay the same.",
+                "Correct: a strictly increasing recalibration, such as a single sigmoid calibrator, keeps the order of scores, so ROC-AUC stays the same.",
                 "Correct: 0.50 predicted, 0.50 observed.",
                 "Calibration is fitted on held-out training data or internal folds; the test set is only for the final evaluation.",
               ],
@@ -3913,7 +3927,8 @@ print("identical predictions after reload:", bool(np.array_equal(model.predict_p
 
 metadata = {
     "model": "StandardScaler + LogisticRegression",
-    "training_data_sha256": hashlib.sha256(np.ascontiguousarray(X).tobytes()).hexdigest()[:16],
+    # Hash features and labels: a corrected label is a change to the training data too
+    "training_data_sha256": hashlib.sha256(X.tobytes() + y.tobytes()).hexdigest()[:16],
     "n_rows": int(X.shape[0]), "n_features": int(X.shape[1]),
     "scikit_learn": sklearn.__version__, "numpy": np.__version__,
 }
@@ -3924,7 +3939,7 @@ print(json.dumps(metadata, indent=1))
 identical predictions after reload: True
 {
  "model": "StandardScaler + LogisticRegression",
- "training_data_sha256": "6b202a2072f9a038",
+ "training_data_sha256": "25e2eb7b7a8745b1",
  "n_rows": 569,
  "n_features": 30,
  "scikit_learn": "1.10.0",
@@ -3932,7 +3947,7 @@ identical predictions after reload: True
 }
 \`\`\`
 
-Reloading gives identical probabilities. The metadata records a fingerprint of the training data and the library versions, because a pickled scikit-learn model is only guaranteed to load correctly with the same versions it was saved with. Two security points: \`joblib\` and \`pickle\` files can execute code when loaded, so only load artefacts from sources you trust; and keep the artefact under the same access controls as the training data, given the previous lesson.
+Reloading gives identical probabilities. The metadata records a fingerprint of the training data and the library versions, because a pickled scikit-learn model is only guaranteed to load correctly with the same versions it was saved with. In a real project, also record the git commit, the seeds and the decision threshold. Two security points: \`joblib\` and \`pickle\` files can execute code when loaded, so only load artefacts from sources you trust; and keep the artefact under the same access controls as the training data, given the previous lesson.
 
 ## Monitor three layers
 
@@ -4152,12 +4167,12 @@ Finally, decide how people interact with the predictions: who reviews them, what
 
 You will use every module: frame the task and its error costs (Module 1); build a leakage-safe pipeline (Module 2); compare and tune model families and choose a threshold from costs (Module 3); evaluate with ROC and PR curves, calibration, learning curves and uncertainty (Module 4); and analyse slices, a simulated shift and membership-inference risk before writing a model card (Module 5).
 
-The dataset is public and bundled with scikit-learn, so no personal data is collected. It has no demographic attributes, so for the slice analysis you define subgroups from the features themselves (for example, tumour size terciles) and say clearly that these are not demographic groups. Everything runs on an ordinary laptop in minutes.
+The dataset is public and bundled with scikit-learn, so no personal data is collected. It has no demographic attributes, so for the slice analysis you define subgroups from the features themselves and say clearly that these are not demographic groups. For example, use terciles of mean symmetry or mean fractal dimension, with the cut points taken from the training data. Avoid tumour size: the smallest tumours are nearly all benign and the largest nearly all malignant, so recall or false positive rate would rest on a handful of cases. Everything runs on an ordinary laptop in minutes.
 
 Deliver a single script or notebook that runs end to end from a fresh environment, a short results log, and a model card of one to two pages. The Academy can't run your code, so use the milestones and test cases to check your own work, and ideally ask someone else to review the model card against the rubric.`,
     requirements: [
-      "A framing note states the positive class (malignant), the prediction-time assumption, a majority-class baseline score, and rough costs for false negatives and false positives",
-      "A stratified test set is held out at the start with a fixed seed and used exactly once, for the final evaluation",
+      "A framing note states the positive class (malignant; the dataset codes it as 0, so create y = (target == 0).astype(int) before modelling so that 1 means malignant), the prediction-time assumption, a majority-class baseline score, and rough costs for false negatives and false positives",
+      "A stratified test set is held out at the start with a fixed seed and not read until the final evaluation. The slice, shift and membership analyses may reuse it afterwards, but the model and threshold do not change once it has been read",
       "All preprocessing lives inside a scikit-learn Pipeline, and every cross-validation call receives the whole pipeline",
       "At least two model families (one regularised linear model and one tree ensemble) are compared on identical repeated stratified folds, reporting mean, standard deviation and paired wins",
       "Hyperparameters are tuned with cross-validation on the training data, and the chosen procedure has an honest estimate from nested CV or the test set",
@@ -4172,7 +4187,7 @@ Deliver a single script or notebook that runs end to end from a fresh environmen
         title: "Frame the task and split the data",
         description: "Write the framing note and create a held-out test set before looking at any model results.",
         checks: [
-          "The note names the positive class, the costs of each error and the majority-class baseline accuracy and recall",
+          "The note names the positive class, the labels are recoded so that 1 means malignant, and the note gives the costs of each error and the majority-class baseline accuracy and recall",
           "The test set is stratified, seeded and saved (or reproducible from the seed), and no later step reads it until the final evaluation",
           "The data fingerprint, library versions and seeds are written to a run log",
         ],
@@ -4194,6 +4209,7 @@ Deliver a single script or notebook that runs end to end from a fresh environmen
         checks: [
           "The search grid is reported, and no best value sits on the edge of the grid without the grid being extended",
           "A nested CV estimate is reported next to the inner best score, and the difference between them is discussed",
+          "Calibration is checked on out-of-fold training predictions, and any recalibration is added before the threshold is chosen",
           "The threshold minimising expected cost on out-of-fold predictions is reported with the number of cases it would flag",
         ],
       },
@@ -4203,7 +4219,7 @@ Deliver a single script or notebook that runs end to end from a fresh environmen
         description: "Run the final model on the untouched test set and report the results with their uncertainty.",
         checks: [
           "Test ROC-AUC, average precision, and precision and recall at the chosen threshold are reported with bootstrap intervals",
-          "A reliability table and Brier score are reported, and the model is recalibrated on training data only if needed",
+          "A reliability table and Brier score are reported on the test set for the final model, with no further changes to the model or threshold",
           "A learning curve shows whether more data would be likely to help",
         ],
       },
@@ -4212,7 +4228,7 @@ Deliver a single script or notebook that runs end to end from a fresh environmen
         title: "Analyse limitations and write the model card",
         description: "Measure where the model is weaker and document it honestly.",
         checks: [
-          "Recall and false positive rate are reported for at least three feature-defined slices, with sample sizes",
+          "Recall and false positive rate are reported for at least three feature-defined slices, with the number of malignant and benign cases in each slice",
           "A simulated shift (for example, adding measurement noise or rescaling one feature on the test set) is applied and its effect reported",
           "The mean confidence on training versus test records and a threshold-attack accuracy are reported",
           "The model card's limitations section lists at least three specific, measured weaknesses",
@@ -4223,7 +4239,7 @@ Deliver a single script or notebook that runs end to end from a fresh environmen
       {
         name: "Shuffled-label leakage test",
         steps: "Rerun your full cross-validated evaluation with the training labels randomly permuted (fixed seed).",
-        expected: "ROC-AUC falls to about 0.5 and accuracy to about the majority-class rate. A clearly higher score means something outside the pipeline is leaking label information.",
+        expected: "ROC-AUC falls to about 0.5 and accuracy to the majority-class rate or several points below it. A clearly higher score means something outside the pipeline is leaking label information.",
       },
       {
         name: "Reproducibility test",
@@ -4233,7 +4249,7 @@ Deliver a single script or notebook that runs end to end from a fresh environmen
       {
         name: "Threshold cost test",
         steps: "Recompute expected cost on the out-of-fold predictions at your chosen threshold and at 0.5, using your stated costs.",
-        expected: "Your threshold's cost is no higher than at 0.5, and if your costs make false negatives more expensive, your threshold is below 0.5.",
+        expected: "Your threshold's cost is no higher than at 0.5. If your costs make false negatives much more expensive, expect a threshold below 0.5. If it is not, explain why: on a dataset this small, one or two cases can move the best threshold.",
       },
       {
         name: "Model card review",
@@ -4245,7 +4261,7 @@ Deliver a single script or notebook that runs end to end from a fresh environmen
       {
         criterion: "Leakage-safe, reproducible engineering",
         levels: {
-          excellent: "Every fitted step is inside the pipeline, the test set is used once, the run is reproducible from a lock file and seeds, and the shuffled-label test returns chance-level scores.",
+          excellent: "Every fitted step is inside the pipeline, the test set influences no modelling choice, the run is reproducible from a lock file and seeds, and the shuffled-label test returns chance-level scores.",
           proficient: "Pipelines and a held-out test set are used correctly, but versions, seeds or the data fingerprint are only partly recorded.",
           developing: "Some preprocessing is fitted outside cross-validation, or the test set influenced modelling choices.",
         },
@@ -4347,7 +4363,7 @@ Deliver a single script or notebook that runs end to end from a fresh environmen
         type: "multi",
         prompt: "Which statements about the models in Module 3 are correct? Select all that apply.",
         options: [
-          "Increasing C in LogisticRegression strengthens regularisation",
+          "Increasing alpha in LogisticRegression weakens regularisation",
           "Lasso can set coefficients exactly to zero",
           "Standardising features changes which splits a decision tree can make",
           "A random forest scoring 1.0 on its training data may still generalise well",
@@ -4355,13 +4371,13 @@ Deliver a single script or notebook that runs end to end from a fresh environmen
         ],
         answers: [1, 3, 4],
         feedback: [
-          "C is the inverse of the penalty strength; larger C weakens regularisation.",
+          "alpha multiplies the penalty, so larger alpha strengthens regularisation. The older parameter C ran the other way.",
           "Correct: the L1 penalty produces exact zeros.",
           "Tree splits depend only on the order of values, which scaling preserves.",
           "Correct: held-out performance is what matters, and forests often fit training data perfectly.",
           "Correct: that sequential error-correction is what boosting means.",
         ],
-        explain: "C is an inverse penalty; L1 selects; trees ignore monotonic scaling; forests can fit training data perfectly and still generalise; boosting is sequential.",
+        explain: "Larger alpha means a stronger penalty; L1 selects; trees ignore monotonic scaling; forests can fit training data perfectly and still generalise; boosting is sequential.",
       },
       {
         type: "scenario",
@@ -4389,16 +4405,16 @@ Deliver a single script or notebook that runs end to end from a fresh environmen
           "The calibration was fitted on the test set",
           "ROC-AUC is not computed from probabilities at all",
           "Brier score and ROC-AUC always move in opposite directions",
-          "Calibration kept the order of scores",
+          "Calibration left the order of scores almost unchanged",
         ],
         answer: 3,
         feedback: [
           "Nothing suggests that; CalibratedClassifierCV fits on internal folds of the training data.",
           "ROC-AUC is computed from scores, but only their ranking matters.",
           "They often move together, and here one moved while the other did not.",
-          "Correct. A monotonic recalibration changes the probabilities but not their order, so ranking metrics stay the same while probability accuracy improves.",
+          "Correct. ROC-AUC depends only on ranking, and calibration mostly changes the values. Isotonic calibration can create ties, so ROC-AUC may move slightly; here it does not at three decimals.",
         ],
-        explain: "ROC-AUC depends only on the ranking of scores; calibration fixes their values. A monotonic map changes one without the other.",
+        explain: "ROC-AUC depends only on the ranking of scores; calibration mainly fixes their values. A strictly increasing map, such as a single sigmoid calibrator, leaves ROC-AUC exactly the same. Isotonic calibration leaves it approximately the same.",
       },
       {
         type: "fill",
@@ -4477,9 +4493,9 @@ print(roc_auc_score(y_test, scores))`,
       },
       {
         type: "fill",
-        prompt: "In scikit-learn's LogisticRegression, a larger value of C means ____ regularisation.",
-        accept: ["less", "weaker", "lower", "smaller"],
-        explain: "C is the inverse of regularisation strength, so larger C means a weaker penalty.",
+        prompt: "In scikit-learn 1.10 and later, a larger value of alpha in LogisticRegression means ____ regularisation.",
+        accept: ["more", "stronger", "greater", "higher", "larger"],
+        explain: "alpha multiplies the penalty, so larger alpha means stronger regularisation. It replaces C, where C = 1/alpha.",
       },
       {
         type: "short",

@@ -1,0 +1,186 @@
+{
+ "course": "technical-documentation",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 25,
+  "educationalClarity": 20,
+  "practicalExercises": 15,
+  "assessmentQuality": 15,
+  "curriculumStructure": 10,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 5
+ },
+ "total": 99,
+ "rationale": {
+  "technicalAccuracy": "Raised: the README limitation now matches the tool's behaviour and the doctest step says it checks nothing yet.",
+  "educationalClarity": "Raised: the README example now says where to get tally.py.",
+  "practicalExercises": "Unchanged: all JavaScript solutions passed their tests in the previous round and were not changed.",
+  "assessmentQuality": "Raised: the TODO item's distractor now carries an issue number, so the removal condition decides it.",
+  "curriculumStructure": "Unchanged: logical order from readers and types through writing to maintenance.",
+  "capstoneQuality": "Concrete and well graded, but two deliverables for the provided project are printed in the lessons, and the latest change also reveals the accented-letter behaviour.",
+  "accessibilityPresentation": "Unchanged: headed sections, plain language and fenced examples."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 89,
+   "findings": {
+    "critical": 0,
+    "major": 1,
+    "minor": 11
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 96
+  },
+  {
+   "round": "check of the corrections",
+   "total": 99
+  }
+ ],
+ "contentHash": "8592fa5fbfb9eba0",
+ "reviewedContentHash": "22c19542e8778506",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "unrecorded",
+   "where": "",
+   "problem": "",
+   "status": "fixed",
+   "change": "Added a step creating notes.txt and replaced the sample output with the real output."
+  },
+  {
+   "round": 1,
+   "severity": "unrecorded",
+   "where": "",
+   "problem": "",
+   "status": "fixed",
+   "change": "Added the 400 response."
+  },
+  {
+   "round": 1,
+   "severity": "unrecorded",
+   "where": "",
+   "problem": "",
+   "status": "fixed",
+   "change": "Scoped the rule to OpenAPI 3.1."
+  },
+  {
+   "round": 1,
+   "severity": "unrecorded",
+   "where": "",
+   "problem": "",
+   "status": "fixed",
+   "change": "Floor raised to 3.11 in README, advice, tutorial template and capstone brief."
+  },
+  {
+   "round": 1,
+   "severity": "unrecorded",
+   "where": "",
+   "problem": "",
+   "status": "fixed",
+   "change": "Node.js 24 or later."
+  },
+  {
+   "round": 1,
+   "severity": "unrecorded",
+   "where": "",
+   "problem": "",
+   "status": "fixed",
+   "change": "Updated resource title and URL."
+  },
+  {
+   "round": 1,
+   "severity": "unrecorded",
+   "where": "",
+   "problem": "",
+   "status": "fixed",
+   "change": "Stated they must already be installed on the runner."
+  },
+  {
+   "round": 1,
+   "severity": "unrecorded",
+   "where": "",
+   "problem": "",
+   "status": "fixed",
+   "change": "Split into two steps and renumbered."
+  },
+  {
+   "round": 1,
+   "severity": "unrecorded",
+   "where": "",
+   "problem": "",
+   "status": "fixed",
+   "change": "New drift case (seconds vs TIMEOUT_MS) and new destructive-command case."
+  },
+  {
+   "round": 1,
+   "severity": "unrecorded",
+   "where": "",
+   "problem": "",
+   "status": "fixed",
+   "change": "New date (9 November 2026); new final why-comment options; final SemVer item now mixes fix and feature (2.9.0); module-assessment TODO item rewritten."
+  },
+  {
+   "round": 1,
+   "severity": "unrecorded",
+   "where": "",
+   "problem": "",
+   "status": "fixed",
+   "change": "Now names the README lesson."
+  },
+  {
+   "round": 1,
+   "severity": "unrecorded",
+   "where": "",
+   "problem": "",
+   "status": "fixed",
+   "change": "Capstone test step explains subfolder link resolution."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "writing-a-readme",
+   "problem": "The tool's pattern is [A-Za-z'], so accented letters are not counted as letters either. Run: 'café café naïve' gives caf 2, na 1, ve 1.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "docs-as-code",
+   "problem": "The tally.py the course provides has no >>> examples, so for that file the doctest step runs nothing and passes.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "writing-a-readme",
+   "problem": "The lesson says this is a complete README and teaches testing the quick start, but a learner reading this lesson has no tally.py to download; the code first appears in the capstone.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "reference-and-comments:assessment:4",
+   "problem": "Only the key has an issue number, so it can be picked from the lesson's owner-and-issue pattern without judging the removal condition the prompt asks about.",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "project",
+   "problem": "For the provided tally project, writing-a-readme already prints a complete README and changelogs-and-versions prints the full changelog with the brief's versions and dates, so two of five deliverables can be pasted and the rubric cannot tell. The README limitation now also gives the 'café' result, which the brief asks learners to discover.",
+   "status": "fixed",
+   "change": "Brief now says the lesson README and changelog are models, not submissions. Removed the café result from the README limitation. The rubric is unchanged."
+  }
+ ],
+ "couldNotVerify": [
+  "The findings record is empty (first review lost in a restart), so no correction could be matched to a finding (confirmed is 0); the diff hunks were checked on their own merits.",
+  "Shell blocks were read only, never run. All 5 JavaScript exercise solutions pass their tests.",
+  "Lessons outside the delta were only partly read."
+ ]
+}

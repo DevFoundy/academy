@@ -1,0 +1,424 @@
+{
+ "course": "cicd-github-actions",
+ "reviewer": "AI review, by a reviewer separate from the one who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "full first review, then a check of the corrections by the same reviewer",
+ "scores": {
+  "technicalAccuracy": 23,
+  "educationalClarity": 18,
+  "practicalExercises": 14,
+  "assessmentQuality": 14,
+  "curriculumStructure": 9,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 5
+ },
+ "total": 92,
+ "rationale": {
+  "technicalAccuracy": "No factual fault is known to remain in the parts checked. The new filter and summary job behave as described. Workflows have not been run on GitHub.",
+  "educationalClarity": "The lessons on filters, the summary job and always() now agree with each other and give the reason for each rule.",
+  "practicalExercises": "All official solutions pass, no starter does, and every wrong solution named in the reviews fails.",
+  "assessmentQuality": "No wrong or ambiguous key found. The key is the longest option in 6 of 54 single-answer items and the shortest in 17.",
+  "curriculumStructure": "Sensible order; the filter lesson and the matrix lesson now refer to each other.",
+  "capstoneQuality": "Each part is taught and each check can be observed. No workflow has been run to confirm the whole path.",
+  "accessibilityPresentation": "Consistent headings, tables and labelled code."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 76,
+   "findings": {
+    "critical": 2,
+    "major": 14,
+    "minor": 15
+   }
+  },
+  {
+   "round": "check of the corrections",
+   "total": 89,
+   "findings": {
+    "critical": 0,
+    "major": 1,
+    "minor": 7
+   }
+  },
+  {
+   "round": "second check",
+   "total": 92,
+   "findings": {
+    "critical": 0,
+    "major": 0,
+    "minor": 0
+   }
+  }
+ ],
+ "contentHash": "785f39accf39ba51",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "critical",
+   "where": "releases-pages-and-rollback",
+   "problem": "The Pages workflow does not work as printed. The build job has no job-level permissions, so it gets only the workflow's contents: read, and by the course's own rule every unlisted scope is none. configure-pages calls GET /repos/{owner}/{repo}/pages, which needs Pages: read (https://docs.github.com/en/rest/pages/pages), and rethrows any error unless enablement is on (https://raw.githubusercontent.com/actions/configure-pages/main/src/api-client.js). A public repository with this arrangement (build job with only contents: read, deploy job with its own Pages grants) failed in October 2026 with 'Get Pages site failed: Resource not accessible by integration' (https://github.com/CG13DEV/Marauders/pull/53); the same error is reported for private repositories in https://github.com/actions/configure-pages/issues/188. GitHub's starter workflow grants pages: write at workflow level. This is the course's only Pages example and a stated lesson objective. Not run by the reviewer.",
+   "status": "fixed",
+   "change": "Critical. configure-pages src/api-client.js calls GET /pages and rethrows any error when enablement is off (its default); GitHub's permissions table lists that endpoint as Pages: read. The build job had only contents: read. Added contents: read + pages: read to the build job, with an explanation, and updated the takeaway and a feedback line. YAML parsed; no workflow run."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "untrusted-input-and-risky-triggers",
+   "problem": "Misses two current facts from GitHub's page on this trigger (https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target). First, a default event policy now blocks pull_request_target in public repositories, so a learner who follows the labelling use case there finds that the workflow never runs. Second, the workflow file and a plain checkout come from the repository's default branch, whatever branch the PR targets; the events page gives GITHUB_REF as the default branch. security-and-secrets:assessment:4 therefore explains it wrongly: 'The checkout step fetches the trusted base branch'.",
+   "status": "fixed",
+   "change": "Confirmed in 'Securely using pull_request_target'. Added default-branch source of workflow and checkout, the default policy that blocks the event in public repositories, and GitHub's warning on checking out, building or running PR code. Corrected security-and-secrets:assessment:4 and the debugging table. No settings steps given: that how-to page was not found."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "supply-chain-oidc-and-leaks",
+   "problem": "Out of date. Workflow dependency lockfiles (.github/workflows/actions.lock, made with gh actions-lock) became generally available on 28 October 2026 (https://github.blog/changelog/2026-10-28-github-actions-workflow-lockfiles-are-generally-available). GitHub's secure-use page, which the course cites, now calls a lockfile 'the strongest protection available' and says it supersedes SHA pinning for repositories that adopt it, because it covers transitive dependencies and checks the source repository's identity (https://docs.github.com/en/actions/reference/security/secure-use, https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles). The course never mentions it. final:10's explanation repeats 'Only full commit SHAs are immutable references'.",
+   "status": "fixed",
+   "change": "Confirmed in the secure-use and lockfile pages and the 28 October 2026 changelog. Lesson now teaches lockfile first, full SHA where one cannot be adopted, tag only if you trust the creator, and that lockfiles do not cover reusable workflow calls. Aligned the objective, key term, takeaway, exercise prompt, Dependabot, reuse and image lessons, final:10, capstone brief, requirement, milestone and rubric."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "secrets-variables-and-environments",
+   "problem": "False for this very example. The runner registers value encoders with its secret masker, including Base64StringEscape (and two shifted forms), UriDataEscape, JsonStringEscape and XmlDataEscape (https://raw.githubusercontent.com/actions/runner/main/src/Runner.Common/HostContext.cs). Plain base64 of the whole secret, ZXhhbXBsZS1ub3QtYS1yZWFsLXRva2Vu, is therefore masked. The bullet 'If a script prints the secret base64-encoded, URL-encoded or reversed, the log shows it in clear' is wrong for the first two. A learner who tests it sees ***. The caution itself is right: GitHub's docs say automatic redaction is not guaranteed and tell you to register transformed values.",
+   "status": "fixed",
+   "change": "Runner HostContext.cs registers Base64, URI, JSON and XML encoders, so the demo was wrong. Demo, exercise test and text now use a reversed value. Kept GitHub's advice to register every transformed value, naming Base64 and URL-encoding, so the text does not imply encoded secrets are safe."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "branches-prs-and-required-checks",
+   "problem": "Conclusions skipped and neutral also satisfy a required check (https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks). The exercise builds the error in: 'one failed: <name> for each required check whose conclusion is not success'. Run: the official solution returns ['failed: deploy'] for a skipped check that GitHub would let through. This contradicts triggers-and-filters and matrix-builds-and-artifacts, which say a skipped job counts as passing.",
+   "status": "fixed",
+   "change": "GitHub's troubleshooting page: success, skipped and neutral all pass. Corrected body, glossary, key term, exercise prompt, solution and hint; added three tests."
+  },
+  {
+   "round": 1,
+   "severity": "critical",
+   "where": "branches-prs-and-required-checks",
+   "problem": "Unsafe as given here. With only needs, a failed matrix makes the summary job skipped, and a skipped required check does not block the merge, so broken code can merge. GitHub's troubleshooting page (above) warns about exactly this and says to use always(). The course explains it only a module later.",
+   "status": "fixed",
+   "change": "Critical. Same page: a job depending on a failed job is skipped and may not block merging; use always() with needs. Added if: always() plus 'fail unless the matrix succeeded', with the reason, where the summary job is first recommended."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "releases-pages-and-rollback",
+   "problem": "GitHub's deployment history lists the commit, branch or PR, URL, status and workflow logs, not an image digest (https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/view-deployment-history). The error is repeated in releases-pages-and-rollback:check:0 ('recorded by digest in the production environment history'), final:12 ('recorded by digest in the environment history') and the capstone staged-deploy check 'the environment history shows the same digest for both', which cannot be met as written. A learner relying on it would have no digest when a rollback is needed.",
+   "status": "fixed",
+   "change": "Deployment history page lists commit, status, logs, URL and branch, no digest. Corrected the bullet, both scenario fields (prompts untouched) and the capstone check."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "No lesson shows how to do this. The only deploy workflow triggers on push, takes the digest from needs.build.outputs.digest and has no way to accept an older one. The required rollback drill ('deployed through the environment with approval, without rebuilding') needs a separate manual workflow with a digest input, validation and the production environment. Re-running an old run is not mentioned either.",
+   "status": "fixed",
+   "change": "Added rollback.yml (workflow_dispatch, required digest input, production environment, shared concurrency group, env plus regex check). YAML parsed, script passes bash -n; not run."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "publishing-container-images",
+   "problem": "Incomplete for the workflow shown. metadata-action's default flavor latest=auto also adds latest for a stable semver tag; its README's table gives 1.2.3, 1.2, latest for v1.2.3 (https://github.com/docker/metadata-action). type=sha has no event condition, so a PR build also gets a sha- tag. The lesson then warns against latest without saying that this workflow publishes it. The capstone check lists only 0.1.0, 0.1 and sha-.",
+   "status": "fixed",
+   "change": "metadata-action README: latest=auto adds latest for semver tags. Added flavor: latest=false to the workflow and explained it; PR builds also get a SHA tag; capstone check mentions latest."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "reusable-workflows-and-composite-actions",
+   "problem": "Wrong prediction for a local action. The runner skips ./ actions during job set-up and loads them from the workspace when their step is reached (SelfAlias handling in https://raw.githubusercontent.com/actions/runner/main/src/Runner.Worker/ActionManager.cs). Checkout therefore runs first and the job fails at the composite step. The lesson itself says the repository must be checked out 'so the file exists'.",
+   "status": "fixed",
+   "change": "Runner ActionManager.cs returns early for local (SelfAlias) actions during set-up. Prediction corrected: checkout runs, then the composite step fails."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "reusable-workflows-and-composite-actions",
+   "problem": "The token is never used. setup-node writes the .npmrc entry that reads NODE_AUTH_TOKEN only when registry-url is set (https://github.com/actions/setup-node), and this step sets only node-version and cache. A caller who passes NPM_TOKEN to install a private package still gets an authentication error unless the project happens to have its own .npmrc.",
+   "status": "fixed",
+   "change": "setup-node authutil.ts writes the .npmrc entry only from registry-url. Added registry-url and a sentence saying why."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "supply-chain-oidc-and-leaks",
+   "problem": "Offered under 'find unpinned references', but it misses most of them. Run in the sandbox on six unpinned lines, it found only @v7. It missed @v7.0.1, @v7 followed by a comment, @release/v1, @develop and a quoted reference. A learner who runs it on a real repository gets a false all-clear.",
+   "status": "fixed",
+   "change": "Replaced with a search for what is not pinned. Checked in the sandbox on the lesson's lines plus six more forms: it lists every unpinned one and no pinned one."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "caching-dependencies:exercise",
+   "problem": "Correct work is rejected. The tests compare JSON.stringify output, so a right answer that writes { matchedKey, cacheHit } fails three of the four tests. publishing-container-images:exercise has the same fault: returning { tags, push } fails two of its five tests. Both run. Neither prompt says property order matters.",
+   "status": "fixed",
+   "change": "Both exercises now compare fields. Answers with the properties in another order pass."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "untrusted-input-and-risky-triggers:exercise",
+   "problem": "Wrong solutions pass all tests. Run: (a) a regex over the whole script that never looks for ${{ }}; (b) checking only the first expression in a step; (c) treating only title and message as untrusted, ignoring body, name, email, label, ref, default_branch and page_name. Learners get full marks for a detector that misses most injections.",
+   "status": "fixed",
+   "change": "Added four tests. The whole-script regex, first-expression-only and each missing-ending solution now fail."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "releases-pages-and-rollback:exercise",
+   "problem": "The tests do not support that. These wrong solutions pass all five: checking only MAJOR for leading zeros; accepting any text for MINOR and PATCH (v1.x.y is 'stable'); rejecting only underscores in the pre-release. The official solution also calls v1.2.3-01 a pre-release, which SemVer 2.0.0 item 9 forbids (https://semver.org/), and accepts non-ASCII digits because str.isdigit() does (v1.٢.3 returns 'stable').",
+   "status": "fixed",
+   "change": "Added tests, ASCII digits only, and SemVer's rule on leading zeros in numeric pre-release pieces, in prompt, solution and tests. The named wrong solutions fail."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "triggers-and-filters:exercise",
+   "problem": "The rule the lesson stresses (last match wins) is not tested. Two wrong solutions pass all seven tests: one ignores order and excludes only when the last pattern in the list is a matching negation; the other starts from true when every pattern is a negation, though the prompt says to start from false.",
+   "status": "fixed",
+   "change": "Added both tests; both wrong solutions fail."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "matrix-builds-and-artifacts:exercise",
+   "problem": "Two wrong solutions pass: one that ignores partial exclude entries (the case final:4 asks about), and one that applies include before exclude. Both run.",
+   "status": "fixed",
+   "change": "Added both tests; both wrong solutions fail."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "course",
+   "problem": "Other exercise tests also miss a stated rule. Wrong solutions that pass everything: caching (taking the last match in the array, or matching the restore key anywhere in the name); supply-chain (any docker digest length, or any 40 characters even if not hex); publishing (version.slice(0,3) for major.minor, and replacing only the first slash); flaky tests (comparing neighbouring results only); job waves (detecting only two-job cycles, so a three-job cycle returns no error); masking (input order reversed instead of longest first); merge_blockers (interleaving missing and failed, although the prompt fixes the order); hash_mode_problems (never checking for ==, only for = without >, so black~=24.0 with a hash counts as pinned). All run.",
+   "status": "fixed",
+   "change": "Added a test for each listed gap; every listed wrong solution that was tried fails."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "caching-dependencies:check:1",
+   "problem": "False. The actions/cache README says cache-hit is an empty string on a complete miss (https://github.com/actions/cache). The key is still right for a prefix restore. The lesson also never says what a miss returns, and a condition written as cache-hit == 'false' would silently skip.",
+   "status": "fixed",
+   "change": "actions/cache restoreImpl.ts returns on a miss without setting cache-hit. (One README line says false; the source settles it.) Feedback and lesson step 3 corrected."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "github-token-and-permissions:check:1",
+   "problem": "'Always' is true for public repositories. Private repositories have settings to send write tokens and secrets to workflows from fork pull requests (https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository). The lesson body says the same without the exception.",
+   "status": "fixed",
+   "change": "Settings page: the two 'Send ...' options exist for private repositories only. Body, option, feedback, explanation and takeaway now say by default."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "reusable-workflows-and-composite-actions",
+   "problem": "Leaves out the rule that breaks this most often: a called workflow can only keep or reduce the token permissions the caller gives it (https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations). A caller with contents: read, as in the example, cannot call a workflow that needs packages: write.",
+   "status": "fixed",
+   "change": "Reusing-workflow reference: permissions can only be downgraded by the called workflow. Added."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "dependabot-and-maintenance",
+   "problem": "Omits a documented cost: Dependabot does not create vulnerability alerts for actions pinned to SHA values (https://docs.github.com/en/actions/reference/security/secure-use). Version updates still arrive.",
+   "status": "fixed",
+   "change": "Secure-use page confirms no alerts for SHA-pinned actions. Added."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The deployment is only simulated, so nothing serves a health endpoint, and the brief does not say what the smoke test should call. Copying the lesson's curl to staging.example.com fails.",
+   "status": "fixed",
+   "change": "Brief now says to run the image by digest with docker run and call localhost, with packages: read if the package is private."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "With the format taught (@<sha> # v7.0.0) the comment contains no @v, so a correct repository returns nothing.",
+   "status": "fixed",
+   "change": "Check now covers both routes: SHA pinning (search finds nothing) or a committed lockfile."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "matrix-builds-and-artifacts",
+   "problem": "Node 26 was released in 2026 and is already an LTS line (26.15.1, December 2026, https://nodejs.org/dist/index.json).",
+   "status": "fixed",
+   "change": "'next year' removed."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "debugging-failed-runs:check:1",
+   "problem": "The SHA differs per commit, not per run. A re-run, or a second workflow run on the same commit, has the same key and can hit.",
+   "status": "fixed",
+   "change": "Option, explanation and the lesson body corrected to per commit."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "debugging-failed-runs",
+   "problem": "Misses a common cause: pull_request workflows do not run while the PR has a merge conflict (https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows).",
+   "status": "fixed",
+   "change": "Events page confirms it. Added to the table row."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "triggers-and-filters",
+   "problem": "The advice cannot be followed from the course. An if: condition has no built-in list of changed files, and no lesson shows a job that works them out.",
+   "status": "fixed",
+   "change": "Added a changes job. Diff logic tested on shallow clones of merge commits: docs-only gives false, src gives true; a git error gives true. Says changes must also be a required check. The first correction settled only part of this. The rest was filed again as a round 2 finding and settled there."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "runtimes-and-lockfiles",
+   "problem": "npm ci also reads package.json, which is how it detects the mismatch two rows later (https://docs.npmjs.com/cli/commands/npm-ci).",
+   "status": "fixed",
+   "change": "Table row corrected."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "pipeline-stages-and-feedback",
+   "problem": "12.5 / 3.5 is about 3.6.",
+   "status": "fixed",
+   "change": "12.5 / 3.5 = 3.57. Now 'more than three times'."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "final:13",
+   "problem": "Nobody who reached the final would choose this. The same goes for final:1 'GitHub requires required checks to be re-approved every month' and concurrency-and-service-containers:check:1 'github.com, routed by the runner'.",
+   "status": "fixed",
+   "change": "All three distractors replaced, with matching feedback."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "major",
+   "where": "cicd-foundations:assessment:1",
+   "problem": "Two orders defensible (blind ruling)",
+   "status": "fixed",
+   "change": "Item now says the integration tests run the built image."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "supply-chain-oidc-and-leaks:check:0",
+   "problem": "Only the first step was certain (reader's doubt)",
+   "status": "fixed",
+   "change": "Each later item now refers to the step before it. Prompt unchanged."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "runtimes-and-lockfiles:exercise",
+   "problem": "Official solution took == in an environment marker as a pin",
+   "status": "fixed",
+   "change": "Prompt, solution and hint corrected; test added."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "reusable-workflows-and-composite-actions",
+   "problem": "Said changes reach callers only on update, even for a tag",
+   "status": "fixed",
+   "change": "Now true for a SHA only; takeaway corrected."
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "triggers-and-filters",
+   "problem": "The new changes job decides whether the tests run, but its path list leaves out the tests, package.json and the workflow file. A pull request that only breaks a test, or only changes the test script, gives src=false; test is skipped, and the lesson itself says a skipped job does not block the merge. The pattern also clashes with the summary job taught later in the same module: on a documentation-only pull request test is skipped, so ci-passed (which rightly fails unless the result is success) blocks the merge.",
+   "status": "fixed",
+   "change": "Confirmed. The include list is replaced by an exclude list: everything except docs and Markdown runs the tests. This is stricter than the suggested longer list, which would still miss a root config file. The matrix lesson now has a ci-passed version that accepts a skipped test only when changes succeeded and code is false. See cases."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "matrix-builds-and-artifacts",
+   "problem": "Not true for a matrix job allowed to fail with continue-on-error: true, which the same lesson recommends for experimental combinations: such a failure does not make the needed job's result a failure. The workflow syntax page says such a job lets the run pass, but does not state the value of needs.<job>.result, so this is likely rather than confirmed.",
+   "status": "fixed",
+   "change": "The value of needs.<job>.result with continue-on-error is not documented, so the text makes no claim about it: it says not to rely on the check for failures you have allowed."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "needs-outputs-and-conditions",
+   "problem": "The course's own ci-passed job needs always() and is not cleanup. A reader who applies this rule and changes it to !cancelled() gets a skipped summary job when a run is cancelled, and a skipped required check passes. The lesson body has the same rule.",
+   "status": "fixed",
+   "change": "Exception for a required summary job added to the lesson body and the takeaway."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "needs-outputs-and-conditions",
+   "problem": "A value read from package.json is placed straight into a shell script. It is reached only on a push to main, so the risk is small, but it is the pattern module 4 tells learners never to use, and the output of a job that read repository files is not a trusted value. The deploy steps in environments-and-approvals place the digest in the script the same way, while rollback.yml passes it through env. The other expressions in run steps are safe: fixed result words, matrix values, SHAs, run ids and the deliberately bad examples in the injection lesson.",
+   "status": "fixed",
+   "change": "Version and both digests now reach the script through env."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "branches-prs-and-required-checks",
+   "problem": "This is the only complete workflow in the course with no permissions block, although the course says to declare one in every workflow. Every other complete workflow declares suitable least-privilege permissions.",
+   "status": "fixed",
+   "change": "permissions: contents: read added."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "supply-chain-oidc-and-leaks",
+   "problem": "Workflow files may also end in .yaml, and composite actions in .github/actions have uses lines too; the search reads neither. In a trial, an unpinned action in b.yaml was not listed.",
+   "status": "fixed",
+   "change": "Search now covers .yml and .yaml under .github, including composite actions; printed output updated. Tried in the sandbox on my own sample files, including b.yaml and an action.yml."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "untrusted-input-and-risky-triggers:exercise",
+   "problem": "Three stated rules are still untested, so wrong solutions pass: ignoring the github.event. prefix here; treating only -rc versions as pre-releases in the publishing exercise; and accepting capital hex digits in the supply-chain exercise.",
+   "status": "fixed",
+   "change": "Three tests added. The solution and a differently written one pass; each named wrong solution fails."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "untrusted-input-and-risky-triggers:check:1",
+   "problem": "The correct option has 38 characters and the other three have 62 to 64, so it stands out at a glance.",
+   "status": "fixed",
+   "change": "Correct option lengthened to match the others; meaning and prompt unchanged."
+  }
+ ],
+ "needsHuman": [
+  "No workflow was run on GitHub. Security passages to read: pull_request_target bullet (untrusted-input-and-risky-triggers); lockfile and SHA pinning (supply-chain-oidc-and-leaks); masking limits (secrets-variables-and-environments); fork pull requests (github-token-and-permissions).",
+  "Try once on a practice repository: the Pages workflow, rollback.yml and the changes job."
+ ],
+ "executed": [
+  "All 15 code exercise solutions and starters against the course's tests in sandbox-run.sh: every solution passes, no starter passes",
+  "Hand-written wrong and alternative solutions for all 15 code exercises (work-cicd-github-actions/mut.js, m2.js, mut.py, m2.py)",
+  "All yaml blocks parsed with Ruby's YAML: no syntax errors; if: !cancelled() parses to null as the course implies",
+  "The predict exercise's two pipelines: A=0 with 'after', B=2, as keyed",
+  "Hash, base64 and UTC date outputs recomputed: they match",
+  "The unpinned-reference grep on six sample lines",
+  "Retyped lesson demos: stage timing, concurrency group, version tags, pipefail, grep -L, Dependabot YAML in Ruby, script injection, curl exit 7: all match the printed output",
+  "Every new test proposed for a wrong solution: the official solution passes it, or the corrected one where the fix changes behaviour, and the wrong solution fails it",
+  "Latest release tag of 13 actions from the GitHub API: every major version in the course is current",
+  "All resource links: HTTP 200",
+  "Question statistics: 54 single-answer items, key longest in 8, shortest in 20; multi keys 2 of 4 or 3 of 5"
+ ],
+ "notChecked": [
+  "No workflow was run on GitHub, so all workflow findings rest on documentation, action or runner source and public reports. This includes the critical Pages finding.",
+  "The git diff, npm ci, docker build and $GITHUB_OUTPUT demos were read, not run",
+  "The repository's own Actions settings pages, and the wording of messages such as 'Waiting for review', were not seen on screen",
+  "The OWASP and Conventional Commits pages were checked only for a response"
+ ]
+}

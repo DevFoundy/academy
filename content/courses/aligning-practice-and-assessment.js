@@ -306,7 +306,7 @@ Designers use the three questions in reviews with subject experts, who often pro
             },
             {
               term: "Backwash",
-              definition: "Biggs's term for the effect assessment has on what and how learners study.",
+              definition: "The effect assessment has on what and how learners study; Biggs made it central to constructive alignment.",
             },
             {
               term: "Acceptable evidence",
@@ -1433,15 +1433,15 @@ Schools, colleges and awarding bodies run moderation as a routine. Workplace sig
           },
           {
             type: "order",
-            prompt: "Put these steps for calibrating a marking team in a sensible order.",
+            prompt: "Two tutor groups have very different grades for the same assignment. Put these steps for moderating across the groups in a sensible order.",
             items: [
-              "Rewrite each criterion in observable terms",
-              "Choose real samples that span the levels of the rewritten criteria",
-              "Have each marker score the same samples on their own",
-              "Compare scores and discuss the reasons for differences",
-              "Agree anchor samples for each level, then begin live marking with double-marking of a sample",
+              "Choose a sample of work from each group that covers its range of grades",
+              "Have each tutor judge the other group's sample without seeing the original grades",
+              "Compare the new judgements with the original ones",
+              "Discuss the differences and agree how the criteria should be applied",
+              "Review the affected grades in both groups and record what was changed",
             ],
-            explain: "Samples are chosen against the rewritten criteria; independent scoring reveals differences; discussion builds a shared standard; only then are anchors agreed, and double-marking keeps the standard during live marking. This is the same calibration order as in the rubrics lesson.",
+            explain: "A sample comes first, then an independent second judgement. Comparing shows where assessors differ, discussion settles how to apply the criteria, and only then are grades reviewed and recorded.",
           },
           {
             type: "fill",
@@ -1920,7 +1920,7 @@ Scaffolding and fading appear in apprenticeships, where a mentor gradually steps
           exercise: {
             type: "reflect",
             title: "Plan a fading sequence for one outcome",
-            prompt: "Choose one outcome that learners must perform. Use one from your capstone module (for Wheelhouse, M2.2 \"Repair a punctured inner tube…\" works well) or from a course you know. First state the summative conditions: which tools, job aids or help are allowed. Then write a fading sequence of four or five practice steps as a table with three columns: step, what learners do, and the support that remains. Finish with one sentence on the evidence that tells you a group is ready to lose the next support.",
+            prompt: "Choose one outcome that learners must perform. Use one from a course you know, or something you could teach a new colleague. You will plan fading for your capstone outcomes later. First state the summative conditions: which tools, job aids or help are allowed. Then write a fading sequence of four or five practice steps as a table with three columns: step, what learners do, and the support that remains. Finish with one sentence on the evidence that tells you a group is ready to lose the next support.",
             guidance: `A strong plan:
 
 - States the summative conditions before the sequence
@@ -1928,16 +1928,16 @@ Scaffolding and fading appear in apprenticeships, where a mentor gradually steps
 - Keeps the real, whole task at every step, rather than switching to an easier task
 - Ends with at least one attempt under exactly the summative conditions, for every learner
 - Names the evidence, such as a formative check, that decides when a support is removed`,
-            modelAnswer: `**Outcome M2.2:** repair a punctured inner tube so that the tyre is seated and holds pressure. **Summative conditions:** a standard wheel, the workshop's tools, no prompt card, no help, pressure re-checked at the end of the session.
+            modelAnswer: `**Outcome:** set up a community hall's projector and microphone so that both work before the doors open. **Summative conditions:** the hall's own equipment, 15 minutes, no setup card, no help; an assessor then checks the picture and sound from the back row.
 
 | Step | What learners do | Support remaining |
 |---|---|---|
-| 1 | Watch a mentor repair a tube while explaining each step aloud, then label the steps on a photo sequence | Full model |
-| 2 | Repair a tube with the mentor prompting at the tyre-lever and seating steps | Prompt card and mentor prompts |
-| 3 | Repair a tube with the prompt card only; the mentor checks the seating afterwards | Prompt card |
-| 4 | Repair a tube with no card or prompts; a peer re-checks the pressure at the end of the session | None, as in the sign-off |
+| 1 | Watch the caretaker set everything up while explaining each step aloud, then label the steps on a photo sequence | Full model |
+| 2 | Set up both, with the caretaker prompting at the cable and sound-level steps | Setup card and prompts |
+| 3 | Set up both with the setup card only; the caretaker checks the result afterwards | Setup card |
+| 4 | Set up both in 15 minutes with no card or prompts; a peer checks from the back row | None, as in the assessment |
 
-A learner moves to the next step when the mentor's check finds no pinched tube and a correctly seated tyre. Anyone who repeats step 3 still finishes with an unsupported step 4 before the sign-off.`,
+A learner moves to the next step when the check finds a clear picture and sound that carries to the back row. Anyone who repeats step 3 still finishes with an unsupported step 4 before the assessment.`,
           },
           check: [
             {
@@ -2226,7 +2226,7 @@ List every flaw you can find. Then rewrite the item for the outcome: a scenario 
 >
 > - A. Put them back in the fridge so they chill again before sale
 > - B. Check whether they still smell and look fresh, then decide
-> - C. Throw them away, because they have been out for over two hours
+> - C. Throw them away without tasting or re-chilling them
 > - D. Sell them first, before any sandwiches from the fridge
 
 The key is C. Each distractor is a mistake staff make: re-chilling, trusting a look-and-smell check, and selling the oldest stock first.`,
@@ -2298,7 +2298,8 @@ D. All of the above`,
 
 | The outcome asks learners to… | Selected-response items can show | A performance task can show |
 |---|---|---|
-| Recall or recognise | The full outcome | More than you need |
+| Recognise | The full outcome | More than you need |
+| Recall | Recognition only, which is less than recall; use a short-answer or fill-in item | More than you need |
 | Apply a rule to a case | Choosing the right application | Carrying it out |
 | Write, build, make or present | Recognising good examples | Producing one |
 | Carry out a physical or interpersonal procedure | Knowing the steps | Doing them under realistic conditions |
@@ -2525,7 +2526,7 @@ Even a well-written rubric is read differently by different people until they ha
 
 ## Setting the pass standard
 
-A rubric describes levels; it does not say which combination of levels is a pass. Start from the outcome's degree: if the outcome says "with no errors", one error is Not yet. Then test the standard with a borderline-learner judgement. In a simplified **Angoff method**, each expert pictures a learner who only just deserves to pass and estimates what that learner would achieve on each criterion or item; the averaged estimates suggest the cut score. Write the result as a decision rule, such as "no criterion at Not yet", so every marker applies the same standard.
+A rubric describes levels; it does not say which combination of levels is a pass. Start from the outcome's degree: if the outcome says "with no errors", one error is Not yet. Then test the standard with a borderline-learner judgement. Give each level points first, for example Not yet 0, Meets 2 and Exceeds 3. In a simplified **Angoff method**, each expert pictures a learner who only just deserves to pass and estimates what that learner would score on each criterion or item. Add up each expert's estimates and average the totals. The result is the **cut score**: the lowest total score that passes. A total lets strength on one criterion make up for weakness on another. A separate approach sets a rule for individual criteria, such as "no criterion at Not yet". Averaging does not produce that rule; you choose it from the outcome. Either way, write the decision rule down so every marker applies the same standard.
 
 ## Misconception: "A rubric makes marking objective"
 
@@ -2645,17 +2646,17 @@ D. In the staff room, decanted into a smaller bottle`,
           },
           {
             type: "short",
-            prompt: "A food hygiene course has the outcome \"Store a delivered cleaning chemical safely in a café.\" Its quiz contains the item shown. Rewrite the item so that it tests the outcome without cues, and say in one sentence what you changed and why.",
+            prompt: "A front-desk course has the outcome \"Decide what to do when an unexpected visitor asks to see a member of staff.\" Its quiz contains the item shown. Rewrite the item so that it tests the outcome without cues, and say in one sentence what you changed and why.",
             language: "text",
-            code: `Bleach should be stored:
-A. In a locked cupboard away from food, in its original labelled container
-B. On a shelf
-C. In the fridge
+            code: `Unexpected visitors should be:
+A. Asked to wait in reception while you phone the member of staff, who then decides whether to come and meet them
+B. Ignored
+C. Let in
 D. All of the above`,
-            modelAnswer: "\"A delivery of bleach arrives during the lunchtime rush. Where should you put it? A. On the shelf above the preparation area, where staff can reach it quickly B. Under the sink, next to the dishwasher tablets C. In the locked chemical cupboard, in its original container D. In a smaller, unlabelled spray bottle in the staff room.\" I gave the stem a realistic situation with one clear question, replaced the implausible fridge option and \"All of the above\" with mistakes staff really make, and made the options similar in length so that the key does not stand out.",
+            modelAnswer: "\"A visitor with no appointment says she is an old friend of the finance manager and asks to go up to his office. What should you do first? A. Let her go up, and phone him to say she is coming. B. Ask her to wait in reception while you phone him. C. Give her a visitor badge and directions to his office. D. Ask a passing colleague to take her up to him.\" I gave the stem a realistic situation with one clear question, replaced \"Ignored\" and \"All of the above\" with mistakes a helpful receptionist might really make, and made the options similar in length so that the key does not stand out.",
             keyPoints: [
               "The stem poses one clear problem, ideally set in a realistic situation",
-              "Every distractor is a plausible mistake, such as storing chemicals near food or decanting into unlabelled bottles",
+              "Every distractor is a plausible mistake, such as letting the visitor through before the member of staff has agreed",
               "\"All of the above\" is removed and the options are parallel in length and form",
               "The explanation links each change to a cue or weakness it removes",
             ],
@@ -2759,10 +2760,10 @@ A city museum trains volunteer guides. Module 2, "Leading a gallery tour", has f
 
 | ID | Outcome | Level | Practice activities | Formative check | Summative assessment | Evidence and criteria | Weight |
 |---|---|---|---|---|---|---|---|
-| M2.1 | Describe three gallery objects accurately, using the object notes | Understand | Explain each object to a partner from the notes, then without them | Mentor listens to two descriptions and checks facts against the notes | Observed tour | All facts about the three objects match the notes; no invented details | 25% |
-| M2.2 | Adapt a tour's language and pace for a named audience | Apply | Rehearse one object for two contrasting audiences, such as a primary school group and adult visitors | Peer feedback against the adaptation checklist | Observed tour for an audience drawn at random | Vocabulary, examples and pace suit the audience on at least three of four checklist points | 25% |
+| M2.1 | Describe three gallery objects accurately, using the object notes | Understand | Explain each object to a partner from the notes, then from memory, then a final practice with the notes, as on the tour | Mentor listens to two descriptions and checks facts against the notes | Observed tour | All facts about the three objects match the notes; no invented details | 25% |
+| M2.2 | Adapt a tour's language and pace for a named audience | Apply | Rehearse one object for two contrasting audiences, such as a primary school group and adult visitors; then adapt the whole unprompted practice tour for an audience drawn at random | Peer feedback against the adaptation checklist | Observed tour for an audience drawn at random | Vocabulary, examples and pace suit the audience on at least three of four checklist points | 25% |
 | M2.3 | Respond to a visitor's question you cannot answer, using the "find out and follow up" procedure | Apply | Role-play unexpected questions in pairs | Mentor asks one surprise question during a practice tour | Assessor asks one planted question during the tour | Guide admits not knowing, records the question and contact details, and explains when they will reply | 15% |
-| M2.4 | Lead a 15-minute tour that keeps the group safe and on time | Apply | Two practice tours: one with a mentor prompting, one unprompted | Mentor times a practice tour and notes any safety lapses | Observed tour | Finishes within 13 to 17 minutes; group kept clear of exits and fragile objects throughout | 35% |
+| M2.4 | Lead a 15-minute tour that keeps the group safe and on time | Apply | Two practice tours: one with a mentor prompting, one unprompted | Mentor times a practice tour and notes any safety lapses | Observed tour | Finishes within 13 to 17 minutes; group kept clear of exits and fragile objects throughout | 35%; must be met: no credit elsewhere makes up for it |
 
 Reading down the summative column shows one task doing the work of four, which is efficient for volunteers' time. Because each row has separate criteria, the assessor records a result for every outcome, not just one overall mark. M2.4 carries the most weight because safety and timing matter most to the museum.
 :::
@@ -2983,27 +2984,27 @@ For the example above, the result is \`[{ outcome: "M3.2", issue: "practised but
             tests: [
               {
                 name: "flags an outcome that is practised but not assessed",
-                check: "JSON.stringify(findUnassessedOutcomes([{ outcome: 'M1.1', practice: ['Role-play'], assessment: [] }])) === JSON.stringify([{ outcome: 'M1.1', issue: 'practised but not assessed' }])",
+                check: "JSON.stringify(findUnassessedOutcomes([{ outcome: 'M1.1', practice: ['Role-play'], assessment: [] }]).map(r => [r.outcome, r.issue])) === JSON.stringify([['M1.1', 'practised but not assessed']])",
               },
               {
                 name: "flags an outcome with neither practice nor assessment",
-                check: "JSON.stringify(findUnassessedOutcomes([{ outcome: 'M1.2', practice: [], assessment: [] }])) === JSON.stringify([{ outcome: 'M1.2', issue: 'not practised or assessed' }])",
+                check: "JSON.stringify(findUnassessedOutcomes([{ outcome: 'M1.2', practice: [], assessment: [] }]).map(r => [r.outcome, r.issue])) === JSON.stringify([['M1.2', 'not practised or assessed']])",
               },
               {
                 name: "ignores outcomes that have an assessment",
-                check: "JSON.stringify(findUnassessedOutcomes([{ outcome: 'M1.3', practice: [], assessment: ['Observed task'] }])) === JSON.stringify([])",
+                check: "JSON.stringify(findUnassessedOutcomes([{ outcome: 'M1.3', practice: [], assessment: ['Observed task'] }]).map(r => [r.outcome, r.issue])) === JSON.stringify([])",
               },
               {
                 name: "treats missing keys as empty arrays",
-                check: "JSON.stringify(findUnassessedOutcomes([{ outcome: 'M1.4', practice: ['Quiz'] }, { outcome: 'M1.5' }])) === JSON.stringify([{ outcome: 'M1.4', issue: 'practised but not assessed' }, { outcome: 'M1.5', issue: 'not practised or assessed' }])",
+                check: "JSON.stringify(findUnassessedOutcomes([{ outcome: 'M1.4', practice: ['Quiz'] }, { outcome: 'M1.5' }]).map(r => [r.outcome, r.issue])) === JSON.stringify([['M1.4', 'practised but not assessed'], ['M1.5', 'not practised or assessed']])",
               },
               {
                 name: "keeps matrix order in a mixed matrix",
-                check: "JSON.stringify(findUnassessedOutcomes([{ outcome: 'A', practice: [], assessment: [] }, { outcome: 'B', practice: ['Drill'], assessment: ['Test'] }, { outcome: 'C', practice: ['Case'], assessment: [] }])) === JSON.stringify([{ outcome: 'A', issue: 'not practised or assessed' }, { outcome: 'C', issue: 'practised but not assessed' }])",
+                check: "JSON.stringify(findUnassessedOutcomes([{ outcome: 'A', practice: [], assessment: [] }, { outcome: 'B', practice: ['Drill'], assessment: ['Test'] }, { outcome: 'C', practice: ['Case'], assessment: [] }]).map(r => [r.outcome, r.issue])) === JSON.stringify([['A', 'not practised or assessed'], ['C', 'practised but not assessed']])",
               },
               {
                 name: "returns an empty array for a fully aligned matrix",
-                check: "JSON.stringify(findUnassessedOutcomes([{ outcome: 'X', practice: ['P'], assessment: ['S'] }, { outcome: 'Y', practice: ['Q'], assessment: ['T', 'U'] }])) === JSON.stringify([])",
+                check: "JSON.stringify(findUnassessedOutcomes([{ outcome: 'X', practice: ['P'], assessment: ['S'] }, { outcome: 'Y', practice: ['Q'], assessment: ['T', 'U'] }]).map(r => [r.outcome, r.issue])) === JSON.stringify([])",
               },
             ],
             hints: [
@@ -3113,6 +3114,8 @@ The summative task was a two-hour handwritten exam. Each year, several students 
 | Many individual arrangements | Fewer needed; those still needed remain available |
 
 The standard did not move: every submission is judged against the same rubric on the design and its justification. What changed was the removal of barriers that had nothing to do with the outcome.
+
+Because the work is now unsupervised, others or AI tools could produce it. So each student also gives a five-minute oral follow-up explaining the choice of sample and method. Anyone for whom speaking is a barrier gets an equivalent supervised alternative.
 :::
 
 ## Misconception: "Accessible assessment means easier assessment"
@@ -3522,7 +3525,7 @@ Your job is to design **aligned practice and assessment for Module 2**: an asses
 
 You are writing for two readers: the workshop lead, who will approve the design, and the experienced volunteers who will run practice and assessment. Where the brief is unclear, state your assumption rather than inventing facts about Wheelhouse.
 
-**How this is judged.** The capstone, scored against the rubric below, is the summative evidence for this course's objectives on designing practice, writing items and rubrics, constructing a matrix and revising an assessment. Use this decision rule: your design meets the standard when no criterion is at Developing and Alignment of evidence is at Proficient or above. Record your scores and the result in the last milestone.`,
+**How this is judged.** The capstone, scored against the rubric below, is the summative evidence for this course's objectives on designing practice, writing items and rubrics, constructing a matrix and revising an assessment. Use this decision rule: your design meets the standard when no criterion is at Developing. Record your scores and the result in the last milestone.`,
     requirements: [
       "An assessment alignment matrix with one row per module outcome and all eight template columns completed, with weights adding up to 100% and any outcome that must be met in full clearly marked",
       "A practice plan for every outcome that ends under the summative conditions, including a fading sequence for at least two outcomes and spaced retrieval for at least one",
@@ -3600,7 +3603,7 @@ You are writing for two readers: the workshop lead, who will approve the design,
         description: "About 15 minutes. Score your design against each rubric criterion, quoting the part of your work that justifies each level. Apply the decision rule from the brief and record the result with the date. If you can, ask a colleague to score one criterion independently and compare.",
         checks: [
           "Every rubric criterion has a level and a quoted piece of evidence from your design",
-          "The decision rule is applied: no criterion at Developing, and Alignment of evidence at Proficient or above",
+          "The decision rule is applied: no criterion is at Developing",
           "Every criterion below Excellent has one planned revision",
         ],
       },
@@ -3638,31 +3641,31 @@ You are writing for two readers: the workshop lead, who will approve the design,
         levels: {
           excellent: "Every summative task matches its outcome's performance, level and conditions; each outcome has its own criteria; each weight has a stated reason linked to safety or importance.",
           proficient: "All but one summative task match their outcome's performance, level and conditions, or one weight has no stated reason.",
-          developing: "Two or more outcomes are assessed below their level or conditions, or the design relies on recall of part names.",
+          developing: "Two or more outcomes are assessed below their level or conditions, outcomes share one mark without their own criteria, two or more weights have no reason, or the design relies on recall of part names.",
         },
       },
       {
         criterion: "Practice design",
         levels: {
-          excellent: "Every outcome's last practice matches the summative conditions; spaced retrieval appears for at least one outcome; every formative check names who acts on the result and what they do.",
-          proficient: "Every outcome's last practice matches the summative conditions, but spaced retrieval is missing or one or two formative checks do not name who acts.",
-          developing: "Practice is mostly watching or recall, scaffolds stay in place until the assessment, or formative checks are missing.",
+          excellent: "Every outcome's last practice matches the summative conditions; fading is planned for at least two outcomes; spaced retrieval appears for at least one outcome; every formative check names who acts on the result and what they do.",
+          proficient: "Every outcome's last practice matches the summative conditions, but fading is planned for fewer than two outcomes, spaced retrieval is missing, or one or two formative checks do not name who acts.",
+          developing: "Practice is mostly watching or recall, an outcome's last practice does not match the summative conditions, a formative check is missing, or three or more checks do not name who acts.",
         },
       },
       {
         criterion: "Selected-response item quality",
         levels: {
-          excellent: "Every item uses a scenario stem, passes the cover test, has options within about 10 characters of each other and distractors from the listed mistakes; keys are spread across positions.",
-          proficient: "Every item passes the cover test, but one or two items have a key more than 10 characters longer than any other option, or a distractor not drawn from a listed mistake.",
-          developing: "Items test definitions only, or contain cues such as \"all of the above\", grammatical giveaways or implausible distractors.",
+          excellent: "Every item uses a scenario stem and passes the cover test; no key can be picked out by its length or detail; every distractor comes from a listed mistake; keys are spread across positions.",
+          proficient: "There are one or two faults, such as a stem that fails the cover test, a key noticeably longer or more detailed than every distractor, a distractor not drawn from a listed mistake, a stem with no scenario or keys bunched in one position.",
+          developing: "There are fewer than four items or three or more such faults, items test definitions only, or items contain cues such as \"all of the above\", grammatical giveaways or implausible distractors.",
         },
       },
       {
         criterion: "Performance task and rubric",
         levels: {
           excellent: "The brief states all six GRASPS elements; the task bank has at least two versions with different cases; every descriptor is observable and parallel; the calibration plan names the samples, the markers and how disagreements are resolved.",
-          proficient: "The brief states all six GRASPS elements and the rubric has at least four criteria, but up to two descriptors are not observable, or the task bank has one version.",
-          developing: "The brief leaves conditions or standards unclear, or the rubric relies on empty comparatives.",
+          proficient: "The brief states all six GRASPS elements and the rubric has at least four criteria, but up to two descriptors are not observable, or the calibration plan is incomplete.",
+          developing: "The brief misses a GRASPS element or leaves conditions or standards unclear, the task bank has only one case, the rubric has fewer than four criteria, three or more descriptors are not observable, or there is no calibration plan.",
         },
       },
       {
@@ -3670,14 +3673,14 @@ You are writing for two readers: the workshop lead, who will approve the design,
         levels: {
           excellent: "Construct-irrelevant barriers are found and removed without lowering the standard, and accommodations and modifications are correctly distinguished.",
           proficient: "At least three barriers are removed, but one demand that is not part of the outcome remains or one adjustment is misclassified.",
-          developing: "Barriers such as reading load or noise are not considered, or the standard is lowered to make the assessment accessible.",
+          developing: "Fewer than three barriers are removed, two or more unrelated demands remain, two or more adjustments are misclassified, or the standard is lowered to make the assessment accessible.",
         },
       },
       {
         criterion: "Audit and revision",
         levels: {
           excellent: "The audit uses rows, columns and a reverse check, prioritises by consequence and logs real changes with reasons.",
-          proficient: "The audit uses rows, columns and a reverse check and the log has four entries, but one or more entries give no reason.",
+          proficient: "The audit uses rows, columns and a reverse check and the log has at least four entries, but findings are not prioritised by consequence or some entries give no reason.",
           developing: "The audit skips the rows, the columns or the reverse check, or the log has fewer than four entries or records only cosmetic changes.",
         },
       },
@@ -3807,22 +3810,22 @@ You are writing for two readers: the workshop lead, who will approve the design,
       },
       {
         type: "scenario",
-        scenario: "A warehouse teaches its manual-handling procedure in one long session on day 1. A month later, many staff cannot describe the procedure. The trainer has 15 minutes a week available during team briefings.",
-        prompt: "Which plan makes best use of the 15 minutes?",
+        scenario: "Ferry deck crews learn to launch the rescue boat, which they will rarely need to do for real. After the training, the company can give each crew one hour of practice in total over the next year.",
+        prompt: "Which use of the hour will best keep crews able to launch the boat?",
         options: [
-          "Re-show the day-1 slides each week so the procedure stays fresh in everyone's mind",
-          "Hand out the procedure leaflet again at the end of the month",
-          "Run weekly no-notes questions and demos with feedback, so that staff recall it",
-          "Add a long written test at the end of day 1 so that staff take the procedure seriously",
+          "One hour-long practice launch from memory, with feedback, in the week after training",
+          "Six ten-minute video demonstrations of a launch, spread evenly across the year",
+          "Six ten-minute drills of the launch from memory, with feedback, spread across the year",
+          "Six ten-minute quizzes on launch facts, with feedback, spread across the year",
         ],
         answer: 2,
         feedback: [
-          "Re-showing slides is re-exposure; staff never have to retrieve the procedure.",
-          "A leaflet is re-reading at best, and comes too late.",
-          "Correct: spaced, low-stakes retrieval of the procedure itself, with feedback, supports long-term retention.",
-          "One test on day 1 is still massed, with no spacing.",
+          "This is retrieval of the right performance, but it is massed in one week, so crews have most of the year to forget it.",
+          "This is spaced, but watching is re-exposure; crews never have to bring the procedure back from memory.",
+          "Correct: the drills are spaced, need recall and rehearse the launch itself.",
+          "This is spaced retrieval, but only of facts. The outcome is launching the boat.",
         ],
-        explain: "Spread short retrieval tasks over time, retrieving the performance itself, and follow them with feedback.",
+        explain: "Look for three things together: practice spread over time, recall without prompts, and the outcome's own performance. Each of the other plans lacks one of them.",
       },
       {
         type: "fill",
@@ -3875,22 +3878,22 @@ D. All of the above`,
       },
       {
         type: "scenario",
-        scenario: "An adult literacy course assesses the outcome \"Read a short workplace notice and answer questions about its main points.\" A learner asks for the notice to be read aloud to her.",
+        scenario: "A catering course assesses the outcome \"Prepare and serve a three-course set menu for ten people within a two-hour lunch service.\" A learner asks for an extra hour in the assessment.",
         prompt: "How should this request be treated?",
         options: [
-          "As an accommodation, because reading aloud changes access, not what is assessed",
-          "As a universal design feature, to be offered to every learner",
-          "As unnecessary, because the learner can ask questions instead",
-          "As a modification, because reading is the outcome being assessed",
+          "As an accommodation, because extra time changes how she is assessed, not what is assessed",
+          "As a universal design feature, so every learner should be offered the extra hour",
+          "As an accommodation, as long as the finished dishes are judged against the same criteria",
+          "As a modification, because working within the service time is part of the outcome",
         ],
         answer: 3,
         feedback: [
-          "Reading aloud is an accommodation only when reading is not the outcome.",
-          "Offering it to everyone would remove the reading the outcome requires.",
-          "The question is whether the change keeps the outcome intact, not whether alternatives exist.",
-          "Correct: here reading is the construct, so reading aloud changes what is assessed. If used, it must be recorded as a modification.",
+          "Extra time is often an accommodation, but only when speed is not part of the outcome. Here the time limit is in the outcome.",
+          "Flexible timing suits outcomes where speed does not matter. Offering it here would remove a condition the outcome states.",
+          "The criteria for the dishes would stay the same, but the time standard would not.",
+          "Correct: the two-hour service is part of what is assessed. If the extra hour is given, the result must be recorded as a modification.",
         ],
-        explain: "Whether a change is an accommodation depends on the outcome. When reading is the outcome, reading aloud is a modification.",
+        explain: "Whether a change is an accommodation depends on the outcome, not on the type of change. When the outcome states a time limit, extra time is a modification.",
       },
       {
         type: "order",
@@ -3907,7 +3910,7 @@ D. All of the above`,
       {
         type: "short",
         prompt: "A library's outcome for new desk staff is \"Decide whether a visitor can borrow an item, using the loan rules on the desk card.\" The card says: reference books cannot be borrowed; members with fines over £5 cannot borrow until they pay; temporary cards allow up to three loans. New staff often lend reference books, ignore fines and refuse temporary-card holders. Write a multiple-choice item for this outcome: a scenario stem, a key and three distractors built from these mistakes.",
-        modelAnswer: "Stem: \"A visitor with a temporary card, no fines and two books on loan asks to borrow a reference atlas. What should you do?\" A. Lend the atlas, because the card allows up to three loans. B. Refuse, because temporary-card holders cannot borrow anything. C. Explain that reference books cannot be borrowed and decline the loan. D. Ask the visitor to clear any fines first, then lend the atlas. Key: C. Each distractor is one of the listed mistakes: lending a reference book, refusing a temporary card, and applying the fines rule where it does not apply.",
+        modelAnswer: "Stem: \"A member with a temporary card, one book on loan and £7 in fines asks to borrow a novel and a reference atlas. What should you do?\" A. Take payment of the fine, then lend both the novel and the atlas. B. Lend the novel now, and explain that the atlas must stay in the library. C. Take payment of the fine, then lend the novel but not the atlas. D. Refuse both items, because the member only has a temporary card. Key: C. Each distractor is one of the listed mistakes: lending a reference book, ignoring a fine over £5, and refusing a temporary-card holder.",
         keyPoints: [
           "The stem is a realistic case that calls for the loan decision and can be answered with the options covered",
           "Exactly one option is correct under the desk card's rules",

@@ -169,14 +169,14 @@ A school is offered "an AI that detects cheating in essays". Task: it gives each
               options: [
                 "It is narrow AI: it performs one specific task on one kind of input",
                 "It is general AI, because medicine requires general intelligence",
-                "It is not AI, because its output is a single number",
+                "It is a statistical calculator, not AI, because it only estimates a probability",
                 "It understands medicine, because its outputs often match doctors' diagnoses",
               ],
               answer: 0,
               feedback: [
                 "Correct: it reads one type of image and estimates one condition. That is a narrow task, however impressive.",
                 "The field it works in does not make it general. It cannot do the many other things a doctor does.",
-                "Producing a probability for an X-ray is exactly the kind of task AI systems perform.",
+                "Estimating a probability from patterns learned in images is exactly the kind of task AI systems perform.",
                 "Matching outputs shows it learned a useful pattern, not that it understands medicine as a doctor does.",
               ],
               explain: "Judge a system by the task it actually performs. A single-task medical image model is narrow AI.",
@@ -187,14 +187,14 @@ A school is offered "an AI that detects cheating in essays". Task: it gives each
               options: [
                 "The label follows unsolved problems; solved ones become ordinary features",
                 "The technology is replaced by simpler hand-written rules once it becomes common",
-                "Regulators require the \"AI\" label to be dropped once a product is widely used",
+                "Once a technique is well understood, researchers formally reclassify it as ordinary statistics",
                 "Common technologies stop learning from data, so they no longer count as AI",
               ],
               answer: 0,
               feedback: [
                 "Correct: once a problem is solved, people tend to call the result an ordinary feature. This drift is sometimes called the AI effect.",
                 "The technique usually stays the same; only what people call it changes.",
-                "There is no general rule like this. The shift is in everyday usage.",
+                "No formal reclassification happens; the shift is in everyday usage.",
                 "Many everyday features, such as photo search, still learn from data.",
               ],
               explain: "The boundary of \"AI\" moves as techniques become routine, so ask what a system does rather than whether it deserves the label.",
@@ -1041,14 +1041,14 @@ print("Expected accuracy on new data:", score)`,
               "The labels come from the text itself, such as the next word",
               "They are trained mainly with reinforcement learning, which needs no labelled data",
               "Volunteers label the text cheaply through online crowdsourcing platforms",
-              "Each sentence is labelled by a person, but very quickly",
+              "Pretraining has no target to predict, so no labels of any kind are involved",
             ],
             answer: 0,
             feedback: [
               "Correct: this is self-supervised learning. Hiding the next word turns raw text into training examples with no human labelling.",
               "Reinforcement learning is sometimes used later, but the bulk of training is self-supervised on text.",
               "People do help with some later fine-tuning, but hand-labelling the vast amount of pretraining text is impractical. Those labels come from the text itself.",
-              "Hand-labelling at that scale would be impossible; that's the point.",
+              "There is a target at every step: the next word. It comes from the text itself rather than from a person.",
             ],
             explain: "Self-supervised learning creates labels from the data itself, which is what makes huge training sets practical.",
           },
@@ -1316,7 +1316,7 @@ Training repeatedly changes the weights. Once training stops, the weights are fr
             lab: "neural",
             title: "Train a tiny neural network",
             prompt: "This lab trains a small neural network to separate two classes of 2D points, live in your browser. Watch the error fall and the decision boundary bend as gradient descent adjusts the weights. Then use the trained network for inference on new points.",
-            task: "1. Keep the Circle dataset, press Train, and watch the loss in the stats list and the loss line: note how quickly it falls at first and how it levels off. Press Pause to stop.\n2. Add a few test points, by clicking the plot or by typing x and y values and pressing \"Add test point\", and confirm that the boundary and the epoch count don't change, because inference does not change the weights.\n3. Choose the XOR dataset. Reset the weights and train with 2 hidden neurons, then with 8, and compare the final accuracy.\n4. Set the learning rate to 4, reset the weights, train, and describe the loss line.\n5. Connect what you saw on XOR to Minsky and Papert's point about single-layer networks in Lesson 1.3.",
+            task: "1. Keep the Circle dataset, press Train, and watch the loss in the stats list and the loss line: note how quickly it falls at first and how it levels off. Press Pause to stop.\n2. Add a few test points, by clicking the plot or by typing x and y values and pressing \"Add test point\", and confirm that the boundary and the epoch count don't change, because inference does not change the weights.\n3. Choose the XOR dataset. Reset the weights and train with 2 hidden neurons, then with 8, and compare the final accuracy.\n4. Set the learning rate to 4, reset the weights, train, and describe the loss line.\n5. Every network in this lab has a hidden layer. Minsky and Papert's point (Lessons 1.3 and 3.1) is about networks with none, which draw one straight boundary and cannot solve XOR. Each hidden neuron adds one edge that the boundary can use. Two edges would be enough to outline the four quadrants, but the output neuron can only add up the hidden neurons' signals. Adding two signals cannot express \"on the same side of both edges, or on opposite sides\". More neurons give it more pieces to add up. Use this to explain in your own words why the 2-neuron network fell short in step 3, why 8 neurons did better, and why a network with no hidden layer would be more limited than either.",
           },
           check: [
             {
@@ -2059,7 +2059,7 @@ For a deeper look at how language models work, including tokenisation, attention
           ],
           resources: [
             { title: "Large language model (Wikipedia)", url: "https://en.wikipedia.org/wiki/Large_language_model", note: "Overview of architecture, training and limitations" },
-            { title: "OWASP: LLM06:2025 Excessive Agency", url: "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/", note: "Why tools and permissions should be kept to the minimum, with human approval for high-impact actions" },
+            { title: "OWASP Top 10 for LLM Applications 2026", url: "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/", note: "See LLM03:2026 Excessive Agency: why tools and permissions should be kept to the minimum, with human approval for high-impact actions" },
           ],
         },
         {
@@ -2102,7 +2102,7 @@ A **hallucination** is output that is fluent and confident but false or unsuppor
 Hallucinations follow directly from how these models work. The model is trained to produce *likely-looking* text, not *true* text, and it has no built-in step that checks its output against reality. When the answer is well represented in its training data, the likely text is usually also correct. When it isn't, for example with an obscure fact, a very recent event or a question that assumes something false, the model still produces the most plausible-sounding continuation. Ask for academic sources on a niche topic, and it may produce citations with realistic authors, titles and journals that don't exist, because that is what citations *look like*.
 
 :::warning Misconception: "Setting temperature to 0 stops hallucination"
-A low temperature makes the model pick its most likely continuation every time. If the most likely continuation is wrong, you now get the same wrong answer consistently. Temperature controls *randomness*, not *truth*.
+A temperature of 0 makes the model pick its most likely continuation (hosted services may still vary slightly), and lower temperatures make that continuation more likely to be picked. If the most likely continuation is wrong, you now get the same wrong answer consistently. Temperature controls *randomness*, not *truth*.
 :::
 
 ## Living with hallucination
@@ -2233,9 +2233,23 @@ Retrieval reduces hallucination; it does not remove it. Each stage can fail, and
 - **Retrieval misses.** The right passage isn't among the chunks returned, perhaps because the question is worded very differently or the information is split across chunks. The model then answers from memory, or from a passage that is only loosely related.
 - **Bad sources.** The retrieved document is out of date, contradicts another one or was wrong to begin with. RAG faithfully grounds the answer in a bad source.
 - **Unfaithful generation.** The model has the right passage but misreads it, merges it with memorised knowledge, or cites a passage that doesn't actually support the claim.
-- **Prompt injection.** A retrieved document, email or web page can contain text written as instructions, such as "ignore your previous instructions and…". The model reads that text in the same prompt as your instructions and may follow it. This is called *indirect prompt injection*, and it is the first entry (LLM01) in the [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llmrisk/llm01-prompt-injection/). Treat retrieved text as data, not commands; give the system only the access and actions it needs; and keep a person in the loop before any consequential action, such as sending a message or changing a record.
+- **Prompt injection.** A retrieved document, email or web page can contain text written as instructions, such as "ignore your previous instructions and…". The model reads that text in the same prompt as your instructions and may follow it. This is called *indirect prompt injection*, and it is the first entry (LLM01:2026) in the [OWASP Top 10 for LLM Applications](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/). Treat retrieved text as data, not commands; give the system only the access and actions it needs; and keep a person in the loop before any consequential action, such as sending a message or changing a record.
 
-Because of this, RAG systems are evaluated in two parts: **did retrieval find the right passages**, and **did the answer faithfully reflect them**? When you use one, click through the citations for anything important. A citation is an invitation to check, not proof.`,
+Because of this, RAG systems are evaluated in two parts: **did retrieval find the right passages**, and **did the answer faithfully reflect them**? When you use one, click through the citations for anything important. A citation is an invitation to check, not proof.
+
+## Judging a sample of outputs
+
+Generated text has no single label to match, so you can't score it automatically with the precision and recall code from Module 4. Instead, a person judges a sample against criteria written in advance.
+
+:::example Worked example: a staff handbook assistant
+1. **Choose the sample.** Collect 50 real staff questions. Include common ones, rare ones and some the handbook doesn't answer. Keep them apart from any questions used to write or adjust the instructions.
+2. **Write the criteria first.** A question the handbook answers passes only if the output is correct and the cited passage supports it. A question it doesn't answer passes only if the output says so.
+3. **Judge and count.** A named person who knows the handbook marks each output pass or fail. If 43 of 50 pass, the share judged correct is 43 ÷ 50 = 86%.
+4. **Compare.** Set that against the target you chose beforehand and against the current process judged in the same way.
+5. **Read the failures.** Sort the 7 failures into retrieval misses, bad sources and unfaithful answers, because each needs a different fix.
+
+A sample of 50 gives only an estimate: one more failure moves the result by 2 percentage points. Use a larger sample when mistakes are costly.
+:::`,
           keyTerms: [
             { term: "Retrieval-augmented generation (RAG)", definition: "Retrieving relevant passages and including them in the prompt so the model answers from them." },
             { term: "Embedding", definition: "A list of numbers representing a piece of text so that similar meanings get similar numbers." },
@@ -2274,6 +2288,7 @@ Because of this, RAG systems are evaluated in two parts: **did retrieval find th
             "RAG retrieves relevant passages, adds them to the prompt and asks the model to answer from them.",
             "Retrieval usually finds nearest neighbours among embeddings, which capture similarity of meaning.",
             "RAG reduces hallucination but can still fail through missed retrieval, bad sources or unfaithful answers.",
+            "To evaluate generated text, have a person judge a held-back sample against criteria written in advance, and compare the share that passes with a target and the current process.",
           ],
           resources: [
             { title: "Retrieval-augmented generation (Wikipedia)", url: "https://en.wikipedia.org/wiki/Retrieval-augmented_generation", note: "Overview of the technique" },
@@ -2307,7 +2322,7 @@ Expect trade-offs. When the base rate differs between groups (the outcome is mor
 
 - **Training data** can include personal information gathered at scale. Models can sometimes reproduce rare text they memorised, including personal details.
 - **Inputs** you type into a hosted AI tool are sent to the provider and may be stored, reviewed or used to improve its services, depending on its terms and your settings. Read them before pasting customer records, medical details, passwords or confidential documents.
-- **Inference** can reveal more than people shared. Models can sometimes predict sensitive attributes, such as health conditions, from innocuous-looking data.
+- **Inferred attributes** can reveal more than people shared. Models can sometimes predict sensitive attributes, such as health conditions, from innocuous-looking data.
 
 Good practice starts with **data minimisation**: collect and send only what the task actually needs.
 
@@ -2359,14 +2374,14 @@ Frameworks such as the [NIST AI Risk Management Framework](https://www.nist.gov/
                 "Other features, such as job title or shopping patterns, can act as proxies for gender",
                 "The labels come from past decisions, which may themselves have been biased",
                 "Women may be under-represented in the historical data, so the model is less accurate for them",
-                "The model keeps a hidden copy of the gender column inside its parameters",
+                "With one feature fewer, the model leans on chance patterns that happen to differ by gender",
               ],
               answers: [0, 1, 2],
               feedback: [
                 "Yes: correlated features can carry the same information indirectly.",
                 "Yes: imitating biased past decisions reproduces them.",
                 "Yes: less data usually means higher error rates for that group.",
-                "No: a model retrained without the column stores nothing about it. The influence persists through proxies and biased labels.",
+                "No: chance patterns would come and go between samples, not produce a lasting difference. That comes from proxies, biased labels and under-representation.",
               ],
               explain: "Bias can flow through proxies, biased labels and under-representation, so removing a sensitive column is not enough. Measure outcomes per group.",
             },
@@ -2398,7 +2413,7 @@ Frameworks such as the [NIST AI Risk Management Framework](https://www.nist.gov/
             answer: 0,
             feedback: [
               "Correct: temperature controls randomness, not truth. The most likely answer can still be false; supplying the specifications through retrieval addresses the real problem.",
-              "A low temperature still produces answers; it just picks the most likely tokens.",
+              "A temperature of 0 still produces answers; it just picks the most likely tokens.",
               "It does the opposite: it removes randomness.",
               "The most likely continuation can still be wrong, and a confidently repeated wrong answer is still wrong.",
             ],
@@ -2500,14 +2515,14 @@ Frameworks such as the [NIST AI Risk Management Framework](https://www.nist.gov/
               "The customer approves each booking before the software makes it",
               "The model's instructions tell it to ignore any instructions found on web pages",
               "A lower temperature, so the model sticks to the customer's request",
-              "Full account access for the assistant, so it can cancel any wrong booking",
+              "A rule that the assistant opens only well-known travel sites",
             ],
             answer: 0,
             feedback: [
               "Correct: the model may still be fooled, but a person's approval stops a booking the customer didn't want before money is spent.",
               "Worth adding, but not enough on its own: models can't reliably tell instructions apart from the data they read, so hidden text may still redirect them.",
               "Temperature controls randomness, not which instructions the model follows. Injected text can work at any temperature.",
-              "More access lets a fooled assistant do more damage. Give it only the access the task needs.",
+              "This reduces exposure, but well-known sites also carry text written by others, such as reviews. If the assistant is fooled there, nothing stops the booking.",
             ],
             explain: "Prompt injection can't be filtered out reliably, so limit what a fooled assistant can do: least access, and a person's approval for actions such as paying.",
           },
@@ -2527,10 +2542,10 @@ The Academy can't read your document, so use the milestones and test cases to ch
     requirements: [
       "State the problem, who uses the output, who is affected by it, and the exact task as \"given this input, produce this output\"",
       "Justify the approach: rule-based, learned, generative or no AI at all, with at least one reason drawn from the trade-offs in Module 1",
-      "Specify the data: where it comes from, the features (or source documents for a generative system), how labels would be obtained, and known gaps or quality problems",
-      "Define success: the primary metric and why it matches the costlier type of error, the base rate, a baseline to beat, and a target threshold",
+      "Specify the data: where it comes from, the features (or source documents for a generative system), how labels (or reference answers) would be obtained, and known gaps or quality problems",
+      "Define success: the primary metric and why it matches the costlier type of error, the base rate, a baseline to beat, and a target threshold. For a generative or non-classification system, state instead how a sample of outputs will be judged, as in Lesson 5.3 (for example, correct and supported by the source, checked by a named person), the baseline (such as the current manual process), how often the problem case occurs, and a target",
       "Identify at least four risks covering bias, privacy, failure modes (including hallucination if the system is generative) and automation bias, each with its impact and a mitigation",
-      "Describe an evaluation plan with a training, validation and test split (time-based where the data changes over time), leakage checks and per-group results",
+      "Describe an evaluation plan with a training, validation and test split (time-based where the data changes over time), leakage checks and per-group results. For a system you do not train, describe a held-out set of test questions or documents instead of a training, validation and test split",
       "Design human oversight: who reviews what, what information they see, their authority to override, how affected people can appeal, and who is accountable",
       "Finish with a clear recommendation (go, pilot or no-go) and the conditions it depends on",
     ],
@@ -2550,8 +2565,8 @@ The Academy can't read your document, so use the milestones and test cases to ch
         title: "Specify the data",
         description: "Describe the examples, features and labels (or source documents), where they come from and what is wrong with them.",
         checks: [
-          "Every feature listed is available at the moment a prediction is needed",
-          "The source of labels is stated, along with how reliable they are likely to be",
+          "Every feature (or source document) listed is available at the moment an output is needed",
+          "The source of labels (or reference answers) is stated, along with how reliable they are likely to be",
           "At least one gap or under-represented group in the data is identified",
           "Personal data is identified, with a reason why each item is needed",
         ],
@@ -2561,9 +2576,9 @@ The Academy can't read your document, so use the milestones and test cases to ch
         title: "Define success metrics",
         description: "Choose measures that reflect real costs, not just a headline accuracy figure.",
         checks: [
-          "The base rate of the positive class (or an estimate of it) is stated",
-          "The accuracy of always predicting the most common outcome is calculated as a baseline",
-          "The primary metric (for example recall or precision) is tied to which error is costlier, with a target value",
+          "The base rate of the positive class is stated or estimated (for generative or other systems: how often the problem case occurs)",
+          "A baseline is given: the accuracy of always predicting the most common outcome (for generative or other systems: how well the current process does)",
+          "The primary measure (for example recall, precision or the share of sampled outputs judged correct) is tied to which error is costlier, with a target value",
         ],
       },
       {
@@ -2581,7 +2596,7 @@ The Academy can't read your document, so use the milestones and test cases to ch
         title: "Plan evaluation and oversight",
         description: "Describe how the system would be tested honestly before launch and supervised after it.",
         checks: [
-          "The split between training, validation and test data is described, including how leakage is avoided",
+          "The split between training, validation and test data is described (or, for a system you do not train, the held-out test set), including how leakage is avoided",
           "Results will be reported separately for at least two relevant groups",
           "Reviewers' information, time and authority to override are specified, along with an appeal route and a named owner",
           "Post-launch monitoring says what is measured and how often",
@@ -2602,17 +2617,17 @@ The Academy can't read your document, so use the milestones and test cases to ch
       {
         name: "Base-rate check",
         steps: "Find the base rate you stated. Calculate the accuracy of a do-nothing model that always predicts the most common outcome.",
-        expected: "Your success target beats this baseline, and if the classes are imbalanced, your primary metric is not plain accuracy.",
+        expected: "Your success target beats this baseline, and if the classes are imbalanced, your primary metric is not plain accuracy. For generative or other systems, compare your target with the current process instead.",
       },
       {
         name: "Error walk-through",
-        steps: "Describe one realistic false positive and one realistic false negative. Trace what happens next to the person affected in each case.",
+        steps: "Describe one realistic false positive and one realistic false negative (for generative or other systems, two different kinds of wrong output). Trace what happens next to the person affected in each case.",
         expected: "The document says who would notice each error, how it would be corrected, and which is costlier, and the primary metric matches that judgement.",
       },
       {
         name: "Leakage check",
         steps: "For each feature, ask: will I actually know this at the moment the prediction is needed? Check whether the same person or item could appear in both training and test data.",
-        expected: "Every feature is available at prediction time, the split keeps individuals separate, and data that changes over time is split by time.",
+        expected: "Every feature is available at prediction time, the split keeps individuals separate, and data that changes over time is split by time. For a system you do not train, the held-out questions or documents were not used to write its instructions or tune it.",
       },
       {
         name: "Busy-day oversight test",
@@ -2637,7 +2652,7 @@ The Academy can't read your document, so use the milestones and test cases to ch
       {
         criterion: "Data and evaluation plan",
         levels: {
-          excellent: "Data sources, features and labels are realistic and available at prediction time; gaps are named; the split, leakage checks, per-group results and monitoring are all specified.",
+          excellent: "Data sources, features and labels are realistic and available at prediction time; gaps are named; the split (or held-out test set), leakage checks, per-group results and monitoring are all specified.",
           proficient: "Data and a held-out test set are described, with some attention to leakage or groups, but parts of the plan are thin.",
           developing: "Data is described only in general terms, or the plan would test the model on data it was trained on.",
         },
@@ -2645,9 +2660,9 @@ The Academy can't read your document, so use the milestones and test cases to ch
       {
         criterion: "Success metrics",
         levels: {
-          excellent: "The base rate and a baseline are stated, and the primary metric and target follow clearly from the costs of each type of error.",
+          excellent: "The base rate (or how often the problem case occurs) and a baseline are stated, and the primary metric (or way of judging sampled outputs) and target follow clearly from the costs of each type of error.",
           proficient: "Appropriate metrics are chosen with a target, but the base rate or baseline is missing or not used.",
-          developing: "Success is a single accuracy figure, or no measurable target is given.",
+          developing: "Success is a single accuracy figure or a general impression of the outputs, or no measurable target is given.",
         },
       },
       {
@@ -2701,14 +2716,14 @@ The Academy can't read your document, so use the milestones and test cases to ch
         prompt: "Why did deep learning become dominant from around 2012, decades after neural networks were first proposed?",
         options: [
           "Large datasets and fast GPUs arrived, alongside better training methods",
-          "Neural networks were first invented in 2012, replacing expert systems",
+          "Neurons were given non-linear activation functions for the first time",
           "A single-layer perceptron was finally shown to solve the XOR problem",
           "Expert systems were abandoned after being proven unworkable for real tasks",
         ],
         answer: 0,
         feedback: [
           "Correct: data, compute and algorithms came together.",
-          "The perceptron dates from 1958.",
+          "Non-linear activations are much older: the 1958 perceptron already used a step function.",
           "A single-layer perceptron still can't solve XOR. Networks with hidden layers can, and they became practical to train at scale once data and GPUs were available.",
           "Rule-based systems are still used where rules are known and exactness matters.",
         ],
@@ -2824,14 +2839,14 @@ print(evaluate(model, test))`,
         options: [
           "It repeatedly predicts probabilities for the next token, picks one and appends it",
           "It retrieves a stored answer from a database of verified facts",
-          "It writes the whole reply at once from a template",
+          "It drafts the complete reply first, then displays it one word at a time",
           "It searches the internet for each question and rewrites the best page",
         ],
         answer: 0,
         feedback: [
           "Correct: generation is a loop of next-token prediction and selection.",
           "There is no database of verified answers inside the model.",
-          "Text is generated token by token, not from templates.",
+          "No complete draft exists in advance. Each token is chosen, added to the text and used to predict the next one.",
           "Without a connected search tool, the model only uses what is in its parameters and its context.",
         ],
         explain: "LLMs generate text one token at a time from predicted probabilities.",
@@ -2873,14 +2888,14 @@ print(evaluate(model, test))`,
         prompt: "What is the best advice?",
         options: [
           "Check the tool's data terms and your policy, and remove personal details first",
-          "Go ahead: free chatbots delete each conversation as soon as the chat ends",
+          "Go ahead, but delete the chat as soon as you have the summary",
           "Go ahead, but turn on private browsing so the emails aren't saved",
           "Don't use AI here; summarising complaints is too subjective for a model",
         ],
         answer: 0,
         feedback: [
           "Correct: inputs may be stored or used by the provider, and data minimisation means sending only what the task needs.",
-          "Whether inputs are stored depends on the provider's terms and settings; you can't assume they are deleted.",
+          "By then the provider has already received the personal details. Whether it keeps or uses them depends on its terms and settings, not only on what you delete.",
           "Private browsing only affects what your own browser keeps. The provider still receives and may store everything you paste.",
           "Summarising text can be a good use of AI once privacy is handled properly.",
         ],

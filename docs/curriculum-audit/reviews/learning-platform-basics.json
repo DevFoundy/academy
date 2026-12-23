@@ -1,0 +1,176 @@
+{
+ "course": "learning-platform-basics",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 25,
+  "educationalClarity": 20,
+  "practicalExercises": 15,
+  "assessmentQuality": 13,
+  "curriculumStructure": 9,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 5
+ },
+ "total": 96,
+ "rationale": {
+  "technicalAccuracy": "Raised: the stale check feedback now matches the two-score schema. No technical fault found.",
+  "educationalClarity": "Raised: the grades-table item is unambiguous and records use userId throughout.",
+  "practicalExercises": "Raised: the renamed exercise passes its tests and matches the schema naming.",
+  "assessmentQuality": "Raised: better reminder distractors and a non-duplicate final item; near-repeat items and one convention-only question remain.",
+  "curriculumStructure": "Unchanged: logical order with some repetition between lesson checks, module assessments and final.",
+  "capstoneQuality": "Testable requirements, test cases, rubric and a consistent starter; broad for the stated 480 minutes.",
+  "accessibilityPresentation": "Plain language, tables and code are well formatted; the architecture diagram is explained in text."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 89,
+   "findings": {
+    "critical": 0,
+    "major": 3,
+    "minor": 6
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 91
+  },
+  {
+   "round": "check of the corrections",
+   "total": 96
+  }
+ ],
+ "contentHash": "bc28b91d0683081e",
+ "reviewedContentHash": "01642dda45770cc6",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "requirements-hosting-and-cost",
+   "problem": "Stated without its conditions, in a school scenario. Article 20(1) applies only where processing is based on consent or a contract and is automated, and Article 20(3) excludes processing for a public-interest task or official authority (checked on gdpr-info.eu/art-20-gdpr). Publicly funded schools usually rely on the public task basis, so this right often does not apply to their platform data; the general right that does is access (Article 15). A learner would write a wrong privacy requirement into the capstone report.",
+   "status": "fixed",
+   "change": "Bullet rewritten with access right and portability conditions; both resource notes adjusted."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "The capstone's starting code uses a different model from the course: a single `completion` string and `passGrade`, where the lessons, exercise and test case 'Pass mark is inclusive' use a `criteria` array, a `passGrade` criterion and `passMark`. It also returns false for an untracked activity, although requirement 6 says untracked activities return null. Run: isComplete({}, {viewed:true}) gives false, and a lesson-shaped activity {criteria:[\"passGrade\"],passMark:6} with grade 6 gives false.",
+   "status": "fixed",
+   "change": "Starter uses criteria/passMark, returns null when untracked; tests updated and null test added."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "platform-data-in-sql",
+   "problem": "The course's objectives and skills promise grades and completion modelled in SQL, and submissions-grades-completion teaches that submission, grade and completion are stored separately. The only schema has no grade table, no completion table and no released flag, and puts score on the submission row. The learner never sees how the separation the course insists on is stored.",
+   "status": "fixed",
+   "change": "Added grades (with released_at) and completions tables and a bullet explaining the separation."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "platform-data-in-sql",
+   "problem": "The schema references courses, users and activities tables that are never defined. CREATE succeeds, but with PRAGMA foreign_keys=ON an insert fails with 'no such table: main.courses' (run), so 'runs as written' and 'the database can enforce them' hold only partly.",
+   "status": "fixed",
+   "change": "Added users, courses, activities tables and a PRAGMA note."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "opening-a-lesson",
+   "problem": "The handler skips parts of those steps: step 4's role check (any active enrolment passes) and step 7's marking of completion for view-rule activities.",
+   "status": "fixed",
+   "change": "Intro now says it sketches steps and names what is left out."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "submissions-grades-completion",
+   "problem": "A learner with a graded attempt 1 and an unmarked attempt 2 is reported as 'graded', so the instructor dashboard the example is for hides work waiting to be marked.",
+   "status": "fixed",
+   "change": "Added note about marking queues."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "integrations-and-background-jobs",
+   "problem": "Recording a key does not by itself stop duplicates: a crash after the email is sent but before the key is saved makes the retry send it again. The lesson presents the technique as complete.",
+   "status": "fixed",
+   "change": "Added crash window and receiver idempotency key advice."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "course-design-in-the-platform:exercise",
+   "problem": "The checker requires each h2 to contain the literal word activities, announcements or help (textContent includes, src/core/harness.js). The wording 'for example' suggests other headings are fine, but 'News' or 'Getting support' fails.",
+   "status": "fixed",
+   "change": "Prompt says headings must include the words."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Node.js 20 reached end of life on 30 April 2026, so the course points learners to an unsupported line.",
+   "status": "fixed",
+   "change": "Now version 22 or later."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "platform-data-in-sql:check:1",
+   "problem": "Introduced by the correction that added a grades table with its own score column. Option 'Scores are stored on a separate grades table, so the column is usually empty' is now half true, and the feedback denies the grades table that the lesson body describes.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "integrations-and-background-jobs:check:0",
+   "problem": "Distractors Authentication, Accessibility and Rostering are answerable by elimination and test nothing about idempotency. The lesson's new crash-window point is not assessed.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:9",
+   "problem": "Same answer and near-identical code as designing-and-choosing:assessment:4 ('every'), and the lesson text already names the method.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "submissions-grades-completion",
+   "problem": "Submission records use learnerId while enrolments, role assignments, completions and the SQL schema use userId / user_id, in a course that teaches one domain model.",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "final:10",
+   "problem": "Near copy of progress-and-release-conditions:check:0 (8 required, 2 optional, half done); the release-condition check and platform-rules:assessment:5 overlap in the same way.",
+   "status": "fixed",
+   "change": "final:10 now gives 67% and asks which counting rule produced it. platform-rules:assessment:5 left: it already asks a different task from the lesson check."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "platform-architecture:assessment:3",
+   "problem": "403 follows the lesson's convention, but HTTP also permits 404 to hide that a resource exists, and the feedback calls 404 misleading without saying so.",
+   "status": "fixed",
+   "change": "Lesson notes that 404 may be used to hide a resource; the module and final questions say 'under this course's convention'."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The capstone combines a full evaluation report and a tested code model, which is broad for a beginner in the stated time.",
+   "status": "fixed",
+   "change": "Project estimate raised from 480 to 600 minutes."
+  }
+ ],
+ "couldNotVerify": [
+  "Moodle role and restriction details and OneRoster/LTI summaries were not rechecked online in this delta review."
+ ]
+}

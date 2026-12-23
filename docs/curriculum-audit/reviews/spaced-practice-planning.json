@@ -1,0 +1,177 @@
+{
+ "course": "spaced-practice-planning",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 25,
+  "educationalClarity": 20,
+  "practicalExercises": 14,
+  "assessmentQuality": 14,
+  "curriculumStructure": 10,
+  "capstoneQuality": 10,
+  "accessibilityPresentation": 5
+ },
+ "total": 98,
+ "rationale": {
+  "technicalAccuracy": "No wrong claim found; study figures not re-fetched are listed under couldNotVerify, and the earlier mark held for that is restored.",
+  "educationalClarity": "All lessons now read; the only restating is the summary doing its job, so the earlier mark is restored.",
+  "practicalExercises": "Unchanged; some sorting and prediction tasks are very easy.",
+  "assessmentQuality": "Raised: two items replaced with applied ones and two distractors and feedback repaired; a little absolute-wording cue remains.",
+  "curriculumStructure": "Unchanged.",
+  "capstoneQuality": "A test or skill check is allowed and the three-week span suits the subject; no fault found, so the earlier mark is restored.",
+  "accessibilityPresentation": "Unchanged."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 88,
+   "findings": {
+    "critical": 0,
+    "major": 1,
+    "minor": 8
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 93
+  },
+  {
+   "round": "check of the corrections",
+   "total": 98
+  }
+ ],
+ "contentHash": "b49eaa302c477f52",
+ "reviewedContentHash": "b63e11734071ce4c",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "Contradicts the capstone's own comparison: the massed comparison set is by design practised in one session on one day, so it cannot have three spaced sessions over two weeks. A learner running the fair comparison fails this requirement; the schedule-and-log check 'Every topic has at least three spaced sessions' and the 'Schedule check' test case conflict the same way.",
+   "status": "fixed",
+   "change": "Exempted massed comparison set in requirement, milestone description and check, test case, rubric excellent and proficient."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "why-learners-cram",
+   "problem": "Merges two experiments in Roediger and Karpicke (2006). The two-day result is from Experiment 1. The confidence predictions are from Experiment 2 (SSSS/SSST/STTT), whose final tests were at 5 minutes and 1 week only. The same merge appears in measuring-retention-with-delayed-tests ('The restudiers were also more confident').",
+   "status": "fixed",
+   "change": "Split the experiments in why-learners-cram, delayed-tests lesson and the module question feedback."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "handling-missed-sessions",
+   "problem": "Omits that Bahrick et al. (1993) had only four participants, all members of the authors' family. This is the decisive limit, and the course itself discounts Ebbinghaus for studying only himself. gaps-and-retention-intervals cites it with no caveat at all.",
+   "status": "fixed",
+   "change": "Added four-person limit at all three mentions."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "what-to-space",
+   "problem": "The paper's practical recommendation is three correct recalls in the first session and then three spaced relearning sessions. The lesson's one-correct criterion is labelled as a course choice, but the learner is never told the studied figure is different.",
+   "status": "fixed",
+   "change": "Appended the stricter studied recommendation."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "habits-and-planning",
+   "problem": "Incoherent with the plan shown: sessions happen 'On the bus home after each shift' and the longer 45-minute session is for days off, so no longer session is tied to Thursday, and nothing in the log mentions Thursday.",
+   "status": "fixed",
+   "change": "Marcus now uses the minimum on late-shift days and moves the practice question to a day off."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "expanding-vs-uniform-intervals",
+   "problem": "Treats a 14 to 17 day final gap as good for an exam, while working-back-from-a-test-date teaches that the last full retrieval should be a few days before the test. A learner gets two different rules and Hana's plan is never reconciled.",
+   "status": "fixed",
+   "change": "Added that Module 3 adds a last review before the exam."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "spacing-in-workplace-training:exercise",
+   "problem": "Keyed only 'Supports transfer', but the lesson lists 'Schedule application' under 'Designs that add spacing' and says it 'supports transfer as well as spacing', so 'Adds spacing' is defensible for this item and the manager check-in.",
+   "status": "fixed",
+   "change": "Reworded both classify items to transfer only; updated explain."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "final:4",
+   "problem": "Tests recall of a multiplier the course says it invented for teaching; it is not given in the question, so the item measures memory of an arbitrary constant rather than understanding (Leitner items restate their gaps).",
+   "status": "fixed",
+   "change": "Rules now stated in the prompt."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "course",
+   "problem": "Several final and module items are near-copies of lesson checks, so they can be answered from memory of the earlier item: final:7 repeats what-to-space:check:0, final:11 repeats handling-missed-sessions:check:0, final:14 repeats a-personal-spacing-experiment:check:0, and Leitner tracing and counting back are asked three or more times each.",
+   "status": "fixed",
+   "change": "Replaced with: judge a weekly timetable; read a cold-start log after a miss; read a comparison log."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:14",
+   "problem": "The new item can be answered from tone alone: the key is the only option with a hedge. The other three say \"worked better\", \"now proven ... every kind\" and \"cannot be compared\".",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:11",
+   "problem": "The key is the only option that keeps the plan and takes a calm step; the three distractors all use alarm wording (\"has failed\", \"broken the schedule\", \"must make up\").",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:7",
+   "problem": "The feedback does not parse as a reply to the option: the learner chose that flashcards suit any material, not that they \"recognised\" facts suit flashcards.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:0",
+   "problem": "Several later items repeat earlier ones in the same scenario shape: final:0 repeats what-the-spacing-effect-is:check:0; the Kornell (2009) finding is asked in why-learners-cram:check:0, obstacles:assessment:0 and final:12; counting back is asked in three or more items. A learner can answer from memory of the earlier item.",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "final:2",
+   "problem": "The absolute wording marks this as the wrong option without course knowledge.",
+   "status": "fixed",
+   "change": "Option now claims sleep consolidation is the agreed explanation; feedback matches. For same-number-right, the encoding variability option in this question is now wrong (2 right answers), the delayed-test question has 4 and the vaccine question has 2; answers and feedback updated."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "what-the-spacing-effect-is exercise",
+   "problem": "The items state their timing outright, so the sort needs almost no judgement.",
+   "status": "fixed",
+   "change": "Replaced two obvious plans with borderline ones (reviews split by short breaks in one evening; three sessions on different topics never revisited) and extended the explanation. A written reason was not added, because the sort exercise has no field for one."
+  },
+  {
+   "round": "blind answers",
+   "severity": "minor",
+   "where": "obstacles:assessment:2",
+   "problem": "The wrong options were the longest ones.",
+   "status": "fixed",
+   "change": "Shortened one wrong option."
+  }
+ ],
+ "couldNotVerify": [
+  "Study figures (Lindsey 2014, Latimier 2021, Cepeda 2008) checked from knowledge, not re-fetched online.",
+  "Exercise code was checked by reading, not run."
+ ]
+}

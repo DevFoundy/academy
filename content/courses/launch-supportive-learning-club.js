@@ -221,16 +221,16 @@ A club is an answer. Write down who is struggling to learn what, in what situati
               prompt: "What is the most useful thing to suggest first?",
               options: [
                 "Design posters and start promoting straight away, since the room and logo show the club is serious",
-                "Cancel the room booking and give up on the idea, because he started in the wrong order",
-                "Write down who the club is for, what they struggle with and what is missing, then check this with a few of them",
-                "Ask the students' union to make attendance count towards course credit",
+                "Run one trial Friday first, then ask the people who came what they thought of the evening",
+                "Write down who the club is for and what they struggle with, then check this with a few of them",
+                "Survey students on which Friday evening activities they would enjoy most, then plan around the winner",
               ],
               answer: 2,
               feedback: [
                 "Promotion before purpose risks attracting nobody, or the wrong people, because nobody has checked what Friday evenings or hacking offer them.",
-                "There is no need to abandon the idea. The format may turn out to fit; he just needs to test it against a real need.",
+                "Only people who are free on Fridays and already like the idea would come, so he would not hear from those it does not suit.",
                 "Correct: a clear need statement and a quick check with real people tell him whether Friday hack nights fit, and what to change if not.",
-                "Credit changes why people come and does not tell him what they need.",
+                "This assumes Friday evenings are right and collects preferences. He still would not know what students struggle with.",
               ],
               explain: "Start from the need and test the assumptions. The existing plan can then be kept, adapted or dropped on evidence.",
             },
@@ -239,7 +239,7 @@ A club is an answer. Write down who is struggling to learn what, in what situati
               prompt: "Why is a specific need statement more useful than \"our club is for everyone\"?",
               options: [
                 "Because a specific club stays small, which makes it easier for volunteers to manage",
-                "Because it gives organisers a clear, fair reason to turn away people who do not fit the description when the room gets full",
+                "Because it gives organisers a clear, fair reason to turn away people who do not fit",
                 "Because a narrow audience makes it easier to fill the room in the first few weeks",
                 "Because it lets you design for real situations while still welcoming others",
               ],
@@ -311,7 +311,7 @@ Before each conversation, say who you are, why you are asking, what you will not
 
 ## How many conversations?
 
-There is no magic number. A practical sign is that new conversations mostly repeat what you have already heard; qualitative researchers sometimes call this point *saturation*. In one well-known interview study (Guest, Bunce and Johnson, 2006), most themes had appeared within the first twelve interviews, though that was a single study with one population, not a rule for your club. Check also that you have heard from each group on your list, especially the people who are hardest to reach.
+There is no magic number. A practical sign is that new conversations mostly repeat what you have already heard; qualitative researchers sometimes call this point *saturation*. In one well-known interview study (Guest, Bunce and Johnson, 2006), most themes had appeared within the first twelve interviews, though that was a single study of women in two West African countries, not a rule for your club. Check also that you have heard from each group on your list, especially the people who are hardest to reach.
 
 :::example Illustrative scenario: Eastgate listens
 Nadia recruits Kofi, a fictional retired maths teacher who helps at the library's digital skills drop-in, to share the listening. Over three weeks they hold eleven short conversations: six adults using the library computers for online courses, two people who had started and abandoned online courses, a parent who studies after her children's bedtime, Helen, the library's community programmes officer, and a volunteer who runs a nearby job club.
@@ -384,7 +384,7 @@ Hear from a deliberate mix of people, ask about real past experience, and treat 
                 "\"Would you come to a weekly evening help session if we started one?\"",
                 "\"Wouldn't it be useful to have somewhere to get help when you're stuck?\"",
                 "\"Tell me about the last time you got stuck while learning. What did you do?\"",
-                "\"How many hours a week would you realistically be able to commit to a learning club like the one we are planning?\"",
+                "\"How many hours a week would you be able to give to our learning club?\"",
               ],
               answer: 2,
               feedback: [
@@ -463,7 +463,7 @@ Sometimes themes disagree. Half of your conversations ask for quiet working time
 
 A finding links evidence to a design implication:
 
-> **Finding:** Most of the people we spoke to who stopped learning did so after getting stuck alone (7 of 11 conversations). **Implication:** The club's core offer should be reliable help with being stuck, not new content.
+> **Finding:** Being stuck alone with nobody to ask came up in most of our conversations (7 of 11). **Implication:** The club's core offer should be reliable help with being stuck, not new content.
 
 Writing findings this way keeps you honest. If you cannot point to evidence, it is an assumption, and you should label it as one. If you cannot name an implication, the theme may be interesting but not important for design.
 
@@ -530,7 +530,7 @@ Turn notes into themes, sort needs from preferences and constraints, write findi
 - "My son won't ask for help in front of others." (parent)
 - "We'd love a club with prizes!" (pupil, 11)
 
-1. Break the notes into single observations and group them into two or three themes. Name each theme with a short sentence and say how many people it came from.
+1. Break the notes into single observations and group them into two to four themes. Name each theme with a short sentence and say how many people it came from.
 2. Label each theme as a need, a preference or a constraint.
 3. Write two findings in the form "We heard [evidence], so the design should [implication]".
 4. Name one thing you would check back with the people you listened to.`,
@@ -541,7 +541,7 @@ Turn notes into themes, sort needs from preferences and constraints, write findi
 - **Links evidence to an implication** in each finding, without overclaiming from one person.
 - **Notices who is missing**, for example that only one pupil who stopped was heard, and plans to check back.
 
-**Example answer (one of many good ones):** Themes: "Parents can't help with current methods" (2 people, need); "Some children avoid asking in front of others" (2 people, need); "Thursdays clash with work" (1 person, constraint); "Prizes" (1 person, preference). Finding 1: "We heard two parents say the methods have changed, so the design should include short explanations of current methods that parents can use at home." Finding 2: "We heard that older pupils took over tables and that one child won't ask in front of others, so the design should include a quieter table and a private way to ask for help." Check back: whether a non-Thursday evening suits the parents who work late.`,
+**Example answer (one of many good ones):** Themes: "Parents can't help with current methods" (1 person, need); "Some children need a calm, private way to ask for help" (2 people: one parent and one pupil, need); "Thursdays clash with work" (1 person, constraint); "Prizes" (1 person, preference). Finding 1: "We heard one parent say the methods have changed, so we should check whether other parents find the same before planning short explanations of current methods." Finding 2: "We heard that older pupils took over tables and that one child won't ask in front of others, so the design should include a quieter table and a private way to ask for help." Check back: whether other parents struggle with current methods, and whether a non-Thursday evening suits the parent who works late.`,
           },
           check: [
             {
@@ -551,7 +551,7 @@ Turn notes into themes, sort needs from preferences and constraints, write findi
               prompt: "How should these themes be weighed?",
               options: [
                 "Follow the majority and plan monthly social events, because eight people asked for them and just two raised debugging",
-                "Ignore the two who left, because the club is for alumni who finished",
+                "Set debugging aside for now, because two people are too few to show a real need",
                 "Treat socials as a preference and debugging as a possible core need, since it made people leave",
                 "Combine them by running monthly social events themed around debugging, so that both groups get what they asked for at the same time",
               ],
@@ -571,7 +571,7 @@ Turn notes into themes, sort needs from preferences and constraints, write findi
                 "Because it separates what you heard from what it means, exposing claims with no evidence",
                 "Because a longer, more detailed summary is more convincing to funders and partners",
                 "Because implications matter more than evidence, so decide them first and gather evidence afterwards",
-                "Because once findings are written this way they are clear enough that you no longer need to share them back with the people you listened to",
+                "Because findings written this way are clear enough that you need not share them back",
               ],
               answer: 0,
               feedback: [
@@ -603,16 +603,16 @@ Turn notes into themes, sort needs from preferences and constraints, write findi
             prompt: "What would most improve his starting point?",
             options: [
               "Add detail about the club's name, logo and prizes for pupils who attend every week",
-              "Make the club invitation-only so that only the most able pupils attend",
-              "Rewrite it as a need statement about which pupils struggle with what, then test it with pupils and staff",
-              "Keep the statement as it is, because a club open to everyone cannot be wrong",
+              "Ask teachers which pupils are keenest on coding, and write the statement around them",
+              "Say which pupils struggle and with what, then test that need with pupils and staff",
+              "Keep the statement, but survey pupils on which lunchtimes would suit them best",
             ],
             answer: 2,
             feedback: [
               "Branding and prizes are format details. They do not tell him what pupils need, and prizes can change why pupils come.",
-              "Restricting entry to the most able pupils is gatekeeping and has no basis in any need he has identified.",
+              "Keen pupils are the easiest to find. The statement still would not say who struggles, or with what.",
               "Correct: a specific need statement leaves room for design and gives him something to test with pupils and staff.",
-              "\"Open to everyone\" combined with a fixed format is a solution in disguise. It may suit nobody in particular.",
+              "This tests the timetable, not the need. \"Open to everyone\" with a fixed format is still a solution in disguise.",
             ],
             explain: "Start with a specific need statement and test its assumptions before fixing a format.",
           },
@@ -640,7 +640,7 @@ Turn notes into themes, sort needs from preferences and constraints, write findi
             type: "single",
             prompt: "In a needs assessment, why is it important to seek out people who tried something similar and stopped?",
             options: [
-              "Because they are usually the most enthusiastic future members, so recruiting them first gives the club an energetic start",
+              "Because they are usually the keenest future members, so recruit them first",
               "Because people who stopped are more willing to fill in long, detailed questionnaires",
               "Because their needs should take priority over everyone else's in the design",
               "Because they know where current options fail and are easy to overlook",
@@ -662,15 +662,15 @@ Turn notes into themes, sort needs from preferences and constraints, write findi
           },
           {
             type: "order",
-            prompt: "Put these stages of the first module's work in order.",
+            prompt: "Put these stages of the first module's work in order, starting from the founders' first idea.",
             items: [
-              "Write a need statement and a hypothesis with marked assumptions",
-              "Choose a deliberate mix of people to listen to",
-              "Hold conversations about real past experience, with consent",
-              "Group observations into themes and sort them into needs, preferences and constraints",
-              "Write findings and decide who the club is for and not for yet",
+              "Write a first need statement and mark its untested assumptions",
+              "Choose a deliberate mix of people who can test those assumptions",
+              "Hold conversations with the people you chose about real past experience",
+              "Group the observations from the conversations into themes and sort them",
+              "Write findings from the themes and decide who the club is for and not for yet",
             ],
-            explain: "You start with a testable hypothesis, decide whom to hear, listen, make sense of the notes, and only then decide on scope.",
+            explain: "Each stage uses the one before it. You start with a need statement you can test, decide whom to hear, listen, make sense of the notes, and only then decide on scope.",
           },
           {
             type: "short",
@@ -800,8 +800,8 @@ A specific mission, an honest scope and a short charter, backed by recorded desi
               ["\"Empowering learners through innovation\"", "\"A weekly evening where adults learning to code work alongside each other and get unstuck\""],
               ["\"Every member will be job-ready in a year\"", "\"We help members keep learning and build a portfolio at their own pace\""],
               ["\"Open to all, anytime, anywhere\"", "\"For adults teaching themselves to code; Thursdays 19:30 to 21:00, at the library and online\""],
-              ["\"Our values: respect and excellence\"", "\"Respect: every question is welcome, including the same question twice\""],
-              ["\"Decisions are made by the club\"", "\"Co-founders decide day-to-day matters; guideline changes need members' consent at a session\""],
+              ["\"Our values: respect and excellence\"", "\"Every question is welcome, including the same question twice\""],
+              ["\"Everyone has a say in how things run\"", "\"Co-founders decide day-to-day matters; guideline changes need members' consent at a session\""],
             ],
             explain:
               "Each rewrite replaces an abstract or unrealistic phrase with something specific: a picture of the activity, an achievable promise, a clear audience and schedule, an observable behaviour, and a named way of deciding.",
@@ -812,7 +812,7 @@ A specific mission, an honest scope and a short charter, backed by recorded desi
               prompt: "Why should a club charter include a \"what we do not offer\" section?",
               options: [
                 "To discourage people from joining unless they are sure the club will suit them",
-                "To set fair expectations for members and protect volunteers from being stretched into roles they are not prepared for",
+                "To set fair expectations and keep volunteers from being overstretched",
                 "So the club can turn down any request it finds inconvenient",
                 "To make the charter look official and thorough to partners and funders",
               ],
@@ -1013,7 +1013,7 @@ Choose the format your findings support, a cadence your team can sustain, and a 
 
 | | In person | Online | Hybrid |
 |---|---|---|---|
-| Strengths | Easy conversation, shared space, informal help, fewer screen fatigue issues | No travel, wider reach, works across distances and some access needs | Reaches both groups |
+| Strengths | Easy conversation, shared space, informal help, less screen fatigue | No travel, wider reach, works across distances and some access needs | Reaches both groups |
 | Weaknesses | Travel, cost, venue access, timing, safety getting home | Harder to build connection, depends on devices and connection, easy to drift | Hardest to run well; online members can become an afterthought |
 | Needs | An accessible venue and a plan for arrival and leaving | A reliable platform, a host, clear norms for cameras and chat | Extra roles, good audio, and deliberate design for both groups |
 
@@ -1175,17 +1175,17 @@ Modality and access decide who can take part. Choose them from your findings, de
               "A workplace learning circle for new data analysts has drafted this mission: \"Driving excellence and innovation across the organisation through data.\"",
             prompt: "What is the main problem with this mission?",
             options: [
-              "It is too short to be taken seriously by managers, who expect a mission statement to set out several detailed goals and measures",
+              "It is too short for managers, who expect a mission to set out several detailed goals",
               "It does not say who the circle is for, what members do together, or what that helps them do",
-              "It does not mention the organisation's name",
-              "It should promise that every member will be promoted within a year",
+              "It does not say which data tools the analysts will learn to use",
+              "It does not set a target, such as a number of members or sessions in the first year",
             ],
             answer: 1,
             feedback: [
               "A good mission is short. Detailed goals belong elsewhere, such as in the charter or measurement plan.",
               "Correct: it could describe almost anything. A prospective member cannot picture what happens or recognise that it is for them.",
-              "The name can appear elsewhere. The problem is the abstract content.",
-              "Promising outcomes the circle cannot control sets it up to fail and adds pressure.",
+              "Tools can change from term to term. The missing parts are who the circle is for, what members do and why.",
+              "Targets belong in a measurement plan. Adding a number would still leave readers unable to picture the circle.",
             ],
             explain: "A useful mission names who the club is for, what members do together and what that helps them do.",
           },
@@ -1399,14 +1399,14 @@ Seed the non-negotiables and a reporting path that does not rely on one person, 
               options: [
                 "Add at least one other named contact outside the core team, and more than one way to report",
                 "Ask members to raise concerns publicly in the main channel, so that everything is open and transparent",
-                "Remove the reporting path, since nobody has used it",
+                "Keep the one route, but let members send their message to the lead anonymously",
                 "Ask the lead maintainer to promise to handle every report fairly, including reports about their own behaviour",
               ],
               answer: 0,
               feedback: [
                 "Correct: a second contact outside the core team, and more than one route, means members can report concerns about anyone, including the lead.",
                 "Public reporting can expose people and deter reports, especially about powerful members.",
-                "An unused path may be a sign that people do not trust it, not that it is unneeded.",
+                "Anonymity may help some people report, but the message still goes to the person the concern is about.",
                 "Nobody can fairly handle reports about themselves, however well-intentioned they are.",
               ],
               explain: "A reporting path must work even when the concern is about the person who runs the club.",
@@ -1519,7 +1519,7 @@ If you cannot answer these, do not open the club to under-18s until a host organ
 :::example Illustrative scenario: a message on the online table
 Helen, the library's designated safeguarding lead, agrees to be the club's designated contact, with the library's duty manager as deputy for evenings.
 
-During an early pilot session, a member on the online table types in a private chat to Tariq that things at home are frightening and that they do not want to go back tonight. Tariq does not ask questions or promise to keep it secret. He replies that he is glad they told him, asks whether they are in danger right now, and explains that he will pass this to the person whose job is to help. He writes down their exact words and the time, phones the duty manager using the number in the plan, and follows the duty manager's instructions. He tells nobody else.
+During an early pilot session, a member on the online table types in a private chat to Tariq that things at home are frightening and that they do not want to go back tonight. Tariq does not press for details or promise to keep it secret. He replies that he is glad they told him, asks whether they are in danger right now, and explains that he will pass this to the person whose job is to help. He writes down their exact words and the time, phones the duty manager using the number in the plan, and follows the duty manager's instructions. He tells nobody else.
 :::
 
 ## Template: club safeguarding plan outline
@@ -1601,14 +1601,14 @@ note from a parent.
                 "Two sixteen-year-olds ask whether they can join an adult learning club that meets at a community centre. The club's founders are keen to say yes.",
               prompt: "What should the founders do first?",
               options: [
-                "Say yes straight away, because learning is good for everyone, the club is friendly and the two young people are clearly keen and capable",
+                "Say yes on a trial basis, as long as both of them sit with a founder at every session",
                 "Say no, because adding under-18s would change the club's purpose for its adult members",
                 "Ask the young people's parents to sign a form, then let them join the next session",
                 "Ask the centre's safeguarding lead what its policy requires before deciding",
               ],
               answer: 3,
               feedback: [
-                "Good intentions are not enough. The organisation's policy and local law may set specific requirements.",
+                "Sitting with a founder is an arrangement the founders made up. The organisation's policy and local law may set different requirements.",
                 "Their age need not change the club's purpose. The policy decides what is needed, and joining may be possible with the right arrangements.",
                 "A form invented by the founders may not meet the policy's requirements. Ask first.",
                 "Correct: the host organisation's policy and local law decide what is required, so the founders ask before deciding.",
@@ -1641,7 +1641,7 @@ note from a parent.
             "If someone discloses thoughts of self-harm, ask directly about their safety, stay with them, give a crisis line and tell the designated contact the same day.",
           ],
           resources: [
-            { title: "Keeping children safe in out-of-school settings: code of practice (GOV.UK, England)", url: "https://www.gov.uk/government/publications/keeping-children-safe-in-out-of-school-settings-code-of-practice", note: "Official example for community clubs and activities with children in England; use your own country's equivalent" },
+            { title: "Out-of-school settings: safeguarding guidance for providers (GOV.UK, England)", url: "https://www.gov.uk/government/publications/keeping-children-safe-in-out-of-school-settings-code-of-practice", note: "Official example for community clubs and activities with children in England; use your own country's equivalent" },
             { title: "Working together to safeguard children (GOV.UK, England)", url: "https://www.gov.uk/government/publications/working-together-to-safeguard-children--2", note: "Statutory child safeguarding guidance in England; other countries have their own" },
             { title: "Care and support statutory guidance, chapter 14: Safeguarding (GOV.UK, England)", url: "https://www.gov.uk/government/publications/care-act-2014-supporting-implementation/care-and-support-statutory-guidance#safeguarding-2", note: "Adult safeguarding in England, including seeking the adult's consent and weighing their wishes against risk (paragraphs 14.95 to 14.96)" },
             { title: "Supporting someone with suicidal thoughts (Samaritans)", url: "https://www.samaritans.org/how-we-can-help/if-youre-worried-about-someone-else/supporting-someone-suicidal-thoughts/", note: "Why asking directly helps, and how to support someone" },
@@ -1779,14 +1779,14 @@ Members' details              | M          | M      | -                       |
               prompt: "What does it mean for a club's risk assessment to be proportionate?",
               options: [
                 "It covers every conceivable risk in full detail, however unlikely",
-                "It is skipped for small clubs, because they have no real risks",
+                "It covers the risks that have already caused the club a problem, and leaves the rest until they do",
                 "It is copied from a large organisation's template, so that nothing is missed",
                 "The effort matches the size of the risks: a short, useful register that is kept up to date",
               ],
               answer: 3,
               feedback: [
                 "Covering every conceivable risk produces a document nobody uses.",
-                "Small clubs still have real risks, such as online intrusions or lone working.",
+                "A risk can be serious before it happens, such as an online intrusion or someone locking up alone.",
                 "Generic templates miss a club's real risks and add irrelevant ones.",
                 "Correct: proportionate means effort that matches the risks, in a form the team will actually use and review.",
               ],
@@ -1800,14 +1800,14 @@ Members' details              | M          | M      | -                       |
               options: [
                 "Stop collecting addresses and birth dates, delete those held, and use the host's system",
                 "Move the spreadsheet to a password-protected folder and turn on two-step verification for the account",
-                "Ask members to promise not to share the spreadsheet",
-                "Keep everything as it is for now, but review the spreadsheet carefully once a year to check that every member's details are still accurate, complete and up to date",
+                "Ask every organiser to sign an agreement to keep the spreadsheet private",
+                "Review the spreadsheet once a year, correcting any details that are out of date",
               ],
               answer: 0,
               feedback: [
                 "Correct: removing unnecessary data removes the risk entirely, and the host's system is a safer place for what remains.",
                 "Better account security reduces risk a little, but the club still holds data it does not need in a personal account.",
-                "A promise from members does not address where or why the data is held.",
+                "An agreement does not change what is held or where. The club would still keep data it has no reason to have.",
                 "Reviewing accuracy does nothing about the risk of holding unneeded personal data.",
               ],
               explain: "Look for the strongest control: removing a risk beats reducing it. Data you do not collect cannot leak.",
@@ -1871,14 +1871,14 @@ Members' details              | M          | M      | -                       |
             type: "single",
             prompt: "Why should a new club's reporting path name someone outside the day-to-day organising team?",
             options: [
-              "Because members are not allowed to report concerns directly to the people who organise the club",
+              "So that members with a serious concern can go around the club's own process",
               "So members can raise concerns about the organisers themselves",
               "So that organisers do not have to deal with concerns themselves and can focus on running sessions",
               "Because outside contacts tend to be more experienced than organisers, so members trust their judgement more",
             ],
             answer: 1,
             feedback: [
-              "Members can report to organisers. The point is to give them another option.",
+              "The outside contact is part of the club's reporting path, not a way around it.",
               "Correct: an outside contact makes reporting possible even when the concern involves an organiser, and avoids a single point of failure.",
               "Organisers still handle many concerns. The outside contact is an additional route.",
               "Experience varies. The reason is independence and reliability.",
@@ -1900,7 +1900,7 @@ Members' details              | M          | M      | -                       |
           {
             type: "fill",
             prompt: "Besides a designated contact, a club safeguarding plan should name a ____, so that concerns can always be passed on promptly.",
-            accept: ["deputy", "deputy contact", "deputy designated contact", "backup contact", "second contact"],
+            accept: ["deputy", "deputy contact", "deputy designated contact", "backup", "back-up", "backup contact", "second contact"],
             explain: "A deputy covers absence, evening sessions and situations where the designated contact is involved.",
           },
           {
@@ -2036,16 +2036,16 @@ Your first members shape the club. Reach the people your findings named, through
                 "A new reading club for adult literacy learners has twenty places. The founders plan to open sign-ups at 9 am on a weekday through an online form and give places to the first twenty people.",
               prompt: "What is the main problem with this approach?",
               options: [
-                "It favours people who are online, free at 9 am on a weekday and confident with forms, who may not be the people the club most aims to serve",
-                "Twenty is too many people for any reading club",
-                "Online forms cannot be used for sign-ups",
+                "It favours people who are online and free at 9 am, not those the club most aims to serve",
+                "Twenty places may be too few for a new club, so many people who want to join will miss out",
+                "It has no waitlist, so the founders cannot fill places when people drop out",
                 "It does not test applicants' reading levels, so the group may not be well matched",
               ],
               answer: 0,
               feedback: [
                 "Correct: first come, first served through an online form at a fixed time rewards exactly the people least likely to need the club.",
-                "Capacity depends on helpers and format. The issue here is fairness of allocation.",
-                "Online forms can be useful, but they should not be the only route for this audience.",
+                "A cap depends on helpers and format, and twenty may be right. The issue is who gets the places, not how many there are.",
+                "A waitlist would help later, but it would fill up in the same unfair way. The issue is who can get a place at all.",
                 "A reading test would add a barrier and could feel like gatekeeping. The issue is who can get through the door.",
               ],
               explain: "Choose an allocation method, and sign-up routes, that work for the people the club is for.",
@@ -2054,15 +2054,15 @@ Your first members shape the club. Reach the people your findings named, through
               type: "single",
               prompt: "Why should a founding-member invitation say that the first sessions are a pilot?",
               options: [
-                "So that members do not expect the first sessions to be especially useful, and will not be disappointed if they turn out to be disorganised or poorly prepared",
-                "So that organisers do not have to prepare properly",
+                "So that members do not expect the first sessions to be useful or well prepared",
+                "So that organisers can leave the session plan open and let members decide on the night",
                 "Because people shaping something new forgive rough edges and say what is not working",
                 "Because a pilot label lets the club drop any members who do not suit it once the pilot has ended",
               ],
               answer: 2,
               feedback: [
                 "Pilot sessions should still be useful. The point is honesty about change.",
-                "Pilots need careful preparation, including feedback methods.",
+                "Pilots need careful preparation, including feedback methods. Members shape the club through their feedback, not by filling an empty plan.",
                 "Correct: honesty about pilot status sets fair expectations and invites useful feedback.",
                 "A pilot tests the club's design, not its members. The point is honesty about change and inviting feedback.",
               ],
@@ -2171,7 +2171,7 @@ In a new club, organisers set the norms, the welcome must work for the whole gro
               ["Newcomer FAQ", "Drafted from the questions people asked in needs-assessment conversations"],
               ["First-contribution menu", "Includes club-shaping tasks such as suggesting a guideline or testing joining instructions"],
               ["Welcome message", "A \"before you come\" note that says everyone is new and who to look for"],
-              ["Check-ins", "Every member checked in with after the first and third sessions"],
+              ["Check-ins", "Everyone contacted after the first and third sessions, not just a few newcomers"],
             ],
             explain:
               "Each adaptation solves a problem created by a club with no insiders: no experienced buddies, no history of questions, no existing work, no familiar faces, and everyone still deciding whether to stay.",
@@ -2184,14 +2184,14 @@ In a new club, organisers set the norms, the welcome must work for the whole gro
               prompt: "What would help most?",
               options: [
                 "Tell the new colleagues that it takes time and they will fit in eventually",
-                "Close the circle to newcomers until the next financial year, so that the founding members can keep building on the strong group they have formed together",
-                "Ask founding members to partner the newcomers, explain the circle's in-jokes and routines in a short note, and plan a regular intake point",
+                "Send the newcomers the notes from the first two months, so that they can catch up on what they missed",
+                "Ask founding members to partner newcomers, write down in-jokes and routines, and plan regular intakes",
                 "Split the newcomers into a separate circle of their own",
               ],
               answer: 2,
               feedback: [
                 "Waiting passively leaves the newcomers outside. The group needs to change what it shows them.",
-                "Closing the circle confirms the feeling that it is closed.",
+                "Notes help, but nobody is bringing the newcomers in, and past notes do not explain the group's in-jokes and habits.",
                 "Correct: giving founding members a welcoming role, writing down what insiders know and planning intakes opens the group up.",
                 "A separate circle avoids the problem rather than fixing it, and splits the community.",
               ],
@@ -2204,14 +2204,14 @@ In a new club, organisers set the norms, the welcome must work for the whole gro
                 "Because there are no established members yet, so members copy the organisers",
                 "Because organisers are usually the most skilled people present, so members defer to them",
                 "Because members in a new club cannot suggest norms until they have attended for a while",
-                "Because the organisers will be judged on attendance figures by the host organisation at the end of the first term, so they must lead every activity",
+                "Because organisers write the guidelines, and new members look to those before anything else",
               ],
               answer: 0,
               feedback: [
                 "Correct: with no insiders to copy, the organisers' behaviour becomes the club's norm very quickly.",
                 "Skill is not the point. Organisers are the only visible model of how the club works.",
                 "Members can and should shape norms from the start. Organisers' behaviour is simply the first example they see.",
-                "Attendance figures are not the reason, and leading every activity would concentrate the club on the organisers.",
+                "People notice what organisers do more than what a document says, and members should help to shape the guidelines.",
               ],
               explain: "In a new club, organisers are the only established example, so members copy them.",
             },
@@ -2346,7 +2346,7 @@ Plan the first session around what people leave with: purpose, connection, a sma
               prompt: "What is the main risk of this plan?",
               options: [
                 "Forty minutes is too short to cover the hardest topics, so students may leave confused",
-                "It turns the first session into a lecture, leaving little time to meet each other, make progress or learn how the group works",
+                "It turns the first session into a lecture, with little time to connect or progress",
                 "Students may not be able to follow the slides without a printed handout to annotate",
                 "Question time at the end may be too short for everyone's questions on the hard topics",
               ],
@@ -2398,15 +2398,15 @@ Plan the first session around what people leave with: purpose, connection, a sma
             prompt: "What is the most useful response for future intakes?",
             options: [
               "Hold places for under-reached groups, use a draw, reach out through other trusted messengers, and explain the method",
-              "Nothing: the club filled quickly, which shows that the outreach worked",
-              "Ask the current members to leave so that others can join",
+              "Raise the number of places next time, so that more people from outside the founders' network get in",
+              "Advertise more widely next time, and keep giving places to the first people who reply",
               "Open sign-ups at midnight next time, so that people who work during the day get a fairer chance at a place, and keep first come, first served as the method",
             ],
             answer: 0,
             feedback: [
               "Correct: fairer allocation, wider outreach and transparency help the club reach the people it was designed for.",
-              "Filling quickly from one network shows the invitation reached the founders' circle, not that it reached the people the club is for.",
-              "Removing members would be unfair. The fix is in how future places are allocated.",
+              "More places would probably fill from the same network, because the invitation still travels the same way.",
+              "Wider outreach helps, but giving places to the first replies still favours people who are online and well connected.",
               "Changing the time still rewards whoever happens to see the invitation first.",
             ],
             explain: "First come, first served favours the best connected. Use fairer methods and outreach that matches your findings.",
@@ -2415,7 +2415,7 @@ Plan the first session around what people leave with: purpose, connection, a sma
             type: "multi",
             prompt: "Which of these belong in a founding-member invitation? Select all that apply.",
             options: [
-              "A request for the applicant's employer and salary",
+              "A request for each applicant's home address",
               "That the first sessions are a pilot and will change",
               "Day, time, time zone and place or link",
               "A promise that everyone who applies will get a place",
@@ -2475,14 +2475,14 @@ Plan the first session around what people leave with: purpose, connection, a sma
             options: [
               "Stop the whole session until the microphone is fixed, so that nobody is disadvantaged",
               "Carry on in the room and email online members an apology afterwards",
-              "Ask online members to leave and come back next week",
-              "The online host moves online members to the chat or a phone line and shared document, and the room continues",
+              "Carry on in the room, and have the online host type a summary for online members at the end",
+              "The online host moves online members to the chat and shared document, and the room goes on",
             ],
             answer: 3,
             feedback: [
               "Stopping everything wastes everyone's evening when a workaround exists.",
               "Carrying on without the online members leaves them as spectators for the rest of the evening.",
-              "Sending people away gives a poor first impression and excludes those who cannot attend in person.",
+              "A summary at the end tells online members what they missed. It does not let them take part tonight.",
               "Correct: a prepared fallback keeps online members included while the room continues.",
             ],
             explain: "Decide plan B in advance: a fallback channel run by the online host keeps everyone included.",
@@ -2600,17 +2600,17 @@ Choose a peer learning format that fits the goal, give clear instructions, ask b
                 "In a high school revision club, one student answers every question before others have had a chance to think. Two students have stopped speaking.",
               prompt: "Which facilitation move is best?",
               options: [
-                "Ask the confident student to stay away for a few weeks so the quieter students can build confidence",
-                "Introduce structured turns, such as a round or timed pairs, and give the confident student a role such as asking questions or keeping time",
+                "Speak to the confident student privately after the session and ask them to answer fewer questions",
+                "Use structured turns, such as a round, and give the confident student a role such as timekeeper",
                 "Call on the quiet students by name in front of the group until they answer",
-                "Do nothing, because confident students help the club by giving quick answers that save everyone time and keep the session moving",
+                "Wait a little longer after each question, then take the first hand that goes up",
               ],
               answer: 1,
               feedback: [
-                "Excluding the student punishes enthusiasm and does not teach the group to share airtime.",
+                "A quiet word may help a little, but the group still has no way to share airtime, and the student has no useful role instead.",
                 "Correct: structure shares airtime without embarrassing anyone, and a new role redirects the confident student's energy.",
                 "Putting quiet students on the spot can raise anxiety and make them less likely to speak.",
-                "Quick answers stop others from thinking, and the quieter students are already withdrawing.",
+                "Thinking time helps, but taking the first hand still favours the student who always answers.",
               ],
               explain: "Use structure to share airtime, and give confident members roles that support others' learning.",
             },
@@ -2620,7 +2620,7 @@ Choose a peer learning format that fits the goal, give clear instructions, ask b
               options: [
                 "Two people a few steps apart, so that help is a stretch rather than a leap",
                 "A complete beginner with the most experienced member, so the beginner learns from the best",
-                "Two complete beginners who are both stuck on the same unfamiliar topic, so that neither of them feels embarrassed about how little they know yet",
+                "Two complete beginners who are both stuck on the same topic, so that neither feels embarrassed",
                 "The two members who know each other best, so they feel safe asking questions",
               ],
               answer: 0,
@@ -2692,9 +2692,9 @@ The common mistake is enthusiasm: adding mentoring, a challenge and a showcase i
 | Showing work by choice, in several formats | Required presentations in front of everyone |
 
 :::example Illustrative scenario: Eastgate's first-term layers
-Nadia is excited about adding everything at once. Kofi asks who would own each layer. They agree to one layer in the first term: an optional, collaborative "build one small thing" challenge from week five to week seven, with three tiers, from "change the colours on a tutorial page" to "build a small tool for someone you know". There is no leaderboard; the closing round each week celebrates progress and help given.
+Nadia is excited about adding everything at once. Kofi asks who would own each layer. They agree to add layers one after the other, with an owner for each. First comes an optional, collaborative "build one small thing" challenge from week five to week seven, owned by Kofi, with three tiers, from "change the colours on a tutorial page" to "build a small tool for someone you know". There is no leaderboard; the closing round each week celebrates progress and help given.
 
-Week ten becomes an optional share evening. Members can give a three-minute share, put a screenshot and a paragraph on the club's online gallery, or simply come and watch. Sofia agrees to own the share evening.
+Once the challenge has finished, week ten becomes an optional share evening. Members can give a three-minute share, put a screenshot and a paragraph on the club's online gallery, or simply come and watch. Sofia agrees to own the share evening.
 
 Mentoring waits for the second term, when Mei, a fictional founding member with years of experience in a related field, offers to coordinate it with support from the library.
 :::
@@ -2754,16 +2754,16 @@ Add mentoring, challenges and showcases one at a time, when a need, an owner and
               prompt: "What is the best advice?",
               options: [
                 "Go ahead with all three, since enthusiasm is high and members will appreciate the extra opportunities, even if things are a little rushed at first",
-                "Add only the hackathon, because competition will motivate members",
+                "Add only the showcase next week, since it happens once and needs less setup than the others",
                 "Get the core sessions running reliably first, then add one layer that answers a named need and has an owner other than the two organisers",
-                "Cancel the core sessions and run only the three new layers",
+                "Delay all three by a month, then start them together once the two organisers have had time to plan",
               ],
               answer: 2,
               feedback: [
                 "Three new layers on top of unreliable sessions, run by the same two people, risks burning out the organisers and weakening everything.",
-                "Competition may not suit the need, and the core sessions still need attention first.",
+                "One layer is better than three, but it has no named need or separate owner yet, and the core sessions still start late.",
                 "Correct: reliable core sessions come first, then one layer at a time, each with an owner and a reason.",
-                "The core sessions are the backbone of the club. Layers support them, not replace them.",
+                "A delay does not make the core sessions reliable, and three layers at once would still rest on the same two people.",
               ],
               explain: "Add support layers one at a time, once core sessions are reliable and someone has capacity to own each layer.",
             },
@@ -2919,14 +2919,14 @@ A good term plan has an arc, a steady rhythm, built-in revisiting, rest and revi
                 "The club has failed to build trust and should be redesigned before the term goes any further",
                 "The founders recruited people whose goals do not fit the club, so they should recruit again",
                 "Friction after polite early weeks is normal; revisit the guidelines together",
-                "The organisers should ban discussion of the chat channel to restore the calm and friendly atmosphere of the first few sessions",
+                "The organisers have been too relaxed, and should now set the rules for the chat channel themselves",
               ],
               answer: 2,
               feedback: [
                 "Friction at this stage is common and is not a sign of failure.",
                 "Disagreement does not mean the wrong people joined. It often means they feel comfortable enough to speak.",
                 "Correct: as people relax, differences surface. Revisiting the guidelines turns friction into shared norms.",
-                "Banning the topic suppresses the disagreement instead of resolving it.",
+                "Friction at this stage is expected, not a sign of lax organisers. Setting rules for members misses the chance to agree shared norms.",
               ],
               explain: "Some friction after the first weeks is a normal part of group development and a cue to revisit agreements.",
             },
@@ -2971,7 +2971,7 @@ A good term plan has an arc, a steady rhythm, built-in revisiting, rest and revi
               "In an online study club for nursing students, the facilitator explains each topic for most of the session while members listen with cameras off. Attendance is falling.",
             prompt: "Which change best applies this module?",
             options: [
-              "Require every member to switch their camera on, so that they pay closer attention to the explanations and the facilitator can see who is following",
+              "Require every member to switch their camera on, so that they pay closer attention",
               "Make the explanations shorter but keep the same structure",
               "Record the explanations so members can watch them at their own pace before the session",
               "Keep explanations brief and switch to peer formats such as explain-back in pairs",
@@ -3009,16 +3009,16 @@ A good term plan has an arc, a steady rhythm, built-in revisiting, rest and revi
             type: "single",
             prompt: "Why does a regular two-minute recall question in the opener help members learn?",
             options: [
-              "Because recalling earlier learning after a gap helps it stick, as work on the testing effect and spacing suggests",
-              "Because it lets organisers grade members' progress",
-              "Because it fills time while late members arrive",
+              "Because recalling earlier learning after a gap helps it to stick in memory",
+              "Because hearing the answers again, soon after learning them, is what fixes them in memory",
+              "Because a quick, easy task settles members so that they concentrate for the rest of the session",
               "Because it shows who has not practised at home, so organisers can remind them",
             ],
             answer: 0,
             feedback: [
               "Correct: retrieval after a gap supports memory, and it fits easily into the club's rhythm.",
-              "Clubs are not about grading. The purpose is learning.",
-              "It may fill a few minutes, but that is not why it helps.",
+              "Hearing answers again feels useful, but trying to recall them after a gap does more for memory.",
+              "It may help people settle, but the learning comes from the effort of recalling, not from an easy start.",
               "Using recall to check up on members turns a learning tool into pressure.",
             ],
             explain: "Short, regular recall after a gap brings retrieval and spacing into the club's rhythm.",
@@ -3157,11 +3157,11 @@ A small team with written role cards, term-length commitments and clear decision
             title: "Who does this?",
             prompt: "Match each task in a small club to the role that should own it.",
             pairs: [
-              ["Bringing online members' voices into the opener", "Online host"],
+              ["Making sure people who are not in the room get to speak in the opener", "Online host"],
               ["Sending a new member their first-week check-in", "Welcome lead"],
               ["Checking that every helper knows the designated contact", "Safety liaison"],
               ["Keeping the term plan and host relationship on track", "Coordinator"],
-              ["Running this Thursday's session from the session plan", "Session lead"],
+              ["Keeping this Thursday evening to time, from opener to closing round", "Session lead"],
             ],
             explain:
               "Each role has a clear purpose: the online host looks after online members, the welcome lead owns newcomers' first weeks, the safety liaison keeps safety arrangements current, the coordinator holds the overall plan, and the session lead runs a particular session.",
@@ -3173,17 +3173,17 @@ A small team with written role cards, term-length commitments and clear decision
                 "In a school robotics club, a teacher-organiser does everything. A member's parent wants to raise a concern about how the teacher spoke to their child, but the guidelines say to contact the club organiser.",
               prompt: "What does this situation show?",
               options: [
-                "The parent should raise the concern publicly at the next club meeting so that everyone is aware of it",
-                "A club run by one person has no independent route for concerns about that person; the path must include others, under the school's policy",
+                "The guidelines give the right route, but the parent needs clearer instructions on how to use it",
+                "The club has no independent route for concerns about its organiser; the path needs someone outside the club",
                 "The teacher should handle it, because they know the child best and can put things right quickly",
-                "Clubs should not have reporting paths",
+                "The club is missing a deputy; an assistant chosen by the teacher would give the parent an independent route",
               ],
               answer: 1,
               feedback: [
-                "Raising it publicly could harm the child and the parent's trust. A proper route is needed.",
+                "Clearer instructions would still lead the parent to the teacher the concern is about.",
                 "Correct: a one-person club cannot handle concerns about that person. Others, including someone outside the club, must be on the path, under the school's policy.",
                 "Nobody can fairly handle a concern about themselves, however well they know the child.",
-                "Reporting paths are essential. The problem is that this one depends on one person.",
+                "A deputy helps with the workload, but someone chosen by the teacher is not independent. The path also needs a contact outside the club, under the school's policy.",
               ],
               explain: "A one-person club is fragile and cannot handle concerns about its organiser. Build a team and an independent reporting route.",
             },
@@ -3322,8 +3322,9 @@ Invite specific people to specific, bounded roles, delegate outcomes with author
 - **Fixes access safely**: the volunteer gets their own account or access rather than a shared login.
 - **Includes escalation boundaries**, especially that anything about someone's safety goes to the designated contact.
 - **Is honest about time** and sets a first check-in.
+- **Says how they will be thanked**, with specific credit rather than a general "thanks, everyone".
 
-**Example answer:** "Would you own room booking this term? The outcome is that every Thursday is booked by the first week of term, with a backup room agreed if the library closes. You decide when and how to book; tell me if anything costs money. I'll ask Helen to give you your own booking access. It's about thirty minutes a month. Anything about someone's safety goes straight to Kofi and Helen. Shall we check in after three weeks?"`,
+**Example answer:** "Would you own room booking this term? The outcome is that every Thursday is booked by the first week of term, with a backup room agreed if the library closes. You decide when and how to book; tell me if anything costs money. I'll ask Helen to give you your own booking access. It's about thirty minutes a month. Anything about someone's safety goes straight to Kofi and Helen. Shall we check in after three weeks? I'll credit you by name in the end-of-term notes, if you're happy with that, and thank you properly at the share evening."`,
           },
           check: [
             {
@@ -3333,7 +3334,7 @@ Invite specific people to specific, bounded roles, delegate outcomes with author
                 "Because people find it harder to refuse when they are asked directly in front of others",
                 "Because they say why you were asked, what the role is, and that no is fine",
                 "Because general appeals attract too many volunteers, and some then have to be turned away",
-                "Because they let organisers choose only the most skilled and experienced people and quietly leave everybody else out of the club's work",
+                "Because they let organisers choose only the most skilled and experienced people",
               ],
               answer: 1,
               feedback: [
@@ -3351,15 +3352,15 @@ Invite specific people to specific, bounded roles, delegate outcomes with author
               prompt: "What should the coordinator do?",
               options: [
                 "Thank them, and only step in if something is unsafe or against the club's purpose",
-                "Rewrite the message back to the original wording",
-                "Take the welcome role back and do it personally",
-                "Ask the volunteer to check every future change with the coordinator first, so that the club's welcome always stays consistent with how it was originally designed",
+                "Thank them, then take the role back until they know how the club likes things done",
+                "Keep the text-message option, but restore the original wording so the tone stays the same",
+                "Ask them to check every future change first, so that the welcome stays consistent",
               ],
               answer: 0,
               feedback: [
                 "Correct: the volunteer was given authority over wording and timing. A different way is often fine, and here it adds an inclusive option.",
-                "Reversing their work undermines the delegation and their trust.",
-                "Taking it back at the first difference teaches volunteers they were never really trusted.",
+                "Taking the role back at the first difference teaches volunteers they were never really trusted.",
+                "The wording was theirs to decide. Undoing it as a matter of taste takes back the authority they were given.",
                 "This changes the level of delegation after the fact, without a reason.",
               ],
               explain: "Respect the authority you delegated. Step in only for safety or a clear conflict with the club's purpose.",
@@ -3542,16 +3543,16 @@ Audit people, access, knowledge, relationships and equipment; use separate admin
             prompt: "What should the society prioritise?",
             options: [
               "Elect a new president who will take over all of her responsibilities in exactly the same way",
-              "Audit what depends on her, give others their own access and the union contact, write a runbook and rotate meeting leads before she leaves",
-              "Ask her to stay involved after graduating",
-              "Close the society when she graduates and start a new one in the autumn",
+              "Give others their own access and the union contact, write a runbook and rotate who leads",
+              "Ask her to write everything she does into a detailed handover document before she graduates",
+              "Share her logins with the whole committee now, so that nobody is locked out when she has gone",
             ],
             answer: 1,
             feedback: [
               "A like-for-like replacement keeps all the single points of failure, just in a new person.",
               "Correct: spreading access, relationships, knowledge and the lead role removes the dependence on one person.",
-              "Relying on her goodwill after graduation postpones the problem.",
-              "Closing the society throws away what members have built.",
+              "A document helps, but nobody else would have used the logins, met the union contact or led a meeting before she leaves.",
+              "Shared logins cannot be withdrawn from one person, and the meetings and the union contact would still depend on her.",
             ],
             explain: "Audit single points of failure and spread people, access, knowledge and relationships before a key person leaves.",
           },
@@ -3762,7 +3763,7 @@ Turn untested decisions into a few pilot questions, agree success signals in adv
               options: [
                 "Because they protect you from deciding what counts as success after you have seen the results",
                 "So the pilot can be judged a success after its very first session",
-                "So that participants can be told what answers you hope they will give",
+                "So that participants know what you hope to see and can help you to get there",
                 "So that you can stop collecting feedback early as soon as the pilot looks like it is going well enough to launch",
               ],
               answer: 0,
@@ -3780,14 +3781,14 @@ Turn untested decisions into a few pilot questions, agree success signals in adv
                 "Amina is taking this course but will not have a group until her community centre reopens next year. She plans to ask four friends to role-play a pilot session.",
               prompt: "What must her simulation include to be a useful substitute?",
               options: [
-                "Nothing special: any friendly practice run counts as a pilot",
+                "A friendly practice run of the opener and main activity, with notes written up afterwards",
                 "Real attendance figures, so that she can predict retention",
                 "Briefed roles, the same run-of-show and feedback instruments, a scripted incident, and a clear label as a simulation",
                 "Recording the session on video and publishing it, so that other organisers can learn from the simulation and give her their comments",
               ],
               answer: 2,
               feedback: [
-                "An unstructured run-through tests little, and calling it a pilot would mislead readers of her dossier.",
+                "Without briefed roles, feedback instruments and a scripted incident, a practice run tests little of her plan.",
                 "A simulation cannot produce real attendance or retention data. That is one of its stated limits.",
                 "Correct: structure makes the simulation test her real plans, and labelling it, with its limits, keeps the dossier honest.",
                 "Publishing a recording raises consent and privacy issues and does not make the simulation more useful.",
@@ -3922,7 +3923,7 @@ Give someone the observer's job, gather quick and follow-up feedback ethically, 
                 "Recruit more helpers so the organisers can help even more pupils",
                 "Make one organiser the observer, noting facts and times against the pilot questions",
                 "Ask pupils to keep a detailed diary of everything that happens to them during the session",
-                "Skip observation and rely on the end-of-term retrospective, when everyone will have had several weeks to form a clear and considered view",
+                "Skip observation and rely on the end-of-term retrospective for a considered view",
               ],
               answer: 1,
               feedback: [
@@ -4079,7 +4080,7 @@ Hold a retrospective against your pilot questions, weigh evidence across sources
               prompt: "What should they do?",
               options: [
                 "Assume he was busy and focus on the members who stayed, since they are the ones the club now serves",
-                "Message him repeatedly until he explains why he left",
+                "Send him the feedback form each week until he fills it in, since his view matters",
                 "Ask him once, gently, whether anything made it hard to come back, since others may face it too",
                 "Remove his feedback form from the results, since he did not complete the whole pilot",
               ],
@@ -4098,14 +4099,14 @@ Hold a retrospective against your pilot questions, weigh evidence across sources
               options: [
                 "Launch as planned, since members usually come to like a study hall once they have tried it",
                 "Consider delaying the launch to redesign, since the pilot shows a mismatch in a core decision",
-                "Make the opener a little shorter",
-                "Recruit only new members who prefer a study hall, so that the club's original design no longer needs to be changed at all",
+                "Keep the study hall, but add a short taught section and launch on the planned date",
+                "Launch on time to people who prefer a study hall, so that the design can stay as it is",
               ],
               answer: 1,
               feedback: [
                 "Hoping members adjust to a design that does not fit their needs risks losing them.",
                 "Correct: a mismatch in a core decision may justify \"not yet\" and a redesign.",
-                "A shorter opener addresses friction, not a mismatch in the core format.",
+                "This treats a core mismatch as a small adjustment. A changed format needs testing before the club launches with it.",
                 "Changing who the club is for to fit the design reverses the whole needs-first approach.",
               ],
               explain: "Separate friction from mismatch. A mismatch in a core decision can justify delaying the launch.",
@@ -4134,14 +4135,14 @@ Hold a retrospective against your pilot questions, weigh evidence across sources
               "Set specific questions and success signals first, so the pilot can be judged",
               "Keep the question but survey more people, so that the answer is statistically reliable and can be reported to the business school",
               "Make the pilot a single, well-prepared session so that members do not lose interest",
-              "Skip the pilot and launch, since most people say they like new clubs when asked",
+              "Add \"Would people come again?\", and decide what a good answer looks like once the results are in",
             ],
             answer: 0,
             feedback: [
               "Correct: specific questions with pre-agreed success signals turn the pilot into real learning.",
               "More responses to a vague question still produce a vague, polite answer.",
               "A single session shows only first impressions, not return or the effect of changes.",
-              "Saying they like an idea is not evidence that a design works. Launching without testing risks spreading avoidable flaws to a wider group.",
+              "The new question also asks for a prediction, and deciding afterwards what counts as good lets the team move the goalposts.",
             ],
             explain: "Good pilot questions are specific, come from untested decisions and have success signals agreed in advance.",
           },
@@ -4169,14 +4170,14 @@ Hold a retrospective against your pilot questions, weigh evidence across sources
             type: "single",
             prompt: "Why should a pilot run for at least two sessions?",
             options: [
-              "Because one session is not enough for anyone to make friends",
+              "Because people need two sessions before they can give fair feedback on a club",
               "Because a second session shows whether people return and whether your changes helped",
               "Because doubled feedback is what makes a small pilot reliable",
               "Because the first session is a rehearsal for the organisers and should not count towards the results",
             ],
             answer: 1,
             feedback: [
-              "Friendship takes longer than two sessions. The reason is evidence about return and change.",
+              "First impressions are fair evidence too. A second session adds something different: evidence about return and about your changes.",
               "Correct: a second session tests return and lets you see whether your changes worked.",
               "More responses from the same few people add little. The second session matters because it shows return and whether changes helped.",
               "The first session is a real session with members, and its evidence counts, especially about first impressions.",
@@ -4314,10 +4315,10 @@ Choose a few group-level indicators of learning, belonging and wellbeing, avoid 
             title: "Match the question to the indicator",
             prompt: "Each question below is something a club's organisers want to know. Match it to the healthy indicator that best answers it.",
             pairs: [
-              ["Are members making progress on what they care about?", "Share agreeing \"I made progress on something I care about this term\""],
-              ["Do newcomers settle in?", "Of newcomers at a first session, how many came to a third"],
+              ["Is the club helping people reach their own goals?", "Share agreeing \"I made progress on something I care about this term\""],
+              ["Does the welcome work well enough that people come back?", "Of newcomers at a first session, how many came to a third"],
               ["Is the work of the club shared fairly?", "How many different people helped, hosted, greeted or shared this term"],
-              ["Do members feel safe to ask?", "Share agreeing \"I feel comfortable asking questions here\""],
+              ["Would someone who is confused speak up, or stay silent?", "Share agreeing \"I feel comfortable asking questions here\""],
               ["Can the team keep this up?", "Organisers' rough hours and sustainability ratings"],
             ],
             explain:
@@ -4330,7 +4331,7 @@ Choose a few group-level indicators of learning, belonging and wellbeing, avoid 
                 "A university's peer-assisted learning scheme reports success to its department by counting how many messages are posted in its online forum each week. Messages have doubled, but many are now one-word replies.",
               prompt: "What does this illustrate?",
               options: [
-                "That the scheme is now twice as successful as it was before, because members are clearly far more engaged with each other than they used to be",
+                "That the scheme is working better, since more messages mean that members are more engaged",
                 "Goodhart's law: once the count became a target, it stopped reflecting learning",
                 "That online forums encourage short replies and should be replaced with live sessions",
                 "That members have become more efficient, answering each other's questions in fewer words",
@@ -4479,14 +4480,14 @@ Make missing sessions normal, offer pauses and catch-up, celebrate progress and 
               prompt: "What is the best advice?",
               options: [
                 "Go ahead, because rewarding commitment motivates members and recognises those who attend every week",
-                "Make attendance compulsory instead",
+                "Go ahead, but allow each member one missed session a month before they lose the award",
                 "Award it only to members who also help others, so it rewards contribution as well as attendance",
                 "Reward progress and help instead, because attendance awards turn illness or caring into failure",
               ],
               answer: 3,
               feedback: [
                 "Rewarding attendance motivates some people but tells others that their circumstances make them failures.",
-                "Compulsory attendance adds pressure and excludes people with real-life constraints.",
+                "A small allowance still tells people with a longer illness, shift work or caring duties that they have failed.",
                 "Adding a helping condition still punishes anyone who misses a session.",
                 "Correct: celebrating progress and help supports learning without penalising real life, such as illness, shifts and caring.",
               ],
@@ -4625,14 +4626,14 @@ Watch for warning signs, budget capacity below the limit, stop doing as well as 
               type: "single",
               prompt: "Why should a club's organising team plan below its full capacity?",
               options: [
-                "Because volunteers should do as little as possible so they stay keen",
+                "Because volunteers who are given less to do stay more motivated",
                 "Because every term brings unexpected work, and a team at full capacity has no room for it",
                 "Because spare capacity lets the team grow the club faster next term",
                 "Because teams work more efficiently at half capacity, whatever the size of the team or the club",
               ],
               answer: 1,
               feedback: [
-                "The aim is sustainability, not minimal effort.",
+                "Less work does not make people keener in itself. Slack is there to absorb work that nobody planned for.",
                 "Correct: slack absorbs the unexpected without pushing anyone into overload.",
                 "Slack is not a growth budget. If it is spent on growth, it can no longer absorb the unexpected.",
                 "There is no fixed rule like this. The reason is to leave room for the unexpected.",
@@ -4646,15 +4647,15 @@ Watch for warning signs, budget capacity below the limit, stop doing as well as 
               prompt: "What does this most likely show?",
               options: [
                 "Admirable commitment that the others should keep copying, since members value fast replies",
-                "That the club has too few members",
-                "That the coordinator should be replaced immediately by someone more efficient who can do the same job in fewer hours",
+                "That the club needs more organisers, so that someone can always reply to members",
+                "That the coordinator manages time poorly and needs a better system for handling messages",
                 "That leaders set the culture, so the coordinator should model rest and boundaries",
               ],
               answer: 3,
               feedback: [
                 "Copying always-on behaviour spreads the risk of burnout across the team, whatever members think of fast replies.",
-                "Membership size is not the issue. The issue is the culture of overwork.",
-                "Replacing the coordinator does not change the culture, and it ignores the fact that they need support.",
+                "New organisers would copy the same habits. The issue is the expectation of always being available.",
+                "A better system would not change the example being set. The others are copying the habit of never resting.",
                 "Correct: others copy what leaders do, so leaders need to model rest and boundaries.",
               ],
               explain: "Leaders' habits become the team's norms. Model sustainable organising.",
@@ -4682,15 +4683,15 @@ Watch for warning signs, budget capacity below the limit, stop doing as well as 
             options: [
               "Keep the attendance figure but also send reminders after just one missed session, so that the monthly total is as high as possible",
               "Report group-level indicators of progress and belonging, and check in with everyone so that nobody is singled out",
-              "Stop all measurement, since any number can be gamed",
-              "Ask members to sign in with their full details so that attendance can be verified",
+              "Report average attendance per session instead, so that one unusual week does not distort the figure",
+              "Report how many reminded members came back as well, to show that the messages are working",
             ],
             answer: 1,
             feedback: [
               "This makes the Goodhart problem worse and pressures members.",
               "Correct: indicators tied to the mission, collected at group level, and planned check-ins avoid both distortion and surveillance.",
-              "Measuring nothing leaves the club unable to learn or explain its value. Choose better indicators.",
-              "Collecting more personal data to verify a poor indicator adds risk without benefit.",
+              "An average is still an attendance figure. It says nothing about progress or belonging, and it keeps the pressure on turning up.",
+              "This makes the reminders a target too, and members who are ill or busy would still feel chased.",
             ],
             explain: "Use a few group-level indicators that follow the mission, and care for members through planned check-ins rather than targeted pressure.",
           },
@@ -4721,14 +4722,14 @@ Watch for warning signs, budget capacity below the limit, stop doing as well as 
               "Encourage them to keep going, because consistency is what makes learning stick",
               "Work out what is causing their stress and draw up a plan to treat it with them",
               "Listen, offer a pause or catch-up notes, and point them to support",
-              "Accept their decision immediately and remove them from the club's list, so that someone on the waitlist can have their place straight away",
+              "Accept their decision, and ask them to write down what the club should have done better",
             ],
             answer: 2,
             feedback: [
               "Pressure is the opposite of what an overwhelmed member needs.",
               "Diagnosis and treatment are outside a club's role. Point people to proper support.",
               "Correct: listening, normalising and practical options remove pressure, and signposting connects them with real support.",
-              "Removing them closes doors the pause option is designed to keep open.",
+              "They are still deciding, and nobody has offered a pause. Asking for written feedback also adds work for someone who is overwhelmed.",
             ],
             explain: "Listen, normalise, offer options and signpost; pass on any safety concern under the safeguarding plan.",
           },
@@ -4758,15 +4759,15 @@ Watch for warning signs, budget capacity below the limit, stop doing as well as 
             options: [
               "Thank them, look at their tasks together, and redistribute or stop work so their load fits",
               "Remind them that the circle depends on them and ask them to keep going until the end of the year",
-              "Remove them from the team, since they are no longer enthusiastic about the work and may lower the energy of the other organisers",
-              "Ignore the rating, since everyone feels like that sometimes",
+              "Offer them a fortnight off, then have them return to the same share of tasks as before",
+              "Note the rating and see whether it is still low at the next monthly check-in",
             ],
             answer: 0,
             feedback: [
               "Correct: a low rating is a prompt to redistribute work as a team, not a personal failure.",
               "Pressure to push on is exactly how organisers burn out and leave suddenly.",
-              "Removing them punishes honesty and loses their experience.",
-              "Ignoring the warning sign lets the problem grow.",
+              "A break helps for a while, but coming back to the same load brings back the same dread.",
+              "Two out of five and dread are already a clear signal. Waiting a month lets the problem grow.",
             ],
             explain: "Treat a low sustainability rating as a team problem: look at the load together and change it.",
           },
@@ -4902,15 +4903,15 @@ Check readiness honestly, soft launch first, communicate clearly, respect your c
               options: [
                 "Launch as planned and fix problems as they come up, because the date has been announced to partners",
                 "Launch, but only in person, to avoid the online problems",
-                "Postpone to \"not yet\", fix the online experience, review the safeguarding plan and spread account access before setting a new date",
-                "Launch to a much larger group to make up for the delay",
+                "Postpone, fix the online experience, review the safeguarding plan and spread account access",
+                "Launch on the date to a smaller group, and review the safeguarding plan during the first month",
               ],
               answer: 2,
               feedback: [
                 "A disappointing date change is far easier to recover from than an unsafe or poor first experience for new members.",
                 "Dropping the online option excludes members who need it and leaves the safety and access gaps unresolved.",
                 "Correct: several readiness items are missing, including safety. Not yet is the responsible answer.",
-                "A larger launch would magnify every problem.",
+                "A smaller group reduces the strain, but a club should not open before its safeguarding plan has been reviewed.",
               ],
               explain: "Use the readiness checklist honestly. Missing safety and continuity items mean \"not yet\".",
             },
@@ -4919,14 +4920,14 @@ Check readiness honestly, soft launch first, communicate clearly, respect your c
               prompt: "Why do most new clubs soft launch before a public launch?",
               options: [
                 "Because a soft launch lets the club skip the pilot and learn directly from members",
-                "Because soft launches need no communications plan at all, which saves the organisers a great deal of time and effort",
+                "Because a soft launch lets the club finish its safety documents once it is open",
                 "Because new members feel more special joining a club that few people know about",
                 "Because it lets the club welcome a manageable group and fix problems first",
               ],
               answer: 3,
               feedback: [
                 "A soft launch comes after the pilot, not instead of it. It tests the revised design with new people at a manageable scale.",
-                "A soft launch still needs clear communication with the people invited.",
+                "The guidelines, safeguarding plan and risk register need to be in place before any session, however small the launch.",
                 "This is not the reason. The reason is capacity and learning.",
                 "Correct: a soft launch tests the post-pilot design with new people at a manageable scale before wider promotion.",
               ],
@@ -5042,16 +5043,16 @@ A short strategy with principles, rhythms, roles, decisions, triggers, renewal, 
               prompt: "How does a sustainable community management strategy differ from a club charter?",
               options: [
                 "The charter describes the club now; the strategy says how it will last and renew",
-                "They are the same document with different names",
+                "The charter sets the rules for members; the strategy sets the rules for organisers",
                 "The strategy replaces the charter once the club has launched and settled into a routine",
-                "The charter is for members and the strategy is a confidential document that only the founders should ever be allowed to read",
+                "The charter covers the club as a whole; the strategy covers the sessions planned for the coming term",
               ],
               answer: 0,
               feedback: [
                 "Correct: the charter describes the club; the strategy describes how it will be sustained, renewed and handed on over years.",
-                "They have different jobs, and a club needs both.",
+                "Both documents concern the whole club. The difference is between what the club is now and how it will last.",
                 "The charter remains the club's core description after launch; the strategy builds on it.",
-                "The strategy should be shared with the team and, ideally, agreed with members. Secrecy undermines it.",
+                "That describes a term plan. The strategy looks years ahead, to renewal and to handing the club on.",
               ],
               explain: "The charter describes the club; the strategy sets out how it will keep running well over years.",
             },
@@ -5135,7 +5136,7 @@ Use this list on your own club or plan.
 Try to answer these from memory before looking back.
 
 1. What turns a solution in disguise into a need statement?
-2. What are the four documents in a club's safety foundations, and what does each do?
+2. What are the three documents in a club's safety foundations, what does each do, and how does the charter differ from them?
 3. What should a volunteer do, step by step, when someone raises a concern?
 4. How does welcoming a brand-new club differ from welcoming newcomers to an established one?
 5. When should a club add a support layer such as mentoring or a challenge?
@@ -5216,7 +5217,7 @@ Real club | Fictional club (labelled)      Pilot: real | structured simulation (
                 "Finishing the logo and polishing the term plan, so the club looks credible to prospective members",
                 "Listening to likely members, naming a designated contact and finding a co-organiser",
                 "Choosing names for the club's chat channels and writing a welcome message for new members",
-                "Planning the public launch event and inviting the local press, so that as many people as possible hear about the club from the very first week",
+                "Planning the public launch and inviting the local press, so that many people hear of it",
               ],
               answer: 1,
               feedback: [
@@ -5231,17 +5232,17 @@ Real club | Fictional club (labelled)      Pilot: real | structured simulation (
               type: "single",
               prompt: "Which three threads run through every stage of launching a supportive learning club in this course?",
               options: [
-                "Clear branding, steady publicity and growth in membership",
+                "Clear branding; steady publicity; growing membership",
                 "Needs first; safety and dignity; sustainability",
-                "Competition, rewards and leaderboards",
-                "Speed, efficiency and as many sessions as possible in the first term, so that the club builds momentum before members lose interest",
+                "Clear rules; careful records; strong leadership",
+                "Reliable sessions; high attendance; a growing team",
               ],
               answer: 1,
               feedback: [
                 "These may matter later, but they are not the threads that keep a club supportive and lasting.",
                 "Correct: decisions trace back to needs, protect people's safety and dignity, and are designed to last.",
-                "These are pressure mechanics the course advises against.",
-                "Speed and volume risk burnout and a poor fit with members' needs.",
+                "These can help a club to run, but they are means. The threads are about people's needs, their safety and dignity, and lasting.",
+                "Reliability matters, but attendance and growth are not goals in themselves, and this leaves out needs and safety.",
               ],
               explain: "Needs first, safety and dignity, and sustainability connect every stage of the course.",
             },
@@ -5264,14 +5265,14 @@ Real club | Fictional club (labelled)      Pilot: real | structured simulation (
             options: [
               "Hold a public launch for all three hundred, since interest is high and it would be a shame to turn anyone away at this stage",
               "Delay the launch indefinitely until there are enough helpers for everyone who is interested",
-              "Launch to everyone but make the sessions half as long",
+              "Launch to everyone in an online channel, and run sessions for whoever turns up",
               "Make the changes, soft launch to about twenty with a transparent waitlist, and grow with the team",
             ],
             answer: 3,
             feedback: [
               "Three hundred people with helpers for twenty gives almost everyone a poor first experience and burns out the team.",
               "Waiting for unlimited capacity means never launching. Start at the size you can support.",
-              "Shorter sessions do not create helper capacity.",
+              "Opening to everyone with helpers for twenty still leaves most people without support, in the channel and in sessions.",
               "Correct: make the changes, launch to the number the team can support and be honest with the waitlist.",
             ],
             explain: "Launch at the scale your helpers can support, with a transparent waitlist, after making the pilot changes.",
@@ -5303,14 +5304,14 @@ Real club | Fictional club (labelled)      Pilot: real | structured simulation (
               "The coordinator stays as long as possible, then hands over everything in one detailed meeting",
               "The coordinator keeps the key access and relationships for a year, so that the club stays stable",
               "A gradual handover with shadowing, a handover document, then genuinely stepping back",
-              "The members elect a new coordinator without any handover, so the new person can start completely fresh without being influenced by how things were done before",
+              "The coordinator writes a thorough handover document, then leaves on the day the successor starts",
             ],
             answer: 2,
             feedback: [
               "Late, single-meeting handovers lose knowledge and relationships, and staying as long as possible risks exhaustion.",
               "Holding access and relationships creates single points of failure and blocks the successor.",
               "Correct: gradual, documented succession, from shadowing to co-leading to leading with support, preserves knowledge and lets the successor grow into the role.",
-              "Starting from nothing throws away what the club has learned and the reasons behind its decisions.",
+              "A document alone cannot pass on relationships or judgement. Shadowing and co-leading come before the handover.",
             ],
             explain: "Succession works best as a gradual, documented process with the previous holder genuinely stepping back.",
           },
@@ -5415,7 +5416,7 @@ Real club | Fictional club (labelled)      Pilot: real | structured simulation (
         checks: [
           "The invitation states pilot status and how places are allocated, and the sign-up asks only for what is needed",
           "The term plan includes rest, a buffer, a mid-term check-in and a retrospective, and no name appears in more than half the lead rows",
-          "Every organiser has their own access to club accounts, and someone other than the author has read the runbook",
+          "Every organiser has their own access to club accounts, and someone other than the author has tested the runbook by using it or by talking through a session with it",
         ],
       },
       {
@@ -5489,7 +5490,7 @@ Real club | Fictional club (labelled)      Pilot: real | structured simulation (
         criterion: "Safety foundations",
         levels: {
           excellent: "Guidelines, safeguarding plan and risk register are distinct, concise and linked; the plan is built on a named policy with a designated contact and deputy reachable when the club meets; response steps are clear; the risk register covers online, data and continuity risks with owners.",
-          proficient: "All three documents exist, with one gap such as a reporting path that depends on one person, an unclear evening contact or missing owners.",
+          proficient: "All three documents meet the requirements, with one weakness, such as an unclear evening contact, vague wording in the response steps or risks that are generic rather than specific to the club.",
           developing: "Safety documents are missing, invented without reference to an organisation's policy, or encourage volunteers to investigate or promise secrecy.",
         },
       },
@@ -5497,7 +5498,7 @@ Real club | Fictional club (labelled)      Pilot: real | structured simulation (
         criterion: "Pilot and iteration",
         levels: {
           excellent: "At least two real sessions (or a rigorous, clearly labelled simulation) were run against pre-agreed questions and success signals, with observation and ethical feedback; at least five revisions are clearly linked to evidence and recorded in a change log, and participants were told what changed.",
-          proficient: "Two sessions or a simulation were run and revisions made, but questions were vague, success signals were set afterwards, or links between evidence and revisions are loose.",
+          proficient: "Two sessions or a labelled simulation were run against questions and success signals agreed in advance, and at least five revisions are each linked to evidence, but some questions were vague or the evidence behind some revisions is thin.",
           developing: "Fewer than two sessions, an unlabelled simulation, or revisions that do not draw on pilot evidence.",
         },
       },
@@ -5505,7 +5506,7 @@ Real club | Fictional club (labelled)      Pilot: real | structured simulation (
         criterion: "Sustainable community management strategy and succession",
         levels: {
           excellent: "The strategy covers all ten sections concisely, with principles, rhythms, triggers with owners and timescales, a renewal plan and a gradual succession plan with a handover document; it would let someone else keep the club running.",
-          proficient: "The strategy covers most sections, but triggers lack owners or timescales, or succession is described only in general terms.",
+          proficient: "The strategy covers all ten sections and its triggers have owners and timescales, but some sections are generic, or the steps of the succession plan are described only in general terms.",
           developing: "The strategy is a wish list without rhythms, triggers or succession, or it is missing.",
         },
       },
@@ -5513,7 +5514,7 @@ Real club | Fictional club (labelled)      Pilot: real | structured simulation (
         criterion: "Team, roles and resilience",
         levels: {
           excellent: "Role cards, delegation and a capacity budget show the load shared below full capacity; the single-points-of-failure audit covers all five areas with fixes; each organiser has their own access; the runbook passed the stand-in test.",
-          proficient: "Roles and an audit exist, but load is concentrated on one person or the runbook has not been tested.",
+          proficient: "Roles and an audit exist and someone else has tested the runbook, but load is concentrated on one person or gaps found in the test have not been fixed.",
           developing: "The club depends on one person for most roles, access or knowledge, or shared passwords are used.",
         },
       },
@@ -5545,14 +5546,14 @@ Real club | Fictional club (labelled)      Pilot: real | structured simulation (
           "Rewrite it as a need statement and test it with adult learners, including some who dropped out",
           "Book the canteen for the whole year, since a good venue is often the hardest thing to find and will be gone if the organiser waits",
           "Send a survey asking whether learners would come to a weekly homework club",
-          "Start the club and see who turns up",
+          "Run one trial session in the canteen, then ask those who come what to change",
         ],
         answer: 0,
         feedback: [
           "Correct: the statement names a format and a place, not a gap. A need statement tested with learners, including those who stopped, gives a foundation for design.",
           "Fixing the venue before understanding the need locks in assumptions about time, place and format.",
           "A survey asking for predictions about a pre-decided format produces polite yeses.",
-          "Starting without understanding the need risks a club that suits nobody in particular.",
+          "People who cannot make that time or place would not be there, so the trial would not reveal what they need.",
         ],
         explain: "Start from a specific need statement and test its assumptions with the people you hope to serve, including those who stopped.",
       },
@@ -5601,16 +5602,16 @@ Real club | Fictional club (labelled)      Pilot: real | structured simulation (
         prompt: "What is the best decision?",
         options: [
           "Accept all forty, because a big first session creates excitement and turning people away sends the wrong message",
-          "Ask each volunteer to support thirteen people",
-          "Cap the first session at about fifteen, use a fair allocation method and a transparent waitlist, and record the cap as a design decision to review",
-          "Cancel the club until there are enough volunteers for everyone",
+          "Accept all forty, and split them into three groups with one volunteer leading each group",
+          "Cap the first session at about fifteen, allocate places fairly, keep a waitlist and record the decision",
+          "Give places to the first fifteen who signed up, and ask the others to try again next term",
         ],
         answer: 2,
         feedback: [
           "A session three times beyond helper capacity gives almost everyone a poor first experience.",
-          "Overloading volunteers leads to poor help and burnout.",
+          "That gives each volunteer about thirteen learners, when they can support about five. Most people would wait for help.",
           "Correct: a cap based on reliable capacity, fair allocation and a waitlist protect the experience, and recording the decision means it can be reviewed as the team grows.",
-          "Waiting for unlimited capacity means never starting.",
+          "The size is right, but first come, first served favours the quickest, and the others are left without a waitlist.",
         ],
         explain: "Set capacity from reliable helper support, allocate places fairly and grow with the team.",
       },
@@ -5630,65 +5631,67 @@ Real club | Fictional club (labelled)      Pilot: real | structured simulation (
           "Promising secrecy may leave the member at risk and is a promise the host cannot keep.",
           "Collecting and judging evidence is investigating, which is not the host's role.",
           "Confronting the other member could escalate the risk and is not the host's role.",
-          "Correct: immediate safety, listening, honesty about confidentiality, a factual record and prompt referral. Because the member is an adult, the designated contact will usually weigh their wishes and consent before acting, unless others are at risk, and the host can tell them so honestly.",
+          "Correct: immediate safety, listening, honesty about confidentiality, a factual record and prompt referral. If the member is an adult, the designated contact will usually weigh their wishes and consent before acting, unless others are at risk, and the host can tell them so honestly.",
         ],
         explain: "Volunteers check immediate safety, listen, do not promise secrecy, do not investigate, record and pass concerns on promptly.",
       },
       {
         type: "single",
-        prompt: "A club's risk register lists \"sign-up spreadsheet with home addresses leaks\". Which control is strongest?",
+        prompt: "An online club records its sessions for absent members, but nobody has watched a recording this term. Its risk register lists \"a recording is shared outside the club\". Which control is strongest?",
         options: [
-          "Stop collecting home addresses, since the club does not need them",
-          "Protect the spreadsheet with a strong password and limit who can open it",
-          "Remind organisers once a term to be careful with the spreadsheet and not to share it with anyone outside the team",
-          "Review the spreadsheet each year and delete details of anyone who has left",
+          "Stop recording, delete the old files and share short written notes instead",
+          "Keep the recordings in a private folder that only registered members can open",
+          "Ask everyone at the start of each session not to pass the recordings on",
+          "Delete each recording at the end of the term in which it was made",
         ],
         answer: 0,
         feedback: [
-          "Correct: removing unnecessary data removes the risk entirely.",
-          "A password and access limits reduce the risk but keep data the club does not need.",
-          "A reminder is a weak control and does not change what is held.",
-          "An annual clear-out reduces how much is held, but current members' addresses can still leak. Not collecting them removes the risk.",
+          "Correct: the recordings serve no current need, so removing them removes the risk, and notes still help absent members.",
+          "Limiting access reduces the risk, but a member could still download and share a recording that nobody needs.",
+          "A reminder is a weak control. It does not change what is held or who could share it.",
+          "Deleting later reduces how much is held, but this term's recordings could still be shared.",
         ],
-        explain: "Prefer controls that remove a risk. Data you do not collect cannot leak.",
+        explain: "Prefer controls that remove a risk over controls that reduce it. A recording that does not exist cannot be shared.",
       },
       {
         type: "scenario",
         scenario:
-          "Two months after launch, a club's founding members are close and full of in-jokes. Three newcomers joined last month; two have already stopped coming.",
+          "Three newcomers joined a library study club last month. Each was sent an FAQ that explains the club's routines and shared jokes. At sessions the founding members work with their usual partners, the newcomers sit at a separate table, and two of the three have stopped coming.",
         prompt: "What should the organisers do first?",
         options: [
-          "Ask founding members to act as greeters and study partners, explain routines and in-jokes in the FAQ, and check in with the newcomers",
-          "Close the club to newcomers so that the founding group can stay close",
-          "Ask the founding members to stop making jokes",
-          "Assume the two newcomers were not committed and focus on recruiting more, since a larger intake will make it more likely that some newcomers stay",
+          "Ask founding members to partner newcomers at sessions, and check in with all three",
+          "Add a section on finding a study partner to the FAQ, and send it to the newcomers again",
+          "Give newcomers their own beginners' session until they know the club better",
+          "Bring the next intake forward, so that newcomers have a larger group of their own",
         ],
         answer: 0,
         feedback: [
-          "Correct: giving founding members a welcoming role and writing down what insiders know opens the group to the second wave.",
-          "Closing the club turns a close group into a closed one.",
-          "Banning jokes treats the symptom; newcomers need to be brought in, not the group made joyless.",
-          "Assuming lack of commitment ignores what the club is showing newcomers.",
+          "Correct: the written welcome exists, but nobody brings newcomers in. Founding members as partners, and a check-in with all three, close that gap.",
+          "The newcomers already have the written explanation. What is missing is a person who includes them.",
+          "A separate session makes the split between founders and newcomers permanent instead of closing it.",
+          "A larger intake would meet the same closed tables. Fix the welcome before inviting more people.",
         ],
-        explain: "Plan for the second wave: turn founders into welcomers and write down what newcomers would otherwise miss.",
+        explain: "An FAQ passes on what insiders know, but people make newcomers feel they belong. Give founding members a welcoming role.",
       },
       {
-        type: "single",
-        prompt: "When should a young club add a support layer such as a mentoring scheme or a challenge?",
+        type: "scenario",
+        scenario:
+          "A coding club's sessions have run reliably for two terms. In feedback, many members asked for regular one-to-one help with a longer project. The lead organiser, who already plans every session, offers to set up and run a mentoring scheme herself.",
+        prompt: "What most needs to happen before the scheme starts?",
         options: [
-          "In the first few weeks, while members are at their most enthusiastic and keen to try new things",
-          "When sessions are reliable, it meets a named need, and someone besides the lead can own it",
-          "When the host organisation or a funder asks for one, since they provide the room and support",
-          "As soon as members ask for anything new, so that they feel heard and can see that the organisers are responsive to their ideas",
+          "The lead runs a survey to find out whether members would use a mentoring scheme",
+          "Someone other than the lead, with time to spare, agrees to own the scheme",
+          "The host organisation agrees to support the scheme and offers a second room",
+          "The club completes one more reliable term, so that the sessions are settled",
         ],
         answer: 1,
         feedback: [
-          "Adding layers while the core is new overloads organisers and weakens the core sessions, however keen members are.",
-          "Correct: reliability, a clear need and an owner with capacity are the conditions for adding a layer.",
-          "Host or funder requests are not the main reason to add a layer. The conditions are reliability, a need and an owner.",
-          "Members' ideas matter, but adding everything requested without capacity leads to burnout. A \"not this term\" list helps.",
+          "Members have already named the need in feedback. A survey would add a prediction and more work for the lead.",
+          "Correct: the sessions are reliable and the need is named. The missing condition is an owner with capacity who is not already carrying the club.",
+          "Support from the host is useful, but it does not give the scheme an owner or lighten the lead's load.",
+          "Two reliable terms already meet that condition. Waiting would not change who carries the work.",
         ],
-        explain: "Add one layer at a time when sessions are reliable, the need is clear and someone has capacity to own it.",
+        explain: "A new layer needs reliable sessions, a named need, an owner with capacity other than the lead, and room in the term plan. Here the sessions and the need are settled, but the owner is missing.",
       },
       {
         type: "multi",
@@ -5697,36 +5700,36 @@ Real club | Fictional club (labelled)      Pilot: real | structured simulation (
           "Sharing one admin password among the whole team",
           "Giving each organiser their own co-host or admin account",
           "Introducing a second organiser to the host organisation's contact",
-          "Keeping all session know-how in the coordinator's head so it stays consistent",
+          "Keeping the runbook in the coordinator's private notes, so that one person keeps it up to date",
         ],
         answers: [1, 2],
         feedback: [
           "No: shared passwords cannot be withdrawn from one person and spread with every message.",
           "Yes: separate accounts give everyone access that can be managed person by person.",
           "Yes: a second relationship means the club does not depend on one person's contact.",
-          "No: know-how in one head is a classic single point of failure. Write and test a runbook.",
+          "No: if only the coordinator can open it, the know-how still depends on one person. Keep it where every organiser can use it, and test it.",
         ],
         explain: "Spread access, relationships and knowledge safely: separate accounts, second introductions and tested runbooks.",
       },
       {
         type: "scenario",
         scenario:
-          "A coordinator asks a volunteer to \"send out these reminder emails I've written\". The volunteer sends them late because they were unsure whether to wait for approval, and now feels like an assistant.",
-        prompt: "What would have worked better?",
+          "A coordinator asks a volunteer to own the end-of-term share evening. She describes what a good evening looks like, says he can decide the format and the date, and checks in every week. After three weeks nothing is arranged: he has no login for the club's calendar or mailing list, and he does not know whom to ask at the venue.",
+        prompt: "What was missing from this delegation?",
         options: [
-          "Doing it themselves next time, since explaining the task clearly would take longer than doing it",
-          "Delegating the outcome, with authority over wording and timing, so they need not wait for approval",
-          "Sending the volunteer a stricter deadline",
-          "Asking the volunteer to send every email to the coordinator for approval first, so that nothing goes out late or unchecked again",
+          "Authority: a clear statement of which decisions he could make without asking",
+          "Resources: his own access to the tools and an introduction to the venue",
+          "Follow-up: regular check-ins at which he could have raised the problem",
+          "Purpose: a description of the outcome and of what a good evening looks like",
         ],
         answer: 1,
         feedback: [
-          "One unclear handover does not show delegation fails; it shows how not to delegate, and doing it all yourself builds a single point of failure.",
-          "Correct: handing over an outcome, owning the reminders with authority and a clear level of delegation, removes the uncertainty and builds ownership.",
-          "A deadline does not fix the unclear authority that caused the delay.",
-          "More approval steps make the volunteer even more of an assistant.",
+          "She told him that he could decide the format and the date. He had the authority but no means of using it.",
+          "Correct: he knew the outcome and had the authority, but without access and a contact he could not act on them.",
+          "She checked in every week. The check-ins could reveal the gap, but what he lacked was access and a contact.",
+          "She described the outcome at the start. He knew what to aim for but could not reach the tools or the venue.",
         ],
-        explain: "Delegate outcomes with authority, resources, boundaries and an agreed level of delegation, not leftover tasks.",
+        explain: "Delegation needs an outcome, authority, resources, boundaries and check-ins. Missing resources can stall a willing volunteer even when the rest is clear.",
       },
       {
         type: "order",
@@ -5745,20 +5748,20 @@ Real club | Fictional club (labelled)      Pilot: real | structured simulation (
       {
         type: "scenario",
         scenario:
-          "After a four-session pilot, a club finds that the opener always overran, and also that most members wanted structured teaching rather than the self-directed study hall the club was built around.",
+          "A club for care workers is built around a fixed Thursday evening. Its four-session pilot shows two things: members struggled to find the shared document each week, and most could come to only one session because their shifts change.",
         prompt: "How should the team treat these two findings?",
         options: [
-          "Treat both as minor and launch as planned, since pilots turn up small problems that can be adjusted after launch",
-          "Fix the opener; treat the format as a possible core mismatch, since members wanted teaching",
-          "Treat both as reasons to cancel, since a pilot with two problems shows the club is not wanted",
-          "Fix the opener and keep the format, since members often warm to a study hall once it is familiar",
+          "Treat both as small problems, launch as planned and adjust the details during the first term",
+          "Fix the document link; treat the fixed evening as a possible core mismatch and rethink it",
+          "Fix the document link, and send reminders earlier so that more members can make Thursdays",
+          "Fix the document link, and launch on Saturday mornings instead of Thursday evenings",
         ],
         answer: 1,
         feedback: [
-          "The format finding challenges a core decision, which is not a minor detail.",
-          "Correct: friction is fixed within the design; a mismatch with a core decision may justify \"not yet\" and a redesign before launch.",
-          "Neither finding means the need is not real. The club can be fixed or redesigned.",
-          "Hoping members warm to a format they did not want risks launching a club that does not fit them.",
+          "The link is a small problem. A fixed evening that most members cannot attend challenges a core decision.",
+          "Correct: the link is friction that can be fixed within the design. The fixed evening is a core decision that does not fit shift work, which may justify \"not yet\" and a redesign.",
+          "Members did not forget the sessions. Reminders cannot change their shifts.",
+          "Another fixed slot may clash with changing shifts just as often. Test a redesign with members before launching it.",
         ],
         explain: "Separate fixable friction from a mismatch with a core decision, which may justify delaying the launch.",
       },

@@ -67,8 +67,8 @@ The last module brings the pieces together. You will build linked course, module
       note: "Overview of the original taxonomy, the 2001 revision and the affective and psychomotor domains",
     },
     {
-      title: "Bloom's Taxonomy (Vanderbilt University Center for Teaching)",
-      url: "https://cft.vanderbilt.edu/guides-sub-pages/blooms-taxonomy/",
+      title: "Using Bloom's Taxonomy to Write Effective Learning Objectives (University of Arkansas)",
+      url: "https://tips.uark.edu/using-blooms-taxonomy/",
       note: "A teaching guide to the revised taxonomy, with example verbs for each level",
     },
     {
@@ -308,14 +308,14 @@ Instructional designers do this sorting job on almost every project. Subject exp
               prompt: "What is the best response?",
               options: [
                 "Yes, as long as each topic is followed by the word \"awareness\", for example \"phishing awareness\".",
-                "No. Outcomes should be written only after the course is finished and delivered, once you know exactly what was taught and what learners found hard.",
+                "No. Write what the trainer will do with each topic, such as \"demonstrate a password manager\", and list those.",
                 "They are topics. Ask what staff must do with each, such as \"turn on multi-factor authentication\", and write that.",
                 "Yes. Topics are the standard way to state outcomes on a course page, and staff can see at a glance what the course covers.",
               ],
               answer: 2,
               feedback: [
                 "\"Awareness\" names nothing you could observe, so this adds a vague word without fixing the problem.",
-                "Outcomes come first: they decide what content to include and what to assess.",
+                "That describes the teaching. An outcome says what staff will be able to do afterwards, however they were taught.",
                 "Correct: a topic says what the course is about; an outcome says what learners will be able to do because of it.",
                 "Topic lists hide what learners are expected to do, so two trainers could teach them in completely different ways.",
               ],
@@ -388,11 +388,11 @@ A bootcamp's week 3 plan lists these aims. Each row shows the problem and a lear
 
 | Draft | Problem | Learner-centred rewrite |
 |---|---|---|
-| This week introduces Git and GitHub | Teacher-centred | Initialise a Git repository and record changes in commits with clear messages |
+| This week introduces Git and GitHub | Teacher-centred | Record changes in a Git repository as commits with clear messages |
 | The instructor will demonstrate branching | Teacher-centred | Create a branch, commit to it and merge it into the main branch |
 | Students will pair-program a to-do app | Activity-centred | Resolve a merge conflict in a shared repository without losing either person's changes |
 | Students will complete the Git quiz | Activity-centred | Choose the correct Git command for a described situation |
-| An overview of pull requests | Topic | Open a pull request that describes the change and respond to one review comment |
+| An overview of pull requests | Topic | Open a pull request whose description explains the change to a reviewer |
 
 The pair-programming activity has not disappeared. It is still a good way to learn, and now it has a purpose: practising the merge-conflict outcome.
 :::
@@ -965,8 +965,8 @@ Designers use the six processes when they write outcomes, when they check that a
               note: "Theory Into Practice 41(4), 212–218. A short primary overview of the revision by one of its authors (publisher page; may need library access)",
             },
             {
-              title: "Bloom's Taxonomy (Vanderbilt University Center for Teaching)",
-              url: "https://cft.vanderbilt.edu/guides-sub-pages/blooms-taxonomy/",
+              title: "Using Bloom's Taxonomy to Write Effective Learning Objectives (University of Arkansas)",
+              url: "https://tips.uark.edu/using-blooms-taxonomy/",
               note: "Example verbs and teaching uses of each level",
             },
           ],
@@ -1112,14 +1112,14 @@ Designers use the taxonomy table to audit outcome sets before building content, 
               prompt: "A course's ten outcomes all sit in the Factual row under Remember. What does the taxonomy table most clearly suggest?",
               options: [
                 "The outcomes must be wrong, because a well-designed course needs at least one outcome in all 24 cells",
-                "The knowledge dimension is not relevant to this course",
+                "The outcomes are pitched correctly, because factual knowledge always belongs at Remember",
                 "The course may only ask learners to recall facts, so check whether the real need requires more",
                 "The course is well balanced, because it covers one cell thoroughly rather than spreading itself thinly",
               ],
               answer: 2,
               feedback: [
                 "No course needs every cell. The table shows gaps to question, not boxes to fill.",
-                "The table has shown something useful: the course only works with recall of facts.",
+                "The two dimensions are separate. Learners can also explain, use or judge with facts, so the row does not fix the process.",
                 "Correct: the cluster is a prompt to check the outcomes against what learners actually need to do.",
                 "Thoroughness in one cell is not balance; it may mean important processes are missing.",
               ],
@@ -1318,14 +1318,14 @@ Designers usually confirm levels with the people who see the real performance: l
             options: [
               "The set is balanced, because it uses two different knowledge types and stays focused on core content.",
               "The tutorial should add Create outcomes so that every column of the table is used at least once.",
-              "Procedural knowledge cannot be assessed reliably in a software tutorial, so these six outcomes should be removed.",
+              "The six procedural outcomes belong under Factual knowledge, because each one only asks users for a list.",
               "Users must perform these procedures, so most outcomes should move from Remember to Apply.",
             ],
             answer: 3,
             feedback: [
               "Using two knowledge types does not help if every outcome only asks for recall.",
               "Filling columns for their own sake is level inflation; the need is to perform procedures.",
-              "Procedural knowledge is very assessable, for example by watching someone export a report.",
+              "Knowledge of a procedure is still procedural when learners only list its steps. The mismatch is the level: recalling instead of performing.",
               "Correct: users need to perform the procedures, so Apply fits the real need better than Remember.",
             ],
             explain: "The table shows procedures that are only recalled. Because the real need is to perform them, the outcomes should target Apply.",
@@ -1534,8 +1534,8 @@ Many course approval panels, accrediting bodies and quality reviewers ask for ou
           ],
           resources: [
             {
-              title: "Bloom's Taxonomy (Vanderbilt University Center for Teaching)",
-              url: "https://cft.vanderbilt.edu/guides-sub-pages/blooms-taxonomy/",
+              title: "Using Bloom's Taxonomy to Write Effective Learning Objectives (University of Arkansas)",
+              url: "https://tips.uark.edu/using-blooms-taxonomy/",
               note: "Lists of observable verbs for each level",
             },
           ],
@@ -1629,7 +1629,7 @@ Designers rarely publish all four parts on every learner-facing outcome, because
           exercise: {
             type: "reflect",
             title: "Write an ABCD outcome for a real task",
-            prompt: `The manager's notes in the capstone brief (Fernhill Libraries' Digital Helpers course) say staff should "know the e-book app inside out". Customers' most common request is help borrowing their first e-book on their own phone.
+            prompt: `The manager's notes in the capstone brief (Fernhill Libraries' Digital Helpers course) say staff should "know the e-book app inside out". Assume that a common request is help borrowing a first e-book on the customer's own phone.
 
 1. Write one outcome for front-desk staff and volunteers in the ABCD format.
 2. Label its audience, behaviour, condition and degree.
@@ -1787,8 +1787,8 @@ Rewrite this statement as a measurable outcome, working through the five steps f
             modelAnswer: `1. "Be aware of" is unobservable, and "data protection" is too broad to act on.
 2. I would see helpers leave the phone in the customer's hands, decline to type a password, explain why, and show the customer where to reset a forgotten password.
 3. The key performance is guiding a customer through a login without handling their password: Apply, because helpers use the rule in a live situation.
-4. Condition: when a customer asks for help logging in to an online account at the desk. Degree: on every occasion, explaining the reason in plain words.
-5. Rewrite: "When a customer asks for help logging in to an online account, guide them through it without asking for, seeing or typing their password, and explain why in plain words." This meets the data protection lead's concern and can be assessed by an observed role-play.`,
+4. Condition: when a customer asks for help logging in to an online account at the desk. Degree: on every occasion, because the rule on passwords allows no exceptions.
+5. Rewrite: "When a customer asks for help logging in to an online account, guide them through it on every occasion without asking for, seeing or typing their password." This meets the data protection lead's concern and can be assessed by an observed role-play. Explaining the reason to the customer could be assessed separately, so it would be a second outcome.`,
           },
           check: [
             {
@@ -1971,7 +1971,7 @@ The designer builds the outcome with the workshop lead:
 | Whole task | Repair a punctured inner tube on a rear wheel and refit the wheel |
 | Conditions | Using the workshop's standard tool kit, on a donated bike, with a supervisor present but not prompting |
 | Process criteria | Removes the tyre without pinching the tube; finds and removes the cause of the puncture before refitting; reconnects the brakes |
-| Product criteria | The tube holds pressure overnight; the tyre sits evenly on the rim; the wheel spins without rubbing |
+| Product criteria | The tube holds pressure overnight; the tyre sits evenly on the rim; the wheel spins without rubbing; the wheel is secured tight in the frame; the rear brake stops the wheel |
 
 Final outcome: "Using the workshop tool kit and without prompts, repair a punctured inner tube on a rear wheel and refit the wheel, meeting every process and product point on the repair checklist."
 
@@ -2115,7 +2115,7 @@ The designer and the practice educator separate three things:
 
 | Outcome | Level | How it is used |
 |---|---|---|
-| During observed personal care, close curtains and ask permission before each step | Responding | Assessed: a required behaviour on the skills checklist |
+| During observed personal care, ask the patient's permission before each step | Responding | Assessed: a required behaviour on the skills checklist |
 | Describe, in a reflective log, one occasion when you chose to protect a patient's dignity at some cost to speed, and explain the choice | Valuing | Formative: discussed with a mentor, not graded |
 | Raise a concern through the ward's reporting route when a colleague compromises a patient's dignity | Valuing | Evaluated over time through supervision, not part of the course pass mark |
 
@@ -2220,6 +2220,16 @@ Affective outcomes are common in health and social care, safeguarding, ethics, e
                 "Characterisation would need consistent behaviour across many situations over a long period, not one choice.",
               ],
               explain: "A voluntary choice that reflects a value, without prompting, shows the valuing level.",
+            },
+            {
+              type: "short",
+              prompt: "The manager of Fernhill Libraries' Digital Helpers course wants staff to appreciate that customers have different confidence levels. Write this as one affective outcome, then say whether it is assessed and why.",
+              modelAnswer: "\"Choose to match your pace to each customer's confidence, even when a queue is waiting.\" This is valuing. It is not graded pass or fail, because the aim is a choice made without prompting. Evidence comes over time from supervision notes and a short reflective log.",
+              keyPoints: [
+                "Describes an observable choice or behaviour, not a feeling",
+                "Names a situation where the learner could have acted differently",
+                "States whether it is assessed, and gives a reason that fits",
+              ],
             },
           ],
           takeaways: [
@@ -2352,17 +2362,27 @@ Designers apply this check during outcome reviews, usually with one question on 
               options: [
                 "Do most learners prefer this means to the other options we could offer?",
                 "If a learner achieved the goal in a different way, would we accept it?",
-                "Is this the way the course has always been assessed in previous years?",
+                "Does this means match the one learners used when they practised in the lessons?",
                 "Is this means the quickest and cheapest for tutors to mark?",
               ],
               answer: 1,
               feedback: [
                 "Preference is not the test. The question is whether the means is part of what is being learned.",
                 "Correct: if another way would be acceptable, the means is not part of the goal.",
-                "Tradition is not a reason to keep a barrier unrelated to the goal.",
+                "Matching practice is fair to learners, but it does not show whether the means is part of the goal.",
                 "Marking speed matters, but it does not decide what the outcome is about.",
               ],
               explain: "If you would accept another way of showing the goal, the means should come out of the outcome.",
+            },
+            {
+              type: "short",
+              prompt: "A retail induction has the outcome: \"Write a 300-word summary of the steps for handling a faulty-goods return.\" Rewrite it so that learners can show achievement in more than one way, and say why the means is not the goal.",
+              modelAnswer: "\"Explain the steps for handling a faulty-goods return, in order and with none missed.\" Learners can write, say or chart the answer. The original asks about the steps, so the goal is being able to explain them. The 300 words of writing are only one way to show that, and another way would be accepted. If the manager's real goal is handling a return at the till, the outcome should be to carry one out, for example in a role play.",
+              keyPoints: [
+                "Removes the written summary and word count from the outcome",
+                "Keeps or sharpens the standard, such as every step in the right order",
+                "Explains that the goal could be shown another way and still be accepted",
+              ],
             },
           ],
           takeaways: [
@@ -2421,7 +2441,7 @@ Designers apply this check during outcome reviews, usually with one question on 
           },
           {
             type: "scenario",
-            scenario: "A software company's onboarding course has the outcome: \"Watch the 20-minute product demo video and answer ten questions about it.\" Some new staff use screen readers, and some prefer to explore the product directly.",
+            scenario: "A software company's onboarding course has the outcome: \"Watch the 20-minute product demo video and answer ten questions about it.\" The goal is for new staff to carry out their everyday tasks in the product. Some new staff use screen readers, and some prefer to explore the product directly.",
             prompt: "Which revision best separates goal from means?",
             options: [
               "Complete five core tasks in the product's test account, such as inviting a teammate.",
@@ -2492,7 +2512,7 @@ Designers apply this check during outcome reviews, usually with one question on 
 | Level | Job | Typical number | Example scope |
 |---|---|---|---|
 | Course | States the capability learners leave with | A handful | Keep accurate monthly business records |
-| Module | States each module's contribution to the course outcomes | Two to four per module | Record and reconcile a month's transactions |
+| Module | States each module's contribution to the course outcomes | Two to four per module | Reconcile a month's records against a bank statement |
 | Lesson | States what learners can do at the end of one lesson, often a step towards a module outcome | Two to four per lesson | Match template entries to lines on a bank statement |
 
 This Academy follows similar limits: three to eight outcomes per course and two to four per lesson. Fewer, well-chosen outcomes are easier to teach, assess and remember than long lists.
@@ -2677,7 +2697,7 @@ A museum drafts outcomes for its volunteer visitor guides. A colleague reviews t
 | Draft | Reviewer comment | Revision |
 |---|---|---|
 | Volunteers will be aware of the evacuation routes | Item 2: "be aware of" is not observable | Lead a group of visitors to the nearest marked exit from any gallery during a practice drill |
-| Learn about the Roman gallery and give tours and answer questions | Items 2 and 3: vague verb, and three performances in one | Give a 15-minute tour of the Roman gallery covering the five objects on the tour plan; answer visitors' questions accurately or say where to find out |
+| Learn about the Roman gallery and give tours and answer questions | Items 2 and 3: vague verb, and three performances in one | Two separate outcomes: (a) Give a 15-minute tour of the Roman gallery covering the five objects on the tour plan. (b) Answer visitors' questions about the gallery accurately, or say where to find out |
 | Write a 500-word summary of the museum's history | Item 8: guides speak to visitors, so writing is not the goal | Summarise the museum's history for a visitor in under two minutes, covering the three dates on the guide card |
 
 The author accepted all three comments and logged the changes in the worksheet.
@@ -2813,7 +2833,7 @@ Start with a short header, then one row per outcome.
 
 - **ID** gives every outcome a code (C1, M2.1, L2.1.3) so that it can be traced through the hierarchy and into later documents.
 - **Outcome** is the short, learner-facing version that completes the stem.
-- **Supports** names the outcome above it. A blank here means an orphan.
+- **Supports** names the outcome above it; for a course outcome, write a dash. A blank on a module or lesson outcome means an orphan.
 - **Level and knowledge type** places the outcome in the taxonomy table, or names the skill or affective level.
 - **Condition** and **Degree** hold the full ABCD detail that the learner-facing version leaves out.
 - **Evidence idea** is a first thought about how achievement will be shown. It is not the final assessment, which is designed in stage 2, but if you cannot write anything here, the outcome is probably not measurable.
@@ -2958,9 +2978,9 @@ Designers keep the worksheet as a shared spreadsheet or table in the design docu
 A secondary school's brief says: "Year 10 pupils will understand how to stay safe online."
 
 1. **Sort it.** It mixes a goal (pupils stay safe online) with a vague outcome.
-2. **Observer test.** Pupils who can stay safe online check privacy settings, spot suspicious messages and know how to report problems.
+2. **Observer test.** Pupils who can stay safe online check privacy settings, spot suspicious messages and report problems through the school's reporting route.
 3. **Choose and level.** The teacher picks spotting suspicious messages: Analyse, because pupils must examine unfamiliar messages for warning signs.
-4. **Add ABCD.** "Given ten unfamiliar messages, Year 10 pupils will identify each suspicious one and name the warning sign, with no more than one miss."
+4. **Add ABCD.** "Given ten unfamiliar messages, Year 10 pupils will identify each suspicious one and name the warning sign, with no more than one suspicious message missed and no more than one genuine message marked as suspicious."
 5. **Check means and traceability.** Pupils can mark up the messages or explain aloud, so the means is open. The outcome supports the course outcome on online safety.
 6. **Record it** in the worksheet with an evidence idea: a set of new messages, marked against a key.
 :::
@@ -3226,7 +3246,7 @@ You are writing for two readers: the service manager, who will approve the outco
       {
         id: "complete-the-worksheet",
         title: "Complete the worksheet and taxonomy table",
-        description: "About 35 minutes. Enter every outcome in the learning outcome worksheet with all eight columns, then plot the cognitive outcomes on a taxonomy table and note any clusters or gaps.",
+        description: "About 50 minutes, assuming a set of about 13 outcomes. Enter every outcome in the learning outcome worksheet with all eight columns, then plot the cognitive outcomes on a taxonomy table and note any clusters or gaps.",
         checks: [
           "Every row has an ID, supports, level and knowledge type, condition, degree, evidence idea and checklist status",
           "Every evidence idea matches its verb, for example an observation for a skill outcome",
@@ -3236,7 +3256,7 @@ You are writing for two readers: the service manager, who will approve the outco
       {
         id: "review-and-revise",
         title: "Self-review, revise and log changes",
-        description: "About 35 minutes. Review every outcome against the eleven-item checklist and the set-level checks, revise what fails, and record each change and its reason in a revision log.",
+        description: "About 50 minutes, assuming a set of about 13 outcomes. Review every outcome against the eleven-item checklist and the set-level checks, revise what fails, and record each change and its reason in a revision log.",
         checks: [
           "Every outcome has a checklist status, and open items say what will resolve them",
           "The revision log lists at least five changes, each with the checklist item and reason",
@@ -3272,6 +3292,14 @@ You are writing for two readers: the service manager, who will approve the outco
       },
     ],
     rubric: [
+      {
+        criterion: "Analysis of the brief",
+        levels: {
+          excellent: "Every statement in the manager's notes is correctly sorted as a goal, topic or vague outcome; the stage 1 page states a goal about what staff do with customers, a big idea that reaches new requests, the knowledge and skills needed, and clear assumptions.",
+          proficient: "The sorting and all stage 1 elements are present, with minor faults, such as one statement wrongly sorted or a big idea that reads like a topic.",
+          developing: "Statements are not sorted, the goal is about completing the course rather than work with customers, elements are missing, or guesses about Fernhill are presented as facts.",
+        },
+      },
       {
         criterion: "Measurability",
         levels: {
@@ -3321,7 +3349,7 @@ You are writing for two readers: the service manager, who will approve the outco
         },
       },
     ],
-    estimatedMinutes: 195,
+    estimatedMinutes: 225,
     stretch: [
       "Ask a colleague to peer review your outcome set using the protocol from the checklist lesson, and log how you responded to each comment",
       "If you code, write a findVagueVerbs(outcome) function in JavaScript that returns the listed vague words and phrases an outcome contains, extend it to flag outcomes containing \"and\" for a human to check as possible compounds, and run it over your worksheet",
@@ -3423,19 +3451,19 @@ You are writing for two readers: the service manager, who will approve the outco
       },
       {
         type: "scenario",
-        scenario: "A charity's draft outcome for volunteer drivers reads: \"Volunteers will be familiar with the vehicle safety checks.\" The transport manager says drivers must do the checks before every journey.",
+        scenario: "A charity's draft outcome for volunteer drivers reads: \"Volunteers will be familiar with the minibus safety checks.\" The transport manager says drivers must do the checks before every journey.",
         prompt: "Which rewrite is best?",
         options: [
           "Carry out the minibus safety checks once during the course, getting 80% of the items right.",
           "Carry out the pre-journey checks on the minibus while a trainer reads out each step in turn.",
-          "Carry out the pre-journey checks on the minibus using the checklist, recording any fault before driving.",
-          "Describe the pre-journey vehicle safety checks in order, explaining what each one is for.",
+          "Complete every item on the minibus safety checklist, unprompted, before each journey.",
+          "Describe the pre-journey minibus safety checks in order, explaining what each one is for.",
         ],
         answer: 2,
         feedback: [
           "Observable, but a one-off check at 80% allows missed items; the real standard is every check before every journey.",
           "The right task, but with a trainer prompting each step it does not show that drivers can do the checks alone before a journey.",
-          "Correct: it names the real performance, its condition (the minibus and the checklist) and a requirement to record any fault before driving.",
+          "Correct: it is one performance with the real standard: every item, before every journey, with nobody prompting. What to do when a check fails, such as holding back an unsafe vehicle, would be a separate outcome.",
           "Describing the checks is a cognitive outcome about the skill, not doing the checks.",
         ],
         explain: "The observer test leads to the real performance: carrying out the checks to a standard.",
@@ -3508,14 +3536,14 @@ You are writing for two readers: the service manager, who will approve the outco
         prompt: "What is the best revision?",
         options: [
           "Explain why the rate increased with temperature, using the experiment's data, in writing, aloud or as an annotated graph.",
-          "Keep it as written, because written reports are always the most rigorous evidence and students need the extra writing practice.",
+          "Keep it as written, because scientists share findings in reports and students will need to write them in later units.",
           "Explain why the rate increased with temperature, using the experiment's data, in a report on the school's template.",
           "Write a longer lab report of at least 1,000 words, so that students have room to explain the change in reaction rate in more depth.",
         ],
         answer: 0,
         feedback: [
           "Correct: it keeps the goal and standard, and frees the means, because report writing is not this unit's goal.",
-          "The report format adds a barrier unrelated to this unit's goal.",
+          "Report writing is useful, but a separate unit teaches it. Here the format is a barrier unrelated to this unit's goal.",
           "This keeps the report template, a means the unit neither teaches nor needs, so it still adds an unrelated barrier.",
           "A longer report adds even more of a means that is not the goal.",
         ],

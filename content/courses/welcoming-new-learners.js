@@ -69,7 +69,7 @@ The capstone is a newcomer welcome kit for a real community you belong to or hel
     { title: "Steinmacher, I., Graciotto Silva, M. A., Gerosa, M. A. & Redmiles, D. F. (2015). A systematic literature review on the barriers faced by newcomers to open source software projects. Information and Software Technology, 59, 67–85", url: "https://doi.org/10.1016/j.infsof.2014.11.001", note: "A review of research on the barriers newcomers meet in open-source projects" },
     { title: "Your Code of Conduct (Open Source Guides)", url: "https://opensource.guide/code-of-conduct/", note: "Why a code of conduct matters, and how to say who to contact and how reports are handled" },
     { title: "Psychological safety (Wikipedia)", url: "https://en.wikipedia.org/wiki/Psychological_safety", note: "Further reading: overview of the concept, including Amy Edmondson's work on psychological safety in teams" },
-    { title: "Legitimate peripheral participation (Wikipedia)", url: "https://en.wikipedia.org/wiki/Legitimate_peripheral_participation", note: "Further reading: jean Lave and Etienne Wenger's account of how newcomers learn by taking part at the edge of a community" },
+    { title: "Legitimate peripheral participation (Wikipedia)", url: "https://en.wikipedia.org/wiki/Legitimate_peripheral_participation", note: "Further reading: Jean Lave and Etienne Wenger's account of how newcomers learn by taking part at the edge of a community" },
     { title: "Community of practice (Wikipedia)", url: "https://en.wikipedia.org/wiki/Community_of_practice", note: "Further reading: groups who share a concern or craft and learn together by doing it" },
     { title: "Sense of community (Wikipedia)", url: "https://en.wikipedia.org/wiki/Sense_of_community", note: "Further reading: overview of the idea, including McMillan and Chavis's four elements of a sense of community" },
     { title: "Impostor syndrome (Wikipedia)", url: "https://en.wikipedia.org/wiki/Impostor_syndrome", note: "Further reading: background on impostor feelings, which are common among people learning something new" },
@@ -230,8 +230,8 @@ Newcomers decide whether they belong from small early signals. Make the delibera
               prompt: "Why can a single curt reply affect a newcomer more than it would affect a long-standing member?",
               options: [
                 "Newcomers are more sensitive people than long-standing members",
-                "The newcomer has few other experiences of the group to weigh it against, so it can become their whole picture",
-                "Long-standing members rarely receive curt replies",
+                "The newcomer has few other experiences of the group to weigh it against",
+                "Long-standing members rarely receive curt replies from anyone in the group",
                 "Curt replies break the community's guidelines, which newcomers know well",
               ],
               answer: 1,
@@ -275,7 +275,7 @@ Belonging is not created by one welcome message. It builds up from repeated expe
 
 ## Belonging uncertainty
 
-Psychologists Gregory Walton and Geoffrey Cohen use the term *belonging uncertainty* for the worry that "people like me" may not fit in somewhere. It is most common among people who are new, or whose group is rarely seen in a setting (Walton and Cohen, 2007). While that worry is active, ordinary setbacks, such as an unanswered post, are easy to read as signs of not belonging. In a later study, a brief exercise that presented early worries about belonging as common and temporary improved academic and health outcomes for minority university students (Walton and Cohen, 2011). That evidence comes mainly from students at US universities, so it informs the practices in this lesson rather than proving that they work in every community.
+Psychologists Gregory Walton and Geoffrey Cohen use the term *belonging uncertainty* for the worry that "people like me" may not fit in somewhere. Their studies looked at students whose group is negatively stereotyped in academic settings (Walton and Cohen, 2007). It seems reasonable to expect a similar worry in people who are new, but those studies did not test that. While that worry is active, ordinary setbacks, such as an unanswered post, are easy to read as signs of not belonging. In a later study, a brief exercise that presented early worries about belonging as common and temporary improved academic and health outcomes for minority university students (Walton and Cohen, 2011). That evidence comes mainly from students at US universities, so it informs the practices in this lesson rather than proving that they work in every community.
 
 ## Impostor feelings
 
@@ -558,22 +558,22 @@ List five to seven ways to take part, ordered from the edge of the community tow
           {
             type: "scenario",
             scenario:
-              "A coding club's newcomers post introductions in a busy general channel. Replies, when they come, often arrive several days later and come from different people each time. The club's members are friendly and say newcomers are \"always welcome\".",
-            prompt: "What is the most useful first change?",
+              "A data study group has a greeter who replies to every introduction within a day. Most newcomers still stop coming after their first session, and the few you reach say they did not know what to do next.",
+            prompt: "What is the most useful next change?",
             options: [
-              "Post a reminder to all members that newcomers are always welcome and that everyone should reply to introductions when they can",
-              "Name a greeter, or a small rota of greeters, responsible for replying to every introduction within a set time",
-              "Move introductions to a dedicated introductions channel so that they don't get lost in the busy general discussion",
-              "Ask newcomers to introduce themselves only after their first session",
+              "Add a second greeter, so that each introduction gets two warm replies on the same day",
+              "Offer one small, real task with a named person to show it to, after the first session",
+              "Send each newcomer the full resource library, so that they can choose where to start",
+              "Ask each newcomer to present what they learned, so that they feel part of the group",
             ],
             answer: 1,
             feedback: [
-              "The members are already friendly. The problem is that nobody is responsible for noticing, so the friendliness is uneven.",
-              "Correct: a named, reliable responsibility turns general friendliness into a signal every newcomer receives.",
-              "A dedicated channel can help, but on its own it doesn't fix the real problem: nobody is responsible for replying.",
-              "Delaying introductions removes an early chance to be noticed and greeted.",
+              "The greeting already works. What is missing is what comes after it.",
+              "Correct: a small real task and a named person give a clear next step and a reason to come back.",
+              "A large library leaves the newcomer to work out the next step alone, which is the problem they described.",
+              "Presenting is a high-visibility task that is likely to put off someone who has only just arrived.",
             ],
-            explain: "Friendliness that depends on someone happening to notice reaches some newcomers and misses others. A named greeter makes the welcome reliable.",
+            explain: "A welcome gets someone through the door. A clear next step, such as a low-risk real task, gives them a way to take part.",
           },
           {
             type: "multi",
@@ -621,15 +621,15 @@ List five to seven ways to take part, ordered from the edge of the community tow
           },
           {
             type: "order",
-            prompt: "Put these steps for walking your community's newcomer path in a sensible order.",
+            prompt: "Femi runs an online maths group and wants to see it as a newcomer does. Put what he does in a sensible order.",
             items: [
-              "Open the link or page you give to newcomers, logged out or with a new account",
-              "Follow every instruction exactly as written, without using what you already know",
-              "Try to find the next session, where to ask questions and what to do first, without asking anyone",
-              "Note every moment you hesitated, guessed or met unexplained jargon",
-              "Choose the one change that would remove the biggest hesitation",
+              "Open the group's invite in a private browser window, where nobody knows him",
+              "Sign up using only what the page tells him, even where he knows a quicker way",
+              "Once inside, hunt for Sunday's meeting link and the place to post a question",
+              "Read back his notes on each point where he paused or had to guess",
+              "Rewrite the instruction that held him up longest",
             ],
-            explain: "You start where newcomers start, follow the path as they would, look for the essentials, record the friction, and only then decide what to change.",
+            explain: "He starts where newcomers start, follows the path as they would and looks for the essentials. Only then can he compare the sticking points and fix the worst one.",
           },
           {
             type: "short",
@@ -758,6 +758,7 @@ Rewrite it using the template in this lesson. You may invent details such as the
 - **Names a person to ask**, instead of "DM a mod".
 - **Gives permission**, for example that watching first or asking beginner questions is fine.
 - **Turns the rules into a single link with a purpose**, such as "our guidelines explain how we keep this a good place to learn", rather than a list of prohibitions.
+- **Says who to tell, and how to do it privately**, if something feels unsafe or unwelcome.
 - **Removes or explains jargon**: "CCC framework", "DM" and "mod" mean nothing to a newcomer, and the project framework isn't needed in the first message at all.
 - **Is much shorter than four channel links**, and could be read on a phone.
 
@@ -1197,15 +1198,15 @@ Notice whose first experience you designed for. Build in flexibility for time zo
           },
           {
             type: "order",
-            prompt: "Put these parts of the first-week plan from this module in the order a newcomer meets them.",
+            prompt: "Nia signs up to a beginners' data group on Monday. Its next session is on Wednesday. Put these moments in the order that spreads out her first week as this module advises.",
             items: [
-              "Welcome message with one next step and a named contact",
-              "Introduction from a buddy, before the first session",
-              "First session with a short introductions slot",
-              "Offer of a first contribution from the menu",
-              "End-of-week check-in",
+              "She gets a short note with Wednesday's link and the name of someone to ask",
+              "Owen, who joined last term, writes to say he'll look out for her on Wednesday",
+              "She tells the group her name and what she is working on, as everyone else does",
+              "She is asked whether she would like to tidy a page of the notes from that meeting",
+              "Owen asks how her week went and whether anything would help",
             ],
-            explain: "The plan moves from arrival, to a familiar face, to being seen at a session, to doing something real, to a chance to say how it is going.",
+            explain: "The week moves from arrival, to a familiar person, to being seen at a session, to doing something real, to a chance to say how it is going.",
           },
           {
             type: "scenario",
@@ -1309,29 +1310,35 @@ This year she pins a "first jobs" board to the wall with six cards: test a game 
 
 \`\`\`text
 First contributions in [community name]
-Pick one that suits you. Each takes about [time]. Nothing here can break anything.
+Pick one that suits you. Nothing here can break anything.
 
 Task: Test our setup guide on your device
+Time: about [time]
 Done when: you have a note listing any step that didn't work
 Tell: [name or channel]
 
 Task: Fix a typo or broken link in our notes
+Time: about [time]
 Done when: the page is corrected
 Tell: [name or channel]
 
 Task: Share a resource that helped you
+Time: about [time]
 Done when: you have posted the link and one sentence on why it helped
 Tell: [channel]
 
 Task: Take notes in one session
+Time: about [time]
 Done when: the notes are in [place], using the notes template
 Tell: [name]
 
 Task: Answer a question you know the answer to
+Time: about [time]
 Done when: you have replied in [channel]
 Tell: anyone can thank you
 
 Task: Bring one question to the next session
+Time: about [time]
 Done when: you have asked it aloud or in the chat
 Tell: [facilitator name]
 
@@ -1496,7 +1503,7 @@ Give every buddy clear guidance, and always follow your organisation's policy an
 
 Take it seriously, and follow your organisation's policy and local law:
 
-1. **Ask directly whether they are safe right now**, for example "Are you thinking about hurting yourself?" A review of studies found no evidence that asking about suicidal thoughts increases them (Dazzi and colleagues, 2014).
+1. **Ask directly whether they are safe right now**, for example "Are you thinking about hurting yourself?" and "Are you thinking about ending your life?" A review of studies found no evidence that asking about suicidal thoughts increases them (Dazzi and colleagues, 2014).
 2. **Stay with them**, in person or in the conversation, while you get help. If they are in immediate danger, call emergency services.
 3. **Give them a crisis line** for where they are, such as the one your organisation lists in the buddy guide.
 4. **Tell the designated contact straight away**, even if they ask you not to.
@@ -1538,8 +1545,9 @@ Where the role stops
 - If anyone is in immediate danger, call emergency services, then tell [designated contact].
 - You are a friendly guide, not a tutor, counsellor or caseworker.
 - Never promise to keep a worrying disclosure secret.
-- If someone mentions self-harm: ask directly if they are safe, stay with them,
-  give them [crisis line for your area] and tell [designated contact] straight away.
+- If someone mentions self-harm or suicide: ask directly if they are safe, and if they are
+  thinking about hurting themselves or ending their life. Stay with them, give them
+  [crisis line for your area] and tell [designated contact] straight away.
 - A concern about another member's behaviour goes only to [designated contact].
   Do not contact or warn that member.
 - If under-18s take part: follow [organisation]'s child-safeguarding policy, for example [rules].
@@ -1575,11 +1583,11 @@ Write five to eight short lines a buddy could follow without asking anyone. Use 
 - **Starts with immediate danger:** if anyone is in immediate danger, call emergency services, then tell Dee.
 - **Rules out promising secrecy**, and says the buddy will share a concern only with the person who needs to know.
 - **Sends every safety or wellbeing concern to the designated contact**, Dee, straight away, including concerns about another member's behaviour, without the buddy contacting, warning or questioning that member.
-- **Covers a self-harm disclosure:** ask directly whether the person is safe, stay with them, give a crisis line and tell Dee.
+- **Covers a mention of self-harm or suicide:** ask directly whether the person is safe and whether they are thinking about hurting themselves or ending their life, stay with them, give a crisis line and tell Dee.
 - **Covers under-18 members**, following the centre's child-safeguarding policy and local law, such as no private one-to-one messages with young members.
 - **Keeps the role light:** a friendly guide, not a tutor, counsellor or caseworker, and tells the coordinator if the buddy can't continue.
 
-**Model answer.** If anyone is in immediate danger, call emergency services first, then tell Dee. You are a friendly guide, not a tutor, counsellor or caseworker. Never promise to keep a worrying disclosure secret; say you will tell only the person who needs to know. Tell Dee straight away about any concern for someone's safety or wellbeing, including a concern about another member; don't contact, warn or question that member yourself. If someone mentions self-harm, ask directly whether they are safe, stay with them, give them [crisis line] and tell Dee. With members under 18, follow the centre's child-safeguarding policy: talk in the shared room or group chat, never in private messages. If you can't continue as a buddy, tell [coordinator] so nobody is left without one.
+**Model answer.** If anyone is in immediate danger, call emergency services first, then tell Dee. You are a friendly guide, not a tutor, counsellor or caseworker. Never promise to keep a worrying disclosure secret; say you will tell only the person who needs to know. Tell Dee straight away about any concern for someone's safety or wellbeing, including a concern about another member; don't contact, warn or question that member yourself. If someone mentions self-harm or suicide, ask directly whether they are safe and whether they are thinking about hurting themselves or ending their life, stay with them, give them [crisis line] and tell Dee. With members under 18, follow the centre's child-safeguarding policy: talk in the shared room or group chat, never in private messages. If you can't continue as a buddy, tell [coordinator] so nobody is left without one.
 
 This is general guidance. Your own section must follow your organisation's policy and local law, and should be checked by whoever is responsible for safeguarding there.`,
           },
@@ -1608,10 +1616,10 @@ This is general guidance. Your own section must follow your organisation's polic
               type: "single",
               prompt: "Which best describes the difference between a buddy and a mentor?",
               options: [
-                "A buddy should be more experienced than a mentor",
-                "A buddy helps a newcomer settle in over a few weeks; a mentor supports longer-term learning goals over months",
-                "A buddy is paid and a mentor is a volunteer",
-                "There is no difference; the words mean the same thing",
+                "A buddy should be an experienced member; a mentor can be fairly new to the group",
+                "A buddy helps someone settle in for a few weeks; a mentor supports goals over months",
+                "A buddy is usually paid for their time, while a mentor is an unpaid volunteer",
+                "There is no real difference; communities use both words for the same role",
               ],
               answer: 1,
               feedback: [
@@ -1801,28 +1809,28 @@ Say where and how to ask, answer warmly, and let leaders admit what they don't k
               "It has too few items: a menu needs at least five tasks, so add three more of a similar size and importance",
               "The tasks are large, risky and need insider knowledge, so they don't suit newcomers",
               "The tasks are too important; first tasks should be practice exercises that nobody else depends on",
-              "There is no problem: big, important tasks show newcomers that they are trusted and that their work really matters",
+              "Both tasks are useful but open-ended, so give each one a deadline and a named reviewer",
             ],
             answer: 1,
             feedback: [
               "More large tasks wouldn't help. The problem is the size and risk of the tasks, not their number.",
               "Correct: good first tasks are small, safe to get wrong, clearly finished and possible without insider knowledge.",
               "Real usefulness is a good thing in a first task. The problem is that these tasks are too big and risky, not that others depend on them.",
-              "Trust matters, but a first task that is likely to go wrong teaches newcomers that contributing is risky.",
+              "A date and a reviewer help, but the tasks would still be large, risky and dependent on insider knowledge.",
             ],
             explain: "First tasks should be small, low-risk, clear, useful and possible without insider knowledge.",
           },
           {
             type: "order",
-            prompt: "Put these steps for responding to a newcomer's first contribution in a sensible order.",
+            prompt: "Amara, new to your study group, has just shared her first set of session notes. They have a worked example that helps, a wrong link and one unclear paragraph. Put these responses in a sensible order.",
             items: [
-              "Acknowledge it quickly with a specific thank-you",
-              "Ask for one or two changes at most, with reasons",
-              "Help them make the changes, or make tiny fixes yourself",
-              "Publish or use it, and tell them where it can be seen",
-              "Suggest a possible next step, without pressure",
+              "Message her that day to say her worked example made the session much easier to follow",
+              "Point out the wrong link and the unclear paragraph, saying why each matters to readers",
+              "Offer to go through the paragraph with her, and fix the link together",
+              "Put the finished notes in the shared folder and show her where they are",
+              "Ask whether she might like to take notes again sometime, making clear that no is fine",
             ],
-            explain: "A fast acknowledgement with a specific thank-you comes first, then a small number of changes with help, then visible use of their work and an optional next step.",
+            explain: "A quick, specific thank-you comes first, then a small number of changes with help, then visible use of her work and an optional next step.",
           },
           {
             type: "multi",
@@ -2123,6 +2131,8 @@ and we will delete the responses after [time period].
 3. Was there a moment when you nearly stopped coming? What happened?
 4. How welcome did you feel?  Not at all / A little / Mostly / Very
 5. Is there anything that would make it easier for you to take part?
+   This form is anonymous, so we cannot reply. If you need an adjustment,
+   you can also tell [name] privately.
 6. What is one thing we should change for the next newcomers?
 
 Thank you. We'll share what we change at [place] by [date].
@@ -2215,7 +2225,7 @@ Identify the main pattern, choose two changes and say why you chose them, then d
             "Improve in small cycles: gather, find patterns, change one or two things, tell newcomers what changed, then check again.",
           ],
           resources: [
-            { title: "Retrospective (Wikipedia)", url: "https://en.wikipedia.org/wiki/Retrospective", note: "Further reading: background on regular reviews of what went well and what to change" },
+            { title: "Retrospective (Wikipedia)", url: "https://en.wikipedia.org/wiki/Retrospective#Software_development", note: "Further reading: background on regular reviews of what went well and what to change" },
             { title: "Data minimization (Wikipedia)", url: "https://en.wikipedia.org/wiki/Data_minimization", note: "Further reading: collecting only the personal data you need" },
           ],
         },
@@ -2383,31 +2393,30 @@ Next review: [date]. Changes since last version: [summary]
               "A newcomer posted actively in their first week, then has not appeared for three weeks. Your community's planned week-four check-in is due.",
             prompt: "What is the best action?",
             options: [
-              "Send the planned check-in as one friendly message that leaves the door open and says no reply is needed",
+              "Send the planned check-in once: friendly, door open, and no reply needed",
               "Send a reminder each week until they reply, so they know they are missed",
-              "Remove them from the community to keep the member list accurate",
-              "Look up their activity on other platforms to see if they're still interested",
+              "Hold the check-in back until they post again, so that it does not feel like chasing",
+              "Send the check-in with a list of what they missed and ask them to catch up this week",
             ],
             answer: 0,
             feedback: [
               "Correct: a single, low-pressure message at a planned point keeps the door open without chasing.",
               "Repeated reminders, even weekly, feel like pressure and can push them further away.",
-              "Removing them closes a door they may want to come back through.",
-              "Looking them up elsewhere is surveillance, and it doesn't tell you what would help.",
+              "Waiting for a post means quiet newcomers never get the planned check-in. One door-open message is not chasing.",
+              "A list of missed work with a time limit turns an open door into a demand.",
             ],
             explain: "Use the planned check-in to send one friendly, door-open message, then respect their choice.",
           },
           {
             type: "order",
-            prompt: "Put these steps for following up with a quiet newcomer in order.",
+            prompt: "Tomás introduced himself, asked one question and then went quiet. Your group's week-four check-in is a few days away. Put what you do in order.",
             items: [
-              "Remind yourself that reading without posting is legitimate",
-              "Wait for a natural reason to get in touch, such as the planned check-in",
-              "Send one friendly message that leaves the door open, with no pressure to reply",
-              "If they reply, respond to what they say, for example by pointing to an asynchronous option",
-              "If they don't reply, leave the door open and don't chase",
+              "Hold your message until the planned week-four check-in",
+              "Write to him: \"No need to reply. The session notes are here if you want them.\"",
+              "He replies that evenings are hard for him, so point him to the weekly written thread",
+              "He now knows about the thread, so leave the next move to him, without sending reminders",
             ],
-            explain: "Start from the right assumption, use a natural moment, send one low-pressure message, then follow their lead either way.",
+            explain: "Reading without posting is a normal way to take part, so there is no need to react early. Use the planned moment, send one low-pressure message, respond to what he says and then follow his lead.",
           },
           {
             type: "fill",
@@ -2497,7 +2506,7 @@ Keep your kit in a format your community can actually use, such as a shared docu
       "The first-week plan lists at least five contacts across the newcomer's first week or two, each with its timing and the person responsible",
       "The newcomer FAQ has eight to twelve questions written in newcomers' words, with plain answers, a named owner and a last-checked date",
       "The first-contribution menu offers at least five small, safe, useful tasks of at least three different kinds, each with a rough time, what \"done\" looks like and who to tell",
-      "The buddy guide covers the buddy's steps, the time commitment and length of the buddy period, how it ends, where the role stops, a rule against promising secrecy, an immediate-danger step (call emergency services first), a self-harm response, and a named designated contact (or a clear note that one must be agreed before the scheme starts), with a reference to following the organisation's safeguarding policy and local law; if under-18s may take part, it states the child-safeguarding rules that apply",
+      "The buddy guide covers the buddy's steps, the time commitment and length of the buddy period, how it ends, where the role stops, a rule against promising secrecy, an immediate-danger step (call emergency services first), a response to someone mentioning self-harm or suicide, and a named designated contact (or a clear note that one must be agreed before the scheme starts), with a reference to following the organisation's safeguarding policy and local law; if under-18s may take part, it states the child-safeguarding rules that apply",
       "The feedback form has five to seven questions, mostly open, is optional, offers an anonymous option, states its purpose, who will read it and how long responses are kept, and collects no personal data it doesn't need",
       "The whole kit passes the inclusive welcome checklist for time zones, language, access needs and low bandwidth, and can be read comfortably on a phone",
       "The kit has been tested with a newcomer or a clearly labelled role-play, and at least three specific revisions based on the test are recorded",
@@ -2540,7 +2549,7 @@ Keep your kit in a format your community can actually use, such as a shared docu
         description: "Write the buddy guide, including its boundaries and escalation route, and a short newcomer feedback form that respects privacy.",
         checks: [
           "The buddy guide states the length of the buddy period and how it ends",
-          "The buddy guide says what to do with a safety or wellbeing concern: call emergency services first if anyone is in immediate danger, don't promise secrecy, respond to a self-harm disclosure, and tell the designated contact",
+          "The buddy guide says what to do with a safety or wellbeing concern: call emergency services first if anyone is in immediate danger, don't promise secrecy, respond if someone mentions self-harm or suicide, and tell the designated contact",
           "The feedback form is optional, offers anonymity, explains how responses are used and asks for no unnecessary personal data",
         ],
       },
@@ -2632,7 +2641,7 @@ Keep your kit in a format your community can actually use, such as a shared docu
         },
       },
     ],
-    estimatedMinutes: 180,
+    estimatedMinutes: 420,
     stretch: [
       "Test the kit with two different newcomers, for example one who joins live and one who takes part asynchronously, and compare what each needed",
       "Set up a greeter rota across time zones and run it for a month, recording how quickly introductions get a personal reply",
@@ -2751,16 +2760,16 @@ Keep your kit in a format your community can actually use, such as a shared docu
         scenario: "You are writing a first-contribution menu for a new study group.",
         prompt: "Which set of tasks is best?",
         options: [
-          "Redesign the website; write next term's curriculum; restructure the shared code; plan the showcase",
-          "Complete ten practice exercises that nobody else will see",
-          "Moderate the chat for a week; give a 30-minute talk; recruit five new members; organise the next social; run the newsletter",
-          "Test the setup guide and note any step that failed; fix a broken link; share a helpful resource and say why; take notes in a session",
+          "Fix a broken link; correct a date in the notes; test the setup guide; change the settings on the live website",
+          "Read the guidelines; watch a recorded session; take a private quiz; write a study plan for your own use only",
+          "Summarise a session; rewrite the group's FAQ; review another member's code; choose the topics for next term",
+          "Test the setup guide and note what failed; fix a broken link; share a useful resource; take session notes",
         ],
         answer: 3,
         feedback: [
-          "These tasks are large, risky and need insider knowledge. They suit experienced members, not newcomers.",
-          "Practice exercises that nobody sees are not real participation and won't connect the newcomer to the community.",
-          "These are high-responsibility, high-visibility tasks, not low-risk first steps.",
+          "Three are safe, but changing live settings can break things for everyone. One risky task spoils the menu.",
+          "These are safe, but none contributes to the community or connects the newcomer with anyone.",
+          "Several of these need insider knowledge or judgement that a newcomer does not have yet.",
           "Correct: these tasks are small, safe to get wrong, clearly finished, useful, varied and possible without insider knowledge.",
         ],
         explain: "Good first tasks are small, safe to get wrong, clearly finished, useful, varied and possible without insider knowledge.",
@@ -2768,7 +2777,7 @@ Keep your kit in a format your community can actually use, such as a shared docu
       {
         type: "scenario",
         scenario:
-          "Late one evening, a member posts in your community's public group chat: \"Honestly, I don't see the point any more. Nobody would notice if I just disappeared.\" A few people react with an emoji, but nobody replies. You are one of the community's buddies.",
+          "Your community is for adults only. Late one evening, a member posts in its public group chat: \"Honestly, I don't see the point any more. Nobody would notice if I just disappeared.\" A few people react with an emoji, but nobody replies. You are one of the community's buddies.",
         prompt: "What should you do?",
         options: [
           "Reply in the public chat so that everyone can see the community cares, then wait to see whether they answer there",
@@ -2779,11 +2788,11 @@ Keep your kit in a format your community can actually use, such as a shared docu
         answer: 1,
         feedback: [
           "A public reply puts them on display and leaves the real question, whether they are safe, unasked. Contact them privately.",
-          "Correct: ask directly about safety, stay in contact, give a crisis line and tell the designated contact, following your organisation's policy and local law. If they are in immediate danger, call emergency services.",
+          "Correct: ask directly whether they are safe and whether they are thinking about ending their life, stay in contact, give a crisis line and tell the designated contact, following your organisation's policy and local law. If they are in immediate danger, call emergency services.",
           "Waiting could leave someone at risk alone overnight. A post like this needs a direct, private response now.",
           "Deleting the post removes the warning sign without helping the person, and a guidelines link reads as a telling-off.",
         ],
-        explain: "A possible sign of self-harm risk in a public space still calls for a private, direct response: ask whether they are safe, stay with them, give a crisis line and tell the designated contact. If anyone is in immediate danger, call emergency services.",
+        explain: "A possible sign of self-harm risk in a public space still calls for a private, direct response: ask whether they are safe and whether they are thinking about ending their life, stay with them, give a crisis line and tell the designated contact. If anyone is in immediate danger, call emergency services.",
       },
       {
         type: "single",

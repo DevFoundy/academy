@@ -67,7 +67,12 @@ The capstone asks you to build a diagnostic assessment for one topic, use it wit
     {
       title: "Chi, Slotta & de Leeuw (1994), From things to processes",
       url: "https://doi.org/10.1016/0959-4752(94)90017-5",
-      note: "Explains why some misconceptions, such as heat as a substance, are so robust: they sit in the wrong kind of category",
+      note: "Argues that some misconceptions, such as heat as a substance, are robust because they sit in the wrong kind of category",
+    },
+    {
+      title: "Gupta, Hammer & Redish (2010), The case for dynamic models of learners' ontologies in physics",
+      url: "https://doi.org/10.1080/10508406.2010.491751",
+      note: "A challenge to the fixed-category account: people's categories shift with context",
     },
     {
       title: "Vosniadou & Brewer (1992), Mental models of the earth",
@@ -441,14 +446,14 @@ He then writes one probe for each row, such as asking apprentices to compare the
               prompt: "What is the best interpretation?",
               options: [
                 "The child holds a synthetic model, blending 'the earth is round' with experience of flat ground",
-                "The child has no real idea about the earth's shape and is drawing whatever happens to come to mind",
+                "The child is only repeating the word 'round' and has no idea of their own about the earth's shape",
                 "The child has made a slip: they drew carelessly and would correct the picture if asked to check it",
                 "The child has fully understood the shape of the earth, since they said confidently that it is round",
               ],
               answer: 0,
               feedback: [
                 "Correct: this matches the hollow-earth kind of synthetic model that Vosniadou and Brewer (1992) described.",
-                "The child clearly knows something: that the earth is round. They have fitted it into a model that also keeps the ground flat.",
+                "The drawing shows an idea of their own: the earth is round, fitted into a model that also keeps the ground flat.",
                 "The drawing is deliberate and coherent. It reflects a model, not carelessness.",
                 "The words are correct but the model is not. That gap between words and model is why you ask more than one question.",
               ],
@@ -486,7 +491,7 @@ He then writes one probe for each row, such as asking apprentices to compare the
           title: "Why misconceptions persist",
           objectives: [
             "Explain the four conditions for conceptual change proposed by Posner and colleagues",
-            "Describe how misplacing a concept in the wrong ontological category makes a misconception robust",
+            "Describe Chi and colleagues' account of how a wrong ontological category could make a misconception robust",
             "Diagnose why a particular explanation failed to change a learner's idea",
           ],
           body: `You explain the correct idea clearly. Learners answer the follow-up question correctly. A month later, the old idea is back. This is frustrating, and it has well-studied causes.
@@ -502,13 +507,13 @@ Posner, Strike, Hewson and Gertzog (1982) offered an influential framework that 
 
 A typical explanation provides only the second condition. The learner understands it, but feels no dissatisfaction with their own idea. So they keep both: the new idea for school questions, the old one for everything else.
 
-## Some ideas sit in the wrong category
+## Some ideas may sit in the wrong category
 
-Chi, Slotta and de Leeuw (1994) offered a second explanation for why some misconceptions are especially robust. Every concept is understood as a kind of thing, its **ontological category**. Some things are material substances: they have mass, take up space and can be stored or used up. Other things are processes: they happen over time and have no substance.
+Chi, Slotta and de Leeuw (1994) offered a second explanation for why some misconceptions are especially robust. It is influential but contested, as the evidence section below explains. On their account, every concept is understood as a kind of thing, its **ontological category**. Some things are material substances: they have mass, take up space and can be stored or used up. Other things are processes: they happen over time and have no substance.
 
-Many science concepts, such as heat, are processes. Learners often treat them as substances. Heat "flows in", "gets trapped" and "builds up". If heat is a kind of stuff, then all of these claims make sense. Correcting one of them, such as "the coat doesn't add heat", leaves the underlying category untouched, so the misconception reappears in a new form.
+Many science concepts, such as heat, are processes. Learners often treat them as substances. Heat "flows in", "gets trapped" and "builds up". If heat is a kind of stuff, then all of these claims make sense. On this account, correcting one of them, such as "the coat doesn't add heat", leaves the underlying category untouched, so the misconception reappears in a new form.
 
-Changing a concept's category is harder than revising a belief within one. Learners may first need to understand the target category, such as what a process is.
+It also implies that changing a concept's category is harder than revising a belief within one. Learners may first need to understand the target category, such as what a process is.
 
 Chi and colleagues also discussed electric current, but that case is more debated. The common idea that a bulb "uses up" current is often better described as confusing current with energy. The charge flowing round a circuit is not used up; the bulb does transfer energy to its surroundings.
 
@@ -528,7 +533,7 @@ He diagnoses the failure using the four conditions:
 - **Intelligible:** The class could repeat "slows energy transfer", but several couldn't say what was being transferred or in which direction.
 - **Plausible and fruitful:** The new idea was never used to explain anything except the one question.
 
-He also sees an ontological problem: the class treat heat as a substance a coat supplies. He first runs the snowman question as a prediction, then shows the result, which creates dissatisfaction. He then works on what "transfer" means as a process, with new cases (a cool box, a flask of hot tea, a flask of iced water), so the new idea becomes intelligible, plausible and fruitful.
+He also sees what Chi and colleagues would call a category problem: the class treat heat as a substance a coat supplies. He first runs the snowman question as a prediction, then shows the result, which creates dissatisfaction. He then works on what "transfer" means as a process, with new cases (a cool box, a flask of hot tea, a flask of iced water), so the new idea becomes intelligible, plausible and fruitful.
 
 ## Real-world applications
 
@@ -544,7 +549,7 @@ He also sees an ontological problem: the class treat heat as a substance a coat 
 ## How strong is the evidence?
 
 - Posner et al.'s (1982) four conditions are an influential framework for thinking about conceptual change, not a tested effect in themselves. Use them as a lens for working out why teaching didn't stick.
-- **Established**: Some robust misconceptions involve treating a process, such as heat, as a substance (Chi, Slotta & de Leeuw, 1994).
+- **Contested**: Chi, Slotta and de Leeuw (1994) argue that some misconceptions are robust because a process such as heat is placed in the substance category. The account is influential, but others (Gupta, Hammer & Redish, 2010) argue that the way people categorise an idea shifts with context.
 - **Contested**: Whether the same category account explains ideas about electric current. Charge is not used up in a circuit, and "used up" ideas may come more from confusing current with the energy the bulb transfers.
 - **Contested**: Whether every misconception is a category error, and how strictly the four conditions must all hold. Both are frameworks for thinking, not precise laws. Many researchers argue that motivation and context also shape whether change happens.`,
           keyTerms: [
@@ -608,12 +613,12 @@ He also sees an ontological problem: the class treat heat as a substance a coat 
                 "The pupil doesn't need to know how freezers are built. The issue is what kind of thing heat and cold are.",
                 "It matches everyday talk, but in physics energy moves from the warmer room into the freezer, not \"cold\" out of it.",
               ],
-              explain: "Placing heat or cold in the substance category makes statements like this feel natural. Correcting one statement leaves the category unchanged, which is why the idea keeps resurfacing.",
+              explain: "On Chi and colleagues' account, placing heat or cold in the substance category makes statements like this feel natural. Correcting one statement leaves the category unchanged, so the idea can keep resurfacing.",
             },
           ],
           takeaways: [
             "Learners tend to give up an idea only when they are dissatisfied with it and the new one is intelligible, plausible and fruitful.",
-            "Treating a process such as heat as a substance makes a misconception robust, because correcting one claim leaves the category intact.",
+            "On Chi and colleagues' influential but contested account, treating a process such as heat as a substance makes a misconception robust, because correcting one claim leaves the category intact.",
             "End-of-lesson success can hide an old idea kept for use outside the classroom; check later and in new contexts.",
           ],
         },
@@ -901,18 +906,18 @@ Imagine Kofi, who trains customer service staff at an energy supplier. He wants 
 - Error 2: treating the latest meter reading as the units used.
 - Error 3: adding units from two readings instead of subtracting them.
 
-He writes the stem: "A customer's meter read 12,400 units on 1 March and 12,650 units on 1 April. The unit rate is 30p and the standing charge is 50p a day. What determines the energy part of the April bill?"
+He writes the stem: "A customer's meter read 12,400 units on 1 March and 12,650 units on 1 April. The unit rate is 30p and the standing charge is 50p a day. Which calculation gives the energy part of the April bill?"
 
 His options and key:
 
 | Option | Maps to |
 |---|---|
-| A. The 250 units used, multiplied by the unit rate | Correct |
-| B. The 250 units used, plus the standing charge per unit | Error 1 |
-| C. The 12,650 units shown on the latest reading | Error 2 |
-| D. The 25,050 units from both readings combined | Error 3 |
+| A. 250 units x 30p | Correct |
+| B. 250 units x 80p | Error 1: adds the 50p to the unit rate |
+| C. 12,650 units x 30p | Error 2 |
+| D. 25,050 units x 30p | Error 3 |
 
-He checks the rules. All options are similar in length. Each maps to one error. An expert would accept only A. After piloting, nobody chooses D, so he replaces it with a newer error from recent calls.
+He checks the rules. All options have the same form and a similar length. Each maps to one error. An expert would accept only A. One clue remains: "250 units" and "30p" are the parts that appear most often, so a test-wise learner could piece A together without understanding the bill. He can't remove that clue and still give each option a single error, so he asks for a one-line reason with every answer. After piloting, nobody chooses D, so he replaces it with a newer error from recent calls.
 
 ## Real-world applications
 
@@ -1008,7 +1013,7 @@ He checks the rules. All options are similar in length. Each maps to one error. 
           objectives: [
             "Design a two-tier item with an answer tier and a reasoning tier",
             "Interpret combinations of correctness and confidence",
-            "Explain why corrected high-confidence errors deserve special attention",
+            "Explain why high-confidence errors deserve special attention",
           ],
           body: `A single answer leaves two questions open. Did the learner choose it for the right reason? And how sure were they? Two-tier items and confidence ratings are simple ways to find out, and they turn one question into much richer evidence.
 
@@ -1040,7 +1045,7 @@ Treat these as starting hypotheses. Confidence ratings are self-reports, and peo
 
 ## Why confident errors matter
 
-Metcalfe (2017) reviewed research on learning from errors. Errors made during learning, followed by corrective feedback, are often beneficial rather than harmful. High-confidence errors that are corrected tend to be remembered especially well, which is known as the **hypercorrection effect**. This suggests that finding a confident error is an opportunity, not just a problem, provided the learner gets clear correction.
+Metcalfe (2017) reviewed research on learning from errors. Errors made during learning, followed by corrective feedback, are often beneficial rather than harmful. With corrective feedback, errors made with high confidence are more likely to be corrected than errors made with low confidence. This is known as the **hypercorrection effect**. This suggests that finding a confident error is an opportunity, not just a problem, provided the learner gets clear correction.
 
 ## Worked example
 
@@ -1062,11 +1067,11 @@ Of 20 learners, 9 choose B with reason 2. Five choose C with reason 3, and four 
 
 - **"A correct answer means correct understanding."** Two-tier items regularly reveal right answers given for wrong reasons.
 - **"Low confidence means low knowledge."** Some knowledgeable learners routinely under-rate themselves. Compare each learner's confidence across items, not just against others.
-- **"Confident errors are the hardest to fix."** They can be persistent if left alone, but when corrected they tend to be remembered well.
+- **"Confident errors are the hardest to fix."** They can be persistent if left alone, but with corrective feedback they are more likely to be corrected than unsure ones.
 
 ## How strong is the evidence?
 
-- **Established**: Errors followed by corrective feedback are often beneficial, and corrected high-confidence errors tend to be well remembered (Metcalfe, 2017).
+- **Established**: Errors followed by corrective feedback are often beneficial, and high-confidence errors are more likely to be corrected than low-confidence ones (Metcalfe, 2017).
 - **Established**: Lower-performing students tend to overestimate their performance, while higher performers are more accurate (Hacker et al., 2000).
 - **Contested**: The popular "Dunning-Kruger" claim that the least skilled are always the most confident. Kruger and Dunning (1999) found the lowest performers overestimated their relative performance, but popular versions go further than the data, and parts of the pattern may be statistical artefacts.
 - **Contested**: That hypercorrection findings, mostly from factual questions, apply equally to deep misconceptions. A misconception connected to many other ideas may need more than one correction.`,
@@ -1081,7 +1086,7 @@ Of 20 learners, 9 choose B with reason 2. Five choose C with reason 3, and four 
             },
             {
               term: "Hypercorrection effect",
-              definition: "The finding that corrected high-confidence errors tend to be remembered especially well.",
+              definition: "The finding that, with corrective feedback, high-confidence errors are more likely to be corrected than low-confidence errors.",
             },
           ],
           exercise: {
@@ -1146,25 +1151,25 @@ Of 20 learners, 9 choose B with reason 2. Five choose C with reason 3, and four 
               type: "single",
               prompt: "After a quiz with confidence ratings, a tutor has time to follow up with only some learners. Based on this lesson, which group is the highest priority for a targeted conversation?",
               options: [
-                "It makes no difference which group gets follow-up, since every wrong answer needs the same response",
+                "Learners who were wrong and unsure, because they know the least and have the most ground to make up",
                 "Learners who were right and certain, to praise them and confirm that their reasoning is secure",
-                "Learners who were wrong and certain: they probably hold a wrong idea, and corrected confident errors tend to stick",
+                "Learners who were wrong and certain: they probably hold a wrong idea, and confident errors respond well to feedback",
                 "Learners who were right and guessing, because they are the least confident and may lose the idea",
               ],
               answer: 2,
               feedback: [
-                "Different patterns call for different responses, so the choice matters.",
+                "They probably have a gap, which ordinary teaching can fill. A targeted conversation is most useful where a wrong idea is held.",
                 "They need the least help. Praise is fine, but it isn't the diagnostic priority.",
                 "Correct: confident errors suggest a held misconception, and they are a strong opportunity for correction.",
                 "These learners need consolidation, but their uncertainty suggests they are open to the right idea.",
               ],
-              explain: "Confidently wrong learners are the most likely to hold a misconception, and Metcalfe (2017) reviews evidence that corrected high-confidence errors are remembered especially well.",
+              explain: "Confidently wrong learners are the most likely to hold a misconception, and Metcalfe (2017) reviews evidence that, with feedback, high-confidence errors are more likely to be corrected than low-confidence ones.",
             },
           ],
           takeaways: [
             "Two-tier items reveal right answers given for wrong reasons, which single answers hide.",
             "Confident wrong answers are the clearest sign of a misconception; unsure wrong answers suggest a gap.",
-            "Corrected high-confidence errors tend to be remembered well, but confidence ratings are self-reports, so use them with other evidence.",
+            "With feedback, confident errors are more likely to be corrected than unsure ones, but confidence ratings are self-reports, so use them with other evidence.",
           ],
         },
       ],
@@ -1267,9 +1272,9 @@ Of 20 learners, 9 choose B with reason 2. Five choose C with reason 3, and four 
           },
           {
             type: "fill",
-            prompt: "The finding that corrected high-confidence errors tend to be remembered especially well is called the ____ effect.",
+            prompt: "The finding that, with feedback, high-confidence errors are more likely to be corrected than low-confidence errors is called the ____ effect.",
             accept: ["hypercorrection", "hyper-correction"],
-            explain: "Metcalfe (2017) reviews the hypercorrection effect: high-confidence errors that are corrected tend to be well remembered.",
+            explain: "Metcalfe (2017) reviews the hypercorrection effect: with corrective feedback, errors held with high confidence are corrected more readily.",
           },
         ],
       },
@@ -1311,7 +1316,7 @@ tallyMisconceptions(answers, key);
 // { "weight not density": 1, "size decides": 2, "shape decides": 1 }
 \`\`\`
 
-The correct option, B, isn't in the key, so it is not counted as a misconception. Blanks are ignored. Every misconception in the key appears in the result, even with a count of zero, so that "nobody chose it" is visible rather than missing. In the exercise you will write this function.
+The correct option, B, isn't in the key, so it is not counted as a misconception. Blanks are ignored. Every misconception in the key appears in the result, even with a count of zero, so that "nobody chose it" is visible rather than missing. The exercise asks you to write this function. It is optional: if you don't code, read the solution to see how the counting works, or tally by hand. Nothing later depends on it.
 
 ## Reading the numbers
 
@@ -1371,7 +1376,7 @@ He also notes that "shape decides" attracted one pupil. He keeps that distractor
           exercise: {
             type: "code",
             language: "javascript",
-            title: "Tally responses by misconception",
+            title: "Optional: tally responses by misconception",
             prompt: `Write \`tallyMisconceptions(responses, key)\`.
 
 - \`responses\` is an array of answer letters, such as \`["B", "a", " C", ""]\`.
@@ -1453,17 +1458,17 @@ Return an object with one property per misconception label and the number of res
               type: "single",
               prompt: "Two items test the same idea. On item 1, \"size decides\" is option C (6 learners). On item 2, it is option A (5 learners). Why is grouping by misconception rather than by option useful here?",
               options: [
-                "It is only useful for online courses, where the software can regroup the answers automatically",
+                "It shows that option C on item 1 is a stronger distractor than option A on item 2",
                 "It hides which option each learner chose, which is the most useful detail to keep for follow-up",
                 "It lets you combine evidence for the same idea across items, whatever letter it was given",
-                "It makes each option's count larger, so the item's results look more impressive",
+                "It shows that 11 different learners hold the idea, which is enough to re-teach it",
               ],
               answer: 2,
               feedback: [
-                "It is useful wherever you have more than one item, on paper or online.",
+                "That compares options, not ideas, and 6 against 5 is too close to rank them.",
                 "You can still keep the option counts. Grouping adds a view; it doesn't remove one.",
                 "Correct: the misconception is what you care about, and its letter changes from item to item.",
-                "The counts are the same counts, just organised around ideas rather than letters.",
+                "There are 11 answers, not necessarily 11 learners: the same person may have shown the idea on both items.",
               ],
               explain: "Option letters are arbitrary. Grouping by misconception lets several items build up evidence about the same idea.",
             },
@@ -1762,14 +1767,14 @@ console.log(buggySubtract(52, 27), buggySubtract(403, 158));`,
               scenario: "A pupil answers: 73 - 45 = 32, 86 - 24 = 62, 91 - 37 = 66, 58 - 33 = 25.",
               prompt: "Which interpretation fits best?",
               options: [
-                "A gap in times tables, which makes the pupil's mental arithmetic unreliable on harder items",
+                "Incomplete regrouping: the pupil borrows a ten but forgets to take it off the tens column",
                 "Random slips: the pupil is rushing, and the two errors don't follow any single pattern",
                 "The pupil understands subtraction fully and has simply copied two answers wrongly",
                 "Smaller-from-larger: wrong only where regrouping is needed, with answers that match the bug's predictions",
               ],
               answer: 3,
               feedback: [
-                "No multiplication is involved.",
+                "That bug would give 38 for 73 - 45 and 64 for 91 - 37. The pupil wrote 32 and 66.",
                 "The errors are exactly those the bug predicts, so they are not random.",
                 "Two of four are wrong, in a systematic way.",
                 "Correct: 73 - 45 gives 32 and 91 - 37 gives 66 under the bug; 86 - 24 and 58 - 33 need no regrouping and are right.",
@@ -1944,7 +1949,7 @@ A refutation text also brings the two ideas into the same moment of thought. Lea
 
 Imagine Hana, who writes an induction module on information security for a hospital. Her diagnostic quiz shows that many staff believe "a strong password is one with lots of special characters, even if it is short". She writes:
 
-> Many people believe that a short password full of symbols, such as "P@5!", is strong. It is not. Password-cracking software tries enormous numbers of combinations very quickly, and short passwords have relatively few possible combinations, whatever characters they use. Length adds far more combinations than swapping letters for symbols. A passphrase of several unrelated words is longer, so it has many more possible combinations, and it is easier to remember. That is why our policy asks for length first.
+> Many people believe that a short password full of symbols, such as "P@5!", is strong. It is not. Password-cracking software tries enormous numbers of combinations very quickly, and short passwords have relatively few possible combinations, whatever characters they use. Length adds far more combinations than swapping letters for symbols. A passphrase of several words picked at random from a large list has many more possible combinations than a short password, and it is easier to remember. That is why our policy asks for a long passphrase of random words.
 
 She checks her text against the four parts. It states the belief in staff's words, refutes it, explains the accepted view, and says why it is better. She follows it with a two-option question: "Which is harder to crack: 'Tr0ub!' or 'violet harbour pencil mango'?"
 
@@ -1958,7 +1963,7 @@ She checks her text against the four parts. It states the belief in staff's word
 
 - **"Mentioning the misconception will spread it."** Tippett's review found refutation texts generally effective. Keep the wrong idea brief and the explanation prominent.
 - **"A refutation is just saying 'that's wrong'."** Refuting without explaining and justifying the accepted view leaves learners with nothing to replace the old idea.
-- **"One refutation text fixes a misconception for good."** Robust misconceptions, especially category errors, often need several encounters and later checks.
+- **"One refutation text fixes a misconception for good."** Robust misconceptions often need several encounters and later checks.
 
 ## How strong is the evidence?
 
@@ -2019,14 +2024,14 @@ She checks her text against the four parts. It states the belief in staff's word
                 "It sets learners' idea beside the accepted one and shows why theirs fails, creating dissatisfaction",
                 "It is shorter than a full explanation, so learners are more likely to read it to the end and remember it",
                 "It avoids technical words, so the accepted idea is easier for learners to follow",
-                "It praises learners for their effort, which makes them more willing to change their minds",
+                "It gives more evidence for the accepted idea, so the weight of facts persuades learners",
               ],
               answer: 0,
               feedback: [
                 "Correct: naming and refuting the idea puts the two ideas side by side and gives a reason to change.",
                 "Refutation texts are not necessarily shorter.",
                 "They may still need technical words, defined clearly.",
-                "Praise isn't part of the structure and doesn't address the misconception.",
+                "Extra evidence can still leave learners unaware that their own idea is in question.",
               ],
               explain: "A plain explanation can be understood without the learner noticing that their own idea is in question. A refutation text makes that explicit.",
             },
@@ -2149,16 +2154,16 @@ Notice how he handled the "explain away" move. Instead of dismissing it, he let 
               type: "single",
               prompt: "Why do POE tasks ask each learner to write a prediction before the observation?",
               options: [
-                "It keeps learners quiet and focused during the demonstration, so nobody misses the key moment",
+                "A prediction lets learners rehearse the correct answer, so they recognise it when they see it",
                 "It gives the teacher marks to record, showing which learners understood the topic before the lesson",
-                "It is mainly to check learners' spelling of the scientific terms they will need in the write-up",
+                "It lets the class compare predictions and agree on the most popular one before they watch",
                 "A committed prediction makes learners' own idea visible, so a surprise creates real dissatisfaction",
               ],
               answer: 3,
               feedback: [
-                "That might happen, but it isn't the purpose.",
+                "Learners do not yet know the answer. The prediction records their own idea, right or wrong.",
                 "Predictions are for learning, not grading.",
-                "Written predictions are about ideas, not spelling.",
+                "Settling on the popular prediction hides what each learner thinks, which is what the written one is there to show.",
                 "Correct: without a prior commitment, hindsight makes results feel obvious and the conflict disappears.",
               ],
               explain: "A specific, written prediction with a reason is what turns an observation into a test of the learner's own idea.",
@@ -2234,7 +2239,7 @@ Finally she gives a new case with a smaller randomised study and a larger observ
 
 - **Established**: People often fail to use a relevant analogy without a hint (Gick & Holyoak, 1980), and comparing analogous cases supports transfer (Gick & Holyoak, 1983; Gentner, Loewenstein & Thompson, 2003).
 - **Established**: Analysing contrasting cases can prepare students to learn more from later explanation (Schwartz & Bransford, 1998).
-- Using a bridge between an anchor and a target, as in the spring-plank-table example, is reasoned design advice drawn from physics teaching, not a finding tested here. It only works if learners accept the anchor and the bridge, so check both.`,
+- **Promising, with limits**: The spring-plank-table sequence comes from Clement's work on bridging analogies and anchoring intuitions (1993), which reported larger gains than usual teaching in high-school physics classes. How well it carries over to other topics is less clear. It only works if learners accept the anchor and the bridge, so check both.`,
           keyTerms: [
             {
               term: "Anchor",
@@ -2313,6 +2318,9 @@ Finally she gives a new case with a smaller randomised study and a larger observ
             "Bridging analogies carry a correct intuition from an anchor case to a hard target in small steps.",
             "People often don't use analogies unprompted, so map them explicitly and compare more than one case.",
             "Contrasting cases hold the misleading feature constant, or make it point the wrong way, so the key feature stands out.",
+          ],
+          resources: [
+            { title: "Clement (1993), Using bridging analogies and anchoring intuitions", url: "https://doi.org/10.1002/tea.3660301007", note: "Physics lessons built on chains of bridging analogies, compared with usual teaching" },
           ],
         },
       ],
@@ -2466,9 +2474,9 @@ Finally she gives a new case with a smaller randomised study and a larger observ
 
 **Likely sources.** Language ("let the heat out", "keep the cold out") and the way heat seems to move from place to place.
 
-**The accepted view.** Heat is energy transferred from a hotter region to a cooler one because of a temperature difference. Chi, Slotta and de Leeuw (1994) used heat as a key example of a concept that learners place in the wrong ontological category: they treat a process as a substance. Learners also confuse heat with temperature.
+**The accepted view.** Heat is energy transferred from a hotter region to a cooler one because of a temperature difference. Chi, Slotta and de Leeuw (1994) used heat as a key example in their argument that learners place some concepts in the wrong ontological category: here, a process treated as a substance. Learners also confuse heat with temperature.
 
-**Teaching move.** Correcting single statements leaves the category intact. Work on what a process is, and ask learners to describe situations as energy moving from hotter to cooler.
+**Teaching move.** On that account, correcting single statements leaves the category intact. So work on what a process is, and ask learners to describe situations as energy moving from hotter to cooler.
 
 ## Worked example
 
@@ -2489,13 +2497,13 @@ She adds confidence ratings, and a decision rule: re-teach to everyone any misco
 ## Common misconceptions
 
 - **"These misconceptions only affect children."** All three are reported among adults too.
-- **"Telling learners the correct fact fixes them."** The old idea often survives, especially a category error like heat.
+- **"Telling learners the correct fact fixes them."** The old idea often survives, because nothing has shown learners where it fails.
 - **"A demonstration speaks for itself."** A feather-and-hammer drop in air seems to *confirm* the falling misconception. Choose cases carefully.
 
 ## How strong is the evidence?
 
 - **Established**: The physics: seasons are caused by the tilt of Earth's axis, not mainly by changing distance; without air resistance, objects fall with the same acceleration; heat is energy transferred because of a temperature difference.
-- **Established**: Treating heat as a substance is a robust misconception linked to placing a process in the wrong category (Chi, Slotta & de Leeuw, 1994).
+- **Contested**: That treating heat as a substance is robust because a process is placed in the wrong category (Chi, Slotta & de Leeuw, 1994). The account is influential, but others (Gupta, Hammer & Redish, 2010) argue that the way people categorise an idea shifts with context.
 - **Contested**: How common each misconception is in a given group. All three are widely reported, but prevalence varies by age, background and teaching, which is why you diagnose your own learners.`,
           keyTerms: [
             {
@@ -2575,18 +2583,18 @@ She adds confidence ratings, and a decision rule: re-teach to everyone any misco
               ],
               answer: 1,
               feedback: [
-                "Attention isn't the main issue. The idea is rebuilt from the same category each time.",
+                "Pupils who hear every correction can still keep the idea, because each one deals with a single statement.",
                 "Correct: Chi, Slotta and de Leeuw (1994) argue that robust misconceptions like this sit in the wrong category, which one-off corrections don't change.",
                 "In physics terms, energy is transferred out through the window; no 'cold' substance comes in.",
                 "It is consistent and widespread, which is not the pattern of a slip.",
               ],
-              explain: "Category-level misconceptions need work on what kind of thing heat is, not just corrections of individual statements.",
+              explain: "On Chi and colleagues' account, which others contest, learners need work on what kind of thing heat is, not just corrections of individual statements.",
             },
           ],
           takeaways: [
             "Seasons come from the tilt of Earth's axis; opposite seasons in the two hemispheres are strong evidence against the distance idea.",
             "Without air resistance, objects fall with the same acceleration; shape and air explain the everyday differences.",
-            "Heat is a transfer of energy, not a substance; treat this as a category problem, not a list of wrong statements.",
+            "Heat is a transfer of energy, not a substance; work on that idea as a whole, not on a list of wrong statements.",
           ],
         },
         {
@@ -2757,7 +2765,7 @@ One learner, Dev, chooses 0.35, "more" and (b). Mr Lewis sees a coherent cluster
 
 **The accepted view.** \`=\` is an assignment: "work out the value on the right, then store it in the variable on the left". It happens once, when the line runs. \`b = a\` copies the current value of \`a\` into \`b\`. Later changes to \`a\` don't affect \`b\`.
 
-One subtlety for JavaScript and Python: when the value is an object, such as an array, assignment copies a reference to the same object. So if you change the array's contents through one name, the other name sees the change. That is a different, more advanced idea. Teach it separately, after learners are secure with simple values.
+One subtlety for JavaScript and Python: when the value can be changed in place, such as an array or list, assignment does not copy it. Both names refer to the same value, so if you change its contents through one name, the other name sees the change. That is a different, more advanced idea. Teach it separately, after learners are secure with simple values.
 
 ## The order of statements
 
@@ -2960,10 +2968,10 @@ console.log(score, bonus);`,
             feedback: [
               "Temperature and energy transfer can be measured; that isn't the point.",
               "Learners have plenty of experience of heat; that experience supports the substance view.",
-              "Correct: the misconception lives at the level of category, so it reappears in new statements.",
+              "Correct: they argue that the misconception lives at the level of category, so it reappears in new statements.",
               "The issue is the category learners use, not difficulty in general.",
             ],
-            explain: "Category errors make misconceptions robust: fixing one claim leaves the category intact.",
+            explain: "On Chi and colleagues' account, category errors make misconceptions robust, because fixing one claim leaves the category intact. Other researchers argue that categories shift with context.",
           },
           {
             type: "scenario",
@@ -3099,14 +3107,14 @@ At the end of term they review the inventory. Two entries have strong evidence a
               prompt: "What is the most important improvement?",
               options: [
                 "Add the date the entry was written, so colleagues can tell how current the evidence in it is",
-                "Change \"more practice\" to \"much more practice\", since one round of practice wasn't enough",
+                "Set a target score on the forces test, so colleagues can tell when the difficulty has been dealt with",
                 "State a specific wrong idea, such as \"a moving object needs a force to keep moving\", and the answer that detects it",
                 "Make the entry longer, adding a fuller account of how the class did on each part of the test",
               ],
               answer: 2,
               feedback: [
                 "Dates are useful, but the entry's main problem is that it names no misconception.",
-                "Without knowing the specific wrong idea, more practice may simply rehearse it.",
+                "A target score still says nothing about which wrong idea learners hold or how to spot it.",
                 "Correct: a precise misconception and a specific detection signal make the entry usable for diagnosis and teaching.",
                 "Length doesn't help if the content stays vague.",
               ],
@@ -3179,9 +3187,9 @@ Imagine Ms Okafor again, from Module 1. Before teaching, 9 of her 28 pupils chos
 | Before | Six comparison items | 9 of 28 |
 | End of lesson | Four new comparison items | 2 of 28 |
 | Three weeks later | Four fresh items, no mention of the lesson | 5 of 28 |
-| Transfer, same day | "Which plank is longer: 1.35 m or 1.4 m?" | 7 of 28 |
+| Transfer, three weeks later | Four mass comparisons, such as "Which bag is heavier: 1.35 kg or 1.4 kg?" | 7 of 28 |
 
-She interprets it carefully. The end-of-lesson result overstated the change. Some pupils relapsed after three weeks. The transfer item, with lengths instead of plain numbers, caught even more. The idea has changed for some pupils, but for others it holds only in the lesson's context. Her next step is a short, spaced series of mixed-context items over the following weeks, with metres, kilograms and money, and a refutation text for the five who still match the misconception.
+She interprets it carefully. The lesson used numbers and lengths, so mass is a new context. The end-of-lesson result probably overstated the change: 2 pupils matched the rule then, and 5 did three weeks later. The mass items found 7. That fits the idea that some pupils use the new rule only in the lesson's context, but a gap of two pupils in a class of 28 is only suggestive and could be chance. She can't yet say that the change has lasted. Her next step is a short, spaced series of mixed-context items over the following weeks, with metres, kilograms and money, and a refutation text for the pupils who still match the misconception on either set.
 
 ## Real-world applications
 
@@ -3269,14 +3277,14 @@ She interprets it carefully. The end-of-lesson result overstated the change. Som
               options: [
                 "A scenario on a research study's patient data: does a coded dataset count as anonymised?",
                 "A definition-matching question that uses the training's exact wording for both of the terms",
-                "A question asking how many customer-record examples were used during the training session",
+                "A new question on customer records asking which of two listed files counts as anonymised",
                 "The same customer-record example used in training, with only the customers' names changed",
               ],
               answer: 0,
               feedback: [
                 "Correct: it moves the idea to a new setting, research rather than customer service, while testing the same distinction. It stays within data protection, so it is more distant transfer rather than far transfer.",
                 "Exact wording can be answered by recognition.",
-                "This tests memory of the session, not understanding.",
+                "This is a good fresh parallel item, but the setting is the one used in training.",
                 "This reuses a practice item and tests memory, not transfer.",
               ],
               explain: "Transfer items vary the context, such as the physical or social setting, while keeping the underlying idea the same.",
@@ -3301,7 +3309,7 @@ She interprets it carefully. The end-of-lesson result overstated the change. Som
 
 Misconception diagnosis is a cycle with five stages, and each module of the course covered one or two of them.
 
-**Understand what you are looking for.** A misconception is a stable, coherent wrong idea that produces predictable wrong answers, often with some right ones. It differs from a gap, which needs teaching, and a slip, which needs a checking routine. Misconceptions come from everyday experience, language, earlier simplified teaching and overgeneralisation, and learners can blend instruction and experience into synthetic models (Vosniadou & Brewer, 1992). They persist because learners are not dissatisfied with them (Posner et al., 1982), and because some sit in the wrong ontological category, such as heat treated as a substance (Chi, Slotta & de Leeuw, 1994).
+**Understand what you are looking for.** A misconception is a stable, coherent wrong idea that produces predictable wrong answers, often with some right ones. It differs from a gap, which needs teaching, and a slip, which needs a checking routine. Misconceptions come from everyday experience, language, earlier simplified teaching and overgeneralisation, and learners can blend instruction and experience into synthetic models (Vosniadou & Brewer, 1992). They often persist because learners are not dissatisfied with them (Posner et al., 1982). Chi, Slotta and de Leeuw (1994) argue that some also sit in the wrong ontological category, such as heat treated as a substance, though that account is contested.
 
 **Find them.** Diagnostic questions map every wrong option to a known error. A hinge question puts one at a lesson's pivot point with a decision rule. Two-tier items and confidence ratings separate right-for-the-wrong-reason answers and confident wrong ideas from guesses.
 
@@ -3317,7 +3325,7 @@ Answer each prompt from memory, out loud or on paper. Then check against the mod
 
 | Module | Retrieval prompts |
 |---|---|
-| 1. What misconceptions are | How would you tell a misconception from a slip using three parallel items? What are Posner et al.'s four conditions? Why is heat-as-substance so robust? |
+| 1. What misconceptions are | How would you tell a misconception from a slip using three parallel items? What are Posner et al.'s four conditions? How do Chi and colleagues explain why heat-as-substance is robust, and who disagrees? |
 | 2. Finding them | What makes a question diagnostic? What turns it into a hinge question? What does "right answer, wrong reason, certain" suggest? |
 | 3. Analysing responses | Why group counts by misconception rather than by option? Name two neutral probes and one leading one. What answer does smaller-from-larger give for 52 - 27? |
 | 4. Addressing them | What are the four parts of a refutation text? Why must POE predictions be written first? What does a bridge do in a bridging analogy? |
@@ -3387,18 +3395,18 @@ Exact intervals matter less than spacing them out and retrieving rather than rer
               prompt: "Which pair of ideas from the course best explains why a clear explanation alone often fails to change a misconception?",
               options: [
                 "Learners don't pay attention during explanations, and most explanations are too short to cover the idea properly",
-                "Learners aren't dissatisfied with their idea (Posner et al., 1982), and some ideas sit in the wrong category (Chi, Slotta & de Leeuw, 1994)",
+                "Learners aren't dissatisfied with their idea (Posner et al., 1982), and some ideas may sit in the wrong category (Chi et al., 1994)",
                 "Misconceptions are random rather than systematic, and teachers' explanations are almost always unclear",
-                "Learners have different learning styles, and a single explanation can't match the style each learner needs",
+                "Learners forget most explanations within days, and old ideas come back only because the new ones have faded",
               ],
               answer: 1,
               feedback: [
                 "Attention matters, but attentive learners keep misconceptions after clear explanations too.",
-                "Correct: without dissatisfaction, the new idea is filed alongside the old one, and category errors survive single corrections.",
+                "Correct: without dissatisfaction, the new idea is filed alongside the old one, and on Chi and colleagues' account category errors survive single corrections.",
                 "Misconceptions are systematic, not random, and clear explanations still often fail.",
-                "Matching teaching to learning styles is not supported by evidence, and it is not what this course teaches.",
+                "Forgetting plays a part, but learners can remember the new idea and still use the old one, because it works for them.",
               ],
-              explain: "The conditions for conceptual change and the idea of ontological categories together explain why intelligibility alone is not enough.",
+              explain: "The conditions for conceptual change and the idea of ontological categories are two frameworks that suggest why intelligibility alone is not enough.",
             },
           ],
           takeaways: [
@@ -3475,14 +3483,14 @@ Exact intervals matter less than spacing them out and retrieving rather than rer
               "What is the definition of conduction, and which materials are good conductors?",
               "Which ice cube melts first, on the metal tray or the plastic tray, if both start frozen?",
               "Why does a metal park bench feel colder than a wooden one on a winter morning?",
-              "Which tray did we use in the lesson, and which one made the ice melt faster?",
+              "Which melts an ice cube faster, a metal plate or a plastic plate at room temperature?",
             ],
             answer: 2,
             feedback: [
               "A definition can be recalled without applying the idea.",
               "This repeats the taught situation.",
               "Correct: it uses the same idea, energy transfer at different rates, in a new physical context. It stays in the same domain, so it is more distant rather than far transfer.",
-              "This tests memory of the lesson, not understanding.",
+              "Plates instead of trays change only the surface, so this is near transfer at most.",
             ],
             explain: "Transfer items keep the idea and change the context, such as the physical setting.",
           },
@@ -3501,7 +3509,7 @@ Exact intervals matter less than spacing them out and retrieving rather than rer
           {
             type: "fill",
             prompt: "A new item that tests the same idea as an earlier one, with different numbers or surface details, is called a ____ item.",
-            accept: ["parallel", "parallel item"],
+            accept: ["parallel", "parallel item", "isomorphic", "isomorphic item"],
             explain: "Parallel items let you re-check an idea without learners simply remembering earlier answers.",
           },
         ],
@@ -3523,7 +3531,7 @@ Your finished project has five parts:
 1. **A starter inventory** of at least five candidate misconceptions for the topic.
 2. **A diagnostic assessment** of 8 to 12 items with a misconception key and confidence ratings, plus separate re-check and transfer items held back for later.
 3. **A response record and analysis** showing counts by misconception, confidence patterns and your chosen target.
-4. **An intervention**, such as a refutation text or a predict-observe-explain task, with an immediate check.
+4. **An intervention**, such as a refutation text, a predict-observe-explain task, contrasting cases or a bridging analogy, with an immediate check.
 5. **A delayed re-check report** comparing before, immediately after and later, with an honest discussion of what the evidence can and cannot show.
 
 The Academy can't see your work, so you check each milestone yourself against its checks and the rubric.`,
@@ -3532,7 +3540,7 @@ The Academy can't see your work, so you check each milestone yourself against it
       "The diagnostic assessment has 8 to 12 items; every distractor is mapped to a named misconception in a written key, at least two items are two-tier, every item has a confidence rating, and the items have been checked for clues such as unequal option length",
       "The assessment is given to at least six learners, or used in documented think-alouds with at least three consenting volunteers using neutral probes, and every response is recorded under an anonymous code",
       "The analysis reports counts and shares for each misconception, separates confident from unsure errors, and justifies the choice of one target misconception by frequency, stakes or both",
-      "The intervention targets the chosen misconception with a refutation text (all four parts) or a predict-observe-explain task (written predictions first), followed by an immediate check using items not in the original assessment",
+      "The intervention targets the chosen misconception with a refutation text (all four parts), a predict-observe-explain task (written predictions first), or contrasting cases or a bridging analogy (with the mapping made explicit and the reason the accepted idea works), followed by an immediate check using items not in the original assessment",
       "A delayed re-check at least two weeks later uses fresh parallel items and at least one transfer item, none reused from the assessment or intervention, and the report compares before, immediate and delayed results and discusses at least two limits of the evidence",
     ],
     milestones: [
@@ -3583,9 +3591,9 @@ The Academy can't see your work, so you check each milestone yourself against it
       {
         id: "intervene-and-check",
         title: "Design and run a targeted intervention",
-        description: "Write a refutation text or a predict-observe-explain task aimed at the target misconception, using learners' own words for the wrong idea. Use it with the learners or volunteers, then give an immediate check with two or three items that were not in the original assessment. Record the results. This takes about 70 minutes.",
+        description: "Write a refutation text, a predict-observe-explain task, a set of contrasting cases or a bridging analogy aimed at the target misconception, using learners' own words for the wrong idea. Use it with the learners or volunteers, then give an immediate check with two or three items that were not in the original assessment. Record the results. This takes about 70 minutes.",
         checks: [
-          "A refutation text has all four parts, or a POE task collects written predictions before the observation",
+          "A refutation text has all four parts, a POE task collects written predictions before the observation, or contrasting cases or a bridging analogy make the mapping explicit and say why the accepted idea works",
           "The intervention explains why the accepted idea is better, not only that the old one is wrong",
           "The immediate check uses new items mapped to the same misconception key",
           "Immediate results are recorded per participant",
@@ -3625,6 +3633,11 @@ The Academy can't see your work, so you check each milestone yourself against it
         steps: "Read the report's conclusion and compare it with the before, immediate and delayed figures.",
         expected: "The conclusion matches the figures, including any relapse, and does not claim that the intervention alone caused the change.",
       },
+      {
+        name: "The intervention has every part its method needs",
+        steps: "Give someone else your intervention and the parts for your method. Refutation text: misconception stated, refuted, accepted view explained, why it is better. POE: written prediction, observation, explanation. Contrasting cases or bridging analogy: the cases, the mapping between them, why the accepted idea works. Ask them to mark where each part is.",
+        expected: "They find every part without your help, and can say in one sentence why the accepted idea is better than the misconception.",
+      },
     ],
     rubric: [
       {
@@ -3662,7 +3675,7 @@ The Academy can't see your work, so you check each milestone yourself against it
       {
         criterion: "Intervention design",
         levels: {
-          excellent: "The intervention targets the chosen misconception in learners' words, follows the full structure of a refutation text or POE task, explains why the accepted idea is better and anticipates explaining-away.",
+          excellent: "The intervention targets the chosen misconception in learners' words, follows the full structure of the chosen method (refutation text, POE task, contrasting cases or bridging analogy), explains why the accepted idea is better and anticipates explaining-away.",
           proficient: "The intervention is targeted and mostly complete, with one weaker part, such as a thin explanation of why the new idea is better.",
           developing: "The intervention is generic re-teaching, or it states the right answer without addressing the misconception.",
         },
@@ -3723,14 +3736,14 @@ The Academy can't see your work, so you check each milestone yourself against it
         prompt: "An apprentice says that a bulb \"uses up\" some of the current, so less comes back to the battery. What is the best account of this idea?",
         options: [
           "The apprentice lacks any knowledge of circuits and is simply guessing at how a bulb gives light",
-          "The apprentice has a learning style mismatch, so the circuit lessons never made sense to them",
+          "The apprentice pictures current leaving both ends of the battery and meeting at the bulb",
           "Current is confused with energy: the charge is not used up, but the bulb does transfer energy",
           "The apprentice has made a slip of the tongue that they would correct if asked again",
         ],
         answer: 2,
         feedback: [
           "The apprentice knows a good deal about circuits; the problem is mixing up current and energy.",
-          "Learning styles are not supported by evidence and don't explain misconceptions.",
+          "That would be a different wrong idea. This apprentice says current goes round the circuit and that less of it comes back.",
           "Correct: the current is the same either side of the bulb; what the bulb transfers to its surroundings is energy.",
           "The idea is consistent and common, which is not the pattern of a slip.",
         ],
@@ -3762,7 +3775,7 @@ The Academy can't see your work, so you check each milestone yourself against it
           "The correct option is the only one with a careful qualification, so it reads as the most precise answer",
           "The distractors were taken from learners' wrong answers on an open version of the question",
           "A \"don't know yet\" option is included, and learners are told the item is not graded",
-          "Each wrong option is labelled with the misconception it represents",
+          "The answer key records which misconception each wrong option represents",
           "The distractors are made obviously wrong so the item is quick to mark",
         ],
         answers: [1, 2, 3],

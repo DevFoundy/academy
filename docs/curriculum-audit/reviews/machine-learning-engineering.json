@@ -1,0 +1,271 @@
+{
+ "course": "machine-learning-engineering",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "fresh full read",
+ "scores": {
+  "technicalAccuracy": 24,
+  "educationalClarity": 18,
+  "practicalExercises": 13,
+  "assessmentQuality": 14,
+  "curriculumStructure": 9,
+  "capstoneQuality": 8,
+  "accessibilityPresentation": 5
+ },
+ "total": 91,
+ "rationale": {
+  "technicalAccuracy": "All 27 demonstrated blocks reproduced their printed output exactly on scikit-learn 1.10.0 (Python 3.12), and the version-sensitive claims (LogisticRegression alpha, C deprecated in 1.10 and removed in 1.14, alpha = 1/C) match the installed library. The only factual slip found is the nested-CV fit count.",
+  "educationalClarity": "Each lesson ties a concrete run to a named misconception and reads the numbers carefully. Marks lost because cross-validation is used from Module 1 but defined in Module 3, and the SVM and its gamma are used without explanation.",
+  "practicalExercises": "Every solution passes its tests, every starter fails at least one, and the tasks match the prompts. All graded code is standard-library reimplementation (disclosed up front), so a learner meets Pipeline, ColumnTransformer and GridSearchCV only in one-word completions and debugging questions before having to build with them in the capstone.",
+  "assessmentQuality": "Every key was checked and is right, distractors are plausible and feedback gives real reasons; the correct option is the longest in only 10 of 42 single-answer questions, though it is listed second in 27 of them. One code question rejects a valid option.",
+  "curriculumStructure": "Framing, preparation, training, evaluation and limitations follow in a sensible order and refer back to each other; the late definition of cross-validation is the one ordering flaw.",
+  "capstoneQuality": "Requirements, order of work (calibrate, then threshold, then test once), test cases and rubric are specific and checkable. The slice analysis it suggests leaves almost no malignant cases in one slice, so a required result is close to meaningless as suggested.",
+  "accessibilityPresentation": "Clean headings, short lists, outputs given as text rather than images, consistent British spelling; no formatting faults found."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 88,
+   "findings": {
+    "critical": 0,
+    "major": 5,
+    "minor": 11
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 89
+  },
+  {
+   "round": "fresh full read by a reviewer who had not seen the course",
+   "total": 91
+  }
+ ],
+ "contentHash": "8ab9241ec66c3c84",
+ "reviewedContentHash": "71605227b1cdbd27",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "problem-to-dataset:assessment:5",
+   "problem": "Two defensible orders. The key puts the baseline before the error costs, but costs need no baseline: they follow from the decision, and fixing them before scoring anything is normal practice. The explanation does not separate them either ('The baseline and costs then define what success looks like'). A reviewer answering blind put costs before the baseline and was marked wrong.",
+   "status": "fixed",
+   "change": "Last item now states the success criterion as a margin over the baseline; explanation says why each step depends on the one before."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "roc-pr-calibration",
+   "problem": "The reason is false for this code. CalibratedClassifierCV(method='isotonic', cv=5) averages five fold-specific models, and isotonic maps are step functions that create ties. Rerunning the block: 2,996 distinct scores become 485, and 616 adjacent pairs (sorted by raw score) are inverted; AUC goes from 0.828427 to 0.828423, equal only after rounding. On the breast cancer data the same recipe lowered GaussianNB's AUC on all 5 splits tried, once from 0.9725 to 0.9556. The scikit-learn calibration guide says AUC might differ after isotonic calibration because it introduces ties, and recommends sigmoid to keep the ranking.",
+   "status": "fixed",
+   "change": "Replaced the false reason; explained ties, fold averaging and that a single sigmoid calibrator keeps the ranking."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "final:6",
+   "problem": "Teaches that isotonic calibration preserves order and therefore AUC. It is only non-decreasing, so it creates ties, and scikit-learn's default ensemble averaging can reorder cases (see the roc-pr-calibration finding for the run and the scikit-learn note). The keyed option is still the best one, but its stated reason is not true in general.",
+   "status": "fixed",
+   "change": "Changed the keyed option, its feedback and the explanation. Key position unchanged."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "roc-pr-calibration:check:1",
+   "problem": "True only for a strictly increasing map; isotonic calibration, the method this lesson demonstrates, introduces ties that can change AUC. The key itself is right, because the option says 'could'.",
+   "status": "fixed",
+   "change": "Feedback now says a strictly increasing recalibration, such as a single sigmoid calibrator. Prompt, options and key unchanged."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "imputation-train-only",
+   "problem": "This misstates the standard taxonomy. Under Rubin's definitions (see van Buuren, Flexible Imputation of Missing Data, 1.2), data are MAR when missingness depends only on observed data; MNAR is what remains. In a training table the outcome is observed, so missingness that depends only on the outcome is MAR given the outcome. The demonstration sets p_missing from y alone, so its 'Missing not at random' label is the textbook MAR case once y is included. The practical advice (keep an indicator) is sound; the label is not.",
+   "status": "fixed",
+   "change": "Rewrote the MNAR bullet, separated outcome-related missingness, and relabelled the code comment. Output unchanged."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "This check sits in the milestone 'Evaluate on the test set, once'. A learner who sees poor test calibration, recalibrates and re-evaluates has used the test set to make a modelling choice, which the course forbids (tuning lesson, recipe step 5) and the first rubric criterion marks down. Recalibrating also changes the scores, so the cost-based threshold chosen in the previous milestone no longer applies.",
+   "status": "fixed",
+   "change": "Calibration check moved to tune-and-threshold, before the threshold; the test milestone now only reports."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "In load_breast_cancer malignant is 0 and benign is 1, so predict_proba(X)[:, 1], average_precision_score and brier_score_loss used as in the lessons all treat benign as positive. A learner who copies the Module 3 or 4 code silently swaps the costs of the two errors. The brief never warns about this.",
+   "status": "fixed",
+   "change": "Requirement and first milestone check now tell learners to recode so that 1 means malignant."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Not guaranteed on this small, well-separated dataset. With a 2:1 cost ratio and scaled logistic regression, the empirical cost-minimising out-of-fold threshold was 0.5 or higher on 2 of 8 seeded splits. At ratios of 5 or more, no split had all its minimising thresholds at 0.5 or above. A correct project could therefore fail this test.",
+   "status": "fixed",
+   "change": "Expected result no longer requires a threshold below 0.5; asks for an explanation instead. The review's 5:1 figure was not used."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "imbalanced-data-thresholds",
+   "problem": "The capstone requires a threshold chosen from out-of-fold predictions, but no lesson names or shows the function that produces them. A search of the course finds no mention of cross_val_predict.",
+   "status": "fixed",
+   "change": "Added the call to the threshold lesson, with a note that it needs plain k-fold, not repeated k-fold."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "imputation-train-only:exercise",
+   "problem": "The starter crashes when run unchanged: transform returns the list containing None, and round(None, 3) raises TypeError. It also crashes after a learner has written only fit, so they cannot check step 1. It is the only starter of the course's code exercises that crashes on load (all were run).",
+   "status": "fixed",
+   "change": "Starter transform returns a list of 0.0; the starter now runs."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "cleaning-and-features:assessment:2",
+   "problem": "As written, the median imputer runs on all columns before the ColumnTransformer, including the categorical ones. scikit-learn rejects that for string categories: SimpleImputer(strategy='median') raised 'ValueError: Cannot use median strategy with non-numeric data'. The lesson correctly nests the imputer in the numeric branch.",
+   "status": "fixed",
+   "change": "Prompt now nests the imputer in the numeric branch. Options and key unchanged."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "imputation-train-only",
+   "problem": "Dropping duplicates compares rows with each other, so it does not fit the definition just given ('does the same thing to every row regardless of the rest of the data') or the classify exercise's rule in the pipelines lesson. The splits lesson also lists 'even deduplication decisions' as a contamination risk. Learners get two opposite messages.",
+   "status": "fixed",
+   "change": "Deduplication is now a stated special case done before splitting, and was removed from the contamination list."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "reproducible-projects",
+   "problem": "The folder depends only on the commit, and mkdir uses exist_ok=True, so a second run from the same commit with a different config.json overwrites the first run.json. That loses the record the lesson says to keep.",
+   "status": "fixed",
+   "change": "Folder name now includes a hash of the configuration. Ran the block in a scratch git folder."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "packaging-monitoring-model-cards",
+   "problem": "The value stored as training_data_sha256 hashes only the features. Corrected or corrupted labels leave the fingerprint unchanged, although Module 1 shows that label errors change the model. The record also omits the commit, seed and decision threshold that earlier lessons say to keep with a result.",
+   "status": "fixed",
+   "change": "Hash covers X and y; printed value updated to 25e2eb7b7a8745b1 from a real run; sentence added on commit, seeds and threshold."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "regularised-linear-models",
+   "problem": "The three rows are no penalty, ridge with alpha=10 and lasso with alpha=1: different penalties, not one growing penalty. Ridge and Lasso alphas are not comparable in scikit-learn either, since Ridge penalises the sum of squared errors and Lasso uses 1/(2n) times that sum.",
+   "status": "fixed",
+   "change": "Rewrote the reading of the table and warned against comparing the two alphas."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "trees-and-ensembles",
+   "problem": "Not true of the scikit-learn estimators used here without preparation: DecisionTreeClassifier and RandomForestClassifier need numeric input, so string categories must be encoded. Only the histogram gradient boosting estimators support categorical columns natively.",
+   "status": "fixed",
+   "change": "Now says numeric and encoded categorical features."
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "regularised-linear-models",
+   "problem": "Outdated in the version the course names. scikit-learn 1.10 deprecated C in LogisticRegression (removal in 1.14) and replaced it with alpha, where alpha = 1/C, the same direction as Ridge and Lasso. Confirmed in the 1.10.0 API page and by running it: LogisticRegression(C=100).fit warns \"'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead\", and a clf__C grid of 4 values with cv=5 raised 21 warnings. The course never mentions the alpha parameter. The same teaching is in the lesson's objective, key term, feedback and takeaway, and in the `clf__C` example in pipelines-columntransformer. No demonstrated block sets C on LogisticRegression, so the printed outputs are unaffected. SVC still uses C, so the svc__C grid is fine.",
+   "status": "fixed",
+   "change": "Section, objective, key term, check:0 and takeaway now teach alpha, with C as older usage and SVC. alpha = 1/C and removal in 1.14 match the installed 1.10.0 source, and coefficients were identical at two settings."
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "final:12",
+   "problem": "Tests a parameter deprecated in scikit-learn 1.10, with no hint of that. The key is still factually right. training-models:assessment:5 (tunes LogisticRegression over C), final:4 option 0 and tuning-with-cross-validation:check:1 rest on the same usage; following them on 1.10 gives deprecation warnings and will fail from 1.14.",
+   "status": "fixed",
+   "change": "final:12 and final:4 use alpha; training-models:assessment:5 tunes an SVC; tuning check:1 explains clf__C versus clf__alpha."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "splits-and-leakage:exercise",
+   "problem": "The tests never check the shuffle. A function that ignores the seed and takes the first rows of each class passes all five tests (run), so a non-random split is marked correct in an exercise titled 'A seeded stratified split'.",
+   "status": "fixed",
+   "change": "The test 'different seeds give different splits' is present. A split that ignores the seed fails it; the reference passes."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The course contains no plot, plotting code or call that returns curve points (roc_curve, precision_recall_curve or their Display classes do not appear). Curves are described only in words and printed numbers, though the regression lesson also tells learners to plot residuals. The capstone asks for curves the learner was not shown how to draw.",
+   "status": "fixed",
+   "change": "roc-pr-calibration now shows both Display.from_predictions calls, savefig and how to read each plot. Both calls ran without warnings on 1.10.0. No figure is included, which the earlier finding listed only as ideal."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The last milestone, after 'Evaluate on the test set, once', requires a shifted copy of the test set and a threshold attack on test records. Read literally, a learner cannot meet both, and the top rubric level requires the test set to be 'used once'.",
+   "status": "fixed",
+   "change": "The requirement lets the slice, shift and membership analyses reuse the test set with model and threshold frozen; the milestone check and the rubric agree with it."
+  },
+  {
+   "round": 3,
+   "severity": "major",
+   "where": "project",
+   "problem": "The capstone requires recall and false positive rate per slice, but size almost determines the class in this dataset. With a stratified 25% test set and mean-radius terciles cut on the training data (seeds 0, 1, 2), the smallest tercile holds 1, 3 and 2 malignant cases and the largest holds 3, 1 and 9 benign ones. Recall in one slice and FPR in another then rest on a handful of cases, or could be undefined, and the reported slice size (about 40 to 54) hides that. A learner who follows the example will put noise in the model card as a 'measured weakness'.",
+   "status": "fixed",
+   "change": "Capstone brief now suggests terciles of mean symmetry or mean fractal dimension, cut on training data, and warns against size. The milestone asks for malignant and benign counts per slice. Run on 20 stratified splits (seeds 0 to 19): symmetry slices have at least 6 malignant and 10 benign cases, fractal dimension at least 11 and 18; radius slices fall to 0 of each."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "splits-and-leakage",
+   "problem": "Cross-validation is used in both demonstrations here, in the Module 1 assessment and throughout Module 2, but the first explanation in a lesson body is in tuning-with-cross-validation in Module 3. The stated prerequisites do not list it; only the glossary covers it.",
+   "status": "fixed",
+   "change": "Short explanation of cross-validation added before the first demonstration in splits-and-leakage."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "tuning-with-cross-validation",
+   "problem": "The support vector machine is the model in the central nested-CV demonstration, in the learning-curve demonstration and in assessment questions, yet no lesson says what it is, and `gamma` is tuned without being explained.",
+   "status": "fixed",
+   "change": "SVC, C and gamma explained beside the SVM grid in tuning-with-cross-validation."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "tuning-with-cross-validation",
+   "problem": "GridSearchCV also refits the winner once per outer fold (the lesson says so earlier). Counting fit calls in a run of exactly this setup gave 505.",
+   "status": "fixed",
+   "change": "500 models changed to 505, with the refits explained. Counted 505 fit calls in a run."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "encoding-and-scaling:check:1",
+   "problem": "handle_unknown=\"warn\" (added in scikit-learn 1.6) also encodes an unseen category as all zeros without raising. Run on 1.10.0 it returned [[0. 0.]] for an unseen value. The question accepts infrequent_if_exist on the same grounds but rejects warn.",
+   "status": "fixed",
+   "change": "warn accepted and explained. scikit-learn 1.10.0 returned all zeros for an unseen value."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "project",
+   "problem": "With labels permuted on a 75% training split, repeated 5-fold accuracy was 0.592 for logistic regression and 0.568 for a random forest, against a majority rate of 0.627 (ROC-AUC 0.490 and 0.496). A learner with correct code may think the test failed.",
+   "status": "fixed",
+   "change": "Expected accuracy now reads 'the majority-class rate or several points below it'. Four permutations gave 0.567 to 0.595 against 0.627, so 'several' fits better than 'a few'."
+  }
+ ],
+ "couldNotVerify": [
+  "Whether options are shuffled when shown: the correct option is second in 27 of 42 single-answer questions as listed, which is harmless only if they are",
+  "External resource links were not opened",
+  "What the linked prerequisite courses actually teach (for example whether Introduction to AI covers cross-validation or SVMs)",
+  "Output under Python 3.13: the available interpreter was 3.12, where all outputs matched"
+ ]
+}

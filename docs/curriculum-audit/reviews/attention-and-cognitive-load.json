@@ -1,0 +1,190 @@
+{
+ "course": "attention-and-cognitive-load",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 25,
+  "educationalClarity": 20,
+  "practicalExercises": 14,
+  "assessmentQuality": 14,
+  "curriculumStructure": 10,
+  "capstoneQuality": 10,
+  "accessibilityPresentation": 5
+ },
+ "total": 98,
+ "rationale": {
+  "technicalAccuracy": "Raised: evidence label now defines pooled meta-analyses, and the Bisra and Alfieri statements match it.",
+  "educationalClarity": "Raised: the dangling and muddled options are rewritten.",
+  "practicalExercises": "Raised: segment planning, pre-training and backward fading are now designed by the learner; one small slip in the recipe example.",
+  "assessmentQuality": "Raised: the earlier option-form tells are fixed; one final item still has weak distractors.",
+  "curriculumStructure": "Raised: each previously unpractised objective now has an exercise; the prerequisite text matches the single remaining code exercise.",
+  "capstoneQuality": "Raised: the proficient level now agrees with the sequencing requirement.",
+  "accessibilityPresentation": "Plain language, tables with text labels, captions advice and linked resources; nothing material found."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 77,
+   "findings": {
+    "critical": 0,
+    "major": 5,
+    "minor": 4
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 88
+  },
+  {
+   "round": "check of the corrections",
+   "total": 98
+  }
+ ],
+ "contentHash": "7d7d578f9be9bd59",
+ "reviewedContentHash": "471c1f0ff4bfdbad",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "course",
+   "problem": "False prerequisite. There are two JavaScript exercises: expertise-reversal-and-fading:exercise also requires reading map, an arrow function, a ternary, index arithmetic and join. It has no hint about this for non-coders; the audience is teachers and trainers.",
+   "status": "fixed",
+   "change": "Prerequisite now names both JavaScript exercises (1.2, 4.1) and says non-coders may skip them."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "course",
+   "problem": "This objective, and the lesson objectives 'Design a short sequence of worked example, completion problem and practice problem' and 'Plan learner-paced segments', are never practised. The lesson exercises are order, match, classify and code prediction (recognition only), and no capstone requirement asks for a worked example or faded sequence; it appears only as a stretch item.",
+   "status": "fixed",
+   "change": "Lesson 3.1 order exercise replaced by reflect task (worked, completion, independent); capstone requires a sequence or segment plan, with milestone check and rubric."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "The milestone allows 25 minutes for one or two people, but the brief sets the section at 10 to 20 minutes per learner, plus consent, effort rating and three transfer answers. Two people need roughly 30 to 60 minutes. The write-up (400 to 600 words) also has only 15 minutes.",
+   "status": "fixed",
+   "change": "20-30 min per person; write-up 30 min; estimatedMinutes 220."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "Only the redesign is tested, so one effort rating and transfer score have nothing to be compared with. This contradicts measuring-cognitive-load ('Compare like with like: the same kind of learners, the same test, two versions of the material'). The original-versus-redesign comparison is only a stretch item.",
+   "status": "fixed",
+   "change": "Brief says the check finds problems and the effort rating is descriptive; rubric wording changed."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "course",
+   "problem": "Keys can be picked from tone without the course. Across single and scenario questions, 56 of 145 wrong options contain an absolute or sweeping word (always, never, only, proves, definitely, everything, nothing, all, everyone, no effect) against 1 of 60 keys (script count). Many distractors are absurd, e.g. this one, or 'The lower score proves the student was tired that week, since distraction cannot spread between people'.",
+   "status": "fixed",
+   "change": "Rewrote distractors (and matching feedback) as plausible misconceptions."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "attention-in-learning-environments",
+   "problem": "Labels are applied inconsistently and are not defined up front. Here and for Fyfe et al. ('one systematic review') Contested means only 'single source', while assessments define it as published evidence on more than one side. The first evidence bullet in this lesson has no label, though the intro says every teaching lesson labels its claims.",
+   "status": "fixed",
+   "change": "Labels defined in Lesson 1.1 (Contested includes limited evidence); bullet labelled; two explains aligned."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "intrinsic-and-extraneous-load",
+   "problem": "The reframing is older: Sweller (2010), Educational Psychology Review 22, 123-138, already states that germane load can be defined in terms of intrinsic load (checked by web search of the abstract).",
+   "status": "fixed",
+   "change": "Sentence now credits Sweller (2010), then the 2019 update."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "attention-in-learning-environments",
+   "problem": "Wording suggests Mayer et al. coined the term. It was already in use: Garner, Gillingham and White (1989), 'Effects of \"seductive details\" on macroprocessing and microprocessing in adults and children'.",
+   "status": "fixed",
+   "change": "Attribution reworded."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "critiques-and-boundaries-of-clt",
+   "problem": "Subject-verb agreement.",
+   "status": "fixed",
+   "change": "offers -> offer."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The new requirement says the redesign must include a worked-example sequence or segment plan for the most demanding part, yet the proficient level still accepts intrinsic load that is not sequenced.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "segmenting-and-pre-training:exercise",
+   "problem": "Lesson objectives 'Plan learner-paced segments' and 'Design brief pre-training' are never practised by every learner; the exercise is classification and the capstone allows a worked-example sequence instead.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "expertise-reversal-and-fading:exercise",
+   "problem": "The objective is 'Design a backward-faded sequence of worked examples'. Tracing a JavaScript map does not practise design and tests code reading that non-coders are told to skip.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "selective-attention:check:1",
+   "problem": "All three distractors open 'That is likely' and only the key differs in form, so it can be picked without the lesson.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "attention-in-learning-environments:check:1",
+   "problem": "'Its' has no antecedent: the prompt is about Sana et al. and the option does not say what caused the harm.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:0",
+   "problem": "A phone that is switched off has no notifications to silence; the wording added in correction is muddled and the option is conspicuously long.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "worked-examples-and-completion-problems",
+   "problem": "Labelled Established while citing one small study, and lesson 1.1 now defines evidence limited to 'a single study or review' as Contested. The same applies to the Alfieri et al. (2011) bullet, while Fyfe et al. is labelled Contested for being one review.",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "final:0",
+   "problem": "This distractor and the background-trivia one can be rejected without the course, and the key is the only hedged option, so the item discriminates weakly.",
+   "status": "fixed",
+   "change": "Replaced two weak wrong options and their feedback; key shortened slightly."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "expertise-reversal-and-fading:exercise",
+   "problem": "6 to 9 has the same multiplier, 1.5, as the worked first step of Example 1 (4 to 6), although the guidance says each new case stops learners copying the earlier answer.",
+   "status": "fixed",
+   "change": "Example 3 now goes from 5 to 6. The suggested 5 to 8 is already the first-step check's case."
+  }
+ ],
+ "couldNotVerify": [
+  "Primary studies were not reopened; checked from subject knowledge.",
+  "Reflect exercises were read, not run in the app."
+ ]
+}

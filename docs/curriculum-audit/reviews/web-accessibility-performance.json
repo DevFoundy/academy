@@ -1,0 +1,302 @@
+{
+ "course": "web-accessibility-performance",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "fresh full read",
+ "scores": {
+  "technicalAccuracy": 22,
+  "educationalClarity": 18,
+  "practicalExercises": 14,
+  "assessmentQuality": 14,
+  "curriculumStructure": 9,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 5
+ },
+ "total": 91,
+ "rationale": {
+  "technicalAccuracy": "WCAG 2.2 criteria, Core Web Vitals rules, version notes and Lighthouse CI configuration held up against W3C, MDN, Chrome and Lighthouse CI sources. Marks lost for the unqualified datalist advice, the Home/End gap in Tabs and the superseded WCAG-EM name.",
+  "educationalClarity": "Each lesson moves from principle to worked example to a decision rule. The combobox section is thin and its shortcut advice is misleading.",
+  "practicalExercises": "Every JavaScript solution passes its tests and every starter fails at least one. The skip-link exercise does not grade the position it asks for.",
+  "assessmentQuality": "All keys checked and correct, with reasoned feedback. A few final items (final:1, final:8, final:10) recall version notes rather than test application at an advanced level.",
+  "curriculumStructure": "21 lessons in a sensible order, ending in a combined audit. Comboboxes and grids, the hardest widgets a developer at this level meets, are only mentioned.",
+  "capstoneQuality": "Realistic seeded page, testable milestones and a rubric that separates levels. The required criteria list does not match all the seeded defects that the milestones and tests rely on.",
+  "accessibilityPresentation": "Clear headings, tables, labelled code and plain language; no broken formatting found."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 81,
+   "findings": {
+    "critical": 1,
+    "major": 8,
+    "minor": 9
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 89
+  },
+  {
+   "round": "fresh full read by a reviewer who had not seen the course",
+   "total": 91
+  }
+ ],
+ "contentHash": "3807e2f16b5a13b3",
+ "reviewedContentHash": "3fb5186d85e1bec7",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "critical",
+   "where": "resize-reflow-text-spacing:exercise",
+   "problem": "Wrong key. The item is keyed to 1.4.4 Resize Text, but 1.4.4 begins \"Except for captions and images of text\" (checked in W3C's Understanding 1.4.4). Images of text are excluded from 1.4.4 and belong to 1.4.5 Images of Text, which is not one of the three categories. A learner would file an invalid finding.",
+   "status": "fixed",
+   "change": "Replaced the item with overlapping form labels at 200%, still keyed to 1.4.4."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "resize-reflow-text-spacing",
+   "problem": "The lesson omits the criterion's normative exception for captions and images of text, which is the omission behind the wrong exercise key.",
+   "status": "fixed",
+   "change": "Added the exception and the pointer to 1.4.5; takeaway corrected too."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "keyboard-and-focus-management:exercise",
+   "problem": "The checks require the exact id delete-title (selectors dialog[aria-labelledby=\"delete-title\"] and dialog h2#delete-title), but neither the prompt, the starter nor the hints give that id. A correct answer using any other id, such as dialog-title, fails two checks.",
+   "status": "fixed",
+   "change": "Prompt now states the id."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "inclusive-visual-content-design:assessment:2",
+   "problem": "Two defensible answers. Line 3 declares the animation unconditionally, and the explanation itself calls moving it into a no-preference query the better fix, as the lesson teaches. Only line 6 is accepted. The blind reviewer chose line 3.",
+   "status": "fixed",
+   "change": "Prompt reworded; key stays line 6."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "The expected result says CI reports \"the new serious accessibility violations\", but axe-core has no rule for a div with onclick. Running axe-core 4.14.1 with the lesson's WCAG tags on a clickable div card gave zero violations; a bare input gave label (critical). A placeholder-only input, as in the seed page, also gave zero. The learner cannot get the card reported by axe, and the test hides the limit of automation that the course teaches.",
+   "status": "fixed",
+   "change": "Test case now expects the input from axe-core and the card from a keyboard test. Requirement, milestone check and audit lesson ask for that keyboard test. The script must be about 200 KB after compression."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "The seed page cannot show several defects the requirements ask learners to audit. It uses styles.css, carousel-lib.js, tracking.js, filter(), openEvent(), submitBooking() and Load more, but supplies none and does not say to write them. There is no CSS making sticky-bottom sticky (2.4.11), no slides or rotation (2.2.2), no rule hiding or opening the modal, and no @font-face for the requested font. Baselines will differ between learners, and the \"before\" booking and filtering scripts cannot run.",
+   "status": "fixed",
+   "change": "Added a list of supporting files to write, with padding that does not compress away."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The class is applied to <span> elements, which are inline, so width and height have no effect. The intended 16×16 targets do not exist; their size depends on the glyph.",
+   "status": "fixed",
+   "change": "Added display: inline-block."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "accessible-forms",
+   "problem": "Mapping placeholder-only labels to 4.1.2 is contestable, because browsers use placeholder as a fallback accessible name; axe-core 4.14.1 reported no label violation for <input placeholder=\"Email\">. The paragraph presents this as a precise mapping.",
+   "status": "fixed",
+   "change": "Labels now map to 3.3.2, with a note on the placeholder fallback name."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "keyboard-and-focus-management",
+   "problem": "Omits that the platform restores focus. The HTML Standard stores the previously focused element in showModal() and refocuses it when the dialog closes. Learners may think manual return is always needed; it matters when the dialog is removed without close(), or the trigger is gone.",
+   "status": "fixed",
+   "change": "Lesson corrected, plus the component walkthrough, the native elements table and the module question's explanation."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "live-regions-and-status",
+   "problem": "The visually-hidden class is used here, in the exercise and in earlier text, but its CSS is never shown. A learner who copies the markup gets visible text, or may write display: none, which silences the region.",
+   "status": "fixed",
+   "change": "Added the CSS and a warning about display: none."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "semantic-html-and-aria",
+   "problem": "The text requires the link to become visible on focus, but only HTML is shown, so the hide-and-reveal half is missing.",
+   "status": "fixed",
+   "change": "Added the skip-link CSS."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "caching-and-delivery:exercise",
+   "problem": "The match exercise uses stale-while-revalidate as a Cache-Control directive, but the lesson introduces it only as a service worker strategy and leaves it out of the directive table.",
+   "status": "fixed",
+   "change": "Added the table row."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "custom-widgets-apg",
+   "problem": "Refers to a repository test file that the learner is never shown or linked to. The live-regions and JavaScript-cost lessons do the same (\"The spec for this course checks\", \"the spec for this lesson uses one\").",
+   "status": "fixed",
+   "change": "Reworded all three."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "course",
+   "problem": "The listed prerequisites are HTML, CSS and JavaScript only, but the course teaches with three typed React components (ConfirmDialog.tsx, SaveStatus.tsx, Tabs.tsx) using hooks, refs, useId and typed props, none of it explained. Four scored questions rest on React: keyboard-and-focus-management:check:1, live-regions-and-status:check:0, accessible-interaction:assessment:1 (option 3) and final:2.",
+   "status": "fixed",
+   "change": "Added the prerequisite and a sentence in the description."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "inclusive-visual-content-design:assessment:4",
+   "problem": "At Level AA, the course's target, a text alternative is not enough. Understanding 1.2.5 says the choice exists only at Level A (1.2.3): \"If they wish to conform at Level AA, under Success Criterion 1.2.5 authors must provide an audio description\". The key and feedback present the two as equivalent.",
+   "status": "fixed",
+   "change": "Prompt, key and feedback corrected for Level AA. The sign language option no longer repeats 'Level AA' from the prompt."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "media-cognitive-consistent-help",
+   "problem": "The takeaway gives the Level A choice as the general rule, contradicting the lesson's own table row for 1.2.5 (AA) and W3C's Understanding 1.2.5. The \"Putting it together\" example also calls captions plus a transcript the inclusive version, without mentioning description.",
+   "status": "fixed",
+   "change": "Takeaway and 'Putting it together' corrected. The video exercise now says the narration already covers the visuals."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "caching-and-delivery",
+   "problem": "The example illustrates cache first, but nothing ever fills the cache: there is no install handler and no cache.put(). As shown, every request falls through to the network.",
+   "status": "fixed",
+   "change": "Added an install handler and a sentence explaining it."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "audit-workflow-ci",
+   "problem": "The capstone requires a working CI configuration with Lighthouse CI assertions, but the course shows neither a Lighthouse CI config nor a workflow file, only this description and an axe test.",
+   "status": "fixed",
+   "change": "Added lighthouserc.json and a GitHub Actions job. Corrected the text: the median must be requested. The JSON parses; the config and workflow were not run."
+  },
+  {
+   "round": 2,
+   "severity": "critical",
+   "where": "performance-fundamentals:assessment:0",
+   "problem": "The key does not follow from the numbers. HTML arrives at 300 ms and the image request starts at 950 ms, so load delay is 650 ms. The image then downloads until 2.6 s, so load duration is 1650 ms, 2.5 times larger. By the course's own rule (images-fonts-resource-hints:check:0, 'Fix the largest sub-part'), the main cause is the download, which is the rejected option. The quoted feedback is arithmetically false.",
+   "status": "fixed",
+   "change": "Trace now has a 1.75 s wait before a 0.55 s download, so the key follows from the numbers."
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "caching-and-delivery:check:0",
+   "problem": "Backwards. The option describes caching on CDNs but not in the browser. The lesson's own table says private means only the browser may cache, so combining s-maxage with private would exclude the CDN.",
+   "status": "fixed",
+   "change": "Feedback now gives max-age=0, s-maxage=600, which does cache on a CDN and not in the browser."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "audit-workflow-ci",
+   "problem": "The added Lighthouse config audits /events.html from a static folder, and the capstone file is events.html, but the Playwright test in the same job opens /events. A static server without clean URLs returns a 404 page there, so the test would scan the wrong page and could pass.",
+   "status": "fixed",
+   "change": "The Playwright test opens /events.html, matching the Lighthouse config and capstone."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "javascript-cost-and-inp",
+   "problem": "The check runs after the work, so a slice always ends at or beyond budgetMs. With the default of 50 and the text's own example (20 ms items), each full slice is 60 ms, which is a long task by the course's definition (over 50 ms). The lesson says to keep each task short but does not mention the overshoot.",
+   "status": "fixed",
+   "change": "Overshoot, the 60 ms slices and a 25 ms budget are explained; I reproduced the three yields."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "accessible-forms:exercise",
+   "problem": "Two checks are stricter than the prompt. One requires label[for=\"email\"], but the prompt asks for a label only on the name field. Another rejects every placeholder, even one used as an extra example beside a real label, which the prompt allows.",
+   "status": "fixed",
+   "change": "Prompt now states the email label and no-placeholder rules that the checks enforce."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:2",
+   "problem": "This repeats live-regions-and-status:check:0 almost exactly: same conditional role=\"status\" region, same key and mostly the same distractors. The final measures recall of an earlier question rather than transfer.",
+   "status": "fixed",
+   "change": "final:2 is now a repeated-identical-message case, different from the lesson check."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The seed page has no lang attribute (3.1.1 Language of Page, Level A) and no viewport meta tag, so a phone lays it out at a desktop width. The course never mentions either, and the listed criteria omit 3.1.1. Learners get no signal that these are intended defects, although mobile lab results depend on the viewport.",
+   "status": "fixed",
+   "change": "3.1.1 is in the criteria, lang and viewport are in a milestone check, and both are taught in lessons."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "how-browsers-render",
+   "problem": "Grammar error.",
+   "status": "fixed",
+   "change": "Grammar corrected."
+  },
+  {
+   "round": 3,
+   "severity": "major",
+   "where": "custom-widgets-apg",
+   "problem": "The lesson offers datalist as the easy accessible alternative to a combobox without a warning. MDN's datalist page (Accessibility section) says its option text does not zoom, the popup cannot be styled for high contrast, and some pairs, including NVDA with Firefox, do not announce the suggestions. The course itself recommends NVDA with Firefox for testing and teaches 200% text resize, so a learner following this advice could ship a control that fails their own test plan.",
+   "status": "fixed",
+   "change": "Lesson now recommends a select or a search box with results, and warns about datalist zoom and NVDA with Firefox (checked on MDN)."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "custom-widgets-apg",
+   "problem": "Pressing Home on the first tab or End on the last returns before preventDefault(), so the browser also scrolls the page to its top or bottom. APG's own tabs-automatic.js sets its flag, and so calls preventDefault, for Home and End whichever tab is current. Found by reading the code against the APG source.",
+   "status": "fixed",
+   "change": "Tabs code now calls preventDefault for all four handled keys, as APG tabs-automatic.js does."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "audit-workflow-ci",
+   "problem": "This is the WCAG-EM 1.0 name. The page the lesson links to says WCAG-EM 2, now titled WCAG Evaluation Methodology, was published on 23 July 2026 and also covers apps and other digital products. The key term repeats the old name.",
+   "status": "fixed",
+   "change": "Body and key term use the current name; body says version 2 was published in July 2026 (checked on W3C)."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "semantic-html-and-aria:exercise",
+   "problem": "The position is the point of a skip link, but the check (selector a[href=\"#main\"], text \"skip\") passes a link placed anywhere, even after the navigation. A learner can break the stated requirement and be told it is right.",
+   "status": "fixed",
+   "change": "Added a check that fails a #main link placed after another link, the nav or the header. Starter and prompt unchanged."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The required criteria list is inconsistent with the rest of the capstone. A milestone requires a skip link (2.4.1) and the reflow test expects unclipped card titles (1.4.4, 1.4.12), but the list omits those criteria. Nothing in the capstone points to the booking fields' missing autocomplete (1.3.5), although the course teaches it.",
+   "status": "fixed",
+   "change": "Added 1.3.5, 1.4.4, 1.4.12 and 2.4.1 to the capstone criteria."
+  }
+ ],
+ "couldNotVerify": [
+  "React/TypeScript components, the Playwright test and the workflow were read, not run",
+  "Screen reader behaviour claims (such as regions inserted with their text staying silent) were not tested with assistive technology",
+  "Exact exercise-grader semantics for the HTML checks were inferred from the JSON; solutions and starters were run in jsdom on that reading"
+ ]
+}

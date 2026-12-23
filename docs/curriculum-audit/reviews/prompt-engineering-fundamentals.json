@@ -1,0 +1,173 @@
+{
+ "course": "prompt-engineering-fundamentals",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 25,
+  "educationalClarity": 20,
+  "practicalExercises": 14,
+  "assessmentQuality": 14,
+  "curriculumStructure": 10,
+  "capstoneQuality": 10,
+  "accessibilityPresentation": 5
+ },
+ "total": 98,
+ "rationale": {
+  "technicalAccuracy": "Both overclaims are corrected; the OWASP 2026 numbering was verified earlier and server tools are now described.",
+  "educationalClarity": "Explanations are precise, well sequenced and honest about limits.",
+  "practicalExercises": "Order and injection-sorting tasks now need judgement; one order item still announces its place.",
+  "assessmentQuality": "Privacy is back in the final, the duplicate is gone and main length cues are fixed; two smaller ones remain.",
+  "curriculumStructure": "Five modules build logically from reading prompts to safety and tools.",
+  "capstoneQuality": "Well specified and testable, now covering omitted as well as invented decisions.",
+  "accessibilityPresentation": "Plain language, clear headings and tables; no visual-only content found."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 90,
+   "findings": {
+    "critical": 0,
+    "major": 3,
+    "minor": 3
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 92
+  },
+  {
+   "round": "check of the corrections",
+   "total": 98
+  }
+ ],
+ "contentHash": "d9561c442205bc23",
+ "reviewedContentHash": "cd0d0af7bbb5011a",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "prompt-injection",
+   "problem": "Outdated as of December 2026: OWASP published the Top 10 for LLM Applications 2026 on 3 August 2026 (https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/). Prompt injection is still LLM01, but a learner is led to think 2025 is current.",
+   "status": "fixed",
+   "change": "Lesson sentence says LLM01:2026; lesson and course resources point to the 2026 page."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "prompting-with-tools",
+   "problem": "The linked entry and resource are labelled LLM06:2025. In the 2026 edition Excessive Agency is LLM03 (Cloud Security Alliance summary of the 2026 list, 21 Oct 2026), so the numbering a learner would cite is superseded.",
+   "status": "fixed",
+   "change": "Inline link and resource relabelled LLM03:2026."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "One of the three deliverables is never tested: no evaluation-case property, milestone check, test case or rubric line verifies that decisions are real or that quotes appear in the notes. A learner can pass every check with invented decisions, and prompt 3 is then built on them.",
+   "status": "fixed",
+   "change": "Added a chain-and-review check and a 'Decision quotes' test case."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "final:6",
+   "problem": "Order item 'Spot-check quotes against the transcripts' can defensibly come after grouping (check the quotes behind the themes), and 'checked themes' suggests that; only one order is accepted.",
+   "status": "fixed",
+   "change": "Reworded final:6 items; same fix in the matching lesson order exercise."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "context-and-the-context-window:check:0",
+   "problem": "Forty chat messages rarely exceed current context windows, so dilution is at least as likely as dropout; the lesson itself and the other feedback allow both. Saved memory notes can also conflict with an instruction.",
+   "status": "fixed",
+   "change": "Replaced the check feedback; prompt unchanged."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "course",
+   "problem": "The final mostly repeats lesson and module items (role, secrets/REDACTED, context restatement) and has no question on the tool-use lesson or output schemas, so it tests recall more than transfer.",
+   "status": "fixed",
+   "change": "Replaced final:3 (tool confirmation in the application) and final:10 (null for missing JSON values)."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final assessment (final:3, final:10, final:11)",
+   "problem": "Introduced by the correction: the secrets/REDACTED item was the only privacy question in the final, so the objective 'Keep secrets and personal data out of prompts' is no longer tested there. The new final:3 also keys the same idea as final:11 (confirm before a side-effecting action).",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:6 and breaking-tasks-into-steps order exercise",
+   "problem": "The corrected items state their own order ('before grouping', then 'checked points', 'those themes'), so the sequence can be read off the wording.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "context-and-the-context-window:check:0, constraints:check:0, final:1",
+   "problem": "The keyed option is clearly longer and fuller than every distractor (about 122 v 83-87 characters; 92 v 49-62 in constraints:check:0; 105 v 43-79 in final:1), so length gives the answer away.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:9",
+   "problem": "The keys assume the prompt returns a JSON array, which the question never says.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "prompt-injection classify exercise",
+   "problem": "Every injected line announces that it is aimed at an AI or a summariser while the ordinary lines are plain shop policy, so sorting needs no judgement. The learner never meets a disguised or borderline case.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project (capstone)",
+   "problem": "The added check and test catch invented decisions but not omitted ones; a decisions summary that drops half the decisions passes every check, and the email is built on it.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "why-wording-matters worked example",
+   "problem": "Overclaim: one rule is 'under 50 characters', and the constraints lesson says models are not always precise and some constraints are partly ignored.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "prompting-with-tools",
+   "problem": "Too absolute: providers also offer server tools (e.g. Anthropic web search) that the provider executes, so the application cannot refuse an individual call.",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "verify-before-you-act order exercise",
+   "problem": "The last item states its own position ('After the test copy looks right'), the same cue now removed from the other order tasks.",
+   "status": "fixed",
+   "change": "Last step no longer states its own position."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "writing-clear-prompts:assessment:0, formats-examples-steps:assessment:5",
+   "problem": "The key is noticeably longer than every distractor (94 v 60-76; 70 v 50-54).",
+   "status": "fixed",
+   "change": "Both keys shortened to the length of the distractors."
+  }
+ ],
+ "couldNotVerify": [
+  "External links other than the OWASP 2026 page and repository entries were not fetched",
+  "The interactive labs (temperature, context, prompt) were not run"
+ ]
+}
