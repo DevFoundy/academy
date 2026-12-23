@@ -224,10 +224,16 @@ body:has(.learn[data-focus="on"]) :is(.site-header, .site-footer, .toast-region)
 /* ---------- layout stability: keep the footer below the fold while views load, on every page */
 main { min-height: calc(100vh - var(--header-h)); }
 
-/* ---------- guest access: what is open, what needs sign-in */
+/* ---------- guest access and the course-complete screen */
 .access-note { max-width: 62ch; margin-block: 0.4rem 1.4rem; padding-left: 0.9rem; border-left: 3px solid var(--orange); }
-.auth-back h2 { font-size: var(--step-1); }
-.btn-google[aria-disabled="true"] { opacity: 0.75; cursor: progress; }
+:is(.btn-google, [data-signin])[aria-disabled="true"] { opacity: 0.75; cursor: progress; }
+.course-complete { padding: clamp(1.4rem, 4vw, 2.4rem); }
+.course-complete .complete-title { margin: 0.6rem 0 0.8rem; font-size: var(--step-3); }
+.complete-actions { display: grid; gap: 0.7rem; margin-top: 1.4rem; }
+.complete-actions .signin { justify-items: stretch; }
+.complete-actions .btn { width: 100%; min-height: 48px; justify-content: center; }
+.complete-actions [role="status"]:empty { display: none; }
+[data-result] > .course-complete { margin-bottom: 1.6rem; }
 
 /* one-time offer to save guest progress; part of the page, never on top of it */
 .learn-main > .save-prompt { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.9rem; margin-block: 0 2rem; padding: 1.1rem 1.2rem; border: 1.5px solid var(--line-strong); border-radius: var(--radius-lg); background: var(--surface); }

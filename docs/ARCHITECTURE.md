@@ -37,6 +37,14 @@ index.html ─► src/main.js ─► router (hash) ─► views/* (lazy) ─► 
   - `prefers-reduced-motion` disables animation.
   - Colour tokens are chosen for WCAG AA contrast in both themes.
 
+## Founder's note on Professional Development
+
+`src/data/professional-notice.js` holds the words and decides where they apply: any course whose `school` is `professional`, so new courses in that school are covered without a list to update. `src/components/founder-note.js` is the modal.
+
+- **When it opens:** the router offers it after the page is drawn, for the filtered catalogue (`#/courses?school=professional`), course pages and everything under `#/learn/`. The catalogue also offers it when the subject is picked there, because filtering changes the address without a navigation. It never covers the sign-in or migration screens.
+- **What is remembered:** `devfoundy-academy:founder-note` is set in `sessionStorage` once the note is answered or closed with Escape, and in `localStorage` only when "Don't show this again" is ticked. Both stay out of the learner's saved state, so they are not synced, exported or covered by the Firestore rules. `sessionStorage` belongs to one tab: a new tab shows the note again. Leaving with the browser's Back button is not an answer.
+- **Permanent notice:** `professionalNotice()` is used by the course page, the planned course page, the lesson frame and the static page generator. The text on the About page is in `views/about.js`.
+
 ## Learner state (`core/state.js`, `core/store.js`)
 
 - **Storage:** saved under `devfoundy-academy:v2` in localStorage and namespaced because other DevFoundy projects share the origin.

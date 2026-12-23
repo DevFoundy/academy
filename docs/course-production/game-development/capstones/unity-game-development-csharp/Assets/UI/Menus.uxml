@@ -1,0 +1,13 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Theme.uss" />
+    <ui:Template name="Settings" src="SettingsPanel.uxml" />
+    <ui:VisualElement name="menu-root" class="root overlay">
+        <ui:VisualElement class="panel">
+            <ui:Label text="Parcel Drift" class="panel__title" />
+            <ui:VisualElement name="level-list" />
+            <ui:Button name="menu-settings-button" text="Settings" />
+            <ui:Button name="menu-quit-button" text="Quit" />
+        </ui:VisualElement>
+        <ui:Instance template="Settings" name="settings-panel" class="overlay" style="display: none;" />
+    </ui:VisualElement>
+</ui:UXML>

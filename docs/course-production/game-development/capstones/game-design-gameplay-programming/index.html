@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lantern Drift</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="src/main.js"></script>
+  </head>
+  <body>
+    <main class="frame">
+      <div class="stage" id="stage">
+        <canvas id="game" width="800" height="480" aria-label="Lantern Drift arena" role="img"></canvas>
+        <div id="hud" class="hud" aria-hidden="true"></div>
+        <div id="captions" class="captions" hidden></div>
+        <section id="menu" class="menu" aria-labelledby="menu-title"></section>
+      </div>
+      <p class="hint" id="hint">Arrow keys or WASD to move, Space to dash, E to pulse, Esc to pause. Controls can be remapped in Settings.</p>
+      <div id="announce" class="visually-hidden" aria-live="polite"></div>
+    </main>
+  </body>
+</html>

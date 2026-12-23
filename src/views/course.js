@@ -4,10 +4,11 @@ import { CATALOG_BY_ID, loadCourse } from "../data/loader.js";
 import { SCHOOL_BY_ID, LEVEL_LABEL } from "../data/schools.js";
 import { PATHWAYS } from "../data/pathways.js";
 import { coverSvg } from "../data/covers.js";
-import { courseProgress, guestCanOpen, noteCompletion } from "../core/progress.js";
+import { courseProgress, courseFinished, noteCompletion } from "../core/progress.js";
 import { nextStep, certificateCriteria, finalUnlocked } from "../core/roadmap.js";
 import { courseStats, lessonMinutes, assessmentMinutes } from "../core/schema.js";
 import { markdown } from "../core/markdown.js";
+import { professionalNotice } from "../data/professional-notice.js";
 import { bloom } from "../components/bloom.js";
 import { breadcrumbs, schoolChip, levelChip, arrow, courseCard } from "../components/ui.js";
 
@@ -20,12 +21,13 @@ function prereqLinks(ids) {
     .join("");
 }
 
-/** Plain words for guests: what is open now, and what sign-in adds. */
-function guestNote(course) {
-  const rest = course.modules.length - 1;
-  const locked = [rest > 0 ? (rest === 1 ? "module 2" : `modules 2 to ${rest + 1}`) : "", "the capstone project", "the final assessment", "your certificate"].filter(Boolean);
-  return `<p class="access-note"><strong>Module 1 is open: no account needed.</strong> Sign in with Google, free, for ${locked.slice(0, -1).join(", ")} and ${locked.at(-1)}.</p>`;
-}
+const noticeRow = (school) => {
+  const notice = professionalNotice(school);
+  return notice && `<div class="wrap">${notice}</div>`;
+};
+
+/** Plain words for guests: everything is open; only the certificate needs an account. */
+const GUEST_NOTE = `<p class="access-note"><strong>The whole course is open: no account needed.</strong> Your progress is saved in this browser. Sign in, free, only when you want to claim your certificate or carry on from another device.</p>`;
 
 /* ------------------------------------------------------------- the path */
 
@@ -33,7 +35,6 @@ const STATE = {
   done: { word: "Done" },
   current: { word: "Next up" },
   open: { word: "" },
-  signin: { word: "Needs sign-in", mark: icon.lock },
   locked: { word: "Locked", mark: icon.lock },
 };
 
@@ -49,16 +50,15 @@ function pathStep({ href, title, state, meta, word = STATE[state].word }) {
 /** The whole course as nested lists: stops on a stem, each with its steps. */
 function pathHtml(course, cstate, step, guest) {
   const has = (l) => !!cstate?.lessons?.[l.id];
-  const here = step.needsSignIn ? "" : step.key;
+  const here = step.key;
   const modules = course.modules.map((m, mi) => {
     const a = cstate?.assessments?.[m.id];
-    const canOpen = !guest || guestCanOpen(course, { kind: "assessment", id: m.id });
     const total = m.lessons.length + 1;
     const done = m.lessons.filter(has).length + (a?.passed ? 1 : 0);
     const minutes = m.lessons.reduce((t, l) => t + lessonMinutes(l), 0) + assessmentMinutes(m.assessment);
     const isHere = m.lessons.some((l) => l.id === here) || here === `assess:${m.id}`;
-    const state = (id, finished) => (finished ? "done" : id === here ? "current" : canOpen ? "open" : "signin");
-    const status = done === total ? "Done" : !canOpen ? "Needs sign-in" : done ? `${done} of ${total} done` : guest ? "Open now" : "";
+    const state = (id, finished) => (finished ? "done" : id === here ? "current" : "open");
+    const status = done === total ? "Done" : done ? `${done} of ${total} done` : "";
     return `<li class="road-stop${done === total ? " is-done" : ""}${isHere ? " is-here" : ""}"><details${isHere || (!here && mi === 0) ? " open" : ""}>
       <summary>${bloom({ percent: (done / total) * 100, size: 56 })}<span class="road-head"><strong>${mi + 1}. ${esc(m.title)}</strong><span class="road-sum">${esc(m.summary)}</span><span class="road-meta">${status ? `<b>${status}</b> · ` : ""}${plural(m.lessons.length, "lesson")} and an assessment · ${formatMinutes(minutes)}</span></span><span class="road-caret" aria-hidden="true">${icon.down}</span></summary>
       <ol class="road-steps">
@@ -71,15 +71,15 @@ function pathHtml(course, cstate, step, guest) {
   const ms = course.project.milestones;
   const msDone = ms.filter((m) => cstate?.project?.milestones?.[m.id]?.done).length;
   const final = cstate?.assessments?.final;
-  const earned = step.key === "certificate";
-  const projectState = msDone === ms.length ? "done" : guest ? "signin" : here === "project" ? "current" : "open";
-  const finalState = final?.passed ? "done" : guest ? "signin" : !finalUnlocked(course, cstate) ? "locked" : here === "assess:final" ? "current" : "open";
-  const certState = earned ? "done" : guest ? "signin" : "locked";
+  const earned = step.key === "certificate" || courseFinished(course, cstate);
+  const projectState = msDone === ms.length ? "done" : here === "project" ? "current" : "open";
+  const finalState = final?.passed ? "done" : !finalUnlocked(course, cstate) ? "locked" : here === "assess:final" ? "current" : "open";
+  const certState = earned ? "done" : "locked";
   return `<ol class="road">
     ${modules.join("")}
     ${end({ state: projectState, href: `#/learn/${course.id}/project`, figure: bloom({ percent: (msDone / ms.length) * 100, size: 56 }), title: `Capstone: ${course.project.title}`, text: "Build it yourself, one milestone at a time, and check it against the rubric.", meta: `${msDone ? `${msDone} of ` : ""}${plural(ms.length, "milestone")} · ${formatMinutes(course.project.estimatedMinutes)}` })}
     ${end({ state: finalState, href: `#/learn/${course.id}/assessment/final`, figure: node(finalState), title: "Final assessment", text: "Questions from every module. It opens when you have passed all the module assessments.", meta: `${course.final.questions.length} questions${final ? `, your best ${esc(final.best)}%` : ""} · ${formatMinutes(assessmentMinutes(course.final))}` })}
-    ${end({ state: certState, href: `#/certificate/${course.id}`, figure: node(certState), title: "Certificate", text: "Issued when every requirement is met.", meta: earned ? "Ready to view" : "See what it needs below" })}
+    ${end({ state: certState, href: `#/certificate/${course.id}`, figure: node(certState), title: "Certificate", text: "Issued when every requirement is met.", meta: earned ? (guest ? "Ready to claim" : "Ready to view") : "See what it needs below" })}
   </ol>`;
 }
 
@@ -93,8 +93,8 @@ function certificateHtml(course, cstate, guest, certified) {
     <h2 id="cert-h">What the certificate needs</h2>
     <p>${
       earned
-        ? `You have earned it. <a class="text-link" href="#/certificate/${course.id}">View your certificate</a>`
-        : `All four of these${guest ? ", signed in to a free account" : ""}. ${left < rows.length ? `You have met ${rows.length - left}.` : ""}`
+        ? `You have earned it. <a class="text-link" href="#/certificate/${course.id}">${guest ? "Sign in to claim your certificate" : "View your certificate"}</a>`
+        : `All four of these${guest ? ", then a free account to claim it with" : ""}. ${left < rows.length ? `You have met ${rows.length - left}.` : ""}`
     }</p>
     <ul class="needs">${rows
       .map(
@@ -123,6 +123,7 @@ function draftPage(entry, main, state) {
     </div>
     <div class="course-cover">${coverSvg({ id: entry.id, school: entry.school, title: entry.title, label: entry.hours ? formatHours(entry.hours) : LEVEL_LABEL[entry.level] })}</div>
   </div>
+  ${noticeRow(entry.school)}
   <div class="wrap course-body">
     <section aria-labelledby="outline-h">
       <h2 id="outline-h">Planned syllabus</h2>
@@ -153,7 +154,7 @@ export default async function coursePage({ main, params, store, setTitle, guest,
   const step = nextStep(course, cstate, { guest, certified: !!store.get().certificates[course.id] });
   const s = SCHOOL_BY_ID.get(course.school);
   const paths = PATHWAYS.filter((p) => p.courses.includes(course.id));
-  const lessonAhead = step.kind === "lesson" && !step.needsSignIn;
+  const lessonAhead = step.kind === "lesson";
 
   main.innerHTML = `
   <div class="wrap page-head">
@@ -168,20 +169,20 @@ export default async function coursePage({ main, params, store, setTitle, guest,
         ${prog.started ? bloom({ percent: prog.percent, size: 84, label: `${prog.percent}% of the course done` }) : ""}
         <div>
           <a class="btn btn-primary btn-lg" href="${step.href}">${esc(step.label)} ${arrow}</a>
-          <p class="course-next">${prog.started ? `<strong>${prog.percent}% done.</strong> ` : ""}${lessonAhead ? `${prog.started ? "Next" : "First"}: ${esc(step.title)}` : prog.complete || cstate?.completedAt ? "You have finished this course. Every page stays open for review." : guest ? "You have finished everything that is open without an account." : `${prog.lessonsDone} of ${prog.lessonsTotal} lessons done.`}</p>
+          <p class="course-next">${prog.started ? `<strong>${prog.percent}% done.</strong> ` : ""}${lessonAhead ? `${prog.started ? "Next" : "First"}: ${esc(step.title)}` : prog.complete || cstate?.completedAt ? "You have finished this course. Every page stays open for review." : `${prog.lessonsDone} of ${prog.lessonsTotal} lessons done.`}</p>
         </div>
       </div>
     </div>
     <div class="course-cover">${coverSvg({ id: course.id, school: course.school, title: course.title, label: formatHours(entry.hours) })}</div>
   </div>
-
+  ${noticeRow(course.school)}
   <div class="course-make">
     <div class="wrap">
       <section aria-labelledby="make-h">
         <h2 id="make-h">You'll make</h2>
         <p class="make-title">${esc(course.project.title)}</p>
         <p>The capstone project, in ${plural(course.project.milestones.length, "milestone")}. You build it yourself, with what the modules teach.</p>
-        <a class="text-link" href="#/learn/${course.id}/project">${guest ? "The brief opens when you sign in" : "Read the project brief"}</a>
+        <a class="text-link" href="#/learn/${course.id}/project">Read the project brief</a>
       </section>
       <section aria-labelledby="obj-h">
         <h2 id="obj-h">You'll be able to</h2>
@@ -194,10 +195,10 @@ export default async function coursePage({ main, params, store, setTitle, guest,
     <div class="course-main">
       <section id="syllabus" aria-labelledby="syl-h">
         <div class="road-top"><h2 id="syl-h">The path</h2><button class="btn btn-ghost btn-sm" type="button" data-expand>Open all modules</button></div>
-        ${guest ? guestNote(course) : ""}
+        ${guest ? GUEST_NOTE : ""}
         ${pathHtml(course, cstate, step, guest)}
       </section>
-      ${certificateHtml(course, cstate, guest, !!store.get().certificates[course.id])}
+      ${certificateHtml(course, cstate, guest, !!store.get().certificates[course.id] || courseFinished(course, cstate))}
     </div>
 
     <aside class="course-aside" aria-label="About this course">

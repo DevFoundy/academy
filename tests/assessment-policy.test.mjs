@@ -2,8 +2,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { attemptSeed, lessonCompletable, completionEvidence } from "../src/core/assessment-policy.js";
-import { createCertificate, checkFingerprint, canonicalPayload } from "../src/core/certificate.js";
+import { awardDraft, certificateFromAward, checkFingerprint, canonicalPayload } from "../src/core/certificate.js";
 import { normalizeState } from "../src/core/state.js";
+
+/** A certificate as claimCertificate() makes it, with a chosen date. */
+const createCertificate = ({ issuedAt = Date.now(), evidence, ...draft }) => certificateFromAward({ ...awardDraft(draft), issuedAt }, { evidence });
 
 test("each attempt gets a new option-order seed", () => {
   assert.equal(attemptSeed(undefined), 1);

@@ -1,13 +1,13 @@
 /* The capstone project: brief, milestones, tests and rubric. */
 import { $, esc, icon, plural, formatMinutes } from "../../core/dom.js";
-import { certificateStatus } from "../../core/progress.js";
+import { certificateStatus, courseFinished } from "../../core/progress.js";
 import { markdown, inline } from "../../core/markdown.js";
 import { breadcrumbs, arrow } from "../../components/ui.js";
 import { mountCompanion } from "../../components/companion.js";
 import { projectHelperActions } from "../../components/study-helper.js";
 import { getCourse, shell, curriculum, isGuest, watchAccess, maybeCompleteCourse } from "./shell.js";
 
-export async function project({ main, params, store, setTitle, isCurrent }) {
+export async function project({ main, params, store, setTitle, navigate, isCurrent }) {
   const course = await getCourse(params.course, main, isCurrent);
   if (!course) return;
   const p = course.project;
@@ -18,7 +18,7 @@ export async function project({ main, params, store, setTitle, isCurrent }) {
   const countDone = (state) => p.milestones.filter((x) => isDone(state, x)).length;
   const certHtml = (state) => {
     const cert = certificateStatus(course, state);
-    return `<h2>Certificate</h2>${cert.eligible || store.get().certificates[course.id] ? `<p>You've met every completion requirement.</p><a class="btn btn-primary" href="#/certificate/${course.id}">Get your certificate ${arrow}</a>` : `<p>What is still needed:</p><ul>${cert.missing.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`}`;
+    return `<h2>Certificate</h2>${courseFinished(course, state) || store.get().certificates[course.id] ? `<p>You've met every completion requirement.</p><a class="btn btn-primary" href="#/certificate/${course.id}">${isGuest() ? "Sign in to claim your certificate" : "Get your certificate"} ${arrow}</a>` : `<p>What is still needed:</p><ul>${cert.missing.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`}`;
   };
   const centre = `
     <div class="lesson-head">
@@ -63,13 +63,15 @@ export async function project({ main, params, store, setTitle, isCurrent }) {
     });
     $("[data-ms-count]", learn).textContent = done === total ? `All ${total} done` : `${done} of ${total} done`;
     $("[data-cert]", learn).innerHTML = certHtml(state);
-    $("#learn-nav", learn).innerHTML = curriculum(course, state, "project", isGuest());
+    $("#learn-nav", learn).innerHTML = curriculum(course, state, "project");
   };
   learn.addEventListener("change", (e) => {
     const box = e.target.closest("[data-ms]");
     if (!box) return;
     store.setMilestone(course.id, box.dataset.ms, box.checked);
-    if (maybeCompleteCourse(course, store)) companion.react("course-complete", { title: course.title });
+    const finished = maybeCompleteCourse(course, store);
+    if (finished && isGuest()) return navigate(`#/certificate/${course.id}`); // the congratulations screen
+    if (finished) companion.react("course-complete", { title: course.title });
     paint();
   });
   const stop = watchAccess(paint);

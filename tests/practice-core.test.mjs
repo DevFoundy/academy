@@ -225,7 +225,7 @@ test("a question is linked to a lesson only when the match is almost certain", a
   let named = 0;
   let right = 0;
   let total = 0;
-  // The whole catalogue: in a sample of a few courses, one or two questions decide the result.
+  // Every course: a one-in-six sample changes with each course added and can land on the few hardest ones.
   for (const { course } of await loadCourses())
     for (const m of course.modules) {
       const find = lessonFinder(m.lessons);

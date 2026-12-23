@@ -1,5 +1,12 @@
 # Changelog
 
+## Course expansion, milestone 1
+
+- 30 new courses, 103 in total: backend and cloud (4), core computer science (4), DevOps (4), game development (4), mathematics (4) and teaching and facilitation (10). They were reviewed by AI, not by subject experts.
+- The founder's note and permanent notices appear on every Professional Development course.
+- Checks that run lesson code do so in a sandbox on macOS (`scripts/sandbox-run.sh`).
+- No existing course, lesson or question ID changed, and saved progress is not touched.
+
 ## 3.0.0 (unreleased)
 
 Existing progress, notes, bookmarks and certificates carry over. No lesson, course or question ID was removed.
@@ -23,6 +30,7 @@ Existing progress, notes, bookmarks and certificates carry over. No lesson, cour
 - The mascot companion and profile customisation. Photos stay on the device.
 - Certificates list each requirement and what was observed.
 - Headless browser tests in `tests/e2e`.
+- A note from the founder on entering Professional Development, once per browsing session, with a "Don't show this again" choice. A short permanent notice stays on those courses' pages and lessons, and the About page explains it.
 
 ### Fixed
 

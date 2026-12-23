@@ -1,0 +1,29 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Theme.uss" />
+    <ui:Template name="Settings" src="SettingsPanel.uxml" />
+    <ui:VisualElement name="hud-root" class="root">
+        <ui:VisualElement class="hud-bar">
+            <ui:Label name="timer-label" text="1:30" class="timer" />
+            <ui:Label name="parcel-label" text="Parcels 0/3" />
+        </ui:VisualElement>
+        <ui:Label name="caption-label" class="caption" style="display: none;" />
+        <ui:VisualElement name="pause-panel" class="overlay" style="display: none;">
+            <ui:VisualElement class="panel">
+                <ui:Label text="Paused" class="panel__title" />
+                <ui:Button name="resume-button" text="Resume" />
+                <ui:Button name="settings-button" text="Settings" />
+                <ui:Button name="quit-button" text="Quit to menu" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="results-panel" class="overlay" style="display: none;">
+            <ui:VisualElement class="panel">
+                <ui:Label name="results-title" text="Route complete" class="panel__title" />
+                <ui:Label name="results-score" text="Score 0" />
+                <ui:Button name="next-button" text="Next route" />
+                <ui:Button name="retry-button" text="Retry" />
+                <ui:Button name="results-menu-button" text="Main menu" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Instance template="Settings" name="settings-panel" class="overlay" style="display: none;" />
+    </ui:VisualElement>
+</ui:UXML>

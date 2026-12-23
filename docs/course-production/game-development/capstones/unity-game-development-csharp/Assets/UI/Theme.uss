@@ -1,0 +1,16 @@
+/* Parcel Drift UI theme. Ordinary labels and buttons do not set font-size, so the
+   root font-size set by UiScaling (an inherited property) scales all text together. */
+.root { flex-grow: 1; color: rgb(240, 240, 235); }
+.hud-bar { flex-direction: row; justify-content: space-between; padding: 12px 20px; background-color: rgba(10, 20, 30, 0.6); }
+.timer { -unity-font-style: bold; transition-property: scale, color; transition-duration: 0.3s; }
+.timer--low { color: rgb(255, 196, 61); scale: 1.1 1.1; }
+.reduced-motion .timer { transition-duration: 0s; }
+.reduced-motion .timer--low { scale: 1 1; }
+.caption { position: absolute; bottom: 48px; align-self: center; padding: 8px 16px; background-color: rgba(0, 0, 0, 0.8); white-space: normal; max-width: 80%; }
+.overlay { position: absolute; left: 0; right: 0; top: 0; bottom: 0; align-items: center; justify-content: center; background-color: rgba(0, 0, 0, 0.55); }
+.panel { min-width: 420px; padding: 24px; background-color: rgb(28, 36, 48); border-radius: 8px; }
+.panel__title { -unity-font-style: bold; margin-bottom: 12px; }
+.panel__subtitle { margin-top: 12px; white-space: normal; }
+.rebind-row { flex-direction: row; justify-content: space-between; align-items: center; }
+Button { margin: 4px 0; padding: 8px 12px; }
+Button:focus { border-width: 3px; border-color: rgb(255, 196, 61); }

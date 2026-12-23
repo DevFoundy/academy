@@ -2,18 +2,25 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://devfoundyacadamy.is-cool.dev/</loc></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/adaptive-learning-prototype-design/</loc><lastmod>2026-12</lastmod></url>
+  <url><loc>https://devfoundyacadamy.is-cool.dev/course/advanced-algorithms-data-structures/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/advanced-react-state-management/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/ai-agents-automation/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/ai-assisted-development/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/algorithms-data-structures/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/aligning-practice-and-assessment/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/applied-cryptography-fundamentals/</loc><lastmod>2026-12</lastmod></url>
+  <url><loc>https://devfoundyacadamy.is-cool.dev/course/asking-better-teaching-questions/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/attention-and-cognitive-load/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/blended-learning-journeys/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/build-an-educational-tool-pilot/</loc><lastmod>2026-12</lastmod></url>
+  <url><loc>https://devfoundyacadamy.is-cool.dev/course/calculus-for-machine-learning/</loc><lastmod>2026-12</lastmod></url>
+  <url><loc>https://devfoundyacadamy.is-cool.dev/course/cicd-github-actions/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/clean-architecture-maintainable-code/</loc><lastmod>2026-12</lastmod></url>
+  <url><loc>https://devfoundyacadamy.is-cool.dev/course/cloudflare-workers-edge/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/community-challenge-design/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/community-knowledge-sharing/</loc><lastmod>2026-12</lastmod></url>
+  <url><loc>https://devfoundyacadamy.is-cool.dev/course/compilers-interpreters/</loc><lastmod>2026-12</lastmod></url>
+  <url><loc>https://devfoundyacadamy.is-cool.dev/course/computer-networks/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/create-a-complete-mini-course/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/curriculum-mapping-studio/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/cybersecurity-fundamentals/</loc><lastmod>2026-12</lastmod></url>
@@ -24,42 +31,62 @@
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/designing-practice-activities/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/digital-classroom-accessibility/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/digital-forensics-incident-response/</loc><lastmod>2026-12</lastmod></url>
+  <url><loc>https://devfoundyacadamy.is-cool.dev/course/discrete-mathematics/</loc><lastmod>2026-12</lastmod></url>
+  <url><loc>https://devfoundyacadamy.is-cool.dev/course/docker-containerisation/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/educational-app-usability-testing/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/evaluating-learning-interventions/</loc><lastmod>2026-12</lastmod></url>
+  <url><loc>https://devfoundyacadamy.is-cool.dev/course/explaining-concepts-with-examples/</loc><lastmod>2026-12</lastmod></url>
+  <url><loc>https://devfoundyacadamy.is-cool.dev/course/facilitator-training-program-design/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/feedback-that-improves-learning/</loc><lastmod>2026-12</lastmod></url>
+  <url><loc>https://devfoundyacadamy.is-cool.dev/course/firebase-app-development/</loc><lastmod>2026-12</lastmod></url>
+  <url><loc>https://devfoundyacadamy.is-cool.dev/course/game-design-gameplay-programming/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/git-and-github/</loc><lastmod>2026-12</lastmod></url>
+  <url><loc>https://devfoundyacadamy.is-cool.dev/course/godot-game-development/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/gradebook-workflow-design/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/healthy-participation-metrics/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/html-css-foundations/</loc><lastmod>2026-12</lastmod></url>
+  <url><loc>https://devfoundyacadamy.is-cool.dev/course/inclusive-group-learning/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/instructional-quality-reviews/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/interactive-quiz-authoring/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/interactive-tutorial-authoring/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/intro-to-ai/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/javascript-fundamentals/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/launch-supportive-learning-club/</loc><lastmod>2026-12</lastmod></url>
+  <url><loc>https://devfoundyacadamy.is-cool.dev/course/lead-a-project-based-learning-session/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/learner-showcase-organization/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/learning-content-interoperability/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/learning-event-data-models/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/learning-platform-basics/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/learning-transfer-research/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/lesson-storyboarding/</loc><lastmod>2026-12</lastmod></url>
+  <url><loc>https://devfoundyacadamy.is-cool.dev/course/linear-algebra-for-computing-and-ai/</loc><lastmod>2026-12</lastmod></url>
+  <url><loc>https://devfoundyacadamy.is-cool.dev/course/linux-command-line/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/llm-evaluation-observability/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/llms-explained/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/machine-learning-engineering/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/memory-and-retrieval-basics/</loc><lastmod>2026-12</lastmod></url>
+  <url><loc>https://devfoundyacadamy.is-cool.dev/course/mentor-feedback-calibration/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/microlearning-production/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/misconception-diagnosis/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/model-context-protocol/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/motivation-and-learner-agency/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/neural-networks-deep-learning/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/object-oriented-design-patterns/</loc><lastmod>2026-12</lastmod></url>
+  <url><loc>https://devfoundyacadamy.is-cool.dev/course/online-classroom-facilitation/</loc><lastmod>2026-12</lastmod></url>
+  <url><loc>https://devfoundyacadamy.is-cool.dev/course/open-source-collaboration/</loc><lastmod>2026-12</lastmod></url>
+  <url><loc>https://devfoundyacadamy.is-cool.dev/course/operating-systems-fundamentals/</loc><lastmod>2026-12</lastmod></url>
+  <url><loc>https://devfoundyacadamy.is-cool.dev/course/peer-instruction-techniques/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/peer-mentor-program-basics/</loc><lastmod>2026-12</lastmod></url>
+  <url><loc>https://devfoundyacadamy.is-cool.dev/course/postgresql-engineering/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/privacy-aware-learning-analytics/</loc><lastmod>2026-12</lastmod></url>
+  <url><loc>https://devfoundyacadamy.is-cool.dev/course/probability-and-statistics-for-cs/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/programming-fundamentals/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/prompt-engineering-fundamentals/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/python-for-beginners/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/refactoring-legacy-code/</loc><lastmod>2026-12</lastmod></url>
+  <url><loc>https://devfoundyacadamy.is-cool.dev/course/rest-api-design/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/retrieval-augmented-generation/</loc><lastmod>2026-12</lastmod></url>
+  <url><loc>https://devfoundyacadamy.is-cool.dev/course/running-a-beginner-workshop/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/scaling-mentor-communities/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/scenario-based-learning-design/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/secure-software-development/</loc><lastmod>2026-12</lastmod></url>
@@ -67,10 +94,13 @@
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/spaced-practice-planning/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/study-group-agreements/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/study-group-conflict-resolution/</loc><lastmod>2026-12</lastmod></url>
+  <url><loc>https://devfoundyacadamy.is-cool.dev/course/supporting-struggling-learners/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/technical-documentation/</loc><lastmod>2026-12</lastmod></url>
+  <url><loc>https://devfoundyacadamy.is-cool.dev/course/threejs-interactive-3d-web/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/typescript-professional-development/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/uiux-design-systems/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/uiux-fundamentals/</loc><lastmod>2026-12</lastmod></url>
+  <url><loc>https://devfoundyacadamy.is-cool.dev/course/unity-game-development-csharp/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/web-accessibility-performance/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/welcoming-new-learners/</loc><lastmod>2026-12</lastmod></url>
   <url><loc>https://devfoundyacadamy.is-cool.dev/course/writing-measurable-learning-outcomes/</loc><lastmod>2026-12</lastmod></url>

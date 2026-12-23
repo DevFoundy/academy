@@ -15,16 +15,14 @@ export const AWAY_DAYS = 7;
 
 /**
  * The next step inside one course the learner has started.
- * { kind: "retake" | "resume" | "assessment" | "final" | "project" | "locked", … }
- * "locked": a guest has finished everything that is open without signing in.
+ * { kind: "retake" | "resume" | "assessment" | "final" | "project", … }
  */
-export function courseStep(entry, cstate, { guest = false } = {}) {
+export function courseStep(entry, cstate) {
   const c = cstate || {};
   const lessons = flatLessons(entry);
   const done = (l) => !!c.lessons?.[l.id];
   const passed = (id) => !!c.assessments?.[id]?.passed;
-  const modules = guest ? entry.modules.slice(0, 1) : entry.modules;
-  const complete = modules.filter((m) => m.lessons.every(done));
+  const complete = entry.modules.filter((m) => m.lessons.every(done));
   const lastDone = Math.max(0, ...Object.values(c.lessons || {}).map((l) => l.completedAt || 0));
   const href = (path) => `#/learn/${entry.id}/${path}`;
   const lessonStep = (id, kind = "resume") => {
@@ -34,18 +32,14 @@ export function courseStep(entry, cstate, { guest = false } = {}) {
   const tried = (id) => (c.assessments?.[id]?.attempts || 0) > 0;
   const assess = (m) => ({ kind: tried(m.id) ? "retake" : "assessment", id: m.id, href: href(`assessment/${m.id}`), title: m.title, best: c.assessments?.[m.id]?.best || 0 });
 
-  const open = lessons.filter((x) => (!guest || x.moduleIndex === 0) && !done(x.lesson));
-  const lesson = open.length ? lessonStep(resumeLesson(entry, c, { guest })) : null;
+  const open = lessons.filter((x) => !done(x.lesson));
+  const lesson = open.length ? lessonStep(resumeLesson(entry, c)) : null;
   // A failed assessment leads only until the learner moves on to more lessons; it comes back once those are done.
   const failed = complete.find((m) => tried(m.id) && !passed(m.id) && (!lesson || (c.assessments[m.id].at || 0) >= lastDone));
   if (failed) return { ...assess(failed), alt: lesson };
   if (lesson) return lesson;
   const untaken = complete.find((m) => !passed(m.id));
   if (untaken) return assess(untaken);
-  if (guest) {
-    const next = lessons.find((x) => x.moduleIndex > 0 && !done(x.lesson));
-    return next ? lessonStep(next.lesson.id, "locked") : lessonStep(lessons.at(-1).lesson.id);
-  }
   if (!passed("final")) return { kind: "final", id: "final", href: href("assessment/final"), title: "Final assessment", tried: tried("final"), best: c.assessments?.final?.best || 0 };
   return { kind: "project", id: "project", href: href("project"), title: entry.projectTitle || "Final project" };
 }
@@ -62,8 +56,6 @@ export function stepCta(step) {
       return step.tried ? "Try the final again" : "Take the final assessment";
     case "project":
       return "Open the project";
-    case "locked":
-      return "Sign in to continue";
     default:
       return `${step.fresh ? "Start" : "Resume"} lesson ${step.number}`;
   }
@@ -109,16 +101,16 @@ export function suggestCourses(state, { catalog, starters = [], limit = 3 }) {
  * The one thing to put at the top of the page.
  * @returns {{kind, href, title, cta, reason, course: object|null, alt?: {href, label}}}
  */
-export function nextAction(state, { catalog, catalogById, starters = [], now = Date.now(), guest = false } = {}) {
+export function nextAction(state, { catalog, catalogById, starters = [], now = Date.now() } = {}) {
   const due = reviewSummary(state.labs?.review, now).due;
   const current = inProgress(state, catalogById)[0];
   if (current) {
     const { entry, c } = current;
     const away = c.lastAt ? Math.floor((now - c.lastAt) / DAY) : 0;
-    const step = courseStep(entry, c, { guest });
+    const step = courseStep(entry, c);
     const lessonsDone = flatLessons(entry).filter((x) => c.lessons?.[x.lesson.id]).length;
     const base = { kind: step.kind, href: step.href, course: entry };
-    if (due && away >= AWAY_DAYS && step.kind !== "locked") {
+    if (due && away >= AWAY_DAYS) {
       return { ...reviewAction(due, `It's been ${away} days since you studied. A few questions first will bring things back, then you can carry on.`), alt: { href: step.href, label: `Go straight to ${entry.title}` } };
     }
     const go = { ...base, title: stepTitle(step), cta: stepCta(step) };
@@ -131,8 +123,6 @@ export function nextAction(state, { catalog, catalogById, starters = [], now = D
         return { ...go, reason: step.tried ? `Your best so far is ${step.best}%. Passing it leaves only the project.` : "Every lesson and module assessment is behind you. This one covers the whole course." };
       case "project":
         return { ...go, reason: "This is the last piece. Tick off its milestones to finish the course and get your certificate." };
-      case "locked":
-        return { ...go, reason: "You've finished everything that's open without an account. Signing in is free, and your progress comes with you." };
       default:
         return { ...go, reason: !lessonsDone ? "You've opened this course but not finished a lesson yet." : c.lastLesson === step.id ? "You opened this lesson and haven't marked it complete yet." : `Next up after the ${plural(lessonsDone, "lesson")} you've finished.` };
     }

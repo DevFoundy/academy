@@ -53,6 +53,8 @@ export async function answer(box, q, right = true) {
     await box.locator(`[data-line="${right ? q.answerLine : q.answerLine === 1 ? 2 : 1}"]`).click();
   } else if (q.type === "order") {
     await sort(box, right ? q.items : [...q.items].reverse());
+  } else if (q.type === "short") {
+    await box.locator("textarea").fill("A written answer. It is saved but not scored.");
   } else throw new Error(`No answer written for question type ${q.type}`);
 }
 

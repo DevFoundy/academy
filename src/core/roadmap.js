@@ -2,7 +2,7 @@
  * The order of a course, the learner's exact next step in it, and what its
  * certificate needs. Pure: takes course data and learner state, returns data.
  */
-import { flatLessons, resumeLesson, guestCanOpen } from "./progress.js";
+import { flatLessons, resumeLesson } from "./progress.js";
 
 const passMark = (a) => Math.round((a?.passMark || 0.7) * 100);
 
@@ -39,7 +39,8 @@ export function sequenceAround(course, key) {
  * The one thing to do next, over the whole course and not only its lessons:
  * lessons first, then any assessment, milestone or final still open.
  * `certified`: a certificate is already issued, so later changes to the course
- * don't reopen it. `guest`: when module 1 is finished, the next step is signing in.
+ * don't reopen it. `guest`: the last step is claiming the certificate, which
+ * needs an account; nothing before it does.
  */
 export function nextStep(course, cstate, { guest = false, certified = false } = {}) {
   const c = cstate || {};
@@ -47,21 +48,17 @@ export function nextStep(course, cstate, { guest = false, certified = false } = 
   const step = (key, label) => ({ ...seq.find((x) => x.key === key), label });
   if (certified) return step("certificate", "View your certificate");
 
-  const lessons = flatLessons(course).filter((x) => !guest || x.moduleIndex === 0);
+  const lessons = flatLessons(course);
   if (lessons.some((x) => !c.lessons?.[x.lesson.id])) {
-    const id = resumeLesson(course, c, { guest });
+    const id = resumeLesson(course, c);
     const started = !!(c.enrolledAt || Object.keys(c.lessons || {}).length);
     return step(id, `${started ? "Resume" : "Start"} lesson ${seq.find((x) => x.key === id).number}`);
   }
-  const mi = course.modules.findIndex((m) => !c.assessments?.[m.id]?.passed && (!guest || guestCanOpen(course, { kind: "assessment", id: m.id })));
+  const mi = course.modules.findIndex((m) => !c.assessments?.[m.id]?.passed);
   if (mi >= 0) return step(`assess:${course.modules[mi].id}`, `Take the module ${mi + 1} assessment`);
-  if (guest) {
-    const first = course.modules[1]?.lessons[0];
-    return first ? { ...step(first.id, "Sign in to start module 2"), needsSignIn: true } : { ...step("project", "Sign in to open the capstone"), needsSignIn: true };
-  }
   if (course.project.milestones.some((m) => !c.project?.milestones?.[m.id]?.done)) return step("project", "Work on the capstone");
   if (!c.assessments?.final?.passed) return step("assess:final", "Take the final assessment");
-  return step("certificate", "View your certificate");
+  return step("certificate", guest ? "Claim your certificate" : "View your certificate");
 }
 
 /**
