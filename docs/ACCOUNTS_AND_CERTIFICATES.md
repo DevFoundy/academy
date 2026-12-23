@@ -6,8 +6,8 @@ Google sign-in and cross-device sync are fully implemented (`src/services/accoun
 
 | Config | Behaviour |
 |---|---|
-| Empty | Guest mode. Everything works; progress lives in this browser only. Nothing is gated. |
-| Filled in (today) | Accounts on. Guests can still learn; see the next section for what is open and what needs **Continue with Google**. |
+| Empty | Guest mode. Every course works; progress lives in this browser only. No certificates are issued. |
+| Filled in (today) | Accounts on. Guests can take every course; see the next section for what an account adds. |
 
 ## Guest access
 
@@ -15,11 +15,12 @@ Google sign-in and cross-device sync are fully implemented (`src/services/accoun
 |---|---|---|
 | Catalogue, course pages, pathways, About, certificate verification | Open | Open |
 | All labs | Open, saved in this browser | Open and synced |
-| First module of every published course: lessons and module assessment | Open, saved in this browser | Open and synced |
+| Every published course: lessons, exercises, module assessments, capstone project and final assessment | Open, saved in this browser | Open and synced |
 | **My learning**, **Account and data** (export, import, delete) | Open, showing this browser's data | Open |
-| Later modules, capstone project, final assessment, certificate | Sign-in screen that says why and links back to the course and module 1 | Open |
+| Certificate of a finished course | Congratulations screen that offers sign-in | Claim, view and print |
 
-- **The policy is one pure function:** `guestCanOpen(course, page)` in `src/core/progress.js`. The router (`gate()` in `src/main.js`), the syllabus, the lesson sidebar and `resumeLesson(…, { guest: true })` all use it. Change the policy there and nowhere else. It is a product choice, not a security boundary: course content is public static files.
+- **Learning never needs an account or an email address.** Only certificates do. `canClaim()` in `src/services/account.js` is the check in the app; `firestore.rules` is the one that counts (see [Certificates](#certificates)).
+- **Finishing a course as a guest** opens the congratulations screen (`src/components/course-complete.js`). After the final assessment it appears with the results. Signing in from it always returns to `#/certificate/<course>`, where the certificate can be claimed straight away.
 - **Guests never wait for Firebase.** If the SDK is slow or blocked, open pages work and only the sign-in button is affected.
 - **Save prompt:** after a guest's first completed lesson, one inline "Save this and continue on any device" offer appears. "Not now", or moving to another page, is remembered in `devfoundy-academy:save-prompt` and it doesn't return.
 
@@ -27,7 +28,7 @@ Google sign-in and cross-device sync are fully implemented (`src/services/accoun
 
 Each learner's data lives in its own localStorage bucket (guest, or one per account). These rules keep them apart:
 
-- **Before sign-in is confirmed:** `devfoundy-academy:session` records the last answer from Firebase (a uid, or `none`). `restoreSession()` uses it to start a returning learner in their own bucket, before the first render. Personal pages wait for confirmation, for 8 seconds at most. After that, or if sign-in fails to load, module 1 and labs open with the account's copy on this device; the guest bucket is not touched, and the work is merged at the next successful sign-in.
+- **Before sign-in is confirmed:** `devfoundy-academy:session` records the last answer from Firebase (a uid, or `none`). `restoreSession()` uses it to start a returning learner in their own bucket, before the first render. Personal pages wait for confirmation, for 8 seconds at most. After that, or if sign-in fails to load, courses and labs open with the account's copy on this device; the guest bucket is not touched, and the work is merged at the next successful sign-in.
 - **First visit after this was introduced:** with no recorded session, a single fully synced account copy means "still signed in". Anything less clear uses an empty bucket that is never saved, until Firebase answers.
 - **Changing learner (sign-in, sign-out, account switch):** the open page saves into the old bucket first. Views then write through `store.forView()`, which ignores writes after the bucket has changed, so a late autosave can't cross over.
 - **Redraws:** the router redraws when the bucket or access changes, not on every auth event, so a guest's half-typed code survives sign-in finishing its checks.
@@ -75,7 +76,7 @@ For a new Firebase project, do these steps in order.
    These values are not secrets: the web config identifies the project, and access is enforced by the rules and the authorised-domains list. **Never** commit a service-account / Admin SDK JSON (`tests/rules.test.mjs` fails if one is tracked).
 8. **Restrict the API key (recommended).** Google Cloud console → **APIs & Services → Credentials** → the "Browser key" → **Application restrictions: Websites** → add `https://devfoundyacadamy.is-cool.dev/*`, `https://devfoundy.github.io/*`, `http://localhost:8080/*`.
 9. **Ship and test production.** Commit the config, push, wait for GitHub Pages to deploy, then on `https://devfoundyacadamy.is-cool.dev/`:
-   1. Signed out, open a lesson in module 1: it opens. Open a lesson in module 2 → the sign-in screen appears → **Continue with Google** → you land on that lesson (after answering the question about guest progress, if there is any).
+   1. Signed out, open a lesson in module 2: it opens, and completing it is saved. Then sign in: the completed lesson is now in your account.
    2. Mark a lesson complete and write a note. The header chip / Account page shows **Synced**.
    3. Reload: you stay signed in and the progress is there.
    4. On a second device (e.g. a phone) open the site and sign in with the same Google account: the completed lesson and note appear. Complete another lesson there; it appears on the first device within a few seconds.
@@ -110,14 +111,15 @@ A learner who was already signed in and opens the Academy with no connection kee
 
 | Path | Contents | Who can access |
 |---|---|---|
-| `users/{uid}` | `{ schema: 2, rev, updatedAt, state }`: progress, completed lessons, assessments, practice history, notes, bookmarks, recently viewed, lab state, preferences (theme), display name and self-issued certificates | Only the signed-in owner. Writes must have exactly these keys, `updatedAt` = server time, a known `state` shape with size caps, and `rev` exactly one higher than the stored document. |
+| `users/{uid}` | `{ schema: 2, rev, updatedAt, state }`: progress, completed lessons, assessments, practice history, notes, bookmarks, recently viewed, lab state, preferences (theme), display name and copies of the learner's certificates | Only the signed-in owner. Writes must have exactly these keys, `updatedAt` = server time, a known `state` shape with size caps, and `rev` exactly one higher than the stored document. |
+| `users/{uid}/awards/{courseId}` | The certificate issued to this account for one course | Only the signed-in owner. Can be created only when `users/{uid}` shows the course completed and its final assessment passed, with the exact shape and `issuedAt` = server time. Never updated. |
 | `certificates/{certId}` | Server-verified certificate records | Public read. **No client writes.** |
 
 ### Sync behaviour
 
 - **Identity:** the Firebase Auth UID. Each account has its own cache on the device (`devfoundy-academy:v2:u:<uid>`), separate from guest data (`devfoundy-academy:v2`), so one learner's data never appears in another's account on a shared computer.
 - **Sign-in:** a loading state shows until the account copy has loaded (or, offline, until the device cache is used). Local and cloud copies are merged.
-- **First sign-in with guest progress:** the learner is asked *"Add this device's progress to your account?"*. **Yes** merges it in and clears the guest copy (so it can't be merged into a second account); if the browser's storage is full, the guest copy is kept. **No** keeps it as guest data, unuploaded. The question comes back only when there is guest progress made since the last answer.
+- **Sign-in with guest progress:** it is merged into the account automatically, the guest copy is cleared (so it can't be merged into a second account), and a message says so. If the browser's storage is full, the guest copy is kept. On a shared computer this means guest progress goes to whoever signs in next. Earlier versions asked first; an earlier "keep it separate" answer is respected until more guest progress is made.
 - **Writes:** about 1.5 s after the last change, inside a Firestore **transaction** that reads the cloud copy, merges, and writes `rev + 1`. If two devices write at once, the loser's transaction re-runs against the winner's data, so neither is overwritten. Nothing is written if the merge adds nothing (no loops).
 - **Live updates:** a Firestore snapshot listener merges other devices' changes in within seconds.
 - **Merging (`mergeStates`, commutative and idempotent):** completed lessons stay completed unless explicitly un-marked later (tombstone); best assessment score and "passed" win; newest note, bookmark, milestone, position and preference win, with deterministic tie-breaks; recent and practice lists are unioned; the first-issued certificate is kept.
@@ -134,7 +136,7 @@ A learner who was already signed in and opens the Academy with no connection kee
 - **Export:** a JSON file with everything stored (same format as before; old exports still import).
 - **Import:** the file is checked first (`src/core/backup.js`). Files that aren't Academy exports, or come from a newer version, are refused with a reason; malformed entries are left out and counted. The learner sees what the file contains and what it would add, then chooses **Merge into my data**. Merging never replaces newer work, and the result syncs when signed in.
 - **Delete:** the learner types DELETE. Profile photos and offline copies on the device are removed too.
-- **Delete (signed in):** Google re-authentication first. If it's cancelled, nothing is deleted. Then `users/{uid}`, the Firebase Auth user, and this device's account copy are deleted. Guest data kept separate is untouched.
+- **Delete (signed in):** Google re-authentication first. If it's cancelled, nothing is deleted. Then the account's certificate records, `users/{uid}`, the Firebase Auth user, and this device's account copy are deleted. Guest data kept separate is untouched.
 - **Delete (accounts off):** clears this browser's data.
 
 ### Offline copies
@@ -150,8 +152,8 @@ A learner who was already signed in and opens the Academy with no connection kee
 
 ### Tests
 
-- `npm run check` runs the content checks and all unit tests, including `tests/sync.test.mjs`, which simulates several devices against an in-memory Firestore stand-in: cross-device sync, live updates, concurrent transactions, stale devices, offline and retry, size limits, guest migration (accept and decline), account switching, sign-out with unsynced data, deletion and legacy migration. `tests/rules.test.mjs` statically checks the rules.
-- `tests/guest-access.test.mjs` covers the guest policy and runs the real `services/account.js` against a stand-in for the Firebase SDK: guest persistence, blocked or slow sign-in, migration yes and no, sign-out, account switching, and accounts that are still initialising.
+- `npm run check` runs the content checks and all unit tests, including `tests/sync.test.mjs`, which simulates several devices against an in-memory Firestore stand-in: cross-device sync, live updates, concurrent transactions, stale devices, offline and retry, size limits, guest migration, account switching, sign-out with unsynced data, deletion and legacy migration. `tests/rules.test.mjs` statically checks the rules.
+- `tests/guest-access.test.mjs` runs the real `services/account.js` against a stand-in for the Firebase SDK: guest persistence, blocked or slow sign-in, automatic migration, claiming certificates, sign-out, account switching, and accounts that are still initialising.
 - `tests/account-backup.test.mjs` covers import checks, sync and sign-in wording, the certificate checklist and old fingerprints. `tests/account-offline.test.mjs` runs `sw.js` in a sandbox with a fake network.
 - `npm run test:rules` runs behavioural rules tests (`tests/rules/rules.emulator.mjs`) against the Firestore emulator. It needs a Java JDK (11+) and downloads `firebase-tools` and `@firebase/rules-unit-testing` into `tests/rules/` on first run.
 - The real Firebase SDK and the real Google pop-up can only be tested against a real project: use the production checklist above.
@@ -162,11 +164,24 @@ A learner who was already signed in and opens the Academy with no connection kee
 
 A certificate can be issued only when all of the following are true:
 
+- the learner is signed in
 - the course is published
 - every lesson is marked complete
 - every module assessment is passed
 - the final assessment is passed (it unlocks once all module assessments are passed)
 - every capstone milestone is checked
+
+A completion recorded earlier still counts if the course has gained lessons since.
+
+### Issuing
+
+`claimCertificate()` uploads the learner's progress, then creates `users/{uid}/awards/{courseId}` in a transaction, or returns the one that already exists. There is no manual review, email or waiting period.
+
+The Firestore rules decide, not the page: they refuse the record unless the request comes from the account's owner and the progress saved in that account shows the course finished. If the record can't be created, no certificate is shown and the completion is kept. The rules check `completedAt` and the final assessment, not a list of lesson IDs, so publishing or revising a course never needs a rules deployment.
+
+**Deploy order:** the rules must be deployed (`firebase deploy --only firestore:rules`) before a version of the site that uses them. Until then every claim is refused.
+
+**What this doesn't prove:** answers are marked in the learner's browser and progress is reported by it, so a signed-in learner who edits their own saved data could claim a certificate. Closing that gap needs a server that marks the work; see the last section.
 
 `certificateStatus` (`core/progress.js`) decides. `certificateChecklist` (`core/certificate.js`) lists what is left with links, and a test keeps the two in agreement.
 
@@ -188,7 +203,9 @@ Each record contains:
 
 ### Honest labelling
 
-Browser-issued certificates are titled **Course completion record**, with the record type **Self-issued**. They state that this isn't a qualification, that they haven't been independently verified and that DevFoundy Academy isn't an accredited institution.
+Certificates are titled **Course completion record**. Ones claimed by a signed-in learner have the record type **Account completion record**. Older ones, created entirely in the browser, say **Self-issued** and stay valid and unchanged. Both state that this isn't a qualification, that they haven't been independently verified and that DevFoundy Academy isn't an accredited institution.
+
+The summary of what was completed is taken from the learner's own progress when the certificate is claimed. It is part of the certificate and its fingerprint, not of the record the Firestore rules check.
 
 The fingerprint only shows whether a record was edited after issue. It is **not** a signature and doesn't prove identity or authorship. Project milestones are self-reported, because the Academy can't inspect external work.
 
@@ -208,4 +225,4 @@ The client side is already in place: `#/verify/<id>` looks up `certificates/{id}
 2. Have the certificate page call that function when a learner is signed in, and show "Server-verified record" for IDs found in `certificates/`.
 3. For tamper-evident records that hold up outside the Academy, sign the record with a server-held private key. Ed25519 is one option. Publish the public key on the verify page.
 
-A record written by a server that checked completion is stronger than a self-issued one. However, it still reflects self-reported project milestones unless a reviewer assesses the capstone. Say so on the certificate.
+A record written by a server that checked completion is stronger than either of these. However, it still reflects self-reported project milestones unless a reviewer assesses the capstone. Say so on the certificate.

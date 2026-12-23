@@ -173,7 +173,7 @@ export default function accountPage({ main, store, setTitle }) {
           ${
             user
               ? `<p class="acct-name">${esc(name || "Google account")}</p><p class="muted">${esc(user.email)}</p>`
-              : `<p class="acct-name">${unconfirmed ? "Sign-in not confirmed" : "You're learning as a guest"}</p><p class="muted">${unconfirmed ? "This is your account's copy on this device. New work is kept with it." : accounts ? "Labs and the first module of every course are open to you." : "Accounts aren't switched on for this copy of the Academy."}</p>`
+              : `<p class="acct-name">${unconfirmed ? "Sign-in not confirmed" : "You're learning as a guest"}</p><p class="muted">${unconfirmed ? "This is your account's copy on this device. New work is kept with it." : accounts ? "Every course and lab is open to you." : "Accounts aren't switched on for this copy of the Academy."}</p>`
           }
         </div>
         ${user ? `<button class="btn btn-ghost btn-sm" type="button" data-signout>Sign out</button>` : ""}
@@ -183,7 +183,7 @@ export default function accountPage({ main, store, setTitle }) {
       ${
         !user && accounts
           ? `<section class="acct-signin" aria-labelledby="signin-h">
-        <div><h2 id="signin-h">Carry on from any device</h2><p>Sign in, free, to open every module, capstone, final assessment and certificate. ${Object.keys(store.get().courses).length && !unconfirmed ? "We ask before adding this browser's progress to your account." : "There's no new password to remember."}</p></div>
+        <div><h2 id="signin-h">Carry on from any device</h2><p>Sign in, free, to claim certificates and keep your progress in an account. ${Object.keys(store.get().courses).length && !unconfirmed ? "The progress saved in this browser moves into your account." : "There's no new password to remember."}</p></div>
         <div data-signin-host></div>
       </section>`
           : ""

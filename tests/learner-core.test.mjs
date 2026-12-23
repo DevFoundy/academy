@@ -61,14 +61,6 @@ test("next step: assessments, the final and the project follow the lessons", () 
   assert.deepEqual([p.kind, p.title, p.href], ["project", "Project: A thing", "#/learn/x/project"]);
 });
 
-test("next step: guests stay in the first module, then are asked to sign in", () => {
-  const g = { ...opts, guest: true };
-  assert.equal(nextAction(withCourse({ lessons: done("a") }), g).href, "#/learn/x/b");
-  assert.equal(nextAction(withCourse({ lessons: done("a", "b") }), g).href, "#/learn/x/assessment/m1");
-  const a = nextAction(withCourse({ lessons: done("a", "b"), assessments: { m1: pass } }), g);
-  assert.deepEqual([a.kind, a.cta, a.href], ["locked", "Sign in to continue", "#/learn/x/c"]);
-});
-
 test("next step: due reviews lead only after a break or with no course on the go", () => {
   const c = { lessons: done("a"), lastLesson: "b" };
   assert.equal(nextAction(withCourse(c, dueReview(3)), opts).kind, "resume");
@@ -82,7 +74,7 @@ test("next step: due reviews lead only after a break or with no course on the go
 });
 
 test("next step: every step has a title and a button label", () => {
-  for (const kind of ["resume", "retake", "assessment", "final", "project", "locked"]) assert.ok(stepCta({ kind, number: 2, title: "T" }) && stepTitle({ kind, title: "T" }));
+  for (const kind of ["resume", "retake", "assessment", "final", "project"]) assert.ok(stepCta({ kind, number: 2, title: "T" }) && stepTitle({ kind, title: "T" }));
 });
 
 test("sessions mix courses and keep each course's order", () => {

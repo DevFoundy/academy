@@ -339,7 +339,9 @@ export function createStore(storage = globalThis.localStorage, key = STORAGE_KEY
         d.prefs = { ...d.prefs, mascot: mode, updatedAt: Date.now() };
       });
     },
+    /** Certificates belong to accounts: never written to a guest's data. */
     saveCertificate(cert) {
+      if (!key.startsWith(accountKey(""))) return;
       update((d) => {
         d.certificates[cert.courseId] = cert;
       });

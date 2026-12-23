@@ -40,6 +40,34 @@ service cloud.firestore {
         && request.resource.data.rev == resource.data.get('rev', 0) + 1;
     }
 
+    // Certificates issued to an account: users/{uid}/awards/{courseId}, one per
+    // course. This is where eligibility is enforced: a record can only be
+    // created by the signed-in owner, and only while the progress saved in
+    // their account shows the course as finished, with the final assessment
+    // passed. The date is the server's. A record can't be changed afterwards.
+    // (Progress itself is reported by the learner's browser, so this is not
+    // independent verification; see docs/ACCOUNTS_AND_CERTIFICATES.md.)
+    function finishedCourse(uid, courseId) {
+      let c = get(/databases/$(database)/documents/users/$(uid)).data.state.courses[courseId];
+      return c.completedAt is number && c.completedAt > 0
+        && c.assessments['final'].passed == true;
+    }
+    function validAward(d, courseId) {
+      return d.keys().hasOnly(['id', 'courseId', 'courseTitle', 'name', 'skills', 'hours', 'issuedAt'])
+        && d.keys().hasAll(['id', 'courseId', 'courseTitle', 'name', 'skills', 'issuedAt'])
+        && d.id is string && d.id.matches('DFA(-[0-9A-HJKMNP-TV-Z]{5}){3}')
+        && d.courseId == courseId
+        && d.courseTitle is string && d.courseTitle.size() > 0 && d.courseTitle.size() <= 200
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 80
+        && d.skills is list && d.skills.size() <= 8
+        && (d.get('hours', null) == null || d.hours is number)
+        && d.issuedAt == request.time;
+    }
+    match /users/{uid}/awards/{courseId} {
+      allow read, delete: if isOwner(uid);
+      allow create: if isOwner(uid) && validAward(request.resource.data, courseId) && finishedCourse(uid, courseId);
+    }
+
     // Server-verified certificates. Written ONLY by a trusted backend using the
     // Admin SDK (which bypasses these rules); never by browsers. Public read so
     // anyone with an ID can verify it.

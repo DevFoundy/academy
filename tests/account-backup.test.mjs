@@ -3,11 +3,14 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createStore } from "../src/core/store.js";
 import { exportPayload, readBackup, previewImport, longestNotes } from "../src/core/backup.js";
-import { certificateChecklist, tidyCertificateId, createCertificate, checkFingerprint, CERT_ID_PATTERN } from "../src/core/certificate.js";
+import { certificateChecklist, tidyCertificateId, awardDraft, certificateFromAward, checkFingerprint, CERT_ID_PATTERN } from "../src/core/certificate.js";
 import { certificateStatus } from "../src/core/progress.js";
 import { describeSync, describeAuthError, inAppBrowser } from "../src/services/account.js";
 import { loadCourse } from "../src/data/loader.js";
 import { suggestFor } from "../src/views/about.js";
+
+/** A certificate as claimCertificate() makes it, with a chosen date. */
+const createCertificate = ({ issuedAt = Date.now(), evidence, ...draft }) => certificateFromAward({ ...awardDraft(draft), issuedAt }, { evidence });
 
 const memoryStorage = () => {
   const data = {};

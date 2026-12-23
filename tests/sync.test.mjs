@@ -300,17 +300,17 @@ test("oversized data fails loudly instead of silently trimming", async () => {
 });
 
 /* ----------------------------------------------- migration and accounts */
-test("first sign-in: guest progress is merged into the account only when the learner agrees", async () => {
+test("first sign-in: guest progress is merged into the account", async () => {
   const cloud = fakeCloud();
   const d = device(cloud, "d");
   d.store.setLessonComplete("c1", "guest-lesson");
-  assert.equal(d.engine.guestNeedsDecision("u"), true);
+  assert.equal(d.engine.hasNewGuestProgress("u"), true);
   await d.engine.start("u", { importGuest: true });
   await settle();
   assert.ok(cloud.docs.get("u").state.courses.c1.lessons["guest-lesson"], "uploaded");
   assert.equal(d.store.key(), accountKey("u"));
   assert.equal(d.storage.getItem(STORAGE_KEY), null, "guest bucket cleared so it can't migrate twice");
-  assert.equal(d.engine.guestNeedsDecision("other"), false);
+  assert.equal(d.engine.hasNewGuestProgress("other"), false);
 });
 
 test("first sign-in merges with existing cloud progress without losing either side", async () => {
@@ -328,7 +328,7 @@ test("first sign-in merges with existing cloud progress without losing either si
   assert.ok(st["cloud-lesson"] && st["guest-lesson"]);
 });
 
-test("declining migration keeps guest data local and out of the account", async () => {
+test("starting without the import keeps guest data local and out of the account", async () => {
   const cloud = fakeCloud();
   const d = device(cloud, "d");
   d.store.setLessonComplete("c1", "someone-elses");
@@ -336,7 +336,7 @@ test("declining migration keeps guest data local and out of the account", async 
   await settle();
   assert.ok(!cloud.docs.get("u").state.courses.c1, "not uploaded");
   assert.ok(!d.done("c1", "someone-elses"), "not shown in the account");
-  assert.equal(d.engine.guestNeedsDecision("u"), false, "not asked again");
+  assert.equal(d.engine.hasNewGuestProgress("u"), false, "still kept separate");
   await d.engine.stop();
   assert.ok(d.done("c1", "someone-elses"), "still there as guest data");
 });

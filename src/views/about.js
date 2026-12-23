@@ -25,8 +25,8 @@ export default function about({ main }) {
       <p>These courses share researched concepts, practical learning experiences and general guidance. They don't replace professional qualifications, industry experience or individual career advice.</p>`],
     ...(accounts
       ? [["access", "What's open without an account", `
-      <p>All the labs, and the whole first module of every published course: lessons, exercises and assessment. Progress is saved in this browser and shown in <a href="#/dashboard">My learning</a>.</p>
-      <p>Later modules, capstones, final assessments and certificates need a free Google sign-in, so that longer work is kept in an account and follows you between devices. If you've started as a guest, we ask before adding that progress.</p>`]]
+      <p>Everything you need to learn: every lab, and every published course from the first lesson to the capstone and final assessment. Progress is saved in this browser and shown in <a href="#/dashboard">My learning</a>.</p>
+      <p>Certificates need a free Google sign-in, because each one is recorded in an account. Signing in also lets your progress follow you between devices. Progress you've already made as a guest moves into your account, so you never repeat a course to get its certificate.</p>`]]
       : []),
     ["days", "Learning days", `
       <p>A day counts when you do something real: finish a lesson, answer a check or a review, or submit an assessment. Opening a page doesn't count.</p>
@@ -35,8 +35,8 @@ export default function about({ main }) {
       <p>Questions from lessons you've done come back after ${INTERVALS.slice(0, -1).join(", ")} and then ${INTERVALS.at(-1)} days, because recalling something just as it starts to fade is what makes it stick. A wrong answer brings a question back tomorrow and moves it back one step, not to the start.</p>
       <p>Review is optional. You can switch it off on the <a href="#/review">review page</a>, and it has no effect on certificates.</p>`],
     ["certificates", "Certificates", `
-      <p>You can issue a certificate when a course is finished: every lesson marked complete, every module assessment and the final assessment passed, and every capstone milestone checked off. It shows your chosen name, the date, the topics and what you completed.</p>
-      <p>It is a <strong>completion record, not a qualification</strong>. Your browser issues it, you check off the capstone milestones yourself, and nobody reviews them. DevFoundy Academy isn't an accredited institution and isn't affiliated with any university or professional body. <a href="#/verify">What checking a certificate can prove</a></p>`],
+      <p>You can sign in and claim a certificate when a course is finished: every lesson marked complete, every module assessment and the final assessment passed, and every capstone milestone checked off. It shows your chosen name, the date, the topics and what you completed.</p>
+      <p>It is a <strong>completion record, not a qualification</strong>. It is kept in your account and relies on answers marked in your browser. You check off the capstone milestones yourself, and nobody reviews them. DevFoundy Academy isn't an accredited institution and isn't affiliated with any university or professional body. <a href="#/verify">What checking a certificate can prove</a></p>`],
     ["runs", "What runs where", `
       <p>Everything runs in your browser. Python runs through Pyodide and SQL through SQLite, both compiled to WebAssembly, and JavaScript runs in a sandboxed worker. None of your code is sent to a server. The Prompt Lab's analysis is a local checklist you can read, not an AI model.</p>`],
     ["privacy", "Privacy", `

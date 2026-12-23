@@ -101,7 +101,7 @@ function certificatesHtml(st) {
   const waiting = st.completed.filter((x) => !st.certificates.some((c) => c.courseId === x.entry.id));
   const rows = [
     ...st.certificates.map((c) => `<li><a class="cert-row" href="#/certificate/${esc(c.courseId || "")}"><strong>${esc(c.courseTitle || "Certificate")}</strong><span class="small muted">${c.issuedAt ? `Issued ${formatDate(c.issuedAt)}` : ""}</span></a></li>`),
-    ...waiting.map(({ entry }) => `<li><a class="cert-row" href="#/certificate/${entry.id}"><strong>${esc(entry.title)}</strong><span class="small">Ready to issue ${arrow}</span></a></li>`),
+    ...waiting.map(({ entry }) => `<li><a class="cert-row" href="#/certificate/${entry.id}"><strong>${esc(entry.title)}</strong><span class="small">Ready to claim ${arrow}</span></a></li>`),
   ];
   return rows.length ? `<ul class="cert-rows">${rows.join("")}</ul>` : `<p>Finish every lesson, pass the assessments and tick off the project milestones of a course to get its certificate.</p>`;
 }
