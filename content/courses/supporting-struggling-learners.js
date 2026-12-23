@@ -1083,9 +1083,9 @@ Mr Haddad teaches a Year 4 class. Zara's subtraction homework has six questions:
 | 90 − 46 | 56 | No (44) |
 | 63 − 21 | 41 | No (42) |
 
-**Sorting.** The three right answers are all questions where every top digit is bigger than the bottom one. Three of the wrong answers are questions where a top digit is *smaller*. In 52 − 27, Zara did 7 − 2 = 5 in the ones column instead of exchanging. In 64 − 38, 8 − 4 = 4. In 90 − 46, 6 − 0 = 6.
+**Sorting.** Both right answers are questions where every top digit is bigger than the bottom one. Three of the wrong answers are questions where a top digit is *smaller*. In 52 − 27, Zara did 7 − 2 = 5 in the ones column instead of exchanging. In 64 − 38, 8 − 4 = 4. In 90 − 46, 6 − 0 = 6.
 
-**The rule.** "In each column, subtract the smaller digit from the bigger one." That rule produces all three of those errors and all three correct answers.
+**The rule.** "In each column, subtract the smaller digit from the bigger one." That rule produces all three of those errors and both correct answers.
 
 **The odd one out.** 63 − 21 needs no exchange, and the rule would give 42, the right answer. Zara wrote 41. That is a **slip**, probably a moment of inattention, not part of the pattern.
 
@@ -1369,7 +1369,7 @@ By week four Dev works mostly alone, with a twice-weekly review. When the compan
 
 ## Where this applies
 
-A school teacher can put sentence starters on a writing task and remove one each week. An open-source maintainer can tag a newcomer's first issue with the relevant file and test, then give the next issue with only the file. A volunteer at a coding club can carry a hint ladder on a card so that helpers do not all start by taking the mouse.`,
+A school teacher can put sentence starters on a writing task and remove each one once pupils manage without it. An open-source maintainer can tag a newcomer's first issue with the relevant file and test, then give the next issue with only the file. A volunteer at a coding club can carry a hint ladder on a card so that helpers do not all start by taking the mouse.`,
           keyTerms: [
             {
               term: "Scaffolding",
@@ -2169,7 +2169,7 @@ Leon is a 24-year-old apprentice in an accountancy firm, studying part-time for 
 
 **Review.** They agree to spend ten minutes looking at the plan every Friday for the first three weeks.
 
-In week two Leon misses both train sessions because of a work trip. Because the plan expects disruption, he uses the if-then rule instead of abandoning the plan. By week six his mock scores on both weak topics have risen, and he has stopped needing the Friday check-in.
+In week two Leon misses the Wednesday session because of a work trip. Because the plan expects disruption, he uses the if-then rule, moving the past-paper section to Saturday, instead of abandoning the plan. By week six his mock scores on both weak topics have risen, and he has stopped needing the Friday check-in.
 
 ## When plans fail
 
@@ -2341,7 +2341,7 @@ A bootcamp coach can co-create a weekend catch-up plan with a learner who has fa
             prompt: "A learner says, \"I read the chapter three times and I understood it every time, but I couldn't answer any questions.\" What is the most likely explanation?",
             options: [
               "She has a poor memory for written material and should switch to videos",
-              "The questions were unfair because they tested more than the chapter covered",
+              "The questions were unfair because they tested topics that the chapter never covered",
               "She needs to read the chapter more slowly, stopping to underline the key ideas each time",
               "Rereading gave her an illusion of competence; she never practised recalling it",
             ],
@@ -3504,7 +3504,7 @@ Learner R is 41 and is in week 5 of a 16-week part-time evening coding bootcamp 
 
 - R completed 9 of 12 exercises in weeks 7 and 8. All six function exercises now use return correctly.
 - R completed two of three longer multi-step tasks; the third stopped at step 3 of 5.
-- R used the text-to-speech tool for briefs in four of six sessions.
+- R used the text-to-speech tool for briefs in four of the five sessions attended in weeks 6 to 8.
 - In a week 8 reflection, R wrote: "Breaking the tasks into steps on paper first really helps. I still panic when the error messages are long."
 - R missed one session in week 7 and sent a message on the course platform at 6 p.m. to say why.
 

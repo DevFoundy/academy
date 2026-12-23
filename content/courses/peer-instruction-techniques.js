@@ -1854,7 +1854,7 @@ Any teacher who reuses questions can build a bank this way: a school department 
           {
             type: "fill",
             prompt: "A wrong option that almost nobody chooses, and so gives you no information, is called a ____ distractor.",
-            accept: ["dead", "dead distractor", "non-functioning", "non-functional", "nonfunctional"],
+            accept: ["dead", "dead distractor", "filler", "non-functioning", "non-functional", "nonfunctional"],
             explain: "Dead distractors should be replaced with real misconceptions or removed.",
           },
           {
@@ -1977,7 +1977,7 @@ A team lead running a retrospective can use write-pair-share: everyone writes th
                 "Ask the two confident participants privately to hold back next time so that others get a turn",
                 "Make the discussion longer so that quieter participants have more chance to speak and to prepare",
                 "Replace the open question with a multiple-choice question and a vote for everyone",
-                "Add silent writing, a clear pair task, and say you will pick pairs to report a partner's idea",
+                "Add silent writing, set a pair task, and choose pairs to report, with notice",
               ],
               answer: 3,
               feedback: [
@@ -2124,7 +2124,7 @@ A workplace onboarding programme can jigsaw four internal tools across a cohort 
               prompt: "What is the best response now?",
               options: [
                 "Quietly correct the student you overheard and let the teach-back continue without interruption",
-                "Pause, check the solar experts' sheet, correct it for everyone, and add an expert check next time",
+                "Pause, check the solar experts' sheet and correct the claim for the whole class",
                 "Stop the jigsaw and teach all four energy types yourself, so that every group hears the same version",
                 "Let it go for now and rely on the individual check at the end to reveal the error",
               ],
@@ -2267,7 +2267,7 @@ Open-source projects use criteria-based review in their pull request templates. 
               options: [
                 "Have the most able students review everyone's reports, since their feedback will be the most accurate",
                 "Drop peer review and give all the feedback yourself, with comments on every report",
-                "Give three criteria, calibrate on one sample report, and ask for a strength, question and suggestion",
+                "Give three criteria, calibrate on a sample report, and set a comment structure",
                 "Tell students to be more critical, and explain that kind but vague praise does not help anyone",
               ],
               answer: 2,
@@ -2316,7 +2316,7 @@ Open-source projects use criteria-based review in their pull request templates. 
               "Avoid jigsaws with this class for now and teach the causes directly instead",
               "Accept the result, because the absences were outside your control and the other causes went well",
               "Reteach the alliance system briefly to everyone, and plan for absences by doubling up pieces",
-              "Ask the alliance experts who were present to reteach the alliance system to the whole class",
+              "Ask the alliance experts who were present to reteach the alliance system to the whole class next lesson",
             ],
             answer: 2,
             feedback: [
@@ -2514,7 +2514,7 @@ A university lecturer with fixed tiered seating may rely on neighbours but add "
               scenario: "You teach a weekly evening Spanish conversation course for 16 adults. For six weeks, learners have chosen their own partners. You notice that two learners always end up working together because nobody picks them, and that the same two confident friends dominate the feedback at the end.",
               prompt: "What is the best change to your grouping?",
               options: [
-                "Switch to rotating partners chosen randomly or by you, and explain why mixing partners helps",
+                "Rotate partners, chosen randomly or by you, and explain why",
                 "Put the two learners nobody picks with the two most confident learners, so that they get support",
                 "Move to groups of four, with the friends spread across different groups",
                 "Keep self-chosen pairs but ask the two confident friends to split up and work with others",
@@ -2677,7 +2677,7 @@ Workplace trainers can listen in on table discussions in the same way, and mento
                 "Tell them it's C, quietly, and move on to the next pair",
                 "Sit down with the pair and explain the concept fully, since they are clearly stuck and asking for help",
                 "Ask what would convince them, point to the sample sheet, and promise the answer after the revote",
-                "Remind them that asking for the answer defeats the purpose of the activity",
+                "Remind them that asking for the answer defeats the purpose, and that they should trust their own discussion",
               ],
               answer: 2,
               feedback: [
@@ -2695,16 +2695,16 @@ Workplace trainers can listen in on table discussions in the same way, and mento
                 "To hear which misconceptions are active, in learners' own words",
                 "To give each pair the correct answer as soon as possible",
                 "To make sure every pair has agreed on one answer before you call time",
-                "To join pairs who are struggling and lead their discussion until they get there",
+                "To judge when conversations are running down and it is time to call the revote",
               ],
-              answers: [0],
+              answers: [0, 3],
               feedback: [
                 "Yes. Learners' own phrases make the explanation more targeted and show which distractors are doing work.",
                 "No. Giving answers during discussion stops reasoning and makes the revote meaningless.",
                 "No. Agreement is not the goal. Pairs can still disagree at the end, and the revote is where they show it. Listening does help you judge when conversations have run their course.",
-                "No. Leading a pair's discussion turns it into tutoring for two people and leaves the rest of the room unheard.",
+                "Yes. What you hear tells you whether pairs are still reasoning or have drifted off the question.",
               ],
-              explain: "Listening in gathers evidence about the reasoning in the room. It is not a way to deliver answers early, steer pairs into agreement or take over a pair's discussion.",
+              explain: "Listening in gathers evidence about the reasoning in the room and about when to stop. It is not a way to deliver answers early or steer pairs into agreement.",
             },
           ],
           takeaways: [
@@ -2831,7 +2831,7 @@ For each moment:
               scenario: "In a staff training session on safeguarding procedures in a youth organisation, you notice during pair discussion that a long-serving volunteer is explaining a procedure confidently but incorrectly to a newer colleague, who had voted for the correct answer and is now nodding.",
               prompt: "What is the best move in the moment?",
               options: [
-                "Ask the newer colleague, \"What was your reason for your first answer?\", then address it for all",
+                "Ask the newer colleague for their first reason, then address the point for everyone",
                 "Correct the long-serving volunteer on the spot, in front of the newer colleague, so the pair hears it from you",
                 "Move the newer colleague to a different pair where their correct answer will be supported",
                 "Say nothing for now, since the revote will show the problem and you can address it then",
@@ -2917,7 +2917,7 @@ For each moment:
             scenario: "**Facilitation simulation, part 3.** Same class. Revote: A 0, B 5, C 15. The experienced apprentice still chose B. You are about to explain. While listening in earlier, you heard the quieter partner say, \"Each branch is connected straight across the battery, so each bulb gets the full voltage.\"",
             prompt: "How do you run the explanation?",
             options: [
-              "With her agreement, have the quieter partner share her voltage point, name why it matters, then tackle B",
+              "With her agreement, have the quieter partner share her point, credit it, then tackle B",
               "Ask the experienced apprentice to explain why he chose B, so that the class can see where the reasoning slips",
               "Announce that C is correct and move straight on to the next topic",
               "Explain the answer yourself, clearly and without referring to anything you heard during discussion",
@@ -3094,7 +3094,7 @@ In workplace training, an individual scenario question at the end of a module sh
                 "Keep grading the first vote, because the higher scores show that students are learning more",
                 "Remove all credit and stop using votes in the lectures altogether",
                 "Grade the revote instead, so that students still have a reason to take the questions seriously",
-                "Credit taking part rather than correctness, and keep graded questions separate and individual",
+                "Credit taking part, so that votes stay honest, and grade separate questions",
               ],
               answer: 3,
               feedback: [
@@ -3111,7 +3111,7 @@ In workplace training, an individual scenario question at the end of a module sh
               options: [
                 "Giving the whole group the same mark for the poster, so that everyone shares the outcome",
                 "Reminding groups regularly that everyone is expected to contribute to the poster",
-                "Each member drafts a section first, and any member may be asked to explain the poster",
+                "Members draft sections alone first, and anyone may be asked to explain",
                 "Making the groups larger, with more members sharing the work",
               ],
               answer: 2,
@@ -3236,14 +3236,14 @@ A company rolling out training across offices can run the asynchronous version t
               type: "multi",
               prompt: "Which adaptations help Peer Instruction work in a lecture with 300 students? Select all that apply.",
               options: [
-                "Having students simply talk to whoever is next to them, whether or not they disagree",
+                "Asking neighbours who agree to find someone in the next row who chose differently",
                 "An anonymous response system with results hidden until after the revote",
                 "Showing live results on screen so that the room can watch the split as it forms",
                 "Trying to listen to every pair yourself",
               ],
-              answers: [1],
+              answers: [0, 1],
               feedback: [
-                "No. Neighbours often share an answer. In fixed seating, ask neighbours who agree to find someone in the row in front or behind who disagrees.",
+                "Yes. Neighbours often share an answer. Turning to the row in front or behind finds disagreement without anyone leaving their seat.",
                 "Yes. Anonymous polling gives honest counts at scale, and hiding results avoids nudging votes.",
                 "No. Live results nudge late voters towards the majority. Keep them hidden until after the revote.",
                 "No. You cannot hear 150 pairs. Sample zones, and use teaching assistants if you have them.",
@@ -3443,8 +3443,8 @@ Your next step is the capstone: design and run a peer instruction sequence of at
             scenario: "You run an asynchronous Peer Instruction cycle on a forum for an online course. Most learners vote and post their answer, but almost nobody replies to anyone else, and the revote is nearly identical to the first vote.",
             prompt: "What is the most useful change?",
             options: [
-              "Show the vote counts on the forum once most learners have voted",
-              "Require each learner to reply to someone who chose differently, with a sentence starter",
+              "Show the vote counts on the forum once most learners have voted, with the leading answer marked",
+              "Require a reply to someone who chose differently, with a sentence starter",
               "Extend the discussion period from two days to two weeks so that busy learners can join in",
               "Switch to a question that most learners will get right, so that replies feel less risky",
             ],
@@ -3501,7 +3501,7 @@ Your next step is the capstone: design and run a peer instruction sequence of at
               "Showing the first vote results before discussion, so that everyone sees the spread",
               "Using larger groups so that more people can challenge the confident speaker's argument",
               "A one-line reason with every vote, and a norm of changing your mind only for a reason",
-              "Giving everyone the same group mark for the task",
+              "Giving everyone the same group mark, based on the answer that the whole group finally agrees on",
             ],
             answer: 2,
             feedback: [
@@ -3803,7 +3803,7 @@ Plan for about **300 minutes** in total: choosing the topic and gathering eviden
           "It shows learners which answer is most popular, so that discussion can focus on it",
           "It makes each learner commit, and it gives you an honest picture of the group",
           "It saves time in the discussion that follows",
-          "It lets you grade learners fairly before they can copy each other",
+          "It gives you a fair mark for each learner, recorded before anyone can copy a neighbour",
         ],
         answer: 1,
         feedback: [
@@ -3880,14 +3880,14 @@ Plan for about **300 minutes** in total: choosing the topic and gathering eviden
         options: [
           "A one-line written reason with each vote",
           "A random reporter chosen visibly from each pair",
-          "An individual quiz question on the content of the shared poster",
+          "A shared mark for the group's finished poster",
           "An exit question answered alone",
         ],
-        answers: [0, 1, 2, 3],
+        answers: [0, 1, 3],
         feedback: [
           "Yes. Each learner's reasoning becomes visible.",
           "Yes. Anyone may need to explain, so everyone needs to understand.",
-          "Yes. It checks each learner's own understanding of what the group produced.",
+          "No. One mark for the whole group hides who did the work and who understood it.",
           "Yes. It shows what each learner can do alone after the activity.",
         ],
         explain: "Individual accountability makes each person's thinking visible: reasons with votes, random reporters and individual questions all do this, while a shared product alone does not.",

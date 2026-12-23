@@ -255,7 +255,7 @@ Marta trains finance staff at a mid-sized company. Her two-day in-person spreads
 3. **"Bring your own spreadsheet" clinic (two hours).** Learners need feedback on their real work. This becomes the last live session, with learners sharing their screens in small groups.
 4. **End-of-day quiz.** It needs no live response, so it becomes a self-marking form that learners complete before each live session. The results tell Marta what to focus on.
 
-The new course is four live sessions plus self-paced work between them. Staff in the office two hours ahead can attend every session because none runs into their evening. In the first live session, Marta notices that she spends far less time demonstrating and far more time watching people work, which is where her expertise is most useful.
+The new course is five live sessions, four of practice and the clinic, plus self-paced work between them. Staff in the office two hours ahead can attend every session because none runs into their evening. In the first live session, Marta notices that she spends far less time demonstrating and far more time watching people work, which is where her expertise is most useful.
 
 ## Common mistakes
 
@@ -333,7 +333,7 @@ University departments, bootcamps, community education providers and workplace t
               prompt: "Which design is most likely to work for this group?",
               options: [
                 "Keep the existing three-hour evening session live on video, and record it in full for anyone who misses an evening",
-                "Post the demonstrations as short videos with tasks, and keep a shorter live session for practice plus a catch-up task",
+                "Post demonstrations as short videos with tasks, keep a shorter live session, and add a catch-up task",
                 "Make the whole course asynchronous, with recorded videos, weekly tasks and a forum for questions",
                 "Move to one longer live session on Saturday mornings, when most people are free from work, so that everyone attends together",
               ],
@@ -505,16 +505,16 @@ Presence matters in any online group that meets more than once: a university tut
                 "Greeting people by name as they join",
                 "Giving clear written instructions before each activity starts",
                 "Writing a weekly summary that connects ideas across the forum threads",
-                "Posting a timed agenda at the start",
+                "Opening with a short personal check-in that everyone can answer in the chat",
               ],
-              answers: [0],
+              answers: [0, 3],
               feedback: [
                 "Yes. Being recognised by name tells learners they are seen as individuals.",
                 "No. Clear instructions are valuable teaching presence: they show the learning is designed and guided.",
                 "No. A summary that connects ideas is valuable teaching presence: it shows someone is reading, guiding and shaping the discussion.",
-                "No. A clear agenda is valuable teaching presence: it shows the learning is designed and guided.",
+                "Yes. Short personal check-ins let learners hear from each other as people before the work begins.",
               ],
-              explain: "Social presence grows when learners recognise each other as real people, for example when the facilitator greets them by name. Structure and guidance, such as an agenda, clear instructions or a weaving summary, are teaching presence.",
+              explain: "Social presence grows when learners recognise each other as real people, for example when the facilitator greets them by name or opens with a check-in. Structure and guidance, such as clear instructions or a weaving summary, are teaching presence.",
             },
           ],
           takeaways: [
@@ -678,7 +678,7 @@ Any live online session longer than about an hour, and any learner who arrives s
             scenario: "A charity runs a six-week online course for new volunteer mentors across several countries. The current design is one live 90-minute lecture each week, recorded for those who cannot attend. Feedback says the sessions are \"informative but draining\", and fewer than half of the volunteers attend live by week 4.",
             prompt: "Which redesign is the best next step?",
             options: [
-              "Move the lecture into short videos, and run shorter live practice of mentoring conversations at two alternating times",
+              "Move the lecture into short videos, and run live practice at two alternating times",
               "Cancel the live sessions and post the recordings, with a discussion forum for volunteers' questions",
               "Keep the weekly lecture but add a short quiz every ten minutes, so that volunteers stay alert and the session feels more interactive",
               "Make live attendance compulsory, take a register each week and stop posting the recordings",
@@ -902,7 +902,7 @@ Any live session with more than a handful of people benefits from a producer: bo
               scenario: "You lead a live bootcamp lecture for 40 learners. A teaching assistant has been assigned to help, but in past sessions they have mostly listened. You keep missing chat questions and losing time setting up breakout rooms.",
               prompt: "What is the most effective way to use the teaching assistant?",
               options: [
-                "Agree that they act as producer: watching the chat, running the rooms and flagging repeated questions to you privately",
+                "Agree that they act as producer, running rooms and chat and flagging repeated questions",
                 "Ask them to answer every chat question themselves, including conceptual ones, so that you never need to look at the chat",
                 "Make them and every learner co-hosts, and ask everyone to help set up rooms and answer chat questions",
                 "Ask them to stay on mute as a backup and step in to take over only if your connection drops",
@@ -1036,7 +1036,7 @@ Every live session, from a university tutorial to a community workshop, benefits
               options: [
                 "Ask them to join anyway and to message you privately whenever they lose track of a slide",
                 "Reply that the slides and the recording will be shared after the session, so they can go through them at their own pace",
-                "Send an accessible text version of the key content now, describe the screenshots aloud, and fix the slides later",
+                "Send a text version of the key content now, and describe the screenshots aloud",
                 "Rebuild every slide from scratch in the next hour with selectable text and alt text for each image",
               ],
               answer: 2,
@@ -1053,7 +1053,7 @@ Every live session, from a university tutorial to a community workshop, benefits
               prompt: "Which of these are low-bandwidth options you could offer for a live session? Select all that apply.",
               options: [
                 "Turning on high-definition video so that the picture freezes less on slow connections",
-                "Joining by phone dial-in for audio",
+                "Joining by phone dial-in for the audio, with the slides sent in advance",
                 "Requiring everyone to share their screen during practice",
                 "Keeping cameras optional",
               ],
@@ -1187,7 +1187,7 @@ Run sheets are standard in webinars and broadcast production. They work just as 
               prompt: "What is the best response?",
               options: [
                 "Keep to the plan and run ten minutes over the finish time, then apologise for the overrun",
-                "Cut the segment you marked as cuttable and tell the producer, so that the practice keeps its full time",
+                "Cut the segment you marked as cuttable, and tell the producer",
                 "Shorten the breakout practice to five minutes so that you can still cover every planned topic",
                 "Skip the breakouts entirely and demonstrate the task yourself, which takes less time and still shows the skill",
               ],
@@ -1491,10 +1491,10 @@ Dr Okafor teaches a first-year economics tutorial online for 45 students. The to
 
 1. **Diagnostic poll.** "After a tax on sellers, what happens to the price buyers pay?" Options: rises by the full tax; rises by part of the tax; stays the same; falls. Each wrong option matches a misconception she has seen in past exams. Results: most choose "rises by the full tax".
 2. **She explains**, with a supply and demand diagram, why the price usually rises by only part of the tax.
-3. **Annotation.** She shares a fresh diagram: "Put a stamp where you think the new equilibrium is." Most stamps cluster in the right place, and a small group stamps on the old demand curve, far to the right. She describes the pattern aloud, then explains why the new point must lie on both curves.
+3. **Annotation.** She shares a fresh diagram: "Put a stamp where you think the new equilibrium is." Most stamps cluster in the right place, and a small group stamps on the old supply curve, at the original equilibrium. She describes the pattern aloud, then explains why the new point must lie on both the demand curve and the new supply curve.
 4. **Accessible route.** A student who uses a screen reader types "price up, quantity down" in the chat. Dr Okafor reads it out as one of the correct answers.
 5. **Misuse.** Someone draws a doodle over the graph. She clears all annotations, says calmly that she will restart the activity, and has her co-host switch annotation to show names for the rest of the session.
-6. **Check.** She ends with a hinge poll on a different tax. Most answers are now correct, so she moves on, and she notes the group who chose the old curve for the next tutorial.
+6. **Check.** She ends with a hinge poll on a different tax. Most answers are now correct, so she moves on, and she notes the group who chose the old supply curve for the next tutorial.
 
 ## Misconception: "all thumbs-up means everyone understands"
 
@@ -1580,7 +1580,7 @@ These tools work in large university classes, workplace webinars and school less
               ],
               answer: 0,
               feedback: [
-                "Correct. If option C means \"thinks the full tax is passed on\", then the number choosing C tells you exactly what to address next.",
+                "Correct. If one choice stands for \"thinks the full tax is passed on\", the number of people who pick it tells you what to address next.",
                 "The aim is information about thinking, not a particular score or discussion length.",
                 "Misconception-based options are designed to be tempting, so the correct answer does not stand out.",
                 "Difficulty is a side effect. The aim is diagnosis, not challenge for its own sake.",
@@ -1731,7 +1731,7 @@ These norms belong at the start of every online course: in adult education, in w
                 "Add pronouns to everyone's display name yourself as the host before the session starts",
                 "Never mention pronouns, so that nobody in the group feels uncomfortable or put on the spot",
                 "Ask each person to state their pronouns during the introductions round",
-                "Say people may add pronouns to their display name if they wish, so nobody feels pressured",
+                "Say people may add pronouns to their display name if they wish",
               ],
               answer: 3,
               feedback: [
@@ -1758,7 +1758,7 @@ These norms belong at the start of every online course: in adult education, in w
             scenario: "You teach a live online statistics class of 50. You want to know whether students understand the difference between the mean and the median before you move on. So far, they have mostly sent thumbs-up reactions when you asked whether things were clear.",
             prompt: "What should you do next?",
             options: [
-              "Run a poll on a small data set with an outlier, using options built from common mean and median mix-ups",
+              "Run a poll on data with an outlier, using options built from common mix-ups",
               "Ask, \"Does anyone have any questions about mean and median?\" and wait a full minute for replies in chat",
               "Move on, since the thumbs-up reactions suggest that the class is ready for the next topic",
               "Ask everyone to give a thumbs-up if they understand and a thumbs-down if they do not, then count them up",
@@ -1780,7 +1780,7 @@ These norms belong at the start of every online course: in adult education, in w
               "Skip the discussion, give the correct answer with a full worked solution on screen, and move on to the next problem",
               "Read out only the correct answers and praise their authors, so that everyone hears good reasoning",
               "Name the learner and walk the group through why their answer is wrong, step by step",
-              "Describe the spread, say one answer reflects a common way of thinking, and invite its author to explain or pass",
+              "Describe the spread, call one answer a common idea, and let its author explain or pass",
             ],
             answer: 3,
             feedback: [
@@ -1972,7 +1972,7 @@ These techniques work in school lessons, university seminars, workplace team dis
               prompt: "What is the best response during the session?",
               options: [
                 "Mute the student using your host controls the next time they start a long answer",
-                "Thank the student, then run a think, type, talk round with a rule: everyone once before anyone twice",
+                "Thank the student, then run think, type, talk with everyone once before anyone twice",
                 "Let it continue, since at least someone is engaging with the reading and the others can learn from listening",
                 "Ask the rest of the group directly why they are not speaking, and wait for someone to answer",
               ],
@@ -1991,7 +1991,7 @@ These techniques work in school lessons, university seminars, workplace team dis
               options: [
                 "It saves time, because most people can type an answer faster than they can say it",
                 "It means the facilitator never has to call on anyone by name",
-                "It avoids the need for any spoken discussion later in the session",
+                "It lets you skip the spoken discussion and move on to the next topic sooner",
                 "Everyone forms an answer before the first speaker can set the frame",
               ],
               answer: 3,
@@ -2058,7 +2058,7 @@ Her redesign:
 4. **Product**: each room writes one phrase that worked well in its section of a shared document.
 5. **Visible instructions**: everything is at the top of the document. Lucia reads it aloud while it is on screen, then asks everyone to type 1 in the chat once they know their first role.
 
-The groups return with eighteen tested phrases, which become the basis of the debrief.
+Each group returns with one tested phrase, and together these become the basis of the debrief.
 
 ## Misconception: "breakout rooms automatically increase participation"
 
@@ -2288,7 +2288,7 @@ This applies wherever groups work out of sight: bootcamp pair programming, unive
                 "Pick two contrasting conclusions, invite those groups to explain, and close with a chat waterfall",
                 "Read out all six sections yourself, one after another, before closing",
                 "Skip the debrief and point everyone to the document afterwards, so that the session can still end on time",
-                "Ask each group in turn to report everything it discussed, in room order",
+                "Ask each group in turn to report everything that it discussed, working through the rooms in number order",
               ],
               answer: 0,
               feedback: [
@@ -2317,8 +2317,8 @@ This applies wherever groups work out of sight: bootcamp pair programming, unive
             options: [
               "Open the rooms anyway and tell everyone that Mei will drop into any group that is unsure, so the schedule does not slip",
               "Reply privately to the participant who asked and open the rooms for everyone else",
-              "Pause, show and read out the written instructions, have Mei post the link, then check everyone knows their first step",
-              "Explain the task again aloud, more slowly and with more detail about why it matters",
+              "Pause, show and read out the written instructions, and check everyone knows their first step",
+              "Explain the task again aloud, more slowly and with more detail about why it matters to their own marking",
             ],
             answer: 2,
             feedback: [
@@ -2354,7 +2354,7 @@ This applies wherever groups work out of sight: bootcamp pair programming, unive
             prompt: "How do you run the debrief?",
             options: [
               "Thank everyone, end a little early and share the document by email for people to read later",
-              "Pick two contrasting comments, have those groups explain, draw out the principle, and close with a chat waterfall",
+              "Pick two contrasting comments, have those groups explain, and close with a chat waterfall",
               "Ask each of the six groups to read out its comment and explain its reasoning in turn, so that every group is heard",
               "Read all six comments aloud yourself and say which you think is best, so everyone hears a clear model",
             ],
@@ -2555,7 +2555,7 @@ Forums are used in online degree modules, professional-development courses, boot
               scenario: "You run the forum for an online course in project management. By week 3, learners post their answer to your prompt on Sunday night, nobody replies to anyone, and you have been replying to every post on Monday morning.",
               prompt: "What is the most effective change?",
               options: [
-                "Set a mid-week posting deadline and an end-of-week reply task, and post a weekly summary instead of replies",
+                "Set two deadlines, for posting and for replying, and swap your replies for a weekly summary",
                 "Close the forum and move all discussion into the live sessions, where people already talk",
                 "Reply to posts faster, within an hour of each one appearing, so that learners feel more supported and keep posting",
                 "Require each learner to post at least three times a week, with a word count for each post",
@@ -2699,14 +2699,14 @@ Short videos with tasks suit technical onboarding, flipped classrooms in schools
                 "Decline, and keep the course live-only, with the same four sessions for every cohort",
                 "Agree, but cut the recordings into 10-minute pieces so that they are easier to watch on a phone or during a break",
                 "Agree, and add automatic captions and chapter markers to each of the recordings",
-                "Propose short videos for each key skill, each with a task and a check, and keep the recordings as a backup",
+                "Propose short videos, one per key skill, each with a practice task and a check",
               ],
               answer: 3,
               feedback: [
                 "Asynchronous video works well for demonstrating practical skills when it is paired with practice tasks. Declining loses a flexible option for learners who cannot attend.",
                 "Arbitrary cuts break ideas in the middle and still contain no tasks or checks. Learners watch more, but practise no more.",
                 "Captions and chapter markers help, but learners still face six hours of other people's questions with no tasks. The recordings also contain participants who may not have agreed to wider sharing.",
-                "Short, focused videos with tasks give asynchronous learners a way to practise and check their learning, and a forum alongside them gives a route to ask questions. Keeping the recordings as a backup also avoids publishing other participants' voices and faces more widely without their agreement.",
+                "Short, focused videos with tasks give asynchronous learners a way to practise and check their learning, and a forum alongside them gives a route to ask questions. The recordings can stay as a private backup, which avoids publishing other participants' voices and faces more widely without their agreement.",
               ],
               explain: "Design asynchronous material for asynchronous learners: short videos, one idea each, with tasks and checks. Recordings of live sessions are a backup, not a course.",
             },
@@ -3262,7 +3262,7 @@ Every live session needs some version of this playbook. For a small internal ses
               options: [
                 "It means you can run the session without a producer to coordinate the move",
                 "Many platforms block links posted in the chat during a live meeting",
-                "If the meeting fails, its chat fails too, so links cannot reach participants",
+                "If the meeting fails, its chat fails at the same moment",
                 "Backup links expire unless they are sent out to participants before the session starts",
               ],
               answer: 2,
@@ -3458,7 +3458,7 @@ Your next step is the capstone: a 60-minute live online session with an asynchro
               "Agree, but only during the programme's usual hours, and keep to exactly the same conduct rules as on the platform",
               "Agree, and move to the messaging app straight away, as the mentee requested",
               "Explain kindly that contact stays on the platform and tell the coordinator, because the policy requires it",
-              "Stop responding to the mentee until the programme coordinator has decided what to do",
+              "Stop responding to the mentee until the programme coordinator has decided what to do about the request",
             ],
             answer: 2,
             feedback: [
@@ -3495,7 +3495,7 @@ Your next step is the capstone: a 60-minute live online session with an asynchro
             options: [
               "Nothing, as long as the enrolment notice says that sessions may be recorded",
               "Ask students who object to leave the seminar before the recording starts each week",
-              "Stop recording breakouts, move recordings to restricted storage, and explain what is recorded and the alternatives",
+              "Stop recording breakouts, restrict access and explain the alternatives",
               "Add edited captions to the public recordings so that they are accessible to every student who wants to rewatch them",
             ],
             answer: 2,
@@ -3511,7 +3511,7 @@ Your next step is the capstone: a 60-minute live online session with an asynchro
             type: "multi",
             prompt: "Which of these should a recording-consent statement include? Select all that apply.",
             options: [
-              "A statement that staying in the session counts as permanent consent to any future use",
+              "A line saying that staying means consent to any future use",
               "What will be captured, such as video, audio, names and chat",
               "Who will be able to watch the recording and where it will be stored",
               "When the recording will be deleted",
@@ -3579,7 +3579,7 @@ This case is invented for practice. Its numbers describe one imaginary session, 
 - **10.00 to 10.07.** Welcome took seven minutes instead of five: three people could not find the link and messaged the producer. Captions on. Cameras-optional norm stated.
 - **10.07.** Poll: "Which of these four comments is most useful to the author?" Results: 9 chose the correct comment (specific, with a reason and a suggestion); 5 chose "Looks good to me, nice work!"; 2 chose a comment that rewrote the code without explanation.
 - **10.12.** Chat waterfall: "Rewrite this comment to be more useful." 14 of 16 answered. Several rewrites were specific but harsh in tone.
-- **10.20.** Breakouts in threes (five rooms, one pair). The producer took three minutes to create rooms because they had not been built in advance. Instructions were spoken and then broadcast; one room asked, "What do we put in the document?"
+- **10.20.** Breakouts for the 14 people still present, as two had been called away (four rooms of three and one pair). The producer took three minutes to create rooms because they had not been built in advance. Instructions were spoken and then broadcast; one room asked, "What do we put in the document?"
 - **10.24.** One learner dropped and rejoined to find their room gone; the producer moved them into another room.
 - **10.35.** Debrief: each room reported in turn. The fourth and fifth rooms were rushed; the session finished four minutes late.
 - **Throughout.** Automatic captions repeatedly turned "linter" into another word. One participant who uses captions asked in the chat what the word was.
@@ -3816,7 +3816,7 @@ Plan for about **300 minutes** in total: session design and planning about 60 mi
         prompt: "A participant tells you in advance that they use a screen reader and a keyboard rather than a mouse. Which preparations help? Select all that apply.",
         options: [
           "Putting key instructions inside images on the slides so that they stand out",
-          "Offering a chat-based alternative to annotation activities",
+          "Offering a way to take part by chat in place of annotating the shared screen",
           "Asking them to tell the group about their disability so others understand",
           "Sending slides and materials in an accessible format before the session",
         ],
@@ -3862,7 +3862,7 @@ Plan for about **300 minutes** in total: session design and planning about 60 mi
           "Keep the design but visit every room in turn to explain the task again, in more detail, as each group starts",
           "Replace the breakout with a whole-group discussion so that you can control it",
           "Increase the time to 20 minutes and keep the groups of five discussing the whole case",
-          "Use threes with roles, a specific decision, a written product, a time warning and visible instructions",
+          "Use threes with roles, a specific decision, a product and clear written steps",
         ],
         answer: 3,
         feedback: [
@@ -3891,7 +3891,7 @@ Plan for about **300 minutes** in total: session design and planning about 60 mi
         scenario: "Your organisation runs a hybrid workshop: 14 people in a meeting room with a single speakerphone, and 10 remote. Remote participants say they can hear you but not the room's questions, and their hands go unnoticed.",
         prompt: "Which change will help most?",
         options: [
-          "Ask remote participants to type their questions in the chat and read them all out at the end",
+          "Ask remote participants to type their questions in the chat, and set aside time at the end to read them all out",
           "Ask in-room participants to unmute their own laptop microphones so that remote participants can hear their questions",
           "Appoint a room advocate, repeat questions from the room, and start each discussion with a remote participant",
           "Move the speakerphone closer to the facilitator's position at the front of the room",
@@ -3912,7 +3912,7 @@ Plan for about **300 minutes** in total: session design and planning about 60 mi
           "A prompt asking each learner for a careful 300-word summary of the reading, posted by Sunday evening",
           "A prompt to which the facilitator replies first, to every post, within an hour",
           "A prompt asking learners to post their reflections on the week, with a firm requirement of at least two posts each",
-          "A prompt to choose one of three approaches by Wednesday, then reply by Sunday to someone who chose differently",
+          "A prompt to pick one of three approaches by Wednesday, then reply to a different view by Sunday",
         ],
         answer: 3,
         feedback: [
@@ -3928,7 +3928,7 @@ Plan for about **300 minutes** in total: session design and planning about 60 mi
         scenario: "You run an online coding club for 10- to 13-year-olds. A parent asks whether you could record the sessions and post them on the club's public video channel so that families can see what the children are doing.",
         prompt: "What is the best response?",
         options: [
-          "Explain that the club's safeguarding policy applies, and offer to share finished projects with permission",
+          "Explain the safeguarding policy, and offer to share finished projects with permission",
           "Agree, but only record the breakout rooms, where the children work in small groups and behave more naturally",
           "Agree, and remind the children to keep their cameras off while the session is being recorded",
           "Agree, as long as you add captions and blur the children's faces in the edit",
@@ -3966,7 +3966,7 @@ Plan for about **300 minutes** in total: session design and planning about 60 mi
         options: [
           "Ask the camera-off participant to explain their reason briefly to the whole group, then carry on teaching",
           "Ask everyone to turn cameras on briefly, then let people turn them off again",
-          "Restate lightly that cameras are optional, so nobody is singled out, then start the next activity",
+          "Restate lightly that cameras are optional, then start the next activity",
           "Ignore the comment and carry on, so as not to escalate it in front of the group",
         ],
         answer: 2,
