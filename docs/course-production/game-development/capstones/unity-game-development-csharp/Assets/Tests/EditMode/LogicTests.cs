@@ -1,5 +1,7 @@
+using System.IO;
 using NUnit.Framework;
 using ParcelDrift.Logic;
+using ParcelDrift.Save;
 
 namespace ParcelDrift.Tests
 {
@@ -152,6 +154,62 @@ namespace ParcelDrift.Tests
         {
             SaveData loaded = SaveSerializer.FromJson("{\"version\":99,\"bests\":[{\"levelId\":\"x\",\"score\":1}]}");
             Assert.AreEqual(0, loaded.bests.Count);
+        }
+    }
+
+    /// <summary>Runs in a temporary folder, so the player's own save is never touched.</summary>
+    public class SaveServiceTests
+    {
+        string testFolder;
+
+        [SetUp]
+        public void SetUp()
+        {
+            testFolder = Path.Combine(Path.GetTempPath(), "parcel-drift-tests-" + System.Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(testFolder);
+            SaveService.UseFolder(testFolder);
+        }
+
+        [TearDown]
+        public void TearDown()
+        {
+            SaveService.UseFolder(null);
+            Directory.Delete(testFolder, true);
+        }
+
+        [Test]
+        public void Load_DamagedSave_FallsBackToBackup()
+        {
+            SaveService.RecordResult("level-1", 300, 5f);
+            SaveService.RecordResult("level-1", 500, 5f);
+            File.WriteAllText(SaveService.FilePath, "{not json");
+
+            Assert.AreEqual(300, SaveService.Load().Find("level-1").score);
+            Assert.IsTrue(File.Exists(SaveService.FilePath + ".damaged"));
+            Assert.IsTrue(SaveService.CanSave);
+        }
+
+        [Test]
+        public void Load_SaveAndBackupDamaged_StartsFresh_AndSavesAgain()
+        {
+            File.WriteAllText(SaveService.FilePath, "{not json");
+            File.WriteAllText(SaveService.BackupPath, "{not json");
+
+            Assert.AreEqual(0, SaveService.Load().bests.Count);
+            SaveService.RecordResult("level-1", 300, 5f);
+            Assert.IsFalse(SaveService.SaveFailed);
+            Assert.AreEqual(300, SaveService.Load().Find("level-1").score);
+        }
+
+        [Test]
+        public void Write_NeverReplacesASaveFromANewerVersion()
+        {
+            const string newer = "{\"version\":99,\"bests\":[]}";
+            File.WriteAllText(SaveService.FilePath, newer);
+
+            SaveService.RecordResult("level-1", 300, 5f);
+            Assert.IsTrue(SaveService.SaveFailed);
+            Assert.AreEqual(newer, File.ReadAllText(SaveService.FilePath));
         }
     }
 

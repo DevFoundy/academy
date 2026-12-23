@@ -48,7 +48,7 @@ The course ends with a capstone you design and build yourself: a small, original
     ],
   },
   resources: [
-    { title: "three.js documentation", url: "https://threejs.org/docs/", note: "Official API reference; the live site currently serves r187" },
+    { title: "three.js documentation", url: "https://threejs.org/docs/", note: "Official API reference; the live site follows the newest release, so check details against the r187 source" },
     { title: "three.js manual", url: "https://threejs.org/manual/", note: "Official guides: fundamentals, responsive design, picking, disposal, optimisation" },
     { title: "three.js r187 release", url: "https://github.com/mrdoob/three.js/releases/tag/r187", note: "Release notes for the pinned version" },
     { title: "three.js r187 source", url: "https://github.com/mrdoob/three.js/tree/r187", note: "The tagged source, including the addons in examples/jsm" },
@@ -74,7 +74,7 @@ The course ends with a capstone you design and build yourself: a small, original
     { term: "AnimationMixer", definition: "The three.js player that runs animation clips on an object and blends between them." },
     { term: "Draw call", definition: "One request from the CPU to the GPU to draw something; renderer.info.render.calls counts them." },
     { term: "InstancedMesh", definition: "A mesh that draws many copies of one geometry and material in a single draw call, each with its own matrix." },
-    { term: "Dispose", definition: "Freeing the GPU memory held by a geometry, material, texture or render target when you no longer need it." },
+    { term: "Dispose", definition: "Freeing the GPU memory held by a geometry, material, texture, InstancedMesh or render target when you no longer need it." },
   ],
   modules: [
     {
@@ -235,12 +235,13 @@ function orbitPosition(radius, yaw, pitch) {
 }
 `,
             tests: [
-              { name: "normalize gives length 1", check: "(() => { const n = normalize({ x: 3, y: 0, z: 4 }); return Math.abs(n.x - 0.6) < 1e-9 && Math.abs(n.z - 0.8) < 1e-9; })()" },
+              { name: "normalize gives length 1", check: "(() => { const n = normalize({ x: 1, y: 2, z: 2 }); return Math.abs(n.x - 1 / 3) < 1e-9 && Math.abs(n.y - 2 / 3) < 1e-9 && Math.abs(n.z - 2 / 3) < 1e-9; })()" },
               { name: "normalize of zero is zero, not NaN", check: "(() => { const n = normalize({ x: 0, y: 0, z: 0 }); return n.x === 0 && n.y === 0 && n.z === 0; })()" },
               { name: "yaw 0, pitch 0 sits on +Z", check: "(() => { const p = orbitPosition(5, 0, 0); return Math.abs(p.x) < 1e-9 && Math.abs(p.y) < 1e-9 && Math.abs(p.z - 5) < 1e-9; })()" },
               { name: "quarter yaw sits on +X", check: "(() => { const p = orbitPosition(2, Math.PI / 2, 0); return Math.abs(p.x - 2) < 1e-9 && Math.abs(p.z) < 1e-9; })()" },
               { name: "pitched position keeps the radius", check: "(() => { const p = orbitPosition(10, 0.7, 0.5); return Math.abs(Math.hypot(p.x, p.y, p.z) - 10) < 1e-9; })()" },
               { name: "straight overhead at pitch PI/2", check: "(() => { const p = orbitPosition(4, 1.2, Math.PI / 2); return Math.abs(p.y - 4) < 1e-9 && Math.abs(p.x) < 1e-9 && Math.abs(p.z) < 1e-9; })()" },
+              { name: "negative pitch puts the camera below", check: "Math.abs(orbitPosition(2, 0, -Math.PI / 2).y + 2) < 1e-9" },
             ],
             hints: [
               "Guard the zero-length case before dividing.",
@@ -296,7 +297,7 @@ function orbitPosition(radius, yaw, pitch) {
           objectives: [
             "Build parent-child hierarchies with add, attach and Group",
             "Predict an object's world position from its parents' transforms",
-            "Read world-space values correctly with getWorldPosition and updateMatrixWorld",
+            "Read world-space values correctly with getWorldPosition and updateWorldMatrix",
           ],
           body: `Almost everything you place in a three.js scene is an **Object3D**: meshes, groups, lights, cameras, even the scene itself. Each one has a \`position\`, a \`rotation\` (an Euler angle set), a \`quaternion\` that always mirrors the rotation, and a \`scale\`. The crucial detail is that all of those are measured **relative to the object's parent**. That single rule explains most of the "why did it move over there?" moments in 3D programming. Add the snippets to the project you set up in the first lesson and view them in your own browser.
 
@@ -351,7 +352,7 @@ lamp.getWorldPosition(lampWorld);      // writes into the vector you pass
 camera.lookAt(lampWorld);
 \`\`\`
 
-three.js updates \`matrixWorld\` for the whole tree when it renders. If you change a parent and read a child's world position in the same frame **before** rendering, call \`tower.updateMatrixWorld()\` first, or you will read last frame's value. \`getWorldPosition\` updates the ancestors for you, but code that reads \`matrixWorld\` directly does not.
+three.js updates \`matrixWorld\` for the whole tree when it renders. \`getWorldPosition\` updates the object and its ancestors first, so its answer is current even if you have just moved a parent. Reading \`matrixWorld\` directly does not. If you do that **before** rendering, call \`lamp.updateWorldMatrix(true, false)\` first (update the ancestors, skip the children), or you will read last frame's value.
 
 ## add versus attach
 
@@ -366,7 +367,7 @@ Give important objects a \`name\` and find them with \`scene.getObjectByName("be
 - **Rotating a mesh and expecting it to swing around its end.** Meshes rotate around their own origin. Put them in a pivot group, or translate the geometry once with \`geometry.translate(...)\`.
 - **Treating \`position\` as world space.** For any object with a parent other than the scene, it is not. Use \`getWorldPosition\`.
 - **Scaling a parent non-uniformly.** Squashing a parent with \`scale.set(2, 1, 1)\` stretches every rotated child in odd ways. Scale the leaf meshes instead.
-- **Reading \`matrixWorld\` too early.** Matrices update during rendering. Call \`updateMatrixWorld()\` when you need fresh values first.
+- **Reading \`matrixWorld\` too early.** Matrices update during rendering. Use \`getWorldPosition\`, or call \`updateWorldMatrix(true, false)\` before you read the matrix.
 - **Re-parenting with add when you meant attach.** The object teleports by the difference between the old and new parent.
 
 The concept of nested transforms is the same in every engine. If you take the Godot or Unity courses, you will meet it again as child nodes and child GameObjects.`,
@@ -412,6 +413,7 @@ The starter walks the chain in the wrong direction and translates before rotatin
               { name: "signal tower lamp at rotation 0", check: "(() => { const chain = [{ position: { x: 0, y: 3, z: 0 }, rotationY: 0, scale: 1 }, { position: { x: 4, y: 0, z: -2 }, rotationY: 0, scale: 1 }]; const p = toWorld(chain, { x: 1.2, y: 0, z: 0 }); return Math.abs(p.x - 5.2) < 1e-9 && Math.abs(p.y - 3) < 1e-9 && Math.abs(p.z + 2) < 1e-9; })()" },
               { name: "signal tower lamp after a quarter turn", check: "(() => { const chain = [{ position: { x: 0, y: 3, z: 0 }, rotationY: Math.PI / 2, scale: 1 }, { position: { x: 4, y: 0, z: -2 }, rotationY: 0, scale: 1 }]; const p = toWorld(chain, { x: 1.2, y: 0, z: 0 }); return Math.abs(p.x - 4) < 1e-9 && Math.abs(p.y - 3) < 1e-9 && Math.abs(p.z + 3.2) < 1e-9; })()" },
               { name: "parent scale applies to child offset", check: "(() => { const p = toWorld([{ position: { x: 0, y: 0, z: 0 }, rotationY: 0, scale: 2 }], { x: 1, y: 1, z: 0 }); return p.x === 2 && p.y === 2; })()" },
+              { name: "a node scales the point before it translates it", check: "(() => { const p = toWorld([{ position: { x: 3, y: 1, z: 0 }, rotationY: 0, scale: 2 }], { x: 1, y: 1, z: 1 }); return Math.abs(p.x - 5) < 1e-9 && Math.abs(p.y - 3) < 1e-9 && Math.abs(p.z - 2) < 1e-9; })()" },
               { name: "outer rotation turns the inner offset", check: "(() => { const chain = [{ position: { x: 1, y: 0, z: 0 }, rotationY: 0, scale: 1 }, { position: { x: 0, y: 0, z: 0 }, rotationY: Math.PI, scale: 1 }]; const p = toWorld(chain, { x: 0, y: 0, z: 0 }); return Math.abs(p.x + 1) < 1e-9 && Math.abs(p.z) < 1e-9; })()" },
             ],
             hints: [
@@ -448,7 +450,7 @@ The starter walks the chain in the wrong direction and translates before rotatin
           takeaways: [
             "position, rotation and scale are local to the parent; matrixWorld is the combined world transform.",
             "Use Groups as pivots, and attach rather than add when an object must keep its world placement.",
-            "Read world positions with getWorldPosition, and update matrices first if you read before rendering.",
+            "Read world positions with getWorldPosition, which updates the matrices it needs; call updateWorldMatrix first only when you read matrixWorld yourself.",
           ],
           resources: [
             { title: "Scene graph (three.js manual)", url: "https://threejs.org/manual/#en/scenegraph", note: "Official guide to hierarchies and local space" },
@@ -469,7 +471,7 @@ The starter walks the chain in the wrong direction and translates before rotatin
 
 A canvas has a **CSS size**, the space it takes up on the page in CSS pixels, and a **drawing-buffer size**, the number of pixels the GPU actually renders (\`canvas.width\` and \`canvas.height\`). On a screen with a **device pixel ratio** (DPR) of 2, one CSS pixel covers 2 × 2 physical pixels. If the drawing buffer matches the CSS size, the browser stretches it and the image looks soft. If the buffer is twice the CSS size, it is sharp, but you render four times as many pixels.
 
-\`renderer.setPixelRatio(r)\` stores the ratio. \`renderer.setSize(width, height)\` then sets the drawing buffer to \`Math.floor(width * r)\` by \`Math.floor(height * r)\`. By default it also writes the CSS \`width\` and \`height\` styles. Pass \`false\` as the third argument when CSS already controls the canvas's size and you only want the buffer to match.
+\`renderer.setPixelRatio(r)\` stores the ratio and resizes the buffer to match, so call it only when the ratio has changed. \`renderer.setSize(width, height)\` sets the drawing buffer to \`Math.floor(width * r)\` by \`Math.floor(height * r)\`. By default it also writes the CSS \`width\` and \`height\` styles. Pass \`false\` as the third argument when CSS already controls the canvas's size and you only want the buffer to match.
 
 ## Cap the ratio
 
@@ -490,10 +492,12 @@ function resize() {
   const width = stage.clientWidth;
   const height = stage.clientHeight;
   if (width === 0 || height === 0) return;           // hidden: keep the last size
-  renderer.setPixelRatio(Math.min(devicePixelRatio, MAX_PIXEL_RATIO));
+  const ratio = Math.min(devicePixelRatio, MAX_PIXEL_RATIO);
+  if (renderer.getPixelRatio() !== ratio) renderer.setPixelRatio(ratio);
   renderer.setSize(width, height, false);             // CSS sizes the canvas
   camera.aspect = width / height;
   camera.updateProjectionMatrix();
+  renderer.render(scene, camera);                     // resizing cleared the canvas
 }
 
 new ResizeObserver(resize).observe(stage);
@@ -505,7 +509,9 @@ resize();
 #stage canvas { display: block; width: 100%; height: 100%; }
 \`\`\`
 
-Three details matter. Passing \`false\` stops three.js overwriting the CSS that makes the canvas fill the stage. The zero-size guard avoids an aspect of \`NaN\` while the stage is hidden, for example behind a closed tab panel. And \`display: block\` removes the few pixels of inline-element gap under the canvas that otherwise produce a scrollbar.
+**Delete the \`renderer.setSize(innerWidth, innerHeight)\` line from the first lesson.** It wrote inline width and height styles on the canvas, and inline styles override this CSS, so the picture would stretch and overflow.
+
+Four details matter. Passing \`false\` stops three.js writing those inline styles again. Changing the buffer size clears it, and the observer runs after that frame was drawn, so \`resize\` draws again. Without that line the canvas flashes blank while it is being resized. The zero-size guard avoids an aspect of \`NaN\` while the stage is hidden, for example behind a closed tab panel. And \`display: block\` removes the few pixels of inline-element gap under the canvas that otherwise produce a scrollbar.
 :::
 
 ## Where resizing belongs
@@ -555,7 +561,8 @@ If either CSS dimension is 0, return \`{ pixelRatio: 0, width: 0, height: 0 }\`.
             tests: [
               { name: "DPR 1 stays 1", check: "(() => { const r = renderSize(800, 600, 1, 2, 1e9); return r.pixelRatio === 1 && r.width === 800 && r.height === 600; })()" },
               { name: "DPR 3 is capped at 2", check: "(() => { const r = renderSize(400, 300, 3, 2, 1e9); return r.pixelRatio === 2 && r.width === 800 && r.height === 600; })()" },
-              { name: "pixel budget lowers the ratio", check: "(() => { const r = renderSize(1000, 1000, 2, 2, 1000000); return Math.abs(r.pixelRatio - 1) < 1e-9 && r.width === 1000; })()" },
+              { name: "pixel budget lowers the ratio", check: "(() => { const r = renderSize(1000, 1000, 2, 2, 2250000); return Math.abs(r.pixelRatio - 1.5) < 1e-9 && r.width === 1500 && r.height === 1500; })()" },
+              { name: "the budget counts the ratio squared", check: "(() => { const r = renderSize(1000, 1000, 1.5, 2, 2000000); return Math.abs(r.pixelRatio - Math.SQRT2) < 1e-9 && r.width === 1414 && r.height === 1414; })()" },
               { name: "fractional sizes are floored", check: "(() => { const r = renderSize(333, 201, 1.5, 2, 1e9); return r.width === 499 && r.height === 301; })()" },
               { name: "hidden container returns zeros", check: "(() => { const r = renderSize(0, 500, 2, 2, 1e9); return r.width === 0 && r.height === 0 && r.pixelRatio === 0; })()" },
             ],
@@ -616,7 +623,7 @@ If either CSS dimension is 0, return \`{ pixelRatio: 0, width: 0, height: 0 }\`.
         questions: [
           {
             type: "order",
-            prompt: "Put the steps of a minimal three.js page in the order they must happen.",
+            prompt: "Put the steps of a minimal three.js page in the order this course uses.",
             items: [
               "Declare the import map that maps \"three\" to the r187 module",
               "Load your module script that imports three",
@@ -624,7 +631,7 @@ If either CSS dimension is 0, return \`{ pixelRatio: 0, width: 0, height: 0 }\`.
               "Append renderer.domElement to the page",
               "Call renderer.render(scene, camera)",
             ],
-            explain: "The import map must exist before any module resolves \"three\". The renderer's canvas must be in the page before you see anything, and render draws the frame.",
+            explain: "The import map must exist before any module resolves \"three\". This course then creates the three main objects, adds the canvas to the page, and draws the frame last.",
           },
           {
             type: "single",
@@ -788,7 +795,7 @@ Not every 3D page needs a constant loop. A product viewer can render only after 
 - **Using Clock in new r187 code.** It is deprecated and warns at runtime. Use \`Timer\`, call \`update()\` once per frame, and read delta and elapsed afterwards.
 - **Forgetting the timestamp.** \`timer.update()\` without an argument uses \`performance.now()\`. That works, but passing the loop's timestamp keeps every system on the same frame time.
 - **Unclamped deltas.** Debugger pauses and hitches produce giant steps. Clamp \`dt\`.
-- **Calling \`requestAnimationFrame\` as well as \`setAnimationLoop\`.** You get two loops and double-speed updates. Pick one: \`setAnimationLoop\`.
+- **Calling \`requestAnimationFrame\` as well as \`setAnimationLoop\`.** Your frame function runs twice per display frame, or more often if it also reschedules itself. Work is wasted, and anything that counts frames runs too fast. Pick one: \`setAnimationLoop\`.
 
 For the theory of why variable timesteps cause non-deterministic gameplay, see the gameplay programming module in [Game Design and Gameplay Programming](#/course/game-design-gameplay-programming). The next lesson implements the three.js side of the fix.`,
           keyTerms: [
@@ -799,7 +806,7 @@ For the theory of why variable timesteps cause non-deterministic gameplay, see t
           exercise: {
             type: "order",
             title: "One frame, in order",
-            prompt: "Put the work inside one frame callback of a three.js game in the right order.",
+            prompt: "Put the work inside one frame callback of a three.js game in the right order. Start with time, then input.",
             items: [
               "timer.update(timestamp)",
               "dt = Math.min(timer.getDelta(), 0.1)",
@@ -917,7 +924,9 @@ function savePreviousState() {
 }
 
 function simulate(step) {
+  readTilt(tiltAcceleration);        // shown below
   marble.vel.addScaledVector(tiltAcceleration, step);
+  marble.vel.multiplyScalar(Math.exp(-tuning.friction * step));
   marble.curr.addScaledVector(marble.vel, step);
   resolveCollisions(marble);          // Module 4
 }
@@ -932,6 +941,24 @@ Walk through one display frame of 7 ms at 144 Hz with a 60 Hz step (16.7 ms). Sa
 Interpolation draws the world up to one step in the past. At 60 Hz that is about 17 ms of latency, which most games accept. Fast competitive games may use 120 Hz steps to halve it.
 :::
 
+## From tilt to acceleration
+
+On a board tilted by a small angle, gravity pulls the marble downhill with acceleration \`g × sin(angle)\`. Turn each steering value from -1 to 1 into an angle, then into an acceleration:
+
+\`\`\`javascript
+const GRAVITY = 9.8;
+const tuning = { maxTilt: 0.2, friction: 0.6 };   // radians; damping rate per second
+const tiltAcceleration = new THREE.Vector3();
+
+function readTilt(out) {
+  const steer = readSteer();                      // { x, z }, each -1..1 (Module 3)
+  out.x = GRAVITY * Math.sin(steer.x * tuning.maxTilt);
+  out.z = GRAVITY * Math.sin(steer.z * tuning.maxTilt);
+}
+\`\`\`
+
+Full tilt gives 9.8 × sin(0.2), about 1.95 m/s². A real solid ball that rolls without slipping gets 5/7 of that, so treat these numbers as tuning. Simulate in the board's **local** space, where the walls stay lined up with the axes. Then make the marble mesh a child of the board, and tilt only the picture: \`board.rotation.set(steer.z * tuning.maxTilt, 0, -steer.x * tuning.maxTilt)\` lowers the side the marble rolls towards.
+
 ## What runs where
 
 | Per fixed step | Per rendered frame |
@@ -939,7 +966,7 @@ Interpolation draws the world up to one step in the past. At 60 Hz that is about
 | Movement, forces, collision | Interpolating meshes from state |
 | Timers that affect rules (a door that closes after 3 s) | Camera smoothing and screen shake |
 | Spawning, scoring, win and lose checks | \`AnimationMixer.update(dt)\`, particles |
-| Consuming input actions | Polling input, HUD updates |
+| Consuming gameplay actions | Polling input, the pause action, HUD updates |
 
 Input is polled each frame and stored as actions. The next fixed step consumes them. A "jump pressed" flag must stay set until a step has used it, or a quick tap can fall between steps and be lost.
 
@@ -1072,7 +1099,7 @@ async function enterLevel(index) {
   const next = await buildLevel(index);   // load and assemble
   const old = activeScene;
   activeScene = next;
-  if (old !== titleScene) disposeLevel(old);
+  if (old !== titleScene) disposeLevel(old, shared);   // shared: a Set, see below
 }
 \`\`\`
 
@@ -1126,28 +1153,31 @@ async function buildLevel(index) {
 \`scene.remove(mesh)\` takes the mesh out of the tree, and JavaScript can garbage-collect the object. But the **GPU buffers and textures** that three.js uploaded stay allocated until you call \`dispose()\` on the geometry, the material and each texture. Load and unload ten levels without disposing, and \`renderer.info.memory.geometries\` and \`.textures\` climb every time until the tab slows down or the context is lost.
 
 \`\`\`javascript
-function disposeLevel(root) {
-  const seen = new Set();
+function disposeLevel(root, shared = new Set()) {
+  const done = new Set(shared);                // shared assets count as already handled
+  const free = (resource) => {
+    if (!resource || done.has(resource)) return;
+    done.add(resource);
+    resource.dispose();
+  };
   root.traverse((obj) => {
-    if (obj.geometry && !seen.has(obj.geometry)) { seen.add(obj.geometry); obj.geometry.dispose(); }
-    const materials = Array.isArray(obj.material) ? obj.material : obj.material ? [obj.material] : [];
-    for (const m of materials) {
-      if (seen.has(m) || sharedMaterials.has(m)) continue;
-      seen.add(m);
-      for (const value of Object.values(m)) {
-        if (value && value.isTexture && !seen.has(value)) { seen.add(value); value.dispose(); }
-      }
-      m.dispose();
+    if (obj.isInstancedMesh) obj.dispose();    // its per-instance buffers
+    if (obj.isSkinnedMesh) free(obj.skeleton);
+    free(obj.geometry);
+    for (const m of [obj.material].flat()) {   // one material or an array
+      if (!m || done.has(m)) continue;
+      for (const value of Object.values(m)) if (value?.isTexture) free(value);
+      free(m);
     }
   });
 }
 \`\`\`
 
-Three rules are built into that function. Materials can be arrays, so normalise them. Disposing a material does **not** dispose its textures, so look through its properties for textures. And resources shared with other scenes, such as a marble material used in every level, must be skipped. A disposed resource that is still in use is re-uploaded on its next render, so nothing crashes, but you pay the upload cost again and your memory numbers become misleading. Check your work in the console: \`renderer.info.memory\` should return to the same numbers after each load-and-unload cycle.
+Four rules are built into that function. Materials can be arrays, so normalise them. Disposing a material does **not** dispose its textures, so look through its properties for textures. Textures from \`GLTFLoader\` may hold an \`ImageBitmap\`, which \`dispose()\` can't free. When nothing else uses the image, call \`texture.source.data?.close?.()\` after \`dispose()\`. An \`InstancedMesh\` (Module 5) also owns buffers for its instance matrices and colours, which only its own \`dispose()\` frees. And resources shared with other scenes, such as a marble material used in every level, must be skipped. A disposed resource that is still in use is re-uploaded on its next render, so nothing crashes, but you pay the upload cost again and your memory numbers become misleading. Check your work in the console: \`renderer.info.memory\` should return to the same numbers after each load-and-unload cycle. It counts geometries and textures only, so it can't show you a forgotten \`InstancedMesh.dispose()\`.
 
 ## Planning what to share
 
-Disposal is easier when you decide up front which assets live for the whole session and which belong to one level. A small module can own the persistent set: the marble's material, a shared tile geometry, the environment lighting, and the HUD's 3D icons. Everything else is level-owned and is disposed on unload. Write that list down in code, as a \`Set\` you pass to your disposal function, rather than relying on memory.
+Disposal is easier when you decide up front which assets live for the whole session and which belong to one level. A small module can own the persistent set: the marble's material, a shared tile geometry, the environment lighting, and the HUD's 3D icons. Everything else is level-owned and is disposed on unload. Write that list down in code, as the \`shared\` \`Set\` you pass to \`disposeLevel\`, rather than relying on memory. If a level's own material also uses a shared texture, list that texture too.
 
 Watch out for \`clone()\`. Cloning a loaded model with \`gltf.scene.clone()\` copies the Object3D tree but **shares** the geometries and materials with the original. That is what you want for ten identical crates, because they cost one upload. But disposing one clone's resources breaks the others' assumptions and forces a re-upload. Dispose shared resources once, when the last user goes away, or keep them in the persistent set.
 
@@ -1171,7 +1201,7 @@ When the whole game closes, for example when a single-page app navigates to anot
             title: "Dispose a level exactly once",
             prompt: `Write \`disposeTree(root, keep)\` for a level tree made of plain objects (the sandbox has no three.js, so the objects imitate it). Each node may have \`children\` (array), \`geometry\`, and \`material\` (one object or an array). Geometries, materials and textures all have a \`dispose()\` method. A texture is any material property whose value has \`isTexture === true\`.
 
-Dispose every geometry, material and texture reachable from \`root\` **exactly once**, even if several nodes share it. Skip anything in the \`keep\` Set (shared assets), and do not dispose textures of kept materials. Return the number of \`dispose()\` calls you made.`,
+Dispose every geometry, material and texture reachable from \`root\` **exactly once**, even if several nodes share it. Skip anything in the \`keep\` Set (shared assets), and do not dispose textures of kept materials, even if another material uses them too. Return the number of \`dispose()\` calls you made.`,
             starter: `function disposeTree(root, keep) {
   let count = 0;
   function visit(node) {
@@ -1186,6 +1216,11 @@ Dispose every geometry, material and texture reachable from \`root\` **exactly o
             solution: `function disposeTree(root, keep) {
   const seen = new Set();
   let count = 0;
+  for (const kept of keep) {
+    for (const value of Object.values(kept)) {
+      if (value && value.isTexture) seen.add(value); // a kept material keeps its textures
+    }
+  }
   function free(resource) {
     if (!resource || seen.has(resource) || keep.has(resource)) return false;
     seen.add(resource);
@@ -1215,10 +1250,15 @@ Dispose every geometry, material and texture reachable from \`root\` **exactly o
               { name: "material arrays are handled", check: "(() => { const r = () => ({ n: 0, dispose() { this.n++; } }); const a = r(), b = r(); const c = disposeTree({ geometry: r(), material: [a, b] }, new Set()); return a.n === 1 && b.n === 1 && c === 3; })()" },
               { name: "textures are disposed too", check: "(() => { const r = () => ({ n: 0, dispose() { this.n++; } }); const map = { isTexture: true, n: 0, dispose() { this.n++; } }; const m = { map, n: 0, dispose() { this.n++; } }; const c = disposeTree({ geometry: r(), material: m }, new Set()); return map.n === 1 && m.n === 1 && c === 3; })()" },
               { name: "kept materials and their textures survive", check: "(() => { const r = () => ({ n: 0, dispose() { this.n++; } }); const map = { isTexture: true, n: 0, dispose() { this.n++; } }; const m = { map, n: 0, dispose() { this.n++; } }; const g = r(); const c = disposeTree({ geometry: g, material: m }, new Set([m])); return m.n === 0 && map.n === 0 && g.n === 1 && c === 1; })()" },
+              { name: "a material used by two nodes is disposed once", check: "(() => { const r = () => ({ n: 0, dispose() { this.n++; } }); const m = r(); const c = disposeTree({ children: [{ geometry: r(), material: m }, { geometry: r(), material: m }] }, new Set()); return m.n === 1 && c === 3; })()" },
+              { name: "a texture used by two materials is disposed once", check: "(() => { const r = (o) => ({ ...o, n: 0, dispose() { this.n++; } }); const map = r({ isTexture: true }); const a = r({ map }), b = r({ map }); const c = disposeTree({ geometry: r(), material: [a, b] }, new Set()); return map.n === 1 && a.n === 1 && b.n === 1 && c === 4; })()" },
+              { name: "a kept geometry and a kept texture survive", check: "(() => { const r = (o) => ({ ...o, n: 0, dispose() { this.n++; } }); const g = r(), map = r({ isTexture: true }), m = r({ map }); const c = disposeTree({ geometry: g, material: m }, new Set([g, map])); return g.n === 0 && map.n === 0 && m.n === 1 && c === 1; })()" },
+              { name: "a kept material's texture survives in another material", check: "(() => { const r = (o) => ({ ...o, n: 0, dispose() { this.n++; } }); const map = r({ isTexture: true }), kept = r({ map }), own = r({ map }); const c = disposeTree({ material: [own, kept] }, new Set([kept])); return map.n === 0 && kept.n === 0 && own.n === 1 && c === 1; })()" },
             ],
             hints: [
               "A Set of already-disposed resources prevents double disposal.",
               "Normalise material to an array, then scan Object.values(material) for isTexture.",
+              "Before you walk the tree, mark the textures of kept materials as ones to skip.",
             ],
           },
           check: [
@@ -1250,7 +1290,7 @@ Dispose every geometry, material and texture reachable from \`root\` **exactly o
           takeaways: [
             "A Scene is just a root object; switch levels by rendering a different scene.",
             "LoadingManager reports item counts across loaders; use it for honest loading screens and error handling.",
-            "remove() does not free GPU memory: dispose geometries, materials and their textures once, skipping shared assets.",
+            "remove() does not free GPU memory: dispose geometries, materials, their textures and every InstancedMesh once, skipping shared assets.",
           ],
           resources: [
             { title: "How to dispose of objects (three.js manual)", url: "https://threejs.org/manual/#en/how-to-dispose-of-objects", note: "What needs dispose() and why" },
@@ -1336,10 +1376,9 @@ Dispose every geometry, material and texture reachable from \`root\` **exactly o
               "Load level 2's assets through the LoadingManager",
               "Build level 2's scene from the loaded assets",
               "Make level 2 the scene passed to renderer.render",
-              "Dispose level 1's unshared geometries, materials and textures",
-              "Hide the loading overlay",
+              "Dispose level 1's unshared resources and hide the overlay",
             ],
-            explain: "Load and build the new level while the old one (or the overlay) is still showing, switch, and only then dispose of the old level, which is no longer rendered.",
+            explain: "Load and build the new level while the old one (or the overlay) is still showing, switch, and only then dispose of the old level, which is no longer rendered. Once the switch is made, it doesn't matter whether you dispose or hide the overlay first.",
           },
           {
             type: "multi",
@@ -1385,9 +1424,9 @@ A \`keydown\` event has two names for the key. \`event.key\` is the character it
 
 Holding a key fires repeated \`keydown\` events with \`event.repeat === true\`. Ignore repeats for "just pressed" logic, or one held key becomes a stream of jumps.
 
-Two more details catch many games. First, **focus**: key events go to the focused element. A canvas is not focusable unless you give it \`tabindex="0"\`, and the official manual recommends listening on the canvas when the game is one part of a larger page. Listening on \`window\` is simpler for full-page games. Second, **blur**: if the player holds a key and switches windows, the \`keyup\` never arrives and the key stays "stuck". Clear all held keys on the window's \`blur\` event.
+Two more details catch many games. First, **focus**: key events go to the focused element. A canvas is not focusable unless you give it \`tabindex="0"\`, and the official manual shows how to do that. Listening on the canvas suits a game that is one part of a larger page. Listening on \`window\` is simpler for full-page games. Second, **blur**: if the player holds a key and switches windows, the \`keyup\` never arrives and the key stays "stuck". Clear all held keys on the window's \`blur\` event.
 
-Call \`preventDefault()\` only for keys the game uses. That stops arrow keys and the space bar scrolling the page, but leaves Tab free so keyboard users can still move focus out of the game.
+Call \`preventDefault()\` only for keys the game uses, and only when nothing else needs them. That stops arrow keys and the space bar scrolling the page, but leaves Tab free so keyboard users can still move focus out of the game. A listener on \`window\` also sees keys meant for a focused button or text box. Leave those alone, or Space stops pressing your Resume button and a name field loses its letters.
 
 ## Pointer events
 
@@ -1410,9 +1449,14 @@ const pressed = new Set();       // actions pressed since the last step consumed
 
 const actionFor = (code) => Object.keys(bindings).find((a) => bindings[a].includes(code));
 
+const CONTROLS = "button, input, select, textarea, a[href], [contenteditable]";
+
 window.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;   // browser and system shortcuts
   const action = actionFor(e.code);
   if (!action) return;            // not ours: let the browser handle it
+  const onControl = e.target instanceof Element && e.target.closest(CONTROLS);
+  if (onControl && e.code !== "Escape") return;     // buttons and text boxes keep their keys
   e.preventDefault();
   if (!e.repeat) pressed.add(action);
   held.add(e.code);
@@ -1423,6 +1467,7 @@ window.addEventListener("blur", () => held.clear());
 const isHeld = (action) => bindings[action].some((code) => held.has(code));
 const consumePressed = (action) => pressed.delete(action);  // true once per press
 
+const canvas = renderer.domElement;   // the canvas three.js made in Module 1
 let pointerSteer = 0;             // -1..1 from a horizontal drag
 canvas.addEventListener("pointerdown", (e) => canvas.setPointerCapture(e.pointerId));
 canvas.addEventListener("pointermove", (e) => {
@@ -1443,11 +1488,27 @@ function readSteer() {
 Gameplay now reads \`readSteer()\` and \`consumePressed("pause")\` and never sees a key code. Holding both A and Left Arrow and releasing one still steers, because \`isHeld\` asks whether **any** bound key is down. That is also why \`held\` stores codes rather than actions. Remapping becomes a matter of editing \`bindings\` and saving it to \`localStorage\`.
 :::
 
+The marble game tilts on two axes. Add two actions, and replace \`readSteer\` with a version that returns both:
+
+\`\`\`javascript
+bindings.tiltAway = ["KeyW", "ArrowUp"];
+bindings.tiltTowards = ["KeyS", "ArrowDown"];
+let pointerTilt = 0;    // set from clientY and rect.height in pointermove, reset on release
+
+function readSteer() {
+  const x = (isHeld("steerRight") ? 1 : 0) - (isHeld("steerLeft") ? 1 : 0);
+  const z = (isHeld("tiltTowards") ? 1 : 0) - (isHeld("tiltAway") ? 1 : 0);
+  return { x: x !== 0 ? x : pointerSteer, z: z !== 0 ? z : pointerTilt };
+}
+\`\`\`
+
+The gamepad code in the next lesson returns \`y\` positive for forwards, so its \`z\` is \`-y\`.
+
 \`pressed\` is latched until consumed, which matters with the fixed-step loop from Module 2. A press that arrives between two steps waits for the next step instead of being lost.
 
 ## Mixing devices and showing controls
 
-Players switch devices mid-session: they start on the keyboard, pick up a controller, then click a menu with the mouse. Merge every source into the same actions and decide which one wins when two are active. \`readSteer\` above lets the keyboard win; other games follow whichever device was used last. Track which device was used last, so on-screen prompts can say "Press Space" or "Press the bottom face button" to match it. Keep prompts in HTML so they stay sharp and readable at any pixel ratio.
+Players switch devices mid-session: they start on the keyboard, pick up a controller, then click a menu with the mouse. Merge every source into the same actions and decide which one wins when two are active. \`readSteer\` above lets the keyboard win; other games follow whichever device was used last. Track which device was used last, so on-screen prompts can say "Press Space" or "Press the bottom face button" to match it. Keep prompts in HTML so they stay sharp and readable at any pixel ratio. To name a key as it is printed on the player's keyboard, use \`navigator.keyboard.getLayoutMap()\` where the browser has it (it is experimental and not in every browser). Otherwise remember \`event.key\` from the last press of that code.
 
 Write the bindings table as data, not as scattered \`if\` statements. The same table then drives the key handler, the settings screen that lets players rebind actions, and the help overlay that lists current controls, so the three can never disagree. When a player rebinds, refuse duplicates or ask which action should keep the key, because one key silently driving two actions is a bug that is hard to spot.
 
@@ -1456,7 +1517,7 @@ Write the bindings table as data, not as scattered \`if\` statements. The same t
 - **Binding to \`event.key\` for movement.** AZERTY and Dvorak players get scattered controls. Use \`event.code\`.
 - **Not clearing on blur.** A key held during alt-tab stays down forever.
 - **Treating repeats as presses.** Check \`event.repeat\` before latching a just-pressed action.
-- **Calling \`preventDefault\` on every key.** Tab, browser shortcuts and assistive technology break. Prevent only bound keys.
+- **Calling \`preventDefault\` on every key.** Tab, browser shortcuts, focused buttons and assistive technology break. Prevent only bound keys, and skip events that belong to a control or carry Ctrl, Alt or Cmd.
 - **Forgetting \`touch-action: none\`.** Touch drags scroll the page and cancel your pointer.
 - **Clearing pressed actions every frame.** With a fixed step, a tap can fall between steps. Clear on consume.`,
           keyTerms: [
@@ -1514,6 +1575,7 @@ The starter tracks held actions instead of codes, so releasing one of two bound 
               { name: "auto-repeat does not create new presses", check: "(() => { const m = createActionMap({ jump: ['Space'] }); m.keyDown('Space', false); m.consumePressed('jump'); m.keyDown('Space', true); m.keyDown('Space', true); return m.consumePressed('jump') === false && m.isHeld('jump'); })()" },
               { name: "a press survives until consumed, even after release", check: "(() => { const m = createActionMap({ pause: ['Escape'] }); m.keyDown('Escape', false); m.keyUp('Escape'); return !m.isHeld('pause') && m.consumePressed('pause'); })()" },
               { name: "clear releases held keys", check: "(() => { const m = createActionMap({ left: ['KeyA'] }); m.keyDown('KeyA', false); m.clear(); return !m.isHeld('left'); })()" },
+              { name: "clear keeps latched presses", check: "(() => { const m = createActionMap({ jump: ['Space'] }); m.keyDown('Space', false); m.clear(); return !m.isHeld('jump') && m.consumePressed('jump') === true; })()" },
               { name: "unbound keys are ignored safely", check: "(() => { const m = createActionMap({ left: ['KeyA'] }); m.keyDown('KeyQ', false); return !m.isHeld('left') && m.consumePressed('left') === false; })()" },
             ],
             hints: [
@@ -1538,7 +1600,7 @@ The starter tracks held actions instead of codes, so releasing one of two bound 
                 "keyCode is deprecated and is layout-dependent in practice.",
                 "This creates a stray forward key on other layouts and does not scale to the other three keys.",
               ],
-              explain: "Bind movement to physical keys with event.code. What the hint displays is a separate concern; the binding stays positional.",
+              explain: "Bind movement to physical keys with event.code. What the hint displays is a separate concern. Read the letter with navigator.keyboard.getLayoutMap() where the browser has it; otherwise remember event.key from the last press of that code.",
             },
             {
               type: "single",
@@ -1612,13 +1674,13 @@ function pollGamepad() {
   if (!pad || pad.mapping !== "standard") return { x: 0, y: 0 };
   const stick = readStick(pad.axes[0], pad.axes[1]);
   const startDown = pad.buttons[9].pressed;
-  if (startDown && !startWasDown) actions.press("pause");   // edge, not level
+  if (startDown && !startWasDown) pressed.add("pause");   // edge, not level
   startWasDown = startDown;
   return { x: stick.x, y: -stick.y };                        // make up positive
 }
 \`\`\`
 
-Trace a stick resting at (0.06, -0.04). Its length is about 0.072, below 0.15, so the output is exactly zero and nothing drifts. Now push it halfway diagonally, to roughly (0.35, -0.35). The length is about 0.495, which rescales to (0.495 - 0.15) / 0.8, about 0.43. The direction is unchanged, so diagonal steering stays diagonal. The pause button uses **edge detection**: since polling gives a level (held or not), the code compares it with the previous frame to create one press per push, just like ignoring keyboard auto-repeat.
+Trace a stick resting at (0.06, -0.04). Its length is about 0.072, below 0.15, so the output is exactly zero and nothing drifts. Now push it halfway diagonally, to roughly (0.35, -0.35). The length is about 0.495, which rescales to (0.495 - 0.15) / 0.8, about 0.43. The direction is unchanged, so diagonal steering stays diagonal. The pause button adds to the same \`pressed\` set as the keyboard, and it uses **edge detection**: since polling gives a level (held or not), the code compares it with the previous frame to create one press per push, just like ignoring keyboard auto-repeat.
 :::
 
 ## Pointer Lock for mouse-look
@@ -1680,7 +1742,8 @@ The starter applies the dead zone per axis and does not rescale, which makes dia
             tests: [
               { name: "resting drift becomes zero", check: "(() => { const r = radialDeadzone(0.06, -0.04, 0.15, 0.95); return r.x === 0 && r.y === 0; })()" },
               { name: "just past the inner edge is near zero", check: "(() => { const r = radialDeadzone(0.16, 0, 0.15, 0.95); return r.x > 0 && r.x < 0.02; })()" },
-              { name: "beyond the outer edge is full deflection", check: "(() => { const r = radialDeadzone(0, -0.98, 0.15, 0.95); return Math.abs(r.y + 1) < 1e-9 && r.x === 0; })()" },
+              { name: "beyond the outer edge is full deflection", check: "(() => { const r = radialDeadzone(0, -0.98, 0.15, 0.95); return Math.abs(r.y + 1) < 1e-9 && Math.abs(r.x) < 1e-9; })()" },
+              { name: "uses the limits it is given", check: "(() => { const r = radialDeadzone(0.5, 0, 0.2, 0.8); return Math.abs(r.x - 0.5) < 1e-9 && Math.abs(r.y) < 1e-9; })()" },
               { name: "diagonal keeps its direction and rescales its length", check: "(() => { const r = radialDeadzone(0.35, -0.35, 0.15, 0.95); const expected = (Math.hypot(0.35, 0.35) - 0.15) / 0.8; return Math.abs(r.x + r.y) < 1e-9 && Math.abs(Math.hypot(r.x, r.y) - expected) < 1e-9; })()" },
               { name: "a small diagonal is not cut to one axis", check: "(() => { const r = radialDeadzone(0.12, 0.12, 0.15, 0.95); return r.x > 0 && r.y > 0; })()" },
             ],
@@ -1816,7 +1879,7 @@ When the camera moves while the pointer is still, what is under the cursor chang
 
 ## Picking needs a keyboard path
 
-Pointer picking is not usable by everyone. If selecting objects is part of play, also let players cycle through targets with keys (for example Tab or Q and E) and show the current target with an outline and an HTML label. Module 6 returns to this.
+Pointer picking is not usable by everyone. If selecting objects is part of play, also let players cycle through targets with keys (for example Q and E, leaving Tab free for moving focus) and show the current target with an outline and an HTML label. Module 6 returns to this.
 
 ## Common mistakes
 
@@ -1866,6 +1929,7 @@ function rayToGround(origin, dir, groundY) {
               { name: "top-left corner is (-1, 1)", check: "(() => { const n = toNdc(50, 100, { left: 50, top: 100, width: 200, height: 300 }); return n.x === -1 && n.y === 1; })()" },
               { name: "bottom-right corner is (1, -1)", check: "(() => { const n = toNdc(250, 400, { left: 50, top: 100, width: 200, height: 300 }); return n.x === 1 && n.y === -1; })()" },
               { name: "ray from above hits the ground", check: "(() => { const p = rayToGround({ x: 0, y: 10, z: 10 }, { x: 0.1, y: -0.8, z: -0.59 }, 0); return Math.abs(p.x - 1.25) < 1e-9 && Math.abs(p.z - 2.625) < 1e-9 && p.y === 0; })()" },
+              { name: "ground height is respected", check: "(() => { const p = rayToGround({ x: 0, y: 10, z: 0 }, { x: 1, y: -1, z: 0 }, 4); return Math.abs(p.x - 6) < 1e-9 && Math.abs(p.y - 4) < 1e-9 && Math.abs(p.z) < 1e-9; })()" },
               { name: "parallel ray returns null", check: "rayToGround({ x: 0, y: 2, z: 0 }, { x: 1, y: 0, z: 0 }, 0) === null" },
               { name: "ground behind the ray returns null", check: "rayToGround({ x: 0, y: 2, z: 0 }, { x: 0, y: 1, z: 0 }, 0) === null" },
             ],
@@ -2323,6 +2387,8 @@ function damp(current, target, lambda, dt) {
               { name: "tween clamps after the duration", check: "tween(2, 6, 5, 1, easeOutCubic) === 6" },
               { name: "tween clamps before the start", check: "tween(2, 6, -1, 1, easeOutCubic) === 2" },
               { name: "tween eases in between", check: "Math.abs(tween(0, 10, 0.5, 1, easeOutCubic) - 8.75) < 1e-9" },
+              { name: "tween uses the ease it is given", check: "Math.abs(tween(0, 10, 0.25, 1, (t) => t) - 2.5) < 1e-9" },
+              { name: "damp closes the right share of the gap", check: "Math.abs(damp(0, 10, 6, 1 / 60) - 10 * (1 - Math.exp(-0.1))) < 1e-9 && Math.abs(damp(4, 0, 2, 0.5) - 4 * Math.exp(-1)) < 1e-9" },
               { name: "damp is frame-rate independent", check: "(() => { const one = damp(0, 10, 6, 1 / 60); let x = 0; x = damp(x, 10, 6, 1 / 120); x = damp(x, 10, 6, 1 / 120); return Math.abs(one - x) < 1e-9; })()" },
               { name: "damp with dt 0 does not move", check: "damp(3, 10, 6, 0) === 3" },
             ],
@@ -2408,7 +2474,7 @@ function resolveSphereBox(body, box, restitution) {
   normal.subVectors(body.position, closest);
   const dist = normal.length();
   if (dist >= body.radius) return false;         // no contact
-  if (dist === 0) return false;                  // centre inside: handled by smaller steps
+  if (dist === 0) return false;                  // centre inside: not resolved here
   normal.divideScalar(dist);
   body.position.addScaledVector(normal, body.radius - dist);
   const vn = body.velocity.dot(normal);
@@ -2422,7 +2488,9 @@ Take a marble of radius 0.25 at (0.9, 0.25, 0), moving with velocity (3, 0, 1), 
 
 ## Tunnelling
 
-If the marble moves farther in one step than the wall is thick, it can start a step on one side and end it on the other without ever overlapping. That is **tunnelling**. The fixed step from Module 2 helps, because every step has the same small size. Clamping maximum speed helps too. Very fast objects, such as bullets, should use a \`Ray\` from the old position to the new one (\`ray.intersectBox\`) rather than an overlap test. Another option is substepping: split the movement into several smaller moves when speed is high.
+If the marble moves farther in one step than the wall is thick, it can start a step on one side and end it on the other without ever overlapping. That is **tunnelling**. The fixed step from Module 2 helps, because every step has the same small size. Clamping maximum speed helps too. If the marble always moves less than its own radius in one step, its centre can't get inside a wall, a case the resolver above gives up on. At 60 steps a second, a radius of 0.25 means staying below 15 m/s. When speed is higher, **substep**: split the movement into several smaller moves.
+
+Very fast objects, such as bullets, should use a \`Ray\` from the old position towards the new one (\`ray.intersectBox\`) rather than an overlap test. A \`Ray\` has no end, so count the hit only if its distance from the old position is no more than the distance moved this step. Otherwise a bullet hits a wall that is still 10 m ahead. To ray-test a marble, first grow the box by the radius with \`box.expandByScalar(radius)\` on a copy.
 
 ## When to use a physics library
 
@@ -2486,6 +2554,8 @@ Hand-written collision suits a few shape types and rules you want to control exa
               { name: "velocity leaving the box is not reflected", check: "(() => { const b = { position: { x: 0.9, y: 0.25, z: 0 }, velocity: { x: -2, y: 0, z: 0 }, radius: 0.25 }; resolveSphereBox(b, { min: { x: 1, y: 0, z: -1 }, max: { x: 2, y: 1, z: 1 } }, 1); return b.velocity.x === -2 && Math.abs(b.position.x - 0.75) < 1e-9; })()" },
               { name: "restitution 0 removes normal velocity only", check: "(() => { const b = { position: { x: 0, y: 0.25, z: 1.1 }, velocity: { x: 2, y: 0, z: 4 }, radius: 0.25 }; resolveSphereBox(b, { min: { x: -1, y: 0, z: 1.2 }, max: { x: 1, y: 1, z: 2 } }, 0); return Math.abs(b.velocity.z) < 1e-9 && b.velocity.x === 2; })()" },
               { name: "corner contact pushes diagonally", check: "(() => { const b = { position: { x: 0.9, y: 0.5, z: 0.9 }, velocity: { x: 0, y: 0, z: 0 }, radius: 0.25 }; const hit = resolveSphereBox(b, { min: { x: 1, y: 0, z: 1 }, max: { x: 2, y: 1, z: 2 } }, 0); const d = Math.hypot(b.position.x - 1, b.position.z - 1); return hit && Math.abs(d - 0.25) < 1e-9 && Math.abs(b.position.x - b.position.z) < 1e-9; })()" },
+              { name: "a centre inside the box changes nothing", check: "(() => { const b = { position: { x: 1.5, y: 0.5, z: 0 }, velocity: { x: 3, y: 0, z: 1 }, radius: 0.25 }; const hit = resolveSphereBox(b, { min: { x: 1, y: 0, z: -1 }, max: { x: 2, y: 1, z: 1 } }, 0.4); return hit === false && b.position.x === 1.5 && b.position.y === 0.5 && b.position.z === 0 && b.velocity.x === 3 && b.velocity.z === 1; })()" },
+              { name: "a body far above the box does not collide", check: "(() => { const b = { position: { x: 0.9, y: 5, z: 0 }, velocity: { x: 3, y: 0, z: 0 }, radius: 0.25 }; const hit = resolveSphereBox(b, { min: { x: 1, y: 0, z: -1 }, max: { x: 2, y: 1, z: 1 } }, 0.4); return hit === false && b.position.x === 0.9 && b.velocity.x === 3; })()" },
             ],
             hints: [
               "Clamp: Math.max(min, Math.min(value, max)) on each axis gives the closest point.",
@@ -2655,9 +2725,10 @@ current.crossFadeTo(wave, 0.15, false);`,
 ## The layer cake
 
 \`\`\`html
+<p id="no-webgl" hidden>This game needs WebGL 2, which your browser could not start.</p>
 <div id="stage">
-  <canvas id="game" tabindex="0">Your browser could not start WebGL 2, which this game needs.</canvas>
-  <div id="hud" aria-label="Game status">
+  <canvas id="game" tabindex="0" aria-label="Game board">Tilt Labyrinth, a 3D marble game. Status and menus follow as text.</canvas>
+  <div id="hud" role="group" aria-label="Game status">
     <p>Gems <span id="hud-gems">0 / 5</span></p>
     <p>Time <span id="hud-time">0:00.0</span></p>
   </div>
@@ -2679,7 +2750,9 @@ current.crossFadeTo(wave, 0.15, false);`,
 #pause-menu:not([hidden]) { display: grid; place-content: center; }
 \`\`\`
 
-Text placed inside a \`<canvas>\` element is **fallback content**: browsers that can render the canvas never show it, but it is there when they can't. Module 6 builds on that. The HUD sets \`pointer-events: none\` so it never steals drags meant for the canvas, while the menu turns pointer events back on. The \`:not([hidden])\` part matters: a plain \`display: grid\` on the menu would override the \`hidden\` attribute, and the menu would always cover the canvas.
+The page now has its own canvas, so pass it to the renderer with \`new THREE.WebGLRenderer({ canvas: document.querySelector("#game"), antialias: true })\` and delete the \`appendChild\` line from Module 1.
+
+Text inside a \`<canvas>\` element is **fallback content**. A browser shows it only when it has no canvas support or scripting is off, **not** when WebGL alone fails. Assistive technology can read it even while the game runs, so write text that is true either way. The visible WebGL message belongs in \`#no-webgl\`, which Module 6 uses. The HUD sets \`pointer-events: none\` so it never steals drags meant for the canvas, while the menu turns pointer events back on. The \`:not([hidden])\` part matters: a plain \`display: grid\` on the menu would override the \`hidden\` attribute, and the menu would always cover the canvas.
 
 ## Update the HUD only when something changes
 
@@ -2699,7 +2772,7 @@ Showing tenths of a second means at most ten DOM writes per second for the timer
 
 ## Menus over a canvas
 
-When a menu opens, move keyboard focus to its first button. When it closes, return focus to the canvas. Make every menu action a real \`<button>\`, so Enter, Space, Tab and screen readers all work with no extra code. Use one delegated click listener on the menu that reads \`data-action\`. While the menu is open, the game should be paused (next lesson), and the canvas should ignore key presses.
+When a menu opens, move keyboard focus to its first button. When it closes, return focus to the canvas. Make every menu action a real \`<button>\`, so Enter, Space, Tab and screen readers all work with no extra code. Use one delegated click listener on the menu that reads \`data-action\`. While the menu is open, the game should be paused (next lesson), and only Escape should still reach it. \`aria-modal="true"\` is a promise that nothing behind the menu can be reached, but it doesn't enforce that. Set \`inert = true\` on the canvas and the HUD while the menu is open, and set it back to \`false\` before you return focus.
 
 ## Labels attached to 3D objects
 
@@ -2713,7 +2786,8 @@ const labelRenderer = new CSS2DRenderer();
 labelRenderer.domElement.style.position = "absolute";
 labelRenderer.domElement.style.inset = "0";
 labelRenderer.domElement.style.pointerEvents = "none";
-stage.appendChild(labelRenderer.domElement);
+labelRenderer.domElement.style.zIndex = "0";      // keeps label z-indexes inside this layer
+stage.insertBefore(labelRenderer.domElement, document.querySelector("#hud"));   // under HUD and menus
 
 const sign = document.createElement("div");
 sign.className = "world-label";
@@ -2725,12 +2799,17 @@ gate.add(gateLabel);
 function resize(width, height) {
   renderer.setSize(width, height, false);
   labelRenderer.setSize(width, height);   // CSS pixels, no pixel ratio
+  draw();                                 // resizing cleared the canvas (Module 1)
+}
+
+function draw() {
+  renderer.render(scene, camera);
+  labelRenderer.render(scene, camera);
 }
 
 function frame() {
   // ...update...
-  renderer.render(scene, camera);
-  labelRenderer.render(scene, camera);
+  draw();
 }
 \`\`\`
 
@@ -2743,7 +2822,7 @@ There are three places to put text, and each suits a different job. Plain HTML l
 
 ## Doing the projection yourself
 
-\`CSS2DRenderer\` uses the same maths you can call directly. \`vector.project(camera)\` converts a world position to NDC, where x and y run from -1 to 1 and z is between -1 and 1 when the point lies between the near and far planes. Converting to CSS pixels is the reverse of the picking conversion from Module 3: \`left = (x + 1) / 2 × width\`, \`top = (1 - y) / 2 × height\`. This is useful for off-screen indicators, such as an arrow at the screen edge pointing towards an unseen objective.
+\`CSS2DRenderer\` uses the same maths you can call directly. \`vector.project(camera)\` converts a world position to NDC, where x and y run from -1 to 1 and z is between -1 and 1 when the point lies between the near and far planes. Converting to CSS pixels is the reverse of the picking conversion from Module 3: \`left = (x + 1) / 2 × width\`, \`top = (1 - y) / 2 × height\`. This is useful for off-screen indicators, such as an arrow at the screen edge pointing towards an unseen objective. For a point behind the camera, x and y come out mirrored, so negate both before you place the arrow. A z above 1 can also mean "beyond the far plane", so test for it with \`point.clone().applyMatrix4(camera.matrixWorldInverse).z > 0\`, which is true only behind the camera.
 
 ## Common mistakes
 
@@ -2755,7 +2834,7 @@ There are three places to put text, and each suits a different job. Plain HTML l
           keyTerms: [
             { term: "HUD", definition: "Heads-up display: on-screen status such as score, time and health, drawn over the game view." },
             { term: "CSS2DRenderer", definition: "A three.js add-on that positions HTML elements at the screen positions of CSS2DObjects." },
-            { term: "Fallback content", definition: "Content inside a canvas element that is shown only when the canvas cannot be rendered." },
+            { term: "Fallback content", definition: "Content inside a canvas element, shown only without canvas support or scripting; assistive technology can read it at any time." },
           ],
           exercise: {
             type: "code",
@@ -2782,6 +2861,7 @@ There are three places to put text, and each suits a different job. Plain HTML l
               { name: "NDC top-left maps to (0, 0)", check: "(() => { const s = ndcToScreen({ x: -1, y: 1, z: 0 }, 800, 600); return s.left === 0 && s.top === 0 && s.visible; })()" },
               { name: "y is flipped", check: "(() => { const s = ndcToScreen({ x: 0, y: -0.5, z: 0 }, 800, 600); return s.top === 450; })()" },
               { name: "points behind the camera are hidden", check: "ndcToScreen({ x: 0, y: 0, z: 1.2 }, 800, 600).visible === false" },
+              { name: "points in front of the near plane are hidden", check: "ndcToScreen({ x: 0, y: 0, z: -1.2 }, 800, 600).visible === false" },
               { name: "points off-screen are hidden", check: "ndcToScreen({ x: 1.5, y: 0, z: 0.3 }, 800, 600).visible === false" },
             ],
             hints: ["This is the picking conversion run backwards.", "Check all three components for visibility."],
@@ -2801,7 +2881,7 @@ There are three places to put text, and each suits a different job. Plain HTML l
                 "Correct: the overlay is catching pointer events meant for the canvas.",
                 "That hides the HUD behind the canvas.",
                 "aria-hidden affects assistive technology, not pointer hit-testing.",
-                "Content inside a canvas is fallback content and is not shown when WebGL works.",
+                "Content inside a canvas is fallback content, so players would not see it on the page.",
               ],
               explain: "Overlays receive pointer events by default. pointer-events: none lets them pass through to the canvas.",
             },
@@ -2891,7 +2971,7 @@ const transitions = {
 
 const onEnter = {
   paused: () => { showMenu("#pause-menu"); announce("Paused"); },
-  playing: () => { hideMenus(); canvas.focus(); },
+  playing: () => { pressed.clear(); hideMenus(); canvas.focus(); },   // drop stale presses
   levelComplete: () => { saveBestTime(); showMenu("#results"); },
 };
 const onExit = {
@@ -2924,14 +3004,21 @@ The frame loop asks the machine what to do:
 function frame(timestamp) {
   timer.update(timestamp);
   const dt = Math.min(timer.getDelta(), 0.1);
+  if (consumePressed("pause")) send(store.get().screen === "paused" ? "resume" : "pause");
   const screen = store.get().screen;
-  if (screen === "playing") stepper.advance(dt, simulate);   // gameplay only while playing
+  if (screen === "playing") {                                // gameplay only while playing
+    const { alpha } = stepper.advance(dt, (step) => {
+      savePreviousState();
+      simulate(step);
+    });
+    syncVisuals(alpha);
+  }
   animateDecorations(dt, screen);                             // menus can still have motion
   renderer.render(activeScene, camera);
 }
 \`\`\`
 
-Paused means "no simulation steps", not "no rendering". The scene stays visible behind a translucent menu, and decorative motion can continue or stop according to the reduced-motion setting. Input actions are also routed by screen. In \`playing\`, arrow keys tilt the board. In a menu, they move focus between buttons, and the browser handles that if the buttons are real.
+\`stepper\` is \`createFixedStepper(STEP, MAX_STEPS)\` from Module 2, so the marble still moves smoothly between steps. Paused means "no simulation steps", not "no rendering". The scene stays visible behind a translucent menu, and decorative motion can continue or stop according to the reduced-motion setting. Input actions are also routed by screen. In \`playing\`, arrow keys tilt the board. On any other screen, ignore every game key except Escape. The frame callback consumes \`pause\`, not the simulation, because no steps run while the game is paused. In a menu, Tab moves focus between buttons, and the browser handles that if the buttons are real. Moving between them with arrow keys needs your own code.
 
 ## Saving what matters
 
@@ -3011,6 +3098,7 @@ Passing \`storage\` in as an argument, instead of using \`localStorage\` directl
               { name: "enter and exit hooks run in order", check: "(() => { const log = []; const m = createScreenMachine({ playing: { pause: 'paused' } }, 'playing', { exit: { playing: () => log.push('exit playing') }, enter: { paused: () => log.push('enter paused') } }); m.send('pause'); return log.join('|') === 'exit playing|enter paused'; })()" },
               { name: "history records each state entered", check: "(() => { const t = { title: { start: 'playing' }, playing: { pause: 'paused' }, paused: { resume: 'playing' } }; const m = createScreenMachine(t, 'title'); m.send('start'); m.send('pause'); m.send('resume'); m.send('start'); return m.history().join(',') === 'title,playing,paused,playing'; })()" },
               { name: "rejected events run no hooks", check: "(() => { let ran = false; const m = createScreenMachine({ title: { start: 'playing' } }, 'title', { exit: { title: () => { ran = true; } } }); m.send('quit'); return ran === false; })()" },
+              { name: "the enter hook sees the new state", check: "(() => { let seen = ''; const m = createScreenMachine({ title: { start: 'playing' } }, 'title', { enter: { playing: () => { seen = m.state(); } } }); m.send('start'); return seen === 'playing'; })()" },
             ],
             hints: ["Look up transitions[current][event]; undefined means not allowed.", "Default hooks to {} so missing hooks are safe."],
           },
@@ -3077,7 +3165,7 @@ A grid of characters is easy to read, to diff in version control and to edit in 
 #########
 #S..*..o#
 #.##.##.#
-#*..o..*#
+#*.....*#
 #.##.##.#
 #o..*..G#
 #########
@@ -3126,28 +3214,53 @@ function buildWalls(level, board) {
     color.setHSL(0.6, 0.1, 0.5 + ((cell.col * 7 + cell.row * 3) % 5) * 0.03);
     mesh.setColorAt(i, color);                 // subtle variation, same draw call
   });
-  mesh.instanceMatrix.needsUpdate = true;
+  mesh.instanceMatrix.needsUpdate = true;      // needed for changes after the first draw
   if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
   mesh.computeBoundingSphere();                // so culling and raycasts use the real extent
-  mesh.castShadow = true;
+  mesh.castShadow = true;                      // needs renderer.shadowMap.enabled (Module 6)
   mesh.receiveShadow = true;
   board.add(mesh);
   return mesh;
 }
 \`\`\`
 
-For the grid above, that is 36 wall tiles in **one** draw call instead of 36. The colour formula uses only the cell's coordinates, so the variation is identical on every load, with no random numbers. \`computeBoundingSphere\` matters because the bounding sphere is computed from the geometry and the current instance matrices the first time it is needed, and then kept. If you change matrices after that, for example after the mesh has been drawn once, the old sphere stays, and frustum culling may hide the whole set of walls while some are still in view. Calling it after every change of matrices is a safe habit. A raycast against the mesh reports \`instanceId\`, which indexes \`walls\` to tell you which tile was hit.
+For the grid above, that is 36 wall tiles in **one** draw call instead of 36. The colour formula uses only the cell's coordinates, so the variation is identical on every load, with no random numbers. \`computeBoundingSphere\` matters because the bounding sphere is computed from the geometry and the current instance matrices the first time it is needed, and then kept. If you change matrices after that, for example after the mesh has been drawn once, the old sphere stays, and frustum culling may hide the whole set of walls while some are still in view. Calling it after every change of matrices is a safe habit. A raycast against the mesh reports \`instanceId\`, which indexes \`walls\` to tell you which tile was hit. When the level unloads, call \`mesh.dispose()\`, which frees the instance buffers. \`renderer.info.memory\` doesn't count them (Module 2).
 :::
+
+## Which tile is the marble on?
+
+\`buildWalls\` and the code below need \`level.cells\`, a list of every cell in reading order. The exercise's parser doesn't build one, so add \`cells: []\` to its result and one line inside its inner loop, after \`p\` is set:
+
+\`\`\`javascript
+const TYPES = { "#": "wall", ".": "floor", o: "hole", "*": "gem", S: "start", G: "goal" };
+out.cells.push({ type: TYPES[ch], col, row, ...p });
+\`\`\`
+
+The inverse formula then finds the tile under a point. A marble falls when its **centre** is over a hole:
+
+\`\`\`javascript
+function tileAt(level, x, z) {
+  const col = Math.round(x / TILE + (level.cols - 1) / 2);
+  const row = Math.round(z / TILE + (level.rows - 1) / 2);
+  return level.cells[row * level.cols + col];
+}
+
+// at the end of each simulation step
+if (tileAt(level, marble.curr.x, marble.curr.z)?.type === "hole") respawn();
+\`\`\`
+
+\`respawn\` copies the start position into both \`marble.prev\` and \`marble.curr\`, sets the velocity to zero and counts a fall. If you reset only \`curr\`, interpolation slides the marble back across the board.
 
 ## Testing levels like code
 
-Because levels are data and the parser is plain JavaScript, you can test every level in Node before anyone plays it. A useful test parses each file and then runs a **flood fill** from the start cell across floor, gem and goal cells, treating walls and holes as blocked. If the fill does not reach the goal and every gem, the level is unwinnable, and the test fails with the level's name. That one check catches the most common authoring error, a gem sealed behind a wall, every time you edit a grid. The same idea extends to other rules you care about, such as a minimum distance between the start and the first hole, or a cap on level size for performance.
+Because levels are data and the parser is plain JavaScript, you can test every level in Node before anyone plays it. A useful test parses each file and then runs a **flood fill** from the start cell across floor, gem and goal cells, treating walls and holes as blocked. If the fill does not reach the goal and every gem, the level is unwinnable, and the test fails with the level's name. That one check catches the most common authoring error, a gem sealed behind a wall, every time you edit a grid. The grid above passes: the goal and all four gems can be reached without crossing a hole. The same idea extends to other rules you care about, such as a minimum distance between the start and the first hole, or a cap on level size for performance.
 
 Floors work the same way, with a second \`InstancedMesh\` for floor tiles. Holes are simply cells with no floor instance. Gems are few and animated individually, so ordinary meshes are fine. If a tile changes during play, such as a breaking floor, update its matrix with \`setMatrixAt\` and set \`needsUpdate\` again. To hide one instance cheaply, scale its matrix to zero.
 
 ## Common mistakes
 
-- **Forgetting \`instanceMatrix.needsUpdate = true\`.** The instances stay at their old (often identity) positions, piled at the origin.
+- **Forgetting \`setMatrixAt\`.** A new \`InstancedMesh\` gives every instance the identity matrix, so tiles you never place pile up at the origin.
+- **Changing matrices without \`instanceMatrix.needsUpdate = true\`.** The first draw uploads the matrices anyway. After that, the GPU keeps the old ones until you set this flag. Setting it in the build code too is a harmless habit.
 - **Skipping \`computeBoundingSphere()\`.** If matrices change after the first draw, all instances vanish together when the stale bound leaves the view.
 - **Off-by-half centring.** Use \`(cols - 1) / 2\`, not \`cols / 2\`, or the board is shifted by half a tile.
 - **No validation.** A level with no start crashes deep in the gameplay code. Fail early with a message.
@@ -3155,7 +3268,7 @@ Floors work the same way, with a second \`InstancedMesh\` for floor tiles. Holes
           keyTerms: [
             { term: "Data-driven level", definition: "A level described by data (text or JSON) that generic code turns into a scene." },
             { term: "setMatrixAt", definition: "The InstancedMesh method that sets one instance's transform matrix." },
-            { term: "instanceMatrix.needsUpdate", definition: "The flag that tells three.js to upload changed instance matrices to the GPU." },
+            { term: "instanceMatrix.needsUpdate", definition: "The flag that tells three.js to upload instance matrices you changed after the first draw." },
           ],
           exercise: {
             type: "code",
@@ -3210,10 +3323,13 @@ Throw an \`Error\` if rows have different lengths, if there is not exactly one \
               { name: "counts rows and columns", check: "(() => { const l = parseLevel('#####\\n#S*G#\\n#####', 1); return l.cols === 5 && l.rows === 3; })()" },
               { name: "centres the grid on the origin", check: "(() => { const l = parseLevel('#####\\n#S*G#\\n#####', 1); return l.gems.length === 1 && l.gems[0].x === 0 && l.gems[0].z === 0; })()" },
               { name: "applies the tile size", check: "(() => { const l = parseLevel('#####\\n#S*G#\\n#####', 2); return l.start.x === -2 && l.goal.x === 2 && l.walls[0].x === -4 && l.walls[0].z === -2; })()" },
-              { name: "collects walls and holes in reading order", check: "(() => { const l = parseLevel('#o#\\nS.G\\n###', 1); return l.walls.length === 5 && l.holes.length === 1 && l.holes[0].x === 0 && l.holes[0].z === -1; })()" },
+              { name: "collects walls and holes in reading order", check: "(() => { const l = parseLevel('#o#\\nS.G\\n###', 1); return l.walls.length === 5 && l.holes.length === 1 && l.holes[0].x === 0 && l.holes[0].z === -1 && l.walls.map((w) => (w.x + 0) + ',' + (w.z + 0)).join(' ') === '-1,-1 1,-1 -1,1 0,1 1,1'; })()" },
               { name: "ignores surrounding blank lines", check: "(() => { const l = parseLevel('\\n###\\n#SG\\n###\\n', 1); return l.rows === 3; })()" },
               { name: "rejects ragged rows", check: "(() => { try { parseLevel('###\\n#SG#\\n###', 1); return false; } catch (e) { return e instanceof Error; } })()" },
               { name: "rejects two starts", check: "(() => { try { parseLevel('#S#\\nSG.', 1); return false; } catch (e) { return true; } })()" },
+              { name: "rejects a missing start", check: "(() => { try { parseLevel('###\\n#.G\\n###', 1); return false; } catch (e) { return true; } })()" },
+              { name: "rejects a missing goal", check: "(() => { try { parseLevel('###\\n#S.\\n###', 1); return false; } catch (e) { return true; } })()" },
+              { name: "rejects two goals", check: "(() => { try { parseLevel('####\\n#SGG\\n####', 1); return false; } catch (e) { return true; } })()" },
               { name: "rejects unknown characters", check: "(() => { try { parseLevel('#S#\\n#GX', 1); return false; } catch (e) { return true; } })()" },
             ],
             hints: [
@@ -3226,19 +3342,19 @@ Throw an \`Error\` if rows have different lengths, if there is not exactly one \
               type: "single",
               prompt: "Your InstancedMesh of 40 floor tiles renders every tile at the board's centre. What did the build code most likely forget?",
               options: [
+                "Calling setMatrixAt for each instance",
                 "Setting instanceMatrix.needsUpdate to true",
-                "Calling setColorAt for each instance",
                 "Creating 40 materials, one per instance",
-                "Adding the mesh to a Group",
+                "Calling computeBoundingSphere after the loop",
               ],
               answer: 0,
               feedback: [
-                "Correct: without it the matrices you set are never uploaded, so instances keep identity transforms.",
-                "Instance colours are optional.",
-                "Instancing shares one material; per-instance materials are not possible.",
-                "Parenting is unrelated to instance positions.",
+                "Correct: a new InstancedMesh fills every matrix with the identity, so instances you never place all sit at the origin.",
+                "The first draw uploads the matrices anyway; the flag is needed when you change them after the mesh has been drawn.",
+                "Instancing shares one material, and materials don't set positions.",
+                "A stale bound can make the whole mesh vanish from view; it doesn't move any tile.",
               ],
-              explain: "setMatrixAt writes to a CPU-side buffer; needsUpdate tells three.js to upload it to the GPU.",
+              explain: "setMatrixAt places each instance; until you call it, an instance keeps the identity matrix. Set needsUpdate when you change matrices after the first draw.",
             },
             {
               type: "fill",
@@ -3250,7 +3366,7 @@ Throw an \`Error\` if rows have different lengths, if there is not exactly one \
           takeaways: [
             "Describe levels as data (text grids plus JSON settings) and validate them with clear errors on load.",
             "Map cells to world space with (index - (count - 1) / 2) * tile so the level is centred.",
-            "Render repeated tiles with InstancedMesh: setMatrixAt, instanceMatrix.needsUpdate and computeBoundingSphere.",
+            "Render repeated tiles with InstancedMesh: setMatrixAt places them, needsUpdate uploads later changes, computeBoundingSphere keeps culling right, and dispose frees the buffers.",
           ],
           resources: [
             { title: "InstancedMesh (three.js docs)", url: "https://threejs.org/docs/pages/InstancedMesh.html", note: "setMatrixAt, setColorAt, count" },
@@ -3370,7 +3486,7 @@ Throw an \`Error\` if rows have different lengths, if there is not exactly one \
           objectives: [
             "Provide keyboard, pointer and gamepad alternatives for every action",
             "Respect reduced motion, keep the HUD readable and announce game events with aria-live",
-            "Provide canvas fallback content and pause on visibilitychange and blur",
+            "Show a clear message when WebGL 2 is missing, and pause on visibilitychange and blur",
           ],
           body: `A canvas is a picture. Screen readers cannot see inside it, keyboards cannot focus things in it, and the browser's text-size settings do not change it. Making a three.js game accessible means building the parts people interact with out of things the browser already makes accessible, and designing the 3D part so that more people can play it. The principles (remappable controls, readable information, motion options, captions, difficulty options) are taught in [Game Design and Gameplay Programming](#/course/game-design-gameplay-programming). This lesson is the implementation checklist for a web game. Check each item in your own project with a keyboard, a screen reader and the settings of your system.
 
@@ -3402,7 +3518,7 @@ An \`aria-live="polite"\` region tells screen readers to read changes when the u
 
 ## Fallback content and errors
 
-Text inside the \`<canvas>\` element is shown only when the canvas cannot render. That covers very old browsers. In r187, \`WebGLRenderer\` throws if it cannot create a WebGL 2 context, so catch that and show a clear message in the page as well:
+Text inside the \`<canvas>\` element appears only without canvas support or scripting. It does **not** appear when WebGL fails, and a screen reader can read it while the game runs, so never put an error message there (Module 5). In r187, \`WebGLRenderer\` throws if it cannot create a WebGL 2 context. Catch that and show a visible message in the page:
 
 :::example Worked example: starting safely, pausing politely
 \`\`\`javascript
@@ -3413,6 +3529,7 @@ try {
   document.querySelector("#no-webgl").hidden = false;   // "This game needs WebGL 2..."
   console.warn("WebGL 2 unavailable", error);
 }
+if (renderer) renderer.setAnimationLoop(frame);          // no renderer, no loop
 
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) machine.send("hidden");           // playing -> paused
@@ -3423,7 +3540,7 @@ window.addEventListener("blur", () => {
 });
 \`\`\`
 
-The game logic does not depend on the renderer existing, so menus, settings and saved times still work when WebGL fails, and the message tells the player why there is no picture. Pausing on \`visibilitychange\` and \`blur\` means a player who answers a message or switches apps returns to a paused game rather than a lost level. The state machine (Module 5) ignores \`hidden\` when the game is not in \`playing\`, so the same handler is safe on the title screen.
+The game logic does not depend on the renderer existing, so menus, settings and saved times still work when WebGL fails, and the message tells the player why there is no picture. Every other use of \`renderer\` needs the same check, including the resize handler and the label renderer. Pausing on \`visibilitychange\` and \`blur\` means a player who answers a message or switches apps returns to a paused game rather than a lost level. The state machine (Module 5) ignores \`hidden\` when the game is not in \`playing\`, so the same handler is safe on the title screen.
 :::
 
 ## Focus and menus
@@ -3456,9 +3573,10 @@ When a menu opens, move focus to its first control. When it closes, return focus
               { text: "Camera shake and zooms disabled when reduced motion is on", category: "Motion sensitivity" },
               { text: "Menu transitions become fades instead of swoops", category: "Motion sensitivity" },
               { text: "The game pauses on visibilitychange and stays paused", category: "Attention and interruptions" },
-              { text: "Short aria-live announcements for gems and level completion", category: "Attention and interruptions" },
+              { text: "The level timer stops while any menu is open", category: "Attention and interruptions" },
+              { text: "Short aria-live announcements for gems and level completion", category: "Vision and reading" },
             ],
-            explain: "Alternatives and tuning remove motor barriers; readable, non-colour-only text helps vision and reading; reduced motion helps people affected by movement; pausing and concise announcements help players who are interrupted or who follow the game through a screen reader.",
+            explain: "Alternatives and tuning remove motor barriers; readable text, signals that don't rely on colour, and announcements for screen readers help with vision and reading; reduced motion helps people affected by movement; pausing and a stopped timer help players who are interrupted or need a break.",
           },
           check: [
             {
@@ -3472,7 +3590,7 @@ When a menu opens, move focus to its first control. When it closes, return focus
               ],
               answer: 0,
               feedback: [
-                "Correct: catch it and show your own message alongside the canvas fallback content.",
+                "Correct: catch it and show your own visible message in the page.",
                 "r187's WebGLRenderer requests WebGL 2 only.",
                 "Automatic backend fallback is a WebGPURenderer feature, and it goes from WebGPU to WebGL 2, not the reverse.",
                 "It throws instead, which is why you can detect the failure.",
@@ -3552,7 +3670,9 @@ A texture costs width × height × 4 bytes, and roughly a third more with mipmap
 
 ## Shadows
 
-Every light with \`castShadow = true\` renders the shadow-casting objects **again**, from the light's point of view, into a shadow map. Two shadowed lights mean roughly two extra scene passes. Keep it to one shadow-casting directional light. Fit its \`shadow.camera\` bounds tightly around the play area, so the \`shadow.mapSize\` pixels are not spread over empty space. Mark only objects that need it with \`castShadow\` and \`receiveShadow\`. If nothing that casts shadows moves, set \`renderer.shadowMap.autoUpdate = false\` and set \`renderer.shadowMap.needsUpdate = true\` once after building the level. And offer a "shadows off" setting for weaker devices.
+Shadows are **off** until you set \`renderer.shadowMap.enabled = true\`. You also need a light with \`castShadow = true\`, meshes that cast (\`castShadow\`) and meshes that show shadows (\`receiveShadow\`).
+
+Every light with \`castShadow = true\` then renders the shadow-casting objects **again**, from the light's point of view, into a shadow map. Two shadowed lights mean roughly two extra scene passes. Keep it to one shadow-casting directional light. Fit its \`shadow.camera\` bounds tightly around the play area, so the \`shadow.mapSize\` pixels are not spread over empty space. Mark only objects that need it with \`castShadow\` and \`receiveShadow\`. If nothing that casts shadows moves, set \`renderer.shadowMap.autoUpdate = false\` and set \`renderer.shadowMap.needsUpdate = true\` once after building the level. And offer a "shadows off" setting for weaker devices; \`sun.castShadow = false\` removes the shadow and its extra pass.
 
 ## Garbage in the loop
 
@@ -3594,6 +3714,7 @@ If each burst ends before the next begins, \`created\` stays at 8 however many g
 
 - **Optimising before measuring.** Check \`renderer.info\` and a Performance recording first.
 - **A mesh per repeated object.** Instance or merge.
+- **No shadows at all.** \`renderer.shadowMap.enabled\` is still \`false\`, its default.
 - **Every light casts shadows.** Use one shadow caster with a tight shadow camera, and offer a toggle.
 - **Huge textures for small surfaces.** Size them to their on-screen footprint.
 - **\`new Vector3()\` in update functions.** Reuse temporaries and pool short-lived objects.`,
@@ -3731,9 +3852,8 @@ for (const wall of level.wallBoxes) debug.add(new THREE.Box3Helper(wall, 0xff4d6
 Tuning values such as tilt speed, friction or camera distance by editing code and reloading is slow. three.js ships the **lil-gui** library in its add-ons folder:
 
 \`\`\`javascript
-import GUI from "three/addons/libs/lil-gui.module.min.js";
-
 if (new URLSearchParams(location.search).has("debug")) {
+  const { default: GUI } = await import("three/addons/libs/lil-gui.module.min.js");
   const gui = new GUI({ title: "Tuning" });
   gui.add(tuning, "maxTilt", 0.05, 0.4, 0.01);
   gui.add(tuning, "friction", 0, 3, 0.05);
@@ -3741,7 +3861,7 @@ if (new URLSearchParams(location.search).has("debug")) {
 }
 \`\`\`
 
-Loading it only with \`?debug\` in the URL keeps it out of players' way. Once you find good numbers, copy them back into your tuning data.
+Importing it inside the \`if\` means only a page opened with \`?debug\` in the URL downloads it. A normal \`import\` at the top of the file also works, but then every player downloads the library. Once you find good numbers, copy them back into your tuning data.
 
 ## The DevTools Performance panel
 
@@ -3775,7 +3895,73 @@ three.js also includes \`WebGPURenderer\`, imported from \`"three/webgpu"\`. The
 
 ## Preparing the capstone
 
-The capstone asks for a small, original 3D web game. The suggested concept is a tilting board that rolls a marble through levels loaded from text grids. You will use every module: a resizing renderer (1), a fixed-step loop with \`Timer\` and disposal between levels (2), keyboard, pointer and gamepad actions (3), damping and hand-written sphere-versus-box collision (4), an HTML HUD, menus, a state machine and InstancedMesh levels (5), and accessibility, \`renderer.info\` checks and debug helpers (6). Keep rules in plain modules you can test with \`node --test\`, and expose a small \`window.__game\` hook so a headless browser test can drive the game.
+The capstone asks for a small, original 3D web game. The suggested concept is a tilting board that rolls a marble through levels loaded from text grids. You will use every module: a resizing renderer (1), a fixed-step loop with \`Timer\` and disposal between levels (2), keyboard, pointer and gamepad actions (3), damping and hand-written sphere-versus-box collision (4), an HTML HUD, menus, a state machine and InstancedMesh levels (5), and accessibility, \`renderer.info\` checks and debug helpers (6). 
+### Test the rules in Node
+
+Keep rules in plain modules. Node.js has a test runner built in, so a test file needs no library. Add \`"type": "module"\` to \`package.json\`, then run \`node --test\`:
+
+\`\`\`javascript
+// test/level.test.js
+import test from "node:test";
+import assert from "node:assert/strict";
+import { parseLevel } from "../src/level.js";
+
+test("reads walls and the start", () => {
+  const level = parseLevel("#####\\n#S*G#\\n#####", 1);
+  assert.equal(level.walls.length, 12);
+  assert.deepEqual(level.start, { x: -1, z: 0 });
+});
+
+test("rejects a level with no start", () => {
+  assert.throws(() => parseLevel("###\\n#.G\\n###", 1), /start/);
+});
+\`\`\`
+
+### Test the game in a headless browser
+
+Give the test a small, safe way in. \`snapshot\` returns a copy, so a test can't change the game by accident:
+
+\`\`\`javascript
+window.__game = {
+  snapshot: () => structuredClone({ ...store.get(), marble: { x: marble.curr.x, z: marble.curr.z } }),
+  step(dt) {                                     // move time on without waiting
+    for (let i = Math.round(dt / STEP); i > 0; i--) { savePreviousState(); simulate(STEP); }
+  },
+};
+\`\`\`
+
+Install Playwright with \`npm install --save-dev playwright\` and \`npx playwright install chromium\`. Start your local server, then run this with \`node e2e/smoke.mjs\`. Keep it out of the \`test\` folder, because \`node --test\` runs every script in there:
+
+\`\`\`javascript
+// e2e/smoke.mjs
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+
+const browser = await chromium.launch({ headless: true });
+try {
+  const page = await browser.newPage();
+  const errors = [];
+  page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
+  page.on("pageerror", (e) => errors.push(e.message));
+
+  await page.goto("http://localhost:8000/");
+  await page.getByRole("button", { name: "Start" }).click();
+  await page.waitForFunction(() => window.__game.snapshot().screen === "playing");
+
+  const before = await page.evaluate(() => window.__game.snapshot().marble);
+  await page.keyboard.down("ArrowRight");
+  await page.waitForTimeout(2000);
+  await page.keyboard.up("ArrowRight");
+  const after = await page.evaluate(() => window.__game.snapshot().marble);
+
+  assert.ok(after.x > before.x + 0.1, "the marble should roll right");
+  assert.deepEqual(errors, []);
+} finally {
+  await browser.close();
+}
+\`\`\`
+
+The script listens for errors before it loads the page, waits for a state instead of guessing a delay, and compares two snapshots. Choose a level with open floor to the right of the start.
 
 When you finish, compare engines in [Godot Game Development](#/course/godot-game-development) or [Unity Game Development with C#](#/course/unity-game-development-csharp), and deepen design in [Game Design and Gameplay Programming](#/course/game-design-gameplay-programming).
 
@@ -3998,13 +4184,13 @@ scene.add(new THREE.Mesh(merged, rockMaterial));`,
     title: "Tilt Labyrinth: an original marble-board game in three.js",
     brief: `Design and build **Tilt Labyrinth**, a small, original 3D web game in three.js r187. The player tilts a floating board to roll a marble through a maze, collects every gem, avoids the holes, and reaches the exit before the clock runs long. The board, the levels and the look are yours to invent. Use primitives and procedural shapes only. If you want to change the concept (for example, a hovercraft on a tilting raft, or a ball-in-a-cube puzzle), keep the same technical requirements and keep it original.
 
-Build it as a static site: \`index.html\` with an import map pinned to \`three@0.187.0\`, plus ES modules. Keep the rules in plain JavaScript modules with no three.js or DOM imports (level parsing, tilt physics, collision, the screen state machine, the store, best-time storage), and test those modules with \`node --test\`. The rendering module reads the state and draws it.
+Build it as a static site: \`index.html\` with an import map pinned to \`three@0.187.0\`, plus ES modules. Module 2 shows how tilt becomes acceleration, and Module 5 shows how to find the tile under the marble. Keep the rules in plain JavaScript modules with no three.js or DOM imports (level parsing, tilt physics, collision, the screen state machine, the store, best-time storage), and test those modules with \`node --test\`. The rendering module reads the state and draws it.
 
 Levels are text grids (\`#\` wall, \`.\` floor, \`o\` hole, \`*\` gem, \`S\` start, \`G\` goal) parsed and validated on load, at least three of them, rendered with \`InstancedMesh\`. The marble's collision against walls is your own sphere-versus-box code with a push-out and velocity response, on a fixed timestep driven by \`renderer.setAnimationLoop\` and \`THREE.Timer\`. The game must be playable with the keyboard alone, with a pointer alone, and with a gamepad, and it must include an HTML HUD, a pause and settings menu, reduced-motion support, live-region announcements and best times saved in \`localStorage\`.
 
-Finally, expose \`window.__game\` with a \`snapshot()\` of the state and a \`step(dt)\` helper, and write a headless Playwright script that loads the game from a local static server, fails on console errors, starts a level, holds a key for a few seconds and asserts that the marble moved. A reference implementation for instructors lives in the course production folder; build your own rather than copying it.`,
+Finally, expose \`window.__game\` with a \`snapshot()\` of the state and a \`step(dt)\` helper, and write a headless Playwright script that loads the game from a local static server, fails on console errors, starts a level, holds a key for a few seconds and asserts that the marble moved. The last lesson shows a short example of each.`,
     requirements: [
-      "index.html loads three r187 through an import map (or a bundler pinned to three@0.187.0), and the canvas element contains fallback text; a caught WebGL 2 failure shows a clear message while menus and settings still work.",
+      "index.html loads three r187 through an import map (or a bundler pinned to three@0.187.0), and the canvas has an accessible name and a short text description that is true whether or not the game runs; a caught WebGL 2 failure shows a clear message while menus and settings still work.",
       "The renderer and camera resize with their container using a ResizeObserver or a size check, with the pixel ratio capped at 2.",
       "The loop uses renderer.setAnimationLoop and THREE.Timer (not Clock), runs gameplay on a fixed step with a cap on steps per frame, and interpolates or otherwise displays state smoothly.",
       "At least three levels are loaded from text grids, validated (one start, one goal, rectangular, known characters) and rendered with InstancedMesh for floors and walls.",
@@ -4073,7 +4259,7 @@ Finally, expose \`window.__game\` with a \`snapshot()\` of the state and a \`ste
         title: "Polish, measurement and automated test",
         description: "Add a debug flag with helpers and lil-gui, check renderer.info.memory across level changes, handle context loss, expose window.__game, and write the headless Playwright test.",
         checks: [
-          "renderer.info.memory returns to the same counts after playing through all levels and back",
+          "renderer.info.memory returns to the same counts after playing through all levels and back, and every InstancedMesh is disposed on unload",
           "renderer.forceContextLoss() shows a notice and pauses; forceContextRestore() lets you resume",
           "The Playwright script passes headlessly against a local static server",
         ],
@@ -4171,7 +4357,7 @@ Finally, expose \`window.__game\` with a \`snapshot()\` of the state and a \`ste
         },
       },
     ],
-    estimatedMinutes: 600,
+    estimatedMinutes: 1200,
     stretch: [
       "Add a level editor page that writes the text grid format and validates reachability with a flood fill.",
       "Add a ghost replay of the best run by recording fixed-step inputs and replaying them deterministically.",
@@ -4396,7 +4582,7 @@ Finally, expose \`window.__game\` with a \`snapshot()\` of the state and a \`ste
 mesh.instanceMatrix.____ = true;
 mesh.computeBoundingSphere();`,
         accept: ["needsUpdate"],
-        explain: "Setting instanceMatrix.needsUpdate tells three.js to upload the matrices before the next render.",
+        explain: "Setting instanceMatrix.needsUpdate tells three.js to upload the changed matrices at the next render. Without it, a mesh that has already been drawn keeps its old positions.",
       },
       {
         type: "fill",

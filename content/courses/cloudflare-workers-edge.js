@@ -10,7 +10,7 @@ export default {
 
 This course teaches the platform-specific depth. You will write Workers with the standard \`fetch\` handler, run them locally with Wrangler and the \`workerd\` runtime, and learn when to reach for KV, D1, R2 or Durable Objects. You will protect secrets, verify tokens with the Web Crypto API, add rate limiting, cache responses at the edge, test your code and roll out new versions gradually.
 
-The Worker examples in the lesson bodies were run locally under \`wrangler dev\`; the few that need a real account (deployments, jurisdictions) or a package not used here (the Vitest plugin) are explained rather than run, and the lessons say so. In-app exercises are pure JavaScript functions over plain objects that model the real \`Request\` and \`Response\`, plus SQL on SQLite for D1. The capstone is an edge link shortener with D1, KV, authenticated admin routes, rate limiting and tests, and it runs entirely on your own machine without a paid account.
+The Worker examples in the lesson bodies were run locally in the Workers runtime; the few that need a real account (deployments, jurisdictions) or a package not used here (the Vitest plugin) are explained rather than run, and the lessons say so. In-app exercises are pure JavaScript functions over plain objects that model the real \`Request\` and \`Response\`, plus SQL on SQLite for D1. The capstone is an edge link shortener with D1, KV, authenticated admin routes, rate limiting and tests, and it runs entirely on your own machine without a paid account.
 
 Prices, quotas and limits change. Every number in this course is labelled "as of December 2026" and linked to the official page, so check the current page before you rely on it.`,
   school: "cs",
@@ -41,6 +41,7 @@ Prices, quotas and limits change. Every number in this course is labelled "as of
       "Comfortable with JavaScript functions, objects, promises and async/await",
       "Basic idea of HTTP requests, responses, methods and status codes",
       "Able to run Node.js and npm commands in a terminal",
+      "Basic SQL: CREATE TABLE, INSERT, and SELECT with WHERE, as taught in Databases and SQL",
     ],
   },
   resources: [
@@ -60,7 +61,7 @@ Prices, quotas and limits change. Every number in this course is labelled "as of
     { term: "Wrangler", definition: "Cloudflare's command-line tool for developing, testing, configuring and deploying Workers." },
     { term: "workerd", definition: "The open-source Workers runtime that Wrangler uses to run Workers locally." },
     { term: "CPU time", definition: "Time the processor spends executing your code, excluding time spent waiting for network or storage." },
-    { term: "Subrequest", definition: "An outgoing request a Worker makes while handling a request, such as a fetch to an API." },
+    { term: "Subrequest", definition: "A request a Worker makes while handling a request: a fetch to an API, or a call to a Cloudflare service such as KV, D1 or R2." },
     { term: "KV", definition: "Workers KV, a global, eventually consistent key-value store optimised for frequent reads." },
     { term: "D1", definition: "Cloudflare's serverless SQL database built on SQLite." },
     { term: "R2", definition: "Cloudflare's object storage for files and blobs, with an S3-compatible API." },
@@ -265,7 +266,7 @@ Some work does not need to finish before the user sees a result: writing an anal
 \`ctx.waitUntil(promise)\` solves both problems. It tells the runtime to keep the Worker alive until the promise settles. As of December 2026, the [Context API docs](https://developers.cloudflare.com/workers/runtime-apis/context/) say HTTP-triggered Workers can continue for up to 30 seconds after the response is sent or the client disconnects. That budget is shared by every \`waitUntil\` call in the request, and promises still pending after it are cancelled.
 
 :::warning Misconception: "waitUntil makes background work reliable"
-It doesn't. \`waitUntil\` extends the life of one invocation; it does not retry on failure or survive a crash. For work that must happen, such as sending an email, put a message on a queue (Module 5) and let a consumer retry it.
+It doesn't. \`waitUntil\` extends the life of one invocation; it does not retry on failure or survive a crash. For work that must happen, such as sending an email, put a message on a queue (Module 5), where a consumer can retry it and a dead-letter queue can keep messages that still fail.
 :::
 
 ## ctx.passThroughOnException: failing open
@@ -463,8 +464,9 @@ Return an empty array for a clean config.`,
             tests: [
               { name: "clean config passes", check: "lintConfig({ name: 'a', main: 'src/index.js', compatibility_date: '2026-12-01', vars: { APP_ENV: 'prod' } }).length === 0" },
               { name: "flags missing date", check: "JSON.stringify(lintConfig({ name: 'a', main: 'm.js' })) === JSON.stringify(['missing compatibility_date'])" },
+              { name: "flags an empty name and main", check: "JSON.stringify(lintConfig({ name: '', main: '', compatibility_date: '2026-12-01' })) === JSON.stringify(['missing name', 'missing main'])" },
               { name: "rejects a badly formatted date", check: "lintConfig({ name: 'a', main: 'm.js', compatibility_date: '1/12/2026' }).includes('missing compatibility_date')" },
-              { name: "flags secret-looking vars", check: "JSON.stringify(lintConfig({ name: 'a', main: 'm.js', compatibility_date: '2026-12-01', vars: { API_KEY: 'x', MODE: 'y', jwt_secret: 'z' } })) === JSON.stringify(['possible secret in vars: API_KEY', 'possible secret in vars: jwt_secret'])" },
+              { name: "flags secret-looking vars", check: "JSON.stringify(lintConfig({ name: 'a', main: 'm.js', compatibility_date: '2026-12-01', vars: { API_KEY: 'x', MODE: 'y', jwt_secret: 'z', AUTH_TOKEN: 'a', DbPassword: 'b' } })) === JSON.stringify(['possible secret in vars: API_KEY', 'possible secret in vars: jwt_secret', 'possible secret in vars: AUTH_TOKEN', 'possible secret in vars: DbPassword'])" },
               { name: "reports problems in order", check: "JSON.stringify(lintConfig({})) === JSON.stringify(['missing name', 'missing main', 'missing compatibility_date'])" },
             ],
             hints: [
@@ -551,6 +553,7 @@ These figures come from the [Workers limits page](https://developers.cloudflare.
 | Duration (wall time), HTTP request | No limit | No limit |
 | Memory per isolate | 128 MB | 128 MB |
 | Subrequests per request | 50 | 10,000 |
+| Subrequests to Cloudflare services, per request | 1,000 | 10,000 |
 | Requests per day | 100,000 | No limit |
 | Simultaneous outgoing connections per request | 6 | 6 |
 | Worker size (uncompressed) | 64 MiB | 64 MiB |
@@ -560,7 +563,9 @@ Two details deserve attention. The request body limit depends on the Cloudflare 
 
 ## Subrequests
 
-A **subrequest** is any outgoing \`fetch\` your Worker makes while handling a request. On the Free plan, a Worker that loops over 60 product IDs and fetches each one separately fails partway through. The fix is usually a better API shape: one batched call, or a D1 query that returns all 60 rows at once.
+A **subrequest** is any \`fetch\` your Worker makes while handling a request, or any call to a Cloudflare service such as KV, D1 or R2. The limits page counts the two kinds separately: on the Free plan, 50 per request, plus 1,000 to Cloudflare services. Cache API calls share the smaller \`fetch\` allowance.
+
+On the Free plan, a Worker that loops over 60 product IDs and fetches each one separately fails partway through. The fix is usually a better API shape: one batched call, or a D1 query that returns all 60 rows at once. A loop of KV or D1 calls has more room, but it still has a limit, and each call adds waiting time.
 
 ## How pricing works
 
@@ -582,7 +587,7 @@ A hobby project expects 40,000 requests a day. Each request verifies a token (ab
 
 - Requests: 40,000 per day is under 100,000.
 - CPU: 3 ms is under the 10 ms Free limit, with room for slower inputs.
-- Subrequests: 1 per request is under 50.
+- Subrequests: 1 weather call per request is under 50, and 1 KV read is under the 1,000 allowed to Cloudflare services.
 
 It fits, with one caution: the KV free allowance is counted separately (as of December 2026, 100,000 reads per day), so 40,000 reads also fits. If traffic tripled, both the request limit and the KV read allowance would be exceeded, and that is the moment to consider Paid or to cache more aggressively.
 
@@ -595,7 +600,7 @@ It fits, with one caution: the KV free allowance is counted separately (as of De
           keyTerms: [
             { term: "CPU time", definition: "Time spent executing code; waiting on I/O does not count." },
             { term: "Wall time", definition: "Elapsed clock time for a request, including time spent waiting." },
-            { term: "Subrequest", definition: "An outgoing fetch made while handling a request; counted against a per-request limit." },
+            { term: "Subrequest", definition: "A fetch, or a call to a Cloudflare service such as KV or D1, made while handling a request; each kind has a per-request limit." },
           ],
           exercise: {
             type: "code",
@@ -645,16 +650,16 @@ The test data uses the Free plan figures from this lesson, as of December 2026.`
                 "Request all 80 records with one batched API call",
                 "Store the catalogue in D1 and read all rows with one query",
                 "Wrap each fetch in ctx.waitUntil so they no longer count",
-                "Increase compatibility_date to get a larger allowance",
+                "Move to Workers Paid, which has a larger allowance per request",
               ],
-              answers: [0, 1],
+              answers: [0, 1, 3],
               feedback: [
                 "Correct: one subrequest instead of 80 stays under the per-request limit.",
                 "Correct: one D1 query replaces the loop of fetches.",
                 "waitUntil changes timing, not counting; the subrequests are still made by this invocation.",
-                "Compatibility dates control runtime behaviour, not plan limits.",
+                "Correct: 80 calls fit within the Paid allowance, though each one still adds waiting time and cost.",
               ],
-              explain: "As of December 2026, the Free plan allows 50 subrequests per request. Reducing the number of calls is the durable fix.",
+              explain: "As of December 2026, the Free plan allows 50 fetch subrequests per request and Paid allows 10,000. Making fewer calls is the better fix, because it also makes the response faster.",
             },
           ],
           takeaways: [
@@ -723,14 +728,14 @@ The test data uses the Free plan figures from this lesson, as of December 2026.`
             options: [
               "Set it to today's date and update it deliberately later",
               "Leave it out so the newest behaviour always applies",
-              "Copy the date from the oldest tutorial you can find",
+              "Copy the date from your last project so both match",
               "Set it to a future date to get upcoming features early",
             ],
             answer: 0,
             feedback: [
               "Correct: start current, then change the date as a tested upgrade.",
               "Omitting it through the API defaults to the oldest date, the opposite of the newest behaviour.",
-              "An old date opts you out of years of fixes and features for no benefit.",
+              "That starts new code on old behaviour; each Worker has its own date, so nothing needs to match.",
               "Individual early features are enabled with compatibility flags, not a future date.",
             ],
             explain: "A current date gives you today's behaviour; old dates remain supported so nothing breaks over time.",
@@ -740,7 +745,7 @@ The test data uses the Free plan figures from this lesson, as of December 2026.`
             prompt: "Order these steps for running a new Worker with a D1 database locally.",
             items: [
               "Write wrangler.jsonc with name, main, compatibility_date and a d1_databases binding",
-              "Create a migration file in the migrations folder",
+              "Create a migration file for that database with wrangler d1 migrations create",
               "Apply migrations with wrangler d1 migrations apply and the --local flag",
               "Start the Worker with wrangler dev",
               "Send requests with curl and check the responses",
@@ -753,17 +758,17 @@ The test data uses the Free plan figures from this lesson, as of December 2026.`
             options: [
               "Memory is limited to 128 MB per isolate on both plans",
               "Free plan requests are limited to 10 ms of CPU each",
-              "Free plan requests are cut off after 10 ms of wall time",
-              "The request body limit depends on the Workers plan only",
+              "Free plan requests end after 10 ms of wall time",
+              "Calls to KV and D1 count towards a limit per request",
             ],
-            answers: [0, 1],
+            answers: [0, 1, 3],
             feedback: [
               "Correct: the limits page lists 128 MB per isolate for Free and Paid.",
               "Correct: the CPU limit on Free is 10 ms per HTTP request.",
               "HTTP requests have no fixed duration limit; only CPU time is capped.",
-              "The body size limit depends on the domain's Cloudflare plan, not the Workers plan.",
+              "Correct: they are subrequests to Cloudflare services, with 1,000 allowed per request on Free.",
             ],
-            explain: "CPU and memory are the binding constraints; wall time is not capped for HTTP requests.",
+            explain: "CPU, memory and subrequests are capped; wall time is not capped for HTTP requests.",
           },
           {
             type: "fill",
@@ -818,7 +823,7 @@ function json(data, status = 200, extra = {}) {
 
 ## A router without a framework
 
-A router maps a method and path to a handler. Here is the core of the lab Worker used in this course, verified under \`wrangler dev\`:
+A router maps a method and path to a handler. Here is the core of the lab Worker used in this course, verified under \`wrangler dev\`. \`problem\` is a small helper for error responses, printed in the next lesson:
 
 \`\`\`javascript
 const userMatch = pathname.match(/^\\/api\\/users\\/(\\d+)$/);
@@ -881,8 +886,8 @@ Use \`headers: {}\` when there are no headers.`,
             solution:
               "const ROUTES = [\n  { pattern: /^\\/api\\/users$/, methods: { GET: () => ({ handler: \"listUsers\" }), POST: () => ({ handler: \"createUser\" }) }, created: \"POST\" },\n  { pattern: /^\\/api\\/users\\/(\\d+)$/, methods: { GET: (m) => ({ handler: \"getUser\", id: Number(m[1]) }) } },\n];\n\nfunction route(req) {\n  for (const r of ROUTES) {\n    const m = req.path.match(r.pattern);\n    if (!m) continue;\n    const handler = r.methods[req.method];\n    if (!handler) {\n      return { status: 405, headers: { Allow: Object.keys(r.methods).join(\", \") }, body: null };\n    }\n    return { status: r.created === req.method ? 201 : 200, headers: {}, body: handler(m) };\n  }\n  return { status: 404, headers: {}, body: null };\n}",
             tests: [
-              { name: "lists users", check: "route({ method: 'GET', path: '/api/users' }).body.handler === 'listUsers'" },
-              { name: "creates with 201", check: "route({ method: 'POST', path: '/api/users' }).status === 201" },
+              { name: "lists users", check: "(() => { const r = route({ method: 'GET', path: '/api/users' }); return r.status === 200 && r.body.handler === 'listUsers'; })()" },
+              { name: "creates with 201", check: "(() => { const r = route({ method: 'POST', path: '/api/users' }); return r.status === 201 && r.body.handler === 'createUser'; })()" },
               { name: "gets a user by numeric id", check: "(() => { const r = route({ method: 'GET', path: '/api/users/42' }); return r.status === 200 && r.body.id === 42 && r.body.handler === 'getUser'; })()" },
               { name: "405 with Allow header", check: "(() => { const r = route({ method: 'DELETE', path: '/api/users' }); return r.status === 405 && r.headers.Allow === 'GET, POST'; })()" },
               { name: "405 on single user lists GET", check: "route({ method: 'PUT', path: '/api/users/7' }).headers.Allow === 'GET'" },
@@ -962,7 +967,7 @@ A JSON endpoint can fail for several distinct reasons, and each deserves its own
 3. **Well-formed but invalid.** The JSON parses, but \`email\` is missing or \`name\` is 4,000 characters. Respond **422 Unprocessable Content**, which [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html#name-422-unprocessable-content) defines for exactly this case.
 4. **Valid but conflicting with current state.** The email is already registered. Respond **409 Conflict**.
 
-This handler from the lab Worker shows all four. Every branch was exercised with \`curl\` under \`wrangler dev\`:
+This handler shows all four, and every branch was run in the Workers runtime. \`json\` is the helper from the previous lesson, and \`problem\` is printed further down:
 
 \`\`\`javascript
 if (!(request.headers.get("content-type") || "").includes("application/json")) {
@@ -973,6 +978,9 @@ try {
   body = await request.json();
 } catch {
   return problem(400, "Bad Request", "Body is not valid JSON.");
+}
+if (body === null || typeof body !== "object" || Array.isArray(body)) {
+  return problem(400, "Bad Request", "Body must be a JSON object.");
 }
 const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
 const name = typeof body.name === "string" ? body.name.trim() : "";
@@ -986,7 +994,7 @@ if (!row) return problem(409, "Conflict", "That email is already registered.");
 return json(row, 201, { Location: \`/api/users/\${row.id}\` });
 \`\`\`
 
-Notice three habits. Types are checked before methods are called (\`typeof body.email === "string"\`), so \`{"email": 42}\` cannot crash the handler. Values are **normalised** (trimmed and lower-cased) before they are validated and stored, so \`Ada@Example.com\` and \`ada@example.com\` cannot both be registered. And the duplicate check is done by the database constraint, not by a separate SELECT, which would leave a race between two simultaneous sign-ups.
+Notice three habits. Types are checked before methods are called (\`typeof body.email === "string"\`), so \`{"email": 42}\` cannot crash the handler. The same goes for the body itself: \`null\` is valid JSON, and reading \`body.email\` from it would throw, so anything that is not an object is refused first. Values are **normalised** (trimmed and lower-cased) before they are validated and stored, so \`Ada@Example.com\` and \`ada@example.com\` cannot both be registered. And the duplicate check is done by the database constraint, not by a separate SELECT, which would leave a race between two simultaneous sign-ups.
 
 :::warning Misconception: "The front end already validates this"
 Browser validation is a convenience for honest users. Anyone can send a request with \`curl\`. The Worker is the first place where validation actually protects anything.
@@ -1009,7 +1017,16 @@ A bare \`400\` with the text "error" forces every client to guess. [RFC 9457](ht
 }
 \`\`\`
 
-\`type\` identifies the kind of problem (the value \`about:blank\` means "nothing beyond the status code"), \`title\` is a short summary, and \`detail\` explains this occurrence. You may add extension members, such as an \`errors\` array listing each invalid field.
+\`type\` identifies the kind of problem (the value \`about:blank\` means "nothing beyond the status code"), \`title\` is a short summary, and \`detail\` explains this occurrence. You may add extension members, such as an \`errors\` array listing each invalid field. This is the helper the course uses:
+
+\`\`\`javascript
+function problem(status, title, detail, headers = {}) {
+  return new Response(JSON.stringify({ type: "about:blank", title, status, detail }), {
+    status,
+    headers: { "content-type": "application/problem+json", ...headers },
+  });
+}
+\`\`\`
 
 ## What not to put in errors
 
@@ -1040,10 +1057,14 @@ All error bodies must include \`title\` and \`status\` (problem-details style).`
               "function validateSignup(req) {\n  const fail = (status, title, extra = {}) => ({ status, body: { type: \"about:blank\", title, status, ...extra } });\n  if (!String(req.headers[\"content-type\"] || \"\").includes(\"application/json\")) return fail(415, \"Unsupported Media Type\");\n  let data;\n  try { data = JSON.parse(req.rawBody); } catch (e) { return fail(400, \"Bad Request\"); }\n  if (data === null || typeof data !== \"object\" || Array.isArray(data)) return fail(400, \"Bad Request\");\n  const email = typeof data.email === \"string\" ? data.email.trim().toLowerCase() : \"\";\n  const name = typeof data.name === \"string\" ? data.name.trim() : \"\";\n  const errors = [];\n  if (!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(email)) errors.push(\"email\");\n  if (name.length < 1 || name.length > 80) errors.push(\"name\");\n  if (errors.length) return fail(422, \"Unprocessable Content\", { errors });\n  return { status: 200, body: { email, name } };\n}",
             tests: [
               { name: "415 for wrong content type", check: "validateSignup({ headers: { 'content-type': 'text/plain' }, rawBody: '{}' }).status === 415" },
+              { name: "415 and 400 bodies have title and status", check: "[[{ 'content-type': 'text/plain' }, '{}', 415], [{ 'content-type': 'application/json' }, '{bad', 400], [{ 'content-type': 'application/json' }, '[1]', 400]].every(([headers, rawBody, status]) => { const r = validateSignup({ headers, rawBody }); return r.status === status && Boolean(r.body) && r.body.status === status && typeof r.body.title === 'string' && r.body.title.length > 0; })" },
+              { name: "400 for a JSON null", check: "validateSignup({ headers: { 'content-type': 'application/json' }, rawBody: 'null' }).status === 400" },
               { name: "400 for malformed JSON", check: "validateSignup({ headers: { 'content-type': 'application/json' }, rawBody: '{bad' }).status === 400" },
               { name: "400 for a JSON array", check: "validateSignup({ headers: { 'content-type': 'application/json' }, rawBody: '[1,2]' }).status === 400" },
               { name: "422 lists both bad fields", check: "(() => { const r = validateSignup({ headers: { 'content-type': 'application/json' }, rawBody: JSON.stringify({ email: 'nope', name: '  ' }) }); return r.status === 422 && JSON.stringify(r.body.errors) === JSON.stringify(['email', 'name']) && r.body.title && r.body.status === 422; })()" },
               { name: "non-string email does not crash", check: "validateSignup({ headers: { 'content-type': 'application/json' }, rawBody: JSON.stringify({ email: 42, name: 'Ada' }) }).status === 422" },
+              { name: "non-string name does not crash", check: "(() => { const r = validateSignup({ headers: { 'content-type': 'application/json' }, rawBody: JSON.stringify({ email: 'ada@example.com', name: 42 }) }); return r.status === 422 && JSON.stringify(r.body.errors) === JSON.stringify(['name']); })()" },
+              { name: "name may be 80 characters but not 81", check: "[80, 81].map((n) => validateSignup({ headers: { 'content-type': 'application/json' }, rawBody: JSON.stringify({ email: 'ada@example.com', name: 'a'.repeat(n) }) }).status).join() === '200,422'" },
               { name: "normalises and drops extra fields", check: "(() => { const r = validateSignup({ headers: { 'content-type': 'application/json; charset=utf-8' }, rawBody: JSON.stringify({ email: ' Ada@Example.COM ', name: ' Ada ', role: 'admin' }) }); return r.status === 200 && r.body.email === 'ada@example.com' && r.body.name === 'Ada' && !('role' in r.body); })()" },
             ],
             hints: [
@@ -1122,13 +1143,14 @@ CORS does not stop requests from reaching your Worker. \`curl\`, scripts and ser
 
 For "non-simple" requests, such as a POST with \`Content-Type: application/json\` or any request with an \`Authorization\` header, the browser first sends an \`OPTIONS\` **preflight** asking permission. Your Worker must answer it before the real request is sent.
 
-This code from the lab Worker answered preflights under \`wrangler dev\`:
+This code answered preflights in the Workers runtime:
 
 \`\`\`javascript
 function corsHeaders(request, env) {
   const origin = request.headers.get("Origin");
   const allowed = env.ALLOWED_ORIGINS.split(",");
-  if (!origin || !allowed.includes(origin)) return {};
+  // Vary goes on refusals too: the answer still depended on Origin
+  if (!origin || !allowed.includes(origin)) return { "Vary": "Origin" };
   return {
     "Access-Control-Allow-Origin": origin,
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
@@ -1144,13 +1166,13 @@ if (request.method === "OPTIONS") {
 }
 \`\`\`
 
-A preflight from \`http://localhost:5173\`, which is on the allow-list, received all five headers. A preflight from \`https://evil.example\` received a 204 with no CORS headers, so the browser refused to send the real request. The same headers are added to normal responses too, because the browser checks \`Access-Control-Allow-Origin\` on the actual response as well.
+A preflight from \`http://localhost:5173\`, which is on the allow-list, received all five headers. A preflight from \`https://evil.example\` received a 204 with \`Vary: Origin\` and no \`Access-Control-\` headers, which tells a browser not to send the real request. The same headers are added to normal responses too, because the browser checks \`Access-Control-Allow-Origin\` on the actual response as well.
 
 ## Three rules that prevent most CORS bugs
 
 1. **Use an exact allow-list.** Echoing back whatever \`Origin\` arrives is the same as allowing every site. Substring checks are dangerous too: \`origin.endsWith("example.com")\` accepts \`https://evilexample.com\`.
 2. **Never combine \`*\` with credentials.** Browsers reject \`Access-Control-Allow-Origin: *\` when the request includes cookies. Credentialed requests need a specific origin and \`Access-Control-Allow-Credentials: true\`.
-3. **Send \`Vary: Origin\`** whenever the response depends on the Origin header. Otherwise a cache may store the response for one origin and serve it to another, with the wrong \`Allow-Origin\` value.
+3. **Send \`Vary: Origin\`** whenever the response depends on the Origin header. Otherwise a cache may store the response for one origin and serve it to another, with the wrong \`Allow-Origin\` value. That includes responses to a refused or missing origin: cached without \`Vary\`, one of those can be served to an allowed origin, which then fails. Browsers and many shared caches follow \`Vary\`, but Cloudflare's own cache ignores \`Vary: Origin\` by default, so Module 5 shows how to cache such responses safely.
 
 Keeping the allow-list in a \`vars\` entry (\`ALLOWED_ORIGINS\`) means staging and production can differ without code changes.
 
@@ -1164,7 +1186,7 @@ function withSecurityHeaders(response) {
   r.headers.set("X-Content-Type-Options", "nosniff");
   r.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
   r.headers.set("Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'");
-  r.headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+  r.headers.set("Strict-Transport-Security", "max-age=31536000");
   return r;
 }
 \`\`\`
@@ -1176,6 +1198,8 @@ function withSecurityHeaders(response) {
 | \`Content-Security-Policy\` | Restricts where scripts, styles and frames may load from; \`default-src 'none'\` suits a JSON API |
 | \`Strict-Transport-Security\` | Tells browsers to use HTTPS only for this host for the given time |
 
+Browsers remember \`Strict-Transport-Security\` for the whole \`max-age\`, a year here, so start with a short value and raise it once HTTPS works everywhere. The \`includeSubDomains\` option extends the rule to every subdomain. Add it only when all of them serve HTTPS, because any that do not become unreachable for returning visitors.
+
 The policy above is strict because an API should never be rendered as a page. For a Worker serving HTML, write a CSP that lists the sources your pages actually use, and test it, since a wrong CSP breaks the site. The [Cybersecurity Fundamentals](#/course/cybersecurity-fundamentals) course explains the XSS and clickjacking attacks these headers defend against.
 
 :::tip Copy before modifying
@@ -1183,7 +1207,7 @@ Responses returned by \`fetch\` have immutable headers. \`new Response(response.
 :::`,
           keyTerms: [
             { term: "Preflight", definition: "An OPTIONS request a browser sends to ask whether a cross-origin request is allowed." },
-            { term: "Vary: Origin", definition: "Tells caches that the response differs by the Origin request header." },
+            { term: "Vary: Origin", definition: "Tells caches that the response differs by the Origin request header. Browsers follow it; Cloudflare's cache does not by default." },
             { term: "Content-Security-Policy", definition: "A header that restricts which sources a page may load scripts, styles and frames from." },
           ],
           exercise: {
@@ -1192,21 +1216,26 @@ Responses returned by \`fetch\` have immutable headers. \`new Response(response.
             title: "Build CORS headers from an allow-list",
             prompt: `Write \`buildCors(origin, allowList, credentials)\` that returns a plain headers object.
 
-- If \`origin\` is missing or not *exactly* in \`allowList\`, return \`{}\`.
+- If \`origin\` is missing or not *exactly* in \`allowList\`, return only \`{ Vary: "Origin" }\`.
 - Otherwise return \`Access-Control-Allow-Origin\` set to the origin, \`Access-Control-Allow-Methods\` set to \`"GET, POST, OPTIONS"\`, \`Access-Control-Allow-Headers\` set to \`"Content-Type, Authorization"\` and \`Vary\` set to \`"Origin"\`.
 - If \`credentials\` is \`true\`, also set \`Access-Control-Allow-Credentials\` to \`"true"\`.
-- Never return \`"*"\` as the allowed origin, even if \`allowList\` contains \`"*"\`.`,
+- Never return \`"*"\` as the allowed origin, even if \`allowList\` contains \`"*"\`. Treat it as a refused origin.`,
             starter: "function buildCors(origin, allowList, credentials) {\n  return {};\n}",
             solution:
-              "function buildCors(origin, allowList, credentials) {\n  if (!origin || origin === \"*\" || !allowList.includes(origin)) return {};\n  const headers = {\n    \"Access-Control-Allow-Origin\": origin,\n    \"Access-Control-Allow-Methods\": \"GET, POST, OPTIONS\",\n    \"Access-Control-Allow-Headers\": \"Content-Type, Authorization\",\n    \"Vary\": \"Origin\",\n  };\n  if (credentials === true) headers[\"Access-Control-Allow-Credentials\"] = \"true\";\n  return headers;\n}",
+              "function buildCors(origin, allowList, credentials) {\n  if (!origin || origin === \"*\" || !allowList.includes(origin)) return { \"Vary\": \"Origin\" };\n  const headers = {\n    \"Access-Control-Allow-Origin\": origin,\n    \"Access-Control-Allow-Methods\": \"GET, POST, OPTIONS\",\n    \"Access-Control-Allow-Headers\": \"Content-Type, Authorization\",\n    \"Vary\": \"Origin\",\n  };\n  if (credentials === true) headers[\"Access-Control-Allow-Credentials\"] = \"true\";\n  return headers;\n}",
             tests: [
               { name: "allowed origin is echoed", check: "buildCors('https://app.example.com', ['https://app.example.com'], false)['Access-Control-Allow-Origin'] === 'https://app.example.com'" },
               { name: "sets Vary: Origin", check: "buildCors('https://app.example.com', ['https://app.example.com'], false).Vary === 'Origin'" },
-              { name: "unknown origin gets nothing", check: "Object.keys(buildCors('https://evil.example', ['https://app.example.com'], false)).length === 0" },
-              { name: "no suffix matching", check: "Object.keys(buildCors('https://evilapp.example.com', ['https://app.example.com'], false)).length === 0" },
-              { name: "missing origin gets nothing", check: "Object.keys(buildCors(null, ['https://app.example.com'], false)).length === 0" },
+              { name: "sets allowed methods and headers", check: "(() => { const h = buildCors('https://app.example.com', ['https://app.example.com'], false); return h['Access-Control-Allow-Methods'] === 'GET, POST, OPTIONS' && h['Access-Control-Allow-Headers'] === 'Content-Type, Authorization'; })()" },
+              { name: "unknown origin gets only Vary", check: "JSON.stringify(buildCors('https://evil.example', ['https://app.example.com'], true)) === JSON.stringify({ Vary: 'Origin' })" },
+              { name: "no suffix matching", check: "(() => { const h = buildCors('https://evilapp.example.com', ['https://app.example.com'], false); return !('Access-Control-Allow-Origin' in h) && h.Vary === 'Origin'; })()" },
+              { name: "no prefix matching", check: "(() => { const h = buildCors('https://app.example.com.evil.example', ['https://app.example.com'], false); return !('Access-Control-Allow-Origin' in h) && h.Vary === 'Origin'; })()" },
+              { name: "a shortened origin is refused", check: "!('Access-Control-Allow-Origin' in buildCors('https://app.example.co', ['https://app.example.com'], true))" },
+              { name: "letter case must match", check: "!('Access-Control-Allow-Origin' in buildCors('https://APP.example.com', ['https://app.example.com'], true))" },
+              { name: "missing origin gets only Vary", check: "(() => { const h = buildCors(null, ['https://app.example.com'], false); return !('Access-Control-Allow-Origin' in h) && h.Vary === 'Origin'; })()" },
               { name: "credentials flag", check: "buildCors('https://app.example.com', ['https://app.example.com'], true)['Access-Control-Allow-Credentials'] === 'true' && !('Access-Control-Allow-Credentials' in buildCors('https://app.example.com', ['https://app.example.com'], false))" },
-              { name: "never returns a wildcard", check: "Object.keys(buildCors('*', ['*'], true)).length === 0" },
+              { name: "only true turns credentials on", check: "!('Access-Control-Allow-Credentials' in buildCors('https://app.example.com', ['https://app.example.com'], 'false'))" },
+              { name: "never returns a wildcard", check: "(() => { const h = buildCors('*', ['*'], true); return !('Access-Control-Allow-Origin' in h) && h.Vary === 'Origin'; })()" },
             ],
             hints: ["Array.prototype.includes compares whole strings, which is exactly the check you want."],
           },
@@ -1233,15 +1262,15 @@ Responses returned by \`fetch\` have immutable headers. \`new Response(response.
               type: "debug",
               prompt: "This check is meant to allow only the company's own front ends. Click the line that lets other sites through.",
               language: "javascript",
-              code: "function isAllowed(origin) {\n  if (!origin) return false;\n  const url = new URL(origin);\n  if (url.protocol !== \"https:\") return false;\n  return url.hostname.endsWith(\"example.com\");\n}",
+              code: "function isAllowed(origin) {\n  if (!origin || !URL.canParse(origin)) return false;\n  const url = new URL(origin);\n  if (url.protocol !== \"https:\") return false;\n  return url.hostname.endsWith(\"example.com\");\n}",
               answerLine: 5,
-              fix: "  return [\"app.example.com\", \"admin.example.com\"].includes(url.hostname);",
-              explain: "endsWith('example.com') also accepts hosts like evilexample.com. Compare against an exact allow-list of hostnames or origins instead.",
+              fix: "  return [\"https://app.example.com\", \"https://admin.example.com\"].includes(origin);",
+              explain: "endsWith('example.com') also accepts hosts like evilexample.com. Compare the whole origin against an exact allow-list instead. Browsers can also send the word null as the Origin, for example from a sandboxed frame. The canParse check refuses it here, and it should never be on your list.",
             },
           ],
           takeaways: [
             "CORS relaxes the browser's same-origin policy; it never replaces authentication.",
-            "Answer preflights from an exact origin allow-list, send Vary: Origin, and never pair * with credentials.",
+            "Answer preflights from an exact origin allow-list, send Vary: Origin even on refusals, and never pair * with credentials.",
             "A small wrapper can add nosniff, Referrer-Policy, CSP and HSTS headers to every response.",
           ],
           resources: [
@@ -1303,7 +1332,7 @@ Logs are copied, exported and read by more people than your database. Treat them
 Logging full request bodies "for debugging" is one of the most common ways personal data ends up somewhere it should not be. Breach reports regularly involve log files. Log *that* a validation failed and *which field*, not the value.
 :::
 
-A redaction helper applied to every log entry turns this from a rule people forget into a default:
+A redaction helper applied to every log entry turns this from a rule people forget into a default. This short version checks top-level keys only, so a password inside a nested object or an array would still be logged. The exercise closes that gap:
 
 \`\`\`javascript
 const SENSITIVE = ["authorization", "cookie", "password", "token", "secret"];
@@ -1337,19 +1366,22 @@ When deployed, \`Date.now()\` and \`performance.now()\` advance only after I/O o
 
 - Any key whose lower-cased name contains \`authorization\`, \`cookie\`, \`password\`, \`token\` or \`secret\` gets the value \`"[redacted]"\`.
 - A key named exactly \`email\` with a string value keeps only the domain, as \`"***@domain"\` (for example \`"ada@example.com"\` becomes \`"***@example.com"\`).
-- Nested plain objects are redacted with the same rules.
+- Nested plain objects, and plain objects inside arrays, are redacted with the same rules.
 - All other values are copied unchanged.`,
             starter: "function redact(entry) {\n  // return a new, redacted object\n}",
             solution:
-              "const SENSITIVE = [\"authorization\", \"cookie\", \"password\", \"token\", \"secret\"];\n\nfunction redact(entry) {\n  const out = {};\n  for (const [key, value] of Object.entries(entry)) {\n    const k = key.toLowerCase();\n    if (SENSITIVE.some((s) => k.includes(s))) out[key] = \"[redacted]\";\n    else if (key === \"email\" && typeof value === \"string\") out[key] = \"***@\" + value.split(\"@\").pop();\n    else if (value && typeof value === \"object\" && !Array.isArray(value)) out[key] = redact(value);\n    else out[key] = value;\n  }\n  return out;\n}",
+              "const SENSITIVE = [\"authorization\", \"cookie\", \"password\", \"token\", \"secret\"];\n\nfunction redact(entry) {\n  const out = {};\n  for (const [key, value] of Object.entries(entry)) {\n    const k = key.toLowerCase();\n    if (SENSITIVE.some((s) => k.includes(s))) out[key] = \"[redacted]\";\n    else if (key === \"email\" && typeof value === \"string\") out[key] = \"***@\" + value.split(\"@\").pop();\n    else out[key] = clean(value);\n  }\n  return out;\n}\n\nfunction clean(value) {\n  if (Array.isArray(value)) return value.map(clean);\n  return value && typeof value === \"object\" ? redact(value) : value;\n}",
             tests: [
               { name: "redacts authorization", check: "redact({ Authorization: 'Bearer example-token' }).Authorization === '[redacted]'" },
               { name: "redacts keys containing token", check: "redact({ refreshToken: 'x', status: 200 }).refreshToken === '[redacted]' && redact({ refreshToken: 'x', status: 200 }).status === 200" },
               { name: "masks email to domain", check: "redact({ email: 'ada@example.com' }).email === '***@example.com'" },
               { name: "handles nested objects", check: "(() => { const r = redact({ headers: { cookie: 'sid=1', accept: 'json' } }); return r.headers.cookie === '[redacted]' && r.headers.accept === 'json'; })()" },
-              { name: "does not mutate the input", check: "(() => { const e = { password: 'p', nested: { secret: 's' } }; redact(e); return e.password === 'p' && e.nested.secret === 's'; })()" },
+              { name: "redacts password and secret", check: "(() => { const r = redact({ userPassword: 'p', client_secret: 's' }); return r.userPassword === '[redacted]' && r.client_secret === '[redacted]'; })()" },
+              { name: "copies null and simple values", check: "(() => { const r = redact({ user: null, tags: ['a', 1, null], ok: false }); return r.user === null && JSON.stringify(r.tags) === JSON.stringify(['a', 1, null]) && r.ok === false; })()" },
+              { name: "redacts objects inside arrays", check: "(() => { const r = redact({ items: [{ password: 'p', id: 7 }] }); return Array.isArray(r.items) && r.items[0].password === '[redacted]' && r.items[0].id === 7; })()" },
+              { name: "does not mutate the input", check: "(() => { const e = { password: 'p', nested: { secret: 's' }, list: [{ token: 't' }] }; redact(e); return e.password === 'p' && e.nested.secret === 's' && e.list[0].token === 't'; })()" },
             ],
-            hints: ["Recursion handles nested objects: call redact on any plain-object value."],
+            hints: ["Recursion handles nested objects: call redact on any plain-object value.", "typeof null is 'object', so check for null before you recurse. Array.isArray tells arrays apart from objects."],
           },
           check: [
             {
@@ -1420,7 +1452,7 @@ When deployed, \`Date.now()\` and \`performance.now()\` advance only after I/O o
               "Any website can make credentialed calls and read the responses",
               "Browsers reject the response because the origin is never a wildcard",
               "Nothing, because cookies are sent only to the API's own domain",
-              "Responses become uncachable because Allow-Credentials is set",
+              "Responses become uncacheable because Allow-Credentials is set",
             ],
             answer: 0,
             feedback: [
@@ -1453,14 +1485,14 @@ When deployed, \`Date.now()\` and \`performance.now()\` advance only after I/O o
             type: "multi",
             prompt: "Which statements about CORS are correct? Select all that apply.",
             options: [
-              "It is enforced by browsers, so curl ignores it entirely",
-              "Preflight OPTIONS requests are sent before many POSTs",
+              "It is enforced by the server, so curl is blocked as well",
+              "Browsers send a preflight OPTIONS request before many POSTs",
               "It stops attackers from sending requests to your API",
               "The wildcard origin works with cookie credentials too",
             ],
-            answers: [0, 1],
+            answers: [1],
             feedback: [
-              "Correct: CORS is a browser policy, not a server-side block.",
+              "CORS is enforced by browsers. curl ignores the headers and reads the response.",
               "Correct: JSON POSTs and requests with Authorization trigger a preflight.",
               "Requests still reach your Worker; only browser reads are restricted.",
               "Browsers reject * when credentials are included.",
@@ -1564,7 +1596,7 @@ When you write a key, the write is not instantly visible everywhere. The [How KV
 A concrete consequence: a user in London changes their display name, which writes to KV. A friend in Tokyo loads the profile a few seconds later and sees the old name. That is fine for a display name. It is not fine for a bank balance, an inventory count or a "has this coupon been used?" flag.
 
 :::warning Misconception: "KV is a fast database"
-KV has no queries, no transactions and no atomic increment. Two Workers that each read a counter, add one and write it back will lose updates, and the 1-write-per-second limit per key makes hot counters fail outright. For counters, use a Durable Object. For relational data, use D1.
+KV has no queries, no transactions and no atomic increment. Two Workers that each read a counter, add one and write it back will lose updates, and the 1-write-per-second limit per key makes hot counters fail outright. For counters, use a Durable Object, or a single atomic \`UPDATE\` in D1. For relational data, use D1.
 :::
 
 ## Good uses and poor uses
@@ -1583,7 +1615,7 @@ async function resolve(slug, env, ctx) {
   const cached = await env.LINK_CACHE.get(\`link:\${slug}\`);
   if (cached) return { target: cached, source: "kv" };
   const row = await env.DB.prepare(
-    "SELECT target FROM links WHERE slug = ? AND (expires_at IS NULL OR expires_at > ?)"
+    "SELECT target FROM links WHERE slug = ?1 AND (expires_at IS NULL OR expires_at > ?2)"
   ).bind(slug, Date.now()).first();
   if (!row) return null;
   ctx.waitUntil(env.LINK_CACHE.put(\`link:\${slug}\`, row.target, { expirationTtl: 300 }));
@@ -1619,7 +1651,7 @@ KV has no secondary indexes. You find values only by key, or by listing keys wit
               { text: "A one-time coupon that must never be redeemed twice", category: "Poor fit for KV" },
             ],
             explain:
-              "KV is ideal for read-heavy data that tolerates staleness. Counters and one-time actions need atomic, strongly consistent updates (a Durable Object), and queries by several fields need a relational store (D1).",
+              "KV is ideal for read-heavy data that tolerates staleness. Counters and one-time actions need atomic, strongly consistent updates (a Durable Object, or one conditional UPDATE in D1), and queries by several fields need a relational store (D1).",
           },
           check: [
             {
@@ -1699,7 +1731,7 @@ The methods that run a statement differ in what they return. As of December 2026
 | \`first()\` | The first row as an object, or \`null\`; \`first("col")\` returns one column's value |
 | \`raw()\` | Rows as arrays of values, without metadata |
 
-D1 follows SQLite's parameter rules. \`?1\`, \`?2\` and so on refer to bind arguments by position, which lets you reuse a value. A bare \`?\` also works, though the docs call it discouraged.
+D1 follows SQLite's parameter rules. \`?1\`, \`?2\` and so on refer to bind arguments by position, which lets you reuse a value. A bare \`?\` also works, though the docs call it discouraged because it is easy to miscount. This course uses it only when there is a single value.
 
 :::warning Misconception: "Template literals are fine if I escape quotes"
 Building SQL with a template literal such as \`WHERE email = '\${email}'\` is SQL injection, however carefully you escape. \`bind\` sends values separately from the SQL text, so they are never parsed as SQL. D1 also offers \`db.exec()\`, which runs raw SQL without parameters; the docs say to keep it for maintenance and one-shot tasks such as migrations, never for user input.
@@ -1724,12 +1756,25 @@ D1 does not let you send \`BEGIN\` and \`COMMIT\` from a Worker. Instead, \`batc
 
 \`\`\`javascript
 await env.DB.batch([
-  env.DB.prepare("INSERT INTO users (email, name) VALUES (?, ?)").bind("batch@example.com", "Batch"),
-  env.DB.prepare("INSERT INTO users (email, name) VALUES (?, ?)").bind("batch@example.com", "Dup"),
+  env.DB.prepare("INSERT INTO users (email, name) VALUES (?1, ?2)").bind("batch@example.com", "Batch"),
+  env.DB.prepare("INSERT INTO users (email, name) VALUES (?1, ?2)").bind("batch@example.com", "Dup"),
 ]);
 \`\`\`
 
 The second insert violates the UNIQUE constraint, so the batch throws, and the lab Worker then counted **zero** rows for that email: the first insert was rolled back too. That matches the [D1 database docs](https://developers.cloudflare.com/d1/worker-api/d1-database/), which say a failed batch leaves none of its changes in place. One subtlety from the same page: an UPDATE that matches no rows is not a failure, so it does not roll the batch back.
+
+## Atomic updates and replicas
+
+A \`SELECT\` that checks a value followed by an \`UPDATE\` is a race: two requests can both pass the check. The [D1 query docs](https://developers.cloudflare.com/d1/best-practices/query-d1/) recommend putting the check and the write in one statement:
+
+\`\`\`javascript
+const left = await env.DB.prepare(
+  "UPDATE stock SET n = n - 1 WHERE id = ? AND n > 0 RETURNING n"
+).bind(itemId).first();
+if (left === null) return problem(409, "Conflict", "Sold out, or no such item.");
+\`\`\`
+
+By default, every query runs on the database's **primary**. You can also turn on [read replication](https://developers.cloudflare.com/d1/best-practices/read-replication/), which keeps copies nearer to users. A copy can be out of date by any amount, so D1 uses copies only for queries made through a session, \`env.DB.withSession()\`. Within one session you never read a version older than one you have already seen.
 
 ## Migrations
 
@@ -1741,17 +1786,24 @@ npx wrangler d1 migrations apply edge-lab-db --local      # applies pending file
 \`\`\`
 
 \`\`\`sql
+-- migrations/0001_create_users.sql
+CREATE TABLE users (
+  id INTEGER PRIMARY KEY,
+  email TEXT NOT NULL UNIQUE,
+  name TEXT NOT NULL CHECK (length(name) BETWEEN 1 AND 80)
+);
+
 -- migrations/0002_add_plan.sql
 ALTER TABLE users ADD COLUMN plan TEXT NOT NULL DEFAULT 'free';
 \`\`\`
 
-Applying migrations locally ran both files and marked them done. Migrations are forward-only scripts, so treat a migration that has reached production as immutable and fix mistakes with a new one. When code and schema change together, deploy the schema change first in a form the old code tolerates, such as a new column with a default.
+The \`CHECK\` makes the database refuse a bad value even if your validation misses it. Applying migrations locally ran both files and marked them done. Migrations are forward-only scripts, so treat a migration that has reached production as immutable and fix mistakes with a new one. When code and schema change together, deploy the schema change first in a form the old code tolerates, such as a new column with a default.
 
 ## SQLite dialect notes
 
 D1 speaks SQLite, which differs from PostgreSQL in ways that bite:
 
-- Types are flexible: a column declared \`INTEGER\` will store a string unless you add a \`CHECK\` constraint.
+- Types are flexible: a column declared \`INTEGER\` turns the text \`'42'\` into a number, but stores \`'abc'\` as text unless you use a \`STRICT\` table or a \`CHECK\` constraint.
 - There is no native boolean or timestamp type. Store booleans as 0/1 and times as ISO text or epoch numbers.
 - Foreign keys and \`RETURNING\`, \`ON CONFLICT\`, CTEs and window functions all work.
 
@@ -1776,11 +1828,11 @@ Complete the script so that:
 2. Inserting \`blog\` when it already exists **increments** its \`clicks\` by 1 instead of failing.
 3. The final query returns \`slug\`, \`target\` and \`clicks\` for every link, ordered by \`slug\`.
 
-Use \`ON CONFLICT(slug) DO NOTHING\` and \`ON CONFLICT(slug) DO UPDATE\`. Expected final rows: \`blog | https://blog.example.com/ | 2\` and \`docs | https://developers.cloudflare.com/ | 0\`.`,
+Use \`ON CONFLICT(slug) DO NOTHING\` and \`ON CONFLICT(slug) DO UPDATE\`. Expected final rows: \`blog | https://blog.example.com/ | 6\` and \`docs | https://developers.cloudflare.com/ | 0\`.`,
             starter:
-              "CREATE TABLE links (slug TEXT PRIMARY KEY, target TEXT NOT NULL, clicks INTEGER NOT NULL DEFAULT 0);\nINSERT INTO links (slug, target) VALUES ('docs', 'https://developers.cloudflare.com/');\nINSERT INTO links (slug, target, clicks) VALUES ('blog', 'https://blog.example.com/', 1);\n-- 1. insert docs again with target 'https://example.com/' but keep the original\n-- 2. insert blog again so that its clicks becomes 2\n-- 3. select slug, target, clicks ordered by slug\n",
+              "CREATE TABLE links (slug TEXT PRIMARY KEY, target TEXT NOT NULL, clicks INTEGER NOT NULL DEFAULT 0);\nINSERT INTO links (slug, target) VALUES ('docs', 'https://developers.cloudflare.com/');\nINSERT INTO links (slug, target, clicks) VALUES ('blog', 'https://blog.example.com/', 5);\n-- 1. insert docs again with target 'https://example.com/' but keep the original\n-- 2. insert blog again so that its clicks goes from 5 to 6\n-- 3. select slug, target, clicks ordered by slug\n",
             solution:
-              "CREATE TABLE links (slug TEXT PRIMARY KEY, target TEXT NOT NULL, clicks INTEGER NOT NULL DEFAULT 0);\nINSERT INTO links (slug, target) VALUES ('docs', 'https://developers.cloudflare.com/');\nINSERT INTO links (slug, target, clicks) VALUES ('blog', 'https://blog.example.com/', 1);\nINSERT INTO links (slug, target) VALUES ('docs', 'https://example.com/') ON CONFLICT(slug) DO NOTHING;\nINSERT INTO links (slug, target, clicks) VALUES ('blog', 'https://blog.example.com/', 1) ON CONFLICT(slug) DO UPDATE SET clicks = clicks + 1;\nSELECT slug, target, clicks FROM links ORDER BY slug;",
+              "CREATE TABLE links (slug TEXT PRIMARY KEY, target TEXT NOT NULL, clicks INTEGER NOT NULL DEFAULT 0);\nINSERT INTO links (slug, target) VALUES ('docs', 'https://developers.cloudflare.com/');\nINSERT INTO links (slug, target, clicks) VALUES ('blog', 'https://blog.example.com/', 5);\nINSERT INTO links (slug, target) VALUES ('docs', 'https://example.com/') ON CONFLICT(slug) DO NOTHING;\nINSERT INTO links (slug, target, clicks) VALUES ('blog', 'https://blog.example.com/', 1) ON CONFLICT(slug) DO UPDATE SET clicks = clicks + 1;\nSELECT slug, target, clicks FROM links ORDER BY slug;",
             orderMatters: true,
             hints: [
               "In DO UPDATE, the bare column name refers to the existing row's value.",
@@ -1794,8 +1846,8 @@ Use \`ON CONFLICT(slug) DO NOTHING\` and \`ON CONFLICT(slug) DO UPDATE\`. Expect
               language: "javascript",
               code: "async function findUser(env, email) {\n  const clean = email.trim().toLowerCase();\n  const sql = `SELECT id, name FROM users WHERE email = '${clean}'`;\n  return env.DB.prepare(sql).first();\n}",
               answerLine: 3,
-              fix: "  return env.DB.prepare(\"SELECT id, name FROM users WHERE email = ?\").bind(clean).first();",
-              explain: "Interpolating input into SQL text allows injection. Pass the value with bind so it is never parsed as SQL.",
+              fix: "  const sql = \"SELECT id, name FROM users WHERE email = ?\"; // then run prepare(sql).bind(clean).first()",
+              explain: "This line puts input into the SQL text, which allows injection. Use a placeholder here and pass the value with bind when you run the query, so it is never parsed as SQL.",
             },
             {
               type: "single",
@@ -1818,7 +1870,7 @@ Use \`ON CONFLICT(slug) DO NOTHING\` and \`ON CONFLICT(slug) DO UPDATE\`. Expect
           ],
           takeaways: [
             "Query D1 with prepare and bind; never interpolate input into SQL text.",
-            "batch runs statements in one transaction, so a failure rolls back all of them.",
+            "batch runs statements in one transaction, and a conditional UPDATE checks and writes in one step.",
             "Keep schema changes in forward-only migration files and apply them with Wrangler.",
           ],
           resources: [
@@ -1980,7 +2032,7 @@ Creating real R2 buckets on your account may require enabling R2 in the dashboar
             "Store state with the SQLite storage API and call objects over RPC",
             "Choose between KV, D1, R2 and Durable Objects for a requirement",
           ],
-          body: `KV is fast but eventually consistent. D1 is consistent but is one database shared by everyone. Some problems need something different: **one authoritative place** for a specific thing, such as a chat room, a document being edited, a user's rate-limit counter or a seat map, that every request can reach and that processes updates one at a time. That is a **Durable Object**.
+          body: `KV is fast but eventually consistent. D1 gives up-to-date reads from its primary, but it is one database shared by everyone. Some problems need something different: **one authoritative place** for a specific thing, such as a chat room, a document being edited, a user's rate-limit counter or a seat map, that every request can reach and that processes updates one at a time. That is a **Durable Object**.
 
 ## The model
 
@@ -2050,7 +2102,7 @@ A single object processes one event at a time, so routing all traffic through on
 | Need | Best fit | Why |
 |---|---|---|
 | Read-heavy config, flags, cached responses | KV | Fast global reads; staleness is acceptable |
-| Relational data, queries by several fields | D1 | SQL, indexes, transactions via batch |
+| Relational data, queries by several fields | D1 | SQL, indexes, transactions via batch, conditional updates |
 | Files, images, backups, large blobs | R2 | Streams large objects; no egress fees |
 | Counters, coordination, one-at-a-time updates | Durable Objects | Single-threaded, strongly consistent per object |
 
@@ -2069,7 +2121,7 @@ Real applications combine them. The capstone uses D1 as the source of truth for 
               ["Orders queried by customer, status and date", "D1"],
               ["User-uploaded videos streamed to viewers", "R2"],
               ["A shared whiteboard where every edit must apply in order", "Durable Objects"],
-              ["Remaining stock for a flash sale that must never oversell", "Durable Objects"],
+              ["The live state of a multiplayer match, with every player connected", "Durable Objects"],
             ],
             explain:
               "KV suits read-mostly data, D1 suits relational queries, R2 suits large blobs, and Durable Objects suit anything that needs one authoritative, serialised place for updates.",
@@ -2135,14 +2187,14 @@ Real applications combine them. The capstone uses D1 as the source of truth for 
               "Store sold seats in KV and check the key before each write",
               "Cache the seat map in module scope and refresh it each minute",
               "Route each event's seat sales through one Durable Object",
-              "Write each sale to R2 as its own object keyed by the seat",
+              "Write each sale to R2 with a plain put, keyed by the seat",
             ],
             answer: 2,
             feedback: [
               "KV is eventually consistent; two buyers can both see the seat as free.",
               "Module scope differs per isolate and location, so buyers see different maps.",
               "Correct: one object per event serialises the sales, so a seat can be taken only once.",
-              "Separate objects give no atomic check-and-set across concurrent buyers.",
+              "A plain put overwrites, so the last buyer silently wins. A conditional put could refuse the second sale, but this design has no condition.",
             ],
             explain: "Coordination problems need one authoritative, serialised place for updates.",
           },
@@ -2300,6 +2352,11 @@ The safest secret is one you do not need. Inside Workers, bindings replace many 
 When your Worker *checks* a credential, such as an admin API token, it does not need the token itself, only a way to recognise it. The capstone stores a SHA-256 hash of the admin token and compares hashes with the runtime's timing-safe comparison:
 
 \`\`\`javascript
+async function sha256Hex(text) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
 async function isAdmin(request, env) {
   const auth = request.headers.get("Authorization") || "";
   if (!auth.startsWith("Bearer ")) return false;
@@ -2311,6 +2368,19 @@ async function isAdmin(request, env) {
 \`\`\`
 
 \`crypto.subtle.timingSafeEqual\` is a non-standard Workers extension that compares buffers in constant time; it requires equal lengths, hence the length check first. A leak of the stored hash does not reveal a usable token, provided the token is long and random (a hash of a weak password can be guessed). The integration tests confirmed that requests without the token got 401 and requests with it succeeded.
+
+This Node command makes a random token and its hash:
+
+\`\`\`bash
+node -e '
+const { randomBytes, createHash } = require("node:crypto");
+const token = randomBytes(32).toString("base64url");
+console.log("token (give this to the admin):", token);
+console.log("ADMIN_TOKEN_SHA256=" + createHash("sha256").update(token).digest("hex"));
+'
+\`\`\`
+
+Put the last line in \`.dev.vars\` for local work. For a deployed Worker, make a new token and paste its hash when \`wrangler secret put ADMIN_TOKEN_SHA256\` asks for the value. Keep the token itself in a password manager, not in the project.
 
 ## Rotation
 
@@ -2399,14 +2469,36 @@ Plan for rotation before you need it. For a signing key, support two keys during
 
 A **JSON Web Token** ([RFC 7519](https://www.rfc-editor.org/rfc/rfc7519)) has three base64url parts: a header, a payload of **claims** and a signature. Anyone can read the first two; only the signature proves the token came from someone holding the key. Verification therefore has two halves: check the signature, then check the claims.
 
-This function ran in the lab Worker:
+The first two functions decode the parts, and the third does the check:
 
 \`\`\`javascript
+function b64urlToBytes(text) {
+  if (!/^[A-Za-z0-9_-]+$/.test(text)) throw new Error("not base64url");
+  const binary = atob(text.replaceAll("-", "+").replaceAll("_", "/"));
+  return Uint8Array.from(binary, (c) => c.charCodeAt(0));
+}
+
+function decodeJsonObject(part) {
+  const value = JSON.parse(new TextDecoder().decode(b64urlToBytes(part)));
+  if (value === null || typeof value !== "object" || Array.isArray(value)) {
+    throw new Error("not a JSON object");
+  }
+  return value;
+}
+
 async function verifyJwtHS256(token, secret, nowSeconds) {
+  if (!secret) throw new Error("JWT secret is not configured");
   const parts = token.split(".");
   if (parts.length !== 3) return null;
   const [h, p, sig] = parts;
-  const header = JSON.parse(new TextDecoder().decode(b64urlToBytes(h)));
+  let header, claims, signature;
+  try {
+    header = decodeJsonObject(h);
+    claims = decodeJsonObject(p); // readable, but not trusted yet
+    signature = b64urlToBytes(sig);
+  } catch {
+    return null; // malformed token
+  }
   if (header.alg !== "HS256") return null; // never let the token pick the algorithm
   const key = await crypto.subtle.importKey(
     "raw",
@@ -2416,22 +2508,22 @@ async function verifyJwtHS256(token, secret, nowSeconds) {
     ["verify"]
   );
   const ok = await crypto.subtle.verify(
-    "HMAC", key, b64urlToBytes(sig), new TextEncoder().encode(\`\${h}.\${p}\`)
+    "HMAC", key, signature, new TextEncoder().encode(\`\${h}.\${p}\`)
   );
   if (!ok) return null;
-  const claims = JSON.parse(new TextDecoder().decode(b64urlToBytes(p)));
   if (typeof claims.exp !== "number" || claims.exp <= nowSeconds) return null;
   return claims;
 }
 \`\`\`
 
-Tokens were generated with Node's \`crypto\` module and sent to \`/admin/whoami\`. Results: a valid admin token returned 200; a valid member token returned 403; an expired token, a token signed with the wrong key and a token whose header claimed \`alg: "none"\` each returned 401; no token returned 401.
+Tokens made with Node's \`crypto\` module were sent to an admin route in the Workers runtime. A valid admin token returned 200 and a valid member token returned 403. An expired token, a token signed with the wrong key, a token whose header claimed \`alg: "none"\`, a malformed token and no token at all each returned 401.
 
 Points to notice:
 
 - **Pin the algorithm.** The header is attacker-controlled. Libraries that honoured \`alg: "none"\`, or let an RSA public key be used as an HMAC secret, caused real vulnerabilities. Decide the algorithm in your code.
 - **\`crypto.subtle.verify\`** compares the signature in constant time for you. Do not compute an HMAC and compare strings with \`===\`.
-- **Treat malformed input as a failed check.** \`atob\` and \`JSON.parse\` throw on garbage, so this function throws instead of returning \`null\` for a token that is not valid base64url or JSON. Call it inside \`try\`/\`catch\` and answer 401, not 500.
+- **Treat malformed input as a failed check.** \`atob\` and \`JSON.parse\` throw on garbage. The \`try\`/\`catch\` around the decoding turns that into \`null\`, so the caller answers 401, not 500.
+- **Fail loudly on a missing secret.** That is your mistake, not the caller's, so the function throws a clear error and the request becomes a 500 that you will notice.
 - **Check claims after the signature.** At minimum \`exp\` (expiry). If your issuer sets them, also check \`iss\` (issuer), \`aud\` (audience) and \`nbf\` (not before), each against values you expect, with a small allowance for clock skew.
 - **Verify with a public key** when tokens come from an identity provider. The [Web Crypto docs](https://developers.cloudflare.com/workers/runtime-apis/web-crypto/) list RSASSA-PKCS1-v1_5 and ECDSA (P-256, P-384, P-521) as supported, so RS256 and ES256 tokens work the same way with \`importKey\` in a public-key format.
 
@@ -2453,18 +2545,20 @@ headers.append("Set-Cookie",
 - **SameSite=Lax:** not sent on most cross-site requests, a strong CSRF defence.
 - **Max-Age:** a bounded lifetime.
 
-The session ID should be long and random (\`crypto.randomUUID()\` produces 122 random bits) and map to server-side state, for example in D1 or a Durable Object, so you can revoke it. Note that the Cache API never stores responses that set cookies, which protects you from caching one user's session for another.
+The session ID should be long and random (\`crypto.randomUUID()\` produces 122 random bits) and map to server-side state, for example in D1 or a Durable Object, so you can revoke it. Note that by default the Cache API does not store responses that set cookies, which helps protect you from caching one user's session for another.
 
 ## Authorisation on every route
 
 Authentication once at the top of the router is not enough. Every handler must check that **this** user may act on **this** resource:
 
 \`\`\`javascript
-if (!claims) return problem(401, "Unauthorized", "Missing or invalid token.");
+if (!claims) {
+  return problem(401, "Unauthorized", "Missing or invalid token.", { "WWW-Authenticate": "Bearer" });
+}
 if (claims.role !== "admin") return problem(403, "Forbidden", "Admin role required.");
 \`\`\`
 
-**401** means "I do not know who you are" (missing or invalid credentials). **403** means "I know who you are, and the answer is no". For per-object checks, such as "can user 42 read order 1001?", compare the resource's owner with \`claims.sub\` in the query itself: \`WHERE id = ? AND owner_id = ?\`. Missing per-object checks (broken object-level authorisation) top the [OWASP API Security Top 10 (2023)](https://api-security.owasp.org/editions/2023/en/0x11-t10).
+**401** means "I do not know who you are" (missing or invalid credentials). [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.2) requires a 401 to carry a \`WWW-Authenticate\` header naming the scheme to use, here \`Bearer\`. **403** means "I know who you are, and the answer is no". For per-object checks, such as "can user 42 read order 1001?", compare the resource's owner with \`claims.sub\` in the query itself: \`WHERE id = ?1 AND owner_id = ?2\`. Missing per-object checks (broken object-level authorisation) top the [OWASP API Security Top 10 (2023)](https://api-security.owasp.org/editions/2023/en/0x11-t10).
 
 ## Libraries and providers
 
@@ -2500,6 +2594,12 @@ Check in that order.`,
               { name: "skew allows a just-expired token", check: "checkClaims({ exp: 990, iss: 'auth.example', aud: 'api' }, { now: 1000, issuer: 'auth.example', audience: 'api', skew: 30 }).ok === true" },
               { name: "not yet valid", check: "checkClaims({ exp: 5000, nbf: 2000, iss: 'auth.example', aud: 'api' }, { now: 1000, issuer: 'auth.example', audience: 'api', skew: 30 }).reason === 'not_yet_valid'" },
               { name: "wrong issuer", check: "checkClaims({ exp: 5000, iss: 'evil.example', aud: 'api' }, { now: 1000, issuer: 'auth.example', audience: 'api', skew: 0 }).reason === 'bad_issuer'" },
+              { name: "identity failures use status 401", check: "[{ exp: 900, iss: 'auth.example', aud: 'api' }, { exp: 5000, nbf: 2000, iss: 'auth.example', aud: 'api' }, { exp: 5000, iss: 'evil.example', aud: 'api' }, { exp: 5000, iss: 'auth.example', aud: 'web' }].every((c) => { const r = checkClaims(c, { now: 1000, issuer: 'auth.example', audience: 'api', skew: 30 }); return r.ok === false && r.status === 401; })" },
+              { name: "checks run in the stated order", check: "(() => { const o = { now: 1000, issuer: 'auth.example', audience: 'api', requiredRole: 'admin', skew: 0 }; const c = { exp: 900, nbf: 2000, iss: 'evil.example', aud: 'web', role: 'member' }; const out = []; for (const fix of [{}, { exp: 5000 }, { nbf: 500 }, { iss: 'auth.example' }, { aud: 'api' }]) { Object.assign(c, fix); const r = checkClaims({ ...c }, o); out.push(r.status + ' ' + r.reason); } return out.join() === '401 expired,401 not_yet_valid,401 bad_issuer,401 bad_audience,403 forbidden'; })()" },
+              { name: "exp must be a number", check: "checkClaims({ exp: '5000', iss: 'auth.example', aud: 'api' }, { now: 1000, issuer: 'auth.example', audience: 'api', skew: 0 }).reason === 'expired'" },
+              { name: "expired at the exact second", check: "checkClaims({ exp: 1000, iss: 'auth.example', aud: 'api' }, { now: 1000, issuer: 'auth.example', audience: 'api', skew: 0 }).reason === 'expired'" },
+              { name: "skew applies to nbf", check: "checkClaims({ exp: 5000, nbf: 1020, iss: 'auth.example', aud: 'api' }, { now: 1000, issuer: 'auth.example', audience: 'api', skew: 30 }).ok === true" },
+              { name: "audience must match exactly", check: "['my-api-other', ['my-api-other']].every((aud) => checkClaims({ exp: 5000, iss: 'auth.example', aud }, { now: 1000, issuer: 'auth.example', audience: 'api', skew: 0 }).reason === 'bad_audience')" },
               { name: "audience array", check: "checkClaims({ exp: 5000, iss: 'auth.example', aud: ['web', 'api'] }, { now: 1000, issuer: 'auth.example', audience: 'api', skew: 0 }).ok === true" },
               { name: "wrong audience", check: "checkClaims({ exp: 5000, iss: 'auth.example', aud: 'web' }, { now: 1000, issuer: 'auth.example', audience: 'api', skew: 0 }).reason === 'bad_audience'" },
               { name: "member gets 403", check: "(() => { const r = checkClaims({ exp: 5000, iss: 'auth.example', aud: 'api', role: 'member' }, { now: 1000, issuer: 'auth.example', audience: 'api', requiredRole: 'admin', skew: 0 }); return r.status === 403 && r.reason === 'forbidden'; })()" },
@@ -2557,23 +2657,44 @@ Check in that order.`,
 
 ## The rate limiting binding
 
-Workers offer a built-in rate limiting binding. The lab configuration declared one:
+Workers offer a built-in rate limiting binding. This configuration declares two limits, a loose one for a whole route and a tight one for each client:
 
 \`\`\`json
 {
   "ratelimits": [
-    { "name": "LIMITER", "namespace_id": "1001", "simple": { "limit": 3, "period": 60 } }
+    { "name": "ROUTE_LIMITER", "namespace_id": "1000", "simple": { "limit": 100, "period": 60 } },
+    { "name": "CLIENT_LIMITER", "namespace_id": "1001", "simple": { "limit": 3, "period": 60 } }
   ]
 }
 \`\`\`
 
 \`\`\`javascript
-const key = request.headers.get("X-Api-Key") || "anonymous";
-const { success } = await env.LIMITER.limit({ key });
-if (!success) return problem(429, "Too Many Requests", "Slow down.");
+async function findClient(request, env) {
+  const auth = request.headers.get("Authorization") || "";
+  if (!auth.startsWith("Bearer ")) return null;
+  return env.DB.prepare("SELECT id FROM clients WHERE key_hash = ?")
+    .bind(await sha256Hex(auth.slice(7))) // the helper from the secrets lesson
+    .first();
+}
+
+async function checkLimits(request, env) {
+  const tooMany = () => problem(429, "Too Many Requests", "Slow down.", { "Retry-After": "60" });
+  const route = await env.ROUTE_LIMITER.limit({ key: "route:/api/reports" });
+  if (!route.success) return tooMany();
+  const client = await findClient(request, env);
+  if (!client) return problem(401, "Unauthorized", "Unknown API key.", { "WWW-Authenticate": "Bearer" });
+  const { success } = await env.CLIENT_LIMITER.limit({ key: \`client:\${client.id}\` });
+  return success ? null : tooMany(); // null means carry on
+}
 \`\`\`
 
-Under \`wrangler dev\`, five requests with the same key returned 200, 200, 200, 429, 429, and a request with a different key returned 200: each key has its own counter.
+In the Workers runtime, five requests with one valid key returned 200, 200, 200, 429, 429. A second client's key still returned 200, because each client has its own counter, and made-up keys returned 401.
+
+The order matters. The route cap costs almost nothing and protects the key lookup, but one noisy caller can use it up for everybody, so set it well above normal traffic. The tight limit uses the ID you found, never the raw header.
+
+:::warning Never count by a value the caller can change freely
+If the key were an unchecked \`X-Api-Key\` header, a caller could send a new value each time and get a new allowance each time. Check the credential first, then count by the identity it proves.
+:::
 
 As of December 2026, the [rate limit binding docs](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/) say:
 
@@ -2590,7 +2711,7 @@ The rate limiting binding is simulated locally by \`wrangler dev\`, which is all
 
 The key decides **who** shares a counter. The docs recommend keys that identify a user or class of user (an API key, user ID, tenant ID or route) and advise against IP addresses, because many people can share one IP: a whole office, a university or a mobile carrier's NAT. Blocking by IP can lock out hundreds of innocent users while an attacker with many IPs walks around it.
 
-Good keys combine identity and action: \`login:<email>\` stops guessing one account's password from many places; \`api:<apiKeyId>\` limits a customer's integration; \`signup:<route>\` caps total sign-ups during an attack. Hash or truncate keys that contain personal data, since counters are infrastructure, not a user database.
+Good keys combine identity and action: \`login:<email>\` slows down guessing one account's password from many places; \`api:<apiKeyId>\` limits a customer's integration; \`signup:<route>\` caps total sign-ups during an attack. Before login there is no proven identity, so the login key protects the targeted account rather than limiting the caller. Pair it with a route cap, because each new email gets a new counter. It also has a cost: anyone who knows the address can use up that counter and keep the real owner out, so keep the window short and offer another way in, such as a passkey or an emailed link. Hash or truncate keys that contain personal data, since counters are infrastructure, not a user database.
 
 :::warning Misconception: "Rate limiting stops attackers"
 It slows them down and caps cost. A credential-stuffing attack spread over thousands of IPs and accounts may stay under every per-key limit. Combine limits with strong authentication, breached-password checks and monitoring, as described in [Cybersecurity Fundamentals](#/course/cybersecurity-fundamentals).
@@ -2602,14 +2723,15 @@ When you need your own limiter, for example inside a Durable Object for a strict
 
 \`\`\`javascript
 function take(bucket, now, capacity, refillPerSecond) {
-  const elapsed = Math.max(0, now - bucket.updatedAt) / 1000;
+  const updatedAt = Math.max(now, bucket.updatedAt); // never move backwards
+  const elapsed = (updatedAt - bucket.updatedAt) / 1000;
   const tokens = Math.min(capacity, bucket.tokens + elapsed * refillPerSecond);
-  if (tokens < 1) return { allowed: false, bucket: { tokens, updatedAt: now } };
-  return { allowed: true, bucket: { tokens: tokens - 1, updatedAt: now } };
+  if (tokens < 1) return { allowed: false, bucket: { tokens, updatedAt } };
+  return { allowed: true, bucket: { tokens: tokens - 1, updatedAt } };
 }
 \`\`\`
 
-The function takes \`now\` as a parameter instead of calling \`Date.now()\`. That makes it deterministic and trivially testable, and it is how the exercise is written. A token bucket allows short bursts up to \`capacity\` while enforcing the long-term average, which matches real usage better than a fixed window that resets abruptly on the minute.
+The function takes \`now\` as a parameter instead of calling \`Date.now()\`. That makes it deterministic and easy to test, and it is how the exercise is written. \`updatedAt\` must move forward on every call, and never back. Otherwise the same stretch of time is credited twice, and the limit leaks. A token bucket allows short bursts up to \`capacity\` while enforcing the long-term average, which matches real usage better than a fixed window that resets abruptly on the minute.
 
 ## Where the state lives
 
@@ -2624,7 +2746,7 @@ The algorithm is only as strict as its storage:
 
 ## Responding well
 
-Return 429 with a problem body, and add a \`Retry-After\` header with the number of seconds until the client can try again. Well-behaved clients back off; badly behaved ones at least do not get your expensive work done for free. Apply the limit **before** the expensive part: before hashing a password, querying a database or calling a paid API.`,
+Return 429 with a problem body, and add a \`Retry-After\` header with the number of seconds until the client can try again. Well-behaved clients back off; badly behaved ones at least do not get your expensive work done for free. Apply the limit **before** the expensive part: before hashing a password, running a heavy query or calling a paid API. The key lookup above is one indexed read, and the route cap stands in front of it.`,
           keyTerms: [
             { term: "429 Too Many Requests", definition: "Status for a client that has sent too many requests in a given time; often sent with Retry-After." },
             { term: "Token bucket", definition: "A rate-limiting algorithm where tokens refill at a steady rate and each request consumes one." },
@@ -2639,11 +2761,11 @@ Return 429 with a problem body, and add a \`Retry-After\` header with the number
 - \`bucket\` is \`{ tokens, updatedAt }\` (\`updatedAt\` in milliseconds), or \`null\` for a new client, which starts full (\`tokens = capacity\`) at time \`now\`.
 - Refill by \`elapsedSeconds * refillPerSecond\`, never above \`capacity\`. Treat a \`now\` earlier than \`updatedAt\` as zero elapsed time.
 - If at least 1 token is available, take one and return \`{ allowed: true, retryAfter: 0, bucket }\`.
-- Otherwise return \`{ allowed: false, retryAfter, bucket }\` where \`retryAfter\` is the whole number of seconds (rounded up) until 1 token will be available.
-- The returned \`bucket\` has the new \`tokens\` and \`updatedAt: now\`. Do not modify the input object.`,
+- Otherwise return \`{ allowed: false, retryAfter, bucket }\` where \`retryAfter\` is the whole number of seconds (rounded up) of refilling needed to reach 1 token.
+- The returned \`bucket\` has the new \`tokens\`, and \`updatedAt\` set to \`now\` or the previous \`updatedAt\`, whichever is later. Do not modify the input object.`,
             starter: "function take(bucket, now, capacity, refillPerSecond) {\n  return { allowed: true, retryAfter: 0, bucket };\n}",
             solution:
-              "function take(bucket, now, capacity, refillPerSecond) {\n  const start = bucket || { tokens: capacity, updatedAt: now };\n  const elapsed = Math.max(0, now - start.updatedAt) / 1000;\n  const tokens = Math.min(capacity, start.tokens + elapsed * refillPerSecond);\n  if (tokens >= 1) {\n    return { allowed: true, retryAfter: 0, bucket: { tokens: tokens - 1, updatedAt: now } };\n  }\n  const retryAfter = Math.ceil((1 - tokens) / refillPerSecond);\n  return { allowed: false, retryAfter, bucket: { tokens, updatedAt: now } };\n}",
+              "function take(bucket, now, capacity, refillPerSecond) {\n  const start = bucket || { tokens: capacity, updatedAt: now };\n  const updatedAt = Math.max(now, start.updatedAt);\n  const elapsed = (updatedAt - start.updatedAt) / 1000;\n  const tokens = Math.min(capacity, start.tokens + elapsed * refillPerSecond);\n  if (tokens >= 1) {\n    return { allowed: true, retryAfter: 0, bucket: { tokens: tokens - 1, updatedAt } };\n  }\n  const retryAfter = Math.ceil((1 - tokens) / refillPerSecond);\n  return { allowed: false, retryAfter, bucket: { tokens, updatedAt } };\n}",
             tests: [
               { name: "new client starts full", check: "(() => { const r = take(null, 0, 3, 1); return r.allowed && r.bucket.tokens === 2; })()" },
               { name: "burst then refuse", check: "(() => { let b = null; const out = []; for (let i = 0; i < 4; i++) { const r = take(b, 0, 3, 1); out.push(r.allowed); b = r.bucket; } return JSON.stringify(out) === JSON.stringify([true, true, true, false]); })()" },
@@ -2651,6 +2773,10 @@ Return 429 with a problem body, and add a \`Retry-After\` header with the number
               { name: "refills over time", check: "take({ tokens: 0, updatedAt: 0 }, 1500, 3, 1).allowed === true" },
               { name: "never exceeds capacity", check: "take({ tokens: 3, updatedAt: 0 }, 60000, 3, 1).bucket.tokens === 2" },
               { name: "clock going backwards adds nothing", check: "take({ tokens: 0, updatedAt: 5000 }, 1000, 3, 1).allowed === false" },
+              { name: "moves updatedAt forward", check: "take({ tokens: 0, updatedAt: 0 }, 1500, 3, 1).bucket.updatedAt === 1500 && take({ tokens: 0, updatedAt: 0 }, 500, 3, 1).bucket.updatedAt === 500" },
+              { name: "elapsed time is credited only once", check: "(() => { let b = { tokens: 3, updatedAt: 0 }; const out = []; for (const t of [10000, 10000, 10000, 10001]) { const r = take(b, t, 3, 1); out.push(r.allowed); b = r.bucket; } return JSON.stringify(out) === JSON.stringify([true, true, true, false]); })()" },
+              { name: "a clock that steps back and returns adds nothing", check: "(() => { const first = take({ tokens: 0, updatedAt: 5000 }, 1000, 3, 1); return first.allowed === false && take(first.bucket, 5000, 3, 1).allowed === false; })()" },
+              { name: "retryAfter is 0 when allowed", check: "take({ tokens: 2, updatedAt: 0 }, 0, 3, 1).retryAfter === 0" },
               { name: "does not mutate input", check: "(() => { const b = { tokens: 2, updatedAt: 0 }; take(b, 0, 3, 1); return b.tokens === 2; })()" },
             ],
             hints: [
@@ -2699,7 +2825,7 @@ Return 429 with a problem body, and add a \`Retry-After\` header with the number
           ],
           takeaways: [
             "The rate limiting binding is simple and fast, but per-location and approximate.",
-            "Key limits by user, API key, tenant or route rather than IP, and apply them before expensive work.",
+            "Key limits by a verified user, client or tenant, or by route, not by IP or an unchecked header.",
             "For strict global limits, run a token bucket in a Durable Object per key.",
           ],
           resources: [
@@ -2867,7 +2993,7 @@ Finally, tell users what you collect and why. A privacy notice that matches what
             language: "javascript",
             code: "async function requireAdmin(request, env) {\n  const token = (request.headers.get(\"Authorization\") || \"\").replace(\"Bearer \", \"\");\n  const payload = JSON.parse(atob(token.split(\".\")[1]));\n  if (payload.role !== \"admin\") return new Response(\"Forbidden\", { status: 403 });\n  return null;\n}",
             answerLine: 3,
-            fix: "  const payload = await verifyJwtHS256(token, env.JWT_SECRET, Math.floor(Date.now() / 1000)); if (!payload) return new Response(\"Unauthorized\", { status: 401 });",
+            fix: "  const payload = await verifyJwtHS256(token, env.JWT_SECRET, Math.floor(Date.now() / 1000)); if (!payload) return new Response(\"Unauthorized\", { status: 401, headers: { \"WWW-Authenticate\": \"Bearer\" } });",
             explain: "Decoding the payload without verifying the signature trusts whatever the client wrote. Verify first, and return 401 for invalid tokens.",
           },
           {
@@ -3002,7 +3128,8 @@ As of December 2026, the [Cache API docs](https://developers.cloudflare.com/work
 - \`delete\` only affects the data centre where the Worker ran.
 - \`put\` respects \`Cache-Control\`, \`Cache-Tag\`, \`ETag\`, \`Expires\` and \`Last-Modified\` on the response.
 - \`put\` throws for non-GET requests, \`206\` partial responses and \`Vary: *\`.
-- Responses with a \`Set-Cookie\` header are **never cached**.
+- Other \`Vary\` values do not split entries. The [cache-control docs](https://developers.cloudflare.com/cache/concepts/cache-control/) say Cloudflare does not consider them by default, apart from cases such as \`Accept-Encoding\`.
+- Responses with a \`Set-Cookie\` header are **not cached** as they stand. To store one, delete that header first, or set \`Cache-Control: private=Set-Cookie\`, which stores the response without it.
 - Cache operations in the dashboard editor and Playground previews have no effect; they work for Workers on custom domains.
 
 :::warning Misconception: "Purging the Cache API entry removes it everywhere"
@@ -3011,7 +3138,32 @@ As of December 2026, the [Cache API docs](https://developers.cloudflare.com/work
 
 ## What to cache, and what never to cache
 
-Public, identical-for-everyone responses are ideal: product listings, published articles, rendered images, public API lookups. **Personalised** responses are dangerous: if you cache \`/api/me\` under a key that does not include the user, the next visitor receives the previous visitor's profile. That is why the platform refuses to cache \`Set-Cookie\` responses. Responses that depend on an \`Authorization\` header should not go into a shared cache at all.
+Public, identical-for-everyone responses are ideal: product listings, published articles, rendered images, public API lookups. **Personalised** responses are dangerous: if you cache \`/api/me\` under a key that does not include the user, the next visitor receives the previous visitor's profile. That is why the platform does not cache \`Set-Cookie\` responses by default. Responses that depend on an \`Authorization\` header should not go into a shared cache at all.
+
+## Caching a response that needs CORS headers
+
+Because \`Vary: Origin\` does not separate entries here, a response stored with CORS headers goes to every origin. A copy made for a refused origin then breaks an allowed one, and a copy made for one allowed origin breaks another. Store the response **without** CORS headers, and add them to a copy after every hit or miss:
+
+\`\`\`javascript
+async function cachedWithCors(request, env, ctx, build) {
+  if (request.method !== "GET") throw new Error("cachedWithCors is for GET routes only");
+  const cacheKey = new Request(request.url, { method: "GET" });
+  let response = await caches.default.match(cacheKey);
+  if (!response) {
+    response = await build(); // no CORS headers here
+    ctx.waitUntil(caches.default.put(cacheKey, response.clone()));
+  }
+  const out = new Response(response.body, response);
+  for (const [name, value] of Object.entries(corsHeaders(request, env))) {
+    // decided for this request's origin; keep any Vary the response already has
+    if (name === "Vary") out.headers.append(name, value);
+    else out.headers.set(name, value);
+  }
+  return out;
+}
+\`\`\`
+
+\`corsHeaders\` is the function from the CORS lesson. In the local Workers runtime, a refused origin and two allowed origins shared one entry in every order, and each got its own correct headers.
 
 ## Cache keys
 
@@ -3025,6 +3177,8 @@ A **cache key** decides which requests share an entry. By default the key is the
 \`\`\`
 
 **Normalising** the key raises the hit rate: sort query parameters, drop tracking parameters such as \`utm_*\` and \`fbclid\`, and lower-case the path if your routes are case-insensitive. But normalise carefully: dropping a parameter that changes the response (such as \`page\` or \`lang\`) serves the wrong content. Allow-list the parameters that matter rather than deny-listing the ones that do not.
+
+Also **encode** names and values when you build a key from parsed parameters. Without that, \`?lang=en%26page%3D2\` (one odd value) and \`?lang=en&page=2\` (two normal ones) produce the same key. An attacker could use the first to store a wrong response under the second one's key, which is called cache poisoning.
 
 ## HTTP caching headers
 
@@ -3055,10 +3209,11 @@ Before adding a cache, decide how stale the data may be, who may see it, and how
 
 - Return \`null\` if \`method\` is not \`"GET"\`.
 - Return \`null\` if \`req.headers\` exists and has an \`authorization\` or \`cookie\` key.
-- Otherwise build \`origin + lower-cased path\`, then append only the parameters in \`allowedParams\`, sorted by name, as \`?a=1&b=2\`. Omit the \`?\` when none remain. Values are kept as-is.`,
+- Otherwise build \`origin + lower-cased path\`, then append only the parameters in \`allowedParams\`, sorted by name, as \`?a=1&b=2\`. Omit the \`?\` when none remain.
+- \`query\` holds decoded values, so pass every name and value through \`encodeURIComponent\`.`,
             starter: "function cacheKey(req, allowedParams) {\n  return req.origin + req.path;\n}",
             solution:
-              "function cacheKey(req, allowedParams) {\n  if (req.method !== \"GET\") return null;\n  const h = req.headers || {};\n  if (\"authorization\" in h || \"cookie\" in h) return null;\n  const names = Object.keys(req.query || {}).filter((n) => allowedParams.includes(n)).sort();\n  const qs = names.map((n) => n + \"=\" + req.query[n]).join(\"&\");\n  return req.origin + req.path.toLowerCase() + (qs ? \"?\" + qs : \"\");\n}",
+              "function cacheKey(req, allowedParams) {\n  if (req.method !== \"GET\") return null;\n  const h = req.headers || {};\n  if (\"authorization\" in h || \"cookie\" in h) return null;\n  const names = Object.keys(req.query || {}).filter((n) => allowedParams.includes(n)).sort();\n  const qs = names.map((n) => encodeURIComponent(n) + \"=\" + encodeURIComponent(req.query[n])).join(\"&\");\n  return req.origin + req.path.toLowerCase() + (qs ? \"?\" + qs : \"\");\n}",
             tests: [
               { name: "sorts and filters params", check: "cacheKey({ method: 'GET', origin: 'https://shop.example', path: '/products', query: { sort: 'price', page: '2', utm_source: 'mail' } }, ['page', 'sort']) === 'https://shop.example/products?page=2&sort=price'" },
               { name: "same key regardless of order", check: "cacheKey({ method: 'GET', origin: 'https://s.example', path: '/p', query: { b: '1', a: '2' } }, ['a', 'b']) === cacheKey({ method: 'GET', origin: 'https://s.example', path: '/p', query: { a: '2', b: '1' } }, ['a', 'b'])" },
@@ -3066,6 +3221,8 @@ Before adding a cache, decide how stale the data may be, who may see it, and how
               { name: "no query string when nothing allowed", check: "cacheKey({ method: 'GET', origin: 'https://s.example', path: '/p', query: { fbclid: 'x' } }, ['page']) === 'https://s.example/p'" },
               { name: "POST is not cached", check: "cacheKey({ method: 'POST', origin: 'https://s.example', path: '/p', query: {} }, []) === null" },
               { name: "authorised requests are not cached", check: "cacheKey({ method: 'GET', origin: 'https://s.example', path: '/me', query: {}, headers: { authorization: 'Bearer x' } }, []) === null" },
+              { name: "requests with a cookie are not cached", check: "cacheKey({ method: 'GET', origin: 'https://s.example', path: '/me', query: {}, headers: { cookie: 'sid=1' } }, []) === null" },
+              { name: "different queries never share a key", check: "cacheKey({ method: 'GET', origin: 'https://s.example', path: '/p', query: { lang: 'en&page=2' } }, ['lang', 'page']) !== cacheKey({ method: 'GET', origin: 'https://s.example', path: '/p', query: { lang: 'en', page: '2' } }, ['lang', 'page'])" },
             ],
             hints: ["Filter Object.keys(req.query) by the allow-list, then sort before joining."],
           },
@@ -3110,7 +3267,7 @@ Before adding a cache, decide how stale the data may be, who may see it, and how
           ],
           takeaways: [
             "caches.default stores responses per data centre; match on miss returns undefined, and deletes are local.",
-            "Clone before put, store in waitUntil, and never cache personalised or Set-Cookie responses.",
+            "Clone before put, store in waitUntil, encode cache keys, and never cache personalised responses.",
             "Normalise cache keys with an allow-list of parameters to raise hit rates safely.",
           ],
           resources: [
@@ -3156,30 +3313,40 @@ test("rejects http targets", () => {
 
 ## Integration tests against workerd
 
-Integration tests need the real runtime and bindings. One verified approach starts the Worker in-process with Wrangler's programmatic API and sends it requests:
+Integration tests need the real runtime and bindings. Wrangler's \`createTestHarness\` builds your Worker from its config file, starts it locally and sends it requests, from any Node.js test runner:
 
 \`\`\`javascript
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
-import { unstable_dev } from "wrangler";
+import { createTestHarness } from "wrangler";
 
-let worker;
-before(async () => {
-  worker = await unstable_dev("src/index.js", { config: "wrangler.jsonc", ip: "127.0.0.1" });
+const server = createTestHarness({
+  workers: [{ configPath: "./wrangler.jsonc" }],
 });
-after(async () => { await worker.stop(); });
+
+before(async () => {
+  await server.listen();
+  await server.getWorker().applyD1Migrations("DB"); // storage starts empty
+});
+after(() => server.close());
 
 test("create requires admin", async () => {
-  const r = await worker.fetch("/api/links", { method: "POST", body: "{}" });
+  const r = await server.fetch("/api/links", { method: "POST", body: "{}" });
   assert.equal(r.status, 401);
 });
 \`\`\`
 
-The capstone's suite used this to check a 401 without a token, a 422 with \`application/problem+json\`, a full create-redirect-delete cycle (including that the second redirect came from KV rather than D1), and a 429 from the rate limiter. All four tests passed against local D1, KV and rate limiting. As the \`unstable_\` prefix says, this API may change between Wrangler versions.
+The harness reads secrets from \`.dev.vars\`, or you can pass test values in a \`secrets\` option next to \`configPath\`. \`server.reset()\` recreates the storage, which keeps tests independent, and \`server.getWorker().scheduled(...)\` runs your cron handler.
+
+The capstone's suite used this to check a 401 without a token, a 422 with \`application/problem+json\`, a full create-redirect-delete cycle (including that the second redirect came from KV rather than D1), and a 429 from the rate limiter. All four tests passed with Wrangler 4.173.1 against local D1, KV and rate limiting.
+
+:::note Version-dependent: older and newer test APIs
+Many projects still use \`unstable_dev\`. As of December 2026, the [Wrangler API docs](https://developers.cloudflare.com/workers/wrangler/api/) mark it as deprecated and recommend \`createTestHarness\`. Cloudflare also has an experimental \`@cloudflare/test-server\` package for projects that use its newer \`cf\` tool instead of a Wrangler config file.
+:::
 
 ## Cloudflare's Vitest integration
 
-Cloudflare's recommended way to run integration tests is its **Vitest** integration, which runs your tests inside workerd so they can use bindings directly.
+Cloudflare also provides a **Vitest** integration, which runs the test code itself inside workerd, so tests can call single functions and use bindings directly. Its [testing page](https://developers.cloudflare.com/workers/testing/) suggests Vitest for unit tests and the harness above for testing a whole Worker.
 
 :::note Version-dependent: the Vitest package changed
 Older guides and many existing projects use \`@cloudflare/vitest-pool-workers\`. As of December 2026, the [Vitest integration docs](https://developers.cloudflare.com/workers/testing/vitest-integration/) describe a newer \`@cloudflare/vitest-plugin\` package and provide a migration guide and codemod from the pool package. Check which one your project uses before copying examples.
@@ -3199,7 +3366,7 @@ export default defineConfig({
 });
 \`\`\`
 
-and tests that import \`env\` and \`exports\` from \`cloudflare:workers\`, calling \`exports.default.fetch(...)\` to send a request to the Worker. This configuration was **not executed** for this course (see the references file), so treat it as a pointer to the docs rather than a tested recipe.
+and tests that import \`env\` and \`exports\` from \`cloudflare:workers\`, calling \`exports.default.fetch(...)\` to send a request to the Worker. This configuration was **not executed** for this course, so treat it as a pointer to the docs rather than a tested recipe.
 
 ## What to test in a Worker
 
@@ -3276,11 +3443,12 @@ Run unit tests on every push. Run integration tests before every deployment, aga
           ],
           takeaways: [
             "Keep logic in pure functions with injected inputs so most tests are fast unit tests.",
-            "Run integration tests in workerd against local bindings, never against production resources.",
+            "Run integration tests with createTestHarness against local bindings, never against production resources.",
             "Cloudflare's Vitest integration now documents @cloudflare/vitest-plugin; older projects use the pool package.",
           ],
           resources: [
-            { title: "Vitest integration", url: "https://developers.cloudflare.com/workers/testing/vitest-integration/", note: "Cloudflare's current testing setup" },
+            { title: "Vitest integration", url: "https://developers.cloudflare.com/workers/testing/vitest-integration/", note: "Running tests inside workerd" },
+            { title: "Integration test server", url: "https://developers.cloudflare.com/workers/testing/test-server/", note: "createTestHarness: set-up, seeding and resetting" },
             { title: "node:test (Node.js docs)", url: "https://nodejs.org/api/test.html", note: "Node's built-in test runner" },
           ],
         },
@@ -3373,7 +3541,7 @@ That second point is the important one. Rolling back code does not roll back a m
 - \`split\` is an array like \`[{ id: "v1", percent: 90 }, { id: "v2", percent: 10 }]\`.
 - \`bucket\` is an integer from 0 to 99 (a hash of the request or user).
 - Assign ranges in array order: the first version gets buckets \`0\` to \`percent - 1\`, the next version the following range, and so on. Return the \`id\` whose range contains \`bucket\`.
-- If the percentages do not add up to exactly 100, or \`bucket\` is outside 0 to 99, return \`null\`.`,
+- If the percentages do not add up to exactly 100, or \`bucket\` is not a whole number from 0 to 99, return \`null\`.`,
             starter: "function pickVersion(split, bucket) {\n  return split[0].id;\n}",
             solution:
               "function pickVersion(split, bucket) {\n  const total = split.reduce((sum, v) => sum + v.percent, 0);\n  if (total !== 100 || !Number.isInteger(bucket) || bucket < 0 || bucket > 99) return null;\n  let upper = 0;\n  for (const v of split) {\n    upper += v.percent;\n    if (bucket < upper) return v.id;\n  }\n  return null;\n}",
@@ -3383,7 +3551,7 @@ That second point is the important one. Rolling back code does not roll back a m
               { name: "last bucket", check: "pickVersion([{ id: 'v1', percent: 90 }, { id: 'v2', percent: 10 }], 99) === 'v2'" },
               { name: "single version gets everything", check: "pickVersion([{ id: 'v3', percent: 100 }], 57) === 'v3'" },
               { name: "bad totals are rejected", check: "pickVersion([{ id: 'v1', percent: 60 }, { id: 'v2', percent: 30 }], 10) === null" },
-              { name: "out-of-range bucket is rejected", check: "pickVersion([{ id: 'v1', percent: 100 }], 100) === null" },
+              { name: "out-of-range bucket is rejected", check: "[100, -1, 1.5].every((b) => pickVersion([{ id: 'v1', percent: 100 }], b) === null)" },
             ],
             hints: ["Keep a running upper bound and return the first version whose bound is above the bucket."],
           },
@@ -3489,7 +3657,10 @@ A **queue** decouples the code that requests work from the code that does it. A 
 {
   "queues": {
     "producers": [{ "binding": "JOBS", "queue": "edge-lab-jobs" }],
-    "consumers": [{ "queue": "edge-lab-jobs", "max_batch_size": 10, "max_batch_timeout": 1 }]
+    "consumers": [{
+      "queue": "edge-lab-jobs", "max_batch_size": 10, "max_batch_timeout": 1,
+      "max_retries": 3, "dead_letter_queue": "edge-lab-jobs-dlq"
+    }]
   }
 }
 \`\`\`
@@ -3515,6 +3686,10 @@ async queue(batch, env) {
 
 Under \`wrangler dev\`, the POST returned 202 with a message ID and the local consumer processed it within seconds. The **202 Accepted** status tells the client the work is queued, not finished. The order inside the consumer matters: if it recorded the marker first and then crashed, the redelivered message would look finished and the work would be lost.
 
+## When a message keeps failing
+
+If the consumer throws, the messages it has not acknowledged are delivered again. That does not go on for ever. By default a message is retried three times (\`max_retries\`), and the [retry docs](https://developers.cloudflare.com/queues/configuration/batching-retries/) say it is then **deleted**, unless you name a **dead-letter queue**. That is an ordinary queue that receives the failed messages, so you can inspect them and send them again. Set one for any work you cannot afford to lose, and watch it: an email provider can easily be down for longer than three retries.
+
 ## At-least-once delivery
 
 The [delivery guarantees page](https://developers.cloudflare.com/queues/reference/delivery-guarantees/) says Queues delivers **at least once**: a message may occasionally arrive more than once. Your consumer must therefore be **idempotent**: processing the same message twice must have the same effect as processing it once.
@@ -3534,7 +3709,8 @@ The [pricing page](https://developers.cloudflare.com/workers/platform/pricing/) 
 Use **cron** for work defined by time ("every night, purge expired links"). Use a **queue** for work triggered by events ("after each sign-up, send a welcome email"). They combine well: a cron job can scan for work and enqueue one message per item, letting the queue handle retries and parallelism.`,
           keyTerms: [
             { term: "Scheduled handler", definition: "The scheduled(controller, env, ctx) function that Cron Triggers invoke." },
-            { term: "At-least-once delivery", definition: "Every message is delivered, but some may be delivered more than once." },
+            { term: "At-least-once delivery", definition: "Each message is delivered one or more times. One that keeps failing is deleted after its retries unless a dead-letter queue is set." },
+            { term: "Dead-letter queue", definition: "A queue that receives messages whose retries have run out, so they are not lost." },
             { term: "202 Accepted", definition: "Status meaning the request was accepted for processing that has not finished yet." },
           ],
           exercise: {
@@ -3557,6 +3733,7 @@ Add each newly applied ID to \`seen\`.`,
               { name: "applies new messages", check: "(() => { const r = processBatch([{ id: 'a', body: { userId: 'u1', amount: 5 } }, { id: 'b', body: { userId: 'u1', amount: 3 } }], new Set()); return r.credited.u1 === 8 && r.skipped.length === 0; })()" },
               { name: "skips already seen IDs", check: "(() => { const r = processBatch([{ id: 'a', body: { userId: 'u1', amount: 5 } }], new Set(['a'])); return !('u1' in r.credited) && r.skipped[0] === 'a'; })()" },
               { name: "dedupes within one batch", check: "(() => { const r = processBatch([{ id: 'a', body: { userId: 'u2', amount: 4 } }, { id: 'a', body: { userId: 'u2', amount: 4 } }], new Set()); return r.credited.u2 === 4 && JSON.stringify(r.skipped) === JSON.stringify(['a']); })()" },
+              { name: "lists every skipped copy", check: "(() => { const m = { id: 'a', body: { userId: 'u3', amount: 2 } }; const r = processBatch([m, m, m], new Set()); return r.credited.u3 === 2 && JSON.stringify(r.skipped) === JSON.stringify(['a', 'a']); })()" },
               { name: "acks every message in order", check: "JSON.stringify(processBatch([{ id: 'x', body: { userId: 'u', amount: 1 } }, { id: 'x', body: { userId: 'u', amount: 1 } }, { id: 'y', body: { userId: 'u', amount: 1 } }], new Set()).acked) === JSON.stringify(['x', 'x', 'y'])" },
               { name: "records new IDs in seen", check: "(() => { const s = new Set(); processBatch([{ id: 'z', body: { userId: 'u', amount: 1 } }], s); return s.has('z'); })()" },
             ],
@@ -3604,7 +3781,7 @@ Add each newly applied ID to \`seen\`.`,
           takeaways: [
             "Cron Triggers call scheduled on a UTC schedule; trigger them locally through /cdn-cgi/local/scheduled.",
             "Queues decouple producers and consumers; return 202 when work is queued, not done.",
-            "Delivery is at least once, so give messages IDs and make consumers idempotent.",
+            "Delivery is at least once and retries run out, so make consumers idempotent and set a dead-letter queue.",
           ],
           resources: [
             { title: "Cron Triggers", url: "https://developers.cloudflare.com/workers/configuration/cron-triggers/", note: "Schedules, UTC and local testing" },
@@ -3617,12 +3794,12 @@ Add each newly applied ID to \`seen\`.`,
         questions: [
           {
             type: "debug",
-            prompt: "This handler caches responses but the cached copies are always empty. Click the faulty line.",
+            prompt: "The first request for each URL fails with \"Body has already been used\", and later requests work. Click the faulty line.",
             language: "javascript",
             code: "async function cached(request, ctx, build) {\n  const hit = await caches.default.match(request);\n  if (hit) return hit;\n  const response = await build();\n  ctx.waitUntil(caches.default.put(request, response));\n  return response;\n}",
             answerLine: 5,
             fix: "  ctx.waitUntil(caches.default.put(request, response.clone()));",
-            explain: "A body can be read once. Putting the same response in the cache and returning it means one consumer gets an empty or used body. Clone before put.",
+            explain: "A body can be read once. put reads it to fill the cache, so the same response can no longer be sent to the client. Clone before put. Later requests work because they are served from the cache.",
           },
           {
             type: "single",
@@ -3636,7 +3813,7 @@ Add each newly applied ID to \`seen\`.`,
             answer: 2,
             feedback: [
               "Personalised by cookie; sharing it leaks one user's data to others.",
-              "The Cache API never caches Set-Cookie responses, and it would be dangerous if it did.",
+              "The Cache API does not store Set-Cookie responses by default, because sharing one would share a session.",
               "Correct: identical for everyone and safe to share.",
               "Filtered by identity, so it must not be shared across users.",
             ],
@@ -3648,8 +3825,8 @@ Add each newly applied ID to \`seen\`.`,
             items: [
               "Run unit and integration tests locally and in CI",
               "Apply a migration that adds the column with a default value",
-              "Upload the new version with wrangler versions upload",
-              "Deploy it to a small percentage of traffic and watch errors",
+              "Upload the new version and send it a small percentage of traffic",
+              "Watch errors and latency for the new version",
               "Promote the new version to 100% of traffic",
             ],
             explain: "Tests first, then a backward-compatible schema change, then a gradual rollout that can be reversed safely.",
@@ -3678,17 +3855,17 @@ Add each newly applied ID to \`seen\`.`,
             options: [
               "Messages may be delivered more than once to a consumer",
               "Consumers receive messages in batches from the queue",
-              "Acknowledging a message makes redelivery impossible",
-              "A producer must wait for the consumer to finish its work",
+              "A failing message is deleted once its retries run out, by default",
+              "A producer waits until the consumer has done the work",
             ],
-            answers: [0, 1],
+            answers: [0, 1, 2],
             feedback: [
               "Correct: delivery is at least once.",
               "Correct: the queue handler receives a batch of messages.",
-              "A crash before or during acknowledgement can still lead to redelivery, so idempotency is needed.",
-              "Decoupling is the point: producers return as soon as the message is sent.",
+              "Correct: the default is three retries, then deletion. A dead-letter queue keeps the message instead.",
+              "Decoupling is the point: a producer can return 202 as soon as the message is sent.",
             ],
-            explain: "Queues decouple producers from consumers and deliver at least once.",
+            explain: "Queues decouple producers from consumers and deliver at least once, but a message that keeps failing is lost unless you set a dead-letter queue.",
           },
           {
             type: "fill",
@@ -3704,14 +3881,14 @@ Add each newly applied ID to \`seen\`.`,
               "Keep production but wrap each test in a D1 batch for safety",
               "Point tests at a staging database shared by every developer",
               "Use local bindings seeded by migrations and test fixtures",
-              "Only run the suite at night when production is less busy",
+              "Mark test rows in production and delete them after each run",
             ],
             answer: 2,
             feedback: [
               "Batches give atomicity, not isolation from real users' data.",
               "A shared staging database makes tests interfere with each other and with manual testing.",
               "Correct: local bindings are isolated, free and disposable, and fixtures make data realistic.",
-              "Timing does not change the risk of corrupting real data.",
+              "One wrong WHERE clause in a test or its clean-up still changes real rows.",
             ],
             explain: "Tests should never touch production resources; local bindings make isolation easy.",
           },
@@ -3729,11 +3906,11 @@ Everything runs locally with \`wrangler dev\`, local D1 and KV, and the local ra
 
 - **Data model:** a D1 \`links\` table (slug, target, created time, optional expiry, click count) created by a Wrangler migration, with constraints that enforce slug format and uniqueness.
 - **Redirects:** \`GET /<slug>\` returns 302 to the target. Look the slug up in KV first and fall back to D1, populating KV with a short TTL in \`ctx.waitUntil\`. Unknown or expired slugs return a 404 problem response.
-- **Admin API:** \`POST /api/links\` creates a link (optionally with a chosen slug and a lifetime in days), \`GET /api/links/<slug>\` returns its details and click count, and \`DELETE /api/links/<slug>\` removes it and its cached copy. All admin routes require a bearer token. Store only a SHA-256 hash of the token as a secret, and compare with \`crypto.subtle.timingSafeEqual\`.
+- **Admin API:** \`POST /api/links\` creates a link (optionally with a chosen slug and a lifetime in days), \`GET /api/links/<slug>\` returns its details and click count, and \`DELETE /api/links/<slug>\` removes it and its cached copy. All admin routes require a bearer token, and a 401 carries \`WWW-Authenticate: Bearer\`. Store only a SHA-256 hash of the token as a secret, and compare with \`crypto.subtle.timingSafeEqual\`.
 - **Validation and errors:** targets must be absolute \`https:\` URLs; slugs must match an allow-list pattern. Use 400, 401, 404, 409, 415 or 422 as appropriate, with RFC 9457 problem details.
-- **Abuse protection:** rate-limit link creation with the rate limiting binding and return 429 with a problem body.
+- **Abuse protection:** rate-limit link creation with the rate limiting binding and return 429 with a problem body. Count by the checked admin or by the route, never by a header the caller can change.
 - **Housekeeping:** a scheduled handler deletes expired links nightly (UTC).
-- **Tests:** unit tests for your pure validation logic and integration tests that run the Worker locally.
+- **Tests:** unit tests for your pure validation logic and integration tests that run the Worker locally, for example with \`createTestHarness\`.
 
 ## Constraints
 
@@ -3746,7 +3923,7 @@ A reference implementation of this brief was built and tested locally while this
       "A D1 migration creates the links table with a primary key on slug and a CHECK on slug length, and it applies cleanly with wrangler d1 migrations apply --local",
       "GET /<slug> returns 302 with a Location header for a live link, served from D1 on the first request and from KV on a later one",
       "Unknown and expired slugs return 404 with Content-Type application/problem+json",
-      "POST /api/links without a valid bearer token returns 401; with one, it returns 201, a Location header and the short URL",
+      "POST /api/links without a valid bearer token returns 401 with a WWW-Authenticate header; with one, it returns 201, a Location header and the short URL",
       "Invalid input returns 422 (bad target or slug), 400 (malformed JSON) or 409 (slug already taken), each as a problem response",
       "Link creation is rate limited and returns 429 once the configured limit is exceeded",
       "DELETE /api/links/<slug> returns 204, removes the row and deletes the KV entry",
@@ -3779,7 +3956,7 @@ A reference implementation of this brief was built and tested locally while this
         title: "Authenticated admin API",
         description: "Add create, read and delete routes protected by a hashed bearer token, with validation and problem details.",
         checks: [
-          "Requests without the token get 401 and requests with it succeed",
+          "Requests without the token get 401 with WWW-Authenticate, and requests with it succeed",
           "Each invalid input returns the documented status code and a problem body",
           "Deleting a link also removes its KV entry",
         ],
@@ -3808,7 +3985,7 @@ A reference implementation of this brief was built and tested locally while this
       {
         name: "Create requires authentication",
         steps: "POST /api/links with a JSON body and no Authorization header.",
-        expected: "401 with Content-Type application/problem+json; no row is created.",
+        expected: "401 with Content-Type application/problem+json and WWW-Authenticate: Bearer; no row is created.",
       },
       {
         name: "Insecure target is rejected",
@@ -3970,7 +4147,7 @@ A reference implementation of this brief was built and tested locally while this
         answers: [0, 1],
         feedback: [
           "Correct: exact matching prevents look-alike domains.",
-          "Correct: it stops caches serving one origin's headers to another.",
+          "Correct: it stops browsers, and caches that follow Vary, reusing one origin's headers for another.",
           "Reflecting any origin with credentials lets any site read users' data; native apps do not use CORS anyway.",
           "Browsers reject the wildcard with credentials.",
         ],
@@ -3989,7 +4166,7 @@ A reference implementation of this brief was built and tested locally while this
         answer: 3,
         feedback: [
           "KV stays eventually consistent and has no atomic decrement, so races remain.",
-          "Reading one store and writing another is still a check-then-act race.",
+          "Reading one store and writing another is still a check-then-act race. One conditional UPDATE in D1 would be safe, but this is two steps.",
           "Module state is per isolate and per location.",
           "Correct: a single-threaded object serialises purchases, so stock cannot go negative.",
         ],
@@ -4072,14 +4249,14 @@ A reference implementation of this brief was built and tested locally while this
         options: [
           "Add a weur location hint to the database after it is created",
           "Route EU visitors using request.cf.isEUCountry in the Worker",
-          "Enable nodejs_compat so the GDPR helpers are made available",
+          "Set the eu jurisdiction once the first EU customer signs up",
           "Create the database with the eu jurisdiction from the start",
         ],
         answer: 3,
         feedback: [
           "Hints are best effort and cannot guarantee residency.",
           "Routing by visitor location does not control where data is stored.",
-          "Node.js compatibility has nothing to do with data residency.",
+          "A D1 jurisdiction can be set only when the database is created, so this comes too late.",
           "Correct: jurisdictions are set at creation and guarantee location.",
         ],
         explain: "Jurisdictions are a creation-time compliance setting; hints are only performance suggestions.",

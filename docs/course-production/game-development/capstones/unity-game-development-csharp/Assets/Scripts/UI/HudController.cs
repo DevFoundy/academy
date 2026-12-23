@@ -3,6 +3,7 @@ using ParcelDrift.Core;
 using ParcelDrift.Events;
 using ParcelDrift.Gameplay;
 using ParcelDrift.Logic;
+using ParcelDrift.Save;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
@@ -31,6 +32,8 @@ namespace ParcelDrift.UI
         SettingsPanel settings;
         float captionHideAt;
         int pauseChangedFrame = -1;
+        int shownSeconds = -1;
+        bool shownLow;
 
         bool UiReady => root != null;
 
@@ -56,6 +59,7 @@ namespace ParcelDrift.UI
 
             root = newRoot;
             timerLabel = root.Q<Label>("timer-label");
+            shownSeconds = -1;   // new label: fill it in on the next Update
             parcelLabel = root.Q<Label>("parcel-label");
             captionLabel = root.Q<Label>("caption-label");
             pausePanel = root.Q<VisualElement>("pause-panel");
@@ -101,10 +105,18 @@ namespace ParcelDrift.UI
         void Update()
         {
             if (!UiReady) return;
-            timerLabel.text = DeliveryTimer.Format(session.SecondsLeft);
-            // Low time is signalled by colour AND by a text prefix and a USS class (pulse), never colour alone.
-            timerLabel.EnableInClassList("timer--low", session.LowTime);
-            if (session.LowTime) timerLabel.text = "LOW " + timerLabel.text;
+            // Build the timer text only when it changes, so most frames allocate nothing.
+            int whole = Mathf.CeilToInt(session.SecondsLeft);
+            bool low = session.LowTime;
+            if (whole != shownSeconds || low != shownLow)
+            {
+                shownSeconds = whole;
+                shownLow = low;
+                string time = DeliveryTimer.Format(session.SecondsLeft);
+                // Low time is signalled by colour AND by a text prefix and a USS class (pulse), never colour alone.
+                timerLabel.text = low ? "LOW " + time : time;
+                timerLabel.EnableInClassList("timer--low", low);
+            }
 
             // Time.unscaledTime keeps captions working while the game is paused.
             if (captionLabel.style.display == DisplayStyle.Flex && Time.unscaledTime >= captionHideAt)
@@ -179,7 +191,8 @@ namespace ParcelDrift.UI
             resultsTitle.text = result.Completed ? "Route complete" : "Out of time";
             string stars = result.Completed ? $" | {result.Stars} of 3 stars" : string.Empty;
             string best = result.NewBest ? " | New best!" : string.Empty;
-            resultsScore.text = $"Score {result.Score}{stars}{best}";
+            string unsaved = SaveService.SaveFailed ? " | Progress was not saved" : string.Empty;
+            resultsScore.text = $"Score {result.Score}{stars}{best}{unsaved}";
             Button first = root.Q<Button>(result.Completed ? "next-button" : "retry-button");
             first.Focus();
         }

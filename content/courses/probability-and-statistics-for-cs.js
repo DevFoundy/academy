@@ -57,6 +57,8 @@ The capstone asks you to analyse a synthetic A/B test and a server-load model en
       "Summation notation and basic proof techniques (direct proof, contradiction)",
       "Writing Python functions with loops, lists and dictionaries",
       "Comfortable with fractions, powers and the exponential function e^x on a calculator or in Python",
+      "Helpful but not required: quicksort, as taught in Algorithms and Data Structures; one lesson analyses it and recaps how it works",
+      "Not required: NumPy. The NumPy code blocks are optional, the first lesson says how to read them, and every exercise uses the standard library",
     ],
   },
   resources: [
@@ -312,11 +314,13 @@ print(f"{at_least_one_six.mean():.4f}")
 0.3048
 \`\`\`
 
+**The NumPy blocks in this course are optional.** They run simulations faster, and no exercise needs them. To read them, know three things: an operation on an array applies to every element, so \`rolls == 6\` is an array of True and False; \`axis=1\` works along each row; and the mean of True and False values is the fraction that are True. NumPy may change its random streams between versions, so your last digits can differ from those shown.
+
 The simulated values are close to 11/36 ≈ 0.3056 but not equal to it: simulation gives estimates, counting gives exact answers.
 
 ## Common mistakes
 
-- **Adding probabilities of overlapping events.** P(A ∪ B) = P(A) + P(B) only when A and B are disjoint. For "at least one six" with two dice, 1/6 + 1/6 = 12/36 counts (6, 6) twice; the right answer is 11/36.
+- **Adding probabilities of overlapping events.** P(A ∪ B) = P(A) + P(B) only when P(A ∩ B) = 0, as it is for disjoint events. For "at least one six" with two dice, 1/6 + 1/6 = 12/36 counts (6, 6) twice; the right answer is 11/36.
 - **Treating unordered results as equally likely.** "One 1 and one 6" has two outcomes, (1, 6) and (6, 1), while "two 6s" has one. Work with ordered pairs and the counts come out right.
 - **Assuming symmetry where there is none.** |A| / |Ω| needs equally likely outcomes. A good hash function spreads keys evenly; users' password choices are not even.
 
@@ -383,6 +387,10 @@ def p_sum_at_least(k):
                 check: "abs(p_sum_at_least(7) - 7/12) < 1e-12",
               },
               {
+                name: "the result is an exact Fraction",
+                check: "isinstance(p_sum_at_least(7), Fraction) and p_sum_at_least(7) == Fraction(7, 12)",
+              },
+              {
                 name: "sum at least 12 is 1/36",
                 check: "abs(p_sum_at_least(12) - 1/36) < 1e-12",
               },
@@ -420,19 +428,19 @@ def p_sum_at_least(k):
               options: [
                 "P(Aᶜ) = 1 − P(A)",
                 "P(∅) = 0",
-                "P(A ∪ B) = P(A) + P(B)",
+                "P(A ∪ B) ≤ P(A) + P(B)",
                 "If A ⊆ B, then P(A) ≤ P(B)",
                 "P(A ∩ B) = P(A) × P(B)",
               ],
-              answers: [0, 1, 3],
+              answers: [0, 1, 2, 3],
               feedback: [
                 "Correct: A and its complement are disjoint and their union is Ω.",
                 "Correct: apply the complement rule to Ω, whose probability is 1.",
-                "Not in general: this needs the events to be disjoint. In general you subtract P(A ∩ B).",
+                "Correct: inclusion–exclusion subtracts P(A ∩ B), which is at least 0. Equality holds only when P(A ∩ B) = 0.",
                 "Correct: B splits into A and the part of B outside A, which has probability at least 0.",
                 "Not in general: this product rule is the definition of independence, which many pairs of events fail.",
               ],
-              explain: "The complement rule, P(∅) = 0 and monotonicity all follow from non-negativity, normalisation and additivity. The addition formula without the overlap term and the product rule each need an extra assumption.",
+              explain: "The complement rule, P(∅) = 0, the upper bound on P(A ∪ B) and monotonicity all follow from non-negativity, normalisation and additivity. The product rule needs an extra assumption: independence.",
             },
             {
               type: "fill",
@@ -619,41 +627,51 @@ The exact answer for n = 40 and m = 1,000 is 0.5464, and the simulation agrees t
           exercise: {
             type: "code",
             language: "python",
-            title: "Collision probability for a hash table",
-            prompt: `Write \`p_collision(n, m)\` that returns the probability that at least two of \`n\` keys land in the same bucket when each key is hashed uniformly and independently into \`m\` buckets.
+            title: "How many keys before a collision is likely?",
+            prompt: `Write \`keys_for_collision(m, target)\` that returns the **smallest** number of keys n for which P(at least one collision) is at least \`target\`, when each key is hashed uniformly and independently into \`m\` buckets. You can assume 1 ≤ m ≤ 1,000,000 and 0.001 ≤ target ≤ 0.999.
 
-Use the product formula from the lesson: P(no collision) is the product of (m − i)/m for i = 0, 1, …, n − 1. You may return a \`float\` or a \`Fraction\`. If n > m, a collision is certain.`,
-            starter: `def p_collision(n, m):
-    # Return P(at least one collision) for n keys in m buckets
-    return 0.0
+Use the exact product from the lesson, not the e^(−n(n−1)/(2m)) estimate: the estimate can be off by one key. Floating-point rounding can leave a probability just below a target it equals, so compare with a small tolerance such as \`target - 1e-12\`. For 365 birthdays and a target of 0.5 the answer is 23.`,
+            starter: `def keys_for_collision(m, target):
+    # Smallest n with P(at least one collision) >= target
+    return m
 `,
-            solution: `def p_collision(n, m):
-    p_none = 1.0
-    for i in range(n):
-        p_none *= (m - i) / m
-    return 1 - p_none
+            solution: `def keys_for_collision(m, target):
+    n = 1
+    p_none = 1.0          # one key cannot collide
+    while 1 - p_none < target - 1e-12:
+        p_none *= (m - n) / m
+        n += 1
+    return n
 `,
             tests: [
               {
-                name: "23 people, 365 birthdays",
-                check: "abs(p_collision(23, 365) - 0.5072972343) < 1e-8",
+                name: "365 birthdays, target 0.5",
+                check: "keys_for_collision(365, 0.5) == 23",
               },
               {
-                name: "40 keys in 1,000 buckets",
-                check: "abs(p_collision(40, 1000) - 0.5463719707) < 1e-8",
+                name: "365 birthdays, target 0.99",
+                check: "keys_for_collision(365, 0.99) == 57",
               },
               {
-                name: "one key can never collide",
-                check: "p_collision(1, 10) == 0",
+                name: "1,000 buckets, target 0.5",
+                check: "keys_for_collision(1000, 0.5) == 38",
               },
               {
-                name: "more keys than buckets always collide",
-                check: "abs(p_collision(11, 10) - 1) < 1e-12",
+                name: "50,000 buckets, target 0.5",
+                check: "keys_for_collision(50000, 0.5) == 264",
+              },
+              {
+                name: "a target met exactly: 2 keys in 10 buckets collide with probability 0.1",
+                check: "keys_for_collision(10, 0.1) == 2",
+              },
+              {
+                name: "with one bucket, two keys always collide",
+                check: "keys_for_collision(1, 0.999) == 2",
               },
             ],
             hints: [
-              "Start with p_none = 1 and multiply by (m - i) / m inside a loop over range(n).",
-              "When i reaches m the factor (m - i) is 0, so the product becomes 0 and the collision probability becomes 1 automatically.",
+              "Start with n = 1 and P(no collision) = 1, then add keys one at a time.",
+              "When n keys are already placed without a collision, the next key avoids them all with probability (m − n)/m.",
             ],
           },
           check: [
@@ -1045,7 +1063,7 @@ free lunch     128/371    0.345
 win            8/11       0.727
 \`\`\`
 
-The log-space version gives the same decision and never underflows.
+Adding logs avoids the underflow. You will build a log-space classifier in the exercise.
 
 \`\`\`python
 import math
@@ -1101,71 +1119,88 @@ print(80 * math.log(p_tiny))        # the log-score is fine
           exercise: {
             type: "code",
             language: "python",
-            title: "A naive Bayes spam filter",
-            prompt: `Complete \`p_spam(message)\` so it returns P(spam ∣ message) for the training data in the starter, using naive Bayes with **add-one smoothing**:
+            title: "A naive Bayes ticket sorter in log space",
+            prompt: `The lesson classified two kinds of message by multiplying probabilities. Here you sort support tickets into **three** classes and add logs instead, so long tickets do not underflow. The starter holds the training data: a dictionary from each class to its messages.
 
-- prior P(spam) = (number of spam messages) / (number of messages), and P(ham) = 1 − P(spam);
-- for each word w of the message that is in the vocabulary, multiply the spam score by (count of w in spam + 1) / (total spam words + |V|), and the ham score likewise;
-- skip words that are not in the vocabulary;
-- return spam score / (spam score + ham score).
+1. Write \`log_scores(message)\` that returns a dictionary mapping each class c to its log-score:
+   - start from log P(c), where P(c) = (number of messages in c) / (number of messages in all classes);
+   - for each word w of the message that is in the vocabulary, add the log of (count of w in c + 1) / (total words in c + |V|). A word that appears twice in the message counts twice;
+   - skip words that are not in the vocabulary V, the set of distinct words in **all** training messages.
+2. Write \`classify(message)\` that returns the class with the largest log-score.
 
-Words are separated by spaces. Return a \`float\` or a \`Fraction\`.`,
+Words are separated by spaces. Use the natural logarithm, \`math.log\`.`,
             starter: `from collections import Counter
+from math import log
 
-spam = ["win cash now", "free cash offer", "win a free prize now"]
-ham = ["meeting at noon", "free lunch at noon",
-       "project meeting notes now", "lunch with the project team"]
+training = {
+    "billing": ["refund my card payment", "card charged twice", "invoice payment failed"],
+    "login": ["password reset link failed", "cannot login", "reset my password", "login page failed"],
+    "outage": ["site down again", "api down"],
+}
 
-def p_spam(message):
-    # Return P(spam | message) with add-one smoothing
-    return 0.5
+def log_scores(message):
+    # Return {class: log prior + sum of log smoothed likelihoods}
+    return {c: 0.0 for c in training}
+
+def classify(message):
+    return "billing"
 `,
             solution: `from collections import Counter
+from math import log
 
-spam = ["win cash now", "free cash offer", "win a free prize now"]
-ham = ["meeting at noon", "free lunch at noon",
-       "project meeting notes now", "lunch with the project team"]
+training = {
+    "billing": ["refund my card payment", "card charged twice", "invoice payment failed"],
+    "login": ["password reset link failed", "cannot login", "reset my password", "login page failed"],
+    "outage": ["site down again", "api down"],
+}
 
-def word_counts(messages):
-    counts = Counter()
-    for m in messages:
-        counts.update(m.split())
-    return counts
+def log_scores(message):
+    counts = {c: Counter(w for m in msgs for w in m.split()) for c, msgs in training.items()}
+    vocab = set().union(*counts.values())
+    n_messages = sum(len(msgs) for msgs in training.values())
+    scores = {}
+    for c, msgs in training.items():
+        total = sum(counts[c].values())
+        score = log(len(msgs) / n_messages)
+        for w in message.split():
+            if w in vocab:
+                score += log((counts[c][w] + 1) / (total + len(vocab)))
+        scores[c] = score
+    return scores
 
-def p_spam(message):
-    cs, ch = word_counts(spam), word_counts(ham)
-    vocab = set(cs) | set(ch)
-    total_s, total_h = sum(cs.values()), sum(ch.values())
-    s = len(spam) / (len(spam) + len(ham))
-    h = 1 - s
-    for w in message.split():
-        if w not in vocab:
-            continue
-        s *= (cs[w] + 1) / (total_s + len(vocab))
-        h *= (ch[w] + 1) / (total_h + len(vocab))
-    return s / (s + h)
+def classify(message):
+    scores = log_scores(message)
+    return max(scores, key=scores.get)
 `,
             tests: [
               {
-                name: "\"free cash now\" is 2048/2291",
-                check: "abs(p_spam('free cash now') - 2048/2291) < 1e-9",
+                name: "an unknown word leaves the log prior",
+                check: "abs(log_scores('hello')['login'] - (-0.8109302162163288)) < 1e-9 and abs(log_scores('hello')['outage'] - (-1.5040773967762742)) < 1e-9",
               },
               {
-                name: "\"win\" is 8/11",
-                check: "abs(p_spam('win') - 8/11) < 1e-9",
+                name: "\"payment failed\" scores log(1/392) for billing",
+                check: "abs(log_scores('payment failed')['billing'] - (-5.971261839790463)) < 1e-9",
               },
               {
-                name: "\"free lunch\" is 128/371",
-                check: "abs(p_spam('free lunch') - 128/371) < 1e-9",
+                name: "\"payment failed\" scores log(1/675) for login",
+                check: "abs(log_scores('payment failed')['login'] - (-6.51471269087253)) < 1e-9",
               },
               {
-                name: "an unknown word leaves the prior 3/7",
-                check: "abs(p_spam('hello') - 3/7) < 1e-9",
+                name: "a repeated word counts each time",
+                check: "abs(log_scores('reset reset my')['login'] - (-8.12415060330663)) < 1e-9",
+              },
+              {
+                name: "\"api down\" is an outage",
+                check: "classify('api down') == 'outage'",
+              },
+              {
+                name: "a ticket of 600 words does not underflow",
+                check: "classify('reset ' * 600) == 'login'",
               },
             ],
             hints: [
-              "Count words per class with collections.Counter and m.split().",
-              "Spam has 11 words, ham has 16, and the vocabulary has 16 words, so the smoothed denominators are 27 and 32.",
+              "Count the words of each class with a Counter. The vocabulary is the union of the words in all three.",
+              "The classes hold 10, 12 and 5 words and the vocabulary has 18, so the smoothed denominators are 28, 30 and 23.",
             ],
           },
           check: [
@@ -1256,20 +1291,20 @@ def p_spam(message):
             prompt: "Two fair dice are rolled. Which pairs of events are independent?",
             options: [
               "First die is 6; second die is 6",
-              "First die is even; sum is 7",
-              "First die is even; sum is 8",
+              "First die is odd; sum is odd",
+              "First die is at most 3; sum is 6",
               "Sum is 2; sum is 12",
-              "First die is 1; sum is 7",
+              "First die is 6; at least one die is 6",
             ],
-            answers: [0, 1, 4],
+            answers: [0, 1],
             feedback: [
               "Correct: 1/36 = 1/6 × 1/6, as expected for separate fair dice.",
-              "Correct: P(both) = 3/36 = 1/12 = 1/2 × 1/6.",
+              "Correct: P(both) = P(first odd, second even) = 9/36 = 1/4 = 1/2 × 1/2.",
               "Not independent: P(both) = 3/36 = 1/12 but 1/2 × 5/36 = 5/72.",
               "Not independent: these are disjoint, so P(both) = 0 while the product is 1/36 × 1/36 > 0.",
-              "Correct: P(both) = P((1, 6)) = 1/36 = 1/6 × 1/6, a surprising but genuine case of independence.",
+              "Not independent: the first event is contained in the second, so P(both) = 1/6, but the product is 1/6 × 11/36 = 11/216.",
             ],
-            explain: "Check P(both) against the product of the probabilities. Three pairs factor exactly; the sum-8 pair does not, and disjoint events with positive probabilities are always dependent.",
+            explain: "Check P(both) against the product of the probabilities. Two pairs factor exactly. The sum-6 pair does not, disjoint events with positive probabilities are always dependent, and so is an event contained in another whose probability is below 1.",
           },
           {
             type: "order",
@@ -1574,20 +1609,20 @@ def cdf(pmf, x):
               prompt: "Which statements are true for the CDF F of every random variable X?",
               options: [
                 "F is non-decreasing",
-                "F(x) is defined for every real number x",
+                "P(X < b) = F(b) for every real number b",
                 "F(x) = P(X = x)",
                 "F(x) can exceed 1 when x is large",
                 "P(a < X ≤ b) = F(b) − F(a) whenever a < b",
               ],
-              answers: [0, 1, 4],
+              answers: [0, 4],
               feedback: [
                 "Correct: as x grows, the event X ≤ x can only gain outcomes.",
-                "Correct: the CDF is a function on all of ℝ, flat between the values of a discrete X.",
+                "Not in general: the CDF uses ≤, not <. For a discrete X, the two sides differ by P(X = b).",
                 "That is the PMF. The CDF accumulates probability up to x.",
                 "F(x) is a probability, so it is at most 1; it approaches 1 as x grows.",
                 "Correct: the event X ≤ b splits into X ≤ a and a < X ≤ b, which are disjoint.",
               ],
-              explain: "A CDF is a non-decreasing function on all of ℝ with values in [0, 1], and interval probabilities are differences of CDF values.",
+              explain: "A CDF is a non-decreasing function on all of ℝ with values in [0, 1], and interval probabilities are differences of CDF values. Because the CDF uses ≤, it includes the probability of the endpoint itself.",
             },
           ],
           takeaways: [
@@ -1604,7 +1639,7 @@ def cdf(pmf, x):
             "Prove linearity of expectation and apply it without assuming independence",
             "Use indicator variables to find expected counts of collisions, empty buckets and quicksort comparisons",
           ],
-          body: `**Builds on:** random variables and PMFs from *Random variables, PMFs and CDFs*; summation notation and C(n, 2) from [Discrete Mathematics](#/course/discrete-mathematics); quicksort from [Algorithms and Data Structures](#/course/algorithms-data-structures).
+          body: `**Builds on:** random variables and PMFs from *Random variables, PMFs and CDFs*; summation notation and C(n, 2) from [Discrete Mathematics](#/course/discrete-mathematics); helpful but not required, quicksort from [Algorithms and Data Structures](#/course/algorithms-data-structures), which the worked example recaps.
 
 How many comparisons does randomised quicksort make? How many hash collisions should you expect? Questions like these ask for an average over the randomness. Expectation is that average, and one theorem about it, linearity, turns hard problems into easy ones.
 
@@ -1740,50 +1775,52 @@ mean over 2000 runs: 648.4
           exercise: {
             type: "code",
             language: "python",
-            title: "Expected comparisons of randomised quicksort",
-            prompt: `Write \`expected_comparisons(n)\` that returns the expected number of comparisons made by randomised quicksort on n distinct values.
+            title: "How often is one element compared?",
+            prompt: `The lesson found the expected **total** number of comparisons in randomised quicksort. Now follow one element.
 
-Use the indicator argument from the lesson: sum 2/(j − i + 1) over all pairs 1 ≤ i < j ≤ n. Return an exact \`Fraction\` (a \`float\` also passes).`,
+Write \`comparisons_with(k, n)\` that returns the expected number of comparisons that involve the element of rank \`k\` (1 is the smallest, \`n\` the largest) when randomised quicksort sorts \`n\` distinct values.
+
+Use one indicator for each *other* element, and the lesson's rule that ranks i < j are compared with probability 2/(j − i + 1). Return an exact \`Fraction\` (a \`float\` also passes).`,
             starter: `from fractions import Fraction
 
-def expected_comparisons(n):
-    # Sum 2 / (j - i + 1) over all pairs i < j
+def comparisons_with(k, n):
+    # Expected number of comparisons that involve the element of rank k
     return 0
 `,
             solution: `from fractions import Fraction
 
-def expected_comparisons(n):
+def comparisons_with(k, n):
     total = Fraction(0)
-    for i in range(1, n + 1):
-        for j in range(i + 1, n + 1):
-            total += Fraction(2, j - i + 1)
+    for j in range(1, n + 1):
+        if j != k:
+            total += Fraction(2, abs(j - k) + 1)
     return total
 `,
             tests: [
               {
-                name: "one element needs no comparisons",
-                check: "expected_comparisons(1) == 0",
+                name: "a single element is never compared",
+                check: "comparisons_with(1, 1) == 0",
               },
               {
-                name: "two elements need one comparison",
-                check: "abs(expected_comparisons(2) - 1) < 1e-9",
+                name: "smallest of 4 gives 13/6",
+                check: "abs(comparisons_with(1, 4) - 13/6) < 1e-9",
               },
               {
-                name: "n = 3 gives 8/3",
-                check: "abs(expected_comparisons(3) - 8/3) < 1e-9",
+                name: "second of 4 gives 8/3",
+                check: "abs(comparisons_with(2, 4) - 8/3) < 1e-9",
               },
               {
-                name: "n = 4 gives 29/6",
-                check: "abs(expected_comparisons(4) - 29/6) < 1e-9",
+                name: "fifth of 10 gives 82/15",
+                check: "abs(comparisons_with(5, 10) - 82/15) < 1e-9",
               },
               {
-                name: "n = 10 gives 30791/1260",
-                check: "abs(expected_comparisons(10) - 30791/1260) < 1e-9",
+                name: "each comparison involves two elements, so the sum over k is twice 29/6",
+                check: "abs(sum(comparisons_with(k, 4) for k in range(1, 5)) - 29/3) < 1e-9",
               },
             ],
             hints: [
-              "Two nested loops: i from 1 to n, and j from i + 1 to n.",
-              "Fraction(2, j - i + 1) keeps every term exact.",
+              "There are n − 1 indicators, one for each rank j other than k.",
+              "The gap between ranks j and k is abs(j − k), so the block between them has abs(j − k) + 1 elements.",
             ],
           },
           check: [
@@ -1896,7 +1933,7 @@ The last bracket is 0 by the lemma. ∎ By induction, the variances of n indepen
 
 Independence matters. Take Y = X: then Var(X + Y) = Var(2X) = 4 Var(X), not 2 Var(X). Take a die X and Y = 7 − X: then X + Y = 7 always, so Var(X + Y) = 0. The bracket 2(E[XY] − μν) is twice the **covariance**, which you will study in Module 3.
 
-**Variances add; standard deviations do not.** Two independent calls with SDs of 3 ms and 4 ms give a total with variance 9 + 16 = 25 and SD 5 ms, not 7 ms.
+**Variances add; standard deviations do not.** Two independent calls with SDs of 6 ms and 8 ms give a total with variance 36 + 64 = 100 and SD 10 ms, not 14 ms.
 
 ## Worked example
 
@@ -1961,14 +1998,14 @@ Y = 7 - X:   0.000
 
 1. X is 1 with probability 0.3 and 0 otherwise. Find Var(X).
 2. Var(X) = 4. Find Var(3X − 2) and SD(3X − 2).
-3. Two independent stages of a pipeline have SDs of 3 ms and 4 ms. What is the SD of the total time?
+3. Two independent stages of a pipeline have SDs of 5 ms and 12 ms. What is the SD of the total time?
 4. X is a fair die and Y = 7 − X. Compute Var(X) + Var(Y) and Var(X + Y), and explain why they differ.
 
 ## Solutions
 
 1. E[X] = 0.3 and E[X²] = 0.3, so Var(X) = 0.3 − 0.09 = 0.21.
 2. Var(3X − 2) = 9 × 4 = 36 and SD = 6. The −2 does not change the spread.
-3. Variances add: 3² + 4² = 25, so the SD is 5 ms.
+3. Variances add: 5² + 12² = 169, so the SD is 13 ms.
 4. Var(Y) = (−1)² Var(X) = 35/12, so Var(X) + Var(Y) = 35/6. But X + Y = 7 is constant, so Var(X + Y) = 0. X and Y are dependent; their covariance is −35/12, which cancels the sum exactly.`,
           keyTerms: [
             {
@@ -1990,13 +2027,13 @@ Y = 7 - X:   0.000
             language: "python",
             code: `from fractions import Fraction
 
-p = Fraction(1, 6)
-mean = sum(x * p for x in range(1, 7))
-mean_sq = sum(x * x * p for x in range(1, 7))
+pmf = {0: Fraction(1, 2), 1: Fraction(1, 4), 4: Fraction(1, 4)}
+mean = sum(x * p for x, p in pmf.items())
+mean_sq = sum(x * x * p for x, p in pmf.items())
 print(mean, mean_sq, mean_sq - mean ** 2)`,
             prompt: "What does this program print? (Printing a Fraction shows it in lowest terms, such as 3/4.)",
-            accept: ["7/2 91/6 35/12"],
-            explain: "E[X] = 21/6 = 7/2, E[X²] = 91/6, and Var(X) = 91/6 − 49/4 = 182/12 − 147/12 = 35/12.",
+            accept: ["5/4 17/4 43/16"],
+            explain: "E[X] = 0 × 1/2 + 1 × 1/4 + 4 × 1/4 = 5/4, E[X²] = 1 × 1/4 + 16 × 1/4 = 17/4, and Var(X) = 17/4 − 25/16 = 68/16 − 25/16 = 43/16.",
           },
           check: [
             {
@@ -2084,14 +2121,14 @@ Its variance is (1 − p)/p², which you can check numerically. The geometric di
 
 ## Poisson(λ)
 
-X counts events in a fixed window when events happen independently at an average rate of λ per window: requests per second, errors per hour, packets per millisecond.
+X counts events in a fixed window when events happen independently and at a constant average rate of λ per window: requests per second, errors per hour, packets per millisecond.
 
 \`\`\`text
 P(X = k) = e^(−λ) λᵏ / k!,   k = 0, 1, 2, …
 E[X] = λ        Var(X) = λ
 \`\`\`
 
-The probabilities sum to 1 because e^λ = Σₖ λᵏ/k!, a standard series for the exponential function that you may take as given. The mean follows by reindexing: Σₖ k e^(−λ) λᵏ/k! = λ Σₖ₌₁^∞ e^(−λ) λᵏ⁻¹/(k − 1)! = λ × 1. The variance equal to the mean is a useful diagnostic: if your request counts have variance far above their mean, the arrivals are burstier than Poisson.
+The probabilities sum to 1 because e^λ = Σₖ λᵏ/k!, a standard series for the exponential function that you may take as given. The mean follows by reindexing: Σₖ k e^(−λ) λᵏ/k! = λ Σₖ₌₁^∞ e^(−λ) λᵏ⁻¹/(k − 1)! = λ × 1. The variance equal to the mean is a useful diagnostic: if your request counts have variance far above their mean, the arrivals are burstier than Poisson, because the rate changes or because events trigger each other.
 
 **Why Poisson?** Split one second into n tiny slots, each holding a request with probability λ/n, independently. The count is Binomial(n, λ/n), and as n grows its PMF approaches the Poisson PMF. That is why Poisson models arrivals from many independent users, each of whom rarely sends a request.
 
@@ -2134,7 +2171,11 @@ c=10  P(X > c) = 0.0028  █
 c=11  P(X > c) = 0.0009
 \`\`\`
 
-The bars show the PMF itself (each █ is 0.01). The binomial-to-Poisson limit is easy to watch:
+The bars show the PMF itself (each █ is 0.01).
+
+The direct formula suits λ up to about 100. Beyond that λᵏ and k! become too large for a \`float\`, and Python raises an \`OverflowError\`. Avoid the large numbers with the recurrence P(X = k) = P(X = k − 1) × λ/k, starting from P(X = 0) = e^(−λ). That works up to about λ = 700; beyond it e^(−λ) underflows to 0, so work with logs: log P(X = k) = k log λ − λ − log k!, where \`math.lgamma(k + 1)\` gives log k!.
+
+The binomial-to-Poisson limit is easy to watch:
 
 \`\`\`python
 from math import comb, exp, factorial
@@ -2181,7 +2222,7 @@ The exact values are 1 and 0.95, 5 and 20, 4 and 4. NumPy's geometric counts tri
 - **Using the binomial without independence or a fixed n.** Retries until success have no fixed n; that is geometric.
 - **Two conventions for the geometric.** Some books count failures before the first success (support 0, 1, 2, …, mean (1 − p)/p). State which one you use.
 - **Believing a success is "due".** Memorylessness says past failures do not change future chances.
-- **Using Poisson for bursty traffic.** If counts have variance much larger than the mean, the independence assumption is failing.
+- **Using Poisson for bursty traffic.** If counts have variance much larger than the mean, either the rate is changing or the events are not independent.
 
 ## Practice problems
 
@@ -2207,7 +2248,7 @@ The exact values are 1 and 0.95, 5 and 20, 4 and 4. NumPy's geometric counts tri
             },
             {
               term: "Poisson(λ)",
-              definition: "A count of events in a window, with P(X = k) = e^(−λ)λᵏ/k! and mean and variance λ.",
+              definition: "A count of independent events at a constant average rate in a window, with P(X = k) = e^(−λ)λᵏ/k! and mean and variance λ.",
             },
             {
               term: "Memoryless",
@@ -2217,14 +2258,14 @@ The exact values are 1 and 0.95, 5 and 20, 4 and 4. NumPy's geometric counts tri
           exercise: {
             type: "code",
             language: "python",
-            title: "Capacity planning with the Poisson model",
-            prompt: `Requests arrive as Poisson(λ) per second.
+            title: "Capacity planning at realistic loads",
+            prompt: `Requests arrive as Poisson(λ) per second, with λ from 1 to 500.
 
-1. Write \`poisson_pmf(k, lam)\` returning e^(−λ)λᵏ/k!.
+1. Write \`poisson_pmf(k, lam)\` returning P(X = k) = e^(−λ)λᵏ/k!.
 2. Write \`capacity(lam, eps)\` returning the **smallest** integer c ≥ 0 such that P(X > c) ≤ eps.
 
-Use \`math.exp\` and \`math.factorial\`. For Poisson(4) and eps = 0.01 the answer is 9.`,
-            starter: `from math import exp, factorial
+The lesson's direct formula raises an \`OverflowError\` for the larger loads tested here, so use the log form or the recurrence P(X = k) = P(X = k − 1) × λ/k. For Poisson(4) and eps = 0.01 the answer is 9.`,
+            starter: `from math import exp, lgamma, log
 
 def poisson_pmf(k, lam):
     return 0.0
@@ -2233,10 +2274,10 @@ def capacity(lam, eps):
     # Smallest c with P(X > c) <= eps
     return lam
 `,
-            solution: `from math import exp, factorial
+            solution: `from math import exp, lgamma, log
 
 def poisson_pmf(k, lam):
-    return exp(-lam) * lam ** k / factorial(k)
+    return exp(k * log(lam) - lam - lgamma(k + 1))
 
 def capacity(lam, eps):
     c = 0
@@ -2249,11 +2290,15 @@ def capacity(lam, eps):
             tests: [
               {
                 name: "P(X = 0) for Poisson(2) is e^(-2)",
-                check: "abs(poisson_pmf(0, 2) - 0.1353352832366127) < 1e-12",
+                check: "abs(poisson_pmf(0, 2) - 0.1353352832366127) < 1e-9",
               },
               {
                 name: "P(X = 3) for Poisson(4)",
-                check: "abs(poisson_pmf(3, 4) - 0.19536681481316454) < 1e-12",
+                check: "abs(poisson_pmf(3, 4) - 0.19536681481316454) < 1e-9",
+              },
+              {
+                name: "P(X = 200) for Poisson(200) does not overflow",
+                check: "abs(poisson_pmf(200, 200) - 0.02819772768592) < 1e-9",
               },
               {
                 name: "capacity(4, 0.01) is 9",
@@ -2268,13 +2313,17 @@ def capacity(lam, eps):
                 check: "capacity(10, 0.001) == 21",
               },
               {
-                name: "capacity(2, 0.01) is 6",
-                check: "capacity(2, 0.01) == 6",
+                name: "capacity(200, 0.01) is 234",
+                check: "capacity(200, 0.01) == 234",
+              },
+              {
+                name: "capacity(400, 0.001) is 463",
+                check: "capacity(400, 0.001) == 463",
               },
             ],
             hints: [
-              "Keep a running total of the CDF, starting from poisson_pmf(0, lam).",
-              "While 1 − cdf is still above eps, increase c and add poisson_pmf(c, lam).",
+              "Keep a running total of the CDF, starting from poisson_pmf(0, lam). While 1 − cdf is still above eps, increase c and add the next probability.",
+              "log P(X = k) = k log λ − λ − log k!, and lgamma(k + 1) is log k!. Take exp only at the end.",
             ],
           },
           check: [
@@ -2315,7 +2364,7 @@ def capacity(lam, eps):
           takeaways: [
             "Binomial: successes in n independent trials, mean np, variance np(1 − p).",
             "Geometric: trials until the first success, mean 1/p, memoryless.",
-            "Poisson: counts of rare independent events, mean = variance = λ; plan capacity with the tail, not the mean.",
+            "Poisson: counts of independent events at a constant average rate, mean = variance = λ; plan capacity with the tail, not the mean.",
           ],
         },
       ],
@@ -2331,7 +2380,7 @@ def capacity(lam, eps):
               "1/2 is P(one die ≤ 3). The maximum is at most 3 only if both dice are.",
               "Correct: both dice must be at most 3, so P = 3 × 3/36 = 9/36 = 1/4.",
               "5/36 is P(M = 3), the PMF at 3, not the CDF.",
-              "3/36 counts only the pairs with a 3 on the first die and a smaller second die.",
+              "3/36 counts only the pairs with a 3 on the first die and a second die of at most 3.",
             ],
             explain: "F(k) = k²/36 for the maximum of two dice, so F(3) = 9/36 = 1/4.",
           },
@@ -2610,50 +2659,60 @@ Note that NumPy's \`exponential\` takes the mean (scale = 1/λ), while Python's 
           exercise: {
             type: "code",
             language: "python",
-            title: "Areas by Riemann sums",
-            prompt: `1. Write \`riemann(f, a, b, n)\` that approximates the area under \`f\` between \`a\` and \`b\` with \`n\` rectangles of equal width. The midpoint rule (height at the middle of each base) is most accurate, but any Riemann sum passes.
+            title: "Quantiles from areas",
+            prompt: `1. Write \`quantile(f, a, b, q, n)\` for a density \`f\` that is zero outside [a, b]. Split [a, b] into \`n\` strips of equal width, add up the strip areas from the left, and return the x at which the running area first reaches \`q\`. With q = 0.5 this is the median. Any Riemann sum passes; the midpoint rule is most accurate.
 2. Write \`p_exp_between(lam, a, b)\` that returns P(a ≤ X ≤ b) for X ~ Exponential(λ) **exactly**, using P(X > t) = e^(−λt).`,
             starter: `from math import exp
 
-def riemann(f, a, b, n):
-    return 0.0
+def quantile(f, a, b, q, n):
+    # Return the x where the area under f from a to x reaches q
+    return a
 
 def p_exp_between(lam, a, b):
     return 0.0
 `,
             solution: `from math import exp
 
-def riemann(f, a, b, n):
+def quantile(f, a, b, q, n):
     h = (b - a) / n
-    return sum(f(a + (i + 0.5) * h) for i in range(n)) * h
+    area = 0.0
+    for i in range(n):
+        area += f(a + (i + 0.5) * h) * h
+        if area >= q:
+            return a + (i + 1) * h
+    return b
 
 def p_exp_between(lam, a, b):
     return exp(-lam * a) - exp(-lam * b)
 `,
             tests: [
               {
-                name: "a constant density gives a rectangle",
-                check: "abs(riemann(lambda x: 0.01, 0, 100, 50) - 1) < 1e-9",
+                name: "a quarter of Uniform(100, 200) lies below 125",
+                check: "abs(quantile(lambda x: 0.01, 100, 200, 0.25, 20000) - 125) < 0.02",
               },
               {
-                name: "triangle area 1/4",
-                check: "abs(riemann(lambda x: x / 2, 0, 1, 1000) - 0.25) < 1e-3",
+                name: "the median of the triangle density x/2 is √2",
+                check: "abs(quantile(lambda x: x / 2, 0, 2, 0.5, 20000) - 2 ** 0.5) < 0.01",
               },
               {
-                name: "exponential area from 0 to 1 with rate 2",
-                check: "abs(riemann(lambda x: 2 * 2.718281828459045 ** (-2 * x), 0, 1, 10000) - 0.8646647167633873) < 1e-3",
+                name: "the 90th percentile of the triangle density is √3.6",
+                check: "abs(quantile(lambda x: x / 2, 0, 2, 0.9, 20000) - 3.6 ** 0.5) < 0.01",
+              },
+              {
+                name: "the median of Exponential(0.5) is 2 log 2",
+                check: "abs(quantile(lambda x: 0.5 * 2.718281828459045 ** (-0.5 * x), 0, 40, 0.5, 20000) - 1.3862943611) < 0.01",
               },
               {
                 name: "exact exponential interval",
                 check: "abs(p_exp_between(0.5, 1, 3) - 0.38340049956420363) < 1e-12",
               },
               {
-                name: "the Riemann sum agrees with the exact area",
-                check: "abs(riemann(lambda x: 0.5 * 2.718281828459045 ** (-0.5 * x), 1, 3, 2000) - p_exp_between(0.5, 1, 3)) < 1e-3",
+                name: "exact interval with rate 4",
+                check: "abs(p_exp_between(4, 0.25, 0.5) - 0.23254415793482963) < 1e-12",
               },
             ],
             hints: [
-              "The width of each rectangle is h = (b − a)/n; the i-th midpoint is a + (i + 0.5)h.",
+              "Each strip has width h = (b − a)/n and area f(midpoint) × h. Stop as soon as the running total reaches q.",
               "P(a ≤ X ≤ b) = P(X > a) − P(X > b) = e^(−λa) − e^(−λb).",
             ],
           },
@@ -2935,17 +2994,17 @@ plt.savefig("normal_densities.png")
                 "The density is symmetric about μ",
                 "P(X = μ) is about 0.4",
                 "The second parameter is the standard deviation",
-                "X + Y is normal when Y is an independent normal",
+                "SD(X + Y) = SD(X) + SD(Y) when Y is an independent normal",
               ],
-              answers: [0, 1, 4],
+              answers: [0, 1],
               feedback: [
                 "Correct: Φ(1.96) ≈ 0.975 leaves 2.5% in each tail.",
                 "Correct: the bell curve is a mirror image about its mean.",
                 "Any single value has probability 0. About 0.4 is the height of the standard normal density at 0, which is not a probability.",
                 "The second parameter is the variance σ²; N(0, 4) has SD 2.",
-                "Correct: sums of independent normals are normal, with added means and variances.",
+                "Variances add, not SDs: SD(X + Y) = √(Var(X) + Var(Y)), which is smaller than the sum of the SDs.",
               ],
-              explain: "The normal density is symmetric, puts about 95% within 1.96 SDs, and is closed under independent sums. Single points have probability 0, and N(μ, σ²) is written with the variance.",
+              explain: "The normal density is symmetric and puts about 95% within 1.96 SDs. Single points have probability 0, N(μ, σ²) is written with the variance, and for independent normals the variances add.",
             },
           ],
           takeaways: [
@@ -3274,17 +3333,17 @@ def correlation(joint):
               "f(x) ≤ 1 for every x",
               "P(1 ≤ X ≤ 2) = P(1 < X < 2)",
               "The total area under f is 1",
-              "f(x) = P(X = x)",
+              "f(x) ≥ 0 for every x",
             ],
-            answers: [0, 2, 3],
+            answers: [0, 2, 3, 4],
             feedback: [
               "Correct: a single point has zero width, so zero area.",
               "Not required: f(x) = 2 on [0, 0.5] is a valid density.",
               "Correct: the endpoints have probability 0, so including them changes nothing.",
               "Correct: the total probability is 1.",
-              "Not true: P(X = x) is 0 for every x, while f(x) can be positive.",
+              "Correct: a negative density would give some interval a negative probability.",
             ],
-            explain: "Densities give probabilities as areas: single points have zero area, so endpoints do not matter, and the total area is 1. Density values are not probabilities and may exceed 1.",
+            explain: "Densities give probabilities as areas: single points have zero area, so endpoints do not matter; f is never negative and the total area is 1. Density values are not probabilities and may exceed 1.",
           },
           {
             type: "fill",
@@ -3300,16 +3359,16 @@ def correlation(joint):
           },
           {
             type: "single",
-            prompt: "X has density f(x) = x/2 on [0, 2]. What is P(X ≤ 1)?",
-            options: ["1/2", "1/8", "1/4", "3/4"],
+            prompt: "X has density f(x) = x/2 on [0, 2]. What is P(X ≤ 0.5)?",
+            options: ["1/4", "1/8", "1/16", "15/16"],
             answer: 2,
             feedback: [
-              "1/2 would be right for a uniform density; this one puts more area on the right.",
-              "1/8 uses height 1/4 instead of f(1) = 1/2.",
-              "Correct: a triangle with base 1 and height f(1) = 1/2 has area 1/4.",
-              "3/4 is P(X > 1), the area to the right.",
+              "1/4 would be right for a uniform density; this one puts more area on the right.",
+              "1/8 is base × height = 0.5 × 0.25, the area of a rectangle; a triangle has half that.",
+              "Correct: a triangle with base 1/2 and height f(0.5) = 1/4 has area 1/16.",
+              "15/16 is P(X > 0.5), the area to the right.",
             ],
-            explain: "F(x) = x²/4 for this triangle, so P(X ≤ 1) = 1/4.",
+            explain: "F(x) = x²/4 for this triangle, so P(X ≤ 0.5) = 0.25/4 = 1/16.",
           },
           {
             type: "short",
@@ -3468,6 +3527,8 @@ print(f"mean max load {max_load.mean():.3f}, SE {max_load.std(ddof=1) / np.sqrt(
 mean max load 4.238, SE 0.005
 \`\`\`
 
+Here \`np.add.at\` adds 1 to a bucket for every key that lands in it, even when several keys of one trial share the bucket.
+
 ## Common mistakes
 
 - **Expecting error to shrink like 1/n.** It shrinks like 1/√n; 100 times more samples buy only one more decimal digit.
@@ -3509,60 +3570,80 @@ mean max load 4.238, SE 0.005
           exercise: {
             type: "code",
             language: "python",
-            title: "Monte Carlo estimate of π",
-            prompt: `1. Write \`mc_estimate_pi(n, seed)\` that creates its own generator with \`rng = random.Random(seed)\`, throws \`n\` points uniformly into the unit square, and returns 4 × (fraction of points with x² + y² ≤ 1).
-2. Write \`standard_error(p, n)\` returning √(p(1 − p)/n), the standard error of a Monte Carlo probability estimate.
+            title: "Monte Carlo volume of a ball",
+            prompt: `The lesson estimated the area of a quarter disc. The same method gives the volume of the unit ball x₁² + … + x_d² ≤ 1 in any number of dimensions d.
 
-Using your own seeded generator makes the estimate reproducible.`,
+1. Write \`standard_error(p, n)\` returning √(p(1 − p)/n), the standard error of a Monte Carlo probability estimate.
+2. Write \`mc_ball_volume(d, n, seed)\` that creates its own generator with \`rng = random.Random(seed)\`, draws \`n\` points uniformly from the cube [−1, 1]ᵈ, and returns a tuple \`(estimate, se)\`. The cube has volume 2ᵈ, so the estimate is 2ᵈ × p̂, where p̂ is the fraction of points inside the ball. The second value is the standard error **of the volume estimate**, computed from p̂.
+
+Using your own seeded generator makes the estimate reproducible. For d = 2 the ball is a disc, so the estimate is close to π.`,
             starter: `import random
 from math import sqrt
 
-def mc_estimate_pi(n, seed):
-    return 3.0
-
 def standard_error(p, n):
     return 0.0
+
+def mc_ball_volume(d, n, seed):
+    # Return (estimated volume, standard error of that estimate)
+    return (3.0, 0.0)
 `,
             solution: `import random
 from math import sqrt
 
-def mc_estimate_pi(n, seed):
+def standard_error(p, n):
+    return sqrt(p * (1 - p) / n)
+
+def mc_ball_volume(d, n, seed):
     rng = random.Random(seed)
     hits = 0
     for _ in range(n):
-        x, y = rng.random(), rng.random()
-        if x * x + y * y <= 1:
+        if sum(rng.uniform(-1, 1) ** 2 for _ in range(d)) <= 1:
             hits += 1
-    return 4 * hits / n
-
-def standard_error(p, n):
-    return sqrt(p * (1 - p) / n)
+    p_hat = hits / n
+    return (2 ** d * p_hat, 2 ** d * standard_error(p_hat, n))
 `,
             tests: [
-              {
-                name: "20,000 points with seed 1 land near π",
-                check: "abs(mc_estimate_pi(20000, 1) - 3.14159) < 0.06",
-              },
-              {
-                name: "20,000 points with seed 2 land near π",
-                check: "abs(mc_estimate_pi(20000, 2) - 3.14159) < 0.06",
-              },
-              {
-                name: "the same seed gives the same estimate",
-                check: "mc_estimate_pi(5000, 7) == mc_estimate_pi(5000, 7)",
-              },
-              {
-                name: "one point gives 0 or 4",
-                check: "mc_estimate_pi(1, 3) in (0, 4)",
-              },
               {
                 name: "standard error for p = 0.5, n = 10,000",
                 check: "abs(standard_error(0.5, 10000) - 0.005) < 1e-12",
               },
+              {
+                name: "standard error for p = 0.1, n = 3,600",
+                check: "abs(standard_error(0.1, 3600) - 0.005) < 1e-12",
+              },
+              {
+                name: "standard error for p = 0.2, n = 10,000",
+                check: "abs(standard_error(0.2, 10000) - 0.004) < 1e-12",
+              },
+              {
+                name: "two dimensions land near π",
+                check: "abs(mc_ball_volume(2, 20000, 1)[0] - 3.14159) < 0.06",
+              },
+              {
+                name: "three dimensions land near 4π/3",
+                check: "abs(mc_ball_volume(3, 20000, 2)[0] - 4.18879) < 0.15",
+              },
+              {
+                name: "the standard error is scaled by the volume of the cube",
+                check: "(lambda r: abs(r[1] - 8 * (r[0] / 8 * (1 - r[0] / 8) / 20000) ** 0.5) < 1e-9)(mc_ball_volume(3, 20000, 3))",
+              },
+              {
+                name: "in one dimension every point is inside",
+                check: "mc_ball_volume(1, 500, 4) == (2, 0)",
+              },
+              {
+                name: "the same seed gives the same estimate",
+                check: "mc_ball_volume(2, 2000, 7) == mc_ball_volume(2, 2000, 7)",
+              },
+              {
+                name: "different seeds give different estimates",
+                check: "len({mc_ball_volume(2, 2000, s)[0] for s in range(1, 7)}) > 1",
+              },
             ],
             hints: [
-              "Count hits in a loop and return 4 * hits / n at the end.",
-              "With 20,000 points the standard error of the π estimate is about 1.642/√20,000 ≈ 0.012, so 0.06 is a generous tolerance.",
+              "A coordinate uniform on [−1, 1] is rng.uniform(-1, 1). A point is inside when the sum of its d squared coordinates is at most 1.",
+              "SD(aX) = |a| × SD(X), so multiplying p̂ by 2ᵈ multiplies its standard error by 2ᵈ too.",
+              "With 20,000 points the standard error is about 0.012 for d = 2 and 0.028 for d = 3, so the test tolerances are generous.",
             ],
           },
           check: [
@@ -3764,12 +3845,11 @@ Chebyshev sample size: 2000
             prompt: "X has mean μ and SD σ > 0, and k > 0. Put the steps of the proof that X is at least kσ from μ with probability at most 1/k² in order.",
             items: [
               "Define Y = (X − μ)², a non-negative random variable",
-              "Note that E[Y] = Var(X) = σ²",
-              "Observe that X is at least kσ from μ exactly when Y ≥ k²σ²",
+              "Note that E[Y] = Var(X) = σ², and that X is at least kσ from μ exactly when Y ≥ k²σ²",
               "Apply Markov's inequality to Y with a = k²σ²",
               "Conclude that the probability is at most σ²/(k²σ²) = 1/k²",
             ],
-            explain: "Chebyshev is Markov applied to the squared deviation: define the non-negative Y, find its mean, rewrite the event in terms of Y, apply Markov, and simplify.",
+            explain: "Chebyshev is Markov applied to the squared deviation: define the non-negative Y, find its mean and rewrite the event in terms of Y, apply Markov, and simplify.",
           },
           check: [
             {
@@ -3854,7 +3934,7 @@ The mean and variance in these approximations are exact; you proved them. The ne
 
 ## Normal approximations to counts
 
-A Binomial(n, p) count is a sum of n Bernoulli indicators, so for large n it is approximately N(np, np(1 − p)). Because the binomial takes only integer values, a **continuity correction** improves the approximation: treat the integer k as the interval from k − 0.5 to k + 0.5. For X ~ Binomial(100, 0.5), with mean 50 and SD 5:
+A Binomial(n, p) count is a sum of n Bernoulli indicators, so for large n it is approximately N(np, np(1 − p)). Because the binomial takes only integer values, a **continuity correction** improves the approximation: treat the integer k as the interval from k − 0.5 to k + 0.5. So use k − 0.5 for P(X ≥ k), which includes k, and k + 0.5 for P(X ≤ k) or P(X > k). For X ~ Binomial(100, 0.5), with mean 50 and SD 5:
 
 \`\`\`text
 P(X ≥ 60) ≈ P(Z ≥ (59.5 − 50)/5) = 1 − Φ(1.9) ≈ 0.0287     exact: 0.0284
@@ -3972,7 +4052,7 @@ exact 0.0284  corrected 0.0287  uncorrected 0.0228
 - **Saying the data become normal.** The CLT is about the distribution of the mean or sum, not the individual values.
 - **Trusting "n ≥ 30" blindly.** Skewed or heavy-tailed data need much larger n, especially for tail probabilities.
 - **Using σ instead of σ/√n.** The SD of a mean of n values is σ/√n; forgetting the √n makes every interval far too wide.
-- **Ignoring dependence.** Correlated observations carry less information than independent ones, so the true spread of the mean is larger than σ/√n.
+- **Ignoring dependence.** Positively correlated observations carry less information than independent ones, so the true spread of the mean is larger than σ/√n.
 
 ## Practice problems
 
@@ -3985,7 +4065,7 @@ exact 0.0284  corrected 0.0287  uncorrected 0.0228
 
 1. Mean np = 40 and SD √(400 × 0.1 × 0.9) = 6. P(X ≥ 50) ≈ 1 − Φ((49.5 − 40)/6) = 1 − Φ(1.583) ≈ 0.057. The exact binomial value is about 0.060.
 2. SE = 6/√36 = 1, so z = (12 − 10)/1 = 2 and P ≈ 1 − Φ(2) ≈ 0.0228.
-3. The hourly count is approximately N(14,400, 14,400) with SD 120. z = (14,640 − 14,400)/120 = 2, so P ≈ 0.0228.
+3. The hourly count is approximately N(14,400, 14,400) with SD 120. z = (14,640 − 14,400)/120 = 2, so P ≈ 0.0228. The continuity correction uses 14,640.5 for "more than 14,640" and changes this only to 0.0225, because the SD is so large.
 4. File sizes are usually heavily right-skewed, sometimes with extremely large values (and possibly infinite variance). Convergence to the normal shape is slow for such data, and a few huge files can dominate the mean.`,
           keyTerms: [
             {
@@ -4004,55 +4084,61 @@ exact 0.0284  corrected 0.0287  uncorrected 0.0228
           exercise: {
             type: "code",
             language: "python",
-            title: "Exact and approximate binomial tails",
-            prompt: `For X ~ Binomial(n, p):
+            title: "Exact and approximate interval probabilities",
+            prompt: `For X ~ Binomial(n, p) and integers a ≤ b:
 
-1. Write \`binom_tail_exact(n, p, k)\` returning P(X ≥ k) by summing the PMF with \`math.comb\`.
-2. Write \`binom_tail_normal(n, p, k)\` returning the CLT approximation **with continuity correction**: 1 − Φ((k − 0.5 − np)/√(np(1 − p))). Use \`statistics.NormalDist\`.`,
+1. Write \`binom_between_exact(n, p, a, b)\` returning P(a ≤ X ≤ b) by summing the PMF with \`math.comb\`.
+2. Write \`binom_between_normal(n, p, a, b)\` returning the CLT approximation of the same probability **with a continuity correction at both ends**. Use \`statistics.NormalDist\`.
+
+Both a and b are included in the interval, so decide which way each end must move.`,
             starter: `from math import comb, sqrt
 from statistics import NormalDist
 
-def binom_tail_exact(n, p, k):
+def binom_between_exact(n, p, a, b):
     return 0.0
 
-def binom_tail_normal(n, p, k):
+def binom_between_normal(n, p, a, b):
     return 0.0
 `,
             solution: `from math import comb, sqrt
 from statistics import NormalDist
 
-def binom_tail_exact(n, p, k):
-    return sum(comb(n, j) * p ** j * (1 - p) ** (n - j) for j in range(k, n + 1))
+def binom_between_exact(n, p, a, b):
+    return sum(comb(n, j) * p ** j * (1 - p) ** (n - j) for j in range(a, b + 1))
 
-def binom_tail_normal(n, p, k):
+def binom_between_normal(n, p, a, b):
     approx = NormalDist(n * p, sqrt(n * p * (1 - p)))
-    return 1 - approx.cdf(k - 0.5)
+    return approx.cdf(b + 0.5) - approx.cdf(a - 0.5)
 `,
             tests: [
               {
-                name: "exact tail for 100 fair flips",
-                check: "abs(binom_tail_exact(100, 0.5, 60) - 0.028443966820490444) < 1e-9",
+                name: "exact: 45 to 55 heads in 100 fair flips",
+                check: "abs(binom_between_exact(100, 0.5, 45, 55) - 0.7287469759) < 1e-9",
               },
               {
-                name: "corrected normal tail for 100 fair flips",
-                check: "abs(binom_tail_normal(100, 0.5, 60) - 0.028716559816001797) < 1e-6",
+                name: "normal: 45 to 55 heads in 100 fair flips",
+                check: "abs(binom_between_normal(100, 0.5, 45, 55) - 0.7286678781) < 1e-6",
               },
               {
-                name: "exact tail for Binomial(400, 0.1)",
-                check: "abs(binom_tail_exact(400, 0.1, 50) - 0.06009736360795157) < 1e-9",
+                name: "exact: 35 to 50 for Binomial(400, 0.1)",
+                check: "abs(binom_between_exact(400, 0.1, 35, 50) - 0.7758791721) < 1e-9",
               },
               {
-                name: "corrected normal tail for Binomial(400, 0.1)",
-                check: "abs(binom_tail_normal(400, 0.1, 50) - 0.056672754609762906) < 1e-6",
+                name: "normal: 35 to 50 for Binomial(400, 0.1)",
+                check: "abs(binom_between_normal(400, 0.1, 35, 50) - 0.7802821740) < 1e-6",
               },
               {
-                name: "P(X ≥ 0) is 1",
-                check: "abs(binom_tail_exact(10, 0.3, 0) - 1) < 1e-12",
+                name: "normal: a single value has positive probability",
+                check: "abs(binom_between_normal(100, 0.5, 50, 50) - 0.0796556746) < 1e-6",
+              },
+              {
+                name: "exact: the whole range has probability 1",
+                check: "abs(binom_between_exact(10, 0.3, 0, 10) - 1) < 1e-12",
               },
             ],
             hints: [
-              "The exact tail is a sum over j from k to n of comb(n, j) p^j (1 − p)^(n − j).",
-              "NormalDist(mu, sigma).cdf(x) gives P(Y ≤ x); use x = k − 0.5.",
+              "The exact probability is a sum over j from a to b of comb(n, j) p^j (1 − p)^(n − j); range(a, b + 1) includes b.",
+              "The integer a covers a − 0.5 to a + 0.5 and must be inside the interval; the same goes for b.",
             ],
           },
           check: [
@@ -4088,21 +4174,21 @@ def binom_tail_normal(n, p, k):
                 "Reliable, as n is at least 30",
                 "Doubtful, as heavy skew slows the CLT",
                 "Reliable, as the CLT is exact",
-                "Doubtful, as file sizes are not numbers",
+                "Doubtful, as the CLT needs normal data",
               ],
               answer: 1,
               feedback: [
                 "\"n ≥ 30\" is a rule of thumb, not part of the theorem, and it fails for heavily skewed data.",
                 "Correct: convergence is slow for skewed data, tail probabilities are the least accurate part, and the variance may not even be finite.",
                 "The CLT is a limit statement; for any finite n it is an approximation.",
-                "File sizes are numbers; the problem is their distribution's shape.",
+                "The CLT does not need normal data. It needs independence and finite variance, and enough data for the skew to fade.",
               ],
               explain: "With strongly skewed or heavy-tailed data, 30 observations may be far from the normal limit, especially in the tails.",
             },
           ],
           takeaways: [
             "CLT: for i.i.d. values with finite variance, x̄ₙ ≈ N(μ, σ²/n) and Sₙ ≈ N(nμ, nσ²) for large n.",
-            "Use a continuity correction (k − 0.5) when approximating integer counts.",
+            "For integer counts use a continuity correction: k − 0.5 for P(X ≥ k), and k + 0.5 for P(X ≤ k) or P(X > k).",
             "The approximation is weakest for skewed or heavy-tailed data, small n, dependence and far tails.",
           ],
         },
@@ -4148,20 +4234,20 @@ def binom_tail_normal(n, p, k):
             prompt: "X₁, X₂, … are i.i.d. with mean μ and finite variance σ². Which statements are guaranteed?",
             options: [
               "E[x̄ₙ] = μ for every n",
-              "Var(x̄ₙ) = σ²/n",
+              "SD(x̄ₙ) = σ/n for every n",
               "x̄ₙ is exactly normal once n ≥ 30",
               "For fixed ε > 0, P(x̄ₙ is ε or more from μ) → 0",
               "Each Xᵢ becomes approximately normal as n grows",
             ],
-            answers: [0, 1, 3],
+            answers: [0, 3],
             feedback: [
               "Correct: linearity of expectation gives this for every n.",
-              "Correct: independence makes the variances add, and the 1/n factor squares to 1/n².",
+              "The variance is σ²/n, so the SD is its square root, σ/√n. Dividing by n makes the spread look far too small.",
               "The CLT is an approximation that improves with n; there is no n at which it becomes exact.",
               "Correct: this is the weak law of large numbers, proved with Chebyshev.",
               "Individual values keep their own distribution; only means and sums become approximately normal.",
             ],
-            explain: "Unbiasedness, the σ²/n variance and the law of large numbers are theorems. Normality of the mean is only an approximation, and individual values never change distribution.",
+            explain: "Unbiasedness and the law of large numbers are theorems. The SD of the mean is σ/√n, not σ/n. Normality of the mean is only an approximation, and individual values never change distribution.",
           },
           {
             type: "fill",
@@ -4360,24 +4446,28 @@ print(np.var(x), np.var(x, ddof=1))
             type: "code",
             language: "python",
             title: "Unbiased variance and a grid MLE",
-            prompt: `1. Write \`sample_variance(xs)\` returning the **unbiased** sample variance s² = Σ(xᵢ − x̄)²/(n − 1), without using the \`statistics\` module.
-2. Write \`mle_grid(k, n)\` returning the value of p on the grid 0, 0.001, 0.002, …, 1 that maximises the Bernoulli likelihood pᵏ(1 − p)ⁿ⁻ᵏ for k successes in n trials.`,
-            starter: `import statistics
+            prompt: `1. Write \`sample_variance(xs)\` returning the **unbiased** sample variance s² = Σ(xᵢ − x̄)²/(n − 1). Work from the formula rather than calling a library function; the tests cannot check this, so it is on trust.
+2. Write \`mle_grid(k, n)\` returning the value of p on the grid 0.001, 0.002, …, 0.999 that maximises the Bernoulli **log-likelihood** k log p + (n − k) log(1 − p) for k successes in n trials.
+
+Use the log-likelihood, not the likelihood itself: with 2,000 trials pᵏ(1 − p)ⁿ⁻ᵏ underflows to 0.0 at every grid point. The grid leaves out 0 and 1 because log 0 is undefined.`,
+            starter: `from math import log
 
 def sample_variance(xs):
-    return statistics.pvariance(xs)
+    return 0.0
 
 def mle_grid(k, n):
     return 0.5
 `,
-            solution: `def sample_variance(xs):
+            solution: `from math import log
+
+def sample_variance(xs):
     n = len(xs)
     m = sum(xs) / n
     return sum((x - m) ** 2 for x in xs) / (n - 1)
 
 def mle_grid(k, n):
-    grid = [i / 1000 for i in range(1001)]
-    return max(grid, key=lambda p: p ** k * (1 - p) ** (n - k))
+    grid = [i / 1000 for i in range(1, 1000)]
+    return max(grid, key=lambda p: k * log(p) + (n - k) * log(1 - p))
 `,
             tests: [
               {
@@ -4389,10 +4479,6 @@ def mle_grid(k, n):
                 check: "abs(sample_variance([1, 2, 3]) - 1) < 1e-12",
               },
               {
-                name: "7 failures in 50 gives 0.14",
-                check: "abs(mle_grid(7, 50) - 0.14) < 1e-9",
-              },
-              {
                 name: "3 successes in 4 gives 0.75",
                 check: "abs(mle_grid(3, 4) - 0.75) < 1e-9",
               },
@@ -4400,10 +4486,18 @@ def mle_grid(k, n):
                 name: "12 successes in 80 gives 0.15",
                 check: "abs(mle_grid(12, 80) - 0.15) < 1e-9",
               },
+              {
+                name: "600 successes in 2,000 gives 0.3",
+                check: "abs(mle_grid(600, 2000) - 0.3) < 1e-9",
+              },
+              {
+                name: "no successes gives the lowest grid value",
+                check: "abs(mle_grid(0, 10) - 0.001) < 1e-9",
+              },
             ],
             hints: [
               "Divide the sum of squared deviations from the mean by n − 1, not n.",
-              "max(grid, key=...) returns the grid value with the largest likelihood.",
+              "max(grid, key=...) returns the grid value with the largest log-likelihood.",
             ],
           },
           check: [
@@ -4495,7 +4589,7 @@ A proportion p̂ = k/n is a sample mean of indicators with SD √(p(1 − p)). P
 p̂ ± 1.96 × √(p̂(1 − p̂)/n)
 \`\`\`
 
-It works well when both k and n − k are at least about 10. For 7 failures in 50 requests: p̂ = 0.14, margin 1.96 × √(0.14 × 0.86/50) ≈ 0.096, so the interval is about [0.044, 0.236]. Fifty requests pin the failure rate down only loosely.
+It is usually acceptable when both k and n − k are well above 10, but its real coverage can fall below 95%, most of all when p is near 0 or 1. The **Wilson interval**, which statistics libraries offer, is safer. For 7 failures in 50 requests, k = 7 is below that guide, so treat the result as rough: p̂ = 0.14, margin 1.96 × √(0.14 × 0.86/50) ≈ 0.096, so the interval is about [0.044, 0.236]. Fifty requests pin the failure rate down only loosely.
 
 ## What "95% confidence" means
 
@@ -4656,12 +4750,20 @@ def prop_ci(k, n, z=1.96):
                 check: "mean_ci([10, 10, 10, 10], 1.96) == (10, 10)",
               },
               {
+                name: "a different multiplier for the mean",
+                check: "(lambda r: abs(r[0] - 0.5121544376697718) < 1e-9 and abs(r[1] - 7.487845562330229) < 1e-9)(mean_ci([1, 2, 4, 9], 1.96))",
+              },
+              {
                 name: "7 failures in 50",
                 check: "abs(prop_ci(7, 50)[0] - 0.043820101892339286) < 1e-9 and abs(prop_ci(7, 50)[1] - 0.23617989810766074) < 1e-9",
               },
               {
                 name: "120 clicks in 400",
                 check: "abs(prop_ci(120, 400)[0] - 0.2550907581894328) < 1e-9",
+              },
+              {
+                name: "a 90% interval uses the multiplier you pass",
+                check: "abs(prop_ci(120, 400, 1.645)[0] - 0.2623083149089882) < 1e-9 and abs(prop_ci(120, 400, 1.645)[1] - 0.3376916850910118) < 1e-9",
               },
             ],
             hints: [
@@ -4717,7 +4819,7 @@ def prop_ci(k, n, z=1.96):
           ],
           takeaways: [
             "From the CLT, x̄ ± 1.96σ/√n is an approximate 95% interval; use s for σ when n is large and a t quantile when n is small.",
-            "For a proportion, p̂ ± 1.96√(p̂(1 − p̂)/n) works when both counts are at least about 10.",
+            "For a proportion, p̂ ± 1.96√(p̂(1 − p̂)/n) is usually acceptable when both counts are well above 10; below that treat it as rough or use the Wilson interval.",
             "The 95% is the long-run coverage of the procedure, not the probability that one computed interval contains μ.",
           ],
         },
@@ -4765,7 +4867,7 @@ The p-value is P(data at least this extreme ∣ H₀). It is **not** P(H₀ ∣ 
 
 ## Errors and α
 
-A **Type I error** rejects a true H₀ (a false alarm); a **Type II error** fails to reject a false H₀ (a miss). If you reject whenever p ≤ α, the probability of a Type I error when H₀ is true is at most α. The probability of avoiding a Type II error is the test's **power**; it grows with sample size and effect size.
+A **Type I error** rejects a true H₀ (a false alarm); a **Type II error** fails to reject a false H₀ (a miss). If you reject whenever p ≤ α, the probability of a Type I error when H₀ is true is at most α. The probability of avoiding a Type II error is the test's **power**; it grows with sample size and effect size. The next lesson uses power to choose a sample size.
 
 **Multiple testing.** Each test at α = 0.05 has a 5% false-alarm rate when its null is true. Run 20 independent tests of true nulls and P(at least one false alarm) = 1 − 0.95²⁰ ≈ 0.64. Dashboards with dozens of metrics produce "significant" changes constantly. The Bonferroni correction tests each of m hypotheses at α/m, which keeps the chance of any false alarm at most α.
 
@@ -4906,7 +5008,7 @@ m=50  P(at least one p <= 0.05) = 0.923  Bonferroni level 0.0010
               ],
               answer: 1,
               feedback: [
-                "This swaps the condition. Turning P(data ∣ H₀) into P(H₀ ∣ data) needs Bayes' theorem and a prior.",
+                "This swaps the condition. Going from a probability computed assuming H₀ to the probability of H₀ needs Bayes' theorem and a prior.",
                 "Correct: the p-value is computed assuming H₀ and includes everything at least as extreme as what was seen.",
                 "A p-value does not give the probability of the alternative hypothesis.",
                 "The p-value is computed under the null hypothesis, not the alternative.",
@@ -4942,7 +5044,7 @@ m=50  P(at least one p <= 0.05) = 0.923  Bonferroni level 0.0010
           takeaways: [
             "A p-value is P(data at least this extreme ∣ H₀), not P(H₀ ∣ data).",
             "Fix α and the alternative before looking; small p does not mean a large or important effect, and large p does not prove H₀.",
-            "Many tests produce false alarms: 20 true nulls at α = 0.05 give at least one with probability about 0.64.",
+            "Many tests produce false alarms: 20 independent tests of true nulls at α = 0.05 give at least one with probability about 0.64.",
           ],
         },
         {
@@ -4952,10 +5054,11 @@ m=50  P(at least one p <= 0.05) = 0.923  Bonferroni level 0.0010
             "Analyse an A/B test with a two-proportion z-test and a confidence interval for the difference",
             "Run a permutation test and report its p-value as (c + 1)/(B + 1)",
             "Build a percentile bootstrap interval and interpret all three analyses together",
+            "Choose the number of users per group from the difference you want to detect and the power you need",
           ],
           body: `**Builds on:** hypothesis tests and p-values from *Hypothesis tests and p-values*; confidence intervals from *Confidence intervals*; hypergeometric counting from *Counting-based probability*; Monte Carlo error from *The law of large numbers and Monte Carlo*.
 
-An A/B test randomly assigns users to version A (the control) or version B (the change) and compares an outcome such as conversion. Randomisation lets you read a difference as an *effect*: the only systematic difference between the groups is the version they saw. This lesson analyses one experiment three ways.
+An A/B test randomly assigns users to version A (the control) or version B (the change) and compares an outcome such as conversion. Randomisation makes the observed difference an unbiased estimate of the causal *effect*. Chance can still produce a difference, which is why you test it and give an interval. The reading also fails if users influence each other, or if one group is lost or logged differently from the other. This lesson analyses one experiment three ways.
 
 ## The experiment
 
@@ -4988,7 +5091,17 @@ For this experiment the permutation distribution can even be computed exactly. T
 
 ## The bootstrap
 
-To get an interval without formulas, **resample**: draw 200 users *with replacement* from group A's observed outcomes and 200 from group B's, compute the difference, and repeat thousands of times. The middle 95% of these bootstrap differences (the 2.5th and 97.5th percentiles) is a **percentile bootstrap interval**. The bootstrap treats the sample as a stand-in for the population; it works for medians, ratios and other statistics with no simple standard-error formula.
+To get an interval without formulas, **resample**: draw 200 users *with replacement* from group A's observed outcomes and 200 from group B's, compute the difference, and repeat thousands of times. The middle 95% of these bootstrap differences (the 2.5th and 97.5th percentiles) is a **percentile bootstrap interval**. The bootstrap treats the sample as a stand-in for the population; it works for medians, ratios and other statistics with no simple standard-error formula. It needs independent observations and a reasonably large sample, and it fails for extremes such as the maximum.
+
+## Choosing the sample size
+
+The **power** of a test is the probability that it rejects H₀ when a real difference exists. In a two-sided test at α = 0.05 the observed difference must land at least 1.96 standard errors from 0. For 80% power the true difference d must sit another 0.84 standard errors further out, because Φ(0.84) ≈ 0.80. So d must be at least 1.96 + 0.84 = 2.80 standard errors, where SE = √((p_A(1 − p_A) + p_B(1 − p_B))/n) and n is the number of users **in each group**. Take p_A from past data and set p_B = p_A + d. Solving for n:
+
+\`\`\`text
+n ≥ 2.80² × (p_A(1 − p_A) + p_B(1 − p_B)) / d²
+\`\`\`
+
+To detect a rise from 0.12 to 0.19, n ≥ 7.84 × (0.1056 + 0.1539)/0.07² ≈ 415.2, so you need 416 users per group. With only 200 per group, the power is about Φ(0.07/0.03602 − 1.96) ≈ Φ(−0.02) ≈ 0.49: the test would miss a real 7-point lift about half the time. All these figures, including the 416, use the normal approximation. Because d is squared, halving the difference needs roughly four times the users. Set d to the smallest lift worth acting on, not to a difference you have already seen.
 
 ## Worked example
 
@@ -4996,8 +5109,8 @@ Interpret the three analyses together.
 
 1. **Effect estimate.** B converted 7 percentage points more, a relative lift of 0.07/0.12 ≈ 58%.
 2. **Uncertainty.** Both the formula interval [−0.001, 0.141] and the bootstrap interval below include values near 0 and values near 0.14: the data are compatible with no effect and with a large one.
-3. **Tests.** The z-test (p ≈ 0.053) and the permutation test (p ≈ 0.07) agree that the evidence is not strong enough at α = 0.05.
-4. **Decision.** Do not declare B the winner. The experiment was too small to detect a 7-point lift reliably. Either run a larger, pre-planned experiment or ship B for other reasons, saying honestly that the gain is uncertain.
+3. **Tests.** The z-test (p ≈ 0.053) and the permutation test (p ≈ 0.07) agree that the evidence is not strong enough at α = 0.05. They differ because the z-test ignores that conversions are whole numbers. A continuity correction moves its p-value to about 0.072, the exact permutation value.
+4. **Decision.** Do not declare B the winner. The experiment was too small: 200 per group gives only about 49% power against a 7-point lift. Either run a larger, pre-planned experiment (416 per group gives about 80%) or ship B for other reasons, saying honestly that the gain is uncertain.
 5. **What not to say.** "B has a 95% chance of being better" and "there is no difference" are both unsupported.
 
 ## In code
@@ -5066,23 +5179,23 @@ Each █ is 50 bootstrap differences. The histogram is centred near 0.07, and it
 
 ## Common mistakes
 
-- **Peeking and stopping early.** Checking the p-value every day and stopping at the first p ≤ 0.05 inflates the false-alarm rate far above 5%. Fix the sample size in advance.
+- **Peeking and stopping early.** Checking the p-value every day and stopping at the first p ≤ 0.05 inflates the false-alarm rate far above 5%. Fix the sample size in advance, from a power calculation.
 - **Forgetting the two-sided convention.** Count shuffled differences extreme in *either* direction when H₁ is two-sided.
 - **Reporting p = 0 from a simulation.** With B shuffles the smallest honest p-value is 1/(B + 1).
 - **Bootstrapping the pooled data for an interval.** Intervals resample each group separately; pooling is for testing H₀.
 
 ## Practice problems
 
-1. Compute the two-proportion z statistic for 30/250 conversions in A and 45/250 in B, to 2 decimal places.
+1. Compute the two-proportion z statistic for 40/250 conversions in A and 55/250 in B, to 2 decimal places.
 2. A permutation test with B = 999 shuffles finds 0 shuffled differences as extreme as observed. What p-value should you report?
-3. In the worked experiment, what is the exact permutation p-value, using the hypergeometric distribution? Give 3 decimal places.
+3. The current conversion rate is 0.10. How many users per group do you need for 80% power to detect a rise to 0.12 at α = 0.05?
 4. A colleague's bootstrap interval for a difference is [0.01, 0.09]. What does it suggest, and what does it not prove?
 
 ## Solutions
 
-1. Pooled p̂ = 75/500 = 0.15. SE₀ = √(0.15 × 0.85 × (2/250)) ≈ 0.03194. Difference 0.18 − 0.12 = 0.06, so z ≈ 0.06/0.03194 ≈ 1.88.
+1. Pooled p̂ = 95/500 = 0.19. SE₀ = √(0.19 × 0.81 × (2/250)) ≈ 0.03509. Difference 0.22 − 0.16 = 0.06, so z ≈ 0.06/0.03509 ≈ 1.71.
 2. p = (0 + 1)/(999 + 1) = 0.001.
-3. P(X ≥ 38) + P(X ≤ 24) for X hypergeometric (400 users, 62 converters, 200 drawn) ≈ 0.072.
+3. n ≥ 7.84 × (0.10 × 0.90 + 0.12 × 0.88)/0.02² = 7.84 × 0.1956/0.0004 ≈ 3,833.8, so 3,834 users per group.
 4. Values of the difference between 0.01 and 0.09 are compatible with the data, and 0 is not inside, which suggests B is better. It does not prove B is better, and it says nothing about whether a lift of 0.01 would be worth shipping.`,
           keyTerms: [
             {
@@ -5098,6 +5211,10 @@ Each █ is 50 bootstrap differences. The histogram is centred near 0.07, and it
               definition: "Resampling the observed data with replacement to approximate the sampling distribution of a statistic.",
             },
             {
+              term: "Power",
+              definition: "The probability that a test rejects H₀ when a real difference of a stated size exists.",
+            },
+            {
               term: "Optional stopping",
               definition: "Stopping an experiment as soon as a test looks significant, which inflates false alarms.",
             },
@@ -5105,56 +5222,66 @@ Each █ is 50 bootstrap differences. The histogram is centred near 0.07, and it
           exercise: {
             type: "code",
             language: "python",
-            title: "A permutation test",
-            prompt: `Write \`permutation_test(a, b, reps, seed)\` for two lists of numbers (for example 0/1 conversions):
+            title: "A permutation test for any statistic",
+            prompt: `The lesson tested a difference in conversion rates between equal groups. Write a version that works for **any statistic**, such as the median latency, and for groups of **different sizes**.
 
-1. Compute the observed absolute difference in means, |mean(b) − mean(a)|.
-2. Create \`rng = random.Random(seed)\`, then \`reps\` times: shuffle the pooled list, split it into groups of the original sizes, and count shuffles whose absolute difference in means is **at least** the observed one (compare with a tolerance such as \`>= obs - 1e-12\`).
+Write \`permutation_test(a, b, stat, reps, seed)\`, where \`a\` and \`b\` are lists of numbers and \`stat\` is a function that takes a list and returns a number (for example \`statistics.median\`):
+
+1. Compute the observed absolute difference, |stat(b) − stat(a)|.
+2. Create \`rng = random.Random(seed)\`, then \`reps\` times: shuffle the pooled list, split it into groups of the original sizes, and count shuffles whose absolute difference in \`stat\` is **at least** the observed one (compare with a tolerance such as \`>= obs - 1e-12\`).
 3. Return (count + 1)/(reps + 1).`,
             starter: `import random
 
-def permutation_test(a, b, reps, seed):
+def permutation_test(a, b, stat, reps, seed):
     return 0.05
 `,
             solution: `import random
 
-def permutation_test(a, b, reps, seed):
+def permutation_test(a, b, stat, reps, seed):
     rng = random.Random(seed)
-    obs = abs(sum(b) / len(b) - sum(a) / len(a))
+    obs = abs(stat(b) - stat(a))
     pooled = list(a) + list(b)
     count = 0
     for _ in range(reps):
         rng.shuffle(pooled)
         new_a, new_b = pooled[:len(a)], pooled[len(a):]
-        if abs(sum(new_b) / len(new_b) - sum(new_a) / len(new_a)) >= obs - 1e-12:
+        if abs(stat(new_b) - stat(new_a)) >= obs - 1e-12:
             count += 1
     return (count + 1) / (reps + 1)
 `,
             tests: [
               {
                 name: "identical groups give p = 1",
-                check: "permutation_test([0] * 50 + [1] * 50, [0] * 50 + [1] * 50, 200, 1) == 1",
-              },
-              {
-                name: "very different groups give a tiny p",
-                check: "permutation_test([0] * 90 + [1] * 10, [0] * 50 + [1] * 50, 500, 2) < 0.01",
-              },
-              {
-                name: "the lesson's A/B test gives p near 0.072",
-                check: "abs(permutation_test([1] * 24 + [0] * 176, [1] * 38 + [0] * 162, 1000, 3) - 0.0719) < 0.04",
-              },
-              {
-                name: "the same seed gives the same p",
-                check: "permutation_test([1] * 24 + [0] * 176, [1] * 38 + [0] * 162, 200, 5) == permutation_test([1] * 24 + [0] * 176, [1] * 38 + [0] * 162, 200, 5)",
+                check: "permutation_test([0] * 50 + [1] * 50, [0] * 50 + [1] * 50, lambda x: sum(x) / len(x), 200, 1) == 1",
               },
               {
                 name: "p is never 0",
-                check: "permutation_test([0] * 30, [1] * 30, 100, 4) == 1 / 101",
+                check: "permutation_test([0] * 30, [1] * 30, lambda x: sum(x) / len(x), 100, 4) == 1 / 101",
+              },
+              {
+                name: "means of groups of 3 and 1: exact p is 1/4",
+                check: "abs(permutation_test([0, 0, 0], [1], lambda x: sum(x) / len(x), 10000, 1) - 0.25) < 0.03",
+              },
+              {
+                name: "medians of groups of 5 and 3: exact p is 3/56",
+                check: "abs(permutation_test([12, 15, 11, 14, 13], [18, 40, 16], lambda x: sorted(x)[len(x) // 2], 10000, 2) - 3/56) < 0.015",
+              },
+              {
+                name: "medians, extreme in either direction: exact p is 17/56",
+                check: "abs(permutation_test([12, 14, 11, 30, 13], [15, 17, 19], lambda x: sorted(x)[len(x) // 2], 10000, 3) - 17/56) < 0.03",
+              },
+              {
+                name: "the same seed gives the same p",
+                check: "permutation_test([3, 9, 4, 7], [8, 6, 12], max, 200, 5) == permutation_test([3, 9, 4, 7], [8, 6, 12], max, 200, 5)",
+              },
+              {
+                name: "different seeds give different shuffles",
+                check: "len({permutation_test([12, 14, 11, 30, 13], [15, 17, 19], lambda x: sorted(x)[len(x) // 2], 500, s) for s in range(1, 7)}) > 1",
               },
             ],
             hints: [
               "Copy the data into one list with pooled = list(a) + list(b) before shuffling.",
-              "After rng.shuffle(pooled), the first len(a) items form the new group A.",
+              "After rng.shuffle(pooled), the first len(a) items form the new group A and the rest form the new group B. Pass each to stat.",
             ],
           },
           check: [
@@ -5198,9 +5325,9 @@ def permutation_test(a, b, reps, seed):
             },
           ],
           takeaways: [
-            "Randomisation lets an A/B difference be read as an effect; analyse it with an interval, not just a p-value.",
+            "Randomisation makes the A/B difference an unbiased estimate of the effect; chance still moves it, so report an interval, not just a p-value.",
             "Permutation tests reshuffle labels under H₀ and report (c + 1)/(B + 1); bootstrap intervals resample each group with replacement.",
-            "Fix the sample size and the metrics in advance; peeking and many metrics inflate false alarms.",
+            "Fix the sample size (from the smallest lift worth detecting and the power you need) and the metrics in advance; peeking and many metrics inflate false alarms.",
           ],
         },
       ],
@@ -5231,7 +5358,7 @@ def permutation_test(a, b, reps, seed):
             scenario: "A performance report states: \"The test of the new cache gave p = 0.01, so there is a 99% chance the new cache is faster.\"",
             prompt: "What is wrong with the statement?",
             options: [
-              "It reads P(data ∣ H₀) as P(H₀ ∣ data)",
+              "It reads a probability that assumes H₀ as the chance of H₀",
               "A two-sided p-value should be doubled",
               "p = 0.01 is too large to support a conclusion",
               "Nothing; 1 − p is the chance that H₁ holds",
@@ -5240,7 +5367,7 @@ def permutation_test(a, b, reps, seed):
             feedback: [
               "Correct: the p-value is computed assuming H₀; the probability that the cache is faster would need a prior and Bayes' theorem.",
               "Doubling applies when converting a one-sided tail to a two-sided p-value; it is not the error here.",
-              "p = 0.01 is small evidence against H₀; the problem is the interpretation, not the size.",
+              "p = 0.01 is a small p-value: data this extreme would be rare if H₀ were true, so it counts as evidence against H₀. The problem is the interpretation, not the size.",
               "1 − p has no interpretation as the probability of the alternative hypothesis.",
             ],
             explain: "A p-value is P(data at least this extreme ∣ H₀). It does not give P(H₀ ∣ data) or P(H₁ ∣ data).",
@@ -5253,17 +5380,17 @@ def permutation_test(a, b, reps, seed):
               "Count shuffles at least as extreme as the observed difference",
               "Report (c + 1)/(B + 1) as the p-value",
               "Resample each group with replacement",
-              "Assume the difference is normally distributed",
+              "Pool the outcomes of groups A and B",
             ],
-            answers: [0, 1, 2],
+            answers: [0, 1, 2, 4],
             feedback: [
               "Correct: under H₀ the labels are arbitrary, so reshuffling them generates the null distribution.",
               "Correct: the p-value is the share of shuffles at least as extreme.",
               "Correct: counting the observed arrangement keeps the p-value valid and never 0.",
               "That is the bootstrap, used for intervals; a permutation test shuffles without replacement.",
-              "Permutation tests need no normal approximation; that is their advantage over the z-test.",
+              "Correct: if the version makes no difference, all the outcomes come from one common pool.",
             ],
-            explain: "A permutation test reshuffles labels, counts extreme shuffles and reports (c + 1)/(B + 1). Resampling with replacement is the bootstrap.",
+            explain: "A permutation test pools the outcomes, reshuffles labels, counts extreme shuffles and reports (c + 1)/(B + 1). Resampling with replacement is the bootstrap.",
           },
           {
             type: "fill",
@@ -5299,7 +5426,7 @@ def permutation_test(a, b, reps, seed):
           {
             type: "short",
             prompt: "An A/B test gives a difference in conversion of 0.07 with 95% interval [−0.001, 0.141] and p ≈ 0.053. Explain to a product manager what this means and what you would recommend.",
-            modelAnswer: "B converted 7 percentage points more in this sample, but the experiment is small. Differences anywhere from about 0 to about 14 points are compatible with the data, so we cannot rule out that B makes no difference, and we also cannot rule out a large improvement. The p-value of 0.053 says that if B truly made no difference, a gap this large would appear about 5% of the time; it is not the probability that B is no better. I would not declare B the winner on this evidence. I would run a larger experiment with a sample size fixed in advance, or ship B only if there are other reasons, describing the gain as uncertain.",
+            modelAnswer: "B converted 7 percentage points more in this sample, but the experiment is small. Differences anywhere from about 0 to about 14 points are compatible with the data, so we cannot rule out that B makes no difference, and we also cannot rule out a large improvement. The p-value of 0.053 says that if B truly made no difference, a gap at least this large, in either direction, would appear about 5% of the time; it is not the probability that B is no better. I would not declare B the winner on this evidence. I would run a larger experiment with a sample size fixed in advance (about 416 users per group for 80% power against a 7-point lift), or ship B only if there are other reasons, describing the gain as uncertain.",
             keyPoints: [
               "States the estimated effect (0.07) and that the interval includes both 0 and large effects",
               "Interprets the p-value correctly as a probability computed assuming no difference",
@@ -5408,7 +5535,7 @@ You may use NumPy and matplotlib locally for plots and speed, but each required 
       {
         name: "Permutation test agrees with the exact permutation distribution",
         steps: "Run your permutation test with B = 10,000 shuffles from random.Random(7). Separately, compute the exact two-sided permutation p-value from the hypergeometric distribution (2,400 users, 265 converters, 1,200 in group B: conversions in B at least 158 or at most 107).",
-        expected: "The exact value is about 0.0011. Your simulated p-value is within about 0.001 of it; values from 0.0005 to 0.003 are consistent with simulation error.",
+        expected: "The exact value is about 0.0011. Your simulated p-value is within about 0.001 of it; because of the added 1s it averages about 0.0012 over many seeds, with a standard error of about 0.00033, so nearly all correct runs give 0.0002 to 0.0022. A value well outside that range points to a bug.",
       },
       {
         name: "Capacity under the fitted Poisson model",
@@ -5418,7 +5545,7 @@ You may use NumPy and matplotlib locally for plots and speed, but each required 
       {
         name: "Dispersion check",
         steps: "Compare statistics.variance(counts) with statistics.fmean(counts).",
-        expected: "Variance about 6.38 against mean 6.05: close, as a Poisson model predicts. A variance several times the mean would signal bursty traffic.",
+        expected: "Variance about 6.38 against mean 6.05, a ratio of about 1.055: close to 1 in practical terms, as a Poisson model predicts. For 3,600 Poisson counts the standard error of the ratio is about √(2/3,599) ≈ 0.024, so 1.055 is about 2.3 standard errors above 1. The generator is truly Poisson, so here the excess is chance; report it and say that it is small. A variance several times the mean would signal bursty traffic.",
       },
     ],
     rubric: [
@@ -5450,8 +5577,8 @@ You may use NumPy and matplotlib locally for plots and speed, but each required 
         criterion: "Communication",
         levels: {
           excellent: "The report gives clear recommendations with quantified uncertainty that a non-statistician can act on, and every number traces to code.",
-          proficient: "Recommendations are clear, but uncertainty is described only qualitatively or some numbers are not traced to code.",
-          developing: "The report is hard to act on, omits a recommendation, or presents numbers without uncertainty.",
+          proficient: "Recommendations are clear, and every number traces to code, but uncertainty is described only qualitatively.",
+          developing: "The report is hard to act on, omits a recommendation, presents numbers without uncertainty, or includes numbers that do not trace to code.",
         },
       },
     ],
@@ -5520,14 +5647,14 @@ You may use NumPy and matplotlib locally for plots and speed, but each required 
       {
         type: "multi",
         prompt: "X ~ Poisson(λ). Which statements are true?",
-        options: ["E[X] = λ", "Var(X) = λ", "X takes the values 0, 1, 2, …", "X is memoryless", "SD(X) = λ"],
-        answers: [0, 1, 2],
+        options: ["E[X] = 1/λ", "Var(X) = λ²", "X takes only the values 1, 2, 3, …", "X is memoryless", "SD(X) = √λ"],
+        answers: [4],
         feedback: [
-          "Correct: the mean of Poisson(λ) is λ.",
-          "Correct: the variance equals the mean.",
-          "Correct: X is a count of events.",
+          "The mean count is λ. 1/λ is the mean gap between events that arrive at rate λ, which is exponential.",
+          "The variance equals the mean, λ. λ² would make the SD equal to λ.",
+          "A count can also be 0: P(X = 0) = e^(−λ), which is positive.",
           "Memorylessness belongs to waiting times (geometric and exponential), not to counts.",
-          "The variance is λ, so the SD is √λ.",
+          "Correct: the variance is λ, so the SD is √λ.",
         ],
         explain: "A Poisson count has mean and variance λ (so SD √λ) and takes non-negative integer values. The exponential gaps between Poisson arrivals are what is memoryless.",
       },
@@ -5567,13 +5694,13 @@ You may use NumPy and matplotlib locally for plots and speed, but each required 
       {
         type: "single",
         prompt: "64 i.i.d. values have mean μ and SD 16. Using the central limit theorem, what is P(x̄ > μ + 3)?",
-        options: ["About 0.426", "About 0.067", "About 0.134", "About 0.001"],
+        options: ["About 0.426", "About 0.067", "About 0.134", "Almost 0"],
         answer: 1,
         feedback: [
           "That uses the SD of one value (16) instead of the standard error 16/√64 = 2.",
           "Correct: SE = 16/8 = 2, z = 3/2 = 1.5, and 1 − Φ(1.5) ≈ 0.067.",
           "That is the two-sided probability of being 1.5 SEs from μ in either direction.",
-          "That divides by n instead of √n, making the standard error far too small.",
+          "That divides by n instead of √n: 16/64 = 0.25 gives z = 12, which leaves almost no tail.",
         ],
         explain: "x̄ ≈ N(μ, 16²/64) = N(μ, 2²). P(x̄ > μ + 3) ≈ 1 − Φ(1.5) ≈ 0.0668.",
       },
@@ -5597,9 +5724,9 @@ You may use NumPy and matplotlib locally for plots and speed, but each required 
         answer: 0,
         feedback: [
           "Correct: 0.05/12 ≈ 0.0042 keeps the family-wise false-alarm probability at most 0.05.",
-          "Testing each metric at 0.05 gives a probability of at least one false alarm of up to about 1 − 0.95¹² ≈ 0.46.",
+          "Testing each metric at 0.05 gives a probability of at least one false alarm of about 1 − 0.95¹² ≈ 0.46 if the metrics are independent.",
           "0.05/6 ≈ 0.0083 divides by the wrong number of tests.",
-          "1 − 0.95¹² ≈ 0.46 is the chance of at least one false alarm without any correction, not a significance level.",
+          "1 − 0.95¹² ≈ 0.46 is the chance of at least one false alarm across 12 independent uncorrected tests, not a significance level.",
         ],
         explain: "Bonferroni tests each of m hypotheses at α/m = 0.05/12 ≈ 0.0042.",
       },
@@ -5608,8 +5735,7 @@ You may use NumPy and matplotlib locally for plots and speed, but each required 
         prompt: "Put the stages of a well-run A/B test in order.",
         items: [
           "Fix the primary metric and the sample size in advance",
-          "Randomly assign users to version A or version B",
-          "Collect the outcomes until the planned sample size is reached",
+          "Randomly assign users to A or B and record outcomes until the planned sample is complete",
           "Run the planned test and compute a confidence interval for the difference",
           "Interpret the p-value and the interval together, then decide",
         ],
