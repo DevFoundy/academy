@@ -342,14 +342,14 @@ You will build exactly this in the capstone, running entirely on your own machin
               prompt: "Which requirements point towards adding trusted server code (Cloud Functions or another backend) instead of relying only on client writes plus rules? Select all that apply.",
               options: [
                 "Charging a card through a payment provider",
-                "Sending a welcome email after sign-up",
+                "Letting a member rename a task on a shared board",
                 "Letting a user edit their own display name",
                 "Maintaining a tamper-proof counter of tasks per board",
               ],
-              answers: [0, 1, 3],
+              answers: [0, 3],
               feedback: [
                 "Yes: payment secrets and the decision to charge must stay server-side.",
-                "Yes: it needs an email provider's secret key, which can't ship to browsers.",
+                "No: a rule that checks membership and validates the title covers this from the client.",
                 "No: an owner-only rule with validation handles this safely from the client.",
                 "Yes: if clients write the counter, the rules would have to trust client arithmetic.",
               ],
@@ -718,17 +718,17 @@ const snap = await getDoc(doc(db, "boards", "b1"));
             type: "multi",
             prompt: "Which of these actually protect a Firebase project's data or quota? Select all that apply.",
             options: [
-              "Security Rules",
-              "Firebase App Check",
+              "Security Rules that check the caller",
+              "Firebase App Check enforcement on Firestore",
               "Keeping the web apiKey out of the repository",
-              "API restrictions on the key",
+              "Hiding admin buttons from ordinary members",
             ],
-            answers: [0, 1, 3],
+            answers: [0, 1],
             feedback: [
               "Yes: rules authorise every client read and write.",
               "Yes: App Check helps ensure requests come from your genuine app.",
               "No: the key ships to every browser anyway, so hiding it in the repository protects nothing.",
-              "Yes: restrictions limit which APIs the key can be used with, protecting your quota.",
+              "No: the UI is not a security boundary. Anyone can call the SDK directly.",
             ],
             explain: "Data protection comes from rules, App Check and IAM; key restrictions protect quota. Secrecy of the web config is not a control.",
           },
@@ -755,9 +755,9 @@ const snap = await getDoc(doc(db, "boards", "b1"));
             prompt: "Put these steps for a safe local test run in order.",
             items: [
               "Choose a project ID that starts with demo-",
-              "Configure emulator ports and rules files in firebase.json",
+              "Configure that project's emulator ports and rules files in firebase.json",
               "Run firebase emulators:exec with your test command",
-              "Connect each SDK service to its emulator at start-up",
+              "In the test code, connect each SDK service to its emulator",
               "Read the test results after the emulators shut down",
             ],
             explain: "Pick a demo- project so nothing can reach production, configure the emulators, then let emulators:exec start them and run your tests. Your test code connects each service before making requests, and the emulators stop when the command exits.",
@@ -1332,14 +1332,14 @@ Note also that \`setCustomUserClaims\` *replaces* the user's whole claims object
               prompt: "Which statements about custom claims are true? Select all that apply.",
               options: [
                 "The claims payload must not exceed 1000 bytes",
-                "Claims should be used for access control only",
+                "New claims reach a signed-in user's token at once",
                 "Clients can set their own claims with the web SDK",
                 "setCustomUserClaims replaces the existing claims object",
               ],
-              answers: [0, 1, 3],
+              answers: [0, 3],
               feedback: [
                 "True: the documented limit is 1000 bytes.",
-                "True: profile data belongs in Firestore.",
+                "False: an ID token that was already issued keeps its old claims until it is refreshed.",
                 "False: only the Admin SDK can set claims, which is what makes them trustworthy.",
                 "True: it overwrites, so merge with existing claims if users hold several. Our emulator test confirmed a second call removed the first claim.",
               ],
@@ -1574,6 +1574,7 @@ App Check raises the cost of abuse, but a determined attacker can still drive a 
               "The caller's token has the admin claim",
               "The requested role is in an allowed list",
               "The caller's App Check debug token is set",
+              "request.data.isAdmin is true",
             ],
             answers: [0, 1, 2],
             feedback: [
@@ -1581,6 +1582,7 @@ App Check raises the cost of abuse, but a determined attacker can still drive a 
               "Yes: granting roles is itself a privileged action.",
               "Yes: validate input, so nobody can invent roles such as superuser.",
               "No: debug tokens are a local development aid, not an authorisation check.",
+              "No: request.data is written by the caller, so it proves nothing. Read the verified token.",
             ],
             explain: "Treat role-granting as the most privileged operation in the app: authenticate, authorise and validate.",
           },
@@ -1875,7 +1877,7 @@ From the [Perform simple and compound queries](https://firebase.google.com/docs/
 - \`!=\` and \`not-in\` **exclude documents where the field does not exist**. A task without an \`assigneeId\` field won't match \`where("assigneeId", "!=", "ada")\`.
 - \`not-in\` can't be combined with \`!=\`, \`in\`, \`array-contains-any\` or \`or\` in the same query.
 
-The missing-field rule surprises people. If "unassigned" is a real state, store it explicitly (\`assigneeId: null\`) so that every task has the field.
+The missing-field rule surprises people. If "unassigned" is a real state, store it explicitly (\`assigneeId: null\`), and find those tasks with \`where("assigneeId", "==", null)\`. Do not expect \`!=\` to return them: the same page notes that \`null\` values do not match \`!=\` either.
 
 ## Index costs
 
@@ -1957,7 +1959,7 @@ A board screen needs: "my open tasks, earliest due first". The query is \`where(
                 "The query runs fine; it simply doesn't match documents that lack the field.",
                 "Missing fields don't match != at all.",
               ],
-              explain: "Store explicit values (such as null) for states you need to query, because != and not-in skip documents where the field is missing.",
+              explain: "!= and not-in skip documents where the field is missing. Store an explicit null for a state you need to find, and query for it with == null; != does not match null either.",
             },
             {
               type: "fill",
@@ -1970,7 +1972,7 @@ A board screen needs: "my open tasks, earliest due first". The query is \`where(
             "Every query is served by an index; a missing composite index is an error in production.",
             "Equality filters merge automatically; range filters or sorts across fields need composite indexes.",
             "Keep indexes in firestore.indexes.json and collect them from a staging project, not the emulator.",
-            "!= and not-in skip documents missing the field.",
+            "!= and not-in skip documents missing the field, and != skips null too; find stored nulls with == null.",
           ],
         },
         {
@@ -2382,17 +2384,17 @@ Free daily quota on Firestore, as of December 2026, is 50,000 document reads and
             options: [
               "Null fields are excluded from billing for reads",
               "Omitted fields make the document exceed its size",
-              "!= and not-in skip documents missing the field",
+              "A query can then ask for assigneeId == null",
               "Rules can only compare fields that are null",
             ],
             answer: 2,
             feedback: [
               "Reads are billed per document, whatever its fields.",
               "Omitting a field makes a document smaller, not larger.",
-              "Correct: storing an explicit value keeps the document visible to those queries.",
+              "Correct: an equality filter finds a stored null, but no filter finds a missing field.",
               "Rules can compare any value; this has nothing to do with rules.",
             ],
-            explain: "Make states explicit so that every query operator can see them.",
+            explain: "Make states explicit so that a query can ask for them. != would not help here: it matches neither a missing field nor null.",
           },
           {
             type: "debug",
@@ -2854,7 +2856,7 @@ match /boards/{boardId}/tasks/{taskId} {
 What each part does:
 
 - **\`keys().hasOnly([...])\`**: no fields beyond the allowed list. This blocks a client from sneaking in \`isAdmin: true\` or \`priority: 1\`.
-- **\`keys().hasAll([...])\`**: the required fields are present. Optional fields (\`assigneeId\`) appear only in \`hasOnly\`.
+- **\`keys().hasAll([...])\`**: the required fields are present. Optional fields (\`assigneeId\`) appear only in \`hasOnly\`. This validator expects an unassigned task to leave the field out. If your app stores \`null\` instead, so that it can query for unassigned tasks, add \`|| data.assigneeId == null\` to that condition and a test for it.
 - **\`is string\`**, **\`size()\`**: type and length checks. A number in \`title\` fails, and so does an empty or 201-character title.
 - **\`in [...]\`**: an enumeration for \`status\`.
 - **\`== request.time\`**: the client must send \`serverTimestamp()\`. A timestamp the client made up fails.
@@ -3134,6 +3136,7 @@ The same library covers Cloud Storage: pass a \`storage\` block to \`initializeT
                 "A viewer creating a task fails",
                 "A write with an extra isAdmin field fails",
                 "The emulator UI loads in a browser",
+                "A task created through the Admin SDK succeeds",
               ],
               answers: [0, 1, 2],
               feedback: [
@@ -3141,6 +3144,7 @@ The same library covers Cloud Storage: pass a \`storage\` block to \`initializeT
                 "Yes: the role check.",
                 "Yes: the hasOnly validation.",
                 "No: that's tooling, not a rule behaviour (the capstone disables the UI anyway).",
+                "No: the Admin SDK bypasses Security Rules, so this passes whatever the rule says.",
               ],
               explain: "Test identity, role and each validation condition, with both outcomes.",
             },
@@ -3248,11 +3252,11 @@ The same library covers Cloud Storage: pass a \`storage\` block to \`initializeT
           },
           {
             type: "order",
-            prompt: "Order these from the first thing to write to the last when adding a new collection to an app.",
+            prompt: "Order these steps, first to last, for adding a new collection to an app.",
             items: [
               "Decide who may get, list, create, update and delete",
               "Write the rules with validation for each method",
-              "Write emulator tests for allowed and denied cases",
+              "Run emulator tests of those rules for allowed and denied cases",
               "Build the client code that reads and writes the collection",
             ],
             explain: "Rules first, tested, then the UI. Building the UI first tempts you to write rules that permit whatever the UI happens to do.",
@@ -3736,9 +3740,9 @@ Files are billed for storage and download bandwidth. Set size limits in rules, r
               type: "debug",
               language: "text",
               prompt: "Users can upload avatars but can never delete them. Click the line that causes this.",
-              code: "match /b/{bucket}/o {\n  match /users/{userId}/avatar/{fileName} {\n    allow read: if request.auth != null;\n    allow write: if request.auth != null && request.auth.uid == userId\n      && request.resource.size < 2 * 1024 * 1024;\n  }\n}",
+              code: "match /b/{bucket}/o {\n  match /users/{userId}/avatar/{fileName} {\n    allow read: if request.auth != null;\n    allow write: if request.auth != null && request.auth.uid == userId && request.resource.size < 2 * 1024 * 1024;\n  }\n}",
               answerLine: 4,
-              fix: "    allow delete: if request.auth != null && request.auth.uid == userId; allow create, update: if request.auth != null && request.auth.uid == userId",
+              fix: "    allow delete: if request.auth != null && request.auth.uid == userId; allow create, update: if request.auth != null && request.auth.uid == userId && request.resource.size < 2 * 1024 * 1024;",
               explain: "allow write includes delete, and a delete has no incoming file, so request.resource is null and reading .size errors, which denies the request. Use allow create, update for the size check and add a separate allow delete for the owner. The emulator logged a null value error here.",
             },
             {
@@ -3946,25 +3950,25 @@ For user \`u1\` who owns \`boards/b1\`, is a member of \`b2\`, and has an avatar
               "Deploying Cloud Functions requires the Blaze plan",
               "The Functions emulator runs without a billing account",
               "Budget alerts stop services when the budget is reached",
-              "Firebase Extensions are announced to shut down on 31 March 2027",
+              "Extensions can be installed on the free Spark plan",
             ],
-            answers: [0, 1, 3],
+            answers: [0, 1],
             feedback: [
               "True: Cloud Functions is a Blaze feature with a no-cost quota.",
               "True: everything in this course runs locally for free.",
               "False: alerts don't cap usage; some products support separate spend caps.",
-              "True: per the Delete User Data extension page.",
+              "False: installing any extension requires the Blaze plan.",
             ],
             explain: "Flag paid features, and keep the essential workflow on the emulators.",
           },
           {
             type: "debug",
             language: "javascript",
-            prompt: "This callable lets admins delete any board. Click the line that lets any signed-in user use it.",
+            prompt: "Only admins should be able to delete a board with this callable, but any signed-in user can. Click the line whose check is too weak.",
             code: "export const deleteBoard = onCall(async (request) => {\n  if (!request.auth) throw new HttpsError(\"unauthenticated\", \"Sign in first.\");\n  const { boardId } = request.data;\n  if (typeof boardId !== \"string\") throw new HttpsError(\"invalid-argument\", \"boardId required\");\n  await getFirestore().recursiveDelete(getFirestore().doc(`boards/${boardId}`));\n  return { deleted: boardId };\n});",
-            answerLine: 5,
-            fix: "  if (request.auth.token.role !== \"admin\") throw new HttpsError(\"permission-denied\", \"Admins only.\"); await getFirestore().recursiveDelete(getFirestore().doc(`boards/${boardId}`));",
-            explain: "The function authenticates and validates input but never authorises. The Admin SDK bypasses rules, so line 5 deletes any board for any signed-in caller. Check request.auth.token.role before the delete.",
+            answerLine: 2,
+            fix: "  if (request.auth?.token.role !== \"admin\") throw new HttpsError(\"permission-denied\", \"Admins only.\");",
+            explain: "The function authenticates and validates input but never authorises: this check only asks whether the caller is signed in. The Admin SDK bypasses rules, so the delete then runs for anyone who passes it. Check the admin role in the verified token instead.",
           },
           {
             type: "single",
@@ -4004,7 +4008,7 @@ For user \`u1\` who owns \`boards/b1\`, is a member of \`b2\`, and has an avatar
           },
           {
             type: "order",
-            prompt: "Order the steps of an account-deletion routine so that a failure part-way can be retried safely.",
+            prompt: "Put the lesson's account-deletion plan in order, so that a failure part-way can be retried safely.",
             items: [
               "Recursively delete the user's profile document and its subcollections",
               "Delete the user's files under their Storage path",
@@ -4257,14 +4261,14 @@ Security matters more than polish. Your rules must authorise **and** validate ev
           "Comments in a tasks/{taskId}/comments subcollection",
           "A listener with where() and limit() that is unsubscribed on close",
           "All of a board's tasks in one array field on the board document",
-          "Storing an explicit assigneeId: null for unassigned tasks",
+          "Finding unassigned tasks, which omit assigneeId, with a != query",
         ],
-        answers: [0, 1, 3],
+        answers: [0, 1],
         feedback: [
           "Yes: unbounded data belongs in subcollections.",
           "Yes: narrow, short-lived listeners cut reads.",
           "No: the board hits the 1 MiB limit, and every change re-sends all tasks.",
-          "Yes: != and not-in queries can then see unassigned tasks.",
+          "No: != skips documents without the field. Store assigneeId: null and query for == null.",
         ],
         explain: "Model unbounded data as collections, keep listeners narrow, and make states explicit.",
       },

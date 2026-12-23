@@ -155,7 +155,7 @@ Every SQL example in the lessons was run on PostgreSQL 19. Browser exercises run
 
 ## From cluster to column
 
-A PostgreSQL installation runs one **server process** that manages one **cluster**. A cluster is not a group of machines here: it is the PostgreSQL word for one data directory plus the server that owns it. Inside a cluster the hierarchy is:
+A running PostgreSQL **server** manages one **cluster**. A cluster is not a group of machines here: it is the PostgreSQL word for one data directory plus the server that owns it. Inside a cluster the hierarchy is:
 
 | Level | What it is | Shared with |
 |---|---|---|
@@ -432,13 +432,15 @@ A newer \`psql\` can usually connect to older servers, but meta-commands are tie
                 "Load it from an environment variable such as DATABASE_URL",
                 "Keep the development value in a git-ignored file",
                 "Commit it to the README so new developers can connect quickly",
+                "Type the full URI as a psql argument on a shared server",
                 "Use a ~/.pgpass file instead of typing the password on the command line",
               ],
-              answers: [0, 1, 3],
+              answers: [0, 1, 4],
               feedback: [
                 "Correct. The code reads the value at run time and never contains it.",
                 "Correct. Development values still leak if committed, so keep them out of git.",
                 "A committed password is exposed to everyone with repository access, forever, in history.",
+                "Arguments can appear in shell history and process listings, where other users may read them.",
                 "Correct. Command-line arguments can appear in shell history and process listings.",
               ],
               explain: "A connection URI usually contains a password, so it is a secret: keep it in environment variables, git-ignored files or a password file, never in the repository.",
@@ -662,7 +664,7 @@ SELECT id FROM events WHERE payload ? 'amount';                 -- key exists: i
 SELECT id FROM events WHERE payload -> 'tags' ? 'eu';           -- array element exists: id 3
 \`\`\`
 
-The difference between \`->\` and \`->>\` causes many bugs. \`->\` returns \`jsonb\`, so \`payload -> 'plan' = 'pro'\` compares JSON with text and fails with an error, while \`payload ->> 'plan' = 'pro'\` compares text with text. Numbers need a cast: \`(payload ->> 'amount')::numeric > 40\`.
+The difference between \`->\` and \`->>\` causes many bugs. \`->\` returns \`jsonb\`, so \`payload -> 'plan' = 'pro'\` makes PostgreSQL read \`'pro'\` as JSON, which it is not, and fails with an error, while \`payload ->> 'plan' = 'pro'\` compares text with text. Numbers need a cast: \`(payload ->> 'amount')::numeric > 40\`.
 
 ## Indexing jsonb with GIN
 
@@ -701,11 +703,11 @@ ALTER TABLE events
   ADD CONSTRAINT payload_is_object CHECK (jsonb_typeof(payload) = 'object');
 \`\`\`
 
-That CHECK costs nothing and stops arrays or bare strings from slipping into a column whose consumers expect an object.
+That CHECK costs very little and stops arrays or bare strings from slipping into a column whose consumers expect an object.
 
 ## A misconception
 
-"\`jsonb\` is schemaless, so migrations are free." The schema still exists; it has moved into every piece of code that reads the documents. Renaming a key means updating every row *and* every reader, without the database's help. With a real column, \`ALTER TABLE ... RENAME COLUMN\` is instant and the database tells you which views depend on it.
+"\`jsonb\` is schemaless, so migrations are free." The schema still exists; it has moved into every piece of code that reads the documents. Renaming a key means updating every row *and* every reader, without the database's help. With a real column, \`ALTER TABLE ... RENAME COLUMN\` is a quick catalogue change, views that use the column keep working, and \`DROP COLUMN\` refuses to run while a view still depends on it.
 
 :::note Portability
 \`jsonb\`, its operators and GIN indexes are PostgreSQL features. SQLite has JSON functions with different names and no GIN indexes, so this lesson's exercise is a classification task rather than runnable SQL.
@@ -1221,7 +1223,7 @@ ALTER TABLE customers
   VALIDATE CONSTRAINT email_lowercase;   -- scans old rows under a weaker SHARE UPDATE EXCLUSIVE lock
 \`\`\`
 
-The first statement is fast because it skips the scan; it still enforces the rule for every new or updated row. The second scans existing rows while still allowing normal reads and writes. If validation finds a bad row, it fails, and you fix the data and validate again. \`NOT VALID\` currently applies to foreign-key, CHECK and (with \`ALTER TABLE\`) NOT NULL constraints.
+The first statement is fast because it skips the scan; it still enforces the rule for every new or updated row. The second scans existing rows while still allowing normal reads and writes. If validation finds a bad row, it fails, and you fix the data and validate again. \`NOT VALID\` applies to foreign-key and CHECK constraints on every supported version, and to NOT NULL constraints from PostgreSQL 18.
 
 ## Expand, migrate, contract
 
@@ -1295,7 +1297,7 @@ The no-rewrite \`ADD COLUMN ... DEFAULT\` optimisation dates from PostgreSQL 11,
             },
             {
               type: "single",
-              prompt: "A `CREATE INDEX CONCURRENTLY ... UNIQUE` fails halfway because of a duplicate value. What state is the database in?",
+              prompt: "A `CREATE UNIQUE INDEX CONCURRENTLY` fails halfway because of a duplicate value. What state is the database in?",
               options: [
                 "No trace remains, because the failed statement rolled back cleanly",
                 "An INVALID index remains; drop it, fix the data and build again",
@@ -1622,14 +1624,14 @@ CREATE TABLE bookings (
               "New and updated rows are checked as soon as the NOT VALID constraint is added",
               "VALIDATE CONSTRAINT takes a SHARE UPDATE EXCLUSIVE lock, so reads and writes continue",
               "NOT VALID constraints are ignored by the planner and never enforced until validated",
-              "It works for CHECK and foreign-key constraints",
+              "Adding a constraint as NOT VALID still scans every existing row first",
             ],
-            answers: [0, 1, 3],
+            answers: [0, 1],
             feedback: [
               "Correct. NOT VALID skips only the scan of existing rows.",
               "Correct. Validation uses a weaker lock than adding the constraint with a scan.",
               "NOT VALID constraints are enforced for every new or changed row.",
-              "Correct. NOT VALID applies to foreign-key and CHECK constraints (and NOT NULL via ALTER TABLE).",
+              "That scan is exactly what NOT VALID skips. VALIDATE CONSTRAINT does it later.",
             ],
             explain: "Split constraint creation: add NOT VALID quickly, then validate existing rows under a lock that does not block normal traffic.",
           },
@@ -2301,7 +2303,7 @@ SELECT product_id, qty FROM stock_levels ORDER BY product_id;`,
             "Build tsvectors and tsqueries and choose websearch_to_tsquery for user input",
             "Store a weighted tsvector in a generated column with a GIN index and rank results",
           ],
-          body: `\`WHERE description LIKE '%running%'\` looks like search, but it is not. It misses "runs" and "ran", it matches "overrunning", it cannot rank results by relevance, and a leading \`%\` stops a B-tree index from being used, so every search scans the whole table. PostgreSQL has built-in **full-text search** that solves all four problems. It is often enough to postpone adding a separate search engine for a long time.
+          body: `\`WHERE description LIKE '%running%'\` looks like search, but it is not. It misses "runs" and "run", it matches "overrunning", it cannot rank results by relevance, and a leading \`%\` stops a B-tree index from being used, so every search scans the whole table. PostgreSQL has built-in **full-text search** that solves all four problems. It is often enough to postpone adding a separate search engine for a long time.
 
 ## Documents become tsvectors
 
@@ -2430,6 +2432,7 @@ PostgreSQL's built-in search handles stemming, ranking, phrases and weights well
                 "A GIN index on that tsvector column",
                 "setweight so title matches rank above description matches",
                 "A B-tree index on description so LIKE '%term%' can use it",
+                "to_tsquery applied directly to whatever users type",
               ],
               answers: [0, 1, 2],
               feedback: [
@@ -2437,6 +2440,7 @@ PostgreSQL's built-in search handles stemming, ranking, phrases and weights well
                 "Correct. GIN indexes each lexeme for fast @@ matching.",
                 "Correct. Weights let ts_rank prefer title hits.",
                 "A leading wildcard prevents a B-tree index from being used.",
+                "to_tsquery raises an error on malformed input. Use websearch_to_tsquery for text that people type.",
               ],
               explain: "Store a weighted tsvector, index it with GIN, and rank with ts_rank.",
             },
@@ -3419,6 +3423,7 @@ Partitioning adds planning overhead, constraint limitations and operational work
               "An abandoned replication slot that no consumer reads",
               "A long analytics query that has been running for six hours",
               "A large number of indexes on the table",
+              "An autovacuum scale factor left at its default on a large table",
             ],
             answers: [0, 1, 2],
             feedback: [
@@ -3426,6 +3431,7 @@ Partitioning adds planning overhead, constraint limitations and operational work
               "Correct. Slots retain what their consumer has not acknowledged.",
               "Correct. A long-running query holds an old snapshot.",
               "Indexes make vacuum slower but do not prevent dead tuples from being removed.",
+              "That delays when a vacuum starts. Once it runs, it can still remove the dead tuples.",
             ],
             explain: "Anything holding an old snapshot or transaction horizon prevents cleanup across the database.",
           },
@@ -3549,7 +3555,7 @@ The two transactions update *different* rows, so no row conflict occurs, and bot
 
 ## Retrying is part of the contract
 
-At Repeatable Read and Serializable, serialization failures are not bugs; they are how the database protects correctness. The documentation's advice is to abort and **retry the whole transaction from the beginning**, including the reads, because the decision logic must see fresh data. Retry only on SQLSTATE \`40001\` (serialization_failure) and \`40P01\` (deadlock_detected), with a small limit and some jitter. Never retry a transaction that already had external side effects, such as sending an email, unless those effects are idempotent.
+At Repeatable Read and Serializable, serialization failures are not bugs; they are how the database protects correctness. The documentation's advice is to abort and **retry the whole transaction from the beginning**, including the reads, because the decision logic must see fresh data. In a generic wrapper, retry only on SQLSTATE \`40001\` (serialization_failure) and \`40P01\` (deadlock_detected), with a small limit and some jitter. The documentation notes that retrying a unique or exclusion violation is also right in some cases, such as when the transaction chose a new key after reading the existing ones, but only the calling code can know that. Never retry a transaction that already had external side effects, such as sending an email, unless those effects are idempotent.
 
 \`\`\`sql
 SET default_transaction_isolation = 'serializable';   -- per session or per role
@@ -4113,7 +4119,7 @@ PITR answers the question every incident eventually asks: "can we get back to 14
 
 **Streaming replication** sends WAL from a primary to one or more standbys that replay it continuously. Standbys give you fast failover and can serve read-only queries. **Logical replication** publishes changes for selected tables to subscribers, which suits migrations between major versions and feeding other systems.
 
-Neither protects you from mistakes: a \`DROP TABLE\` replicates to every standby within seconds. Keep backups (ideally PITR) in addition to replicas, store them somewhere the database credentials cannot delete, encrypt them, and **test restores on a schedule** by restoring into a scratch database and running a few sanity queries.
+Neither protects you from mistakes: a \`DROP TABLE\` reaches every streaming standby within seconds, and logical replication copies a mistaken \`DELETE\` just as faithfully. Keep backups (ideally PITR) in addition to replicas, store them somewhere the database credentials cannot delete, encrypt them, and **test restores on a schedule** by restoring into a scratch database and running a few sanity queries.
 
 ## Privacy: collect less, keep it shorter, protect the rest
 
@@ -4283,10 +4289,10 @@ postgresql://app_user:change-me@db.internal.example:5432/app?sslmode=verify-full
             feedback: [
               "Correct. The documentation advises retrying the whole transaction.",
               "Correct. The victim transaction can succeed when re-run.",
-              "A duplicate key will fail again; handle it as a business outcome.",
-              "An overlapping booking will overlap again; report a conflict.",
+              "Usually the same duplicate fails again, so report it as a business outcome.",
+              "Usually the same booking overlaps again, so report a conflict.",
             ],
-            explain: "Retry concurrency failures, not constraint violations, which are deterministic.",
+            explain: "A generic wrapper retries serialization failures and deadlocks. The documentation adds that retrying 23505 or 23P01 is right in some cases, for example when the application picks a new key after reading the existing ones; that is a decision for the calling code.",
           },
           {
             type: "scenario",
@@ -4352,8 +4358,8 @@ ALTER DEFAULT PRIVILEGES FOR ROLE app_owner IN SCHEMA app GRANT SELECT, INSERT, 
           },
           {
             type: "fill",
-            prompt: "To export roles, which `pg_dump` does not include, run `pg_dumpall --____`.",
-            accept: ["globals-only"],
+            prompt: "To export roles and tablespaces, which `pg_dump` does not include, run `pg_dumpall --____`.",
+            accept: ["globals-only", "--globals-only"],
             explain: "Roles and tablespaces are cluster-wide objects; pg_dumpall --globals-only exports them.",
           },
         ],

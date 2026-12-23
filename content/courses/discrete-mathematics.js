@@ -2285,7 +2285,7 @@ A recursive Python function mirrors a recursive definition exactly. The naive Fi
 3. *Step.* Since k ≥ 15, k + 1 − 4 = k − 3 ≥ 12, so k − 3 = 4a + 5b by the IH. Then k + 1 = 4(a + 1) + 5b.
 4. *Why four base cases?* The step reaches back 4 places. To cover 13, 14 and 15 the step would need 9, 10 and 11, which are not in range, so they are proved directly.
 
-The bound is sharp: 11 is not representable, since 11 − 4b would have to be a multiple of 4 with b ∈ {0, 1, 2}, and 11, 7, 3 are not.
+The bound is sharp: 11 is not representable, since 11 − 4a would have to be a multiple of 5 with a ∈ {0, 1, 2}, and 11, 7 and 3 are not.
 
 ## In code
 
@@ -2478,7 +2478,7 @@ Try a solution of the form aₙ = rⁿ with r ≠ 0. Substituting and dividing b
 
 **Proof.** *Each power solves the recurrence:* multiplying r² = c₁r + c₂ by rⁿ⁻² gives rⁿ = c₁rⁿ⁻¹ + c₂rⁿ⁻². *Combinations solve it too:* if sₙ and tₙ both satisfy the recurrence, then so does A·sₙ + B·tₙ, by adding A times one equation to B times the other. *The initial conditions can be matched:* the two equations have determinant r₂ − r₁ ≠ 0, so they have exactly one solution A, B. *Uniqueness:* let bₙ = A·r₁ⁿ + B·r₂ⁿ. Then aₙ and bₙ agree at n = 0 and n = 1 and satisfy the same recurrence, so by strong induction they agree at every n: if they agree at k − 1 and k, the recurrence gives the same value at k + 1. ∎
 
-**Repeated root.** If r is a double root, then c₁ = 2r and c₂ = −r², and aₙ = (A + Bn)rⁿ. The new ingredient is that n·rⁿ solves the recurrence: c₁(n − 1)rⁿ⁻¹ + c₂(n − 2)rⁿ⁻² = rⁿ(2(n − 1) − (n − 2)) = n·rⁿ. The rest of the proof is the same.
+**Repeated root.** If r ≠ 0 is a double root, then c₁ = 2r and c₂ = −r², and aₙ = (A + Bn)rⁿ. The new ingredient is that n·rⁿ solves the recurrence: c₁(n − 1)rⁿ⁻¹ + c₂(n − 2)rⁿ⁻² = rⁿ(2(n − 1) − (n − 2)) = n·rⁿ. The rest of the proof is the same.
 
 Fibonacci has characteristic equation r² = r + 1, with roots φ = (1 + √5)/2 ≈ 1.618 and ψ = (1 − √5)/2 ≈ −0.618. Matching F₀ = 0 and F₁ = 1 gives **Binet's formula** Fₙ = (φⁿ − ψⁿ)/√5. Since ψⁿ/√5 has absolute value below 1/2 for n ≥ 0, Fₙ is the integer nearest to φⁿ/√5: Fibonacci grows like 1.618ⁿ.
 
@@ -3176,7 +3176,7 @@ Two corollaries: x = y = 1 gives Σₖ C(n, k) = 2ⁿ (every subset has some siz
 The skill is choosing the boxes:
 
 - Among any 5 integers, two are congruent modulo 4 (boxes: the 4 remainders).
-- Any 6 numbers chosen from {1, …, 10} include two that sum to 11 (boxes: the pairs {1, 10}, {2, 9}, {3, 8}, {4, 7}, {5, 6}).
+- Any 6 different numbers chosen from {1, …, 10} include two that sum to 11 (boxes: the pairs {1, 10}, {2, 9}, {3, 8}, {4, 7}, {5, 6}).
 - A hash table with 1,000 slots receiving 5,000 keys has some slot with at least ⌈5000/1000⌉ = 5 keys, however good the hash function.
 
 ## Inclusion–exclusion
@@ -3646,7 +3646,7 @@ m^(ed) = m · (m^(p − 1))^(k(q − 1)) ≡ m · 1 = m   (mod p).
 
 By the same argument \`m^(ed)\` ≡ m (mod q). So p and q both divide x = \`m^(ed)\` − m. Write x = pt. Then q ∣ pt and q ∤ p (distinct primes), so q ∣ t by Euclid's lemma, and pq ∣ x. Hence \`m^(ed)\` ≡ m (mod n). Since 0 ≤ m < n, reducing modulo n returns exactly m. ∎
 
-Security rests on the belief that finding the private exponent from (n, e) is as hard as factoring n, infeasible for primes with hundreds of digits. These numbers are toys: real RSA uses 2048-bit or larger keys with randomised padding, via a vetted library.
+Finding the private exponent from (n, e) is known to be as hard as factoring n. Security rests on two beliefs: that factoring n is infeasible when its primes have hundreds of digits, and that there is no easier way to undo the encryption. These numbers are toys: real RSA uses 2048-bit or larger keys with randomised padding, via a vetted library.
 
 ## Worked example
 

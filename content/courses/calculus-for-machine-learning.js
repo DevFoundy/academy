@@ -1746,7 +1746,7 @@ plt.show()
             answer: 0,
             feedback: [
               "Correct: f′g + fg′ = 1·x + x·1 = 2x, which is 6 at x = 3, matching the numerical check.",
-              "Central differences are exact up to h² for quadratics, so 6 is right.",
+              "Central differences are exact for quadratics, apart from rounding, so 6 is right.",
               "Both rules give 2x; they cannot disagree.",
               "There is no quotient here; the product rule applies.",
             ],
@@ -1843,6 +1843,8 @@ For one data point (x, y) and the model prediction = w·x + b, the squared error
 The inner function w·x + b − y has partial derivative x with respect to w and 1 with respect to b. Over n points with mean squared error, linearity averages these: ∂L/∂w = (2/n) Σᵢ rᵢxᵢ and ∂L/∂b = (2/n) Σᵢ rᵢ.
 
 ## Many variables and vectors
+
+This course prints vectors in bold, such as **w**, to tell them apart from single numbers; the Linear Algebra course writes them as plain letters. Formula blocks and code cannot show bold, so there a vector is a plain letter here too.
 
 With a weight vector **w** = (w₁, …, wₙ) and an input **x**, the weighted sum is the dot product **w** · **x** = w₁x₁ + … + wₙxₙ. Its partial derivative with respect to one weight wⱼ keeps only the one term that contains wⱼ:
 
@@ -2512,7 +2514,7 @@ f(x + h) ≈ f(x) + ∇f(x) · h + ½ hᵀ H h
 
 For a quadratic f(**x**) = ½**x**ᵀA**x** − **b**ᵀ**x** with A symmetric, the gradient is A**x** − **b** and the Hessian is A, the same at every point.
 
-The Hessian generalises f″. A symmetric matrix with every eigenvalue ≥ 0 is **positive semidefinite**, meaning hᵀH**h** ≥ 0 for every **h**. If the Hessian is positive semidefinite everywhere, f is convex. At a critical point, all eigenvalues > 0 means a local minimum, all < 0 a local maximum, and mixed signs a **saddle point**. The largest eigenvalue is the steepest curvature, which Lesson 12 shows controls the largest safe learning rate.
+The Hessian generalises f″. A symmetric matrix with every eigenvalue ≥ 0 is **positive semidefinite**, meaning **h**ᵀH**h** ≥ 0 for every **h**. If the Hessian is positive semidefinite everywhere, f is convex. At a critical point, all eigenvalues > 0 means a local minimum, all < 0 a local maximum, and mixed signs a **saddle point**. The largest eigenvalue is the steepest curvature, which Lesson 12 shows controls the largest safe learning rate.
 
 ## Worked example
 
@@ -2640,7 +2642,7 @@ The columns sum to zero because the probabilities always add to 1: raising one l
               feedback: [
                 "Correct: positive curvature in one direction and negative in another.",
                 "A minimum needs every eigenvalue ≥ 0 (and > 0 for the test to be conclusive).",
-                "A maximum needs every eigenvalue < 0.",
+                "A maximum needs every eigenvalue ≤ 0 (and < 0 for the test to be conclusive).",
                 "With a negative eigenvalue, f decreases along the corresponding eigenvector, so this is not a minimum of any kind.",
               ],
               explain: "Mixed-sign eigenvalues mean f curves up along one eigenvector and down along the other: a saddle.",
@@ -2844,7 +2846,7 @@ Write **e** in the orthonormal eigenvector basis of A (the spectral theorem from
 0 < η < 2/λ_max
 \`\`\`
 
-The largest eigenvalue of the Hessian is written **L**, the **smoothness constant**: it bounds how fast the gradient can change. The rule "η < 2/L" holds far beyond quadratics as a guide, because near a minimum every smooth loss looks quadratic.
+The largest eigenvalue of the Hessian is called the **smoothness constant** and written L (a number, not to be confused with the loss L(**w**)): it bounds how fast the gradient can change. The rule "η < 2/L" holds far beyond quadratics as a guide, because near a minimum every smooth loss looks quadratic.
 
 The slowest component has factor 1 − ηλ_min. With η close to 2/L and a small λ_min, it is close to 1, so progress along flat directions is slow while the steep directions oscillate. The ratio κ = λ_max/λ_min, the **condition number**, measures this tension. The best fixed step, η = 2/(λ_min + λ_max), gives the factor (κ − 1)/(κ + 1) in both extreme directions.
 
@@ -2976,7 +2978,7 @@ def max_stable_lr(eigenvalues):
           check: [
             {
               type: "single",
-              prompt: "Gradient descent runs on L(w) = 4(w − 1)². What is the largest learning rate for which it converges?",
+              prompt: "Gradient descent runs on L(w) = 4(w − 1)². For which learning rates η > 0 does it converge from any starting point?",
               options: ["Any η below 0.25", "Any η below 0.5", "Any η below 0.125", "Any η below 2"],
               answer: 0,
               feedback: [
@@ -3125,7 +3127,7 @@ lstsq: [1. 2.]
 
 ## Common mistakes
 
-- **Writing X(X**w** − **y**) instead of Xᵀ(X**w** − **y**).** The shapes (n × d)ᵀ(n × 1) = d × 1 force the transpose; without it the product is not even defined unless n = d.
+- **Dropping the transpose.** The gradient contains Xᵀ(X**w** − **y**), not X(X**w** − **y**). The shapes (n × d)ᵀ(n × 1) = d × 1 force the transpose; without it the product is not even defined unless n = d.
 - **Forgetting 1/n.** The summed loss has a gradient n times larger, so a learning rate tuned for the mean diverges.
 - **Getting the residual's sign backwards.** With **r** = **y** − X**w** the gradient is −(2/n)Xᵀ**r**. Pick one convention and keep it.
 - **Forgetting the column of ones.** Without it the model has no bias and the fitted line is forced through the origin.
@@ -3512,7 +3514,7 @@ vₖ = gₖ₋₁ + β gₖ₋₂ + β² gₖ₋₃ + … + βᵏ⁻¹ g₀
 
 If the gradient were a constant **g**, this geometric series would approach **g**/(1 − β). With β = 0.9 that is 10**g**: along a consistent direction, momentum multiplies the effective step by 1/(1 − β). Along a direction where the gradient alternates sign, the terms partly cancel and the oscillation is damped. That is exactly what a narrow valley needs: faster progress along the floor and less bouncing across it.
 
-Momentum changes the stability analysis of Lesson 12, so a learning rate that is stable without momentum may need reducing when you add it.
+Momentum changes the stability analysis of Lesson 12. On a quadratic with full gradients the limit rises, to η < 2(1 + β)/L, although the iterates may overshoot and oscillate on the way. Neural-network losses are not quadratic and mini-batch gradients are noisy, and there an effective step up to 1/(1 − β) times longer can make training unstable. A learning rate that worked without momentum often needs reducing when you add it.
 
 ## Worked example
 
@@ -3595,7 +3597,7 @@ Plain gradient descent, even at a step just under its limit of 2/50 = 0.04, need
 
 - **Expecting every SGD step to lower the loss.** Single steps can raise it; the trend over many steps is what falls.
 - **Not shuffling.** Batches drawn from sorted data are not random samples, so their gradients are biased.
-- **Keeping the learning rate when adding momentum.** The effective step grows by up to 1/(1 − β); reduce η or expect instability.
+- **Keeping the learning rate when adding momentum.** The effective step grows by up to 1/(1 − β), which can overshoot badly or destabilise a neural network. Retune η, usually downwards.
 - **Confusing an epoch with a step.** An epoch is one pass over the data: n/m steps for batch size m.
 
 ## Practice problems
@@ -3740,7 +3742,7 @@ def minibatch_grad(xs, ys, w, idx):
           },
           {
             type: "scenario",
-            scenario: "A model trains well with plain gradient descent at η = 0.1. A colleague adds momentum with β = 0.9, keeps η = 0.1, and the loss now oscillates wildly and then explodes.",
+            scenario: "A deep neural network trains well with plain gradient descent at η = 0.1. A colleague adds momentum with β = 0.9, keeps η = 0.1, and the loss now oscillates wildly and then explodes.",
             prompt: "What is the most likely cause?",
             options: [
               "The effective step grew by up to 1/(1 − β) = 10 times",
@@ -3755,7 +3757,7 @@ def minibatch_grad(xs, ys, w, idx):
               "Momentum also works with full-batch gradients, as the quadratic example showed.",
               "The velocity decays only without new gradients; with them it accumulates.",
             ],
-            explain: "v approaches g/(1 − β), so the step η·v can be ten times larger than before.",
+            explain: "v approaches g/(1 − β), so the step η·v can be ten times larger than before. On a loss that is not quadratic, steps that long can leave the region where training was stable.",
           },
           {
             type: "debug",
@@ -4732,7 +4734,7 @@ def expectation(g, density, a, b, n):
           },
           {
             type: "order",
-            prompt: "Order the computations in one backpropagation step for the two-layer network of this module.",
+            prompt: "Order the computations in one backpropagation step for the two-layer network of this module, finishing all the gradients of one layer before moving back to the layer before it.",
             items: [
               "Forward pass: z₁, a, z₂ and p, keeping the values",
               "δ₂ = p − y",

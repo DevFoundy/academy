@@ -85,7 +85,7 @@ Every lesson has a worked example, NumPy code with its real output, plain-Python
           ],
           body: `**Builds on:** Python lists and loops from [Python for Beginners](#/course/python-for-beginners); coordinates in the plane from school.
 
-A **vector** in ℝⁿ is an ordered list of n real numbers. We write it in bold, **v** = (v₁, v₂, …, vₙ), and the numbers vᵢ are its **components** or **entries**. The order matters: (2, 5) and (5, 2) are different vectors. The symbol ℝⁿ means "all lists of n real numbers", so (3, −1) ∈ ℝ² and (0.2, 0.7, 0.1, 0.0) ∈ ℝ⁴.
+A **vector** in ℝⁿ is an ordered list of n real numbers. We write it as a plain lowercase letter, v = (v₁, v₂, …, vₙ), and the numbers vᵢ are its **components** or **entries**. (Many books, and the course [Calculus for Machine Learning](#/course/calculus-for-machine-learning), print vectors in bold instead. In this course only the zero vector is bold.) The order matters: (2, 5) and (5, 2) are different vectors. The symbol ℝⁿ means "all lists of n real numbers", so (3, −1) ∈ ℝ² and (0.2, 0.7, 0.1, 0.0) ∈ ℝ⁴.
 
 In this course vectors are **column vectors** unless we say otherwise: (3, −1) is shorthand for a column with 3 on top and −1 underneath.
 
@@ -115,7 +115,7 @@ u + v = (u₁ + v₁, u₂ + v₂, …, uₙ + vₙ)
 c v = (c v₁, c v₂, …, c vₙ)
 \`\`\`
 
-Geometrically, u + v is what you get by walking along u and then along v (the "tip-to-tail" rule), and cv stretches v by the factor c, reversing its direction when c < 0. The **zero vector** **0** = (0, …, 0) leaves any vector unchanged when added, and **v** − **u** = **v** + (−1)**u** is the displacement that takes you from the point **u** to the point **v**.
+Geometrically, u + v is what you get by walking along u and then along v (the "tip-to-tail" rule), and cv stretches v by the factor c, reversing its direction when c < 0. The **zero vector** **0** = (0, …, 0) leaves any vector unchanged when added, and v − u = v + (−1)u is the displacement that takes you from the point u to the point v.
 
 Because both operations act component by component, they inherit the familiar rules of arithmetic: u + v = v + u, (u + v) + w = u + (v + w), c(u + v) = cu + cv and (c + d)v = cv + dv. A set with addition and scalar multiplication obeying these rules is called a **vector space**; ℝⁿ is the main example in this course.
 
@@ -3822,7 +3822,7 @@ uᵢ · uⱼ = (Avᵢ)ᵀ(Avⱼ) / (σᵢσⱼ) = vᵢᵀ(AᵀA vⱼ) / (σᵢσ
 
 which is 1 when i = j and 0 otherwise. By construction Avᵢ = σᵢuᵢ, which is the SVD written column by column. Extending the u's to a full orthonormal basis of ℝᵐ, and handling σᵢ = 0, completes the proof; we quote that last step. So the singular values are the square roots of the eigenvalues of AᵀA, and the number of non-zero singular values is rank(A).
 
-Geometrically, every matrix rotates (Vᵀ), stretches along the axes (Σ), and rotates again (U). It maps the unit circle to an ellipse whose semi-axes have lengths σ₁ and σ₂.
+Geometrically, every matrix rotates or reflects (Vᵀ), stretches along the axes (Σ), and rotates or reflects again (U). An invertible 2 × 2 matrix maps the unit circle to an ellipse whose semi-axes have lengths σ₁ and σ₂.
 
 ## Low-rank approximation
 
@@ -4102,7 +4102,7 @@ Work in Python with NumPy (and matplotlib for figures). To show you understand t
 
 The Academy cannot inspect your files; use the milestones' checks and the test cases to verify your own work.`,
     requirements: [
-      "Compute the SVD of the image matrix and, for k = 1, 5, 20 and 50 (or up to the rank), report the storage k(m + n + 1), the relative error ‖A − Aₖ‖/‖A‖ computed directly, and the same error predicted from the discarded singular values",
+      "Compute the SVD of the image matrix and, for k = 1, 5, 20 and 50 (or up to the rank), report the storage k(m + n + 1), the relative error ‖A − Aₖ‖/‖A‖ computed directly (here ‖·‖ is the square root of the sum of the squared entries), and the same error predicted from the discarded singular values",
       "Implement matmul, exact Gaussian elimination (with Fractions and row swaps) and Gram–Schmidt in the standard library only, and show that each agrees with NumPy on your data to within 1e-9",
       "Run PCA on the centred (and, if units differ, standardised) table: print a scree table of explained variance ratios, choose the smallest k explaining at least 90% of the variance, and plot the first two principal component scores",
       "Fit a least squares linear regression predicting one column from the others with an intercept, using the normal equations, QR (solving Rx̂ = Qᵀb) and np.linalg.lstsq, and show the three coefficient vectors agree to within 1e-8",

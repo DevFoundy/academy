@@ -94,9 +94,17 @@ The course ends with a capstone you design and build yourself: a small, original
 
 ## Loading three.js r187
 
-This course pins **three r187** (\`three@0.187.0\`). Without a bundler, the simplest setup is an **import map**: a JSON block that tells the browser what the bare name \`"three"\` means. The import map must appear before any module script.
+This course pins **three r187** (\`three@0.187.0\`). You write and run the 3D code in a small project on your own computer and view it in your own browser. The graded exercises on this page are plain JavaScript and do not load three.js.
+
+Create an empty folder and save this as \`index.html\`. Without a bundler, the simplest setup is an **import map**: a JSON block that tells the browser what the bare name \`"three"\` means. The import map must appear before any module script.
 
 \`\`\`html
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Lantern</title>
+<style>body { margin: 0; }</style>
+<div id="stage"></div>
 <script type="importmap">
 {
   "imports": {
@@ -108,7 +116,16 @@ This course pins **three r187** (\`three@0.187.0\`). Without a bundler, the simp
 <script type="module" src="./main.js"></script>
 \`\`\`
 
-The second entry maps everything under \`three/addons/\` to the official add-ons folder (loaders, controls, utilities). With a bundler such as Vite you would run \`npm install three@0.187.0\` and write exactly the same import statements. Module scripts do not load from \`file://\` addresses in most browsers, so serve the folder with any local static server while you work.
+The second entry maps everything under \`three/addons/\` to the official add-ons folder (loaders, controls, utilities). With a bundler such as Vite you would run \`npm install three@0.187.0\` and write exactly the same import statements.
+
+Module scripts do not load from \`file://\` addresses in most browsers, so serve the folder with a local static server while you work. If you have Python 3, open a terminal in the folder and run one of these:
+
+\`\`\`bash
+python3 -m http.server 8000   # macOS and Linux
+py -m http.server 8000        # Windows
+\`\`\`
+
+If you have Node.js instead, \`npx serve\` does the same job. Leave the server running. Open \`http://localhost:8000\` in your browser for the Python commands, or the address that \`serve\` prints. Put the JavaScript from the next sections in \`main.js\`, beside \`index.html\`.
 
 ## Scene, camera, renderer
 
@@ -164,6 +181,8 @@ renderer.render(scene, camera);
 \`\`\`
 
 Read it in order. The cylinder is 0.6 units tall and centred on its own origin, so lifting it by 0.3 rests its base on the ground. The lantern uses \`emissive\` so it seems to glow even on its shadowed side. A hemisphere light gives soft fill from sky and ground, and the directional light acts like the sun: only its direction matters, set by its position relative to its \`target\` (the origin by default). The final line draws a single frame; the next module turns that into a loop.
+
+**Check that it worked.** Reload the page. You should see a grey plinth with a gold lantern above it on a dark background. Type \`console.log(THREE.REVISION);\` as the last line of \`main.js\`, reload, and the browser's developer console prints 187. If the page stays blank, read the first red message in that console.
 :::
 
 ## The coordinate system
@@ -200,7 +219,7 @@ Use \`x = r·cos(pitch)·sin(yaw)\`, \`y = r·sin(pitch)\`, \`z = r·cos(pitch)�
 }
 
 function orbitPosition(radius, yaw, pitch) {
-  // The designer typed degrees into a radians formula. Fix it.
+  // Only right while pitch is 0. Use the formula from the instructions.
   return { x: radius * Math.sin(yaw), y: radius * Math.sin(pitch), z: radius * Math.cos(yaw) };
 }
 `,
@@ -279,7 +298,7 @@ function orbitPosition(radius, yaw, pitch) {
             "Predict an object's world position from its parents' transforms",
             "Read world-space values correctly with getWorldPosition and updateMatrixWorld",
           ],
-          body: `Almost everything you place in a three.js scene is an **Object3D**: meshes, groups, lights, cameras, even the scene itself. Each one has a \`position\`, a \`rotation\` (an Euler angle set), a \`quaternion\` that always mirrors the rotation, and a \`scale\`. The crucial detail is that all of those are measured **relative to the object's parent**. That single rule explains most of the "why did it move over there?" moments in 3D programming.
+          body: `Almost everything you place in a three.js scene is an **Object3D**: meshes, groups, lights, cameras, even the scene itself. Each one has a \`position\`, a \`rotation\` (an Euler angle set), a \`quaternion\` that always mirrors the rotation, and a \`scale\`. The crucial detail is that all of those are measured **relative to the object's parent**. That single rule explains most of the "why did it move over there?" moments in 3D programming. Add the snippets to the project you set up in the first lesson and view them in your own browser.
 
 ## Local space and world space
 
@@ -444,7 +463,7 @@ The starter walks the chain in the wrong direction and translates before rotatin
             "Resize the renderer and camera when the canvas's container changes size",
             "Cap the pixel ratio to protect performance on high-density screens",
           ],
-          body: `A game that looks crisp on your laptop can look blurry on a phone, stretched in a resized window, or slow on a high-density tablet. All three problems come from the same place: the canvas has two sizes, and you are responsible for keeping them in step with the page and with the camera.
+          body: `A game that looks crisp on your laptop can look blurry on a phone, stretched in a resized window, or slow on a high-density tablet. All three problems come from the same place: the canvas has two sizes, and you are responsible for keeping them in step with the page and with the camera. Try this in your own project and resize the browser window to see each effect.
 
 ## Two sizes for one canvas
 
@@ -702,7 +721,7 @@ sweep.rotation.y += 1.5 * dt;`,
             "Measure frame time with THREE.Timer and explain why Clock is deprecated in r187",
             "Make motion frame-rate independent and protect it from long pauses",
           ],
-          body: `A single \`renderer.render(scene, camera)\` call gives you a picture. A game needs a new picture many times per second, each showing the world a little later. That repeating function is the **render loop**, and how you measure time inside it decides whether your game runs at the same speed on a 60 Hz laptop and a 144 Hz gaming monitor.
+          body: `A single \`renderer.render(scene, camera)\` call gives you a picture. A game needs a new picture many times per second, each showing the world a little later. That repeating function is the **render loop**, and how you measure time inside it decides whether your game runs at the same speed on a 60 Hz laptop and a 144 Hz gaming monitor. Run the loops in your own project; the exercise at the end asks only for the order of the steps in one frame.
 
 ## setAnimationLoop
 
@@ -847,7 +866,7 @@ For the theory of why variable timesteps cause non-deterministic gameplay, see t
             "Interpolate rendered positions between simulation steps",
             "Decide which systems run on the fixed step and which run per frame",
           ],
-          body: `Scaling by \`dt\` keeps speeds consistent, but it does not make gameplay identical across machines. Collision, jumping and friction all behave slightly differently when the step size changes. A ball that just clears a gap at 60 Hz may clip the edge at 30 Hz. Games that care about consistent results run their simulation on a **fixed timestep** and let rendering run as fast as the display allows. The reasoning behind this, including determinism and replays, is taught in [Game Design and Gameplay Programming](#/course/game-design-gameplay-programming). Here you build the three.js version.
+          body: `Scaling by \`dt\` keeps speeds consistent, but it does not make gameplay identical across machines. Collision, jumping and friction all behave slightly differently when the step size changes. A ball that just clears a gap at 60 Hz may clip the edge at 30 Hz. Games that care about consistent results run their simulation on a **fixed timestep** and let rendering run as fast as the display allows. The reasoning behind this, including determinism and replays, is taught in [Game Design and Gameplay Programming](#/course/game-design-gameplay-programming). Here you build the three.js version. The three.js parts run in your own project, while the exercise on this page tests plain timing code.
 
 ## The accumulator
 
@@ -1035,7 +1054,7 @@ Use a small tolerance so floating-point drift does not lose a step: treat the ac
             "Show real loading progress with LoadingManager and load glTF models with GLTFLoader",
             "Dispose of geometries, materials and textures correctly when a level unloads",
           ],
-          body: `three.js has no built-in idea of "levels" or "screens". A \`Scene\` is just a root Object3D, and the renderer draws whichever scene you pass to \`render\`. That freedom is useful, but it puts two jobs on you: loading assets without leaving the player staring at a blank canvas, and freeing GPU memory when a level goes away.
+          body: `three.js has no built-in idea of "levels" or "screens". A \`Scene\` is just a root Object3D, and the renderer draws whichever scene you pass to \`render\`. That freedom is useful, but it puts two jobs on you: loading assets without leaving the player staring at a blank canvas, and freeing GPU memory when a level goes away. Try the loading code in your own project, served from your local server.
 
 ## Several scenes, one renderer
 
@@ -1358,7 +1377,7 @@ Dispose every geometry, material and texture reachable from \`root\` **exactly o
             "Handle pointer drags with pointer events and pointer capture",
             "Map raw input to named actions with held and just-pressed states",
           ],
-          body: `three.js has no input system. Input comes straight from the browser's DOM events, which is good news: everything you know from [JavaScript Fundamentals](#/course/javascript-fundamentals) applies. The game-specific part is what you do with the events. Gameplay code should never ask "is the W key down?". It should ask "is the player steering forward?". The layer that answers that question is an **action map**. Remapping, buffering and coyote time are design topics owned by [Game Design and Gameplay Programming](#/course/game-design-gameplay-programming). This lesson builds the browser plumbing they sit on.
+          body: `three.js has no input system. Input comes straight from the browser's DOM events, which is good news: everything you know from [JavaScript Fundamentals](#/course/javascript-fundamentals) applies. The game-specific part is what you do with the events. Gameplay code should never ask "is the W key down?". It should ask "is the player steering forward?". The layer that answers that question is an **action map**. Remapping, buffering and coyote time are design topics owned by [Game Design and Gameplay Programming](#/course/game-design-gameplay-programming). This lesson builds the browser plumbing they sit on. Test the input code in your own project page, with the browser tab focused.
 
 ## Keyboard: code, not key
 
@@ -1411,7 +1430,9 @@ canvas.addEventListener("pointermove", (e) => {
   const rect = canvas.getBoundingClientRect();
   pointerSteer = ((e.clientX - rect.left) / rect.width) * 2 - 1;
 });
-canvas.addEventListener("pointerup", () => { pointerSteer = 0; });
+const releasePointer = () => { pointerSteer = 0; };
+canvas.addEventListener("pointerup", releasePointer);
+canvas.addEventListener("pointercancel", releasePointer);   // the browser took the drag away
 
 function readSteer() {
   const keys = (isHeld("steerRight") ? 1 : 0) - (isHeld("steerLeft") ? 1 : 0);
@@ -1426,7 +1447,7 @@ Gameplay now reads \`readSteer()\` and \`consumePressed("pause")\` and never see
 
 ## Mixing devices and showing controls
 
-Players switch devices mid-session: they start on the keyboard, pick up a controller, then click a menu with the mouse. Merge every source into the same actions and let the most recent one win, as \`readSteer\` does above. Track which device was used last, so on-screen prompts can say "Press Space" or "Press the bottom face button" to match it. Keep prompts in HTML so they stay sharp and readable at any pixel ratio.
+Players switch devices mid-session: they start on the keyboard, pick up a controller, then click a menu with the mouse. Merge every source into the same actions and decide which one wins when two are active. \`readSteer\` above lets the keyboard win; other games follow whichever device was used last. Track which device was used last, so on-screen prompts can say "Press Space" or "Press the bottom face button" to match it. Keep prompts in HTML so they stay sharp and readable at any pixel ratio.
 
 Write the bindings table as data, not as scattered \`if\` statements. The same table then drives the key handler, the settings screen that lets players rebind actions, and the help overlay that lists current controls, so the three can never disagree. When a player rebinds, refuse duplicates or ask which action should keep the key, because one key silently driving two actions is a bug that is hard to spot.
 
@@ -1557,7 +1578,7 @@ The starter tracks held actions instead of codes, so releasing one of two bound 
             "Apply a radial dead zone to analogue sticks",
             "Use the Pointer Lock API for mouse-look and handle its release",
           ],
-          body: `Keyboard and pointer events arrive as events. Two other input sources work differently. Gamepads are **polled**: you ask for their state every frame. Pointer Lock changes what mouse events mean: instead of a cursor position, you get raw movement. Both are standard browser APIs, documented on MDN, and both slot into the action map from the previous lesson.
+          body: `Keyboard and pointer events arrive as events. Two other input sources work differently. Gamepads are **polled**: you ask for their state every frame. Pointer Lock changes what mouse events mean: instead of a cursor position, you get raw movement. Both are standard browser APIs, documented on MDN, and both slot into the action map from the previous lesson. A gamepad or a locked pointer has to be tested in your own project in the browser, not on this page.
 
 ## The Gamepad API
 
@@ -1720,7 +1741,7 @@ The starter applies the dead zone per axis and does not rescale, which makes dia
             "Pick objects with Raycaster.setFromCamera and intersectObjects",
             "Intersect a ray with a ground plane without testing any meshes",
           ],
-          body: `"Which object did the player click?" is one of the first questions a 3D game asks, and the answer is a **ray**. Imagine a line from the camera through the pointer, out into the scene. The first object it hits is the one under the cursor. three.js's \`Raycaster\` builds that ray and tests it against meshes for you. The part you must get right is the coordinate conversion.
+          body: `"Which object did the player click?" is one of the first questions a 3D game asks, and the answer is a **ray**. Imagine a line from the camera through the pointer, out into the scene. The first object it hits is the one under the cursor. three.js's \`Raycaster\` builds that ray and tests it against meshes for you. The part you must get right is the coordinate conversion. Run the picking code in your own three.js project, where there is a canvas to point at.
 
 ## From pointer to NDC
 
@@ -2001,7 +2022,7 @@ const hits = raycaster.intersectObjects(pickables, false);`,
             "Crossfade between looping actions and play one-shot actions that hold their last frame",
             "React to the mixer's finished event to drive gameplay",
           ],
-          body: `Models exported from tools such as Blender usually come with **animation clips**: an idle loop, a walk cycle, a jump. three.js plays them with three cooperating classes. Learning which one does what is most of the work.
+          body: `Models exported from tools such as Blender usually come with **animation clips**: an idle loop, a walk cycle, a jump. three.js plays them with three cooperating classes. Learning which one does what is most of the work. To see a clip play, load a model into your own three.js project.
 
 ## Clip, action, mixer
 
@@ -2173,7 +2194,7 @@ When a character is removed, call \`mixer.stopAllAction()\` and \`mixer.uncacheR
             "Use frame-rate-independent damping for smoothing and follow cameras",
             "Respect reduced-motion preferences in procedural effects",
           ],
-          body: `Not everything that moves needs an authored clip. Doors slide, gems pop when collected, cameras trail the player, and menus swoop in. That motion is **procedural**: you compute it in code each frame. Two tools cover almost all of it. **Easing** shapes a movement with a known start, end and duration. **Damping** chases a target that may keep moving. Getting either wrong produces motion that feels mechanical, or that changes speed with the frame rate.
+          body: `Not everything that moves needs an authored clip. Doors slide, gems pop when collected, cameras trail the player, and menus swoop in. That motion is **procedural**: you compute it in code each frame. Two tools cover almost all of it. **Easing** shapes a movement with a known start, end and duration. **Damping** chases a target that may keep moving. Getting either wrong produces motion that feels mechanical, or that changes speed with the frame rate. Watch the motion in your own project, because easing is hard to judge from code alone.
 
 ## Easing: shaping progress
 
@@ -2352,7 +2373,7 @@ function damp(current, target, lambda, dt) {
             "Resolve a sphere against a box by pushing it out and reflecting its velocity",
             "Recognise tunnelling and choose between hand-written collision and a physics library",
           ],
-          body: `three.js draws things. It does not stop them passing through each other. For many web games that is fine, because the collision a game needs is simple and predictable: a marble against walls, a player against crates, a projectile against targets. You can write that yourself in under a hundred lines, and you keep full control over how it feels. How collision shapes design (triggers, layers, forgiving hitboxes) is covered in [Game Design and Gameplay Programming](#/course/game-design-gameplay-programming). This lesson covers the maths and the three.js helpers.
+          body: `three.js draws things. It does not stop them passing through each other. For many web games that is fine, because the collision a game needs is simple and predictable: a marble against walls, a player against crates, a projectile against targets. You can write that yourself in under a hundred lines, and you keep full control over how it feels. How collision shapes design (triggers, layers, forgiving hitboxes) is covered in [Game Design and Gameplay Programming](#/course/game-design-gameplay-programming). This lesson covers the maths and the three.js helpers. The helper classes come from three.js in your own project; the exercise here uses plain numbers.
 
 ## The shapes three.js gives you
 
@@ -2629,7 +2650,7 @@ current.crossFadeTo(wave, 0.15, false);`,
             "Attach HTML labels to 3D objects with CSS2DRenderer and CSS2DObject",
             "Project a 3D point to screen coordinates for custom overlays",
           ],
-          body: `You could draw a score, a timer and a pause menu inside the 3D scene with textured planes. In a web game you usually shouldn't. HTML already gives you crisp text at any pixel ratio, layout that adapts to the screen, real buttons that work with keyboards and screen readers, translation-friendly strings and CSS styling. The standard pattern is a canvas underneath and ordinary HTML on top. HUD and menu design (what to show, where, and when) is covered in [Game Design and Gameplay Programming](#/course/game-design-gameplay-programming). Here you wire it to three.js.
+          body: `You could draw a score, a timer and a pause menu inside the 3D scene with textured planes. In a web game you usually shouldn't. HTML already gives you crisp text at any pixel ratio, layout that adapts to the screen, real buttons that work with keyboards and screen readers, translation-friendly strings and CSS styling. The standard pattern is a canvas underneath and ordinary HTML on top. HUD and menu design (what to show, where, and when) is covered in [Game Design and Gameplay Programming](#/course/game-design-gameplay-programming). Here you wire it to three.js. Build the overlay in the page of your own project, on top of its canvas.
 
 ## The layer cake
 
@@ -2654,10 +2675,11 @@ current.crossFadeTo(wave, 0.15, false);`,
 #stage { position: relative; }
 #hud, #pause-menu { position: absolute; inset: 0; }
 #hud { pointer-events: none; }           /* clicks fall through to the canvas */
-#pause-menu { pointer-events: auto; display: grid; place-content: center; }
+#pause-menu { pointer-events: auto; }
+#pause-menu:not([hidden]) { display: grid; place-content: center; }
 \`\`\`
 
-Text placed inside a \`<canvas>\` element is **fallback content**: browsers that can render the canvas never show it, but it is there when they can't. Module 6 builds on that. The HUD sets \`pointer-events: none\` so it never steals drags meant for the canvas, while the menu turns pointer events back on.
+Text placed inside a \`<canvas>\` element is **fallback content**: browsers that can render the canvas never show it, but it is there when they can't. Module 6 builds on that. The HUD sets \`pointer-events: none\` so it never steals drags meant for the canvas, while the menu turns pointer events back on. The \`:not([hidden])\` part matters: a plain \`display: grid\` on the menu would override the \`hidden\` attribute, and the menu would always cover the canvas.
 
 ## Update the HUD only when something changes
 
@@ -2820,7 +2842,7 @@ There are three places to put text, and each suits a different job. Plain HTML l
             "Drive title, playing, paused and results screens with a finite state machine",
             "Run enter and exit actions when screens change",
           ],
-          body: `As soon as a game has a title screen, a pause menu and a results screen, flags start to pile up: \`isPaused\`, \`isPlaying\`, \`showResults\`, \`levelLoading\`. Soon there are combinations that should be impossible, such as paused and on the title screen, and bugs that come from them. Two plain-JavaScript patterns prevent this: a **store** that owns the game's data, and a **state machine** that owns which screen is active. The theory of state machines and event buses is taught in [Game Design and Gameplay Programming](#/course/game-design-gameplay-programming). This lesson applies it to a three.js game.
+          body: `As soon as a game has a title screen, a pause menu and a results screen, flags start to pile up: \`isPaused\`, \`isPlaying\`, \`showResults\`, \`levelLoading\`. Soon there are combinations that should be impossible, such as paused and on the title screen, and bugs that come from them. Two plain-JavaScript patterns prevent this: a **store** that owns the game's data, and a **state machine** that owns which screen is active. The theory of state machines and event buses is taught in [Game Design and Gameplay Programming](#/course/game-design-gameplay-programming). This lesson applies it to a three.js game. The store and state machine are plain JavaScript, but you connect them to three.js in your own project.
 
 ## A store, not scattered variables
 
@@ -3045,7 +3067,7 @@ Passing \`storage\` in as an argument, instead of using \`localStorage\` directl
             "Convert grid cells to world positions centred on the origin",
             "Render hundreds of tiles in one draw call with InstancedMesh",
           ],
-          body: `Placing every wall by hand in code is slow to write and miserable to change. Data-driven levels separate **what** a level contains from **how** the engine builds it. A designer edits a small text file, the game reads it, and nobody touches the build code. Level-design principles, such as teaching a mechanic through layout and pacing difficulty, are owned by [Game Design and Gameplay Programming](#/course/game-design-gameplay-programming). This lesson covers the format, the parser and efficient rendering in three.js.
+          body: `Placing every wall by hand in code is slow to write and miserable to change. Data-driven levels separate **what** a level contains from **how** the engine builds it. A designer edits a small text file, the game reads it, and nobody touches the build code. Level-design principles, such as teaching a mechanic through layout and pacing difficulty, are owned by [Game Design and Gameplay Programming](#/course/game-design-gameplay-programming). This lesson covers the format, the parser and efficient rendering in three.js. The parser can run anywhere, while the instanced walls need your own three.js project.
 
 ## A text-grid format
 
@@ -3114,7 +3136,7 @@ function buildWalls(level, board) {
 }
 \`\`\`
 
-For the grid above, that is 36 wall tiles in **one** draw call instead of 36. The colour formula uses only the cell's coordinates, so the variation is identical on every load, with no random numbers. \`computeBoundingSphere\` matters because the bounding sphere is computed from the geometry the first time it is needed. If that happens before you set the matrices, frustum culling may hide the whole set of walls when the original box goes off-screen. A raycast against the mesh reports \`instanceId\`, which indexes \`walls\` to tell you which tile was hit.
+For the grid above, that is 36 wall tiles in **one** draw call instead of 36. The colour formula uses only the cell's coordinates, so the variation is identical on every load, with no random numbers. \`computeBoundingSphere\` matters because the bounding sphere is computed from the geometry and the current instance matrices the first time it is needed, and then kept. If you change matrices after that, for example after the mesh has been drawn once, the old sphere stays, and frustum culling may hide the whole set of walls while some are still in view. Calling it after every change of matrices is a safe habit. A raycast against the mesh reports \`instanceId\`, which indexes \`walls\` to tell you which tile was hit.
 :::
 
 ## Testing levels like code
@@ -3126,7 +3148,7 @@ Floors work the same way, with a second \`InstancedMesh\` for floor tiles. Holes
 ## Common mistakes
 
 - **Forgetting \`instanceMatrix.needsUpdate = true\`.** The instances stay at their old (often identity) positions, piled at the origin.
-- **Skipping \`computeBoundingSphere()\`.** All instances vanish together when the stale bound leaves the view.
+- **Skipping \`computeBoundingSphere()\`.** If matrices change after the first draw, all instances vanish together when the stale bound leaves the view.
 - **Off-by-half centring.** Use \`(cols - 1) / 2\`, not \`cols / 2\`, or the board is shifted by half a tile.
 - **No validation.** A level with no start crashes deep in the gameplay code. Fail early with a message.
 - **One mesh per tile.** Draw calls explode. Instance repeated tiles.`,
@@ -3260,12 +3282,11 @@ Throw an \`Error\` if rows have different lengths, if there is not exactly one \
           },
           {
             type: "debug",
-            prompt: "Pressing P on the title screen opens the pause menu. Click the line that bypasses the state machine.",
+            prompt: "Pressing P on the title screen puts the game into the paused state, a transition the table does not allow. Click the line that bypasses the state machine.",
             language: "javascript",
             code: `window.addEventListener("keydown", (e) => {
   if (e.code === "KeyP") {
     store.get().screen = "paused";
-    showMenu("#pause-menu");
   }
 });`,
             answerLine: 3,
@@ -3274,7 +3295,7 @@ Throw an \`Error\` if rows have different lengths, if there is not exactly one \
           },
           {
             type: "multi",
-            prompt: "Which steps are required for an InstancedMesh whose matrices you set after construction to render and cull correctly? Select all that apply.",
+            prompt: "You move the instances of an InstancedMesh that has already been drawn. Which steps are required for it to render and cull correctly? Select all that apply.",
             options: [
               "Call setMatrixAt for each instance",
               "Set instanceMatrix.needsUpdate = true",
@@ -3351,7 +3372,7 @@ Throw an \`Error\` if rows have different lengths, if there is not exactly one \
             "Respect reduced motion, keep the HUD readable and announce game events with aria-live",
             "Provide canvas fallback content and pause on visibilitychange and blur",
           ],
-          body: `A canvas is a picture. Screen readers cannot see inside it, keyboards cannot focus things in it, and the browser's text-size settings do not change it. Making a three.js game accessible means building the parts people interact with out of things the browser already makes accessible, and designing the 3D part so that more people can play it. The principles (remappable controls, readable information, motion options, captions, difficulty options) are taught in [Game Design and Gameplay Programming](#/course/game-design-gameplay-programming). This lesson is the implementation checklist for a web game.
+          body: `A canvas is a picture. Screen readers cannot see inside it, keyboards cannot focus things in it, and the browser's text-size settings do not change it. Making a three.js game accessible means building the parts people interact with out of things the browser already makes accessible, and designing the 3D part so that more people can play it. The principles (remappable controls, readable information, motion options, captions, difficulty options) are taught in [Game Design and Gameplay Programming](#/course/game-design-gameplay-programming). This lesson is the implementation checklist for a web game. Check each item in your own project with a keyboard, a screen reader and the settings of your system.
 
 ## Every action, more than one way
 
@@ -3497,7 +3518,7 @@ When a menu opens, move focus to its first control. When it closes, return focus
             "Reduce draw calls with InstancedMesh, mergeGeometries and shared materials, and detail with LOD",
             "Control the cost of textures and shadows and remove allocation from the frame loop",
           ],
-          body: `Performance work starts with measuring. Guessing leads to hours spent optimising something that was never slow. The method (set a budget, measure, change one thing, measure again) and frame budgets in general are owned by [Game Design and Gameplay Programming](#/course/game-design-gameplay-programming). This lesson covers what to measure in three.js and the usual fixes, in roughly the order they pay off.
+          body: `Performance work starts with measuring. Guessing leads to hours spent optimising something that was never slow. The method (set a budget, measure, change one thing, measure again) and frame budgets in general are owned by [Game Design and Gameplay Programming](#/course/game-design-gameplay-programming). This lesson covers what to measure in three.js and the usual fixes, in roughly the order they pay off. Take the measurements in your own project, on the slowest device you want to support.
 
 ## Measure with renderer.info
 
@@ -3557,9 +3578,16 @@ const sparkles = createPool(
   () => { const m = new THREE.Mesh(sparkleGeometry, sparkleMaterial); board.add(m); return m; },
   (m) => { m.visible = false; m.userData.age = 0; }
 );
+
+function spawnSparkle(position) {
+  const sparkle = sparkles.acquire();
+  sparkle.position.copy(position);
+  sparkle.visible = true;          // release() hid it
+  return sparkle;
+}
 \`\`\`
 
-After the first burst, \`created\` stays at 8, however many gems are collected. All sparkles share one geometry and one material, so they cost no new GPU uploads. Releasing hides a sparkle instead of removing it from the scene. With hundreds of particles you would go further and use one \`InstancedMesh\`, updating instance matrices.
+If each burst ends before the next begins, \`created\` stays at 8 however many gems are collected. When bursts overlap, the pool grows to the largest number of sparkles alive at once and then stops growing. All sparkles share one geometry and one material, so they cost no new GPU uploads. Releasing hides a sparkle instead of removing it from the scene, so whoever acquires one must place it and show it again. With hundreds of particles you would go further and use one \`InstancedMesh\`, updating instance matrices.
 :::
 
 ## Common mistakes
@@ -3679,7 +3707,7 @@ The starter creates a new item every time, which is exactly the allocation pools
             "Handle WebGL context loss and test it deliberately",
             "Describe the status of WebGPURenderer in r187 and plan your capstone",
           ],
-          body: `This last lesson gathers the tools you reach for when a scene looks wrong, runs slowly or stops rendering, and prepares you for the capstone. Debugging in general (overlays, deterministic replays, bisecting changes) is covered in [Game Design and Gameplay Programming](#/course/game-design-gameplay-programming). Here are the three.js specifics.
+          body: `This last lesson gathers the tools you reach for when a scene looks wrong, runs slowly or stops rendering, and prepares you for the capstone. Debugging in general (overlays, deterministic replays, bisecting changes) is covered in [Game Design and Gameplay Programming](#/course/game-design-gameplay-programming). Here are the three.js specifics. Use the debugging tools in your own project; this page has no three.js scene to inspect.
 
 ## See the invisible: helpers
 

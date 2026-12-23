@@ -1277,7 +1277,7 @@ Ranges are not only safety rails. Writing them forces a useful design conversati
 Some problems only appear when values are compared. These **invariants** express design intent:
 
 - \`wisp.chaseSpeed < lantern.maxSpeed\` - the player must be able to outrun a chasing wisp, or the "calm tension" pillar breaks.
-- \`input.dashBuffer < input.dashCooldown\` - otherwise a single press could fire two dashes.
+- \`input.dashBuffer < input.dashCooldown\` - otherwise a press made right after a dash is still waiting when the cooldown ends, and it fires a dash the player no longer expects.
 - \`spark.value * spark.maxOnField > wisp.lightDrain\` - the field must hold enough light to recover from one touch.
 
 Write invariants next to the schema and check them in the same validation pass. Each one documents a design decision in a form the computer can enforce.
@@ -1764,7 +1764,7 @@ The starter raises difficulty after any success and never clamps.`,
             feedback: [
               "This prevents a broken economy but says nothing about tension.",
               "Correct: if wisps are faster than the player, escape becomes impossible and tension turns into panic.",
-              "This prevents double dashes, an input bug rather than a pacing rule.",
+              "This stops an old press from firing a late dash, an input rule rather than a pacing rule.",
               "This is a type rule, not a design-intent rule.",
             ],
             explain: "Invariants encode design intent. Being able to outrun a chase is what keeps tension calm rather than hopeless.",
@@ -1893,7 +1893,7 @@ Checking this automatically on every level change is cheap and saves embarrassin
 ####################
 \`\`\`
 
-\`#\` is a wall, \`L\` the lantern start, \`W\` a wisp spawn, \`s\` a spark spawn. The first arena keeps a single wisp far from the start (introduce). The second places sparks along a wisp's patrol line (test). The third adds a second wisp with a crossing patrol (combine). A test parses each grid and checks that every spark is reachable from the start through open cells, which is the grid version of the gating check.
+\`#\` is a wall, \`L\` the lantern start, \`W\` a wisp spawn, \`s\` a spark spawn. The grid above is the third arena, with two wisps. The first arena keeps a single wisp far from the start (introduce). The second places sparks along a wisp's patrol line (test). The third adds a second wisp with a crossing patrol (combine). A test parses each grid and checks that every spark is reachable from the start through open cells, which is the grid version of the gating check.
 :::
 
 ## Readability
@@ -1977,7 +1977,7 @@ Repeat the search until no new room or item is found, then return \`true\` if \`
           check: [
             {
               type: "order",
-              prompt: "Order the steps of teaching a new mechanic through layout.",
+              prompt: "Order the four steps this lesson gives for teaching a new mechanic through layout, starting with the first meeting.",
               items: ["Introduce it where failure costs nothing", "Test it where it matters a little", "Combine it with something already learned", "Twist it to show a new side"],
               explain: "Players first meet the idea safely, then use it, then mix it with known ideas, then see a variation.",
             },
@@ -2202,7 +2202,7 @@ Flashing content can trigger seizures in people with photosensitive epilepsy, an
 Provide options to reduce or remove screen shake, camera bob, flashes and full-screen effects, and read the browser's \`prefers-reduced-motion\` media query as a sensible default.
 
 :::example Worked example: a flash audit
-*Lantern Drift* logs the timestamps of every full-screen flash during an automated play session. One arena produced flashes at 2.00, 2.20, 2.35, 2.50 and 2.90 seconds when three sparks were banked in a rapid chain. That is five flashes inside one second, so it fails the baseline. The team caps full-screen flashes with a cooldown of 0.4 seconds (at most three in any second) and replaces chained flashes with a soft ring around the lantern. With **Reduce flashing** on, there are no full-screen flashes at all.
+*Lantern Drift* logs the timestamps of every full-screen flash during an automated play session. One arena produced flashes at 2.00, 2.20, 2.35, 2.50 and 2.90 seconds when five sparks were banked in a rapid chain. That is five flashes inside one second, so it fails the baseline. The team caps full-screen flashes with a cooldown of 0.4 seconds (at most three in any second) and replaces chained flashes with a soft ring around the lantern. With **Reduce flashing** on, there are no full-screen flashes at all.
 :::
 
 ## Difficulty and timing
@@ -2986,13 +2986,13 @@ The starter iterates the live array and its unsubscribe removes the wrong entry.
           {
             type: "debug",
             language: "javascript",
-            prompt: "After the browser tab has been in the background for a minute, the game freezes for several seconds when it returns. Click the line that should change.",
+            prompt: "After the browser tab has been in the background for a minute, the game freezes for several seconds when it returns. Click the line that adds more time than the loop can catch up on.",
             code: `const STEP = 1 / 60;
+let last = performance.now();
 let accumulator = 0;
 function frame(now) {
-  const frameTime = (now - last) / 1000;
+  accumulator += (now - last) / 1000;
   last = now;
-  accumulator += frameTime;
   while (accumulator >= STEP) {
     update(STEP);
     accumulator -= STEP;
@@ -3000,8 +3000,8 @@ function frame(now) {
   render(accumulator / STEP);
   requestAnimationFrame(frame);
 }`,
-            answerLine: 6,
-            fix: "  accumulator += Math.min(frameTime, 0.25);",
+            answerLine: 5,
+            fix: "  accumulator += Math.min((now - last) / 1000, 0.25);",
             explain: "The unclamped frame time adds about sixty seconds to the accumulator, so the loop runs thousands of steps before drawing. Clamping the frame time keeps catch-up bounded.",
           },
           {
@@ -3522,8 +3522,8 @@ After six sessions, the *Lantern Drift* team has notes and local logs. They list
 |---|---|---|---|
 | Charging wisp hit players who were looking at sparks | 5 of 6 | High: breaks calm tension | 1 |
 | Settings focus hard to see in high contrast | 2 of 6 | High for those affected | 2 |
-| Arena 2 spark in the corner never collected | 4 of 6 | Low | 4 |
-| Players asked for more arenas | 3 of 6 | Low: a wish, not a problem | 5 |
+| Arena 2 spark in the corner never collected | 4 of 6 | Low | 3 |
+| Players asked for more arenas | 3 of 6 | Low: a wish, not a problem | 4 |
 
 The first fix is a longer telegraph plus a directional sound; the replay of each tester's hit is used to confirm the new telegraph would have been visible.
 :::
@@ -4030,7 +4030,7 @@ Alongside the game, write a **one-page design document** (experience goal, three
       },
       {
         type: "order",
-        prompt: "Order the layout pattern for teaching a mechanic.",
+        prompt: "Order the four-step layout pattern that the level design lesson gives for teaching a new mechanic.",
         items: ["Introduce", "Test", "Combine", "Twist"],
         explain: "Meet it safely, use it where it matters, mix it with known ideas, then show a variation.",
       },

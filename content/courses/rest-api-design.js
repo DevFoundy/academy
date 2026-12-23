@@ -1030,7 +1030,7 @@ Custom codes like \`460\`, or reusing \`418\` as a joke, confuse every generic t
           },
           {
             type: "order",
-            prompt: "Order these steps for handling `POST /events` so that each check happens before work that depends on it.",
+            prompt: "Order these steps for handling `POST /events` so that header checks come before reading the body, and each check happens before work that depends on it.",
             items: [
               "Reject unsupported Content-Type with 415",
               "Reject bodies over the size limit with 413",
@@ -1780,6 +1780,7 @@ Every response has \`headers["Content-Type"] === "application/problem+json"\`.`,
                 "The SQL error and the file and line where it was raised",
                 "A detail such as \"You already have a booking for this event.\"",
                 "A status member equal to the HTTP status code, 409",
+                "The full request headers, echoed back for debugging",
               ],
               answers: [0, 2, 3],
               feedback: [
@@ -1787,6 +1788,7 @@ Every response has \`headers["Content-Type"] === "application/problem+json"\`.`,
                 "No. RFC 9457 warns against exposing implementation details; keep them in logs.",
                 "Yes. detail should help the client fix or understand the problem.",
                 "Yes. status is advisory but must match the real status line.",
+                "No. Echoed headers can include credentials. Keep a redacted copy in your logs instead.",
               ],
               explain: "Problem bodies tell the client what happened and what to do next, never how your internals failed.",
             },
@@ -2515,6 +2517,7 @@ Return \`{ ok: true, sub }\` or \`{ ok: false, reason }\`, checking **in this or
                 "The token is less than 1 KB long",
                 "exp is in the future, allowing small clock skew",
                 "iss matches the expected authorization server",
+                "The payload was encrypted by the authorization server",
               ],
               answers: [0, 2, 3],
               feedback: [
@@ -2522,6 +2525,7 @@ Return \`{ ok: true, sub }\` or \`{ ok: false, reason }\`, checking **in this or
                 "No. Size is not a security property of the token.",
                 "Yes. Expired tokens must be rejected.",
                 "Yes. Otherwise tokens from any issuer whose keys you happen to trust would work.",
+                "No. A signed JWT is readable by design. The signature, not encryption, shows who issued it.",
               ],
               explain: "RFC 9068 and RFC 8725: check typ, iss, aud, exp and the signature with a pinned algorithm.",
             },
@@ -3518,7 +3522,7 @@ The tests ran this behind a real HTTP server and checked each rule:
 
 **Store the response, not just "done".** A retry must get the same answer as the original, including the new resource's ID and \`Location\`, or the client cannot continue.
 
-**Release the key on failure, before committing anything.** If the operation failed without side effects, the client should be able to retry with the same key. If it failed *after* side effects, such as a payment captured but the booking insert failed, you need a transaction or a recorded outcome. Deleting the key there would allow a double charge. Keep the operation and the key update in one database transaction when they share a database.
+**Release the key on failure, before committing anything.** If the operation failed without side effects, the client should be able to retry with the same key. If it failed *after* side effects, such as a payment captured but the booking insert failed, you need a transaction or a recorded outcome. Deleting the key there would allow a double charge. A crash is the third case: the row stays in \`processing\`, and every retry gets \`409\`. Decide how long a claim may stay open, and check what really happened before you let another request take it over. Keep the operation and the key update in one database transaction when they share a database.
 
 **Scope and expire keys.** Scope by user so two customers' UUIDs can never collide. Expire rows after a documented window, such as 24 hours. A periodic \`DELETE … WHERE created_at < ?\` keeps the table small.
 
@@ -4203,14 +4207,14 @@ LIMIT :n;`,
               "Receivers must be idempotent because senders retry",
               "A valid HMAC proves the event has not been delivered before",
               "Subscriber URLs must be checked so they cannot target internal hosts",
-              "Events may arrive in a different order than they happened",
+              "Events always arrive in the order in which they happened",
             ],
-            answers: [0, 2, 3],
+            answers: [0, 2],
             feedback: [
               "Yes. Delivery is at-least-once.",
               "No. A replayed delivery has a perfectly valid HMAC. You need timestamps and seen ids.",
               "Yes. Otherwise webhooks become a server-side request forgery tool (API7:2023).",
-              "Yes. Include timestamps or versions so stale events can be ignored.",
+              "No. Order is not guaranteed. Include timestamps or versions so stale events can be ignored.",
             ],
             explain: "Webhooks are at-least-once and unordered. Authenticity is not freshness, and outbound URLs need SSRF controls.",
           },
@@ -4868,7 +4872,7 @@ Which personal fields does this endpoint accept, return, log and cache, and for 
             "Validate real responses against the OpenAPI document in node:test",
             "Implement health and readiness endpoints, environment configuration and graceful shutdown",
           ],
-          body: `An API is a promise to clients you cannot see. Tests are how you keep that promise while you change the code underneath it, and operational endpoints are how your platform keeps the service healthy. This lesson pulls the course together: test layers that fit APIs, a contract test against the OpenAPI document from Lesson 5, and the health checks, configuration and graceful shutdown a deployable Node.js API needs. Hosting, containers and CI/CD pipelines are covered in the planned Cloud Deployment course. Here the focus is what the *API process* must do.
+          body: `An API is a promise to clients you cannot see. Tests are how you keep that promise while you change the code underneath it, and operational endpoints are how your platform keeps the service healthy. This lesson pulls the course together: test layers that fit APIs, a contract test against the OpenAPI document from Lesson 5, and the health checks, configuration and graceful shutdown a deployable Node.js API needs. [Docker and Containerisation](#/course/docker-containerisation) and [CI/CD with GitHub Actions](#/course/cicd-github-actions) cover containers and pipelines. Here the focus is what the *API process* must do.
 
 ## Test layers for an API
 
@@ -5167,12 +5171,12 @@ Examples were run on Node.js 26.12 (December 2026). If you use an older release 
           },
           {
             type: "order",
-            prompt: "Order these tests from fastest and most numerous to slowest and fewest in a typical API test suite.",
+            prompt: "Order these checks from fastest and most numerous to slowest and fewest in a typical API test suite.",
             items: [
               "Unit tests of pure decisions such as authorization and cursor encoding",
               "Integration tests through real HTTP against an in-process server",
-              "Contract tests of real responses against the OpenAPI document",
               "End-to-end tests against a deployed environment",
+              "Manual exploratory testing by a person before a release",
             ],
             explain: "Pure functions are cheapest and most exhaustive; each later layer adds realism and cost, so you write fewer of them.",
           },
@@ -5407,7 +5411,7 @@ Suggested resources: \`/events\` (public list with cursor pagination and a city 
       },
       {
         type: "order",
-        prompt: "Order these checks for a `PATCH /events/{id}` request so that cheaper and more fundamental checks come first.",
+        prompt: "Order these checks for a `PATCH /events/{id}` request. As RFC 9110 requires, evaluate preconditions after the normal request checks and before processing the request content.",
         items: [
           "Authenticate the caller and reject invalid credentials with 401",
           "Load the event scoped to the caller's permissions, or 404",
@@ -5466,6 +5470,7 @@ Suggested resources: \`/events\` (public list with cursor pagination and a city 
           "Require aud to contain this API's identifier",
           "Reject tokens whose typ is not at+jwt",
           "Accept alg none for internal service-to-service calls",
+          "Trust an ID token if its signature and issuer are valid",
         ],
         answers: [0, 1, 2],
         feedback: [
@@ -5473,6 +5478,7 @@ Suggested resources: \`/events\` (public list with cursor pagination and a city 
           "Yes. Otherwise tokens for other APIs work here.",
           "Yes. RFC 9068 uses typ to stop ID tokens being replayed as access tokens.",
           "No. Unsigned tokens can be forged by anyone who can reach the service.",
+          "No. An ID token's audience is the client that requested it, not your API.",
         ],
         explain: "Pin algorithms, check issuer, audience, expiry and type, and never accept unsigned tokens.",
       },

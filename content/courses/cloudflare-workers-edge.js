@@ -959,7 +959,7 @@ A JSON endpoint can fail for several distinct reasons, and each deserves its own
 
 1. **Wrong media type.** The client sent \`text/plain\` or a form. Respond **415 Unsupported Media Type**.
 2. **Malformed syntax.** The body claims to be JSON but does not parse. Respond **400 Bad Request**.
-3. **Well-formed but invalid.** The JSON parses, but \`email\` is missing or \`name\` is 4,000 characters. Respond **422 Unprocessable Content**, which [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110#name-422-unprocessable-content) defines for exactly this case.
+3. **Well-formed but invalid.** The JSON parses, but \`email\` is missing or \`name\` is 4,000 characters. Respond **422 Unprocessable Content**, which [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html#name-422-unprocessable-content) defines for exactly this case.
 4. **Valid but conflicting with current state.** The email is already registered. Respond **409 Conflict**.
 
 This handler from the lab Worker shows all four. Every branch was exercised with \`curl\` under \`wrangler dev\`:
@@ -1591,7 +1591,7 @@ async function resolve(slug, env, ctx) {
 }
 \`\`\`
 
-In the verified integration test, the first redirect was served from D1 and the second from KV. The TTL bounds how stale a cached entry can get, and the write happens in \`waitUntil\` so the user does not wait for it. When a link is deleted, the shortener deletes the KV key too, but remember that other locations may keep serving the cached value until it propagates or expires. Design for that: a short TTL is the safety net.
+In the verified integration test, the first redirect was served from D1 and the second from KV. The TTL bounds how stale a cached entry can get, and the write happens in \`waitUntil\` so the user does not wait for it. The same bound applies to expiry: a link that expires in one minute can still be served from KV for up to five, so when that matters, cap the TTL at the link's remaining lifetime and skip the cache if less than the 60-second minimum is left. When a link is deleted, the shortener deletes the KV key too, but remember that other locations may keep serving the cached value until it propagates or expires. Design for that: a short TTL is the safety net.
 
 ## Pricing, as of December 2026
 
@@ -1878,7 +1878,7 @@ R2 has no folders, only keys, though \`/\` in keys lets list operations filter b
 
 Browsers and CDNs re-validate cached files with conditional requests. If the client already has the version with ETag \`"abc"\`, it sends \`If-None-Match: "abc"\`. When the object has not changed, the right answer is **304 Not Modified** with no body, saving bandwidth for both sides. R2 supports this natively through the \`onlyIf\` option on \`get\` (which accepts a \`Headers\` object), and you can implement the comparison yourself, as the exercise does.
 
-The comparison rules come from [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110#name-if-none-match): \`If-None-Match\` can list several ETags separated by commas, \`*\` matches any existing representation, and a weak ETag prefix \`W/\` is ignored for this comparison.
+The comparison rules come from [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html#name-if-none-match): \`If-None-Match\` can list several ETags separated by commas, \`*\` matches any existing representation, and a weak ETag prefix \`W/\` is ignored for this comparison.
 
 ## Private by default
 
@@ -1991,7 +1991,7 @@ The [Durable Objects overview](https://developers.cloudflare.com/durable-objects
 - **Private, strongly consistent, transactional storage.** Each object has its own storage that only it can access.
 - **Placed near first use.** An object is created close to where it is first requested, and stays there.
 
-Single-threaded execution is the feature, not a limitation. A read-modify-write that loses updates in KV is safe inside one Durable Object, because no other request runs in the middle of it.
+Single-threaded execution is the feature, not a limitation. A read-modify-write that loses updates in KV is safe inside one Durable Object, because no other request runs in the middle of it. That holds while the method only uses the object's own storage. If you \`await\` something else between the read and the write, such as a \`fetch\` to another service, other requests can run during the wait, so finish the read-modify-write before or after the external call.
 
 ## A counter, verified
 
@@ -2431,6 +2431,7 @@ Points to notice:
 
 - **Pin the algorithm.** The header is attacker-controlled. Libraries that honoured \`alg: "none"\`, or let an RSA public key be used as an HMAC secret, caused real vulnerabilities. Decide the algorithm in your code.
 - **\`crypto.subtle.verify\`** compares the signature in constant time for you. Do not compute an HMAC and compare strings with \`===\`.
+- **Treat malformed input as a failed check.** \`atob\` and \`JSON.parse\` throw on garbage, so this function throws instead of returning \`null\` for a token that is not valid base64url or JSON. Call it inside \`try\`/\`catch\` and answer 401, not 500.
 - **Check claims after the signature.** At minimum \`exp\` (expiry). If your issuer sets them, also check \`iss\` (issuer), \`aud\` (audience) and \`nbf\` (not before), each against values you expect, with a small allowance for clock skew.
 - **Verify with a public key** when tokens come from an identity provider. The [Web Crypto docs](https://developers.cloudflare.com/workers/runtime-apis/web-crypto/) list RSASSA-PKCS1-v1_5 and ECDSA (P-256, P-384, P-521) as supported, so RS256 and ES256 tokens work the same way with \`importKey\` in a public-key format.
 
@@ -3468,6 +3469,7 @@ This is the capstone's daily clean-up. \`controller.scheduledTime\` is the time 
 As of December 2026, the [Cron Triggers docs](https://developers.cloudflare.com/workers/configuration/cron-triggers/) say:
 
 - Schedules run in **UTC**. \`0 4 * * *\` is 04:00 UTC, not your local time.
+- Weekdays are numbered from **1 for Sunday to 7 for Saturday**, unlike many other cron systems, where 1 is Monday. Write a name such as \`mon\` to avoid the trap.
 - Changes to triggers may take up to 15 minutes to propagate.
 - Local development does not fire triggers automatically. You trigger them by hand:
 
@@ -3503,15 +3505,15 @@ async queue(batch, env) {
   for (const message of batch.messages) {
     const seen = await env.CONFIG.get(\`job:\${message.body.id}\`);
     if (!seen) {
-      await env.CONFIG.put(\`job:\${message.body.id}\`, "done");
-      // ... do the work once ...
+      // ... do the work ...
+      await env.CONFIG.put(\`job:\${message.body.id}\`, "done"); // only after the work succeeded
     }
     message.ack();
   }
 },
 \`\`\`
 
-Under \`wrangler dev\`, the POST returned 202 with a message ID and the local consumer processed it within seconds. The **202 Accepted** status tells the client the work is queued, not finished.
+Under \`wrangler dev\`, the POST returned 202 with a message ID and the local consumer processed it within seconds. The **202 Accepted** status tells the client the work is queued, not finished. The order inside the consumer matters: if it recorded the marker first and then crashed, the redelivered message would look finished and the work would be lost.
 
 ## At-least-once delivery
 
@@ -3563,7 +3565,7 @@ Add each newly applied ID to \`seen\`.`,
           check: [
             {
               type: "single",
-              prompt: "A cron schedule of \`0 9 * * 1\` is meant to send a report at 9 am Tokyo time every Monday. When does it actually run?",
+              prompt: "A cron schedule of \`0 9 * * mon\` is meant to send a report at 9 am Tokyo time every Monday. When does it actually run?",
               options: [
                 "09:00 UTC on Mondays, which is 18:00 in Tokyo",
                 "09:00 in the time zone of the first visitor's data centre",
@@ -3577,7 +3579,7 @@ Add each newly applied ID to \`seen\`.`,
                 "Profiles do not change cron time zones; schedules are UTC.",
                 "A trigger fires once per scheduled time, not once per location.",
               ],
-              explain: "Write cron schedules in UTC and convert from local time yourself.",
+              explain: "Write cron schedules in UTC and convert from local time yourself. Name the weekday: Cloudflare numbers days from 1 for Sunday, so a 1 in the last field would mean Sunday, not Monday.",
             },
             {
               type: "scenario",
@@ -4039,7 +4041,7 @@ A reference implementation of this brief was built and tested locally while this
       },
       {
         type: "debug",
-        prompt: "This verifier lets an expired token through. Click the faulty line.",
+        prompt: "This verifier accepts a token that never expires. Click the faulty line.",
         language: "javascript",
         code: "function claimsOk(claims, now) {\n  if (claims.iss !== \"auth.example\") return false;\n  if (claims.aud !== \"api\") return false;\n  if (claims.exp && claims.exp < now) return false;\n  return true;\n}",
         answerLine: 4,

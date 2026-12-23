@@ -214,6 +214,18 @@ The capstone is **Parcel Drift**, a small 3D game of your own: you pilot a hover
           ],
           body: `Unity has a small number of core ideas, and almost everything else is built from them. If you understand GameObjects, components and prefabs, the editor stops looking like a wall of panels and starts looking like a tool for assembling objects from parts.
 
+## Install Unity 6.7 and check it
+
+You build everything in this course in the Unity Editor on your own computer. This page cannot run Unity scripts, so treat its code as something to type into a project.
+
+1. **Install Unity Hub.** Follow [Unity's Hub installation guide](https://docs.unity.com/en-us/hub/install-hub), which has one page for Windows and macOS and another for Linux. Unity may ask you to sign in or create a free account before the download.
+2. **Sign in.** Open the Hub and sign in with a Unity account. You need an active licence to create projects, and Unity Personal is free for people who meet its terms.
+3. **Install the Editor.** In the Hub, open **Installs**, choose **Install Editor** and pick a version whose number starts with **6000.7**, which is Unity 6.7 LTS. Add the Web build module here if you plan to publish to a browser. You can also add it later.
+4. **Install a code editor** that supports Unity, such as Visual Studio on Windows, or Visual Studio Code or Rider on any system. Select it in the Unity Editor under **Edit > Preferences > External Tools** (**Unity > Settings > External Tools** on macOS).
+5. **Create a project.** In the Hub, open **Projects**, choose **New project**, select the 6000.7 Editor and pick a 3D template from the Core category.
+
+**Check that it worked.** The Hub lists your project with a version that starts with 6000.7. Open the project, then open **Window > Package Management > Package Manager** and confirm that Input System is among the packages in the project. If it is missing, install it from the Unity Registry. Finally, press **Play**: the empty scene should run without red errors in the Console.
+
 ## The editor in five windows
 
 When you open a project in Unity 6.7 you mostly work in five places:
@@ -260,7 +272,7 @@ public class BeaconMarker : MonoBehaviour
 }
 \`\`\`
 
-The class name must match the file name (\`BeaconMarker.cs\`) for Unity to attach it to a GameObject. \`transform\` is a shortcut to this object's own Transform. To reach a different component on the same object you call \`GetComponent<T>()\`, ideally once in \`Awake\`, and keep the result in a field.
+Put each MonoBehaviour in its own file and give the file the same name as the class, here \`BeaconMarker.cs\`. Unity can often still find a single component in a file with another name. When a file holds several classes, though, it uses the one whose name matches the file and warns if none does. Some listings in this course show two components together to save space, and a note tells you to split them. \`transform\` is a shortcut to this object's own Transform. To reach a different component on the same object you call \`GetComponent<T>()\`, ideally once in \`Awake\`, and keep the result in a field.
 
 ## Prefabs: one definition, many instances
 
@@ -294,7 +306,7 @@ Keep a predictable folder structure from the first day, for example \`Assets/Scr
 - **Tuning in Play mode and losing the values.** Everything changed during Play mode reverts. Note your values or copy the component before you stop.
 - **Editing an instance when you meant the prefab.** If a change should apply everywhere, open the prefab in Prefab Mode or apply the override. Bold values in the Inspector are a warning sign that one instance has drifted.
 - **Duplicating instead of creating a variant.** Copies share nothing, so every later fix has to be made several times. If two objects are "the same thing with a twist", make a variant.
-- **A script that will not attach.** The file name and the class name differ, or the script has a compile error. Unity cannot add a component from a script that does not compile, so check the Console first.
+- **A script that will not attach.** The script has a compile error, or the file holds several classes and none has the same name as the file. Unity cannot add a component from a script that does not compile, so check the Console first.
 - **Calling \`GetComponent\` every frame.** It works, but it repeats a lookup you could do once. Cache the reference in \`Awake\`.`,
           keyTerms: [
             {
@@ -368,7 +380,7 @@ Keep a predictable folder structure from the first day, for example \`Assets/Scr
             },
             {
               type: "scenario",
-              scenario: "You create `BeaconMarker.cs`, but when you try to add it to a cube Unity refuses. The file contains `public class BeaconSpinner : MonoBehaviour` and the Console shows no compile errors.",
+              scenario: "You drag `BeaconMarker.cs` onto a cube to add its spinning component, but Unity warns about the script. The file contains two MonoBehaviours, `BeaconSpinner` and `BeaconBlinker`, and the Console shows no compile errors.",
               prompt: "What is the most likely fix?",
               options: [
                 "Rename the class or the file so the two names match",
@@ -378,12 +390,12 @@ Keep a predictable folder structure from the first day, for example \`Assets/Scr
               ],
               answer: 0,
               feedback: [
-                "Correct: Unity needs the MonoBehaviour's class name to match its file name.",
+                "Correct: with several classes in one file, Unity looks for the one that shares the file name.",
                 "A ScriptableObject cannot be added to a GameObject at all.",
                 "Unity creates components itself; MonoBehaviours should not rely on constructors.",
                 "[Serializable] is for plain classes stored inside fields, not for components.",
               ],
-              explain: "For a MonoBehaviour to be attachable, its class name must match the script file name. Rename one so they agree.",
+              explain: "When a file holds several classes, Unity picks the one named after the file and warns if there is none. Matching the names fixes it, and one component per file avoids the problem.",
             },
             {
               type: "fill",
@@ -407,7 +419,7 @@ Keep a predictable folder structure from the first day, for example \`Assets/Scr
             "Make movement frame-rate independent with Time.deltaTime",
             "Explain how FixedUpdate, Time.fixedDeltaTime and Time.timeScale interact",
           ],
-          body: `You never write a \`main\` function or a game loop in Unity. Unity owns the loop and calls methods on your scripts at defined moments. These methods are called **event functions**, and choosing the right one is most of what "writing a MonoBehaviour" means.
+          body: `You never write a \`main\` function or a game loop in Unity. Unity owns the loop and calls methods on your scripts at defined moments. These methods are called **event functions**, and choosing the right one is most of what "writing a MonoBehaviour" means. Attach the scripts to objects in your own Unity project and watch the Console, since this page cannot run them.
 
 The theory of game loops, and why physics prefers a fixed timestep, is covered in [Game Design and Gameplay Programming](#/course/game-design-gameplay-programming). Here we focus on what Unity actually calls, in what order, and what you should put in each.
 
@@ -605,7 +617,7 @@ On entering Play mode the Console shows \`Awake\`, \`OnEnable\`, \`Start\`. Unti
             "Decouple objects with C# events and pair every subscription with an unsubscription",
             "Choose between coroutines and async Awaitable methods, and cancel async work safely",
           ],
-          body: `Unity scripts are ordinary C#, but a handful of language features carry most of the weight in game code. This lesson covers the ones you will use in every project: serialized fields, properties, events, and the two ways to spread work over time, coroutines and \`async\` methods with Unity's \`Awaitable\` type.
+          body: `Unity scripts are ordinary C#, but a handful of language features carry most of the weight in game code. This lesson covers the ones you will use in every project: serialized fields, properties, events, and the two ways to spread work over time, coroutines and \`async\` methods with Unity's \`Awaitable\` type. Type the examples into scripts in the Unity Editor, where the Inspector and the Console show their effect.
 
 ## Serialized fields: what the Inspector sees
 
@@ -667,7 +679,7 @@ public class DropCounterLabel : MonoBehaviour
 }
 \`\`\`
 
-The hatch knows nothing about the label, so you could add a sound player or an achievement tracker later without editing it. Unity also has **\`UnityEvent\`**, which is serialized and lets designers wire responses in the Inspector. C# events are faster to read in code and cannot be broken by someone editing a scene; UnityEvents are friendlier for designer-driven hookups. Many projects use both.
+Save the two components in separate files, \`ParcelHatch.cs\` and \`DropCounterLabel.cs\`, each with the \`using\` lines it needs. The hatch knows nothing about the label, so you could add a sound player or an achievement tracker later without editing it. Unity also has **\`UnityEvent\`**, which is serialized and lets designers wire responses in the Inspector. C# events are faster to read in code and cannot be broken by someone editing a scene; UnityEvents are friendlier for designer-driven hookups. Many projects use both.
 
 ## Coroutines: work spread over frames
 
@@ -963,7 +975,7 @@ public class DriftingCrate : MonoBehaviour
             "Read actions by polling and by callbacks, and choose the right one for each input",
             "Choose between direct action references and the PlayerInput component",
           ],
-          body: `Good input code never asks "is the W key down?". It asks "how much does the player want to move?" and lets a separate layer decide which keys, sticks and buttons mean that. In Unity 6.7 that layer is the **Input System** package (version 6.7.0 in this course). Input buffering and coyote time are design topics covered in [Game Design and Gameplay Programming](#/course/game-design-gameplay-programming); here you learn how the Input System itself works.
+          body: `Good input code never asks "is the W key down?". It asks "how much does the player want to move?" and lets a separate layer decide which keys, sticks and buttons mean that. In Unity 6.7 that layer is the **Input System** package (version 6.7.0 in this course). Input buffering and coyote time are design topics covered in [Game Design and Gameplay Programming](#/course/game-design-gameplay-programming); here you learn how the Input System itself works. You edit the actions and test them in the Unity Editor with your own keyboard or gamepad.
 
 ## Actions, maps and bindings
 
@@ -1179,7 +1191,7 @@ A **control scheme** groups bindings by device, such as "Keyboard&Mouse" and "Ga
             "Distinguish collisions from triggers and predict which messages fire",
             "Prevent common physics problems such as missing trigger messages and tunnelling",
           ],
-          body: `Physics in Unity is a partnership. The physics engine moves bodies, resolves contacts and reports what touched what; your scripts push bodies around and react to the reports. This lesson covers the components involved and the Unity 6 names for their properties. How to *use* collision as a design tool (what should block, what should only detect) is discussed in [Game Design and Gameplay Programming](#/course/game-design-gameplay-programming).
+          body: `Physics in Unity is a partnership. The physics engine moves bodies, resolves contacts and reports what touched what; your scripts push bodies around and react to the reports. This lesson covers the components involved and the Unity 6 names for their properties. How to *use* collision as a design tool (what should block, what should only detect) is discussed in [Game Design and Gameplay Programming](#/course/game-design-gameplay-programming). Set the objects up in a Unity scene and press Play to see the messages; nothing here runs on this page.
 
 ## Rigidbody: handing an object to physics
 
@@ -1260,7 +1272,7 @@ public class SpeedBump : MonoBehaviour
 }
 \`\`\`
 
-Drive the courier through the gate: \`OnTriggerEnter\` fires once on entry and the courier passes straight through. Drive into the bump fast: the courier is stopped or deflected and \`OnCollisionEnter\` reports the impact speed. Remove the courier's Rigidbody and neither message fires, because only static colliders would be involved.
+Save the two components in separate files, \`TollGate.cs\` and \`SpeedBump.cs\`, each with the \`using\` lines it needs. Drive the courier through the gate: \`OnTriggerEnter\` fires once on entry and the courier passes straight through. Drive into the bump fast: the courier is stopped or deflected and \`OnCollisionEnter\` reports the impact speed. Remove the courier's Rigidbody and neither message fires, because only static colliders would be involved.
 :::
 
 The message methods are called on scripts attached to the GameObjects involved in the contact, so put them on the gate and the bump, or on the courier if the courier should react. A body's compound colliders (colliders on child objects) report through the Rigidbody's GameObject, which is why \`attachedRigidbody\` is the reliable way to identify "who touched me".
@@ -1383,7 +1395,7 @@ A small fast object can move far enough in one physics step to pass through a th
             "Query the world with Physics.Raycast, LayerMask and QueryTriggerInteraction",
             "Decide between Rigidbody movement and a CharacterController",
           ],
-          body: `Once a game has more than a handful of physics objects, you need to control **who interacts with whom** and to ask the world questions such as "what is below me?" or "can the courier see the drop zone?". Unity answers both with **layers**. This lesson also covers the **CharacterController**, the alternative to Rigidbody movement when you want precise, non-physical control.
+          body: `Once a game has more than a handful of physics objects, you need to control **who interacts with whom** and to ask the world questions such as "what is below me?" or "can the courier see the drop zone?". Unity answers both with **layers**. This lesson also covers the **CharacterController**, the alternative to Rigidbody movement when you want precise, non-physical control. Build the examples in a Unity scene, where the Scene view can draw the rays for you.
 
 ## Layers and the Layer Collision Matrix
 
@@ -1668,7 +1680,7 @@ public class GroundProbe : MonoBehaviour
             "Explain the active scene and when to call SetActiveScene",
             "Choose between DontDestroyOnLoad and a bootstrap scene for persistent systems",
           ],
-          body: `A **scene** is a file holding a set of GameObjects: a level, a menu, a loading screen. Small prototypes live in one scene. A finished game needs several, plus a way to move between them without losing the player's settings, score or controls. This lesson shows how Unity 6.7 loads scenes and how to structure a game around a **bootstrap scene**.
+          body: `A **scene** is a file holding a set of GameObjects: a level, a menu, a loading screen. Small prototypes live in one scene. A finished game needs several, plus a way to move between them without losing the player's settings, score or controls. This lesson shows how Unity 6.7 loads scenes and how to structure a game around a **bootstrap scene**. You need a Unity project with several scenes to try this, because scene loading only happens in Unity.
 
 ## Loading scenes asynchronously
 
@@ -1803,7 +1815,7 @@ You can open several scenes in the editor at once too: drag a second scene into 
           exercise: {
             type: "order",
             title: "Swap a level from the bootstrap scene",
-            prompt: "Put the steps of RouteFlow.SwapToAsync from the worked example in order.",
+            prompt: "Put the steps that RouteFlow from the worked example takes to swap a level in order, starting when a level button is pressed.",
             items: [
               "Ignore the request if a load is already running",
               "Unload the current content scene with UnloadSceneAsync",
@@ -1868,7 +1880,7 @@ You can open several scenes in the editor at once too: drag a second scene into 
             "Connect distant systems with C# events and ScriptableObject event channels",
             "Implement a game state machine with explicit allowed transitions",
           ],
-          body: `As a game grows, the hardest problems stop being "how do I move this?" and become "where does this value live?" and "who needs to know when this happens?". Unity's answer to the first is often a **ScriptableObject**; the answer to the second is an **event**, either a plain C# event or a ScriptableObject **event channel**. On top of both sits a small **game state machine** that says what the game is doing right now. Why state machines and event buses help is explained in [Game Design and Gameplay Programming](#/course/game-design-gameplay-programming); this lesson builds them in Unity.
+          body: `As a game grows, the hardest problems stop being "how do I move this?" and become "where does this value live?" and "who needs to know when this happens?". Unity's answer to the first is often a **ScriptableObject**; the answer to the second is an **event**, either a plain C# event or a ScriptableObject **event channel**. On top of both sits a small **game state machine** that says what the game is doing right now. Why state machines and event buses help is explained in [Game Design and Gameplay Programming](#/course/game-design-gameplay-programming); this lesson builds them in Unity. Create the assets and scripts in your own Unity project as you read.
 
 ## ScriptableObjects as data assets
 
@@ -2071,7 +2083,7 @@ The capstone uses exactly this split: plain C# classes for rules (\`GameStateMac
             "Write save files safely to Application.persistentDataPath",
             "Handle missing, corrupted and outdated save files without crashing",
           ],
-          body: `Players expect a game to remember their best times, unlocked levels and settings. Unity gives you two built-in tools: **PlayerPrefs** for small preferences and **JsonUtility** plus ordinary file I/O for real save data. This lesson builds a save system that survives the two things that break most first attempts: missing or corrupted files, and changes to the save format between versions.
+          body: `Players expect a game to remember their best times, unlocked levels and settings. Unity gives you two built-in tools: **PlayerPrefs** for small preferences and **JsonUtility** plus ordinary file I/O for real save data. This lesson builds a save system that survives the two things that break most first attempts: missing or corrupted files, and changes to the save format between versions. Run the save code in Unity, then open the save folder on your computer to see the file.
 
 ## Where save files live
 
@@ -2383,7 +2395,7 @@ public class RouteTimer : MonoBehaviour
             "Drive Animator parameters from scripts using hashed names",
             "Choose between an Animator and a code tween for a given effect",
           ],
-          body: `Animation is how a game tells the player what is happening: the courier leaning into a turn, a drop zone flashing when a parcel lands, a menu sliding in. Unity's main tool for character and object animation is the **Animator** component driven by an **Animator Controller**. For small UI and feedback effects, a few lines of code are often simpler. This lesson covers both, and where the line between them falls. The design reasons for feedback ("juice") are covered in [Game Design and Gameplay Programming](#/course/game-design-gameplay-programming).
+          body: `Animation is how a game tells the player what is happening: the courier leaning into a turn, a drop zone flashing when a parcel lands, a menu sliding in. Unity's main tool for character and object animation is the **Animator** component driven by an **Animator Controller**. For small UI and feedback effects, a few lines of code are often simpler. This lesson covers both, and where the line between them falls. The design reasons for feedback ("juice") are covered in [Game Design and Gameplay Programming](#/course/game-design-gameplay-programming). You build the clips and controllers in the windows of the Unity Editor, not on this page.
 
 ## Clips, controllers and the Animator
 
@@ -2585,7 +2597,7 @@ Use an Animator for anything with several states, blending or artist-authored cl
             "Display a UXML layout with a Panel Renderer and update it from C#",
             "Style state changes with USS classes and transitions, without relying on colour alone",
           ],
-          body: `Unity 6.7 ships two runtime UI systems: **uGUI** (Unity UI, GameObjects on a Canvas) and **UI Toolkit** (a retained-mode system styled with a CSS-like language). This course uses **UI Toolkit** for the HUD and menus. This lesson explains that choice, then builds a HUD with it.
+          body: `Unity 6.7 ships two runtime UI systems: **uGUI** (Unity UI, GameObjects on a Canvas) and **UI Toolkit** (a retained-mode system styled with a CSS-like language). This course uses **UI Toolkit** for the HUD and menus. This lesson explains that choice, then builds a HUD with it. Make the interface files in your own Unity project and check them in the Game view.
 
 ## Why UI Toolkit for this course
 
@@ -2804,7 +2816,7 @@ public class ParcelCounter : MonoBehaviour
             "Build menus that work with keyboard, gamepad and mouse using focus and navigation events",
             "Separate gameplay and menu input with action maps",
           ],
-          body: `A menu that only works with a mouse excludes gamepad players, keyboard-only players and many people using switch or adaptive controllers. This lesson builds a pause menu with UI Toolkit that works with a keyboard, a gamepad and a mouse, and covers what "pausing" really means in Unity.
+          body: `A menu that only works with a mouse excludes gamepad players, keyboard-only players and many people using switch or adaptive controllers. This lesson builds a pause menu with UI Toolkit that works with a keyboard, a gamepad and a mouse, and covers what "pausing" really means in Unity. Test the menu in Play mode in the Unity Editor with a mouse, a keyboard and, if you have one, a gamepad.
 
 ## What pausing does
 
@@ -3126,7 +3138,7 @@ public class BadgePop : MonoBehaviour
             "Pace a route by introducing, developing and testing one idea at a time",
             "Build and fill 2D levels with Tilemaps, Tile Palettes and SetTile",
           ],
-          body: `A **greybox** (or blockout) is a playable level built from plain shapes before any art exists. It answers the questions that matter early: is the route fun to drive, can the player see where to go, is the timer fair? Changing a grey box takes seconds; changing a finished, textured street takes days. The principles of level flow and pacing are covered in [Game Design and Gameplay Programming](#/course/game-design-gameplay-programming); this lesson is about building greyboxes efficiently in Unity.
+          body: `A **greybox** (or blockout) is a playable level built from plain shapes before any art exists. It answers the questions that matter early: is the route fun to drive, can the player see where to go, is the timer fair? Changing a grey box takes seconds; changing a finished, textured street takes days. The principles of level flow and pacing are covered in [Game Design and Gameplay Programming](#/course/game-design-gameplay-programming); this lesson is about building greyboxes efficiently in Unity. All the building happens in the Scene view of your own Unity project.
 
 ## Three ways to block out a 3D level
 
@@ -3284,7 +3296,7 @@ Greyboxes exist to be played. Watch someone else play without helping. Note wher
             "Handle composite bindings, cancellation and disposal correctly",
             "Display, save, load and reset binding overrides",
           ],
-          body: `Letting players choose their own controls is one of the most valuable accessibility features a game can have. A player who uses one hand, a foot pedal, an adaptive controller or simply a different keyboard layout can make your game playable for themselves, as long as you let them. Because Module 2 built everything on named actions rather than keys, adding rebinding is now a contained piece of work.
+          body: `Letting players choose their own controls is one of the most valuable accessibility features a game can have. A player who uses one hand, a foot pedal, an adaptive controller or simply a different keyboard layout can make your game playable for themselves, as long as you let them. Because Module 2 built everything on named actions rather than keys, adding rebinding is now a contained piece of work. Rebinding needs real key presses in Play mode, so try it in the Unity Editor.
 
 ## How bindings and overrides work
 
@@ -3481,7 +3493,7 @@ The Input System package includes a **Rebinding UI** sample you can import from 
             "Store options in one settings model that systems read when they need it",
             "Describe accurately what Unity 6.7's screen reader and accessibility settings APIs support",
           ],
-          body: `Accessibility options are not a feature you bolt on at the end; they are a set of decisions that are cheap when the game is designed for them and expensive otherwise. The reasons, the range of player needs and the design guidance are covered in [Game Design and Gameplay Programming](#/course/game-design-gameplay-programming). This lesson implements a practical set of options in Unity and states plainly what Unity 6.7's built-in accessibility APIs do and do not provide.
+          body: `Accessibility options are not a feature you bolt on at the end; they are a set of decisions that are cheap when the game is designed for them and expensive otherwise. The reasons, the range of player needs and the design guidance are covered in [Game Design and Gameplay Programming](#/course/game-design-gameplay-programming). This lesson implements a practical set of options in Unity and states plainly what Unity 6.7's built-in accessibility APIs do and do not provide. Build and test the options in your own Unity project, on each system you plan to support.
 
 ## A settings model first
 
@@ -3549,7 +3561,7 @@ public class ShakeOnBump : MonoBehaviour
 }
 \`\`\`
 
-The setting is read at the moment it matters, so changing it in the pause menu takes effect immediately. The clamp guards against bad values from an edited save file. The shake runs in \`LateUpdate\` so it is applied after other scripts have moved the rig.
+Save the component as \`ShakeOnBump.cs\` and the plain settings class as \`AssistSettings.cs\`. The setting is read at the moment it matters, so changing it in the pause menu takes effect immediately. The clamp guards against bad values from an edited save file. The shake runs in \`LateUpdate\` so it is applied after other scripts have moved the rig.
 :::
 
 ## Screen readers: what Unity 6.7 provides
@@ -3775,7 +3787,7 @@ public class SprintRebind : MonoBehaviour
             "Remove allocation spikes with caching and ObjectPool<T>",
             "Explain the SRP Batcher, static batching and GPU instancing and inspect draw calls with the Frame Debugger",
           ],
-          body: `"The game feels slow" is not something you can fix. "The CPU spends 9 ms in \`PopupSpawner.Update\` on frames where a parcel is delivered, and allocates 40 KB" is. Performance work in Unity follows one rule: **measure, change one thing, measure again**. This lesson covers the tools for measuring, the most common causes of slow frames in small games, and the standard fixes.
+          body: `"The game feels slow" is not something you can fix. "The CPU spends 9 ms in \`PopupSpawner.Update\` on frames where a parcel is delivered, and allocates 40 KB" is. Performance work in Unity follows one rule: **measure, change one thing, measure again**. This lesson covers the tools for measuring, the most common causes of slow frames in small games, and the standard fixes. The numbers come from the Profiler in the Unity Editor, or from a build on your own device, never from this page.
 
 ## Frame budgets
 
@@ -3870,6 +3882,7 @@ public class ScorePopup : MonoBehaviour
     public void Play(Vector3 position, int points)
     {
         transform.position = position;
+        // Show the points on your own text component here.
         hideAt = Time.time + 0.8f;
     }
 
@@ -3881,7 +3894,7 @@ public class ScorePopup : MonoBehaviour
 }
 \`\`\`
 
-The popup returns itself to the pool rather than destroying itself. \`collectionCheck\` catches the classic pooling bug of releasing an object twice. \`maxSize\` limits how many inactive popups the pool holds; the Scripting API says instances released beyond that limit are not kept by the pool.
+Save the two components in separate files, \`PopupPool.cs\` and \`ScorePopup.cs\`, each with the \`using\` lines it needs. The popup returns itself to the pool rather than destroying itself. \`collectionCheck\` catches the classic pooling bug of releasing an object twice. \`maxSize\` limits how many inactive popups the pool holds; the Scripting API says instances released beyond that limit are not kept by the pool.
 :::
 
 ## Update calls and scripting cost
@@ -4009,7 +4022,7 @@ The **Frame Debugger** (**Window > Analysis > Frame Debugger**) steps through ev
             "Use assertions and IDE breakpoints appropriately",
             "Write and run Edit Mode tests for plain C# game logic",
           ],
-          body: `Every game has bugs. What separates a frustrating week from a productive afternoon is technique: making the invisible visible, stopping the game at the right moment, and writing tests that catch a bug once so it can never quietly return. This lesson covers Unity's debugging tools from the simplest (a log line) to the most durable (an automated test).
+          body: `Every game has bugs. What separates a frustrating week from a productive afternoon is technique: making the invisible visible, stopping the game at the right moment, and writing tests that catch a bug once so it can never quietly return. This lesson covers Unity's debugging tools from the simplest (a log line) to the most durable (an automated test). You use every tool below in the Unity Editor or in your code editor.
 
 ## The Console and logging
 
@@ -4221,7 +4234,7 @@ public class StarsTests
             "Compare desktop and Web builds and their constraints",
             "Prepare a release checklist and plan the capstone",
           ],
-          body: `A game only exists for players once it is built. This final lesson covers Unity 6.7's **Build Profiles**, the practical differences between desktop and Web builds, and a checklist for shipping the capstone, then points to where to go next.
+          body: `A game only exists for players once it is built. This final lesson covers Unity 6.7's **Build Profiles**, the practical differences between desktop and Web builds, and a checklist for shipping the capstone, then points to where to go next. You make and test the builds with the Unity Editor on your own computer.
 
 ## Build Profiles
 
