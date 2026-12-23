@@ -23,6 +23,8 @@ export const ROSTER = [
   "operating-systems-fundamentals", "compilers-interpreters", "advanced-algorithms-data-structures",
   // DevOps track (courses/devops-expansion)
   "linux-command-line", "docker-containerisation", "cicd-github-actions",
+  // Mathematics track (School C; draft pending academic review)
+  "discrete-mathematics", "linear-algebra-for-computing-and-ai", "probability-and-statistics-for-cs", "calculus-for-machine-learning",
   // School D — Creative Technology
   "uiux-fundamentals", "websites-from-scratch", "game-dev-fundamentals", "digital-product-design",
   // School E — Professional Development
