@@ -70,4 +70,9 @@ export const ROSTER = [
   "launch-supportive-learning-club",
   // December 2026 expansion (AI, frontend, data science)
   "llm-evaluation-observability", "model-context-protocol", "retrieval-augmented-generation", "advanced-react-state-management", "typescript-professional-development", "uiux-design-systems", "web-accessibility-performance", "data-engineering-fundamentals", "data-visualisation-eda", "machine-learning-engineering", "neural-networks-deep-learning",
+  // Backend & Cloud track (Schools B and C; unpublished drafts until reviewed)
+  "cloudflare-workers-edge",
+  "firebase-app-development",
+  "postgresql-engineering",
+  "rest-api-design",
 ];
