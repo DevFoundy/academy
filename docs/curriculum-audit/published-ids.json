@@ -49,6 +49,45 @@
    "review-and-report"
   ]
  },
+ "advanced-algorithms-data-structures": {
+  "modules": [
+   "analysis-toolkit",
+   "advanced-data-structures",
+   "strings-and-range-queries",
+   "design-paradigms",
+   "advanced-graphs-intractability"
+  ],
+  "lessons": [
+   "recurrences-master-theorem",
+   "amortised-analysis",
+   "randomised-algorithms",
+   "sorting-lower-bound",
+   "binary-heaps",
+   "balanced-search-trees",
+   "b-trees",
+   "union-find",
+   "tries",
+   "segment-trees",
+   "fenwick-trees",
+   "string-matching",
+   "greedy-algorithms",
+   "dynamic-programming-method",
+   "knapsack",
+   "divide-and-conquer",
+   "topological-sort-scc",
+   "minimum-spanning-trees",
+   "shortest-paths-general",
+   "maximum-flow",
+   "p-np-and-coping"
+  ],
+  "milestones": [
+   "network-builder",
+   "route-planner",
+   "van-loader",
+   "benchmark",
+   "analysis"
+  ]
+ },
  "advanced-react-state-management": {
   "modules": [
    "component-architecture",
@@ -279,6 +318,35 @@
    "snippet-review"
   ]
  },
+ "asking-better-teaching-questions": {
+  "modules": [
+   "what-questions-are-for",
+   "techniques-that-include-everyone",
+   "socratic-questioning",
+   "responding-and-planning"
+  ],
+  "lessons": [
+   "four-purposes",
+   "open-closed-and-demand",
+   "habits-that-backfire",
+   "wait-time-and-think-time",
+   "hands-down-and-cold-calling",
+   "hinge-questions",
+   "what-socratic-questioning-is",
+   "socratic-question-families",
+   "running-a-respectful-dialogue",
+   "responding-to-answers",
+   "planning-question-sequences",
+   "summary-and-next-steps"
+  ],
+  "milestones": [
+   "questioning-plan",
+   "hinge-and-followups",
+   "consent-and-logging",
+   "deliver-and-log",
+   "analyse-and-revise"
+  ]
+ },
  "attention-and-cognitive-load": {
   "modules": [
    "attention-and-its-limits",
@@ -407,6 +475,80 @@
    "decision-and-report"
   ]
  },
+ "calculus-for-machine-learning": {
+  "modules": [
+   "functions-and-limits",
+   "differentiation",
+   "multivariable-calculus",
+   "optimisation-for-learning",
+   "backpropagation-and-integration"
+  ],
+  "lessons": [
+   "functions-in-ml",
+   "limits-and-continuity",
+   "derivative-as-a-limit",
+   "derivative-rules",
+   "chain-rule",
+   "exp-log-sigmoid-relu",
+   "optimisation-and-convexity",
+   "partial-derivatives",
+   "gradients-and-directional-derivatives",
+   "multivariable-chain-rule",
+   "jacobians-and-hessians",
+   "gradient-descent-and-step-size",
+   "mse-gradient-linear-regression",
+   "logistic-regression-cross-entropy",
+   "sgd-minibatch-momentum",
+   "computational-graphs-reverse-mode",
+   "backprop-and-gradient-checking",
+   "integrals-and-expectations"
+  ],
+  "milestones": [
+   "engine-core",
+   "gradient-checker",
+   "logistic-regression",
+   "two-layer-network",
+   "report"
+  ]
+ },
+ "cicd-github-actions": {
+  "modules": [
+   "cicd-foundations",
+   "building-and-testing",
+   "workflow-design",
+   "security-and-secrets",
+   "delivery-and-troubleshooting"
+  ],
+  "lessons": [
+   "what-ci-cd-means",
+   "pipeline-stages-and-feedback",
+   "branches-prs-and-required-checks",
+   "anatomy-of-a-workflow",
+   "triggers-and-filters",
+   "runtimes-and-lockfiles",
+   "caching-dependencies",
+   "matrix-builds-and-artifacts",
+   "needs-outputs-and-conditions",
+   "reusable-workflows-and-composite-actions",
+   "concurrency-and-service-containers",
+   "dependabot-and-maintenance",
+   "github-token-and-permissions",
+   "secrets-variables-and-environments",
+   "untrusted-input-and-risky-triggers",
+   "supply-chain-oidc-and-leaks",
+   "publishing-container-images",
+   "environments-and-approvals",
+   "releases-pages-and-rollback",
+   "debugging-failed-runs"
+  ],
+  "milestones": [
+   "pr-ci",
+   "hardening",
+   "image-and-release",
+   "staged-deploy",
+   "runbook"
+  ]
+ },
  "clean-architecture-maintainable-code": {
   "modules": [
    "what-maintainable-means",
@@ -442,6 +584,44 @@
    "adapters-and-contracts",
    "delivery-and-checks",
    "documentation-and-review"
+  ]
+ },
+ "cloudflare-workers-edge": {
+  "modules": [
+   "edge-fundamentals",
+   "http-services",
+   "edge-storage",
+   "edge-security",
+   "performance-and-delivery"
+  ],
+  "lessons": [
+   "what-edge-computing-is",
+   "worker-request-lifecycle",
+   "local-dev-and-config",
+   "limits-and-pricing",
+   "routing-request-response",
+   "validation-and-errors",
+   "cors-and-security-headers",
+   "logging-and-observability",
+   "workers-kv",
+   "d1-sql-at-the-edge",
+   "r2-object-storage",
+   "durable-objects",
+   "secrets-and-environment",
+   "authentication-and-authorisation",
+   "rate-limiting-and-abuse",
+   "privacy-and-data-locality",
+   "caching-at-the-edge",
+   "testing-workers",
+   "deployments-and-rollbacks",
+   "cron-and-queues"
+  ],
+  "milestones": [
+   "scaffold-and-schema",
+   "redirects",
+   "admin-api",
+   "abuse-and-housekeeping",
+   "tests-and-review"
   ]
  },
  "community-challenge-design": {
@@ -521,6 +701,80 @@
    "ownership-and-maintenance",
    "newcomer-test",
    "learning-use"
+  ]
+ },
+ "compilers-interpreters": {
+  "modules": [
+   "source-to-tokens",
+   "syntax-and-parsing",
+   "meaning",
+   "code-generation",
+   "optimisation-and-runtime"
+  ],
+  "lessons": [
+   "source-to-execution",
+   "regular-languages",
+   "finite-automata",
+   "hand-written-lexer",
+   "context-free-grammars",
+   "ambiguity-precedence",
+   "recursive-descent",
+   "pratt-parsing",
+   "abstract-syntax-trees",
+   "scope-environments",
+   "type-checking",
+   "tree-walking-interpreter",
+   "intermediate-representations",
+   "bytecode-vm",
+   "stack-frames",
+   "register-allocation",
+   "local-optimisations",
+   "liveness-analysis",
+   "garbage-collection",
+   "jit-and-real-engines"
+  ],
+  "milestones": [
+   "lexer-and-parser",
+   "checker-and-interpreter",
+   "compiler-and-vm",
+   "optimiser-and-tests"
+  ]
+ },
+ "computer-networks": {
+  "modules": [
+   "foundations",
+   "network-layer",
+   "transport-layer",
+   "application-layer",
+   "security-and-operations"
+  ],
+  "lessons": [
+   "packets-and-delay",
+   "layering-and-encapsulation",
+   "framing-and-error-detection",
+   "ethernet-switches-arp",
+   "ipv4-and-cidr",
+   "longest-prefix-match",
+   "routing-algorithms",
+   "nat-icmp-ipv6",
+   "ports-sockets-udp",
+   "reliable-delivery",
+   "tcp-connections",
+   "congestion-control",
+   "dns",
+   "http-versions",
+   "socket-programming",
+   "caching-cdns-performance",
+   "tls",
+   "network-attacks",
+   "firewalls-vpns-segmentation",
+   "troubleshooting"
+  ],
+  "milestones": [
+   "addressing-tools",
+   "router",
+   "packet-tools",
+   "fault-report"
   ]
  },
  "create-a-complete-mini-course": {
@@ -936,6 +1190,78 @@
    "learn-exercise"
   ]
  },
+ "discrete-mathematics": {
+  "modules": [
+   "logic-and-proof",
+   "sets-functions-relations",
+   "induction-recursion-growth",
+   "counting-and-number-theory",
+   "graph-theory"
+  ],
+  "lessons": [
+   "propositions-and-truth-tables",
+   "equivalence-and-conditionals",
+   "predicates-and-quantifiers",
+   "proof-techniques",
+   "sets-and-set-operations",
+   "functions-and-bijections",
+   "relations-and-orders",
+   "mathematical-induction",
+   "strong-induction-and-recursion",
+   "recurrence-relations",
+   "asymptotics-and-master-theorem",
+   "counting-rules-permutations-combinations",
+   "binomial-pigeonhole-inclusion-exclusion",
+   "divisibility-primes-euclid",
+   "modular-arithmetic-and-rsa",
+   "graphs-and-handshake-lemma",
+   "trees-and-euler-trails",
+   "bipartite-colouring-planarity"
+  ],
+  "milestones": [
+   "rsa-keys",
+   "counting-and-complexity",
+   "rsa-proof",
+   "scheduling-graph"
+  ]
+ },
+ "docker-containerisation": {
+  "modules": [
+   "why-containers",
+   "building-images",
+   "running-containers",
+   "docker-compose",
+   "production-and-troubleshooting"
+  ],
+  "lessons": [
+   "reproducible-environments",
+   "containers-vs-vms",
+   "images-containers-registries",
+   "first-docker-run",
+   "dockerfile-instructions",
+   "build-context-and-dockerignore",
+   "layer-caching",
+   "multi-stage-and-base-images",
+   "container-lifecycle",
+   "configuration-and-environment",
+   "volumes-and-bind-mounts",
+   "container-networking",
+   "compose-fundamentals",
+   "healthchecks-and-startup-order",
+   "dev-and-prod-overrides",
+   "secrets-config-and-dependencies",
+   "container-security",
+   "health-restarts-and-resources",
+   "publishing-to-a-registry",
+   "troubleshooting-and-cleanup"
+  ],
+  "milestones": [
+   "single-container",
+   "compose-stack",
+   "config-and-secrets",
+   "hardening-and-ops"
+  ]
+ },
  "educational-app-usability-testing": {
   "modules": [
    "edtech-ux-foundations",
@@ -1026,6 +1352,80 @@
    "decision-report"
   ]
  },
+ "explaining-concepts-with-examples": {
+  "modules": [
+   "how-explanations-work",
+   "examples-and-analogies",
+   "worked-examples-and-scaffolding",
+   "checking-and-repairing-understanding"
+  ],
+  "lessons": [
+   "what-makes-explanations-land",
+   "finding-the-core",
+   "cognitive-load-in-explanations",
+   "examples-non-examples-near-misses",
+   "analogies-and-where-they-break",
+   "concrete-to-abstract",
+   "why-worked-examples-help",
+   "fading-and-completion-problems",
+   "thinking-aloud",
+   "asking-learners-to-explain-back",
+   "repairing-misconceptions",
+   "course-summary-and-next-steps"
+  ],
+  "milestones": [
+   "concept-analysis",
+   "examples-and-analogy",
+   "worked-example-and-fading",
+   "delivery-and-evidence",
+   "revision-note"
+  ]
+ },
+ "facilitator-training-program-design": {
+  "modules": [
+   "needs-and-competencies",
+   "outcomes-and-structure",
+   "teaching-facilitation-skills",
+   "observation-and-coaching",
+   "safety-boundaries-inclusion",
+   "assessing-readiness",
+   "ongoing-support",
+   "evaluating-the-programme"
+  ],
+  "lessons": [
+   "training-needs-analysis",
+   "competency-framework",
+   "levels-and-uses",
+   "backward-design",
+   "outcomes-and-evidence",
+   "programme-map",
+   "modelling-with-commentary",
+   "microteaching",
+   "deliberate-practice-and-rehearsal",
+   "observation-tools",
+   "coaching-cycles",
+   "feedback-for-trainees",
+   "conduct-and-escalation",
+   "safeguarding-and-boundaries",
+   "inclusive-facilitation",
+   "readiness-criteria",
+   "sign-off-decisions",
+   "not-yet-ready",
+   "shadowing-and-co-facilitation",
+   "communities-of-practice",
+   "refreshers",
+   "kirkpatricks-four-levels",
+   "collecting-data-and-iterating",
+   "summary-and-next-steps"
+  ],
+  "milestones": [
+   "needs-and-framework",
+   "programme-design",
+   "practice-and-observation",
+   "safety-readiness-evaluation",
+   "pilot-and-report"
+  ]
+ },
  "feedback-that-improves-learning": {
   "modules": [
    "what-feedback-is",
@@ -1063,6 +1463,80 @@
    "evaluate-and-report"
   ]
  },
+ "firebase-app-development": {
+  "modules": [
+   "platform-and-setup",
+   "authentication",
+   "firestore-data-modelling",
+   "security-rules",
+   "server-storage-deployment"
+  ],
+  "lessons": [
+   "what-firebase-provides",
+   "projects-config-and-trust",
+   "emulators-and-the-modular-sdk",
+   "sign-in-and-auth-state",
+   "id-tokens-on-the-server",
+   "custom-claims-and-roles",
+   "account-security-and-app-check",
+   "documents-and-collections",
+   "queries-and-indexes",
+   "denormalisation-and-atomic-writes",
+   "realtime-offline-and-cost",
+   "rules-language",
+   "authorization-patterns",
+   "validating-data-in-rules",
+   "testing-rules-with-the-emulator",
+   "cloud-functions",
+   "secrets-and-configuration",
+   "cloud-storage-and-storage-rules",
+   "hosting-environments-cost-privacy"
+  ],
+  "milestones": [
+   "setup",
+   "rules-and-tests",
+   "client-app",
+   "functions"
+  ]
+ },
+ "game-design-gameplay-programming": {
+  "modules": [
+   "designing-play",
+   "feedback-and-game-feel",
+   "balance-and-difficulty",
+   "levels-ux-accessibility",
+   "gameplay-architecture",
+   "performance-debugging-playtesting"
+  ],
+  "lessons": [
+   "core-loops-and-mechanics",
+   "player-experience-goals",
+   "prototyping-to-answer-questions",
+   "feedback-channels",
+   "tunable-juice",
+   "input-buffering-and-coyote-time",
+   "tuning-tables",
+   "progression-and-rewards",
+   "difficulty-and-assist",
+   "level-design-principles",
+   "hud-and-menu-ux",
+   "accessibility-in-games",
+   "fixed-timestep-and-determinism",
+   "state-machines",
+   "events-components-and-data",
+   "performance-budgets",
+   "debugging-gameplay",
+   "playtesting-and-telemetry"
+  ],
+  "milestones": [
+   "design-and-prototype",
+   "deterministic-core",
+   "wisps-and-arenas",
+   "tuning-and-feel",
+   "menus-and-accessibility",
+   "telemetry-and-playtest"
+  ]
+ },
  "git-and-github": {
   "modules": [
    "version-control-basics",
@@ -1094,6 +1568,44 @@
    "pull-request-workflow",
    "deliberate-conflict",
    "publish"
+  ]
+ },
+ "godot-game-development": {
+  "modules": [
+   "editor-nodes-and-scenes",
+   "gdscript-loop-and-input",
+   "movement-collision-animation",
+   "signals-state-and-scenes",
+   "ui-saving-and-levels",
+   "polish-debug-and-ship"
+  ],
+  "lessons": [
+   "editor-and-project-setup",
+   "nodes-scenes-and-instancing",
+   "scene-tree-and-node-lifecycle",
+   "gdscript-for-gameplay",
+   "process-physics-and-delta",
+   "input-actions-and-events",
+   "characterbody2d-movement",
+   "areas-layers-and-raycasts",
+   "animation-in-godot",
+   "signals-and-custom-signals",
+   "state-machines-and-resources",
+   "scene-management-and-autoloads",
+   "control-nodes-hud-and-menus",
+   "saving-settings-and-progress",
+   "tilemaplayer-level-design",
+   "accessibility-in-godot",
+   "debugging-and-performance",
+   "exporting-and-next-steps"
+  ],
+  "milestones": [
+   "project-and-player",
+   "beacons-hazards-gate",
+   "levels-and-flow",
+   "hud-and-pause",
+   "settings-and-saving",
+   "polish-and-export"
   ]
  },
  "gradebook-workflow-design": {
@@ -1220,6 +1732,43 @@
    "accessible-form",
    "style-and-layout",
    "test-and-publish"
+  ]
+ },
+ "inclusive-group-learning": {
+  "modules": [
+   "what-inclusion-means",
+   "udl-in-practice",
+   "inclusive-communication",
+   "equitable-participation",
+   "responding-to-harm",
+   "auditing-and-improving"
+  ],
+  "lessons": [
+   "inclusion-and-belonging",
+   "equality-and-equity",
+   "assumptions-and-defaults",
+   "udl-framework",
+   "udl-planning-a-session",
+   "choice-without-overload",
+   "plain-language-international-groups",
+   "names-and-pronouns",
+   "accessible-materials",
+   "structured-participation",
+   "status-and-roles",
+   "forming-groups",
+   "community-agreements",
+   "responding-in-the-moment",
+   "repair-after-mistakes",
+   "auditing-your-practice",
+   "learner-voice-and-assessment-bias",
+   "course-summary-and-next-steps"
+  ],
+  "milestones": [
+   "audit",
+   "redesign",
+   "prepare-evidence",
+   "run-and-collect",
+   "evaluate"
   ]
  },
  "instructional-quality-reviews": {
@@ -1472,6 +2021,52 @@
    "retrospective-and-launch"
   ]
  },
+ "lead-a-project-based-learning-session": {
+  "modules": [
+   "what-pbl-is",
+   "designing-the-project",
+   "planning-the-project",
+   "launching-the-project",
+   "facilitating-inquiry",
+   "assessment-in-pbl",
+   "public-product-and-reflection",
+   "evaluating-and-iterating"
+  ],
+  "lessons": [
+   "project-as-the-vehicle",
+   "pbl-and-its-relatives",
+   "when-pbl-fits",
+   "writing-a-driving-question",
+   "authentic-products-and-audiences",
+   "goals-criteria-and-scope",
+   "milestones-and-run-sheet",
+   "scaffolds-and-mini-lessons",
+   "resources-and-risk-assessment",
+   "entry-events",
+   "need-to-know-list",
+   "teams-and-agreements",
+   "facilitator-stance",
+   "team-conferences",
+   "stuck-and-conflicted-teams",
+   "formative-checkpoints",
+   "critique-protocols",
+   "rubrics-and-individual-accountability",
+   "preparing-the-public-showing",
+   "running-the-showing",
+   "reflection",
+   "evidence-of-learning",
+   "feedback-and-evaluation-report",
+   "course-summary-and-next-steps"
+  ],
+  "milestones": [
+   "design",
+   "plan",
+   "launch-and-assessment-tools",
+   "facilitate",
+   "evidence",
+   "evaluate"
+  ]
+ },
  "learner-showcase-organization": {
   "modules": [
    "why-showcases-matter",
@@ -1711,6 +2306,80 @@
    "sme-review-round"
   ]
  },
+ "linear-algebra-for-computing-and-ai": {
+  "modules": [
+   "vectors",
+   "matrices-and-linear-maps",
+   "linear-systems",
+   "bases-orthogonality-least-squares",
+   "eigenvalues-and-decompositions"
+  ],
+  "lessons": [
+   "vectors-as-data",
+   "dot-products-norms-angles",
+   "linear-combinations-span-independence",
+   "matrix-vector-products",
+   "matrix-multiplication-composition",
+   "transpose-identity-inverse",
+   "geometric-transformations",
+   "gaussian-elimination",
+   "rank-null-space-solution-sets",
+   "determinants",
+   "basis-dimension-coordinates",
+   "orthogonal-projections",
+   "least-squares-linear-regression",
+   "gram-schmidt-and-qr",
+   "eigenvalues-and-eigenvectors",
+   "diagonalisation-and-markov-chains",
+   "symmetric-matrices-spectral-theorem",
+   "svd-and-pca"
+  ],
+  "milestones": [
+   "data-and-tools",
+   "svd-compression",
+   "pca",
+   "regression",
+   "report"
+  ]
+ },
+ "linux-command-line": {
+  "modules": [
+   "shell-and-filesystem",
+   "text-and-pipelines",
+   "users-permissions-processes",
+   "shell-scripting",
+   "systems-and-troubleshooting"
+  ],
+  "lessons": [
+   "terminal-shell-kernel",
+   "paths-and-navigation",
+   "files-safely",
+   "getting-help",
+   "streams-and-redirection",
+   "pipes-and-filters",
+   "grep-sed-awk",
+   "find-and-xargs",
+   "users-groups-sudo",
+   "file-permissions-umask",
+   "processes-and-signals",
+   "exit-codes-and-chaining",
+   "scripts-variables-quoting",
+   "conditionals-and-loops",
+   "functions-and-arguments",
+   "strict-mode-and-idempotency",
+   "environment-and-path",
+   "reproducible-environments-and-secrets",
+   "packages-and-services",
+   "network-troubleshooting"
+  ],
+  "milestones": [
+   "skeleton-and-arguments",
+   "report-command",
+   "backup-command",
+   "tests-and-docs",
+   "hardening-and-review"
+  ]
+ },
  "llm-evaluation-observability": {
   "modules": [
    "foundations",
@@ -1848,6 +2517,52 @@
    "week-one",
    "week-two",
    "after-test-and-reflection"
+  ]
+ },
+ "mentor-feedback-calibration": {
+  "modules": [
+   "what-feedback-is-for",
+   "constructive-feedback-craft",
+   "criteria-rubrics-anchors",
+   "why-mentors-disagree",
+   "calibration-and-agreement",
+   "feedback-conversations",
+   "boundaries-and-ethics",
+   "calibration-programme"
+  ],
+  "lessons": [
+   "feedback-grading-praise",
+   "three-questions-four-levels",
+   "feedback-that-gets-used",
+   "specific-criteria-referenced-actionable",
+   "writing-feedforward",
+   "delivering-hard-messages",
+   "analytic-holistic-rubrics",
+   "writing-level-descriptors",
+   "anchor-samples",
+   "severity-leniency-central-tendency",
+   "halo-order-similarity",
+   "rater-drift",
+   "calibration-protocol",
+   "exact-adjacent-agreement",
+   "cohens-kappa",
+   "feedback-as-dialogue",
+   "pushback-and-emotion",
+   "feedback-literacy",
+   "power-dual-relationships",
+   "confidentiality-and-contact",
+   "safeguarding-and-wellbeing",
+   "onboarding-and-recalibration",
+   "monitoring-and-quality-assurance",
+   "summary-and-next-steps"
+  ],
+  "milestones": [
+   "rubric-and-anchors",
+   "samples-and-consent",
+   "round-one",
+   "calibration-session",
+   "round-two-and-guide",
+   "reflective-report"
   ]
  },
  "microlearning-production": {
@@ -2071,6 +2786,157 @@
    "cross-cutting-and-design-doc"
   ]
  },
+ "online-classroom-facilitation": {
+  "modules": [
+   "what-changes-online",
+   "preparing-to-teach-online",
+   "engagement-techniques",
+   "discussion-and-breakout-rooms",
+   "asynchronous-and-hybrid-learning",
+   "safety-privacy-and-troubleshooting"
+  ],
+  "lessons": [
+   "synchronous-asynchronous-hybrid",
+   "building-presence-online",
+   "fatigue-and-load-online",
+   "platform-features-and-roles",
+   "tech-checks-and-access",
+   "online-run-sheet",
+   "chat-as-a-teaching-tool",
+   "polls-reactions-annotation",
+   "cameras-and-inclusive-communication",
+   "whole-group-discussion-online",
+   "designing-breakout-rooms",
+   "running-and-debriefing-breakouts",
+   "designing-discussion-forums",
+   "asynchronous-video-and-tasks",
+   "hybrid-equity",
+   "recording-privacy-and-safeguarding",
+   "disruption-and-failure-playbook",
+   "course-summary-and-next-steps"
+  ],
+  "milestones": [
+   "session-design",
+   "run-sheet-and-materials",
+   "engagement-breakouts-access",
+   "safety-and-rehearsal",
+   "deliver-and-follow-up",
+   "evaluate"
+  ]
+ },
+ "open-source-collaboration": {
+  "modules": [
+   "how-open-source-works",
+   "advanced-git",
+   "contribution-workflow",
+   "maintaining-a-project",
+   "sustainable-collaboration"
+  ],
+  "lessons": [
+   "licences-in-depth",
+   "licence-expressions-and-contributor-terms",
+   "governance-and-project-health",
+   "finding-a-first-contribution",
+   "rebase-versus-merge",
+   "curating-commits",
+   "cherry-pick-and-reflog",
+   "bisect-and-worktrees",
+   "keeping-a-fork-current",
+   "reading-an-unfamiliar-codebase",
+   "great-pull-requests",
+   "force-with-lease-and-sign-off",
+   "repository-scaffolding",
+   "codeowners-and-rulesets",
+   "triage-and-saying-no",
+   "semver-changelogs-releases",
+   "dependencies-and-supply-chain",
+   "docs-as-code",
+   "monorepos-and-submodules",
+   "troubleshooting-collaboration"
+  ],
+  "milestones": [
+   "repository-launch",
+   "protection-and-ci",
+   "first-release",
+   "upstream-contribution",
+   "triage-and-portfolio"
+  ]
+ },
+ "operating-systems-fundamentals": {
+  "modules": [
+   "what-an-os-does",
+   "cpu-scheduling",
+   "concurrency",
+   "memory-management",
+   "storage-files-protection"
+  ],
+  "lessons": [
+   "kernel-mode-and-system-calls",
+   "interrupts-traps-exceptions",
+   "processes-and-address-spaces",
+   "process-lifecycle",
+   "context-switches-and-metrics",
+   "fcfs-sjf-srtf",
+   "round-robin",
+   "priority-mlfq-multicore",
+   "threads-vs-processes",
+   "race-conditions",
+   "locks-semaphores-condition-variables",
+   "deadlock",
+   "address-translation-segmentation",
+   "paging-and-page-tables",
+   "tlbs-and-effective-access-time",
+   "virtual-memory-and-replacement",
+   "disks-ssds-and-io",
+   "file-systems-and-inodes",
+   "crash-consistency-journaling",
+   "protection-and-isolation"
+  ],
+  "milestones": [
+   "workloads-and-metrics",
+   "classic-schedulers",
+   "mlfq",
+   "paging",
+   "analysis"
+  ]
+ },
+ "peer-instruction-techniques": {
+  "modules": [
+   "why-peer-learning-works",
+   "the-peer-instruction-cycle",
+   "writing-conceptests",
+   "structured-peer-formats",
+   "facilitating-peer-discussion",
+   "accountability-scaling-next-steps"
+  ],
+  "lessons": [
+   "what-peers-add",
+   "when-peer-learning-fails",
+   "choosing-peer-instruction",
+   "the-cycle-step-by-step",
+   "voting-methods",
+   "reading-vote-distributions",
+   "anatomy-of-a-conceptest",
+   "distractors-from-misconceptions",
+   "piloting-and-revising",
+   "think-pair-share",
+   "jigsaw",
+   "peer-review-and-pair-programming",
+   "forming-groups",
+   "listening-in",
+   "status-and-equity",
+   "designing-for-accountability",
+   "scaling-large-and-online",
+   "course-summary-and-next-steps"
+  ],
+  "milestones": [
+   "misconception-evidence",
+   "write-conceptests",
+   "plan-session",
+   "run-and-record",
+   "analyse-and-revise"
+  ]
+ },
  "peer-mentor-program-basics": {
   "modules": [
    "what-peer-mentoring-is",
@@ -2098,6 +2964,43 @@
    "matching-and-first-session",
    "feedback-and-programme-page",
    "test-and-revise"
+  ]
+ },
+ "postgresql-engineering": {
+  "modules": [
+   "postgres-in-practice",
+   "schema-engineering",
+   "advanced-querying",
+   "performance",
+   "concurrency-security-operations"
+  ],
+  "lessons": [
+   "architecture",
+   "psql-and-tooling",
+   "data-types",
+   "jsonb",
+   "constraints-advanced",
+   "safe-migrations",
+   "modelling-patterns",
+   "ctes-recursive",
+   "window-functions",
+   "upsert-returning-lateral",
+   "full-text-search",
+   "explain-analyze",
+   "index-strategies",
+   "vacuum-statistics",
+   "pooling-partitioning",
+   "mvcc-isolation",
+   "row-locks-queues",
+   "roles-rls",
+   "backups-privacy"
+  ],
+  "milestones": [
+   "schema-and-constraints",
+   "safe-migration",
+   "roles-and-rls",
+   "query-workload",
+   "backup-runbook"
   ]
  },
  "privacy-aware-learning-analytics": {
@@ -2149,6 +3052,41 @@
    "pipeline",
    "governance",
    "dashboard-and-ethics"
+  ]
+ },
+ "probability-and-statistics-for-cs": {
+  "modules": [
+   "probability-foundations",
+   "discrete-random-variables",
+   "continuous-random-variables",
+   "limit-theorems-and-simulation",
+   "statistical-inference"
+  ],
+  "lessons": [
+   "sample-spaces-events-axioms",
+   "counting-based-probability",
+   "conditional-probability-independence",
+   "bayes-theorem-naive-bayes",
+   "random-variables-pmfs-cdfs",
+   "expectation-linearity-indicators",
+   "variance-standard-deviation",
+   "bernoulli-binomial-geometric-poisson",
+   "densities-uniform-exponential",
+   "normal-distribution",
+   "joint-distributions-covariance-correlation",
+   "law-of-large-numbers-monte-carlo",
+   "markov-chebyshev-bounds",
+   "central-limit-theorem",
+   "estimators-bias-maximum-likelihood",
+   "confidence-intervals",
+   "hypothesis-tests-p-values",
+   "ab-tests-permutation-bootstrap"
+  ],
+  "milestones": [
+   "generate-and-describe",
+   "exact-calculations",
+   "simulation-based-inference",
+   "model-checks-and-report"
   ]
  },
  "programming-fundamentals": {
@@ -2287,6 +3225,43 @@
    "document-and-measure"
   ]
  },
+ "rest-api-design": {
+  "modules": [
+   "resource-design",
+   "contracts-and-validation",
+   "authentication-authorization",
+   "collections-and-reliability",
+   "performance-and-operations"
+  ],
+  "lessons": [
+   "rest-constraints-in-practice",
+   "method-semantics",
+   "resource-modelling",
+   "status-codes",
+   "contract-first-openapi",
+   "boundary-validation",
+   "problem-details",
+   "versioning-evolution",
+   "choosing-credentials",
+   "jwt-access-tokens",
+   "object-level-authorization",
+   "api-secrets",
+   "pagination-filtering",
+   "idempotency-keys",
+   "optimistic-concurrency",
+   "async-operations-webhooks",
+   "http-caching",
+   "rate-limiting-and-cost",
+   "privacy-and-logging",
+   "testing-and-deploying"
+  ],
+  "milestones": [
+   "contract-and-skeleton",
+   "validation-and-auth",
+   "collections-and-reliability",
+   "performance-and-operations"
+  ]
+ },
  "retrieval-augmented-generation": {
   "modules": [
    "architecture-and-ingestion",
@@ -2323,6 +3298,35 @@
    "grounded-answers",
    "evaluation-and-report",
    "operations-and-privacy"
+  ]
+ },
+ "running-a-beginner-workshop": {
+  "modules": [
+   "planning-the-workshop",
+   "opening-and-teaching",
+   "handling-the-room-safely",
+   "closing-and-improving"
+  ],
+  "lessons": [
+   "audience-and-outcome",
+   "designing-the-session-arc",
+   "logistics-setup-and-accessibility",
+   "opening-the-workshop",
+   "live-demonstration",
+   "running-hands-on-practice",
+   "managing-mixed-pace",
+   "difficult-moments",
+   "conduct-boundaries-and-safeguarding",
+   "closing-the-workshop",
+   "feedback-and-evaluation",
+   "course-summary-and-next-steps"
+  ],
+  "milestones": [
+   "outcome-and-plan",
+   "preparation",
+   "opening-and-safety",
+   "run-the-workshop",
+   "evaluate-and-improve"
   ]
  },
  "scaling-mentor-communities": {
@@ -2600,6 +3604,43 @@
    "role-play-test-and-revise"
   ]
  },
+ "supporting-struggling-learners": {
+  "modules": [
+   "understanding-struggle",
+   "diagnosing-difficulty",
+   "scaffolding-and-differentiation",
+   "motivation-and-self-regulation",
+   "learners-with-different-needs",
+   "boundaries-wellbeing-and-safeguarding"
+  ],
+  "lessons": [
+   "productive-and-unproductive-struggle",
+   "why-learners-struggle",
+   "avoiding-labels",
+   "noticing-signals",
+   "diagnostic-conversations",
+   "error-analysis",
+   "scaffolds-that-fade",
+   "one-goal-several-routes",
+   "learning-styles-myth",
+   "attributions-and-self-efficacy",
+   "metacognitive-strategies",
+   "study-planning",
+   "accessibility-adjustments-and-disclosure",
+   "neurodivergent-learners",
+   "language-learners",
+   "limits-of-your-role",
+   "safeguarding-concerns-and-disclosures",
+   "course-summary-and-next-steps"
+  ],
+  "milestones": [
+   "route-and-consent",
+   "diagnosis",
+   "support-plan",
+   "interventions",
+   "progress-and-boundaries"
+  ]
+ },
  "technical-documentation": {
   "modules": [
    "why-documentation",
@@ -2631,6 +3672,44 @@
    "howto-and-reference",
    "changelog-and-checks",
    "review-and-cold-test"
+  ]
+ },
+ "threejs-interactive-3d-web": {
+  "modules": [
+   "scenes-cameras-renderers",
+   "loop-timing-scenes",
+   "input-and-interaction",
+   "animation-and-collision",
+   "ui-state-levels",
+   "accessibility-performance-debugging"
+  ],
+  "lessons": [
+   "first-scene",
+   "object3d-hierarchy",
+   "resize-and-pixel-ratio",
+   "render-loop-and-timer",
+   "fixed-step-gameplay",
+   "scenes-loading-disposal",
+   "keyboard-pointer-actions",
+   "gamepad-and-pointer-lock",
+   "raycaster-picking",
+   "animation-mixer",
+   "procedural-animation-easing",
+   "collision-detection-response",
+   "html-hud-and-css2d",
+   "game-state-and-screens",
+   "levels-from-data",
+   "accessible-3d-games",
+   "performance-budgets",
+   "debugging-and-shipping"
+  ],
+  "milestones": [
+   "scene-and-loop",
+   "levels-from-grids",
+   "tilt-physics-collision",
+   "input-and-actions",
+   "screens-hud-settings",
+   "polish-test-ship"
   ]
  },
  "typescript-professional-development": {
@@ -2745,6 +3824,44 @@
    "visual-prototype",
    "accessibility-review",
    "usability-test"
+  ]
+ },
+ "unity-game-development-csharp": {
+  "modules": [
+   "unity-foundations",
+   "input-and-physics",
+   "scenes-state-and-data",
+   "animation-and-ui",
+   "levels-and-accessibility",
+   "performance-debugging-shipping"
+  ],
+  "lessons": [
+   "gameobjects-components-prefabs",
+   "monobehaviour-lifecycle",
+   "csharp-for-unity",
+   "input-system-actions",
+   "rigidbodies-and-colliders",
+   "layers-raycasts-character-controller",
+   "scene-management",
+   "scriptableobjects-events-state",
+   "saving-and-loading",
+   "animator-controllers",
+   "ui-toolkit-hud",
+   "menus-pause-navigation",
+   "greyboxing-levels",
+   "interactive-rebinding",
+   "accessibility-options",
+   "profiling-and-optimisation",
+   "debugging-and-tests",
+   "building-and-capstone-prep"
+  ],
+  "milestones": [
+   "foundations-and-movement",
+   "deliveries-and-rules",
+   "scenes-data-and-saves",
+   "ui-and-feedback",
+   "levels-and-accessibility",
+   "performance-and-build"
   ]
  },
  "web-accessibility-performance": {
