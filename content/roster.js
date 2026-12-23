@@ -19,6 +19,8 @@ export const ROSTER = [
   "software-architecture-system-design",
   // Cybersecurity track (School C)
   "secure-software-development", "applied-cryptography-fundamentals", "digital-forensics-incident-response",
+  // Core Computer Science expansion (draft courses)
+  "operating-systems-fundamentals", "compilers-interpreters", "advanced-algorithms-data-structures",
   // School D — Creative Technology
   "uiux-fundamentals", "websites-from-scratch", "game-dev-fundamentals", "digital-product-design",
   // School E — Professional Development
