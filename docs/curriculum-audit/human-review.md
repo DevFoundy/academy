@@ -1,6 +1,6 @@
 # Passages a qualified person should approve
 
-AI reviewers corrected these against published sources, but no qualified person has approved them. The review record of each course has the full list.
+AI reviewers corrected these against published sources, but no qualified person has approved them. The review record of each course has the full list, in [reviews](reviews/).
 
 ## Start here
 
@@ -24,14 +24,14 @@ AI reviewers corrected these against published sources, but no qualified person 
 ### asking-better-teaching-questions (5 passages)
 
 - hands-down-and-cold-calling: Gareth's voltage indicator check (electrical safety)
-- habits-that-backfire, wait-time-and-think-time, summary-and-next-steps, capstone consent section and consent milestone: recording under-18s. The course asks for parent or carer consent up to 18; the NSPCC page asks for it under 16 for ...
+- habits-that-backfire, wait-time-and-think-time, summary-and-next-steps, capstone consent section and consent milestone: recording under-18s. The course asks for parent or carer consent up to 18; the NSPCC page asks for it under 16 for photos and video
 - running-a-respectful-dialogue: manual lifting sample answer, and advice on a learner in distress
 - hands-down-and-cold-calling: advice on anxiety and adjustments (unchanged)
 - project: provided food bank case on use-by dates (unchanged)
 
 ### cicd-github-actions (2 passages)
 
-- No workflow was run on GitHub. Security passages to read: pull_request_target bullet (untrusted-input-and-risky-triggers); lockfile and SHA pinning (supply-chain-oidc-and-leaks); masking limits (secrets-variables-and-environments); fork ...
+- No workflow was run on GitHub. Security passages to read: pull_request_target bullet (untrusted-input-and-risky-triggers); lockfile and SHA pinning (supply-chain-oidc-and-leaks); masking limits (secrets-variables-and-environments); fork pull requests (github-token-and-permissions).
 - Try once on a practice repository: the Pages workflow, rollback.yml and the changes job.
 
 ### cloudflare-workers-edge (4 passages)
@@ -41,37 +41,34 @@ AI reviewers corrected these against published sources, but no qualified person 
 - privacy-and-data-locality:exercise: guidance on retention, consent records and unsubscribes (not changed)
 - edge-security:assessment:6 and final:11: jurisdictions as the answer to an EU storage requirement (key unchanged; one wrong option in final:11 is new)
 
-### docker-containerisation (1 passages)
+### docker-containerisation (1 passage)
 
 - first-docker-run
 
-### explaining-concepts-with-examples (1 passages)
+### explaining-concepts-with-examples (1 passage)
 
 - project brief, Consent and privacy: new rule on learners under 18 when there is no organisation (parent or guardian agrees and is nearby or on the call)
 
 ### facilitator-training-program-design (144 passages)
 
-- description
-- tags:6
-- objectives:5
-- prerequisites:knowledge:1
-- resources:17
-- resources:18
-- resources:19
-- glossary:Readiness criteria
-- glossary:Shadowing
-- glossary:Checked adult
-- glossary:Designated contact
-- needs-and-competencies:training-needs-analysis:body > Worked example: Riverside Libraries
-- needs-and-competencies:competency-framework:body > A typical set of domains
-- needs-and-competencies:competency-framework:body > Worked example: Codeworks Clubs
-- needs-and-competencies:levels-and-uses:body > What should change between levels
-- needs-and-competencies:assessment:1
-- outcomes-and-structure:backward-design:body
-- outcomes-and-structure:backward-design:check:0
-- outcomes-and-structure:outcomes-and-evidence:body > Anatomy of an outcome
-- outcomes-and-structure:outcomes-and-evidence:body > Matching evidence to outcomes
-- and 122 more places, in the review record
+Grouped by lesson. The full wording of each passage is in the review record, under `needsHuman`.
+
+- **Course description, prerequisites and resources**: 11 text passages
+- **Module: Needs analysis and a facilitator competency framework**: 4 text passages, 1 question
+- **Module: Outcomes and programme structure**: 13 text passages, 2 questions
+- **Module: Teaching facilitation skills**: 3 text passages, 1 question
+- **Module: Observation and coaching for trainee facilitators**: 9 text passages
+- **Module: Training facilitators on safety, boundaries and inclusion**: 25 text passages, 4 questions
+- **Module: Assessing readiness**: 20 text passages, 2 questions
+- **Module: Ongoing support after sign-off**: 13 text passages, 1 question
+- **Module: Evaluating and improving the programme**: 8 text passages, 1 question
+- **Project**: 12 text passages
+- **Final assessment**: 4 questions
+- **Safeguarding responsibilities and professional boundaries**: 2 text passages
+- **Shadowing and co-facilitation**: 1 text passage
+- **Readiness criteria and observed practice**: 1 text passage
+- **Feedback that changes facilitation**: 4 text passages
+- **Supporting trainees who are not yet ready**: 1 text passage, 1 exercise
 
 ### firebase-app-development (4 passages)
 
@@ -142,8 +139,14 @@ AI reviewers corrected these against published sources, but no qualified person 
 
 - recording-privacy-and-safeguarding
 - recording-privacy-and-safeguarding:check:0
+- recording-privacy-and-safeguarding
+- recording-privacy-and-safeguarding
+- recording-privacy-and-safeguarding
+- recording-privacy-and-safeguarding
+- recording-privacy-and-safeguarding
 - recording-privacy-and-safeguarding:exercise
 - recording-privacy-and-safeguarding:check:1
+- recording-privacy-and-safeguarding
 - running-and-debriefing-breakouts
 - tech-checks-and-access
 - disruption-and-failure-playbook
@@ -174,7 +177,7 @@ AI reviewers corrected these against published sources, but no qualified person 
 - modelling-patterns
 - backups-privacy
 
-### rest-api-design (1 passages)
+### rest-api-design (1 passage)
 
 - privacy-and-logging, 'Deletion and access requests' and the retention passages
 
@@ -197,30 +200,31 @@ AI reviewers corrected these against published sources, but no qualified person 
 - Photo consent: conduct-boundaries-and-safeguarding:check:2, project
 - Asking an adult at risk to leave: conduct-boundaries-and-safeguarding
 
-### supporting-struggling-learners (130 passages)
+### supporting-struggling-learners (128 passages)
 
-- whole course
-- limits-of-your-role:objectives
-- limits-of-your-role:intro
-- limits-of-your-role:What is and is not your role
-- limits-of-your-role:Signposting well
-- limits-of-your-role:If a learner may be suicidal
-- limits-of-your-role:Professional boundaries
-- limits-of-your-role:Worked example: an online mentoring programme
-- limits-of-your-role:Your own wellbeing
-- limits-of-your-role:Common mistakes
-- limits-of-your-role:Where this applies
-- limits-of-your-role:keyTerms
-- limits-of-your-role:exercise
-- limits-of-your-role:check:0
-- limits-of-your-role:check:1
-- limits-of-your-role:takeaways
-- safeguarding-concerns-and-disclosures:objectives
-- safeguarding-concerns-and-disclosures:intro
-- safeguarding-concerns-and-disclosures:Recognising concerns
-- safeguarding-concerns-and-disclosures:Responding to a disclosure
-- and 77 more places, in the review record
+Grouped by lesson. The full wording of each passage is in the review record, under `needsHuman`.
 
-### threejs-interactive-3d-web (1 passages)
+- **Whole course**: 1 text passage
+- **The limits of your role, and your own wellbeing**: 24 text passages, 2 exercises, 2 questions
+- **Recognising and responding to safeguarding concerns**: 13 text passages, 2 exercises, 3 questions
+- **Course summary, revision and next steps**: 13 text passages, 1 exercise, 2 questions
+- **Module: Boundaries, wellbeing and safeguarding**: 1 text passage, 7 questions
+- **Project**: 10 text passages
+- **Final assessment**: 5 questions
+- **Why learners struggle**: 3 text passages, 1 exercise, 1 question
+- **Describing difficulty without labels**: 2 questions
+- **Module: Understanding struggle**: 2 questions
+- **Noticing the signals**: 4 text passages, 1 question
+- **Diagnostic conversations**: 1 text passage
+- **The learning-styles myth and what to do instead**: 2 text passages
+- **Attributions and self-efficacy**: 2 text passages
+- **Co-creating a study plan**: 1 text passage
+- **Accessibility, adjustments and disclosure**: 2 text passages, 1 exercise, 2 questions
+- **Supporting neurodivergent learners**: 5 text passages, 1 exercise, 2 questions
+- **Supporting language learners**: 1 exercise
+- **Module: Learners with different needs**: 4 questions
+- **Course description, prerequisites and resources**: 4 text passages
+
+### threejs-interactive-3d-web (1 passage)
 
 - html-hud-and-css2d and accessible-3d-games

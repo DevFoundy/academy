@@ -12,11 +12,11 @@ All reviews and scores here are AI reviews. No human expert has checked this wor
 | Courses still below 90 | 0 |
 | Average score, first review | 83.6 |
 | Average score, final | 95.8 (see "How to read the scores") |
-| Critical findings | 54 found, all corrected |
-| Other findings | 784 major, 1903 minor |
-| Findings corrected | 2787; 0 rejected with a reason; 4 open, none critical |
+| Critical findings | 53 found, all corrected |
+| Other findings | 784 major, 1905 minor, and 36 whose severity was lost with a temporary file |
+| Findings corrected | 2774; none was rejected; 4 open, none critical |
 | Code examples | 3,344 found; 1,749 run, 873 checked for syntax only, 722 not run; 0 failed |
-| Automatically marked questions | 8,747 in the 103 courses; every course's questions were answered without the key at first review |
+| Automatically marked questions | 8,747 in the 103 courses; all were answered without the key (see "What was checked") |
 
 ## How to read the scores
 
@@ -38,7 +38,7 @@ A final score comes from checking whether known findings were settled. Such chec
 
 ## Critical findings
 
-54 critical findings are listed in [critical-findings.md](critical-findings.md). The ones that could have hurt someone or destroyed work:
+53 critical findings are listed in [critical-findings.md](critical-findings.md). The ones that could have hurt someone or destroyed work:
 
 - `supporting-struggling-learners`: a possible suicide risk could be left until the next morning.
 - `facilitator-training-program-design`, `lead-a-project-based-learning-session` and `running-a-beginner-workshop`: unvetted adults alone with children, private contact between adults and under-18s, and a child sent out of the room alone.
@@ -59,7 +59,7 @@ The audit also found that the live site had lost the "Defend Software and System
 | Code examples | 3,344 found, 1,749 run, 0 failed |
 | Python exercises | 264 exercises: every model answer passes and every untouched starter fails |
 | React and TypeScript examples | 116 tests pass; 167 code blocks type-checked. Run in a scratch copy, not in CI |
-| Answer keys, answered without the key | 8,680 of 8,734 first answers matched the key. Each difference was judged: a few keys were wrong and were corrected, and the rest were ambiguous wording, answers that were too strict, or the reviewer's own mistake. After correction, 505 changed questions were answered again without the key, and all 505 matched. In 59 courses the options were shown in the order they are written, which can hint at the key |
+| Answer keys, answered without the key | 8,680 of 8,734 first answers matched the key. Each difference was judged: a few keys were wrong and were corrected, and the rest were ambiguous wording, answers that were too strict, or the reader's own mistake. `study-group-conflict-resolution` was answered this way only after its corrections. The questions changed by the corrections were then answered again without the key: 1,486 of 1,492 matched. Of the other six, two were reworded and four keys were confirmed against the lesson. In 59 courses the first answers were given with the options in their written order, which can hint at the key |
 | External links | 1,673 links: 1,661 work, 12 could not be checked because the site refuses automated visits or has an expired certificate, none broken |
 | Browser tests, headless Chromium | 189 tests, all pass. They include a sweep of every page of 103 courses at phone size, for layout and serious accessibility problems |
 | Saved progress | Every course, module, lesson and milestone id unchanged |
@@ -70,7 +70,7 @@ The audit also found that the live site had lost the "Defend Software and System
 It runs in CI on every pull request. See `.github/workflows` and the npm scripts `audit:static`, `audit:examples` and `audit:readiness`.
 
 - **Static:** schema, duplicate ids, broken internal references, prerequisites, duplicate lessons, assessment consistency and answer cues.
-- **Examples:** runs Python, JavaScript, SQL (PostgreSQL through PGlite) and safe shell examples, and compares the printed output with the course. Unsupported examples are listed as not run, never as passed.
+- **Examples:** runs Python, JavaScript, and SQL (PostgreSQL through PGlite), and compares the printed output with the course. On a Mac, Python runs in the system sandbox and JavaScript under Node's permission model. Shell examples are never run, only checked for syntax. Unsupported examples are listed as not run, never as passed.
 - **Readiness:** a course needs a review record that matches its current content. A new course is blocked below 90 or with any open critical finding. A changed course needs a new record.
 - **Links:** a separate command, because other sites' failures should not block a merge.
 
@@ -82,9 +82,25 @@ No user record, account, certificate or authentication file was touched. Course,
 
 Some exercises now have stricter tests, so code a learner saved earlier may fail when they run it again. Their completion stays recorded. Examples are the IPv4 and HTTP parsers in `computer-networks`, the parser and constant folding in `compilers-interpreters`, and the Karatsuba exercise in `advanced-algorithms-data-structures`.
 
+## Changes to shared app code
+
+These affect every page, not only the courses:
+
+- `src/core/markdown.js`: a code block can now be reached by keyboard when a line is longer than 28 characters (before: 40), because such lines scroll on a 320-pixel phone.
+- `assets/css/base.css`: long web addresses and identifiers wrap instead of widening the page.
+- `src/data/pathways.js`: in the security pathway, JavaScript now comes before cryptography, which requires it.
+- `scripts/cyber-track-lint.mjs`: a developer check, updated for the corrected security courses.
+
 ## Remaining limitations
 
 **A qualified person must still approve the safeguarding and legal passages.** They are listed in [human-review.md](human-review.md). The most important is the suicide-risk lesson.
+
+Still open from the earlier December audit, and not closed by this one:
+
+- A-06: at that audit, 27 courses had at least one module without an exercise in which the learner produces something. This was not counted again.
+- A-03, A-04: a person should reread the distractors and the questions once marked ambiguous. So far only AI has.
+- A-07: the `javascript-fundamentals` capstone item was only partly done.
+- D5: assessment feedback rules in the app were only partly done.
 
 Not run, because the tool was not available or the action was out of scope:
 
@@ -192,7 +208,7 @@ Other limits:
 | [python-for-beginners](reviews/python-for-beginners.json) | 93 | 100 | 0 | 0 | 9 |
 | [refactoring-legacy-code](reviews/refactoring-legacy-code.json) | 79 | 92 | 1 | 15 | 31 |
 | [rest-api-design](reviews/rest-api-design.json) (new) | 77 | 94 | 2 | 16 | 41 |
-| [retrieval-augmented-generation](reviews/retrieval-augmented-generation.json) | 87 | 98 | 0 | 6 | 20 |
+| [retrieval-augmented-generation](reviews/retrieval-augmented-generation.json) | 87 | 98 | 0 | 6 | 21 |
 | [running-a-beginner-workshop](reviews/running-a-beginner-workshop.json) (new) | 83 | 92 | 1 | 14 | 20 |
 | [scaling-mentor-communities](reviews/scaling-mentor-communities.json) | 83 | 91 | 0 | 8 | 21 |
 | [scenario-based-learning-design](reviews/scenario-based-learning-design.json) | 85 | 95 | 0 | 5 | 19 |
@@ -203,11 +219,11 @@ Other limits:
 | [study-group-conflict-resolution](reviews/study-group-conflict-resolution.json) | 87 | 94 | 0 | 2 | 7 |
 | [supporting-struggling-learners](reviews/supporting-struggling-learners.json) (new) | 82 | 92 | 2 | 18 | 22 |
 | [technical-documentation](reviews/technical-documentation.json) | 89 | 99 | 0 | 0 | 5 |
-| [threejs-interactive-3d-web](reviews/threejs-interactive-3d-web.json) (new) | 75 | 93 | 2 | 22 | 32 |
+| [threejs-interactive-3d-web](reviews/threejs-interactive-3d-web.json) (new) | 75 | 93 | 1 | 22 | 32 |
 | [typescript-professional-development](reviews/typescript-professional-development.json) | 83 | 94 | 0 | 16 | 17 |
 | [uiux-design-systems](reviews/uiux-design-systems.json) | 83 | 93 | 0 | 8 | 26 |
 | [uiux-fundamentals](reviews/uiux-fundamentals.json) | 81 | 97 | 0 | 7 | 16 |
 | [unity-game-development-csharp](reviews/unity-game-development-csharp.json) (new) | 79 | 91 | 1 | 18 | 21 |
 | [web-accessibility-performance](reviews/web-accessibility-performance.json) | 81 | 91 | 2 | 10 | 19 |
-| [welcoming-new-learners](reviews/welcoming-new-learners.json) | 90 | 99 | 0 | 2 | 12 |
+| [welcoming-new-learners](reviews/welcoming-new-learners.json) | 90 | 99 | 0 | 2 | 13 |
 | [writing-measurable-learning-outcomes](reviews/writing-measurable-learning-outcomes.json) | 90 | 99 | 0 | 1 | 16 |

@@ -3071,8 +3071,8 @@ print(included)`,
           },
           {
             type: "fill",
-            prompt: "Rewriting a follow-up such as \"what about contractors?\" into a question that makes sense on its own is called ____.",
-            accept: ["condensation", "condensing", "query condensation", "question condensation", "question condensing", "query condensing", "query contextualisation", "query contextualization", "contextualisation", "contextualization", "contextualising", "contextualizing", "question contextualisation", "question contextualization"],
+            prompt: "Before retrieval, one step turns a follow-up such as \"what about contractors?\" into a question that makes sense on its own. The step is called ____.",
+            accept: ["condensation", "condensing", "query rewriting", "question rewriting", "query condensation", "question condensation", "question condensing", "query condensing", "query contextualisation", "query contextualization", "contextualisation", "contextualization", "contextualising", "contextualizing", "question contextualisation", "question contextualization"],
             explain: "Condensation produces a standalone question for retrieval.",
           },
           {

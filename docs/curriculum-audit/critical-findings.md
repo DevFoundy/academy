@@ -209,8 +209,6 @@ Found by AI review in December 2026. All are corrected on this branch. The text 
 
 - **levels-from-data:check:0**: Wrong key. In r187 the first render uploads the whole instanceMatrix array whether or not needsUpdate is set, so build code that calls setMatrixAt before the first draw and forgets the flag renders correctly. Run in headless Chrome with three 0.187.0: three instances set to x=-3,0,3 and drawn with no needsUpdate appeared at -3, 0 and 3, identical to the run with the flag. The flag only matters for changes made after a first draw. The feedback ('never uploaded, so instances keep identity transforms') and the first Common mistakes bullet teach the same falsehood. None of the other options is the cause either.
   - Status: fixed. Chrome, three 0.187.0: three instances set before the first draw appear in place with and without needsUpdate; changes after a first draw are lost without it. Source: the InstancedMesh constructor fills identity matrices. Prompt kept; key is now setMatrixAt, needsUpdate is a distractor; options, feedback and explanation rewritten.
-- **levels-from-data:check:0**: Reader's doubt about needsUpdate.
-  - Status: fixed. Settled by finding 0.
 
 ## unity-game-development-csharp
 

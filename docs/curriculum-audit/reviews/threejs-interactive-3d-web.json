@@ -417,7 +417,7 @@
   },
   {
    "round": "found while correcting",
-   "severity": "critical",
+   "severity": "note",
    "where": "levels-from-data:check:0",
    "problem": "Reader's doubt about needsUpdate.",
    "status": "fixed",

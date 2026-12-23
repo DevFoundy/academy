@@ -41,7 +41,7 @@
    "total": 98
   }
  ],
- "contentHash": "6fffcdd69c7bafcf",
+ "contentHash": "2c81b3a5012a7a7e",
  "reviewedContentHash": "5d2cc6186cb847ec",
  "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
  "findings": [
@@ -244,6 +244,14 @@
    "problem": "Missed in the first pass. Lesson 19 says erasure must also reach evaluation sets, and the capstone builds one over a corpus that includes a personal-data page, yet the requirement and the Security criterion's proficient level leave it out. The milestone check says 'any store', so the capstone is not consistent.",
    "status": "fixed",
    "change": "Added the evaluation set to the erasure requirement, the Security proficient level and the erasure test case."
+  },
+  {
+   "round": "blind answers",
+   "severity": "minor",
+   "where": "grounded-generation:assessment:5",
+   "problem": "\"Query rewriting\", a common name for this step, was marked wrong.",
+   "status": "fixed",
+   "change": "It is now accepted, and the prompt no longer uses the word."
   }
  ],
  "couldNotVerify": [

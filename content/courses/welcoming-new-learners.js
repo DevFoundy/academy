@@ -2414,7 +2414,7 @@ Next review: [date]. Changes since last version: [summary]
               "Hold your message until the planned week-four check-in",
               "Write to him: \"No need to reply. The session notes are here if you want them.\"",
               "He replies that evenings are hard for him, so point him to the weekly written thread",
-              "Leave the next move to him, without sending reminders",
+              "He now knows about the thread, so leave the next move to him, without sending reminders",
             ],
             explain: "Reading without posting is a normal way to take part, so there is no need to react early. Use the planned moment, send one low-pressure message, respond to what he says and then follow his lead.",
           },

@@ -41,7 +41,7 @@
    "total": 99
   }
  ],
- "contentHash": "25aa6264ffeffc7b",
+ "contentHash": "feb0adb3227e3fc7",
  "reviewedContentHash": "b3a8ad89d3763a30",
  "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
  "findings": [
@@ -151,6 +151,14 @@
    "problem": "The scenario does not say the member is an adult, while the buddy lesson says no private one-to-one messages with young people unless policy allows, and its model answer says never.",
    "status": "fixed",
    "change": "The scenario now says the community is for adults only."
+  },
+  {
+   "round": "blind answers",
+   "severity": "minor",
+   "where": "following-up:assessment:1",
+   "problem": "Two orders were defensible: leaving the next move to him could come before or after his reply.",
+   "status": "fixed",
+   "change": "The last step now says he knows about the thread, so it can only come last."
   }
  ],
  "couldNotVerify": [
