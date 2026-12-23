@@ -1,0 +1,399 @@
+{
+ "course": "unity-game-development-csharp",
+ "reviewer": "AI review, by a reviewer separate from the one who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "full first review, then a check of the corrections by the same reviewer",
+ "scores": {
+  "technicalAccuracy": 23,
+  "educationalClarity": 18,
+  "practicalExercises": 13,
+  "assessmentQuality": 14,
+  "curriculumStructure": 9,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 5
+ },
+ "total": 91,
+ "rationale": {
+  "technicalAccuracy": "Changed listings agree with the 6000.7 pages, Microsoft documentation and Input System source. Save can still throw, and the corrected C# has not been compiled, which the course says openly.",
+  "educationalClarity": "UXML, object hierarchies, static state and assembly setup are now shown. The lessons are dense.",
+  "practicalExercises": "Every lesson has a task in Unity with a pass condition. Two of them do not work well as written.",
+  "assessmentQuality": "Changed keys are right, single answers are defensible, and the final questions are new. A few easy options remain.",
+  "curriculumStructure": "Steering, the camera, UXML and assembly definitions are taught before the capstone needs them.",
+  "capstoneQuality": "Clear requirements and a believable total. One milestone is too short and one test cannot be followed as written; the reference build is older than the lessons, which the brief states.",
+  "accessibilityPresentation": "The reduced-motion example now stops in a pause and keeps the follow movement. Formatting is clean."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 79,
+   "findings": {
+    "critical": 1,
+    "major": 15,
+    "minor": 11
+   }
+  },
+  {
+   "round": "check of the corrections",
+   "total": 91,
+   "findings": {
+    "critical": 0,
+    "major": 0,
+    "minor": 5
+   }
+  }
+ ],
+ "contentHash": "b8100c86186c0cf1",
+ "reviewedContentHash": "cea8afe3ce031c1f",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "critical",
+   "where": "saving-and-loading",
+   "problem": "False for the code shown. File.WriteAllText writes the .tmp file, but File.Copy(temp, FilePath, true) then rewrites the real save byte by byte. A crash or power cut during that copy truncates the only good save. Load() never looks at the .tmp file, so it returns a new CourierSave and the next Save overwrites the evidence. The same claim is the keyed feedback in scenes-state-and-data:assessment:3 ('the real file is replaced only after a complete write'), and the capstone requires the pattern. A replace or rename is what gives the protection: https://learn.microsoft.com/en-us/archive/blogs/adioltean/how-to-do-atomic-writes-in-a-file and https://learn.microsoft.com/dotnet/api/system.io.file.replace. Found by reading the code; not reproduced with a real crash.",
+   "status": "fixed",
+   "change": "Confirmed by reading: File.Copy(temp, FilePath, true) rewrites the only save. Microsoft's File.Replace page (.NET Standard 2.1) confirms the signature, the backup, that the destination must exist, and that an old backup is replaced. Save now uses File.Replace with .bak, or File.Move for a first save; Load tries .bak when the main file is missing or damaged. Text, takeaway, module question, capstone requirement and test case corrected. A Python model of the logic (work folder, savemodel.py) crashed at each step and always recovered the last good save; the old copy logic lost it. The text does not call File.Replace atomic. The C# was not compiled or run."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "saving-and-loading",
+   "problem": "Starting fresh in memory is followed by an ordinary Save(), which overwrites the newer-version or unreadable file. A player who opens an older build once, or whose file is briefly locked (the catch covers every Exception, including IOException), loses all progress at the next checkpoint. The course's own feedback in scenes-state-and-data:assessment:3 calls 'deleting progress on any error' harsh.",
+   "status": "fixed",
+   "change": "Damaged files are moved to .damaged; locked or newer-version files stay in place and CanSave turns false, so Save cannot overwrite them. Covered by the same Python model."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "layers-raycasts-character-controller:check:0",
+   "problem": "Contradicts the lesson and the API. The hover ray starts at the courier's centre (body.position). If the courier is inside a large trigger volume, the ray starts inside that collider and cannot hit it: 'Raycasts will not detect Colliders for which the Raycast origin is inside the Collider' (https://docs.unity.com/en-us/engine/6000.7/script-reference/unityengine/physics/raycast). A learner who applies the lesson's rule must reject the keyed diagnosis.",
+   "status": "fixed",
+   "change": "The Raycast page confirms a ray starting inside a collider does not detect it. The scenario text now puts the courier above a 0.9-unit zone, and the explanation says why. The prompt field is unchanged."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "accessibility-options",
+   "problem": "The code does the opposite. LateUpdate assigns cameraRig.localPosition = restPosition (cached once in Awake) every frame, so any movement another script gave the rig is thrown away and a follow camera is pinned to its starting place. Second bug: the end time uses Time.time, which freezes at timeScale 0 while LateUpdate keeps running, so pausing during a shake makes the camera shake for the whole pause. A line-by-line model of the logic shook on all 600 paused frames. This is in the reduced-motion example.",
+   "status": "fixed",
+   "change": "Confirmed by reading. The script now shakes an empty ShakeOffset object between the follow rig and the Camera, and stops during a pause or with reduced motion on."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "ui-toolkit-hud",
+   "problem": "This worked example builds at least one string every frame although the text changes once a second. profiling-and-optimisation lists exactly this as a common per-frame allocator, final:15 marks it as the bug, and the capstone requires 'no per-frame GC Alloc during normal driving'. A learner who copies the course's HUD fails the course's requirement. The reference HudController.cs also formats the timer every frame.",
+   "status": "fixed",
+   "change": "The label text is rebuilt only when the whole second changes; reset on UI reload; LOW is worked out from the same whole second. The reference HudController is outside this task, so the project brief warns about it."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "csharp-for-unity",
+   "problem": "The course is pinned to 6.7 but never says that the 6.7 Editor does not reload the domain on entering Play mode by default. Unity's Manual says: 'the Editor doesn't perform domain reload on entering Play mode by default', and static fields and handlers on static events persist between runs (https://docs.unity.com/en-us/engine/6000.7/manual/programming-environment/code-reload-serialization/code-reload/code-reloading-editor/domain-reloading). The course uses static state (MusicPlayer.instance; SaveService.cache and SettingsStore in the reference build) and teaches events, so learners will see stale values and doubled handlers on a second Play with no explanation. Searched the whole file: no mention.",
+   "status": "fixed",
+   "change": "The Manual page confirms domain reload is off by default on entering Play mode. Added a section, the documented [AutoStaticsCleanup] pattern with partial, a common mistake, a key term and a glossary entry, with links from the scene and ScriptableObject lessons."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "profiling-and-optimisation",
+   "problem": "Ticking the option does nothing in a default URP project. The 6.7 Manual says that in URP and HDRP the SRP Batcher is recommended and on by default, and 'GPU instancing works only if you disable the SRP Batcher' (https://docs.unity.com/en-us/engine/6000.7/manual/analysis/graphics-performance-profiling/reduce-draw-calls/gpuinstancing/gpu-instancing-enable). The lesson lists the two side by side, as if they combine.",
+   "status": "fixed",
+   "change": "The Manual page confirms instancing works only with the SRP Batcher disabled in URP and HDRP. Lesson, takeaway and the final short answer corrected."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "menus-pause-navigation",
+   "problem": "The comparison table does say 'No', but the 6.7 Manual's FAQ shows how to do it: 'You can configure directional navigation to have other targets other than the default ones', using a NavigationMoveEvent callback, Focus(), StopPropagation() and focusController.IgnoreEvent (https://docs.unity.com/en-us/engine/6000.7/manual/uitoolkits/uielements/uie-support-for-runtime-ui/uie-render-runtime-ui/uie-faq-event-and-input-system). The lessons and animation-and-ui:assessment:2 ('plan for uGUI-only custom navigation') lead learners to add a second UI system without need.",
+   "status": "fixed",
+   "change": "The Manual FAQ shows the NavigationMoveEvent callback. Added it, and corrected the HUD lesson, takeaway, classify exercise and the module question. The new key is not the longest option."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "input-system-actions",
+   "problem": "In the default project-wide actions, Interact has a Hold interaction (Input System 6.7.0, InputSystem/Editor/ProjectWideActions/ProjectWideActionsTemplate.json: \"name\": \"Interact\", \"interactions\": \"Hold\"). Its performed callback fires only after a hold, so a learner who follows the comment taps the key and hears no horn. The lesson says performed is the press 'for a plain button' but never warns that Interact is not one. The action-type table also lists Interact as a simple on/off control.",
+   "status": "fixed",
+   "change": "Input System 6.7.0 package source shows Interact with a Hold interaction. Comment, table and text corrected."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "animator-controllers",
+   "problem": "CourierAnimation requires a Rigidbody, so it sits on the physics root. The lesson's Common mistakes say to keep the Rigidbody on the root and animate a child model, which puts the Animator on the child. The lesson also says an event's method must be on the same GameObject as the Animator. Following all three means PlayWobbleSound is never found. The example never says where the Animator goes.",
+   "status": "fixed",
+   "change": "PlayWobbleSound moved to WobbleEvents on the child that has the Animator; hierarchy stated."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "input-and-physics:assessment:1",
+   "problem": "Two lines are defensible. The second fix in the explanation is made on line 9 (`int groundLayer = LayerMask.GetMask(\"Ground\");`) and leaves line 10 untouched, but only line 10 is accepted.",
+   "status": "fixed",
+   "change": "Same as the blind ruling. Variable renamed groundLayerIndex, the prompt says it is meant to hold an index and asks for the line that misuses it, and the GetMask alternative is gone, so only line 10 fits."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "debugging-and-tests",
+   "problem": "The course never shows how to create the game's own assembly definition. Scripts in a new project are in Assembly-CSharp, which an .asmdef cannot reference. Once a game .asmdef exists it must itself reference Unity.InputSystem or the Input System scripts stop compiling (the reference ParcelDrift.asmdef does this). Capstone milestone 2 needs working tests, so learners stop here.",
+   "status": "fixed",
+   "change": "Menu path confirmed in the Manual. Five numbered steps added, including the Unity.InputSystem reference."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "ui-toolkit-hud",
+   "problem": "No UXML appears anywhere in the course, so the HUD and PauseMenu scripts query elements that the learner never sees defined (searched the file: no <ui:UXML> listing). Sliders, toggles and their change events, needed for the capstone settings panel, are also never shown.",
+   "status": "fixed",
+   "change": "Hud.uxml and PauseMenu.uxml printed with the names the scripts query, plus a Toggle with RegisterValueChangedCallback. The Style element follows the 6.7 Manual page."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "Ten hours does not fit the work: 12 requirements, five scenes, three playtested levels, UI usable on three input methods, composite rebinding, six settings, saves, animation, pooling, profiling, tests and a release build, for a first Unity project. The reference build alone is about 1,750 lines of scripts, tests and UI files.",
+   "status": "fixed",
+   "change": "estimatedMinutes set to 2400, with hours for each milestone that add up to 40. This is an estimate, not a measurement."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "A follow camera is only a stretch goal, but the courier cannot be driven through a town without one; the reference README says each level contains a camera that follows the courier and that the script is not included. Turning the courier is not taught either: CourierControls pushes along world X and Z whatever way the craft faces.",
+   "status": "fixed",
+   "change": "FollowCamera added to the lifecycle lesson, steering by AddTorque and thrust along transform.forward added to CourierControls, and the camera moved into the requirements and milestone 1."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "course",
+   "problem": "None of the 18 lesson exercises asks the learner to build or change anything in Unity, although every lesson tells them to work in the editor and the stated skills are 'assemble', 'write', 'build' and 'profile'. The first real build task is the capstone.",
+   "status": "fixed",
+   "change": "Each of the 18 lessons now has a 'Try it in Unity' task with a pass condition. The tasks were not tried in Unity."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "animator-controllers",
+   "problem": "Not silent: Unity logs a Console warning that the parameter does not exist (example reports: https://discussions.unity.com/t/parameter-does-not-exist/154276). Learners should be told to look for it.",
+   "status": "fixed",
+   "change": "Warning confirmed from Unity forum reports; the SetTrigger page does not mention it. Reworded without quoting the message."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "animator-controllers",
+   "problem": "False as an absolute: Animator.Play and Animator.CrossFade select states from code.",
+   "status": "fixed",
+   "change": "Animator.Play and Animator.CrossFade confirmed in the 6000.7 reference. Reworded."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "input-system-actions:check:1",
+   "problem": "Only true while the action is in progress. In Input System 6.7.0, InputAction.ReadValue<T> returns default(T) when phase.IsInProgress() is false, so with the stick at rest there is no exception. The lesson's flat 'throws an exception' has the same gap, which makes the bug look intermittent.",
+   "status": "fixed",
+   "change": "Package source: ReadValue returns the default value unless the action is in progress. Lesson, scenario and explanation corrected; the prompt field is unchanged."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "scenes-state-and-data:assessment:1",
+   "problem": "The code never clamps, so the asset keeps falling below zero (90 becomes about -10 after 100 seconds), and only the played route's asset changes.",
+   "status": "fixed",
+   "change": "Confirmed by reading: the code has no clamp and touches one asset. Prompt corrected, and the same fault in scriptableobjects-events-state:check:0 (scenario text)."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "layers-raycasts-character-controller",
+   "problem": "The code also pulls the courier down between hoverHeight and twice hoverHeight, because compression is negative there: at 2.0 units the spring term is -36 m/s2, more than three times gravity. The text does not say so, and it affects ramps and jumps.",
+   "status": "fixed",
+   "change": "Arithmetic confirmed: -0.8 x 45 = -36. The text now says the spring also pulls down and how to push only."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "scene-management",
+   "problem": "The old scene is unloaded before the new one is known to load, and currentContent is not cleared. The lesson says a bad scene name throws, so one typo leaves an empty screen, and the next PlayLevel tries to unload a scene that is already gone.",
+   "status": "fixed",
+   "change": "currentContent is cleared straight after the unload, with the reason in the text."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "rigidbodies-and-colliders",
+   "problem": "It fires once for each courier collider that enters. The next paragraph discusses compound colliders, and a courier with two colliders would pay the toll twice.",
+   "status": "fixed",
+   "change": "The text now says the message fires once per courier collider, states the one-collider assumption and explains how to count overlaps."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "menus-pause-navigation",
+   "problem": "If the PauseMenu is disabled or its scene unloads while paused, timeScale stays 0 and the Player map stays disabled, so the next scene starts frozen. The capstone has a route from Paused back to the menu.",
+   "status": "fixed",
+   "change": "OnDisable now restores the time scale, the Player map and the panel. Common mistake added."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "course",
+   "problem": "Seven topics are listed for six modules.",
+   "status": "fixed",
+   "change": "Six modules are now listed as six."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "final:17",
+   "problem": "Repeats building-and-capstone-prep:check:0. final:8 likewise repeats scene-management:check:0, and final:10 repeats scriptableobjects-events-state:check:0. The final tests recall of earlier questions more than transfer.",
+   "status": "fixed",
+   "change": "final:8, final:10 and final:17 replaced with new situations: a default Single load, repeated subscriptions, and a profile Scene List that leaves out a level."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "final:17",
+   "problem": "Nobody would pick this. Other throwaway options: 'The Animator is updating in the wrong scene' (animator-controllers:check:0), 'Unity blocks the settings panel until the hierarchy updates' (levels-and-accessibility:assessment:2), 'The Profiler was not connected' (performance-debugging-shipping:assessment:3).",
+   "status": "fixed",
+   "change": "All four throwaway options replaced with believable mistakes, with new feedback."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "major",
+   "where": "description",
+   "problem": "Said every C# example was compiled; no longer true after these edits",
+   "status": "fixed",
+   "change": "Now says corrected listings were checked against the documentation but not compiled again."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "major",
+   "where": "project.brief",
+   "problem": "The reference build still has the unsafe save copy and the per-frame timer text",
+   "status": "fixed",
+   "change": "Learners are told to use the lesson versions. The reference C# files were not edited because only the course file is in scope."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "performance-debugging-shipping:assessment:1",
+   "problem": "More than one line could hold the fix",
+   "status": "fixed",
+   "change": "The prompt now asks for the line that only works if the bullet starts at rest."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "levels-and-accessibility:assessment:0",
+   "problem": "The fix belongs before the keyed line",
+   "status": "fixed",
+   "change": "The prompt now asks for the line that throws."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "animation-and-ui:assessment:3",
+   "problem": "Two steps could be swapped",
+   "status": "fixed",
+   "change": "The prompt now follows the lesson's PauseMenu code."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "final:12 and interactive-rebinding exercise",
+   "problem": "Finding the index and disabling the action could be swapped",
+   "status": "fixed",
+   "change": "The second step now says 'With the index known'."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "none",
+   "where": "interactive-rebinding:check:1",
+   "problem": "Reader was unsure",
+   "status": "fixed",
+   "change": "Package source confirms a composite index throws InvalidOperationException. No change."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "none",
+   "where": "levels-and-accessibility:assessment:2",
+   "problem": "Reader was unsure about Narrator support",
+   "status": "fixed",
+   "change": "Key kept: the lesson already states the Manual's list of supported screen readers. The Manual page was not fetched again."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "major",
+   "where": "verification",
+   "problem": "No C# was compiled",
+   "status": "fixed",
+   "change": "There is no Unity editor or C# compiler on this Mac. New and changed listings were checked by reading, against the 6000.7 reference pages, Microsoft's File.Replace page and Input System 6.7.0 source. Compile them and try them in Unity 6000.7 when possible, including File.Replace in a Web build."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "saving-and-loading",
+   "problem": "Save has no error handling. A save that loaded well can be locked later, or the disk can be full; WriteAllText, Replace and Move then throw into the caller (File.Replace documents IOException and UnauthorizedAccessException: https://learn.microsoft.com/dotnet/api/system.io.file.replace). The old save survives, but whatever follows at the end of the level, such as the results screen, does not run. Load handles this case, Save does not, and the text does not say so.",
+   "status": "fixed",
+   "change": "Save now returns bool, catches IOException and UnauthorizedAccessException, warns and returns false; the text tells the caller to show 'Progress was not saved' and retry. Proof: the old listing had no try, and File.Replace documents both exceptions. Not compiled."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "After the first restart the damaged main file has been moved aside and the game runs from the backup, so there is no main save to damage unless something was saved in between. The backup also exists only after two saves.",
+   "status": "fixed",
+   "change": "Corrupted-save test now sets a best score twice first, and another before both files are damaged. Order checked in a Python model."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "accessibility-options",
+   "problem": "The shake lasts 0.2 seconds, too short to pause by hand. Nothing in the lesson calls Bump(), and Settings is a plain property, so the Inspector shows no reducedMotion box to turn on.",
+   "status": "fixed",
+   "change": "Task says how to call Bump() from OnCollisionEnter and sets duration to 5; Settings now uses [field: SerializeField], a form module 1 already teaches. Not compiled."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "layers-raycasts-character-controller",
+   "problem": "With the lesson's values the courier settles about 0.98 units up, only 0.08 above the box. A small dip puts the ray's start inside the box, where it reports nothing, and the task shows the opposite of its pass condition.",
+   "status": "fixed",
+   "change": "Box is now 0.5 units tall. The spring settles at 1.2 - 9.81/45 = 0.98 units, so 0.9 left too little margin."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Forty hours in total is a fair estimate for someone who reuses the lesson code, but seven hours for this milestone is not: it holds three greyboxed and playtested levels, composite rebinding with reset, and five more settings on a screen that must work on three input methods.",
+   "status": "fixed",
+   "change": "Milestone is 12 hours and the brief says about 45 in total, 60 for a first project; milestones add up to 45. estimatedMinutes stays 2400: the schema rejects more, and the schema is outside this task. The brief says the listed time is too low."
+  },
+  {
+   "round": "blind answers to the changed questions",
+   "severity": "minor",
+   "where": "Two rebinding order questions",
+   "problem": "Ambiguous wording noticed by the AI reviewer answering without the key.",
+   "status": "fixed",
+   "change": "Two rebinding order questions: the last step says it follows re-enabling, so only one order is right."
+  }
+ ],
+ "executed": [
+  "Extracted all 9 debug questions and printed the keyed line of each: every line number points at the line the explanation describes.",
+  "Re-implemented in Python and ran: the Counter event log (A3 A6 B6 A10), the Stars tests (3 pass), timer formatting (1:06), hover spring settling (0.98 units), ShakeOnBump logic (rig pinned; shakes on all 600 paused frames), RouteTimer asset drift (-10 after 100 s). These are models of the logic, not runs of the C#.",
+  "Measured answer cues over 51 single-choice and scenario questions: key longest 12, key shortest 12, positions 13/12/13/13; select-all questions have 2 or 3 right answers.",
+  "Read Input System 6.7.0 source and Test Framework 1.9.0 source in an existing project package cache: rebinding defaults and exceptions, ReadValue, default actions, Test Runner menu path.",
+  "Read the reference save, courier and HUD scripts, the assembly definition and parts of the README.",
+  "Read Unity 6000.7 pages for UI comparison, Panel Renderer, navigation FAQ, LoadSceneAsync, persistentDataPath, Rigidbody, Raycast, Awaitable, Assert, domain reload and GPU instancing."
+ ],
+ "notChecked": [
+  "No C# was compiled: Unity 6000.7.0f1 is no longer installed on this Mac (only Unity Hub remains) and no other C# compiler was found. APIs were checked against documentation and package source instead, not every one individually.",
+  "Nothing was played in Unity, so runtime behaviour is from documentation and reading: physics messages, focus, whether Pause and Cancel arrive in the same frame, and gamepad behaviour with no focused element.",
+  "There are no auto-graded C# exercises, so the wrong-solution and alternative-solution test did not apply."
+ ]
+}

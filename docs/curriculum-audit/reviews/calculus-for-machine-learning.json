@@ -1,0 +1,248 @@
+{
+ "course": "calculus-for-machine-learning",
+ "reviewer": "AI review, by a reviewer separate from the one who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "full first review, then a check of the corrections by the same reviewer",
+ "scores": {
+  "technicalAccuracy": 24,
+  "educationalClarity": 19,
+  "practicalExercises": 14,
+  "assessmentQuality": 14,
+  "curriculumStructure": 9,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 5
+ },
+ "total": 94,
+ "rationale": {
+  "technicalAccuracy": "All 35 printed outputs still reproduce and every changed formula was checked numerically. No false statement found in the new text.",
+  "educationalClarity": "The contradictory mistakes and the wrong reason about the gradient are gone, and the symmetry explanation is clear. It leaves out the size of the starting weights.",
+  "practicalExercises": "All 12 solutions pass, all starters fail, and the wrong solutions that used to pass are rejected. The logistic solution still overflows at large negative z.",
+  "assessmentQuality": "The number of right answers now varies from 2 to 4, weak distractors are replaced and final:11 has one order. Changed keys and feedback agree.",
+  "curriculumStructure": "Starting weights are now taught before the capstone needs them, and lessons refer to each other consistently; the scale of those weights is not covered.",
+  "capstoneQuality": "Built from the lessons, it reached the XOR target in all 36 seeds at rate 1, and the gradient-check rule is workable. The milestone does not say how large the random weights should be.",
+  "accessibilityPresentation": "Clear headings and consistent notation; new text follows the same conventions."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 84,
+   "findings": {
+    "critical": 0,
+    "major": 5,
+    "minor": 15
+   }
+  },
+  {
+   "round": "check of the corrections",
+   "total": 94,
+   "findings": {
+    "critical": 0,
+    "major": 0,
+    "minor": 2
+   }
+  }
+ ],
+ "contentHash": "631e71aec59960c3",
+ "reviewedContentHash": "028ce302f89937a6",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "logistic-regression-cross-entropy:exercise",
+   "problem": "No test catches a wrong grad_b. The worked-example test checks only the loss and grad_w; this test uses balanced data where the correct grad_b is 0; the third test checks grad_w. Run: the reference solution with `grad_b / n` replaced by `0.0` passes all 3 tests, and so does one returning `-grad_b` (wrong sign, not averaged). One of the three requested outputs is ungraded.",
+   "status": "fixed",
+   "change": "Reproduced: grad_b replaced by 0.0, -grad_b and an unaveraged grad_b now fail. grad_b added to the worked example, plus a central-difference test in b. Starter fails, solution and a differently written solution pass."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "gradient-descent-and-step-size:exercise",
+   "problem": "The tests accept the exact bug the first hint warns about. A solution that updates `w0` in place and appends the same list object each step returns a path whose entries are all the final iterate and also changes the caller's list; it passes all 5 tests. A path whose first entry is `None` instead of w0 also passes. The tests read only the length, entry 1 of a one-step run, and the last entry.",
+   "status": "fixed",
+   "change": "Reproduced. Added a test of path entries 0 to 2 and one that the caller's w0 is unchanged. In-place, None-first and caller-mutating solutions now fail; a tuple-based correct solution passes."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "The capstone depends on random initial weights, which no lesson explains. Lesson 17's code uses rng.normal without comment, and the preceding capstone milestone starts at zero weights. Run: a zero start for XOR stays at loss 0.6931 for ever (every hidden weight gradient is 0), and an all-0.5 start stalls at 0.48 after 5,000 steps. Random starts can fail too: with 3 hidden units and learning rate 1, 56 of 60 seeds got below 0.05 in 5,000 steps; with rate 0.1, only 26 of 60 did. A learner with a correct engine can miss the target and have no taught way to tell why.",
+   "status": "fixed",
+   "change": "Built the capstone in plain Python (math and random only) from the lessons. 4 hidden units, rate 1: group gradient checks 4e-11 to 2.3e-10, loss 0.0144 after 1,000 steps and 0.0019 after 5,000, all four predictions right, under 3 s. Zero start stays at 0.6931; an all-0.5 start is at 0.486 after 2,000 steps with identical units. 60 seeds, 3 units: 56 below 0.05 at rate 1, 26 at 0.1. Added 'Starting weights' to Lesson 17, a takeaway and milestone advice."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "course",
+   "problem": "All 10 select-all questions in the course (5 module assessments, 4 lesson checks, final:6) have exactly 3 right answers out of 5 options. Counted by script. After two or three of them a learner can answer by count.",
+   "status": "fixed",
+   "change": "Counted. Now 4, 3, 2, 4, 3, 3, 4, 3, 2, 3 right answers. Options, keys, feedback and explanations changed together."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "exp-log-sigmoid-relu",
+   "problem": "This is contradicted by a direct study. Bertoin et al., 'Numerical influence of ReLU′(0) on backpropagation' (https://arxiv.org/abs/2106.12915), found that in 32-bit precision the value of ReLU′(0) changed backpropagation outputs around half of the time, with the effect systematic at 16 bits and disappearing in double precision; on ImageNet, 0 beat 1 by more than 10 points of test accuracy (two runs). The advice to use 0 is sound; the reason given is not.",
+   "status": "fixed",
+   "change": "Confirmed in the abstract of arXiv 2106.12915. Reason replaced and the study linked."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "gradients-and-directional-derivatives:check:1",
+   "problem": "Wrong reason. ∇f points uphill. For circular contours, such as x² + y² at (1, 1), ∇f = (2, 2) points directly away from the minimum, so elongation is not why the statement is false. Elongation explains why −∇f can miss the minimum. The lesson's common mistake 'Thinking the gradient points at the minimum' mixes the two in the same way.",
+   "status": "fixed",
+   "change": "Correct: the gradient points uphill. Feedback, explanation and common mistake corrected."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "gradient-descent-and-step-size",
+   "problem": "The bold text lists as a mistake something the next sentences say is true on a quadratic ('on a quadratic the loss still falls'). Each loss component is multiplied by (1 − ηλ)² < 1, so the loss is monotone for every convergent step; confirmed with η = 0.19 on the worked example. It is the iterates that are not monotone.",
+   "status": "fixed",
+   "change": "Correct: each loss component is multiplied by (1 - eta*lambda)^2 < 1. Bold text corrected."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "gradient-descent-and-step-size",
+   "problem": "The heading calls 'safe' part of the mistake and the next words say it is safe.",
+   "status": "fixed",
+   "change": "Bold text now says 'always better'."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "exp-log-sigmoid-relu",
+   "problem": "The conclusion ignores the weights, which also multiply the gradient at every layer: Lesson 17 gives δₗ = (Wₗ₊₁ᵀδₗ₊₁) ⊙ f′(zₗ). In a scalar chain with weight 8 and z = 0 the factor per layer is 8 × 1/4 = 2, so ten layers multiply the gradient by 1,024. The σ′ bound is right; 'so early layers barely learn' does not follow from it alone. Lesson 17 never returns to this.",
+   "status": "fixed",
+   "change": "Correct. Weights added to the argument in Lesson 6 (body, check explanation, takeaway) and to Lesson 17 after the recursion. Recursion checked numerically on a three-layer net (2e-11)."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "This rules out the `random` module, yet milestone gradient-checker asks for random expressions and the XOR network needs random initial weights.",
+   "status": "fixed",
+   "change": "Brief now allows math and random."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Lesson 17 defines the relative error on the norms of a parameter group; the capstone applies it to every parameter. For a single parameter it is 0/0 when both gradients are 0 (an inactive ReLU, an input of 0), and rounding swamps very small gradients. Run: correct backpropagation for a 3-unit XOR network missed 10⁻⁷ on at least one parameter in 5 of 200 random starts. No lesson covers either case.",
+   "status": "fixed",
+   "change": "Check is now per parameter group, with an absolute difference below 1e-9 where both gradients are near 0 (the central difference carries rounding noise of about 1e-11, so the suggested 1e-10 norm limit was too low). 4,000 group checks over 1,000 random starts: none above 1e-7. Lesson 17 and the requirement match."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "logistic-regression-cross-entropy:exercise",
+   "problem": "The lesson warns about log 0, but the model solution has the fault, and the warning's 'the loss is infinite' is not what Python does. Run: with w = [1], x = [40], y = 1 (a confident, correct prediction) the solution raises ValueError: math domain error, because p rounds to 1 and math.log(0) is evaluated even though its coefficient is 0. The capstone's logistic regression can hit the same error.",
+   "status": "fixed",
+   "change": "ValueError reproduced at z = 40. Stable form taught, used in the solution and required by the prompt, with a test. Agrees with the plain formula to 5e-14; its derivative matches p - y to 3e-10."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "final:11",
+   "problem": "'Remaining' excludes the output node, but the output node must be visited first so that it passes its adjoint to its parents. Followed literally, nothing would propagate.",
+   "status": "fixed",
+   "change": "Items rewritten so that the output passes its adjoint back first. This also settles the blind reader's doubt about swapping two steps."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "course",
+   "problem": "The course gives different costs for the backward pass: 'about one extra pass' here, 'typically two to three times' the forward pass in Lesson 16 and 'roughly twice the forward cost' in Lesson 17.",
+   "status": "fixed",
+   "change": "Description, Lesson 16 (body, takeaway) now say a small constant multiple. Lessons 16 and 17 share one figure that follows from counting: about twice the multiplications."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "chain-rule",
+   "problem": "The derivative of sin is never stated or derived in the course, though it promises that every derivative you are asked to trust is derived or checked. Lesson 2 shows sin(x)/x → 1 only as a table and does not use it.",
+   "status": "fixed",
+   "change": "Example replaced by (x^2 + 1)^3, checked numerically."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "backprop-and-gradient-checking",
+   "problem": "The training loop uses a learning rate of 1 without naming it. Learners who reuse the pattern in the capstone will not see that a rate was chosen; at 0.1, 5,000 steps often are not enough (see the XOR finding).",
+   "status": "fixed",
+   "change": "lr = 1.0 named and used in all four updates; printed output is unchanged."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "functions-and-limits:assessment:6",
+   "problem": "Introduces a needless symbol that looks like the step h used throughout the module; the lesson writes f(a).",
+   "status": "fixed",
+   "change": "h0 removed. Worded without 'f(a)' plus brackets that the letter-reference lint misreads."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "functions-and-limits:assessment:2",
+   "problem": "Several select-all distractors are not plausible to anyone who read the lesson: this one, 'Sorting the data by label before batching improves the estimate' (SGD check:1) and 'The gradient is perpendicular to H' (final:6).",
+   "status": "fixed",
+   "change": "All three weak distractors replaced with real misconceptions."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "derivative-rules",
+   "problem": "Lesson 6 covers exp(x) and exp(a·x) but never 2ˣ. The rewrite 2ˣ = exp(x·log 2) and its derivative 2ˣ·log 2 appear nowhere in the course (searched).",
+   "status": "fixed",
+   "change": "2^x = exp(x log 2) and its derivative added to Lesson 6; central differences agree to 4e-10."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "multivariable-chain-rule:exercise",
+   "problem": "dw2 is checked only on the worked example, where x2 = 2·x1. Run: a solution returning 2·δ·x1 for dw2 passes all 3 tests.",
+   "status": "fixed",
+   "change": "Reproduced: 2*delta*x1 for dw2 passed before. New central-difference test for dw2 fails it."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "project milestone gradient-checker",
+   "problem": "random expressions could hit log of a non-positive number or the ReLU kink",
+   "status": "fixed",
+   "change": "added one sentence on choosing inputs"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "backprop-and-gradient-checking",
+   "problem": "The text says random but not how large, and scale decides whether the capstone works. Over 400 starts each, 3 hidden units, rate 1, 5,000 steps: weights from N(0, 1) reached 0.05 in 95% of runs and uniform(−1, 1) in 99%, but standard deviation 0.1 only in 40% (4% by 2,000 steps) and 0.01 in none. At 0.01 the listed remedies fail too: 0 of 400 with 4 or 8 units at rate 1. A learner who picks 'small random weights', common advice elsewhere, is not told what is wrong. The quoted 56 of 60 also depends on N(0, 1), which is not said.",
+   "status": "fixed",
+   "change": "Proved over 200 starts, rate 1, 5,000 steps. Share below 0.05 with 3, 4 and 8 units: sd 1: 97%, 100%, 100%; sd 0.1: 38%, 51%, 80%; sd 0.01: 0%, 0%, 0%. Lesson 17 now gives the size and says the figures use standard normal weights; the XOR milestone names random.gauss(0, 1)."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "logistic-regression-cross-entropy:exercise",
+   "problem": "The loss is now stable but the solution still computes p in the form Lesson 6 warns against. Run: z = −800 with label 0, a very confident correct prediction, raises OverflowError: math range error. The prompt says the point is that a very confident prediction does not crash, and the test covers only z = +40.",
+   "status": "fixed",
+   "change": "OverflowError reproduced at z = -800. Solution uses the two-branch sigmoid of Lesson 6, the prompt asks for it, and a new test fails the one-branch form. Starter fails, solution and a differently written solution pass."
+  }
+ ],
+ "executed": [
+  "All 35 code examples that have printed output, in the sandbox: 35 of 35 match. Four plot examples run with the Agg backend.",
+  "Both predict exercises: output equals the accepted answer.",
+  "All 12 coding exercises: every reference solution passes and every starter fails; 31 deliberately wrong solutions (at least two per exercise) and at least one differently written correct solution per exercise run against the tests; every such correct solution passes.",
+  "Central differences on 23 one-variable derivatives and 17 gradients from the text, practice problems and questions, plus the logistic Hessian and the momentum limit 2(1 + β)/L: all agree. Also checked numerically: the remaining Jacobians, Hessians, second derivatives and mixed partials, the integral derivative A′(x), and the backpropagation recursion on a three-layer net with sigmoid and with ReLU.",
+  "Capstone: OR reaches 0.0093 after 1,000 steps at rate 1; XOR over 60 seeds for 3, 4 and 8 hidden units at rates 0.1 and 1; zero and constant starts; gradient check over 200 random starts.",
+  "Counted right answers per select-all question checked bold rendering with the site’s own markdown code (no stray asterisks), and compared option lengths: the key is longest in 7 of 43 single-answer questions, so no length cue."
+ ],
+ "notChecked": [
+  "The questions were read with the keys visible, so the blind lists are empty by design.",
+  "Resource links were not opened.",
+  "Lesson time estimates do not appear in the review file.",
+  "Whether two to three times the forward cost applies to the backward pass alone; the source found gives it for the whole derivative calculation."
+ ]
+}

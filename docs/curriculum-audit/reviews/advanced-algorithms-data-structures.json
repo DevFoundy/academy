@@ -1,0 +1,432 @@
+{
+ "course": "advanced-algorithms-data-structures",
+ "reviewer": "AI review, by a reviewer separate from the one who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "full first review, then a check of the corrections by the same reviewer",
+ "scores": {
+  "technicalAccuracy": 24,
+  "educationalClarity": 19,
+  "practicalExercises": 14,
+  "assessmentQuality": 14,
+  "curriculumStructure": 9,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 5
+ },
+ "total": 94,
+ "rationale": {
+  "technicalAccuracy": "All reported false statements are corrected throughout; all 28 examples reproduce and the new reference solutions match brute force.",
+  "educationalClarity": "Conditions and limits are now stated where they were missing, including gaps in the master theorem and exact solvers in practice.",
+  "practicalExercises": "18 of 21 lesson exercises are coding tasks and every wrong shortcut I tried on the changed tests now fails. Not full marks: Kahn, knapsack and the KMP failure function stay close to code printed in the lesson, and AVL, B-tree and SCC work is traced only.",
+  "assessmentQuality": "Keys and feedback agree, answer counts vary and length cues are gone; the routing question is now correct. The remaining questions are mostly recall or one-step tracing.",
+  "curriculumStructure": "Objectives now match what learners do; several structures (AVL, B-tree, SCC) are traced only.",
+  "capstoneQuality": "Testable, taught and correct, with both benchmark counts stated; it reuses engines the learner has largely written already.",
+  "accessibilityPresentation": "Consistent and readable; changed text has no broken wording."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 75,
+   "findings": {
+    "critical": 1,
+    "major": 17,
+    "minor": 17
+   }
+  },
+  {
+   "round": "check of the corrections",
+   "total": 93,
+   "findings": {
+    "critical": 0,
+    "major": 1,
+    "minor": 1
+   }
+  },
+  {
+   "round": "second check",
+   "total": 94,
+   "findings": {
+    "critical": 0,
+    "major": 0,
+    "minor": 0
+   }
+  }
+ ],
+ "contentHash": "041c5157bcdeeb73",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "critical",
+   "where": "advanced-graphs-intractability:assessment:5",
+   "problem": "The premise and the marking key are false for 80 stops in one minute. \"Exact\" does not mean enumerating tours: branch-and-cut solves instances of this size to optimality in seconds. Concorde's own benchmark table (https://www.math.uwaterloo.ca/tsp/concorde/benchmarks/bench.html, 2003, one 2.8 GHz Xeon) lists pr76 0.60 s, rat99 0.40 s, kroA100 0.31 s, ch150 0.91 s. The key point \"Exact search on 80 stops is infeasible because the number of possible tours grows factorially\" would mark down a learner who correctly proposes an exact solver, and it also teaches that a factorial search space implies no practical exact method, which the lesson itself denies for SAT.",
+   "status": "fixed",
+   "change": "Checked Concorde's benchmark table: pr76 0.60 s, kroA100 0.31 s, ch150 0.91 s, so the 80-stop premise was false. Prompt now asks about 20,000 stops and why not to rely on a proven optimum; model answer and key points rewritten; the P/NP lesson now teaches that exact solvers often handle around a hundred stops in seconds without a useful worst-case guarantee."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "sorting-lower-bound",
+   "problem": "False: 12 items need 30 comparisons. OEIS A036604 (https://oeis.org/A036604), the minimum number of comparisons to sort n elements, gives a(12) = 30, while ceil(log2 12!) = 29 is only a lower bound. n = 12 is the first case where the bound is not attainable, so the lesson picked the one row that disproves its reading of the table. The program heading (\"How many comparisons does any comparison sort need\") has the same confusion.",
+   "status": "fixed",
+   "change": "OEIS A036604 lists 30 for n = 12. Text, lead-in question, 'minimum height' sentence and the predict prompt now treat ceil(log2 n!) as a lower bound."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "balanced-search-trees",
+   "problem": "False for a range: reporting k keys takes O(log n + k), up to O(n). The B-tree lesson later says correctly that a range query is one descent plus a walk proportional to the number of results.",
+   "status": "fixed",
+   "change": "Range reporting now O(log n + k)."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "knapsack",
+   "problem": "False: the O(nW) table has (n+1)(W+1) cells and does not depend on item values at all. Large values only hurt the alternative DP over value. A learner would reject the DP for the wrong reason.",
+   "status": "fixed",
+   "change": "Table size is (n+1)(W+1). Corrected, and the text says item values do not affect it."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "string-matching",
+   "problem": "Not true for the task and code shown, which report every occurrence and verify each hit in O(m). True matches cost O(m) each whatever the prime. Run with mod 1,000,000,007, text a^n and pattern a^(n/2): verified matches cost 62,750, 250,500 and 1,001,000 character checks for n = 500, 1000, 2000, which is quadratic. The takeaway and strings-and-range-queries:assessment:4 repeat the claim.",
+   "status": "fixed",
+   "change": "Verification costs O(m) per true match. Corrected in the misconception box, check explanation, takeaway, module summary and module assessment."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "divide-and-conquer",
+   "problem": "The counter does not count single-digit products. The base case is \"x < 10 or y < 10\", so products such as 4 × 13, 7 × 15 and 3 × 11 count as one. Rerun counting digit products: 14 for 1234 × 5678 and 36 for the 8-digit case. Comparing 11 with 16 and 33 with 64 therefore compares different units.",
+   "status": "fixed",
+   "change": "Reran with digit-product counting: 14 and 36. Code, output and prose changed."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "binary-heaps:exercise",
+   "problem": "Two wrong solutions pass all five tests. (1) Sifting down one step only, with no loop: it then pops [1..10] as 1,2,3,8,7,6,5,4,9,10. No test heap is deep enough to need two swaps. (2) Array scan plus splice, which leaves an invalid heap. Sorting the array on every call also passes. The requirement \"leaving heap a valid min-heap\" is never tested.",
+   "status": "fixed",
+   "change": "Reviewer's deeper-heap test added, plus an exact-layout test, because sorting the array leaves a valid heap and would still have passed. One-step, scan and sort versions fail."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "balanced-search-trees:exercise",
+   "problem": "A solution that never checks that right-subtree keys are larger, and checks balance only at the root, passes all six tests. Both halves of the specification (whole subtree, every node) can be missed.",
+   "status": "fixed",
+   "change": "Both tests added plus a valid tree with factors of 1 and -1. Both wrong versions fail."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "greedy-algorithms:exercise",
+   "problem": "Shortest-first, the rule the lesson refutes, passes all six tests when it checks overlaps as the lesson's own greedy() does; fewest-overlaps-first also passes. The lesson's counterexample, trap B, is missing from the tests.",
+   "status": "fixed",
+   "change": "Both tests added; shortest-first and fewest-overlaps fail."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "string-matching:exercise",
+   "problem": "A broken search passes: with \"if k > 0 and ch != pattern[k]\" (one fallback) instead of \"while\", all six tests pass, yet find_all(\"aabaa\", \"aaa\") returns [2] instead of []. A naive slice-every-window search with a brute-force failure() also passes, so the linear-time requirement is untested.",
+   "status": "fixed",
+   "change": "Added the multi-fallback test and a 20,000-character failure() test that brute force cannot finish in 8 s. The prompt says the search's text-index movement is not tested, so a correct naive search with a proper failure() still passes."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "randomised-algorithms:exercise",
+   "problem": "\"return sorted(items)[k]\" passes all six tests, although the prompt forbids it and asks for rng-chosen pivots. The solution is also the lesson's function copied word for word, so the task needs no thought.",
+   "status": "fixed",
+   "change": "Exercise changed to a variant not printed in the lesson, k_smallest(items, k, rng), with a test that rng was used. sorted() fails. Compared with sorting on 20,000 random lists."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "tries:exercise",
+   "problem": "No trie is needed: replacing the starter's list with a set and keeping the scan passes all six tests. The stated goal, count_prefix in O(len(prefix)), is not tested.",
+   "status": "fixed",
+   "change": "Used a behavioural test (stored words record whether they are read during count_prefix) instead of a scale test, which would have timed out and hidden the other results. Set and slice scans fail."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "segment-trees:exercise",
+   "problem": "A class that keeps a plain list, sets self.tree = [0] * (2 * n) and returns min(self.values[left:right]) passes every test. Only the length of tree is checked.",
+   "status": "fixed",
+   "change": "Tests check tree contents before and after an update, and that query reads an internal node. The fake and a leaf scan fail."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "fenwick-trees:exercise",
+   "problem": "A plain array with an O(n) prefix loop passes all five tests, so no lowbit step is needed to complete the Fenwick exercise.",
+   "status": "fixed",
+   "change": "Tests check the tree array and that prefix(4) reads only entry 4. The plain array fails."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "course",
+   "problem": "Learners never implement several things the objectives promise. SCC, Floyd-Warshall and maximum flow have no coding task (maximum flow is a five-step ordering task), nor do AVL insertion, B-tree insertion, Huffman, Rabin-Karp or Karatsuba. For an advanced course, five of the 21 lesson exercises are predict, order or classify tasks. Several code tasks (quickselect, failure function, knapsack, Kahn) are printed almost unchanged in the lesson above them.",
+   "status": "fixed",
+   "change": "Maximum flow and Karatsuba are now coding tasks. Maximum flow matched brute-force minimum cuts on 20,000 random graphs; Karatsuba matched * on 20,000 random pairs. Quickselect is a variant. Objectives for SCC, Floyd-Warshall, AVL, B-tree and Rabin-Karp now say trace or explain. Kahn, knapsack and the failure function remain close to the lesson code."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "A correct solution as specified gives different numbers. shortest_costs must detect negative cycles, which the course does with one more pass that also checks every edge. Counting all relaxation checks gives 2450, 9900 and 39800. The expected values count only the n − 1 rounds, and the text never says so, although \"All test cases pass\" is the top rubric level.",
+   "status": "fixed",
+   "change": "Recounted: n(n-1) = 2450, 9900, 39800 with the detection pass. Both counts are now stated."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "strings-and-range-queries:assessment:3",
+   "problem": "Too strict. The lesson's own prefix() is written \"i -= lowbit(i)\", which this rejects. \"-= -i & i\", \"^= i & -i\" and \"&= ~(i & -i)\" are also correct and rejected. final:6 has the same fault with \"+= lowbit(i)\".",
+   "status": "fixed",
+   "change": "Accept lists extended in both questions with lowbit(i), reversed operands, ^= and &= ~ forms, all equivalent."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "course",
+   "problem": "All nine select-all questions have four options and exactly two right answers (counted by script). After two or three, a learner can answer by picking two, so \"select all\" stops testing each statement.",
+   "status": "fixed",
+   "change": "The nine questions now have 1, 2 or 3 right answers (two, four and three questions), with the right positions varied."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "course",
+   "problem": "Length cue. In 14 of 51 single-answer questions the key is at least 1.4 times as long as the longest wrong option, mostly in modules 4 and 5: knapsack:check:0 (109 against 42 characters), greedy-algorithms:check:0 (111/55), knapsack:check:1 (100/59), divide-and-conquer:check:1 (96/51), design-paradigms:assessment:0 (93/48), shortest-paths-general:check:0 (93/53), maximum-flow:check:0 (85/55), final:12 (80/35), final:1 (95/55), advanced-graphs-intractability:assessment:1 (92/51) and others.",
+   "status": "fixed",
+   "change": "All 14 keys at 1.4 times or more were shortened, or their distractors lengthened; the highest ratio is now 1.33. Reasons moved to feedback."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "binary-heaps",
+   "problem": "Out of date. Python 3.14 added heapify_max, heappush_max, heappop_max, heappushpop_max and heapreplace_max (https://docs.python.org/3/library/heapq.html). Negation also fails for non-numeric priorities. The takeaway repeats it.",
+   "status": "fixed",
+   "change": "Python docs confirm the _max functions were added in 3.14. Text and takeaway updated; negation kept for older versions."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "dynamic-programming-method",
+   "problem": "Git does not promise the shortest script by default. https://git-scm.com/docs/git-diff describes myers, the default, as \"the basic greedy diff algorithm\" and has a separate minimal option to \"make sure the smallest possible diff is produced\".",
+   "status": "fixed",
+   "change": "git-diff docs call myers 'the basic greedy diff algorithm' and offer a separate minimal option. Text softened."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "dynamic-programming-method",
+   "problem": "The only LCS code in the lesson body does not meet this: it memoises strings and concatenates them in each state, so both time and memory gain a factor of up to min(m, n).",
+   "status": "fixed",
+   "change": "Added the cost of building strings in the memoised lcs."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "dynamic-programming-method",
+   "problem": "Backwards: the script for shorter prefixes comes first and the last edit follows.",
+   "status": "fixed",
+   "change": "Changed to 'begins with ... followed by one last edit or match'."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "knapsack",
+   "problem": "The table has about nW cells, so squaring W multiplies it by W, not to its square (n²W²).",
+   "status": "fixed",
+   "change": "Now: the table grows by a factor of about W."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "recurrences-master-theorem",
+   "problem": "The commonest gap is left out: f(n) can fall between the cases, as in 2T(n/2) + n log n, although the lesson says it covers general f(n). The following tree argument (deepest path log base 3/2) also shows only the upper bound, not Θ.",
+   "status": "fixed",
+   "change": "Added the gap example 2T(n/2) + n log n = Theta(n log^2 n), and the lower-bound half of the unequal-split argument."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "recurrences-master-theorem:exercise",
+   "problem": "A floating-point logarithm solution passes all six tests, so the instruction is not checked.",
+   "status": "fixed",
+   "change": "Added 125 = 5^3 and 5^40 plus or minus 1; plain and tolerant logarithm versions fail."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "union-find:exercise",
+   "problem": "A version with neither path compression nor union by rank passes this and every other test, so the name claims something the test does not check.",
+   "status": "fixed",
+   "change": "Renamed the test and added a 20,000-item one. Unoptimised versions in both link directions exceed 8 s natively; the prompt warns of this."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "string-matching",
+   "problem": "rabin_karp crashes when the text is shorter than the pattern: rabin_karp(\"ab\", \"abc\") raises IndexError (run). The exercise asks learners to handle exactly this case.",
+   "status": "fixed",
+   "change": "Guard added. Matches brute force on 20,000 random inputs, including short texts."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "minimum-spanning-trees",
+   "problem": "The Kruskal code uses path halving without rank or size, which gives only logarithmic amortised bounds; the union-find lesson says the near-constant bound needs both. The link also leads to this course's own front page.",
+   "status": "fixed",
+   "change": "Union by size added to the lesson's Kruskal code, so the near-constant bound holds; link replaced with 'union-find (module 2)'. Totals match brute-force spanning trees on random graphs."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "minimum-spanning-trees",
+   "problem": "The column is headed \"Prim (binary heap)\". On a dense graph that version costs O(V² log V), the same as Kruskal. The dense-graph advantage belongs to the array version, O(V²), which the lesson never mentions.",
+   "status": "fixed",
+   "change": "Cell corrected and the O(V^2) array version of Prim mentioned."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "minimum-spanning-trees:check:0",
+   "problem": "When all weights differ this must be true of a skipped edge, so it is a second defensible answer.",
+   "status": "fixed",
+   "change": "Option replaced with 'It is lighter than some edge kept so far', with new feedback. Prompt unchanged."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "segment-trees",
+   "problem": "Inconsistent with the text above it, which says the layout uses exactly 2n slots, and with the Fenwick lesson's table (2n to 4n).",
+   "status": "fixed",
+   "change": "Changed to 2n to 4n."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "balanced-search-trees:check:0",
+   "problem": "In this scenario it is impossible: a balance factor of +2 with a left subtree of height 2 means 50 has no right child to lift.",
+   "status": "fixed",
+   "change": "Feedback replaced: 50 has no right child."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "divide-and-conquer",
+   "problem": "Only true if the points are also kept in y-order (presorted or merged on the way up). Sorting the strip at each level gives O(n log² n). The step is not mentioned.",
+   "status": "fixed",
+   "change": "Added the condition that points are kept in y-order."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "final:9",
+   "problem": "The stem never says what the tree weights are. The key holds only if they are maintenance costs; with road lengths, usual for a map, it is false.",
+   "status": "fixed",
+   "change": "Stem now names yearly maintenance cost as the weight and asks which roads could be given up."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "info",
+   "where": "all changed exercises",
+   "problem": "Verification",
+   "status": "fixed",
+   "change": "Each reference solution and a differently written correct solution matched brute force on random small inputs; every accepted blank was checked for i = 1..1024."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "advanced-graphs-intractability:assessment:3",
+   "problem": "Needed the lesson's network from memory",
+   "status": "fixed",
+   "change": "Edge list added to the module question."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "union-find",
+   "problem": "Exact link counts had no code or seed",
+   "status": "fixed",
+   "change": "Simulated about 1.99 million against 3,997; text now gives rounded figures."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "analysis-toolkit:assessment:4",
+   "problem": "Reader asked for equivalent forms",
+   "status": "fixed",
+   "change": "The named forms were already accepted; two more added."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "binary-heaps:check:1",
+   "problem": "Reader noted the 0-based assumption",
+   "status": "fixed",
+   "change": "Answer is 5 either way; explanation now states the root is at index 0."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "string-matching:check:0",
+   "problem": "Reader doubted the 'miss real matches' option",
+   "status": "fixed",
+   "change": "Rejected: equal strings always have equal hashes, so real matches are never missed, verified or not."
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "divide-and-conquer:exercise",
+   "problem": "Two solutions that skip Karatsuba pass all six tests. Keeping ac and bd recursive but writing mid = a * d + b * c breaks the rule on * and removes the step being taught, yet it makes only 16 calls to small, under the limit of 200. Calling small(1, 1) once and returning x * y also passes. The prompt tells learners the tests can see how many products they use, but only an upper limit is checked.",
+   "status": "fixed",
+   "change": "Proved: mid = a*d + b*c and small(1, 1) plus x*y both passed. Fixed call limits depend on the base case, so the test now compares calls at 24 and 192 digits. Measured growth: sound versions 26 to 50 times, two products 8 to 10, four products 62 to 85; the test accepts 15 to 56. Tried five split points, six base cases, the (a + b) and |a - b| forms, and skipping zero products: every sound version that terminates passes, every two- and four-product version fails, and so do both shortcuts. The small() test now uses 7 x 8 so smaller base cases pass. The prompt states the growth being tested."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "maximum-flow:exercise",
+   "problem": "The prompt requires Edmonds-Karp, but nothing checks for BFS. Depth-first versions, both recursive and with a stack, pass all eight tests including this one, because fixed-order DFS also needs few rounds on this network.",
+   "status": "fixed",
+   "change": "Test renamed 'handles large capacities'; the prompt says the tests check the flow value, not how each path is chosen."
+  }
+ ],
+ "promptChanges": [
+  {
+   "where": "advanced-graphs-intractability:assessment:5",
+   "note": "Module assessment, not a lesson check: 80 stops became 20,000 (critical finding)."
+  },
+  {
+   "where": "advanced-graphs-intractability:assessment:3",
+   "note": "Module assessment, not a lesson check: the network is now given in the question."
+  },
+  {
+   "where": "final:9",
+   "note": "Scenario text only: weights and the user's question made explicit."
+  }
+ ],
+ "executed": [
+  "All 28 Python examples with printed output: every output matches exactly.",
+  "All 16 code exercises: starters fail, reference solutions pass; all three predict keys match.",
+  "About 30 wrong or shortcut solutions against the exercise tests, and three correct ones written differently. The two full alternatives passed; a knapsack returning a list instead of the requested pair was rejected, which is fair.",
+  "Brute-force comparison on random small inputs of every algorithm in the lessons and exercises: master-theorem classifier, quickselect, quicksort, heapify, heap pop, AVL insert and check, union-find, trie, segment trees (sum, min), Fenwick, KMP, Rabin-Karp, interval scheduling, edit distance, LCS, knapsack, Karatsuba, Kahn, Kosaraju, Kruskal, Prim, Dijkstra, Bellman-Ford, Floyd-Warshall, Edmonds-Karp with its minimum cut, vertex cover (exact and 2-approximation). No mismatches.",
+  "Prose counts: heapify swaps 1013 and 65,519 confirmed; union-find 2.0 million against 3,998 links confirmed for order of magnitude (seed not given).",
+  "Capstone test cases recomputed; all match except the relaxation-check counts when the detection pass is counted.",
+  "New tests proposed for quickselect, heapPop, Fenwick, segment tree, KMP, dominant, is_avl and max_meetings run against the reference.",
+  "Script counts of select-all keys and option lengths."
+ ],
+ "notChecked": [
+  "The exact figure 2,014,911 for naive union-find (no code or seed given)",
+  "Huffman coding: the lesson gives no code; the 23-bit total was checked by hand only",
+  "How the live site normalises typed answers, shuffles options and limits exercise run time",
+  "Rendering on the live site",
+  "Claims about named systems (Linux FIB trie, rsync, NTFS/Btrfs/XFS, GMP, CPython thresholds, Two-Way in str.find) were judged from knowledge, not looked up"
+ ]
+}

@@ -1,0 +1,191 @@
+{
+ "course": "study-group-conflict-resolution",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 22,
+  "educationalClarity": 19,
+  "practicalExercises": 14,
+  "assessmentQuality": 14,
+  "curriculumStructure": 10,
+  "capstoneQuality": 10,
+  "accessibilityPresentation": 5
+ },
+ "total": 94,
+ "rationale": {
+  "technicalAccuracy": "Triage now routes bullying and continued unwanted behaviour to conduct, but the rewritten ladder makes permanent removal mandatory for a broad class of behaviour and its at-risk line omits emergency services.",
+  "educationalClarity": "Triage, table and key box now agree; the removal rule sits uneasily with the lesson's own proportionality factors.",
+  "practicalExercises": "Exercise, body and template now agree, though the explanation teaches that any sharing of private information means removal.",
+  "assessmentQuality": "The duplicate item, stale feedback and length cues are fixed; one check explanation repeats the over-rigid removal rule.",
+  "curriculumStructure": "Prevention to moderation to limits builds logically on the stated prerequisite, with module assessments and a review lesson.",
+  "capstoneQuality": "The milestone now matches the requirement's version number and review date; nothing left to fault.",
+  "accessibilityPresentation": "Plain language, consistent headings, tables and templates; no formatting faults found."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 87,
+   "findings": {
+    "critical": 0,
+    "major": 3,
+    "minor": 6
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 91
+  },
+  {
+   "round": "check of the corrections",
+   "total": 94
+  }
+ ],
+ "contentHash": "c1534901391979d7",
+ "reviewedContentHash": "83ff6b1c3b19e3ca",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "unrecorded",
+   "where": "",
+   "problem": "major, conflict-conduct-or-safeguarding: triage question 6 'Is it repeated after being addressed, or a serious breach' makes ordinary repeated lateness a conduct case.",
+   "status": "fixed",
+   "change": "Q6 is now a serious breach, or a breach continued after a formal warning; added that ordinary slips stay with conflict tools. Template, key term, explain and takeaway updated. All classify items still route correctly."
+  },
+  {
+   "round": 1,
+   "severity": "unrecorded",
+   "where": "",
+   "problem": "major, conflict-conduct-or-safeguarding: 'significant power imbalance' alone routes to conduct.",
+   "status": "fixed",
+   "change": "Q5 example is now tutor and student; yes routes to do not facilitate and ask the organiser or designated contact. Template updated."
+  },
+  {
+   "round": 1,
+   "severity": "unrecorded",
+   "where": "",
+   "problem": "major, what-conflict-is:check:1: option 'quiet withdrawal does more damage' is marked wrong but the body says quiet conflict is often more damaging.",
+   "status": "fixed",
+   "change": "Body now says quiet conflict is easy to miss and can do real damage."
+  },
+  {
+   "round": 1,
+   "severity": "unrecorded",
+   "where": "",
+   "problem": "minor, de-escalating-in-the-moment: scenario uses slow mode to pause a thread for 12 hours.",
+   "status": "fixed",
+   "change": "She temporarily locks the thread."
+  },
+  {
+   "round": 1,
+   "severity": "unrecorded",
+   "where": "",
+   "problem": "minor, escalation-and-confidentiality: online, no instruction to ask where the person is.",
+   "status": "fixed",
+   "change": "Added to the bullet and the escalation template."
+  },
+  {
+   "round": 1,
+   "severity": "unrecorded",
+   "where": "",
+   "problem": "minor, project: safeguarding role-play has no rule on who plays, consent, stopping or debrief.",
+   "status": "fixed",
+   "change": "Adults only, topics told beforehand, may decline or stop, talk afterwards, written route offered; milestone and test case say adult volunteer."
+  },
+  {
+   "round": 1,
+   "severity": "unrecorded",
+   "where": "",
+   "problem": "minor, project: ladder check needs two readers, so a solo learner cannot meet it.",
+   "status": "fixed",
+   "change": "Check now tests written criteria; second reader optional."
+  },
+  {
+   "round": 1,
+   "severity": "unrecorded",
+   "where": "",
+   "problem": "minor, project: rubric grades owners, review date and two-minute lookup that no requirement asks for.",
+   "status": "fixed",
+   "change": "Appended a tenth requirement; rubric wording aligned."
+  },
+  {
+   "round": 1,
+   "severity": "unrecorded",
+   "where": "",
+   "problem": "minor, course: many distractors are absurd or absolute, so checks pass without the course.",
+   "status": "fixed",
+   "change": "Replaced throwaway options with near-misses and matching feedback. Prompts and keys unchanged (diffed); assessment lint passes. Not re-tested blind."
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "conflict-conduct-or-safeguarding",
+   "problem": "Unwanted behaviour aimed at a person that continues after they ask for it to stop, not tied to a protected characteristic and not yet formally warned, answers 'no' to all six questions, so the template says 'ordinary conflict: use the conflict toolkit'. The same lesson's table lists bullying and repeated serious breaches as conduct issues, and check:0 explains that repeated unwanted behaviour after being asked to stop is a conduct issue.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "conflict-conduct-or-safeguarding",
+   "problem": "The table lists private-information sharing and misconduct allegations as conduct issues, but no triage question names either, so the quick template can send them to 'ordinary conflict'.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "the-moderation-ladder:exercise",
+   "problem": "The lesson body says such behaviour 'can go straight to a timeout or removal'; the exercise states removal as the only route, and the capstone asks for one clear starting rung for these examples.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:12",
+   "problem": "The option it answers now says all the moderators may be told; the feedback is about other members, left over from the earlier option.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:0",
+   "problem": "Same case, same move and near-identical key as understanding-conflict:assessment:0.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:3",
+   "problem": "The key (114 characters) is far longer than the distractors (33 to 78), so it can be picked by length; final:8 has the same cue (119 against 41 to 86).",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The new requirement and the Usability rubric require a version number and a review date; this milestone check accepts either a number or a date.",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "major",
+   "where": "community-moderation",
+   "problem": "This now reads as mandatory permanent removal (previously 'can go straight to a timeout or removal'), including for any sharing of private information whatever the intent or harm, with no interim restriction while the two people who decide removal confer. It sits against the lesson's severity, repetition and impact test and the Covenant's 'may be skipped'. The template, exercise explanation, check:1 explanation and takeaway repeat it.",
+   "status": "fixed",
+   "change": "Straight to removal now covers private information shared on purpose or in a way that puts someone in danger. The content is hidden and posting paused while two people confirm. A careless or minor breach is hidden, the person affected is told, and the rung is chosen by severity, repetition and impact. Body, template, example, classify item and explanation, check:1 feedback and explanation, takeaway and the module assessment feedback now agree."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "community-moderation",
+   "problem": "Neither this sentence nor the template line says to call emergency services first if the member is in immediate danger, as the course's triage and escalation material does.",
+   "status": "fixed",
+   "change": "Body and template line now say to call emergency services first if the member is in immediate danger, then tell the designated contact."
+  }
+ ],
+ "couldNotVerify": [
+  "The Samaritans wording on asking directly was not re-fetched",
+  "Cited meta-analysis findings were checked from knowledge, not re-fetched",
+  "Changed safeguarding wording still needs confirmation by a safeguarding lead"
+ ]
+}

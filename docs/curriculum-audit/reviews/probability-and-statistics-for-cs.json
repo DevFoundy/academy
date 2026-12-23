@@ -1,0 +1,409 @@
+{
+ "course": "probability-and-statistics-for-cs",
+ "reviewer": "AI review, by a reviewer separate from the one who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "full first review, then a check of the corrections by the same reviewer",
+ "scores": {
+  "technicalAccuracy": 24,
+  "educationalClarity": 18,
+  "practicalExercises": 13,
+  "assessmentQuality": 14,
+  "curriculumStructure": 9,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 5
+ },
+ "total": 92,
+ "rationale": {
+  "technicalAccuracy": "All 49 lesson blocks behave as printed and the changed figures recompute. The recurrence limit and the addition rule are now stated correctly; one approximation note is too narrow.",
+  "educationalClarity": "p-values, intervals and causation are worded carefully. The sample-size section now names its two-sided test and where its inputs come from.",
+  "practicalExercises": "All 13 official solutions pass and the wrong versions tried now fail, except the library variance, which the prompt says is on trust. A few exercises, such as covariance and the PMF of the smaller face, stay close to code shown in the lesson.",
+  "assessmentQuality": "No wrong key; select-all counts vary from 1 to 4; the faulty feedback is corrected and options do not stand out by length.",
+  "curriculumStructure": "Sample size is now taught where it is needed and the prerequisites are honest about quicksort and NumPy.",
+  "capstoneQuality": "Expected values and the permutation tolerance recompute, the dispersion result is explained and the rubric matches the brief.",
+  "accessibilityPresentation": "Formatting is consistent in the source and charts have text explanations."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 83,
+   "findings": {
+    "critical": 0,
+    "major": 8,
+    "minor": 24
+   }
+  },
+  {
+   "round": "check of the corrections",
+   "total": 91,
+   "findings": {
+    "critical": 0,
+    "major": 1,
+    "minor": 6
+   }
+  },
+  {
+   "round": "second check",
+   "total": 92,
+   "findings": {
+    "critical": 0,
+    "major": 0,
+    "minor": 1
+   }
+  }
+ ],
+ "contentHash": "d017c171e555b356",
+ "reviewedContentHash": "a0272a884a89d7cb",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "statistical-inference:assessment:2",
+   "problem": "The feedback says the opposite of the truth. A small p-value is comparatively strong evidence against H₀, not 'small evidence'. A learner who picked 'p = 0.01 is too large' is told the evidence is small, which supports the wrong option.",
+   "status": "fixed",
+   "change": "p = 0.01 is now called a small p-value that counts as evidence against H0; the fault is the interpretation."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "markov-chebyshev-bounds:exercise",
+   "problem": "The ordering exercise has two valid answers. Item 2 (E[Y] = σ²) and item 3 (the event is the same as Y ≥ k²σ²) both depend only on item 1 and not on each other. The proof is equally correct with them swapped, but a fixed order marks that wrong.",
+   "status": "fixed",
+   "change": "Steps 2 and 3 both depend only on step 1; merged, leaving one valid order. Other order questions checked; final:13 also overlapped and was merged."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "estimators-bias-maximum-likelihood:exercise",
+   "problem": "The official solution multiplies raw likelihoods, which the lesson says to avoid because they are tiny. It underflows at ordinary sample sizes: run, mle_grid(600, 2000), mle_grid(1000, 2000) and mle_grid(3000, 10000) all return 0.0 instead of 0.3, 0.5 and 0.3. The log-likelihood taught in the lesson crashes on the prompt's grid, because the grid includes 0 and 1: 'ValueError: math domain error' in all three tests.",
+   "status": "fixed",
+   "change": "Raw likelihood underflows at n=2000 (reproduced). Grid 0.001-0.999, log-likelihood, tests for 600/2000 and k=0. Raw-likelihood and k/n versions now fail."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "ab-tests-permutation-bootstrap:exercise",
+   "problem": "The tests do not check that a permutation is performed. Replacing the shuffle with rng.choices(pooled, k=len(a)) and rng.choices(pooled, k=len(b)), which is resampling with replacement, passes all five tests. That is the permutation/bootstrap confusion the module assesses twice. A version that splits the pool in half instead of at len(a) also passes, because every test uses equal group sizes.",
+   "status": "fixed",
+   "change": "Exercise takes any statistic and unequal groups. Exact p values 1/4, 3/56, 17/56 found by enumeration. With-replacement, split-in-half, one-sided and mean-instead-of-median versions fail; a different shuffler and other seeds pass."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "law-of-large-numbers-monte-carlo:exercise",
+   "problem": "standard_error is tested at one point, p = 0.5, where wrong formulas agree. Run: p/√n and 0.5/√n both pass every test. The first drops the variance formula completely.",
+   "status": "fixed",
+   "change": "Tests added at (0.1, 3600) and (0.2, 10000); p/sqrt(n) and 0.5/sqrt(n) now fail."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "course",
+   "problem": "Many coding exercises ask for code already printed in the same lesson, often tested on the same numbers. Examples: p_collision, p_spam (all three worked messages are tests), expected_comparisons, poisson_pmf with the running CDF, riemann, the π loop, the binomial tail sums with continuity correction, and this function, which is the exercise answer apart from its name. The variance 'predict' exercise asks for 7/2 91/6 35/12, all stated in that lesson. A learner can pass by copying, so the exercises give little evidence of skill.",
+   "status": "fixed",
+   "change": "Reworked nine exercises: smallest n for a collision target, three-class log-space naive Bayes, comparisons involving one element, weighted-variable predict, Poisson capacity at large rates, quantile from areas, ball volume with scaled SE, two-sided binomial interval, permutation test for any statistic. Starters fail, solutions pass, differently written solutions pass, wrong ones fail."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "course",
+   "problem": "All 10 select-all questions in the course have exactly 3 correct options out of 5 (counted by script). After two or three a learner can use 'pick three' instead of judging each statement.",
+   "status": "fixed",
+   "change": "Right-answer counts are now 4,2,2,3,2,4,2,3,4,1. Options, keys, feedback and explanations reread together. No check prompt changed."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "ab-tests-permutation-bootstrap",
+   "problem": "The lesson, its takeaways, final:13 and the model answer of statistical-inference:assessment:7 all tell learners to run a larger experiment with a sample size fixed in advance. The course never shows how to choose that size. Power gets one sentence. The worked example says the trial was 'too small to detect a 7-point lift reliably' without a number; by normal approximation its power is about 49%.",
+   "status": "fixed",
+   "change": "Added a sample-size section, objective, key term and practice problem. 416 per group; power at 200 is 0.493 by normal approximation, 0.496 exact, confirmed by simulation. Used in the worked example and the model answer."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "confidence-intervals",
+   "problem": "The example breaks the rule in the sentence before it: k = 7 is below 10, and nothing says so. Exact coverage of this interval at n = 50, p = 0.14 is 0.926. The rule is also optimistic: exact coverage is 0.932 at n = 100, p = 0.1 and 0.927 at n = 1,000, p = 0.01, where the expected k is 10. Brown, Cai and DasGupta (2001) report erratic Wald coverage and say textbook safety rules cannot be trusted: https://www.doi.org/10.1214/SS/1009213286",
+   "status": "fixed",
+   "change": "Exact coverage recomputed: 0.926, 0.932, 0.927. Guidance and takeaway softened, k = 7 flagged as below the guide, Wilson interval named."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "ab-tests-permutation-bootstrap",
+   "problem": "Overstated causal wording, repeated in the takeaway ('lets an A/B difference be read as an effect'). An observed difference is the effect plus chance, as this lesson's own non-significant 0.07 shows. The claim also needs users not to influence each other, and no difference in drop-out or logging between the groups.",
+   "status": "fixed",
+   "change": "Lesson opening and takeaway reworded: unbiased estimate, chance, interference and unequal loss or logging."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "ab-tests-permutation-bootstrap",
+   "problem": "The lesson does not explain why two tests of the same data give 0.053 and 0.072. Learners will ask. The gap is discreteness: the z-test here has no continuity correction. With one, the normal approximation to the permutation distribution gives 0.073.",
+   "status": "fixed",
+   "change": "Explanation added, with a corrected figure: the continuity-corrected p is 0.0725, so the text says about 0.072, not the review's 0.073."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "ab-tests-permutation-bootstrap",
+   "problem": "The bootstrap is presented with no limits. It is unreliable for small samples, for extremes such as the maximum, and for dependent observations. Percentile intervals can also undercover for small skewed samples.",
+   "status": "fixed",
+   "change": "Limits added: independence, sample size, extremes."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "statistical-inference:assessment:2",
+   "problem": "The keyed option describes the p-value as P(data ∣ H₀). The course defines it as P(data at least this extreme ∣ H₀), and hypothesis-tests-p-values:check:0 tests that wording. The key is still the only defensible answer.",
+   "status": "fixed",
+   "change": "Option reworded; the same loose wording in hypothesis-tests check 0 feedback also corrected."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "statistical-inference:assessment:7",
+   "problem": "The model answer drops 'or larger, in either direction'. The p-value is for a result at least this extreme, the distinction the module insists on.",
+   "status": "fixed",
+   "change": "Model answer now says at least this large, in either direction."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "bernoulli-binomial-geometric-poisson",
+   "problem": "The definition omits the constant-rate condition. The lesson then blames excess variance on independence alone ('the independence assumption is failing'). A rate that varies by minute also inflates the variance while arrivals within each minute stay independent, as in the capstone's own stretch task.",
+   "status": "fixed",
+   "change": "Constant average rate added in lesson, key term and takeaway; the common mistake names a changing rate or dependence."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "bernoulli-binomial-geometric-poisson:exercise",
+   "problem": "The prescribed formula fails at realistic loads. Run: capacity(100, 0.01) gives 124, but 150, 200 and 1000 raise 'OverflowError: int too large to convert to float'. The lesson presents this as capacity planning and gives no limit.",
+   "status": "fixed",
+   "change": "Limit of the direct formula, recurrence and log form added. Exercise tests capacity(200, 0.01) = 234 and capacity(400, 0.001) = 463, checked with 60-digit decimals; the direct formula fails them."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "discrete-random-variables:assessment:0",
+   "problem": "There are only 2 such pairs, (3, 1) and (3, 2). Getting 3/36 also needs (3, 3).",
+   "status": "fixed",
+   "change": "Feedback now says a second die of at most 3."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "final:9",
+   "problem": "Dividing by n gives SE = 16/64 = 0.25, z = 12 and a probability that is 0 to any printed precision, not 0.001. A value of 0.001 needs z ≈ 3.09. The option does not match the mistake described.",
+   "status": "fixed",
+   "change": "Option is now 'Almost 0', with z = 12 in the feedback."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "final:12",
+   "problem": "0.46 holds for independent tests; it is not an upper limit. The question does not say the metrics are independent, and under dependence the probability can reach 12 × 0.05 = 0.60.",
+   "status": "fixed",
+   "change": "Independence condition added in both feedback entries and in the hypothesis-test takeaway."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "central-limit-theorem:check:2",
+   "problem": "Nobody would pick this option, so the question really has three choices.",
+   "status": "fixed",
+   "change": "Option replaced with the believable mistake that the CLT needs normal data."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "central-limit-theorem",
+   "problem": "k − 0.5 is right only for P(X ≥ k). P(X ≤ k) and P(X > k) need k + 0.5. Every example is of the first kind, so the takeaway will be misapplied. Solution 3 then approximates P(count > 14,640) with no correction and no comment.",
+   "status": "fixed",
+   "change": "Lesson, takeaway and solution 3 give both directions; corrected value 0.0225 confirmed. The exercise now tests both ends."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "central-limit-theorem",
+   "problem": "True for positive correlation only. Negative covariance makes the variance of the mean smaller, by the course's own formula for Var(X + Y).",
+   "status": "fixed",
+   "change": "Now says positively correlated."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "bayes-theorem-naive-bayes",
+   "problem": "No log-space classifier is shown. The code only compares 1e-5 ** 80 with 80 × log(1e-5). The exercise solution multiplies probabilities too, so the practice the lesson recommends, and probability-foundations:assessment:4 tests, is never implemented.",
+   "status": "fixed",
+   "change": "Sentence corrected; the exercise builds the log-space classifier and tests a 600-word ticket."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "sample-spaces-events-axioms:exercise",
+   "problem": "The prompt requires an exact Fraction but the tests do not check it. Returning the float hits/36 passes all five.",
+   "status": "fixed",
+   "change": "Exact Fraction test added; the float version fails."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "confidence-intervals:exercise",
+   "problem": "The multiplier parameters are not tested. Versions that hard-code 1.96 in prop_ci, or 2.262 in mean_ci, pass every test.",
+   "status": "fixed",
+   "change": "Tests added for a 1.645 proportion multiplier and a 1.96 mean multiplier on varied data; hard-coded versions fail."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "bayes-theorem-naive-bayes:exercise",
+   "problem": "No test has a repeated word. A solution that loops over set(message.split()), counting each word once, passes, although the prompt says 'for each word w of the message'.",
+   "status": "fixed",
+   "change": "Repeated-word test added ('reset reset my'); the set() version fails."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "course",
+   "problem": "The expectation lesson builds on a course that is not in the prerequisites, which list only discrete-mathematics and python-for-beginners. NumPy is used in most lessons, including fancy indexing with np.add.at, and is neither listed nor introduced.",
+   "status": "fixed",
+   "change": "Quicksort listed as helpful, not required, and recapped in the lesson. NumPy stated as optional with a short reading guide, and np.add.at explained. The prerequisite course list is unchanged."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "sample-spaces-events-axioms",
+   "problem": "Not fully true for the NumPy blocks. NumPy promises the same stream only on the same build, environment and machine: https://numpy.org/doc/stable/reference/random/compatibility.html. Learners may see different digits from the printed output and think they made a mistake.",
+   "status": "fixed",
+   "change": "Note added that NumPy streams may change between versions."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "course",
+   "problem": "Several scored questions repeat an item already solved in the lesson with the same numbers: this check (practice problem 3), ab-tests-permutation-bootstrap:check:2 (practice problem 1), continuous-random-variables:assessment:6 (P(X ≤ 1) = 1/4 is stated in the lesson) and two pairs in probability-foundations:assessment:3 (in the classify exercise). They test recall.",
+   "status": "fixed",
+   "change": "Practice numbers changed (5 and 12 ms; 40/250 v 55/250), the lesson's 3/4 ms example changed, triangle question now asks P(X <= 0.5) = 1/16, repeated dice pairs replaced. Check prompts kept."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The ratio is 1.055 with standard error √(2/3599) ≈ 0.024, about 2.3 standard errors above 1 (two-sided p ≈ 0.02). A learner who tests this with the course's own methods gets a 'significant' result that the expected answer does not mention.",
+   "status": "fixed",
+   "change": "Ratio 1.055, SE 0.024, 2.3 SE recomputed from the generator and added."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The range does not fit the sentence before it ('within about 0.001') or the simulation error. The SE is √(0.0011 × 0.9989/10,000) ≈ 0.00033, so 0.003 is nearly 6 SE away and would point to a bug. A reference run with random.Random(7) gave 0.0014.",
+   "status": "fixed",
+   "change": "SE 0.00033 confirmed. Range set to 0.0002 to 0.0021; the review's lower limit of 0.0003 is not 3 SE below 0.0011."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The 'proficient' level for Communication allows what the brief forbids: 'Every number in the report must be produced by your code.'",
+   "status": "fixed",
+   "change": "Untraced numbers moved from proficient to developing."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "final:13",
+   "problem": "Assigning users and collecting outcomes overlap in practice (reader's note)",
+   "status": "fixed",
+   "change": "Merged into one step"
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "counting-based-probability:exercise",
+   "problem": "New fault. The official solution is wrong for an input the prompt allows. With target = 1 a certain collision needs m + 1 keys, as the last test's name says. Floating-point rounding stops the loop early: it returns 48 for m = 50, 74 for m = 100, 153 for m = 365 and 262 for m = 1,000. The only test with target = 1 uses m = 10, where it happens to work.",
+   "status": "fixed",
+   "change": "Proved: the old solution returned 48 for m = 50 at target 1. It also failed exact ties, returning 3 instead of 2 for (10, 0.1). The prompt now allows m from 1 to 1,000,000 and targets from 0.001 to 0.999 and asks for a 1e-12 tolerance, which the solution uses. Compared with exact fractions on 61,659 (m, target) pairs and with 60-digit decimals for m up to 1,000,000: no mismatch. Tie and one-bucket tests added."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "ab-tests-permutation-bootstrap",
+   "problem": "The sample-size section does not say that 1.96 belongs to a two-sided test. This course teaches 1.645 for one-sided 95%, so the reader needs to know. It also does not say that p_A and p_B are planning guesses.",
+   "status": "fixed",
+   "change": "Says two-sided; p_A comes from past data and p_B = p_A + d."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "bernoulli-binomial-geometric-poisson",
+   "problem": "The recurrence is offered for any λ beyond 100, but e^(−λ) underflows to 0.0 at about λ = 746. Every later term is then 0. Run at λ = 1,000, P(X = 1000) comes out as 0.0, and a capacity loop would never finish. The exercise's limit of 500 hides this.",
+   "status": "fixed",
+   "change": "Recurrence limit of about 700 stated, with the underflow as the reason; log form beyond it."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The lower limit does not match the arithmetic: 0.0011 − 3 × 0.00033 ≈ 0.0001. The upper limit is right.",
+   "status": "fixed",
+   "change": "Settled by simulation, not with the proposed 0.0001. The reported value (c + 1)/(B + 1) averages 0.0012 with SD 0.00033 over 30,000 simulated runs, so 3 SDs give 0.0002 to 0.0022. In 200,000 further draws 99.8% fell in that range. The old lower limit was right and the upper one is now 0.0022. 96 full runs with random.Random(seed) gave 0.0006 to 0.0020."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "sample-spaces-events-axioms",
+   "problem": "This now disagrees with the new feedback in check:1, which rightly says equality holds only when P(A ∩ B) = 0. Overlapping events whose overlap has probability 0 also add.",
+   "status": "fixed",
+   "change": "Now says only when P(A ∩ B) = 0, as it is for disjoint events."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "estimators-bias-maximum-likelihood:exercise",
+   "problem": "The rule is not checked, and I missed this in my first review. statistics.variance passes every test, and the starter code itself imports statistics.",
+   "status": "fixed",
+   "change": "statistics import removed from the starter; the prompt says the rule is on trust."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "law-of-large-numbers-monte-carlo:exercise",
+   "problem": "A solution that ignores the seed argument and always uses random.Random(0) passes every test. The same is true of the permutation-test exercise. I missed this in my first review.",
+   "status": "fixed",
+   "change": "Different-seeds test added to the ball-volume and permutation exercises; versions using random.Random(0) now fail both."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "ab-tests-permutation-bootstrap",
+   "problem": "The edit moved the normal-approximation note from all the figures to the 0.49 alone. The formula and the 416 use the same approximation, which the text no longer says. The number itself is sound: exact power at 416 is 0.802.",
+   "status": "fixed",
+   "change": "The text says all the figures, including the 416, use the normal approximation."
+  },
+  {
+   "round": "blind answers to the changed questions",
+   "severity": "minor",
+   "where": "statistical-inference",
+   "problem": "Ambiguous wording noticed by the AI reviewer answering without the key.",
+   "status": "fixed",
+   "change": "statistical-inference:assessment:3: the formula no longer uses B, which also named a group."
+  }
+ ],
+ "executed": [
+  "All 49 Python blocks in the lessons, in the sandbox: 47 match the printed output; the other 2 only save matplotlib figures and ran without error (images not viewed)",
+  "All 13 code exercises: official solutions pass, starters fail, and about 30 alternative or wrong solutions were tried, though not two wrong ones for every exercise",
+  "Exact recalculation of the hypergeometric, binomial, Poisson, Erlang, dice-sum, birthday, normal, Wald-coverage and A/B figures; simpler arithmetic was checked by hand while reading",
+  "The capstone generator and every number in its test cases, including a 10,000-shuffle permutation test with random.Random(7)",
+  "Script count of keys per select-all question and of option lengths; the right answer is the single longest option in 4 of 53 single-answer questions"
+ ],
+ "notChecked": [
+  "The live site: only the exported lessons file was read, so rendering and accessibility in the browser were not seen",
+  "The course's links were not opened, except the Python statistics page",
+  "Brown, Cai and DasGupta (2001) was seen through search-result abstracts, not the full paper",
+  "No bootstrap was run for the capstone, which states no expected bootstrap value",
+  "The 360-minute estimate was judged by reading, not timed"
+ ]
+}

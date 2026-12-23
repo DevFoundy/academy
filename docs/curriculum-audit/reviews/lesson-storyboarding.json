@@ -1,0 +1,200 @@
+{
+ "course": "lesson-storyboarding",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 25,
+  "educationalClarity": 20,
+  "practicalExercises": 15,
+  "assessmentQuality": 14,
+  "curriculumStructure": 10,
+  "capstoneQuality": 10,
+  "accessibilityPresentation": 5
+ },
+ "total": 99,
+ "rationale": {
+  "technicalAccuracy": "Gagne, Merrill, Mayer, cognitive load and WCAG 2.2 claims read correct, chart arithmetic and branch numbering are now consistent with the examples; nothing wrong found.",
+  "educationalClarity": "Up from 19: the three missing-space typos are fixed.",
+  "practicalExercises": "Exercises are now self-contained, with the checking guide, solvable prompts and complete model answers.",
+  "assessmentQuality": "Unchanged at 14: the sound-effect distractors are gone, but a code or programming option is now the recurring throwaway.",
+  "curriculumStructure": "Orderly progression from purpose to structure, screens, interactions and handoff with a clear review lesson.",
+  "capstoneQuality": "Up from 9: milestone times now sum to 280 minutes and suit the output.",
+  "accessibilityPresentation": "Up from 4: typos fixed; plain language and well-structured tables."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 85,
+   "findings": {
+    "critical": 0,
+    "major": 3,
+    "minor": 10
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 96
+  },
+  {
+   "round": "check of the corrections",
+   "total": 99
+  }
+ ],
+ "contentHash": "c363c81be2fa1721",
+ "reviewedContentHash": "42d22f0c6a827351",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "branching-notation",
+   "problem": "The stated numbering rule is contradicted by the course's own branching table directly below it, where the choices at F05 go to F06A, F06B and F06C. The order exercise and final:5 (F03 to F04A/F04B) also use the next number plus a letter. A learner following the rule would label frames differently from every example.",
+   "status": "fixed",
+   "change": "Rule, further-branches bullet and Frame ID key term now use F06A/B/C, F06B1."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "writing-feedback:exercise",
+   "problem": "Brackenford, its checking guide and Marta are introduced only in the capstone at the end of the course, yet four earlier exercises rely on them. This prompt asks where a dented tin goes without giving the rule (Coordinator check), which appears only in the guidance, so the learner cannot answer from what they have been given. The conversational-writing exercise ('your Brackenford storyboard') gives no explanation at all, and the specifying-interactions exercise asks for six items from a guide the learner has not been shown.",
+   "status": "fixed",
+   "change": "All four exercise prompts introduce Brackenford; specifying-interactions and writing-feedback now include the checking guide; 'your storyboard' and 'capstone brief' wording removed."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "No rubric criterion, requirement or test case checks that the storyboard's content, correct answers and feedback match Brackenford's checking guide, although the outcome is 'with no unsafe item accepted'. A storyboard that marks a swollen tin as Accept could be rated excellent on all six criteria.",
+   "status": "fixed",
+   "change": "Appended 'Accuracy and safety' criterion, one requirement and one test case."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "accessibility-annotations:exercise",
+   "problem": "The data given in the same prompt are 42, 25, 18 and 15, so past use-by is 42 of 100: the largest group but not 'most'. The model narration is factually wrong about its own chart.",
+   "status": "fixed",
+   "change": "Narration now says the most common reason."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "sme-review-and-versioning",
+   "problem": "Kneeling the bus and then deploying the ramp is the usual sequence (for example, operator procedures that list 'Kneel bus/deploy ramp'); practice varies by operator. A reader may take the reverse order as real driver guidance.",
+   "status": "fixed",
+   "change": "C07 comment and response replaced with parking-brake step."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "sme-review-and-versioning",
+   "problem": "The worked example is headed 'One round, start to finish', describes a single round on v0.2 and then refers to 'round 3' with no round 2.",
+   "status": "fixed",
+   "change": "Step 5 now 'In a final check...'."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "conversational-writing",
+   "problem": "plainlanguage.gov was redirected to Digital.gov in September 2025 and the Federal Plain Language Guidelines were not carried over as such (web search: digital.gov/guides/plain-language, centerforplainlanguage.org). The GOV.UK page linked next to it also carries a notice that it is moving to the separate GOV.UK content and publishing guidance site. Both also appear in the lesson resources.",
+   "status": "fixed",
+   "change": "Inline links, resource URLs and titles updated."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "lesson-plan-and-storyboard-templates",
+   "problem": "The capstone requires this template but agrees a single outcome and makes supporting outcomes optional, so a correct lesson plan would break the template.",
+   "status": "fixed",
+   "change": "'One to four'."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "lesson-plan-and-storyboard-templates",
+   "problem": "The worked lesson plan has no recall (Gagné event 3) or activation step, although the course teaches the nine events as a checklist and the capstone rubric asks for every event and principle to be accounted for.",
+   "status": "fixed",
+   "change": "Step 1 event and learner activity extended."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "lesson-plan-and-storyboard-templates",
+   "problem": "The course requires reflow at 320 CSS pixels without sideways scrolling; an instruction that large error text must not wrap invites horizontal scrolling on a phone, and no exception is explained.",
+   "status": "fixed",
+   "change": "Note now allows wrapping between labelled parts."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "specifying-interactions",
+   "problem": "The worked specification omits the Purpose, Feedback, Alternatives and Tracking rows of the checklist taught immediately above, including all feedback wording apart from state labels.",
+   "status": "fixed",
+   "change": "Four rows added."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "accessibility-and-handoff:assessment:0",
+   "problem": "The keyed alt text states that the shelter is 'at the far end of the staff car park, by the side entrance', facts that the stem never gives.",
+   "status": "fixed",
+   "change": "Facts added to scenario."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "All six review comments are shown in the brief before the learner drafts v0.1, so a careful learner designs to them from the start and the v0.1 to v0.2 log and change log have little to record.",
+   "status": "fixed",
+   "change": "Notice added before comments; review milestone says save v0.1 first."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "accessibility-and-handoff:assessment:0",
+   "problem": "Missing space between two sentences, introduced by the correction.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "writing-feedback:exercise",
+   "problem": "Missing space after the colon, introduced by the correction.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Missing space after the comma, introduced by the correction.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "interactions-and-feedback:assessment:1",
+   "problem": "Sound-effect options are used as the obvious wrong answer in specifying-interactions:check:1, interactions-and-feedback:assessment:0 and :1 and writing-feedback:check:0, so learners can eliminate them on sight.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "70 minutes for 10 to 14 frames with text, narration, visuals and outcome is 5 to 7 minutes a frame including reading aloud and timing; with two full interaction specifications and feedback tables in 35 minutes, the 225-minute total is optimistic for a novice.",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "specifying-interactions:check:1",
+   "problem": "This replacement option and 'The developer's preferred programming language' in interactions-and-feedback:assessment:1 are the same easy elimination: anything about code is plainly not storyboard content.",
+   "status": "fixed",
+   "change": "Option replaced with the exact pixel position of every item and target, with matching feedback. The programming language option stays in the module assessment, so the two no longer repeat."
+  }
+ ],
+ "couldNotVerify": [
+  "The two replacement plain-language URLs were not re-fetched; the correction records a curl check.",
+  "Capstone timing is a judgement, not measured."
+ ]
+}

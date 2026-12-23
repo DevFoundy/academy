@@ -1,0 +1,146 @@
+{
+ "course": "programming-fundamentals",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 25,
+  "educationalClarity": 20,
+  "practicalExercises": 15,
+  "assessmentQuality": 15,
+  "curriculumStructure": 10,
+  "capstoneQuality": 10,
+  "accessibilityPresentation": 5
+ },
+ "total": 100,
+ "rationale": {
+  "technicalAccuracy": "The for-loops accumulator paragraph is now correct.",
+  "educationalClarity": "The same paragraph now separates the two faults clearly.",
+  "practicalExercises": "Code exercises were run earlier and are unchanged.",
+  "assessmentQuality": "The debugging check feedback now matches its options.",
+  "curriculumStructure": "Logical progression with no issue found.",
+  "capstoneQuality": "Spec is now unambiguous with test cases that separate the choices.",
+  "accessibilityPresentation": "Readable code blocks and tables."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 88,
+   "findings": {
+    "critical": 0,
+    "major": 1,
+    "minor": 8
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 95
+  },
+  {
+   "round": "check of the corrections",
+   "total": 100
+  }
+ ],
+ "contentHash": "2fa5d27d2f47908a",
+ "reviewedContentHash": "dfeb3550be9b4e12",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "for-loops:check:0",
+   "problem": "The keyed cause cannot produce the stated symptom. A total declared with let or const inside the loop is not visible after it, so returning it throws a ReferenceError (verified in Node) and the function does not return the last price. The lesson body says this itself, then tells the learner that a last-value total means checking where it was created.",
+   "status": "fixed",
+   "change": "Keyed option, feedback and lesson diagnosis now say total is set back to 0 inside the loop"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "values-and-types",
+   "problem": "For negative odd numbers the result is -1 (-7 % 2 is -1), and the same lesson lists -7 as an example number. A learner testing n % 2 === 1 would misclassify negative odd numbers.",
+   "status": "fixed",
+   "change": "Says not 0 for odd numbers, -1 for negative odd ones"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "what-is-a-program",
+   "problem": "Not always true in JavaScript: a misspelled property name silently gives undefined, and text misspelled inside a string prints as written.",
+   "status": "fixed",
+   "change": "Scoped to command and variable names; noted silent mistakes"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "logic-and-truthiness",
+   "problem": "The block uses day and isOpen without defining them, so pasting and running it throws a ReferenceError.",
+   "status": "fixed",
+   "change": "Declared both and added output comments"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "while-loops",
+   "problem": "Go, a mainstream language, has no while keyword; it uses for for this.",
+   "status": "fixed",
+   "change": "Almost every mainstream language"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "decisions:assessment:5",
+   "problem": "Arrays and their length are first taught in Module 4, but Module 2 tests them here, and the Module 3 questions and invariant text index into arrays such as numbers[i] before they are introduced.",
+   "status": "fixed",
+   "change": "Array literal, index and length preview added in logic-and-truthiness"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "readable-code",
+   "problem": "The improved example has no helpers: it is a single function, orderTotal, plus two constants.",
+   "status": "fixed",
+   "change": "each name explains itself"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The spec leaves choices open: whether the grade uses the raw or rounded average (89.96 is B raw, A rounded); whether the class average is a mean of student averages or of all scores (the sample data gives 72.6 either way, so no test separates them); and what the class line shows when nobody has scores. printReport also appears only in a milestone check and the rubric.",
+   "status": "fixed",
+   "change": "Defined all; added requirement, milestone check and three test cases; values checked with a reference solution"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The capstone needs a number rounded to one decimal place and per-grade counting, but lessons show only Math.round to a whole number and toFixed(2), which returns a string, and never update an object property through a variable key.",
+   "status": "fixed",
+   "change": "Taught both in values-and-types and arrays-and-objects"
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "systematic-debugging:check:1",
+   "problem": "The three wrong options were replaced but their feedback was not. Feedback now talks about reloading, the number of arguments and number precision, none of which the learner chose ('shows the value total had before the loop', 'wait until the loop has finished', 'prints the variable's name').",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "for-loops",
+   "problem": "The code shown above declares total with let inside the loop, which cannot give a last-value total after the loop (ReferenceError). The advice is about a different variant (total declared outside, reset inside) that is never shown.",
+   "status": "fixed"
+  },
+  {
+   "round": "blind answers",
+   "severity": "minor",
+   "where": "systematic-debugging:check:0",
+   "problem": "The first two steps could be argued in either order.",
+   "status": "fixed",
+   "change": "The second step now refers to the result just seen, so it can only follow reproducing the bug."
+  }
+ ],
+ "couldNotVerify": [
+  "Resource links not fetched"
+ ]
+}

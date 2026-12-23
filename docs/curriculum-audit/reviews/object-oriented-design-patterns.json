@@ -1,0 +1,300 @@
+{
+ "course": "object-oriented-design-patterns",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 24,
+  "educationalClarity": 20,
+  "practicalExercises": 14,
+  "assessmentQuality": 15,
+  "curriculumStructure": 10,
+  "capstoneQuality": 10,
+  "accessibilityPresentation": 5
+ },
+ "total": 98,
+ "rationale": {
+  "technicalAccuracy": "The debug question and the Command job runner now use own-key lookups and behave as stated (run). One mark lost because the new text on iterating over a copy says a self-removing listener makes the emitter skip the next one, which is not true of the lesson's own Set-based emitter.",
+  "educationalClarity": "Raised from 19: the adapter heading now says 'one direction', and the Box and History solutions use private fields as their lessons advise.",
+  "practicalExercises": "Raised from 12: Observer and Decorator are now code tasks. Starters fail, model and alternative correct solutions pass, and eleven of twelve wrong variants fail. The trial boundary is tested. One mark lost because the lesson's own Emitter passes the Observer task when pasted in, and a cache shared between services passes the Decorator task. Builder, Strategy and generators still have no code task, but the objectives no longer promise one.",
+  "assessmentQuality": "Raised from 13: final:3 accepts `get`, and the longest option is now wrong in 4 of 16 select-all questions instead of 12.",
+  "curriculumStructure": "Principles, three pattern families and practice build in a sensible order, prerequisites match, and grouping and cycle checks are now taught before the capstone needs them.",
+  "capstoneQuality": "Raised from 9: the brief now recommends deepStrictEqual, states the limits of the small harness and asks learners to define and test empty groups.",
+  "accessibilityPresentation": "Plain language, consistent formatting and text diagrams within 64 characters. The one wording slip found is counted under clarity."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 85,
+   "findings": {
+    "critical": 1,
+    "major": 6,
+    "minor": 13
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 92
+  },
+  {
+   "round": "check of the corrections",
+   "total": 98
+  }
+ ],
+ "contentHash": "ad06cf8d81c62941",
+ "reviewedContentHash": "866c0806606f0914",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "critical",
+   "where": "behavioural-patterns-2:assessment:2",
+   "problem": "Keyed as accurate, but false in JavaScript: there is no `final`, so a subclass can override run(). Ran it: a subclass with run() { return this.footer() + this.header(); } reversed the order. A learner who knows this answers [1, 2] and is marked wrong. The key is right only as a statement of the pattern's intent.",
+   "status": "fixed",
+   "change": "Option now says run() fixes the step order for subclasses that leave run() alone; feedback names the missing final methods. Hooks option reworded from 'same guarantee' to 'fix the order too'."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "template-method-hooks-and-iterators",
+   "problem": "States that Template Method guarantees the step order. In JavaScript a subclass can override run() (confirmed by running it), so the hooks function gives a stronger guarantee, not the same one. This is a real reason to prefer hooks, and the lesson misses it.",
+   "status": "fixed",
+   "change": "Lesson now says hooks give a stronger guarantee and why; matching takeaway corrected."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "objects-and-responsibilities",
+   "problem": "The invariant is 'attendees never exceed capacity', but the worked example leaves `capacity` as a public writable field. Ran it: after two bookings, setting capacity = 1 gives seatsLeft -1, and setting capacity = 99 lets a third booking through. The lesson's main example of encapsulation protects only half of its invariant.",
+   "status": "fixed",
+   "change": "Worked example uses private #capacity with a read-only getter; point 2 explains it."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "state-and-state-machines",
+   "problem": "moveTo is public, so any caller can run booking.moveTo(\"attended\") on a new booking and skip every rule (ran it: the label becomes 'Thanks for coming'). The same lesson lists 'Setting the state from outside' as a mistake and says to change state only through events, so its own State example breaks its rule.",
+   "status": "fixed",
+   "change": "moveTo removed; handlers return the next state and only private #send assigns it. Prose explains it. Output unchanged."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "communicating-designs",
+   "problem": "The two model diagrams disagree. In the class diagram Editor has run(cmd) and emits, while History has no run() and no link to Emitter. In the sequence diagram Toolbar calls run(cmd) on History, and History emits. The sequence diagram also shows no notification after undo(), although undo changes the board. Learners copy these diagrams for a capstone whose rubric asks for accurate ones.",
+   "status": "fixed",
+   "change": "Both diagrams now use one design: Editor calls History, then emits, after run and after undo. Added a short paragraph on checking diagrams against each other."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "creational-patterns:assessment:4",
+   "problem": "The last two steps can be swapped. Once the class calls this.clock.now(), production breaks until the real clock is wired, so wiring before finishing the test is equally sensible, and the stem asks only for 'a sensible order'. One order is accepted.",
+   "status": "fixed",
+   "change": "Last item now starts 'With the test green'."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "refactoring-toward-and-away-from-patterns:exercise",
+   "problem": "This step fits after extracting the functions, but equally after adding the lookup table or after removing the second copy. The lesson says to run the tests after each step, so nothing marks one position as the right one.",
+   "status": "fixed",
+   "change": "Item now refers to the extracted functions while the switch still calls them."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "patterns-in-practice:assessment:2",
+   "problem": "Running the tests before deleting the strategy is also safe, and the lesson says to run them after each step, so this item has more than one defensible position.",
+   "status": "fixed",
+   "change": "Item now says 'one last time, now that the strategy class is gone'."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "principles-behind-patterns:assessment:3",
+   "problem": "`capacity` is a public writable field, so line 3 also lets callers break the capacity invariant (r.capacity = 99). The words 'attendee list private' point to line 9, but 'one line' is not true.",
+   "status": "fixed",
+   "change": "Room uses private #capacity; faulty line is still 9."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "creational-patterns:assessment:2",
+   "problem": "A resetForTests() method does make the class somewhat easier to test, and its feedback concedes this ('treat the symptom'). That leaves a defensible extra answer.",
+   "status": "fixed",
+   "change": "Stem now asks which changes let each test supply its own sender and clock."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "observer",
+   "problem": "The text says errors are 'collected and returned so the caller can report them', but the only caller, Editor.type, ignores the returned array. Listener errors therefore vanish silently, which the module assessment calls a hidden failure.",
+   "status": "fixed",
+   "change": "Editor.type logs each error; the text says who reports them."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "command",
+   "problem": "The lesson says undo must restore 'precisely the state before execute', but subtracting a delta is not exact for fractional coordinates: (0.1 + 0.2) - 0.2 gives 0.10000000000000003 in Node. Canvas positions are often fractional, and the capstone demands the exact previous state.",
+   "status": "fixed",
+   "change": "MoveNote saves and restores the position; note added."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "refactoring-toward-and-away-from-patterns",
+   "problem": "A plain object inherits keys, so formatValue(\"constructor\", 3) returns a Number object instead of throwing 'unknown kind', as the original switch did (ran it). The refactoring changes behaviour for such keys, although the lesson says every step kept the program working. The transition-table next() has the same gap: next(\"attended\", \"toString\") returns a function.",
+   "status": "fixed",
+   "change": "Object.hasOwn check in formatValue, in the lesson's next() and in the print-job solution; both lessons explain it."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "singletons-and-dependency-injection",
+   "problem": "Dividing local dates by 86,400,000 miscounts across a daylight-saving change. In America/New_York, 7 March to 10 March 2026 gives 2 days, not 3 (ran it). A learner copying this undercharges.",
+   "status": "fixed",
+   "change": "Added a note on daylight saving after the example."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "objects-and-responsibilities:exercise",
+   "problem": "The solution rejects a non-positive amount in take(), but neither the prompt nor a test mentions it. A class without the check passes, and take('flour', -5) then adds 5 kg (ran it).",
+   "status": "fixed",
+   "change": "Prompt states the RangeError rule; added a test with take('flour', -5). The solution passes and the version without the check fails it."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "builders-and-value-objects",
+   "problem": "The lesson justifies a builder with rules that span several fields ('a workshop must have a capacity, a talk must not'), but build() checks only single fields, so the main benefit is never shown. asWorkshop() without an argument builds a workshop with no capacity.",
+   "status": "fixed",
+   "change": "asWorkshop marks the session as a workshop and build() requires a capacity; the failing example now shows that message, and its output was updated."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "template-method-hooks-and-iterators",
+   "problem": "Pages of results normally come over the network, and a synchronous generator cannot await them. The lesson never mentions async generators.",
+   "status": "fixed",
+   "change": "Added a sentence on async generators and for await...of."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "decorator-and-proxy",
+   "problem": "The lesson separates the Proxy pattern from the built-in Proxy but says nothing about `@decorator` syntax, which learners meet in TypeScript and confuse with the Decorator pattern.",
+   "status": "fixed",
+   "change": "Added two sentences; left out the JavaScript proposal's status because it can change."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Cycle rejection and one-step undo of a group of commands are both required, but the lessons only describe them in prose. No example or exercise shows either, and they are the hardest parts of the build.",
+   "status": "fixed",
+   "change": "Added runnable examples: cycle rejection in Composite and CommandGroup in Command. Replaced the prose-only grouped-actions bullet."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "final:5",
+   "problem": "'Stale' means out of date. The bug returns another product's price.",
+   "status": "fixed",
+   "change": "Prompt reworded as suggested."
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "course",
+   "problem": "The course objective and several lesson objectives say learners will implement these patterns, but Builder, Strategy, Observer, Decorator, Proxy and generators have only match or predict exercises. Learners first write a Strategy, an Observer and a Decorator in the capstone, where a failing observer and a wrapper must also be handled.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "composite:exercise",
+   "problem": "The starter and the model solution keep the box's children in a public array, although this lesson lists 'Leaking the children array' as a common mistake and Module 1 teaches private fields for this case. The model answer shows the practice the lesson warns against. command:exercise does the same: its History uses public `this.done` and `this.undone`, while the lesson's own History uses `#done` and `#undone`.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "singletons-and-dependency-injection:exercise",
+   "problem": "The prompt stresses 'more than', but the tests check only day 5 and day 15 of a 14-day trial. Ran the solution with `>=` instead of `>`: all four tests pass, so the off-by-one error the prompt warns about is graded as correct.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:3",
+   "problem": "Only `has` is accepted, but `get` also refuses the duplicate in this code, because a registered factory is always truthy (ran it: prints 'note is already registered'). The registry lesson itself uses `get` followed by a truthiness test in create(). Minor because the lesson uses `has` for this exact check.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The harness compares JSON.stringify output, so it passes {x: NaN} against {x: null} and {x: 1, p: undefined} against {x: 1} (ran both). It also only prints FAIL and never sets a failing exit code. The capstone recommends it for proving that undo restores the 'exact previous state', and no limit is mentioned.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Bounds are required and tested, but nothing says what an empty group returns. Undoing or deleting the children can leave one, and a min/max reduction over no children gives Infinity, so a reviewer has no basis for judging it.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "behavioural-patterns-2:assessment:1",
+   "problem": "The correction for finding 12 is incomplete. The State lesson now uses Object.hasOwn because a plain object inherits names such as `toString`, but this question still presents the replaced truthiness lookup as the fix. Ran it: next(\"closed\", \"toString\") returns a function instead of throwing. `handlers[job.type](job.payload, out)` in the Command lesson has a related gap: it looks up a job type without checking that it exists.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "adapter-and-facade",
+   "problem": "The heading says 'wrong direction', but the explanation is about converting in one direction and forgetting the other.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "refactoring-toward-and-away-from-patterns:check:1",
+   "problem": "In 12 of the 16 select-all questions the longest option is a wrong one (about 7 would be expected by chance), often padded well beyond the others: here 90 characters against 57 for the next. A learner can use length to rule options out. Single-answer questions show no such pattern.",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "observer",
+   "problem": "Introduced by moving the old predict program into the lesson. The sentence is about `emit` and `[...set]`, but the lesson's emitter keeps listeners in a Set, and a Set does not skip: ran a self-removing listener A followed by B and C over a Set without a copy, and all three ran. Only the array in the example skips B. A learner who tests the claim on the lesson's class sees no fault.",
+   "status": "fixed",
+   "change": "The text now separates what a Set does without a copy from what an array does."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "observer:exercise",
+   "problem": "The worked example in the same lesson is a complete answer. Ran it: the lesson's Emitter class, pasted unchanged, passes all six tests, so the task can be finished by copying.",
+   "status": "fixed",
+   "change": "Added once(event, fn) to the prompt and solution, with one test and one hint. The starter is unchanged."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "decorator-and-proxy:exercise",
+   "problem": "The hint warns about where the Map goes, but no test checks it. Ran a version with one Map at the top level, shared by every wrapped service: all five tests pass, although two services would then share prices.",
+   "status": "fixed",
+   "change": "Added a test that each wrapped service has its own cache."
+  }
+ ],
+ "couldNotVerify": [
+  "Rendering in the live app (diagrams, tables, answer shuffling and case-insensitive matching of fill answers): only the exported text was reviewed",
+  "External resource links and historical attributions (Martin, Meyer, Liskov, Fowler, Norvig) were judged from knowledge, not opened"
+ ]
+}

@@ -1,0 +1,319 @@
+{
+ "course": "typescript-professional-development",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "fresh full read",
+ "scores": {
+  "technicalAccuracy": 24,
+  "educationalClarity": 19,
+  "practicalExercises": 14,
+  "assessmentQuality": 14,
+  "curriculumStructure": 9,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 5
+ },
+ "total": 94,
+ "rationale": {
+  "technicalAccuracy": "All 76 named example files type-check with 7.0.2, 7.1.2 and 6.0.3, and every @ts-expect-error is used. The 6.0, 7.0, Node.js and typescript-eslint version claims checked match the official pages. One displayed fix does not compile (finding 0).",
+  "educationalClarity": "Each lesson moves from a concrete bug to the technique and its limits, in one consistent domain. The emitter lesson omits the index-signature trap that an interface event map hits (finding 1).",
+  "practicalExercises": "All 9 JavaScript solutions pass their own tests and no starter does. All 7 type exercises fail to compile at the start and compile with the model answer. The type exercises rely on self-checking outside the app.",
+  "assessmentQuality": "Every key was checked while reading and none is wrong; feedback gives real reasons. One debug fix breaks the next line, and erasableSyntaxOnly and boundary parsing are each asked several times in nearly the same form.",
+  "curriculumStructure": "Prerequisites are introduced before use and cross-references are accurate. The publishing and type-testing lessons give advice that conflicts when combined (finding 2).",
+  "capstoneQuality": "Realistic migration with hidden bugs, testable requirements, concrete test cases and a rubric that separates levels. The build config it points to would publish the type tests it asks for.",
+  "accessibilityPresentation": "Clear headings, tables, short callouts and consistent formatting; no broken markup found."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 83,
+   "findings": {
+    "critical": 0,
+    "major": 11,
+    "minor": 8
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 85
+  },
+  {
+   "round": "fresh full read by a reviewer who had not seen the course",
+   "total": 94
+  }
+ ],
+ "contentHash": "caeab3009c84da4b",
+ "reviewedContentHash": "983da1abc3495b4e",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "Read literally this cannot compile. `const RULES = {...} as const satisfies Record<Category, Rule>; type Category = keyof typeof RULES;` gives TS7022 (RULES implicitly has type any, referenced in its own initializer) and TS2456 (Category circularly references itself). Run on 6.0.3, 7.0.2 and 7.1.2. Category cannot both be derived from the object and be the type the object is checked against. The domain-model milestone repeats the instruction.",
+   "status": "fixed",
+   "change": "The requirement and the domain-model milestone now derive Category from an as-const array and check the rules object against Record<Category, Rule>. That form compiles on 7.1.2; the old form still gives TS7022 and TS2456 (run)."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "branded-types-parse-dont-validate:exercise",
+   "problem": "Hidden requirement. The prompt says only that `error` is a non-empty string, but this test needs the message to contain the input \"x\". A correct solution whose message is \"Invalid member ID\" fails.",
+   "status": "fixed",
+   "change": "The test now compares the error with parseMemberId(\"x\").error. A solution with the generic message \"Invalid member ID\" passes every test (run)."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "literal-types-as-const-satisfies",
+   "problem": "False for `satisfies` alone. `{ power: { maxDays: 7, deposit: 20 } } satisfies Record<\"power\", Rule>` gives maxDays the type number (checked with an exact-type assertion on 6.0.3, 7.0.2 and 7.1.2). It also contradicts modelling-domains:assessment:4, whose key is `number`.",
+   "status": "fixed",
+   "change": "The paragraph now says satisfies alone does not stop widening and that the literals survive because of as const. The code comment, table row and check explanation were corrected too. An exact-type check confirms maxDays is number with satisfies alone (run)."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "toolchain-and-tsconfig",
+   "problem": "The recommended tsconfig does not agree with Node.js on imports. Node requires explicit .ts extensions (the lesson says so), but with this config `import { v } from \"./v.ts\"` is TS5097 because `allowImportingTsExtensions` is not set, while the extensionless form used in every lesson type-checks and then fails in Node with ERR_MODULE_NOT_FOUND. Both were run. The capstone stretch goal of running the module in Node hits this, and the option is never mentioned.",
+   "status": "fixed",
+   "change": "The tsconfig now sets allowImportingTsExtensions, and a paragraph explains .ts import endings and why the extensionless examples need a bundler. The .ts import gives TS5097 without the option and compiles with it (run)."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "declarations-and-publishing",
+   "problem": "The course never says how to emit a package that Node can load. Its only application config uses moduleResolution bundler and noEmit, with extensionless imports. Emitting a two-file ESM package that way passes tsc but `node dist/index.js` throws ERR_MODULE_NOT_FOUND, because tsc leaves `./v` unchanged. The capstone packaging milestone needs exactly this. Neither `rewriteRelativeImportExtensions` nor a nodenext build config is taught.",
+   "status": "fixed",
+   "change": "A library build config with nodenext and rewriteRelativeImportExtensions was added, with the reason bundler output fails in Node.js. A two-file package built with it compiled, and both dist/index.js and src/index.ts ran in Node 26. The packaging milestone points to it."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "testing-types-and-ci",
+   "problem": "Outdated. TypeScript 7.1 has been released (npm latest is 7.1.2, 17 December 2026) and its announcement says it ships a new API. typescript-eslint 8.77.0, the current release, still declares a peer dependency of typescript >=4.8.4 <6.1.0, so the compatibility package is still needed for typed linting.",
+   "status": "fixed",
+   "change": "The note now says TypeScript 7.1 added a new, different API and that typescript-eslint supports versions below 6.1, with sources. Setup steps for typed linting on the 6.0 API follow."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "toolchain-and-tsconfig",
+   "problem": "True of 7.0, but 7.1 is the current release and added a new API, and the lesson never mentions 7.1. A reader installing `typescript` today gets 7.1.2.",
+   "status": "fixed",
+   "change": "The version note now says TypeScript 7.1 (December 2026) added a new, different API for tools to move to, with a link."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "testing-types-and-ci",
+   "problem": "Two of the three rules listed do not need type information. The typescript-eslint page for no-floating-promises carries the \"requires type information\" notice; the no-explicit-any and ban-ts-comment pages do not. Both work on syntax alone.",
+   "status": "fixed",
+   "change": "The text now says the first rule needs type information and the other two work on syntax alone."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "object-types-and-interfaces",
+   "problem": "An interface can describe a function type through a call signature: `interface Fn { (a: number): string }` compiles and accepts an arrow function. The table says it cannot.",
+   "status": "fixed",
+   "change": "The table now has a row saying an interface can describe a function with a call signature, and the other row covers only unions, tuples and primitives. The interface form compiles (run)."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "migrating-from-javascript",
+   "problem": "Lesson 2 says strict defaults to true from 6.0, but the migration steps never say to turn it off first. With only allowJs and checkJs: false set, TypeScript 7.0.2 already reports TS7006 for an untyped parameter in a new .ts file. A team following these steps gets every strict flag at once, so there is nothing to ratchet.",
+   "status": "fixed",
+   "change": "Step 1 now says to set strict: false on TypeScript 6.0 and later. Step 4 keeps it while flags are added one at a time, then replaces them with strict: true. The ordering exercise matches."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "template-literal-types:exercise",
+   "problem": "This test does not test what its name says. `buildPath(\"/:id/:idx\", { id: \"a\", idx: \"b\" })` passes with naive whole-string replacement, because the first `:id` found is the right one; the supplied starter code passes it. With the pattern `/:idx/:id`, naive replacement breaks.",
+   "status": "fixed",
+   "change": "The test now uses \"/:idx/:id\" and expects \"/b/a\". The starter's whole-string replacement fails it and the solution passes (run)."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "template-literal-types",
+   "problem": "The lesson's own function has the prefix bug that the exercise warns about. `buildPath(\"/:idx/:id\", { id: \"a\", idx: \"b\" })` returns \"/ax/:id\" (run). A learner who copies it gets wrong URLs.",
+   "status": "fixed",
+   "change": "The lesson's function now matches a whole path segment with a regular expression. Both parameter orders give the right path (run)."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "generic-functions-and-constraints",
+   "problem": "Outdated. This was the 5.0 behaviour. On 6.0.3, 7.0.2 and 7.1.2, `function f<const T extends string[]>(s: T): T` called with [\"reserve\", \"collect\"] infers the tuple [\"reserve\", \"collect\"], with the literals kept.",
+   "status": "fixed",
+   "change": "The text now limits the problem to TypeScript 5.0 and says current versions infer a mutable tuple and that a mutable constraint rejects readonly arrays. The tuple inference was confirmed on 7.1.2."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "utility-types",
+   "problem": "Wrong for Pick. Pick lists its keys, so a new field on Tool does not appear in `Pick<Tool, \"id\" | \"name\">`. Pick follows only changes to the type of the picked fields.",
+   "status": "fixed",
+   "change": "The text now says Partial and Omit gain a new field, and Pick follows only changes to the type of fields it includes."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "discriminated-unions",
+   "problem": "The quoted message is not the one a learner sees. With a declared string return type under strict, the error is TS2366: \"Function lacks ending return statement and return type does not include 'undefined'\" (run on 6.0.3 and 7.0.2).",
+   "status": "fixed",
+   "change": "The tip now quotes TS2366 with its real message, which matches the compiler's output (run on 7.1.2)."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "dom-events-fetch",
+   "problem": "Only if the abort happens before the headers arrive. An abort while the body is being read makes response.json() reject with AbortError (run in Node 26), and the catch around it reports invalid-body, \"Response was not JSON\". The network error also keeps only a string, so callers would have to match text to recognise an abort.",
+   "status": "fixed",
+   "change": "The text now says to check signal.aborted before showing an error, because an abort can surface as network or as invalid-body."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "async-and-errors",
+   "problem": "`Number(\"\")` and `Number(\"  \")` are 0, so an empty deposit field is accepted as \"Deposit: 0 pence\". parseDeposit in throws.ts does the same. This is a poor model in a course about validating input.",
+   "status": "fixed",
+   "change": "Both toPence and parseDeposit now reject blank text before using Number(). The lesson's files compile (run)."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "foundations:assessment:4",
+   "problem": "The explanation says isMember(null) throws. That is a crash, not a guard returning a false claim, so the prompt describes a different fault from the one keyed.",
+   "status": "fixed",
+   "change": "The prompt now says one input gets past the object check and causes a crash later, and asks for the line whose check is incomplete. That matches the keyed line and explanation."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "LoanEvent is a required deliverable here, but no requirement, milestone, test case or rubric line covers it, the starter module has no events, and the typed event log is listed as a stretch goal.",
+   "status": "fixed",
+   "change": "The deliverable now lists only Loan and CheckoutError. LoanEvent stays in the stretch goal."
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "keyof-indexed-mapped-types",
+   "problem": "False for the example named. `keyof Record<string, number>` is `string`: Record is a mapped type, so keyof returns its key type. An exact-type assertion (Equal<keyof Record<string, number>, string>) passes on 6.0.3, 7.0.2 and 7.1.2, and assigning 3 to that type gives TS2322. Only a written index signature, `{ [key: string]: number }`, gives `string | number`.",
+   "status": "fixed",
+   "change": "Text now separates a written index signature from Record; exact-type assertions for both pass on 7.0.2."
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "final:9",
+   "problem": "Two options do. Removing the exports map and relying on main and types makes pkg/dist/tokens.js importable again and restores types under node10. I built that package and both imports type-checked on 6.0.3 under node10 and bundler. The feedback for that option gives only a design objection, not a failure to fix the two problems.",
+   "status": "fixed",
+   "change": "The question now also requires internal files to stay private, so only the keyed option fits."
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "testing-types-and-ci",
+   "problem": "The capstone requires typed linting and allows \"TypeScript 6.0 or later\", but the steps to make that work are missing. typescript-eslint supports `>=4.8.4 <6.1.0` (its dependency-versions page, checked now) and imports the package named `typescript`, so adding @typescript/typescript6 next to TypeScript 7 is not enough. The 7.0 announcement says an npm alias is needed. The lesson also shows no ESLint config.",
+   "status": "fixed",
+   "change": "Lesson 22 gives the 6.0 install, the npm aliases (they match the 7.0 announcement) and an ESLint config. The typescript-eslint range is confirmed as >=4.8.4 <6.1.0. Config read, not run."
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "course",
+   "problem": "Learners never write a type declaration, a generic signature or a type test before a 10-hour capstone that demands unions, brands, satisfies, generics and type tests. The ten code exercises are all JavaScript, and type syntax is practised only by predicting a displayed type, matching, classifying and one-word fills. The objective \"Write generics, utility types and mapped types\" is therefore not practised. The limit is disclosed, but no off-app practice is offered in its place.",
+   "status": "fixed",
+   "change": "Seven type-writing exercises are present; every starter fails and every model compiles on 6.0.3, 7.0.2 and 7.1.2."
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "foundations:assessment:4",
+   "problem": "Introduced by the correction. The prompt now asks about a throw, and the throw happens on line 3, as the explanation itself says. A null check on line 3 would also fix it, so a learner who clicks line 3 has a defensible answer but is marked wrong; the key is line 2.",
+   "status": "fixed",
+   "change": "The prompt asks for the line whose check is incomplete, which is only line 2."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "object-types-and-interfaces",
+   "problem": "The only Loan defined so far (Lesson 5) is a union, and an interface cannot extend a union: TS2312 on 6.0.3, 7.0.2 and 7.1.2. A learner who tries the tip gets an unrelated error.",
+   "status": "fixed",
+   "change": "The tip now builds on MemberI and says an interface cannot extend a union."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "declarations-and-publishing",
+   "problem": "The lesson's package.json publishes only `\"files\": [\"dist\"]`. The emitted map points to ../src/, which is then missing from the tarball, so the jump cannot reach the source for an installed package.",
+   "status": "fixed",
+   "change": "files lists dist and src, with the reason stated, and the capstone packaging milestone matches."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "type-level-restraint",
+   "problem": "The exercise asks for \"the runtime half of the lesson's schema module\" and rejects arrays, but the lesson's object() accepts them: object({}).parse([]) succeeds. The copy in dom-events-fetch does the same.",
+   "status": "fixed",
+   "change": "Both schema modules now reject arrays, matching the exercise."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:6",
+   "problem": "Loose: Omit is an alias for `Pick<T, Exclude<keyof T, K>>`, and Lesson 12's list of mapped utility types does not include it, so a careful learner may leave this keyed option out.",
+   "status": "fixed",
+   "change": "The option now says both build a new object type; the feedback describes Omit correctly."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "inference-and-annotations:exercise",
+   "problem": "The predict grader keeps the spacing inside an answer, so `string|undefined` is marked wrong here, although the Lesson 7 and 9 exercises list unspaced forms.",
+   "status": "fixed",
+   "change": "The predict exercise was replaced by a compiler-checked one."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "generic-functions-and-constraints:exercise",
+   "problem": "Union order has no meaning, but `undefined | \"drill\" | \"ladder\"` is rejected, while the Lesson 3 exercise accepts undefined first.",
+   "status": "fixed",
+   "change": "The predict exercise was replaced by a compiler-checked one."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "generics:assessment:5",
+   "problem": "The keyed line is right, but the displayed one-line fix `key: keyof T,` makes this return line fail. Run with TypeScript 7.0.2 strict: TS2536, Type 'keyof T' cannot be used to index type 'Record<string, unknown>'. A learner who applies the fix gets a new error.",
+   "status": "fixed",
+   "change": "Return line is now obj[key as keyof T]. Compiles before and after the displayed fix with TypeScript 7.0.2 strict."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "generic-types-and-defaults",
+   "problem": "The emitter constrains Events to Record<string, unknown>. Declaring the event map as an interface, which the course allows as a team convention for object shapes, fails with TS2344, 'Index signature for type 'string' is missing' (run with 7.0.2). Neither this lesson nor the interface/type comparison in object-types-and-interfaces mentions it.",
+   "status": "fixed",
+   "change": "Added two sentences after the emitter: use type, not interface, for the event map (TS2344, confirmed with 7.0.2)."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "testing-types-and-ci",
+   "problem": "Combined with the declarations-and-publishing build config (`\"include\": [\"src\"]`, no exclude) and `\"files\": [\"dist\", \"src\"]`, type tests and unit tests in src are compiled to dist and published. professional-practice:assessment:3 says tests do not belong in the published output, and the capstone uses this same build config.",
+   "status": "fixed",
+   "change": "Build config excludes src/**/*.test*.ts and files has the matching ! entry. One pattern covers .test.ts, .test-types.ts and .test-d.ts. Lesson 22 says how to name type tests, its first example file is renamed lend.test-types.ts, and the capstone milestone mentions leaving tests out. Checked with tsc 7.0.2 and npm pack --dry-run."
+  }
+ ],
+ "couldNotVerify": [
+  "Statements about the course's own test suite (for example that it imports the compiled member.ts)",
+  "The ESLint flat config was read, not run",
+  "The Vitest type-testing claims were judged from knowledge, not run",
+  "Exact release dates of TypeScript 6.0, 7.0 and 7.1 were not seen in the retrieved page text; 7.1.2 is installed locally"
+ ]
+}

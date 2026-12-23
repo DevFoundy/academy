@@ -1,0 +1,152 @@
+{
+ "course": "designing-practice-activities",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 25,
+  "educationalClarity": 20,
+  "practicalExercises": 15,
+  "assessmentQuality": 15,
+  "curriculumStructure": 10,
+  "capstoneQuality": 10,
+  "accessibilityPresentation": 5
+ },
+ "total": 100,
+ "rationale": {
+  "technicalAccuracy": "Up from 24: the research-supported pretesting distractor was replaced with a clearly wrong one; no false claim or wrong key found.",
+  "educationalClarity": "Up from 19: completion and independent problems are now clearly separated and the untaught one-change-at-a-time key point is gone.",
+  "practicalExercises": "Up from 14: the order exercise that wording alone solved is now a classify exercise with sound categories and explanation.",
+  "assessmentQuality": "Up from 13: the lone 'Undesirable' key and the defensible distractor are fixed; feedback and keys match.",
+  "curriculumStructure": "Modules build in a sensible order from principles to a piloted unit sequence; no real gaps or repetition found.",
+  "capstoneQuality": "Up from 9: requirement, milestone and fading test now agree on completion, independent and new-context problems.",
+  "accessibilityPresentation": "Plain language, headed sections and readable tables; nothing that matters."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 89,
+   "findings": {
+    "critical": 0,
+    "major": 2,
+    "minor": 6
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 94
+  },
+  {
+   "round": "check of the corrections",
+   "total": 100
+  }
+ ],
+ "contentHash": "83c5cc5f7090714b",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "final:11",
+   "problem": "The keyed order puts 'Compare your prediction with your score' after 'Redo missed items a few days later'. The score exists as soon as marking is done, the lesson's own example (Daniel) compares it straight away, and comparing after a redo days later is not calibration. In the blind pass I put Compare directly after Mark and was marked wrong. The lesson lists the same odd order, so both need changing.",
+   "status": "fixed",
+   "change": "Order is now Predict, Attempt, Mark, Compare, Log, Redo in the lesson list, takeaway and final:11"
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "course",
+   "problem": "Many distractors are recognisably false from their wording, so items can be answered without the lesson. A word count over the 63 single and scenario items finds absolute words (always, never, only, nothing, any, all, no, every, none) in 43% of distractors (81/189) against 14% of keys (9/63). Other examples: 'the learner is a poor student and should give up', 'maths isn't everyone's strength', 'Practice has no measurable effect on expertise'. This contradicts the course's own rule on plausible distractors.",
+   "status": "fixed",
+   "change": "Rewrote most absurd or absolute distractors, including all the named ones, and matched their feedback"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "final:8",
+   "problem": "Only a2 is left, so the blank is answerable without knowing the greedy rule. The item tests nothing.",
+   "status": "fixed",
+   "change": "New groups and order stem where fullness and tie-break decide; key a2, traced by hand against the rule"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "completion-problems-and-fading",
+   "problem": "In the table, Problem 4 is the first fully independent one, so a fast learner reaches independence after three items, at the fourth.",
+   "status": "fixed",
+   "change": "Now 'an independent problem at the fourth item'"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "writing-recall-prompts-and-flashcards:exercise",
+   "problem": "The item 'The capital of Australia is Canberra. True or false?' is filed under 'Answer given away', but the statement is not plainly true to a learner (many would say Sydney). Its weakness is that it asks for recognition rather than recall.",
+   "status": "fixed",
+   "change": "Explain now says a true-or-false prompt asks only for a judgement"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "piloting-and-evaluating-activities",
+   "problem": "The item 3 bullet makes two changes (adds the step to the worked example and adds a common-error note) and leaves unchanged the instruction it just identified as never mentioning receipts.",
+   "status": "fixed",
+   "change": "Instruction rewritten; 'records each change' replaces 'changes one thing per item'"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The requirement asks for only 'at least two backward-faded completion problems'. For a procedure with four or more steps, a submission that meets the requirement cannot pass this test case.",
+   "status": "fixed",
+   "change": "Requirement and milestone ask for fading until no worked step is left"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The 'excellent' level of 'Interleaving and variation' grades varied contexts and earlier material in the interleaved set, but no requirement, milestone or check asks for either in that set.",
+   "status": "fixed",
+   "change": "Added to requirement, milestone description and check"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "what-makes-practice-work:assessment:5",
+   "problem": "Introduced by the correction: three options begin 'Desirable' and only the key begins 'Undesirable', so the key is the odd one out without reading the scenario.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "retrieval-based-activities:assessment:1",
+   "problem": "Introduced by the correction. This is defensible: Latimier et al. (2019, npj Science of Learning, doi:10.1038/s41539-019-0053-1) found post-testing after reading (d=0.74) beat pre-testing (d=0.35). The feedback 'Failure on a pretest is expected and can still help' does not refute it.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "sequencing-a-practice-plan:assessment:5",
+   "problem": "The correction removed the lesson's one-change-per-item advice and Owen now changes two things for item 3, so this key point grades learners on something the course no longer teaches.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The lesson defines a completion problem as partly worked. A problem with no worked step left is the independent problem (Tomasz's Problem 4), so learners cannot tell whether one or two unaided problems are wanted before the new-context one.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "completion-problems-and-fading:exercise",
+   "problem": "Every item states how many steps are shown, so the order can be read off the wording without understanding backward fading (which end is removed first is visible but the sequence is pure counting).",
+   "status": "fixed"
+  }
+ ],
+ "couldNotVerify": [
+  "Exact page-level claims in older studies (e.g. Cohen, Kulik and Kulik 1982, Hattie, Biggs and Purdie 1996) were checked from memory only.",
+  "Resource URLs were not re-fetched.",
+  "JavaScript exercise solutions were unchanged and read, not run.",
+  "Latimier figures come from search snippets, not the full text."
+ ]
+}

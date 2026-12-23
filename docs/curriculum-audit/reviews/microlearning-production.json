@@ -1,0 +1,127 @@
+{
+ "course": "microlearning-production",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 24,
+  "educationalClarity": 19,
+  "practicalExercises": 13,
+  "assessmentQuality": 13,
+  "curriculumStructure": 9,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 5
+ },
+ "total": 92,
+ "rationale": {
+  "technicalAccuracy": "The WCAG 1.2.3/1.2.5 correction is now right across table, model answer, milestone and final:10; narration word counts (56, 65, 32) check out and the new links resolve. No false statement found in the lessons read.",
+  "educationalClarity": "Plain, concrete lessons with worked examples; the narration lesson body now explains the Level AA rule its takeaway states (raised).",
+  "practicalExercises": "Varied, well-guided exercises with model answers, but several reflect or sorting tasks can be answered from their wording.",
+  "assessmentQuality": "Keys and feedback match, and the replaced distractors in final:13 and the mobile assessment now need judgement (raised); some keys remain the most sensible-sounding option.",
+  "curriculumStructure": "Logical progression from definition through analysis, design, production, delivery and measurement, with a little repetition of completion-versus-results.",
+  "capstoneQuality": "Realistic brief, seven milestones summing to 420 minutes, testing required and graded; the proficient testing level now asks for the three changes the milestone asks for.",
+  "accessibilityPresentation": "Clear headings, tables and descriptive link text."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 88,
+   "findings": {
+    "critical": 0,
+    "major": 3,
+    "minor": 4
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 90
+  },
+  {
+   "round": "check of the corrections",
+   "total": 92
+  }
+ ],
+ "contentHash": "13e51e4b1af58f48",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "accessible-micro-units",
+   "problem": "The row cites both 1.2.3 (A) and 1.2.5 (AA), which tells the learner a full text alternative satisfies both. Only 1.2.3 accepts a media alternative. 1.2.5 requires audio description (or the information already in the soundtrack); a transcript alone fails at AA, the level the lesson says many organisations aim for (WCAG 2.2, SC 1.2.3 and 1.2.5).",
+   "status": "fixed",
+   "change": "Rewrote the table cell, Kestrel model answer (now 1.2.5), guidance bullet, takeaway and milestone check."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "is-it-a-training-problem:check:1",
+   "problem": "Keyed as not mainly knowledge or skill, but an update that changes screens or steps creates a knowledge gap. Lesson when-microlearning-fits itself lists 'a new button in familiar software' as a good training fit, so leaving this option unticked is defensible.",
+   "status": "fixed",
+   "change": "Option now describes an update that makes the screen too slow; feedback and explain updated; check prompt unchanged."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "defining-microlearning:exercise",
+   "problem": "Keyed 'Microlearning unit', but it follows a workshop, while the course's definition says a unit is usable 'without needing anything else first' and the same exercise classes 'A quiz that uses terms defined only in an earlier unit' as a fragment. A learner applying the definition can defensibly choose 'Fragment'.",
+   "status": "fixed",
+   "change": "Item now states it gives every fact and term needed."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "plain-language-for-micro",
+   "problem": "Outdated references. https://www.plainlanguage.gov/guidelines/ now 301-redirects to https://digital.gov/guides/plain-language ('Plain language guide series'), and https://www.gov.uk/guidance/content-design/writing-for-gov-uk redirects to guidance.publishing.service.gov.uk (checked with curl).",
+   "status": "fixed",
+   "change": "Updated text, resource titles and links; scanning resource points to the clear-structure page."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "plain-language-for-micro:exercise",
+   "problem": "The model tells carers to switch on offline mode once signal is already gone. The app guide in two-column-scripts and the action map say to do it before losing signal.",
+   "status": "fixed",
+   "change": "Model line now says before you lose it."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The test-and-revise milestone (and the consent check in produce-unit) appear in neither the requirements list nor any rubric criterion, so skipping the test costs no marks.",
+   "status": "fixed",
+   "change": "Added one requirement and a three-level Testing and revision criterion."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "course",
+   "problem": "Many distractors are dismissible without the course (faster server, 'cut it quietly', 'shorten it to five seconds to make it even more exciting', upbeat music), and several items repeat: completion-plus-ratings (measuring-microlearning:check:0, final:13, series assessment:1), 'say the visual in narration' (narration-and-captions:check:0, final:10), autoplay/data (low-bandwidth check:0, final:11).",
+   "status": "fixed",
+   "change": "Replaced music, cut-quietly, five-second and faster-server distractors; replaced final narration item with 1.2.5 choice, autoplay item with licensing case, completion item with attribution case. Kept 'Moving the video to a faster server' in the module multi-select on mobile data: a plausible misconception with feedback."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "defining-microlearning:exercise",
+   "problem": "The corrected item recites the self-contained test, so the learner sorts it by reading the last clause, not by judging the draft.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:13",
+   "problem": "The other options are absolute causal claims and the key is the only hedged one, so it is picked on tone. Similar weak distractors remain elsewhere (mobile-accessible-delivery:assessment:0 'at least ten minutes long').",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "narration-and-captions",
+   "problem": "This appears only in the takeaway. The body under 'Transcripts and audio description' never says it or names 1.2.5; the reason comes a module later.",
+   "status": "fixed"
+  }
+ ],
+ "couldNotVerify": [
+  "Lessons not changed were only partly reread (delta review)."
+ ]
+}

@@ -1,0 +1,259 @@
+{
+ "course": "digital-forensics-incident-response",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 25,
+  "educationalClarity": 20,
+  "practicalExercises": 15,
+  "assessmentQuality": 15,
+  "curriculumStructure": 9,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 5
+ },
+ "total": 98,
+ "rationale": {
+  "technicalAccuracy": "The access-token lifetime now matches Microsoft's documentation, and the three evidence digests were recomputed and match. No remaining error found.",
+  "educationalClarity": "Email headers now have a correct sample that shows where trust ends, host records are shown and explained, and the worked example claims only what it evidences.",
+  "practicalExercises": "The host exercise now asks learners to judge eight records against a baseline, and every record sorts cleanly. All code solutions pass their tests.",
+  "assessmentQuality": "contain-recover:assessment:0 now tests a different foothold, and the final:11 key has an owner, a due date and a check without standing out by length. Keys and feedback agree.",
+  "curriculumStructure": "Logical order, and learners now read host data. One mark lost because host evidence still gets a single lesson and does not appear in the capstone.",
+  "capstoneQuality": "The brief now demands evidence and ideas beyond the lessons, the log extract is explained, and custody holders and digests are supplied. One mark lost because the notification decision is still pre-answered.",
+  "accessibilityPresentation": "Consistent headings, tables and plain language; no broken formatting or spelling faults found."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 85,
+   "findings": {
+    "critical": 0,
+    "major": 3,
+    "minor": 12
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 93
+  },
+  {
+   "round": "check of the corrections",
+   "total": 98
+  }
+ ],
+ "contentHash": "007be47cddfe0ff0",
+ "reviewedContentHash": "4a2dcc70e23bb0a3",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "unrecorded",
+   "where": "",
+   "problem": "",
+   "status": "fixed",
+   "change": "Row now separates the control-plane log from the data-access log."
+  },
+  {
+   "round": 1,
+   "severity": "unrecorded",
+   "where": "",
+   "problem": "",
+   "status": "fixed",
+   "change": "Reworded four order items (fix the image, rebuild from it, new credentials, restore using them) so only one order works. Updated the explanation, the recovery sequence and the example. Went beyond the suggested fix because rotating before rebuilding was also defensible."
+  },
+  {
+   "round": 1,
+   "severity": "unrecorded",
+   "where": "",
+   "problem": "",
+   "status": "fixed",
+   "change": "Redefined False positive and added Benign true positive to the glossary."
+  },
+  {
+   "round": 1,
+   "severity": "unrecorded",
+   "where": "",
+   "problem": "",
+   "status": "fixed",
+   "change": "Rewrote the passage: comparing clock times gives the one-hour error; raw text sorting puts the web entry first."
+  },
+  {
+   "round": 1,
+   "severity": "unrecorded",
+   "where": "",
+   "problem": "",
+   "status": "fixed",
+   "change": "Both successful audit lines now show 231168 bytes (192 a record); the denied read stays at 0. The unrelated 48213 in the evidence-integrity exercise's toy web log line is kept: it is hashed in the register and makes no claim about record counts."
+  },
+  {
+   "round": 1,
+   "severity": "unrecorded",
+   "where": "",
+   "problem": "",
+   "status": "fixed",
+   "change": "Changed the option and its feedback, and the lesson now says Rev. 2 was withdrawn. Also trimmed the key so it is not the longest by a wide margin."
+  },
+  {
+   "round": 1,
+   "severity": "unrecorded",
+   "where": "",
+   "problem": "",
+   "status": "fixed",
+   "change": "Added the access-token caveat to the bullet and a line to the containment checklist."
+  },
+  {
+   "round": 1,
+   "severity": "unrecorded",
+   "where": "",
+   "problem": "",
+   "status": "fixed",
+   "change": "Explained session references in the lesson and relabelled the last field in the capstone web log."
+  },
+  {
+   "round": 1,
+   "severity": "unrecorded",
+   "where": "",
+   "problem": "",
+   "status": "fixed",
+   "change": "Corrected the dead-acquisition paragraph, takeaway, both write-blocker definitions and the hashing lesson."
+  },
+  {
+   "round": 1,
+   "severity": "unrecorded",
+   "where": "",
+   "problem": "",
+   "status": "fixed",
+   "change": "Prompt now carries the evidence it depends on; the model answer uses only that and asks for the user agent to be confirmed."
+  },
+  {
+   "round": 1,
+   "severity": "unrecorded",
+   "where": "",
+   "problem": "",
+   "status": "fixed",
+   "change": "Added a dated note that a longer deadline is under consideration and 72 hours applies until a change is adopted."
+  },
+  {
+   "round": 1,
+   "severity": "unrecorded",
+   "where": "",
+   "problem": "",
+   "status": "fixed",
+   "change": "Added a Windows and Linux table for execution, persistence and user activity, with a caution about missing records, and adjusted the introduction."
+  },
+  {
+   "round": 1,
+   "severity": "unrecorded",
+   "where": "",
+   "problem": "",
+   "status": "fixed",
+   "change": "Replaced all three with application items: a gap in a verified log, offset plus clock skew (arithmetic run in Python), and an attacker-registered MFA device."
+  },
+  {
+   "round": 1,
+   "severity": "unrecorded",
+   "where": "",
+   "problem": "",
+   "status": "fixed",
+   "change": "Lengthened the four named keys, plus three more short keys in checks; shortened the long key in final:10."
+  },
+  {
+   "round": 1,
+   "severity": "unrecorded",
+   "where": "",
+   "problem": "",
+   "status": "fixed",
+   "change": "Updated the tactic column."
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "project",
+   "problem": "The lessons work this same Fernhill incident through and give away much of the capstone. post-incident-review states the root cause, four contributing factors and what went well; containment-strategies evaluates the containment, including the denied read; communication-notification gives the Article 33/34 reasoning; tabletop-exercises gives a 45-minute Fernhill tabletop with objectives and four timed injects, which is exactly the required number. A learner can satisfy most of the 'Learning and exercising' criterion by copying, so the rubric cannot separate understanding from transcription there.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "containment-strategies",
+   "problem": "Introduced by the correction of finding 6. The figure is too low for the platform it was based on: Microsoft's access-token documentation gives a default lifetime that varies between 60 and 90 minutes (75 on average), and 20 to 28 hours for long-lived tokens. A responder could stop watching too soon.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The web log does not reconcile with the identity log and the brief does not say why. auth.log has 8 failures from 203.0.113.45 and 4 from 203.0.113.46; web-access.log shows only 3 and 1 failed POST /login requests from those addresses. A careful learner will look for a second login route or report missing evidence.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "A learner working alone has no second holder, collector or storage location, and the brief names none. The course also teaches that inventing custody entries destroys credibility, so the learner cannot tell whether made-up holders are acceptable.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "No reference digests are supplied, so a learner cannot tell whether the evidence was copied exactly (extra newline, CRLF); re-hashing their own copy matches even when the original paste was wrong.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "host-artifacts:exercise",
+   "problem": "The only host-forensics practice in the course is matching categories to definitions. Learners never read a process tree, a file listing with times or a persistence entry, although the course teaches digital forensics at intermediate level and the capstone has no host evidence either.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "network-cloud-evidence",
+   "problem": "Reading headers bottom-up and trusting only your own servers' lines is assessed in check 1, but no sample header is shown, so the learner has to picture it.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "host-artifacts",
+   "problem": "The example describes endpoint telemetry, the file system and the task record. No web request or web log is mentioned, so the sequence claims an event without evidence, in a course about not doing that.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:11",
+   "problem": "The post-incident-review lesson, and the key of its check 1, require an action item to have an owner, a due date and a way to verify it. The keyed answer here has only an owner.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "contain-recover:assessment:0",
+   "problem": "Near repeat of detection-triage:assessment:5: same addresses, same two-hour delay, same lesson (revoke what the attacker holds rather than block an address), and similar distractors. The second item tests recall.",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The no-reuse paragraph leaves out the notification memo. communication-notification still gives the risk assessment and the Article 33 conclusion and the open Article 34 question for this same incident, so that deliverable can be copied.",
+   "status": "fixed",
+   "change": "The no-reuse paragraph now covers notification decisions."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "course",
+   "problem": "The listing and new exercise help, but host forensics is still one lesson in an intermediate forensics course, and the capstone has only identity, web and cloud logs.",
+   "status": "fixed",
+   "change": "The course description now says the focus is log and cloud evidence, with one host lesson and no host records in the capstone. No new capstone evidence was added."
+  }
+ ],
+ "couldNotVerify": [
+  "EU Digital Omnibus status rests on search summaries of law-firm briefings; no adopted change was found, which agrees with the course's note.",
+  "SSD controller behaviour behind a write blocker, Prefetch defaults on Windows Server and the NIST SP 800-61 Rev. 3 function mapping were judged from expertise, not re-read in primary sources."
+ ]
+}

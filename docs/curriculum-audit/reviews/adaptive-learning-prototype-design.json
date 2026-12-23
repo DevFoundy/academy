@@ -1,0 +1,185 @@
+{
+ "course": "adaptive-learning-prototype-design",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 25,
+  "educationalClarity": 20,
+  "practicalExercises": 15,
+  "assessmentQuality": 14,
+  "curriculumStructure": 10,
+  "capstoneQuality": 10,
+  "accessibilityPresentation": 5
+ },
+ "total": 99,
+ "rationale": {
+  "technicalAccuracy": "Raised: the AI Act date and regulation are now stated correctly.",
+  "educationalClarity": "Raised: the earlier clarity fault is fixed; all lessons reread.",
+  "practicalExercises": "Unchanged.",
+  "assessmentQuality": "Raised: final:4 and final:13 are stronger; a few other items can still be guessed by key length.",
+  "curriculumStructure": "Unchanged.",
+  "capstoneQuality": "Raised: the requirement now asks for the inputs used.",
+  "accessibilityPresentation": "Unchanged."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 87,
+   "findings": {
+    "critical": 1,
+    "major": 4,
+    "minor": 6
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 94
+  },
+  {
+   "round": "check of the corrections",
+   "total": 99
+  }
+ ],
+ "contentHash": "b5e421ae666d099b",
+ "reviewedContentHash": "11df45d722ae4a9f",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "critical",
+   "where": "bayesian-knowledge-tracing:assessment:0",
+   "problem": "The accept list includes \"1 - pG\" and \"1-pG\". Substituted into the template they give (pL*pS)/(pL*pS + (1 - pL)*1 - pG), wrong by operator precedence. Run with pL=0.3, G=0.2, S=0.1: correct 0.0508, accepted unparenthesised form 0.0566. A wrong answer is marked correct.",
+   "status": "fixed",
+   "change": "Removed unparenthesised accepts; explanation says why brackets matter."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "q-matrix",
+   "problem": "Once the rewrite is given, the learner only adds like denominators, which is frac-add-like (a separate KC in this course's domain), not frac-add-unlike. The item is tagged frac-add-unlike, contradicting the lesson's own rule to tag the skills required to answer correctly. It is also offered as the model single-skill item for add-unlike and reused in the clean-evidence worked example.",
+   "status": "fixed",
+   "change": "Replaced add-05 with a smallest-common-denominator item; matrix row unchanged."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "heuristic-mastery-rules:assessment:2",
+   "problem": "Ambiguous (the blind reviewer missed it). Both rules react fully to a slip (the key's own feedback says a slip resets a streak and lowers accuracy), so 'ignores slips' reads as the opposite of what happens. Also, rolling accuracy does ignore the order of answers inside its window, so the unkeyed option 'The order of recent answers' is defensible for one of the two rules.",
+   "status": "fixed",
+   "change": "Reworded option 0 and option 2 (with feedback)."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "prototype-architecture:exercise",
+   "problem": "The same lesson says the log records each decision 'with its inputs, reason, versions' and names as the common mistake logging without versions: 'Record the policy and parameter versions with every decision and every stored estimate'. The model solution logs no parameter version and no inputs, stores mastery without a version, and the override response JSON (dec-000914) has no paramsVersion. Capstone requirement 6 demands parameter versions.",
+   "status": "fixed",
+   "change": "Prompt, solution, tests and dec-000914 JSON now carry paramsVersion, inputs, by and per-estimate version. Solution passes, starter fails."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "transparency-override-agency",
+   "problem": "The course's responsible-design module never mentions the EU AI Act, although Annex III point 3(b) lists exactly this product as high-risk: AI systems intended 'to evaluate learning outcomes, including when those outcomes are used to steer the learning process' (text checked at artificialintelligenceact.eu/annex/3/). The 2026 Digital Omnibus moved the Annex III application date to 2 December 2027 (web search). A team would ship a prototype unaware of the classification.",
+   "status": "fixed",
+   "change": "Added paragraph, including the institutions qualifier and the profiling rule the suggested fix omitted; rule-based-engine status flagged as a legal question."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "knowledge-components",
+   "problem": "The section is titled 'Checking coverage in code' but the code block holds only data and two comments; there is no check.",
+   "status": "fixed",
+   "change": "Sentence now says the data contains the problems and the exercise writes the check."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "sm2-scheduling",
+   "problem": "SM-2 dates from December 1987; 1990 is the thesis. super-memory.com/english/ol/sm2.htm: 'used in the SuperMemo programs, versions 1.0-3.0 between December 13, 1987 and March 9, 1989'.",
+   "status": "fixed",
+   "change": "'late 1980s'."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "sequencing-and-scheduling:assessment:2",
+   "problem": "The items are 'Day 2 (box 2)', 'Day 6 (box 3)', 'Day 14 (box 4)': sorting the numbers answers it without knowing Leitner.",
+   "status": "fixed",
+   "change": "Replaced order question with single choice, key Day 14."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "offline-policy-comparison:exercise",
+   "problem": "The lesson says one shared seeded stream is not enough to give both worlds or policies the same learners, then the exercise test compares matched and higher-guess worlds with a single shared stream (test 'underestimated guessing lowers the share truly learned').",
+   "status": "fixed",
+   "change": "Per-learner seeds in the comparison test; renamed first test. All tests pass."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The single-skill condition appears only in the milestone check. Requirement 1 and the validation script list 'KCs with fewer than 3 items' only, and the rubric treats single-skill items for every KC as the 'excellent' level.",
+   "status": "fixed",
+   "change": "Added to requirement 1 and its validation list."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "A new seed need not fall inside the min to max range of five other seeds, so a correct project can fail this test.",
+   "status": "fixed",
+   "change": "'close to the reported range'."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "q-matrix",
+   "problem": "The replacement item uses the same two fractions as add-04 (\"Calculate 1/4 + 1/6\"). A learner served add-05 first is handed the denominator step for add-04, so the two items are not independent evidence.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "transparency-override-agency",
+   "problem": "\"These obligations\" now follows the sentences on Article 6(3) and on rule-based engines, so its referent is unclear. The linked text is the original 2024 Regulation, which does not show the 2027 date (set by amending Regulation (EU) 2026/1744).",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The architecture lesson says the log records each decision with its inputs, and the corrected model solution stores inputs, but the capstone requirement leaves inputs out.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:13",
+   "problem": "The only unkeyed option is visibly bad practice beside four safeguard-worded options, so the question is answerable without course knowledge.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:4",
+   "problem": "The answer follows from the words \"true/false\" and \"pure guesser\" alone, so it tests nothing from the course in a final assessment.",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "cold-start:check:0",
+   "problem": "The key is about three times as long as any distractor, so length alone gives it away (similar, milder cue in exploration-and-cold-start:assessment:3).",
+   "status": "fixed",
+   "change": "Shortened the key and lengthened the distractors in the cold-start check; the reason dropped from the key moved to its feedback. Evened out the option lengths in exploration-and-cold-start assessment question 3."
+  }
+ ],
+ "couldNotVerify": [
+  "Effect of the 2026 amendments on the Article 6(3) profiling sentence (date of 2 December 2027 confirmed by web search only, not from the Official Journal text)",
+  "58% shared-stream figure was checked against the expected value, not rerun",
+  "Epsilon-greedy example table values were not rerun in this pass"
+ ]
+}

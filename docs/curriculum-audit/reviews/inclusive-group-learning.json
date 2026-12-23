@@ -1,0 +1,504 @@
+{
+ "course": "inclusive-group-learning",
+ "reviewer": "AI review, by a reviewer separate from the one who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "full first review, then a check of the corrections by the same reviewer",
+ "scores": {
+  "technicalAccuracy": 23,
+  "educationalClarity": 18,
+  "practicalExercises": 14,
+  "assessmentQuality": 14,
+  "curriculumStructure": 9,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 5
+ },
+ "total": 92,
+ "rationale": {
+  "technicalAccuracy": "The KCSIE summary matches paras 255, 260 and 268, and the harassment, UDL evidence and W3C statements match their sources. The link from 'social transition' to names and pronouns is left unstated.",
+  "educationalClarity": "The corrected lessons agree with each other and with their examples. One sentence on pupils' privacy is too absolute, and the access steps miss requests made late.",
+  "practicalExercises": "The ordering, grouping and repair exercises now match the lessons and have one defensible answer. The under-18 route is clear.",
+  "assessmentQuality": "Keys are sound and the new final questions test fresh situations with plausible options. One simulation key leaves out the expectation its explanation asks for, and access requests are not tested.",
+  "curriculumStructure": "Logical sequence, with access requests now included, though no objective covers them.",
+  "capstoneQuality": "Both routes can be completed honestly, evidence limits are explicit and the staged remark is safe. The anonymity test cannot be met by a group of three.",
+  "accessibilityPresentation": "Plain headings and tables, colour-only signal removed, idioms largely replaced."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 80,
+   "findings": {
+    "critical": 1,
+    "major": 13,
+    "minor": 21
+   }
+  },
+  {
+   "round": "check of the corrections",
+   "total": 92,
+   "findings": {
+    "critical": 0,
+    "major": 0,
+    "minor": 5
+   }
+  }
+ ],
+ "contentHash": "6cf3aacc08aedb20",
+ "reviewedContentHash": "684e0838868df7a7",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "critical",
+   "where": "names-and-pronouns",
+   "problem": "The pronoun routine (optional field on name cards, 'Use what people tell you') is applied to school registers with no exception for children, no mention of school policy or safeguarding, and the lesson never says to check either. In England the September 2026 edition of Keeping children safe in education (statutory, in force since 1 September 2026: https://www.gov.uk/government/publications/keeping-children-safe-in-education--2) added a section on this. The DfE policy paper says best interests must be considered first and that this 'applies to any element of social transition, including requests for the school or college to support a change in pronouns, names or uniform', with parents involved wherever possible (https://www.gov.uk/government/publications/including-guidance-on-children-who-are-questioning-their-gender-in-kcsie/including-guidance-on-children-who-are-questioning-their-gender-in-keeping-children-safe-in-education-kcsie; written for the consultation). A legal summary of the final text says schools must not initiate social transition and staff must not adopt changes without a school-level decision led by the designated safeguarding lead (https://www.brownejacobson.com/insights/kcsie-2026/kcsie-2026-new-guidance-on-gender-questioning-children). A teacher who follows the lesson alone could breach statutory guidance and mishandle a child's disclosure. Other places have their own rules. The course is aimed at teachers and club volunteers.",
+   "status": "fixed",
+   "change": "Critical. Read the KCSIE landing page (2026 edition in force since 1 Sept 2026, updated 17 Nov 2026, England only) and the 2026 PDF itself, section 'Children who are questioning their gender' (paras 254 on), plus the Feb 2026 DfE policy paper. Paras 255 and 260: schools and colleges should not initiate; staff should not adopt changes until the school or college has decided and parents or carers have been involved. Para 268: safeguarding lead first in rare cases where involving parents is the greater risk. Added a warning box limiting the pronoun routine to adults, saying rules differ by country and school, follow the school's policy and ask first. Same condition in objective, where-this-applies, key term, exercise, guidance, rubric, takeaway, module summary, recap, self-check and the school-club question. The review relied on a law firm's summary; the course cites only gov.uk and keeps the document's 'should'."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "names-and-pronouns",
+   "problem": "Nothing says that a learner may tell the facilitator privately and not want it used in front of others, in emails, or with an employer or family. Following the line literally can out someone. The University of Bath guide says to raise pronouns privately 'when there isn't any risk of outing them to another person or group of people who may not know': https://www.bath.ac.uk/guides/pronouns-and-inclusivity-guidance/ . The name-card field is also visible to the whole room, which the lesson does not point out.",
+   "status": "fixed",
+   "change": "Read in context: 'Use what people tell you' had no privacy limit. Now 'what people share with the group', plus a bullet on keeping private what is told privately, and a line saying everyone can read the cards."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "responding-to-harm:assessment:5",
+   "problem": "The prompt says the mistake was made aloud but the learner corrected it 'quietly'. The model answer repeats 'Your wife' in the moment, with no word about lowering the voice, so it can announce the learner's sexual orientation to the group. It also breaks the question's own key point, 'Does not draw further attention to the learner's personal life'.",
+   "status": "fixed",
+   "change": "The model answer repeated aloud what the learner had said quietly. Replaced, with the reason added and the key points matched."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "responding-to-harm:assessment:0",
+   "problem": "The key keeps Ji-woo working with the person who has just humiliated her, and part 2's key tells Helen to 'Please stay paired', without anyone privately asking Ji-woo what she wants. The repair lesson says 'Ask, do not assume, what the affected person wants'. The feedback treats any change of pairs as rewarding Helen, so learners are taught that checking is unnecessary. Ji-woo is first asked at the end of the evening, when she is already thinking of leaving.",
+   "status": "fixed",
+   "change": "Contradicted the repair lesson's 'ask, do not assume'. Part 1 key, feedback and explanation now include a quiet, early check with Ji-woo and a change without announcement if she wants it. Part 2 scenario says she was asked and chose to carry on; its key and feedback no longer say 'stay paired'."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "repair-after-mistakes:exercise",
+   "problem": "The group statement comes before the private check-in with the affected learner (task 2). Two nearby pairs heard the remark, so 'Last week a comment about someone's accent went unchallenged' identifies Ji-woo even without her name, and she has said she does not want any fuss. It contradicts the lesson's rule to ask first and the rubric's own ban on exposing her.",
+   "status": "fixed",
+   "change": "The private check-in is now task 1 and the group statement task 2, with a general version if the affected learner is not comfortable. Guidance, rubric and sample answer match."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "accessible-materials",
+   "problem": "This half-sentence is the only invitation in the course for learners to say what they need. Lesson 3 lists asking people to disclose to get help as a mistake, udl-planning-a-session:check:0 marks a private question wrong, and the capstone has no such step. Learners are therefore taught to rely on universal options and never to ask. The course's own W3C source says the opposite: 'Ask speakers and participants about their accessibility requirements', for example on a registration form, inviting specific requests (https://www.w3.org/WAI/teach-advocate/accessible-presentations/). There is also no guidance on what to do when a learner tells you about a disability: listen, agree the change with them, share only with permission, route to formal support. For a course that promises disabled learners can follow, this is a serious gap.",
+   "status": "fixed",
+   "change": "W3C page confirmed: ask participants about accessibility requirements. Added 'Invite access requests' and four steps for when a learner tells you about a disability. Clarified the lesson 3 mistake and the udl-planning feedback; added to the takeaway, capstone requirement 4 and the preparation milestone."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "repair-after-mistakes",
+   "problem": "This, and the sample answers' thresholds ('if repeated or targeted'; 'repeated or targeted remarks'), suggest a single discriminatory remark stays with the facilitator. Acas says 'Both one-off incidents and repeated behaviour can be harassment', and lists verbal comments and jokes: https://www.acas.org.uk/harassment-at-work/harassment-related-to-protected-characteristics (Great Britain). Harassment is listed, but the learner is never told that one remark can meet the definition, so they would under-report.",
+   "status": "fixed",
+   "change": "Acas page confirmed: one-off incidents can be harassment. Escalation text, both sample answers, both guidance lists, the common mistake, the takeaway and the simulation part 2 feedback now say one remark can be enough. Source labelled as Great Britain, workplaces."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "The provided notes describe the original session (light grey slides, unchecked captions, 'piece of cake'). They hold no evidence about a redesign. Requirement 7 and the evaluate milestone still ask for 'at least two changes that worked and one that did not', with each claim backed by tally or learner voice. On this route the learner can only invent results.",
+   "status": "fixed",
+   "change": "Provided notes describe only the original session. Requirement 7, brief, evaluate milestone and rubric now ask for a confirmed or corrected audit and testable predictions on that route."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "No requirement or milestone asks for a tally or learner voice from the original session. With evidence only from the redesigned run, a learner cannot measure or claim that any change worked. Comparing two tallies appears only as a stretch task, although the course teaches re-checking against a first tally.",
+   "status": "fixed",
+   "change": "Optional baseline tally added to the brief and the audit milestone; 'measurably' removed; requirement 7 asks what the evidence cannot show. The stretch task that duplicated the baseline was replaced."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "The test does not say to do this only in rehearsal or that everyone present must know. Done in the real run, a staged slur or insult lands on real learners. Even in a rehearsal, peers who were not told may be hurt by it.",
+   "status": "fixed",
+   "change": "Test now limited to a private rehearsal, everyone told and free to refuse, mild version, never a slur, never in a real session."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "Asking friends to act as second-language speakers and then submitting their feedback as learner voice produces invented evidence and invites stereotyping, which the course warns against. Research on a related practice, disability simulation, found more pity and discomfort and no better attitudes to interacting with disabled people (Nario-Redmond et al. 2017, doi 10.1037/rep0000127; I read summaries, not the paper). It tested disability, not language, so it is a caution, not proof.",
+   "status": "fixed",
+   "change": "Acting removed. Rehearsal group takes part as themselves; barrier checks that need no acting; their comments are called peer feedback. The unread disability-simulation study is not cited. Summary lesson guidance matches."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "learner-voice-and-assessment-bias",
+   "problem": "The course promises anonymity but never says to check the tool. In Microsoft Forms with a work or school account, a 'Record name' setting collects names when ticked, and Microsoft lists other ways responses can still identify people: https://support.microsoft.com/en-us/forms/set-up-your-survey-so-names-aren-t-recorded-when-collecting-responses . Sticky notes on a board are also listed, although neighbours can see who writes what and handwriting is recognisable. There is no plan for an anonymous comment that reveals a child or adult at risk. The capstone anonymity test checks only the questions.",
+   "status": "fixed",
+   "change": "Microsoft page confirmed the 'Record name' setting. Added a section on checking the tool and on worrying comments; sticky notes described as low-risk, not anonymous; tool check added to the brief and the anonymity test."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "forming-groups:exercise",
+   "problem": "The key is private preferences, but someone who knows nobody has no names to give. The explanation that the facilitator can 'make sure newcomers have someone they chose' therefore fails. Facilitator-assigned is at least as good an answer, and is what Ben in effect does for his two newcomers.",
+   "status": "fixed",
+   "change": "Someone who knows nobody cannot name a partner. Item replaced; explanation says the facilitator places such newcomers."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "choice-without-overload:exercise",
+   "problem": "The keyed order puts criteria second, before any format. The lesson's numbered pattern puts 'Keep the success criteria identical across routes' fourth, after the default, alternatives and signposting. Its worked example names the construct, sets a default, adds alternatives and only then 'keeps one rubric'. A learner who follows the lesson is marked wrong.",
+   "status": "fixed",
+   "change": "The lesson put criteria fourth, the key second. Lesson pattern and Mr Haddad's example reordered; the key is unchanged."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "community-agreements:exercise",
+   "problem": "The exercise puts this before the consent step. In the lesson, step 5 is 'Check consent' and 'Add anything essential the group missed' is the paragraph after it. The key is the better order, but the lesson teaches the other.",
+   "status": "fixed",
+   "change": "'Add anything essential' moved into step 4, before the consent check. The key is unchanged."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "assumptions-and-defaults",
+   "problem": "The help signal can be read only by telling red from green, in a course that says never to use colour alone and warns about exactly these two colours. A colour-blind child may show the wrong signal and get no help.",
+   "status": "fixed",
+   "change": "Colour-only signal replaced with a cup marked with a question mark."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "udl-planning-a-session",
+   "problem": "The cohort includes a screen-reader user. During the live coding demo that person cannot read the shared screen, so receiving the code afterwards leaves them behind. The callout then says the learner works 'at the same time' as everyone. W3C advises giving material ahead of time and notes that screen-shared content is often not accessible: https://www.w3.org/WAI/teach-advocate/accessible-presentations/",
+   "status": "fixed",
+   "change": "W3C page: provide material ahead; screen-shared content is often not accessible. Code now shared before the demo and changes read aloud."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "accessible-materials",
+   "problem": "The checklist covers only people who cannot hear. It never tells facilitators to describe what is on screen, or to provide audio description or a descriptive transcript for video, so blind learners are missed. The W3C page the course links says to 'Describe all relevant visual information'.",
+   "status": "fixed",
+   "change": "W3C page: describe relevant visual information. Added to the media row and the spoken techniques; final question 6 (index 5) now tests it."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "udl-in-practice:assessment:0",
+   "problem": "The feedback presents text as the answer for a deaf starter and the interpreter as an optional extra, without saying to ask the person. W3C notes that sign language is the native language of many Deaf people and that some do not read written language well, especially at caption speed: https://www.w3.org/WAI/media/av/sign-languages/ . This is safety training, so an unchecked assumption matters.",
+   "status": "fixed",
+   "change": "W3C sign-language page confirmed. Feedback says to ask the deaf starter and arrange an interpreter or signed version if needed."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "udl-framework",
+   "problem": "No review is named, here or in the linked reading apart from Wikipedia, so the claim cannot be checked, and the best-known positive result is left out. King-Sears et al. (2023), 20 studies, reported a moderate positive effect (g = 0.43): https://doi.org/10.1016/j.tate.2022.103956 . The cautious wording can stand, but the short assessment question depends on it.",
+   "status": "fixed",
+   "change": "g = 0.43, moderate, 20 studies confirmed from search results that quote the abstract; the full paper was not read. Named and linked, with its limits, in the lesson, the model answer and the resources."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "responding-in-the-moment",
+   "problem": "Stated as a universal fact with no source. The module assessment says 'usually'. The keyed claim that naming behaviour 'makes change more likely' (responding-to-harm:assessment:3) also has no source.",
+   "status": "fixed",
+   "change": "No source for the universal claims. Softened in the lesson, the feedback and the assessment options."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "responding-in-the-moment:exercise",
+   "problem": "The script above it still says 'That comment shuts a colleague out because of her accent', so the change was not made. The redirect 'Amaka, please carry on' also names her and puts her straight back in front of the group, which the lesson tells learners to avoid.",
+   "status": "fixed",
+   "change": "Script now says 'leaves out', and the redirect no longer names the affected person."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "auditing-your-practice",
+   "problem": "The numbers do not fit. There are 28 pupils and 19 contributions, so at least 9 contributed nothing, and more if anyone spoke twice. A lesson about reading data should add up.",
+   "status": "fixed",
+   "change": "28 pupils and 19 contributions cannot leave only 8 silent. Now 16 silent, so 12 pupils make 19 contributions."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "auditing-your-practice",
+   "problem": "Learners are told to compare patterns for second-language and less experienced learners, then in the next paragraph not to guess or record personal characteristics. With only seat numbers they cannot do the first without recording or guessing the second. The lesson also never says to tell the group that someone is observing and noting who speaks; only the capstone does.",
+   "status": "fixed",
+   "change": "Patterns limited to position and time. Added telling the group and destroying the seating key; same in the capstone."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "auditing-your-practice",
+   "problem": "Random calling by name is recommended here and in the auditing-and-improving:assessment:5 model answer with no right to pass. inclusion-and-belonging:check:0 says being called by name can feel like exposure, and structured-participation says allowing a pass matters.",
+   "status": "fixed",
+   "change": "Right to pass or answer with a partner added in the lesson and the model answer."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "forming-groups",
+   "problem": "This cannot always be done. I tested nine learners in teams of three, seven of whom named the same two people: the best of all possible groupings satisfied six. Ben's 'Every pupil is in a team with at least one person they named' presents it as reliable, and forming-groups:check:1 repeats it with an 'if'.",
+   "status": "fixed",
+   "change": "The guarantee is impossible in general (reviewer's exhaustive test: 6 of 9; not rerun). Now 'as many as possible', with a private word when it fails; Ben's example and the check feedback match."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "choice-without-overload",
+   "problem": "The reports belonged to last year's class. This year's pupils had not written one, so the comparison makes no sense. The example also has fourteen-year-olds recording themselves with nothing about school rules on recording and storing pupils' voices.",
+   "status": "fixed",
+   "change": "This year's pupils had no earlier reports. Reworded; added a check of school rules on recording."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "assumptions-and-defaults",
+   "problem": "Printed children's logins are recommended with no security advice. Other children could use an account, or cards could be lost.",
+   "status": "fixed",
+   "change": "Added secure storage, individual hand-out, collection, agreement and club-only accounts without personal details."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "This milestone check has no exception for the provided-case route, where the supplied tally covers a 10-minute debrief. Requirement 5 does have one.",
+   "status": "fixed",
+   "change": "Provided-case exception added to the milestone check."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The brief allows sessions of 45 to 90 minutes, so a longer session does not fit. Thirty minutes is also short for fixing contrast, alt text and captions and preparing the agreement process, script, tally sheet and form.",
+   "status": "fixed",
+   "change": "Session limited to 45 to 60 minutes; preparation 45 and running 75 minutes; the parts now total 330 and estimatedMinutes is 330 (was 300)."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "auditing-and-improving:assessment:2",
+   "problem": "The lesson defines the design audit as a review 'before or after delivery'.",
+   "status": "fixed",
+   "change": "Feedback and explanation now match the lesson: design audits can be before or after delivery."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "course-summary-and-next-steps:check:1",
+   "problem": "The three wrong pairings are absurd, so the question tests nothing. Other options nobody would choose: 'Because learners who pass do not need to learn the material' (structured-participation:check:1), recording 'full name, ethnicity and disability status' (auditing-your-practice:check:1), and 'Green and red clash with the organisation's brand colours' (final:5).",
+   "status": "fixed",
+   "change": "Absurd options replaced with near misses in course-summary check 1, structured-participation check 1 and auditing check 1; final index 5 replaced whole. Prompts unchanged on the checks."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "final:6",
+   "problem": "This is almost word for word the key of names-and-pronouns:check:1. final:2 repeats choice-without-overload:check:0 in the same way, and red-versus-green is tested in both accessible-materials:check:0 and final:5. The final partly tests memory of earlier answers.",
+   "status": "fixed",
+   "change": "Final indexes 2, 5 and 6 replaced with new situations: a barrier-led choice, a video with information that is only shown, and an adult who shares pronouns privately."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "what-inclusion-means:assessment:4",
+   "problem": "'the hidden curricula' does not fit the sentence, which needs a singular.",
+   "status": "fixed",
+   "change": "The sentence needs a singular; only 'curriculum' is accepted."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "structured-participation",
+   "problem": "The course teaches learners to remove idioms but uses many itself: 'share the floor', 'lands badly', 'puts the person on the spot', 'lowering the bar', 'Laminating and forgetting'. Second-language readers are part of its audience.",
+   "status": "fixed",
+   "change": "Listed idioms and further copies ('the floor', 'on the spot', 'lands badly', 'drives off') replaced with plain wording."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "udl-in-practice:assessment:4",
+   "problem": "Reader: 'routes' and 'paths' also fit",
+   "status": "fixed",
+   "change": "Both now accepted with 'means' and 'methods'."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "udl-planning-a-session:check:1",
+   "problem": "Reader: picturing learners first is defensible",
+   "status": "fixed",
+   "change": "Second item now refers to 'that goal', so it must follow the first. Prompt unchanged."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "auditing-and-improving:assessment:4; equitable-participation:assessment:4",
+   "problem": "Reader: other spellings fit",
+   "status": "fixed",
+   "change": "No change: 'feedback loop' and the multi-ability variants were already accepted."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "final:8",
+   "problem": "Idiom in the prompt",
+   "status": "fixed",
+   "change": "Prompt reworded; it is a final question, not a lesson check."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "project.estimatedMinutes",
+   "problem": "Time did not fit",
+   "status": "fixed",
+   "change": "300 to 330; generated catalogue data needs rebuilding by the lead."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "names-and-pronouns",
+   "problem": "Lesson too long after the additions",
+   "status": "fixed",
+   "change": "Removed two common-mistake bullets (avoiding hard names, over-apologising) and one worked-example step; the first two points remain in the note and the bullets above."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "names-and-pronouns",
+   "problem": "Read alone, 'or anyone else' conflicts with the first paragraph of the same box, which sends a request to the person the policy names, and with following the safeguarding procedure. KCSIE 2026 para 271 separates the two cases: if a child confides but asks for no change, there is no reason to break confidence unless there is a related safeguarding risk.",
+   "status": "fixed",
+   "change": "Box now separates the two cases: a confidence with no request stays private unless there is a safeguarding concern; a request goes only to the person the policy names. Matches KCSIE para 271."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "names-and-pronouns",
+   "problem": "The box never says that a request to change names or pronouns is an example of this, so a reader must guess why the passage is here. The DfE policy paper of February 2026 says it includes 'requests for the school or college to support a change in pronouns, names or uniform'; the 2026 section itself does not list them.",
+   "status": "fixed",
+   "change": "Confirmed in the DfE policy paper of 12 February 2026. Added and linked, worded as what the Department included when it proposed the section, because the 2026 section does not list names or pronouns."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "accessible-materials",
+   "problem": "Learners often say something during or after a session, and some changes cannot be ready in time. The steps do not cover either. The new section also has no matching lesson objective and no question tests it.",
+   "status": "fixed",
+   "change": "Step 3 now covers late requests and requests you cannot meet. Added an objective and one question, appended last in the inclusive-communication assessment so existing positions do not move. Please have a person check the disability passage and question."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "responding-to-harm:assessment:1",
+   "problem": "The explanation says to 'set a clear expectation', but the keyed reply no longer states one. The feedback has to supply it: 'Please don't comment on anyone's accent here.'",
+   "status": "fixed",
+   "change": "Key now states the expectation and stays shorter than the longest option; feedback matches."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "With the permitted rehearsal group of three, the facilitator may recognise a person from a comment whatever the questions are, so this test cannot be passed honestly.",
+   "status": "fixed",
+   "change": "Test steps and expected result now cover small groups."
+  }
+ ],
+ "needsHuman": [
+  {
+   "where": "names-and-pronouns: warning box 'With school pupils and other under-18s, ask first'",
+   "note": "Summarises KCSIE 2026 paras 255, 260 and 268, checked against the document on 23 Dec 2026. Neutral; England only. A safeguarding lead should confirm it, and it needs rechecking with each new edition. Rules outside England were not researched. These paragraphs speak of 'social transition' and do not list names or pronouns as examples; that link comes from the DfE policy paper of 12 February 2026, published while the section was still a proposal (para 279 mentions using names instead of pronouns). Please confirm the reading. Para 282 says schools should make sure relevant staff know a child's biological sex; that is the school's task and is not in the course."
+  },
+  {
+   "where": "names-and-pronouns: same box, last paragraph (never tell others)",
+   "note": "The brief asked for 'never disclose'. Two limits are stated: a request goes only to the person the school's policy names, and a safety concern follows the safeguarding procedure. KCSIE para 14 says never promise a child not to tell anyone about a report of abuse; para 271 says there is no reason to break a confidence unless there is a related safeguarding risk."
+  },
+  {
+   "where": "names-and-pronouns: learning names, step 1",
+   "note": "'What would you like me to call you?' is now for adults; with pupils, start with how to say the name."
+  },
+  {
+   "where": "names-and-pronouns: adult routine bullets, 'Where this applies', objective, key term, takeaway, check 1 feedback and explanation",
+   "note": "Adult advice kept; condition for school pupils added."
+  },
+  {
+   "where": "names-and-pronouns: exercise step 4, guidance and rubric",
+   "note": "Under-18 route: ask about policy, start nothing before the answer."
+  },
+  {
+   "where": "inclusive-communication:assessment:1 (pupil's name in a school club)",
+   "note": "Key and explanation now concern saying the name on the card; a different name follows the club's or school's policy."
+  },
+  {
+   "where": "final:6 (adult shares pronouns privately)",
+   "note": "New question, set among adults."
+  },
+  {
+   "where": "inclusive-communication module summary; course-summary-and-next-steps recap row and self-check",
+   "note": "Pronoun sharing limited to adult groups; policy first with under-18s."
+  },
+  {
+   "where": "responding-to-harm:assessment:5",
+   "note": "Apology that does not repeat what a learner shared about a spouse."
+  },
+  {
+   "where": "accessible-materials: 'Invite access requests'",
+   "note": "Handling disability information; organisation and legal duties vary."
+  },
+  {
+   "where": "repair-after-mistakes: 'When to escalate' and samples; responding-in-the-moment: common mistake and sample",
+   "note": "Harassment threshold; Acas covers workplaces in Great Britain only."
+  },
+  {
+   "where": "responding-to-harm:assessment:0 to 2 and the repair exercise",
+   "note": "Handling of a remark about accent and the affected learner's choice."
+  },
+  {
+   "where": "learner-voice-and-assessment-bias: 'Check the tool, and plan for a worrying comment'; project consent section",
+   "note": "Acting on an anonymous comment about risk."
+  },
+  {
+   "where": "assumptions-and-defaults: children's login cards",
+   "note": "Children's accounts and data."
+  },
+  {
+   "where": "choice-without-overload: recording fourteen-year-olds",
+   "note": "School rules on recording pupils."
+  },
+  {
+   "where": "udl-in-practice:assessment:0",
+   "note": "Safety training for a deaf starter."
+  },
+  {
+   "where": "project: response script rehearsal; rehearsal without acting",
+   "note": "Staged harmful remark, now restricted."
+  }
+ ],
+ "executed": [
+  "No code in this course and no coding exercises, so the two-wrong-solutions check does not apply.",
+  "stats.py: 56 single-answer questions, key positions 17/15/11/13; the key is the longest option in 16 of 56; select-all questions have 2 or 3 right answers.",
+  "Arithmetic of the tally example: 28 pupils, 19 contributions, so at least 9 silent.",
+  "pref.py: every split of nine learners into teams of three; best result satisfies 6 of 9 preference lists.",
+  "Contrast: a pale yellow (#FFFF99) on white is 1.05:1, supporting the assessment key.",
+  "Read or searched the text of: CAST guidelines and CAST UDL page, W3C events and sign-language pages, Carpentries equity page, Cornell, Digital.gov, Bath pronoun guide, Acas harassment page, Microsoft Forms help, gov.uk KCSIE landing page and policy paper, Browne Jacobson summary, King-Sears abstract. All answer keys read and judged."
+ ],
+ "notChecked": [
+  "The exact wording on pronouns in the KCSIE 2026 PDF: it could not be read as text here. The finding rests on gov.uk's status page, the DfE policy paper (written for the consultation) and a law firm's summary of the final text. Read the PDF before quoting it.",
+  "Rules on pupils' pronouns outside England.",
+  "The full text of King-Sears et al. 2023 and Nario-Redmond et al. 2017; only the abstract and search summaries were seen.",
+  "Expectation states and Complex Instruction claims were judged from general knowledge, not checked against the original books.",
+  "Resource links not opened: Carpentries motivation page, W3C contrast, images and media pages, Wikipedia pages. The Columbia and Carpentries conduct pages loaded but were not read. Internal course links were not followed.",
+  "How the site renders the exercises."
+ ]
+}

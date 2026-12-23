@@ -1,0 +1,167 @@
+{
+ "course": "interactive-quiz-authoring",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 25,
+  "educationalClarity": 20,
+  "practicalExercises": 15,
+  "assessmentQuality": 15,
+  "curriculumStructure": 10,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 5
+ },
+ "total": 99,
+ "rationale": {
+  "technicalAccuracy": "The respond() guidance is now correct; all JavaScript exercise solutions pass their tests again. Python exercise unchanged and not re-run.",
+  "educationalClarity": "Up from 19: the click-the-target stem and variables are now clear.",
+  "practicalExercises": "Varied exercises with discriminating tests; the tightened shuffle tests now fail the starter where they should.",
+  "assessmentQuality": "Up from 13: odd-one-out options, the copied key and the two repeated final items are fixed; new final items are keyed correctly with matching feedback.",
+  "curriculumStructure": "Five coherent modules with a summary and a matching final.",
+  "capstoneQuality": "Up from 8: single-choice limit of respond() is stated with a test case; one small gap remains in feedback for partly correct selections.",
+  "accessibilityPresentation": "Semantic form teaching, live regions and no colour-only signals."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 88,
+   "findings": {
+    "critical": 0,
+    "major": 1,
+    "minor": 6
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 95
+  },
+  {
+   "round": "check of the corrections",
+   "total": 99
+  }
+ ],
+ "contentHash": "5b92dd711f8c5b29",
+ "reviewedContentHash": "c575858c37136607",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "attempts-timing-integrity",
+   "problem": "The source limits this to cases where timing is not intrinsic BUT giving users control would invalidate the outcome. Without that condition, and with the 1.5x engine example and attempts-integrity-and-improvement:assessment:0, a learner will conclude that a staff-set multiplier alone makes any non-essential time limit meet SC 2.2.1.",
+   "status": "fixed",
+   "change": "Condition added to lesson; assessment feedback on the 1.5x item now says a multiplier alone does not show SC 2.2.1 is met."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "scoring-typed-answers",
+   "problem": "There are no four relationships to count: with key a, b, c, d the response keeps two of the three adjacent pairs (a-b, b-c).",
+   "status": "fixed",
+   "change": "Sentence corrected."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "accessible-quiz-form",
+   "problem": "The capstone requires a multiple-response item and renderChoiceItem makes same-named checkboxes, but FormData.get returns only the first ticked value and scoreMultiple needs an array. FormData.getAll is never mentioned.",
+   "status": "fixed",
+   "change": "Added getAll sentence after snippet; new final item on the same point."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The taught validateItem checks no key for fill, numeric or ordering items (a numeric item with no value passes), and respond() handles only option items, although the capstone requires fill-in and numeric items with feedback.",
+   "status": "fixed",
+   "change": "Milestones, requirement and rubric now state extra validation and correct/incorrect messages for non-choice items."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "pools-and-fairness",
+   "problem": "Pools in this lesson draw 2 or 3 items, so merely sharing a pool does not stop a learner receiving both enemies.",
+   "status": "fixed",
+   "change": "Takeaway reworded (lesson body was already right)."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "seeded-shuffling:exercise",
+   "problem": "The unchanged starter already passes 4 of the 5 tests (verified by running it), so a green result says little until the last test.",
+   "status": "fixed",
+   "change": "Two tests now require a changed order; starter passes 2 (determinism and shuffle:false, both inherent), solution 5."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "course",
+   "problem": "final:8 asks for the same i + 1 line already tested by randomisation-and-delivery:assessment:0; final:2 and final:6 likewise repeat earlier items, so the final gives little new evidence.",
+   "status": "fixed",
+   "change": "Replaced three final items: enemy items, getAll, clamping code line."
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "project",
+   "problem": "The taught respond function handles single choice only. It takes one selectedId and returns correct whenever that one id is in the key, so on a multiple-response item (which the capstone requires) ticking one of several correct options would be reported as correct. Saying it handles choice items and only other types need work sends learners straight into this.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:8",
+   "problem": "'New scorer' and the variables found, targets, extraClicks and others are never introduced, so the stem reads as obscure.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "stems-and-distractors:check:1",
+   "problem": "The key is the only option that does not start with 'They', so it stands out by form, the kind of cue the next lesson warns against.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "writing-good-items:assessment:1",
+   "problem": "The three distractors all begin 'The same item with', so the key is visibly the odd one out.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "feedback-that-teaches:check:0",
+   "problem": "The keyed option is word for word the feedback printed in the lessons' sample item, so it can be picked by recognition without judging the feedback levels.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "course-summary:check:0",
+   "problem": "Self-test prompt 3 in the same lesson asks the identical question with the same numbers, so the check adds nothing after the prompt.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:10",
+   "problem": "This repeats randomisation-and-delivery:assessment:1 (store the seed to recreate an attempt); final:4 similarly repeats writing-good-items:assessment:5, so those final items give little new evidence.",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "project",
+   "problem": "If a learner ticks only some correct options, the joined messages all confirm those ticks while the answer is reported as not correct; nothing says that options are missing.",
+   "status": "fixed",
+   "change": "The engine milestone asks for a line saying there are more correct options to find, and test case (e) expects it."
+  }
+ ],
+ "couldNotVerify": [
+  "The Python item-analysis exercise was not re-run",
+  "External resource links were not fetched, apart from the W3C timing page",
+  "The HTML exercise checks were not run in a browser"
+ ]
+}

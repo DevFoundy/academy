@@ -1,0 +1,335 @@
+{
+ "course": "asking-better-teaching-questions",
+ "reviewer": "AI review, by a reviewer separate from the one who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "full first review, then a check of the corrections by the same reviewer",
+ "scores": {
+  "technicalAccuracy": 23,
+  "educationalClarity": 18,
+  "practicalExercises": 14,
+  "assessmentQuality": 14,
+  "curriculumStructure": 9,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 5
+ },
+ "total": 92,
+ "rationale": {
+  "technicalAccuracy": "Rowe's figures, the taxonomy's ordering and the physics are right; one economics sentence overstates.",
+  "educationalClarity": "Worked examples now follow the rules they teach, apart from a gap in one hinge decision rule and an easily spotted correct option.",
+  "practicalExercises": "Ordering tasks each have one defensible order; reflect tasks keep strong guidance.",
+  "assessmentQuality": "All changed keys are sound and single questions; 43 single-answer keys are balanced for position and length; one option set is worded as remedies.",
+  "curriculumStructure": "Logical order; the dialogue objective is now assessed as stated.",
+  "capstoneQuality": "Consent, routes, coding and rubric agree; the time holds only for the stated short log, which the text says.",
+  "accessibilityPresentation": "Clear British English and tables; no broken formatting in the changed text."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 84,
+   "findings": {
+    "critical": 0,
+    "major": 8,
+    "minor": 16
+   }
+  },
+  {
+   "round": "check of the corrections",
+   "total": 92,
+   "findings": {
+    "critical": 0,
+    "major": 0,
+    "minor": 4
+   }
+  }
+ ],
+ "contentHash": "f34208df452c8cd2",
+ "reviewedContentHash": "9ee8ace5515499bf",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "wait-time-and-think-time",
+   "problem": "The lesson never says how short the pauses are or how long to wait. Nowhere does the course report the measured figures or give a minimum (there are only isolated examples of a one-minute pause), yet the learner must plan think time for every key question and analyse wait times in the capstone log (about 1 s, 2 s, 6 s) with no benchmark to judge them against. The cited research has clear numbers: teachers typically wait one second or less at both points, and marked effects appear only above a threshold of about 2.7 seconds, hence 'three seconds or more' (Rowe 1986, https://castle.eiu.edu/~scienced/5660/options/Op-4-R-4.html).",
+   "status": "fixed",
+   "change": "Checked Rowe 1986: about a second or less at both pauses, marked effects above 2.7 s, 'three seconds or more', second pause more important. Added the benchmark to the lesson, glossary, takeaway, summary, self-check and capstone analysis. The 30 to 60 seconds for writing is given as advice, not as a research result."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "hinge-questions",
+   "problem": "The model hinge question fails the lesson's own criterion 'Hard to get right for the wrong reason'. In the well-documented impetus misconception the throw gives the ball a force that gradually dies away. A pupil who thinks the throw's force has just run out at the top chooses B, 'Only gravity', the keyed answer, so the teacher moves on. Wiliam calls avoiding this 'perhaps the most important property of a good question' (https://ascd.org/el/articles/designing-great-hinge-questions). Clement's coin-toss question asks about the way up, where the misconception shows (discussed in https://par.nsf.gov/servlets/purl/10295285). That B can be reached this way is my inference from the dissipating-impetus account, not a quoted result.",
+   "status": "fixed",
+   "change": "Checked Wiliam's ASCD article on right answers for the wrong reason. The question is now about a ball still rising. Tested each belief: a fading force from the throw leads to A; a steady force in the direction of motion to C; gravity acts only on falling things to D. None reaches B. The lesson says the 'still object has no forces' idea needs a separate question. Decision rules, common mistakes, takeaway and a capstone check match."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "hands-down-and-cold-calling",
+   "problem": "The model lesson ends by using self-assessment as the whole-group check. Module 1 (habits-that-backfire) tells learners to replace exactly this: 'Does that make sense?' asks novices 'to judge their own understanding, and novices are poor judges of that'. Here it is presented as good practice, and on a safety-critical procedure (proving a circuit dead).",
+   "status": "fixed",
+   "change": "Thumbs check replaced by a written yes/no and reason. A learner who thinks 'nothing showed, so it is dead' answers yes, which is wrong. The teacher now acts before practical work."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "socratic-question-families:check:0",
+   "problem": "The keyed answer is two questions in one breath. The same lesson lists 'Stacking questions' as a common mistake ('Ask one, then wait') and its takeaway says 'Ask one question at a time'. A distractor is rejected in its feedback for being 'stacked'. A learner who applies the lesson has a reason to reject the key. The key in socratic-questioning:assessment:0 has the same fault ('What does 'best performer' mean in your team, and what do leaders do?').",
+   "status": "fixed",
+   "change": "Both keys are now a single question; feedback and explanation match."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "final:7",
+   "problem": "The key for 'best begins a respectful Socratic exchange' uses the wording the course warns against. The tip in socratic-question-families says '\"What are you assuming?\" can sound like \"You're just assuming\"', and recommends 'What has to be true for that to work?'. In socratic-questioning:assessment:1 the same phrase makes Marcus fold his arms and say 'I'm not assuming anything.' The key is also a double question.",
+   "status": "fixed",
+   "change": "Key now asks what would have to be true of the programs. Same 'What are you assuming' wording removed from the safety sample answer and the code review example; the stem table keeps it because the tip there discusses it."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "wait-time-and-think-time",
+   "problem": "The club is for eleven to fourteen-year-olds, and the model volunteer records them with only the club's permission. This breaks the course's own capstone rule, which requires agreement from everyone who can be heard and the permission policy requires for under-18s. NSPCC guidance also asks for written consent from parents, carers and children to record; that passage is about online sessions, but it is the closest guidance found for audio, and the page asks for child and parental consent for photos and video of under-16s generally (https://learning.nspcc.org.uk/online-safety/photographing-filming-children). A learner may copy this example long before reaching the capstone.",
+   "status": "fixed",
+   "change": "Checked the NSPCC page. Ruth's example, the recording advice, the reflect prompt, the revision table and the capstone now require the organisation's permission, written consent from a parent or carer, and the young person's agreement."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The time only works for a short log, and the time section does not say so. The capstone allows 'at least 20 continuous minutes', which fits 40 minutes, but a learner who logs the whole session on the audio route listens back to a 30 to 45 minute session, logs each question and times pauses with a stopwatch. One uninterrupted play of a 45-minute recording already takes longer than 40 minutes, before any pausing, transcribing or coding. 'Delivering the session about 45 minutes, including setting up' also leaves no set-up time for a 45-minute session.",
+   "status": "fixed",
+   "change": "Time section now says it assumes about 35 minutes of session and a 20-minute log, and that longer ones can add an hour or more. Total left at 200."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "planning-question-sequences:exercise",
+   "problem": "The only accepted order puts Retrieval before Diagnose, but the lesson gives the opening slot as 'Opening retrieval or diagnosis' and says 'There is no fixed formula'. open-closed-and-demand also praises a teacher for opening cold with a provocative question to create a need for the facts. Starting with the ice-cream vote is equally sensible and is marked wrong. The labels (Hinge, Exit) also give away the later positions.",
+   "status": "fixed",
+   "change": "Purpose labels removed from the items; the prompt now states her aims in order, so one order is right. The explanation says other sessions could open differently."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "wait-time-and-think-time:exercise",
+   "problem": "Items 1 and 2 can be swapped. Telling learners how they will answer before asking ('Write this one down, don't say it') is common practice and prevents shouting out; the lesson's examples put the question first, but it never says the order matters, so a sensible answer is marked wrong.",
+   "status": "fixed",
+   "change": "First two items merged; explanation updated."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "open-closed-and-demand",
+   "problem": "The advice is sound, but the learner is not told that the taxonomy itself orders the categories. Krathwohl (2002, https://doi.org/10.1207/s15430421tip4104_2, read in search excerpts) says the six are believed to differ in complexity, with the strict hierarchy relaxed so categories can overlap. The course's own NIU resource says a student who reaches a higher level has 'also mastered the level(s) below it' (https://www.niu.edu/citl/resources/guides/instructional-guide/blooms-taxonomy.shtml). A learner who follows the link meets a flat contradiction with no warning.",
+   "status": "fixed",
+   "change": "NIU page confirms the conflict. The lesson now says the authors order the six roughly by complexity and that many guides, including one in the resources, treat them as levels to master."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "socratic-question-families",
+   "problem": "The classification is Richard Paul's (later Paul and Elder), but the course never names a source, although it credits Rowe, Wiliam, and Anderson and Krathwohl. The Wikipedia page in the resources lists the same six types and has Paul's and Paul and Elder's books among its references (https://en.wikipedia.org/wiki/Socratic_questioning).",
+   "status": "fixed",
+   "change": "Classification credited to Richard Paul and Linda Elder; the course's Wikipedia resource references both."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "running-a-respectful-dialogue",
+   "problem": "Psychological safety is presented without its source. The course credits other researchers but not Amy Edmondson, whose 1999 paper on work teams is the main reference on the course's own resource page (https://en.wikipedia.org/wiki/Psychological_safety).",
+   "status": "fixed",
+   "change": "Amy Edmondson credited; the resource page cites her 1999 paper."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "wait-time-and-think-time:check:1",
+   "problem": "True but thin: Rowe reports about one second or less for both pauses, with 0.90 s for the second (Rowe 1986, https://castle.eiu.edu/~scienced/5660/options/Op-4-R-4.html). 'Most often skip' in the prompt overstates that difference. The stronger supported point, that Rowe judged the second pause 'even more important', is missing.",
+   "status": "fixed",
+   "change": "Prompt kept. Feedback and explanation now use Rowe's figures; Swift, DeTure and Shrum figures in Rowe 1986 support the second pause often being shorter."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "four-purposes",
+   "problem": "The diagnosis does not follow from the answer. The bus question never says how large the fare rise was, so a student with that misconception has no reason to choose 'inelastic'; a big rise would suggest 'elastic'. The example is meant to show how a wrong answer reveals an idea.",
+   "status": "fixed",
+   "change": "Misconception is now 'people need it, so demand is inelastic', which does produce the wrong answer. Follow-up explains that passengers fell by a larger percentage than fares rose."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "hinge-questions",
+   "problem": "A ball on a string is a poor demonstration here: the string does exert a force on the ball, which muddies the point that nothing pushes it after release.",
+   "status": "fixed",
+   "change": "Now a ball tossed gently, asking what is touching it."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "running-a-respectful-dialogue",
+   "problem": "The model does not follow the structure it illustrates. Step 5 of that structure is to close 'by giving the original speaker the last word', and the takeaway and two questions repeat it, but Kofi has the last word. No turn shows revoicing, and the 'Implication' step ('What about an empty basket?') is a test case, not a question about what follows.",
+   "status": "fixed",
+   "change": "Added a revoice step, relabelled the test case as evidence, and gave Amira the last word."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "planning-question-sequences",
+   "problem": "The model plan does not meet the standard it teaches. The options map to chart tricks, not to beliefs held by learners, and there is no rule for a popular wrong option, which the capstone checks require ('mostly right', 'a popular distractor' and 'a split'). The table also omits the cognitive process and any think-time length, both required in the capstone.",
+   "status": "fixed",
+   "change": "Table now has cognitive process and think time. Each wrong option names a belief whose holder would pick that chart, and there is a rule for a popular wrong option."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "course",
+   "problem": "The objective is never assessed at this level. The dialogue exercise asks for three follow-ups, the capstone for stems from three families, and logging a dialogue is only a stretch task. A target of four also sits badly with 'Two well-chosen questions are better than six mechanical ones'.",
+   "status": "fixed",
+   "change": "Objective is now to plan a dialogue with at least three families, which the lesson exercise and capstone assess."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The fallback cannot pass. The requirements ask for every question or 20 continuous minutes with wait time and who answered, and a milestone check rejects 'guesses made afterwards'.",
+   "status": "fixed",
+   "change": "Memory fallback removed; rubric wording matched."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Managing questions such as 'Has everyone signed the volunteer sheet?' in the provided log have no meaningful Bloom process, so learners must invent one.",
+   "status": "fixed",
+   "change": "'None' allowed for managing questions. Also added the missing cognitive process column to the brief, requirement and log template."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "On the provided-case route the learner's hinge question is never asked, so this 'excellent' descriptor cannot be met.",
+   "status": "fixed",
+   "change": "Hinge and evidence descriptors now cover the provided-case route."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "techniques-that-include-everyone:assessment:0",
+   "problem": "That is not Leah's reasoning. She said metal is hot; the bracket is a challenge to her idea.",
+   "status": "fixed",
+   "change": "Replaced with a test of her actual idea."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "wait-time-and-think-time",
+   "problem": "No step in the example gives children time to talk to a neighbour; they write, keep boards face down, then flip.",
+   "status": "fixed",
+   "change": "Clause about explaining to a neighbour deleted."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "responding-to-answers:check:1",
+   "problem": "Some wrong options contradict the stem or are ones nobody would choose, in a course that teaches against weak distractors. The stem says the tutor 'moves on', so this one is ruled out at once, as is 'too harsh'. See also final:1 ('but only for adult learners'), final:4 ('with no other effects') and wait-time-and-think-time:check:1 ('The pause at the end of a session for questions').",
+   "status": "fixed",
+   "change": "Weak options replaced in responding-to-answers check 1, final:1, final:4 and wait-time check 1, with feedback rewritten."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "responding-and-planning:assessment:4",
+   "problem": "Reader's doubt: last two steps could swap if the group is not used",
+   "status": "fixed",
+   "change": "Prompt now says the group helps and the learner has the last word; item 3 is a question to the group."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "wait-time-and-think-time:check:1",
+   "problem": "Reader's doubt: both pauses are often skipped",
+   "status": "fixed",
+   "change": "Feedback now says both are short and the second is often shorter."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "open-closed-and-demand",
+   "problem": "Unconfirmed claim that fluent recall frees working memory",
+   "status": "fixed",
+   "change": "Reworded to say learners need facts to reason with."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "running-a-respectful-dialogue:exercise",
+   "problem": "Sample widening move was a double question about injuries people had seen",
+   "status": "fixed",
+   "change": "Now 'Who would lift it differently?'"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "hinge-questions",
+   "problem": "The correct option is 29 characters against 69 to 87 for the others, and the only one with no 'force from the throw'. The lesson's own list warns against a correct answer that can be spotted without understanding.",
+   "status": "fixed",
+   "change": "Options levelled to 41 to 53 characters. Rechecked: a fading force leads to A, a steady force to C, no gravity on the way up to D; none reaches B."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "hinge-questions",
+   "problem": "A D pupil holds two wrong ideas: no gravity on the way up, and an upward force from the throw. This rule treats only the first. The pupil can also answer 'the throw is running out' and keep the second.",
+   "status": "fixed",
+   "change": "Rule for D now also tackles the force from the throw."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "four-purposes",
+   "problem": "'Must' is false for ordinary percentages on a large change: fares up 50% and passengers down 40% cuts revenue by 10%, though 40 is less than 50. Demand is still elastic by the midpoint method (1.25), so the keyed answer stands. Calculated.",
+   "status": "fixed",
+   "change": "Confirmed by calculation: fares up 50% and passengers down 40% cuts revenue 10%, midpoint elasticity 1.25. Sentence no longer compares percentages."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "responding-to-answers:check:1",
+   "problem": "The stem asks 'What is the main problem?', but this option is a remedy, and 'Learners need firmer correction' reads like one. They do not answer the question as worded.",
+   "status": "fixed",
+   "change": "Both options now state a problem, and the feedback on passing answers round matches. Prompt unchanged."
+  }
+ ],
+ "promptChanges": [
+  {
+   "where": "responding-and-planning:assessment:4",
+   "note": "Module assessment prompt, not a lesson check. No lesson check prompt changed."
+  }
+ ],
+ "needsHuman": [
+  "hands-down-and-cold-calling: Gareth's voltage indicator check (electrical safety)",
+  "habits-that-backfire, wait-time-and-think-time, summary-and-next-steps, capstone consent section and consent milestone: recording under-18s. The course asks for parent or carer consent up to 18; the NSPCC page asks for it under 16 for photos and video",
+  "running-a-respectful-dialogue: manual lifting sample answer, and advice on a learner in distress",
+  "hands-down-and-cold-calling: advice on anxiety and adjustments (unchanged)",
+  "project: provided food bank case on use-by dates (unchanged)"
+ ],
+ "executed": [
+  "The course has no runnable code or coded tests, so there was nothing to run or to try wrong solutions against.",
+  "Script over all 63 scored or written questions: 43 single/scenario keys fall at positions 1-4 as 7, 14, 12, 10; key is the longest option in 8 and the shortest in 7; 10 select-all questions have 2 (seven) or 3 (three) correct of 4.",
+  "Checked every answer key by reading, and the capstone minutes (they add up to 200).",
+  "Research claims found supported: longer and more elaborated answers from more students after longer waits, and a shorter second pause (Rowe 1986, https://castle.eiu.edu/~scienced/5660/options/Op-4-R-4.html); IRE as the most common classroom pattern (Cazden 2001, cited in search results); self-testing and spacing over rereading and highlighting (Dunlosky et al. 2013, https://www.aft.org/ae/fall2013/dunlosky, search summary); novices judging their own understanding poorly (Kruger and Dunning 1999, search summary, though the size and cause are disputed); hinge questions and Wiliam; six Socratic types.",
+  "Research checks: Rowe 1986 text, Wiliam's ASCD article and NSPCC guidance searched in fetched copies; Krathwohl 2002 and Clement 1982 from search excerpts only.",
+  "Fetched or requested the ten resource links; all responded."
+ ],
+ "notChecked": [
+  "Full text of Krathwohl 2002, Anderson and Krathwohl 2001, Clement 1982, Paul and Elder, and Edmondson 1999: not read; relied on excerpts, secondary pages or general knowledge (Edmondson).",
+  "The claim that fluent recall of key facts frees working memory for reasoning: one search found no source either way.",
+  "Cazden, Dunlosky, and Kruger and Dunning were checked in search summaries, not full papers.",
+  "How the exercises and order questions are scored in the live app (partial credit, item shuffling) and on-screen presentation: only the lessons file was reviewed.",
+  "Lesson time estimates: none appear in the lessons file.",
+  "Whether the four recommended next courses match their descriptions (all four exist)."
+ ]
+}

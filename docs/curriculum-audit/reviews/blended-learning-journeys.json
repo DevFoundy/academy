@@ -1,0 +1,214 @@
+{
+ "course": "blended-learning-journeys",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 25,
+  "educationalClarity": 20,
+  "practicalExercises": 15,
+  "assessmentQuality": 14,
+  "curriculumStructure": 10,
+  "capstoneQuality": 10,
+  "accessibilityPresentation": 5
+ },
+ "total": 99,
+ "rationale": {
+  "technicalAccuracy": "UDL wording now matches CAST's \"considerations\", and the channel and key-term statements are consistent.",
+  "educationalClarity": "Lesson, worked example and exercise guidance now agree on the main channel and its email copy.",
+  "practicalExercises": "The message-rewrite task now allows for missing details and shows a sample; the code exercise tests passed earlier and are unchanged.",
+  "assessmentQuality": "The final now has 16 items covering UDL, communication plans and decision rules, with plausible distractors; one explanation slightly overstates the keyed message.",
+  "curriculumStructure": "Logical path from constraints to flipped design, live and online learning, support and review.",
+  "capstoneQuality": "Detailed brief, milestones, rubric and tests; unchanged.",
+  "accessibilityPresentation": "Tables and headings rendered correctly when checked; no rendering change since."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 80,
+   "findings": {
+    "critical": 0,
+    "major": 4,
+    "minor": 8
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 91
+  },
+  {
+   "round": "check of the corrections",
+   "total": 99
+  }
+ ],
+ "contentHash": "37d324ecdc4be9cb",
+ "reviewedContentHash": "08b2b81004ccbc20",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "virtual-classroom-practice",
+   "problem": "False as an absolute, and repeated in feedback ('people in rooms cannot see or hear the main room', designing-live-sessions:assessment:1; 'Learners in rooms cannot see or hear the main room', final:8). Zoom has offered 'Share to breakout rooms' for hosts and co-hosts since version 5.7, plus broadcast messages (web search of university and Zoom community pages). Other platforms differ.",
+   "status": "fixed",
+   "change": "Lesson body and feedback in the assessment and final now say learners may not see or hear the main room"
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "accessible-live-sessions",
+   "problem": "Presented as covering live virtual classes (also check:1 key, inclusion-across-modes:assessment:1 and final:11 feedback). W3C's Understanding 1.2.4 says the criterion was intended for broadcast media and 'is not intended to require that two-way multimedia calls between two or more individuals through web apps must be captioned regardless of the needs of users' (fetched from w3.org). Turning captions on is good practice, but WCAG does not itself require it for an interactive session.",
+   "status": "fixed",
+   "change": "Qualified lesson; new check:1 key and feedback; assessment and final:11 feedback, model answer, key point"
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "communication-plans",
+   "problem": "Contradicts the same lesson: 'Key moments' requires a message before and after every live session plus check-ins, and the worked example sends four messages in week 1 (Monday, Tuesday, Thursday, Friday). check:0 keys 'one predictable weekly message', so a learner cannot tell which to follow.",
+   "status": "fixed",
+   "change": "Rewrote misconception text; new check:0 key and balanced distractors (prompt unchanged)"
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "final:9",
+   "problem": "The final repeats taught cases almost unchanged, so it measures recall, not transfer. This prompt is verbatim from the community-of-inquiry worked example, whose solution is the key; final:6 repeats flipped-design-done-well:check:0, final:7 repeats designing-live-sessions:assessment:2, final:8 repeats designing-live-sessions:assessment:1, and final:0 repeats what-blended-learning-is:check:0.",
+   "status": "fixed",
+   "change": "Replaced final items 0, 6, 7, 8, 9 with new situations"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "final:3",
+   "problem": "Many distractors can be rejected without the course (learning styles repeated across several items, 'Blended Learning Journeys again', 'favourite film', 'learners' personal contact details'). Absolute words appear in 46 of 223 wrong options against 6 of 90 keys (script count).",
+   "status": "fixed",
+   "change": "Replaced learning-styles, film, contact-details and 'again' distractors"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "course-review",
+   "problem": "The summary exemplar offers accessible materials on request, which the course calls a misconception ('Accessibility is handled on request').",
+   "status": "fixed",
+   "change": "Exemplar now offers printed materials proactively"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "learning-journey-maps:exercise",
+   "problem": "The model answer has only Before, Week 1, Weeks 2 to 8 and After: the Transfer stage in the lesson template is missing, although the guidance asks for first contact to after the programme with the template's stages. Only one feeling is marked as assumption and no source is given for the others.",
+   "status": "fixed",
+   "change": "Added Transfer row, redid After row, marked all feelings as assumptions"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The brief gives winter offsets only, but cohorts are quarterly. In summer Edinburgh and Toronto move their clocks and Bengaluru does not, so the Bengaluru time shifts by an hour; the course itself says to recheck.",
+   "status": "fixed",
+   "change": "Test case now requires winter, summer and mismatch weeks"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "No milestone produces the programme-wide live-session schedule; the live-session-plan milestone covers slots for one session only.",
+   "status": "fixed",
+   "change": "Added to mode-allocation description and checks"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "communication-plans",
+   "problem": "Neither this objective nor 'Complete a learner persona' and 'Build an evaluation plan' is practised in its lesson: the exercises are ordering or sorting only. They are first produced in the capstone, without lesson-level feedback.",
+   "status": "fixed",
+   "change": "Three exercises replaced with reflect tasks with guidance (communication, persona, evaluation plan). These are now ungraded"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "udl-across-modes",
+   "problem": "No version is given. CAST's current Guidelines are version 3.0, which states the goal as learner agency (udlguidelines.cast.org).",
+   "status": "fixed",
+   "change": "Added version and goal"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "course",
+   "problem": "Course and lesson resources are mostly Wikipedia for a course aimed at instructional designers; the primary Christensen and Community of Inquiry sources are not linked.",
+   "status": "fixed",
+   "change": "Added both to course resources (used Staker and Horn 2012, which supersedes the 2011 paper)"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:6",
+   "problem": "All three wrong options keep or excuse the repeated presentation, so the key is the only option that does not and can be picked by form. The situation and key also still mirror flipped-design-done-well:check:0 (facilitator re-presents the video; open from results).",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final assessment (coverage)",
+   "problem": "None of the 14 final items tests Universal Design for Learning, communication plans or facilitator guides, although each is a taught lesson with its own objectives.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "lesson checks (several)",
+   "problem": "Several distractors are implausible enough to reject without the lesson (also 'Neither; nurses should rearrange their visits.' and 'Removing the learner from the programme to protect the cohort').",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "communication-plans exercise",
+   "problem": "The message to be rewritten gives no task time, deadline or session hour, and neither prompt nor guidance says whether to invent them or leave marked placeholders. No model answer shows the expected result.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "what-needs-people-together key terms",
+   "problem": "The fourth question in the lesson body and takeaways is shared place, equipment or relationship; the key term drops 'relationship', which the lesson uses to justify live cohort-building.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "communication-plans",
+   "problem": "The same lesson recommends 'platform announcements copied to email' as the main channel, and its worked example sends messages by both ('Email and platform'). 'None repeated across channels' reads as forbidding that.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "accessible-live-sessions:check:0",
+   "problem": "The option it answers says to ask the three managers privately to hold back, so the feedback rebuts something the option does not say.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "udl-across-modes",
+   "problem": "The lesson now names Guidelines 3.0, which calls these items 'considerations'; 'checkpoints' is the 2.2 term (checked on udlguidelines.cast.org).",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "final:8",
+   "problem": "The explanation says a week-opening message carries \"the link to the live session\", but the keyed message has no link; a learner may read this as a URL and doubt the key. The lesson puts the link in the note before each session.",
+   "status": "fixed",
+   "change": "Explanation now ends with how the live session will use the work."
+  }
+ ],
+ "couldNotVerify": [
+  "External resource links and DOIs other than the CAST site (not checked)",
+  "Current platform behaviour for sharing into breakout rooms",
+  "Visual rendering in the app (model-answer markdown was converted to HTML and tables parsed, not viewed)"
+ ]
+}

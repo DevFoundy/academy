@@ -1,0 +1,184 @@
+{
+ "course": "writing-measurable-learning-outcomes",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 25,
+  "educationalClarity": 20,
+  "practicalExercises": 15,
+  "assessmentQuality": 14,
+  "curriculumStructure": 10,
+  "capstoneQuality": 10,
+  "accessibilityPresentation": 5
+ },
+ "total": 99,
+ "rationale": {
+  "technicalAccuracy": "Raised: the compound model outcomes are now single or marked as two, and no technical fault was found in the content read.",
+  "educationalClarity": "Raised: model outcomes now follow the one-performance rule the course teaches.",
+  "practicalExercises": "Raised: the model answers for the two short questions and the rewrite exercise are now defensible.",
+  "assessmentQuality": "Raised: final:5 is a single performance and several distractors are more plausible. A few are still easy to reject.",
+  "curriculumStructure": "Clear progression from purpose to taxonomy, anatomy, non-recall outcomes and quality checks, with traceable module assessments.",
+  "capstoneQuality": "Realistic brief, testable requirements and test cases, a seven-criterion rubric that now includes the analysis stage, and milestone times that add up to 225 minutes.",
+  "accessibilityPresentation": "Consistent headings, tables with header rows and plain language; no formatting fault found in the lessons read."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 90,
+   "findings": {
+    "critical": 0,
+    "major": 1,
+    "minor": 10
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 93
+  },
+  {
+   "round": "check of the corrections",
+   "total": 99
+  }
+ ],
+ "contentHash": "c42656fd4137da3b",
+ "reviewedContentHash": "20439bd18293fe5f",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "course",
+   "problem": "Broken resource. Fetched December 2026: the URL redirects to https://www.vanderbilt.edu/tav/, a general teaching page with no occurrence of 'Bloom' or 'taxonomy'. The course promises example verbs for each level there, and lessons cognitive-process-dimension and observable-verbs list it (it is the only resource of observable-verbs). The older cdn.vanderbilt.edu copy returns 404.",
+   "status": "fixed",
+   "change": "Replaced course resource and both lesson resources with https://tips.uark.edu/using-blooms-taxonomy/."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "course-review",
+   "problem": "The observer test is meant to yield observable behaviours, yet this worked example, in the final review lesson, lists 'know how to report problems', the kind of phrase the course forbids.",
+   "status": "fixed",
+   "change": "'report problems through the school's reporting route'."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "course-review",
+   "problem": "The degree counts only misses, so a pupil who marks all ten messages as suspicious misses none and passes. A model degree for a detection task must also limit false alarms.",
+   "status": "fixed",
+   "change": "Degree now limits misses and false alarms to one each."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "skill-and-performance-outcomes",
+   "problem": "The repair is to a rear wheel on a donated bike that will be ridden, but neither process nor product criteria require the wheel to be secured tight or the brake to work ('reconnects the brakes' does not test them). A learner copying this model would omit the safety-critical checks.",
+   "status": "fixed",
+   "change": "Added both to product criteria."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "abcd-conditions-criteria:exercise",
+   "problem": "The exercise presents this as a fact from the Fernhill brief, but the capstone brief gives no frequency for any request, while requiring learners to state assumptions rather than invent facts about Fernhill.",
+   "status": "fixed",
+   "change": "Reworded as an explicit assumption."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "outcomes-beyond-recall:assessment:2",
+   "problem": "The stem never states the real goal; the key assumes it is using the product and so moves from answering questions to performing tasks. The course otherwise says a means-neutral rewrite keeps the same performance and standard, so a learner following that rule can defend 'Describe the product's five core features ... in writing or aloud'.",
+   "status": "fixed",
+   "change": "Added the goal sentence to the scenario."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "final:5",
+   "problem": "The keyed best rewrite states no degree (all items, every journey), although the feedback on another option says that is the real standard, and it implies a driver records a fault and then drives, even with a safety fault. The stem also never mentions a minibus.",
+   "status": "fixed",
+   "change": "New keyed option (own wording, kept in line with option lengths), feedback updated, stem says minibus. Keyed option then shortened and verb-first; option 4 also says minibus."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "affective-domain-outcomes",
+   "problem": "This objective, and 'Rewrite a means-tied outcome' in inclusive-outcomes-udl, are practised in their lessons only by sorting exercises; the learner never writes either kind of outcome with a model answer before the capstone (and, for means, the final short answer).",
+   "status": "fixed",
+   "change": "Added a 'short' check question with model answer and key points to each lesson, keeping the exercises."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "learning-outcome-worksheet",
+   "problem": "The hierarchy lesson shows a dash in Supports for course outcomes, but the worksheet lesson never repeats that convention and says a blank means an orphan. The capstone asks for all eight columns to be filled for every outcome, course outcomes included.",
+   "status": "fixed",
+   "change": "Added the dash convention."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The first requirement and milestone (stage 1 page and sorting the manager's statements into goals, topics and vague outcomes) is assessed by none of the six rubric criteria, so a weak or missing analysis costs nothing and course objective 1 is not judged in the capstone.",
+   "status": "fixed",
+   "change": "Added 'Analysis of the brief' criterion."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The 195-minute total fits only the smallest set and a fast writer. The minimum is 13 outcomes (3 course, 6 module, 4 lesson), which means 13 eight-column rows plus a taxonomy table in 35 minutes, then 13 x 11 checklist judgements, set checks and five logged revisions in another 35. Larger permitted sets reach about 30 outcomes.",
+   "status": "fixed",
+   "change": "Worksheet and review milestones 50 minutes, assumption stated; estimatedMinutes 225."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "inclusive-outcomes-udl:check:2",
+   "problem": "The prompt gives no goal, so a learner can defend 'Handle a faulty-goods return' as the real goal. 'Knowing' is also the kind of wording the course rejects, and the skill lesson warns against replacing a performance with a description of it.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "affective-domain-outcomes:check:2",
+   "problem": "Two behaviours joined by 'and' in a model answer, against checklist item 3 and the lesson on compound outcomes.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:5",
+   "problem": "Keyed as the best rewrite but contains three actions, which a learner applying the one-performance rule could reject.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "outcome-quality-checklist",
+   "problem": "The comment flags 'three performances in one' (item 3), but the revision still puts two in a single cell without saying they are two outcomes.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "goals-outcomes-objectives:check:0",
+   "problem": "This distractor, like several others in the course, can be rejected without having learned anything.",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "knowledge-dimension-taxonomy-table:check:1",
+   "problem": "Distractor can be rejected without the lesson, since the stem has just used the knowledge dimension.",
+   "status": "fixed",
+   "change": "Option replaced with a plausible error about factual knowledge and Remember, with feedback that the two dimensions are separate."
+  }
+ ],
+ "couldNotVerify": [
+  "Named books and standards (Mager, Wiggins and McTighe, CAST) were checked from knowledge, not re-fetched",
+  "Resource links other than the replaced University of Arkansas page were not loaded"
+ ]
+}

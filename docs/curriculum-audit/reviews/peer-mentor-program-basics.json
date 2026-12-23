@@ -1,0 +1,238 @@
+{
+ "course": "peer-mentor-program-basics",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 24,
+  "educationalClarity": 18,
+  "practicalExercises": 15,
+  "assessmentQuality": 14,
+  "curriculumStructure": 10,
+  "capstoneQuality": 10,
+  "accessibilityPresentation": 5
+ },
+ "total": 96,
+ "rationale": {
+  "technicalAccuracy": "Under-18 rule now holds in body, card, takeaways, designated-contact route, assessment, capstone and rubric. No text asks a child to handle a crisis alone. Card and adult takeaway have small omissions.",
+  "educationalClarity": "Clear; the disclosure steps and one under-18 bullet are slightly loose.",
+  "practicalExercises": "Example answer now matches the confidentiality rule.",
+  "assessmentQuality": "Keys and feedback consistent after correction; a few wrong options remain easy to reject on tone.",
+  "curriculumStructure": "Logical progression with no issue found.",
+  "capstoneQuality": "Requirement, test case and rubric now state the under-18 rules.",
+  "accessibilityPresentation": "Plain language, readable templates and tables."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 87,
+   "findings": {
+    "critical": 0,
+    "major": 5,
+    "minor": 7
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 86
+  },
+  {
+   "round": "check of the corrections",
+   "total": 96
+  }
+ ],
+ "contentHash": "7b61da26be00a8c7",
+ "reviewedContentHash": "90f167bab7e90929",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "safeguarding-and-escalation",
+   "problem": "The self-harm section addresses every mentor and has no under-18 exception. The course allows mentors who are children (Amira is 15, mentee 12) and elsewhere says a young mentor never holds a disclosure alone and passes every concern straight to an adult. Followed as written, a child is told to question a peer about suicide ('Are you thinking about ending your life?') and stay with them. The order is also muddled: 'Then ... Ask directly about their safety' comes after the immediate-danger step that asking is meant to establish.",
+   "status": "fixed",
+   "change": "Added: mentors under 18 get an adult straight away and the adult asks the questions; same line on the escalation card."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "confidentiality-and-its-limits",
+   "problem": "Contradicts the lesson's own rule that the mentor tells the mentee 'unless your organisation's policy or the designated contact advises that telling them could increase the risk'. The scripted promise is unconditional (also in the first-lesson template 'I'll tell you if I do', the first-session guide 'and I'd tell you', the agreement template 'will say so when they do' and the key of confidentiality check:0), so a mentor may have to break it, which the lesson says damages trust badly.",
+   "status": "fixed",
+   "change": "Every script, template and the check:0 key now says 'normally', with the risk exception stated."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "safeguarding-and-escalation",
+   "problem": "The flow gives no route when the concern is about the designated contact or the coordinator, or when that person is closely connected to the accused. The backup applies only if the contact is unavailable. In small volunteer groups, the case this course targets, this is realistic, and a mentor would have nowhere to take it.",
+   "status": "fixed",
+   "change": "Added a section and card line for a concern about the designated contact: independent back-up, the organisation's board, or local protection services."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "mentoring-and-other-helping-roles:exercise",
+   "problem": "Keyed 'Really a tutoring request', but the lesson says brief explanations are part of mentoring (Kwame explaining recursion; 'that is fine'; check:1 feedback 'Brief explanations are fine'). A one-off setup question is a reasonable 'Fits peer mentoring' answer, so a learner who applied the lesson is marked wrong.",
+   "status": "fixed",
+   "change": "Exercise item now asks for teaching over several sessions"
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "The stated 180 minutes is not realistic. The work is seven designed documents meeting eight long requirements, a programme-on-a-page summary, at least three role-plays with another person (one needs four mentor and six mentee fictional forms) and recorded revisions. That is about 25 minutes per deliverable with nothing for testing.",
+   "status": "fixed",
+   "change": "estimatedMinutes 360; each milestone states a time (60, 75, 75, 60, 90)"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "check-ins-endings-feedback",
+   "problem": "The template has four questions per form, but the lesson says 'five to seven questions' and the capstone requires forms of five to seven mostly open questions, so a learner who uses the template fails the requirement. Two of the four mentor questions are closed.",
+   "status": "fixed",
+   "change": "Five mostly open questions on each form"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "benefits-for-both-sides",
+   "problem": "Attribution to DuBois et al. (2011) could not be confirmed. The secondary summaries found report stronger effects for interest-based matching and mentor advocacy or teaching support, not screening or training. If the interest-matching result holds, 'Matching on surface similarity' as a mistake also needs care.",
+   "status": "fixed",
+   "change": "Sentence now names those practices; the matching mistake is reworded to agree"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "safeguarding-and-escalation",
+   "problem": "The list introduced by 'Otherwise' (not in immediate danger) contains step 4, 'call emergency services now' for immediate danger, which contradicts the framing and places the step after three others.",
+   "status": "fixed",
+   "change": "Lead-in reworded so the emergency step no longer contradicts it."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "setting-goals-together:exercise",
+   "problem": "Contradicts the lesson, which says to pair outcome goals with process goals, not replace them. The keyed goal for 'Get into tech' drops the outcome, and not every keyed goal has the first step the explanation claims.",
+   "status": "fixed",
+   "change": "Exercise explanation rewritten"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Four mentors and six mentees give exactly two unmatched only if each mentor takes one mentee, which neither the test case nor the requirements state.",
+   "status": "fixed",
+   "change": "Added that to the test steps"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "course",
+   "problem": "Listed resources are mostly Wikipedia, including for safeguarding and ZPD, while sources the text relies on are not listed (Kram 1985; Wood, Bruner and Ross 1976 for scaffolding).",
+   "status": "fixed",
+   "change": "Added Kram, Wood et al. and the NSPCC link (already in a lesson) to course resources"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "course",
+   "problem": "Across checks and assessments the wrong options are mostly obviously bad ('You're just not a natural presenter', 'Lending the mentee money'), so scenario items test tone more than judgement; all 60 were answered correctly without the lessons. Several final items restate lesson examples (final:0 the pull-request case, final:8 the goal pattern, final:10 the feedback check).",
+   "status": "fixed",
+   "change": "Near-miss distractors and matching feedback in the non-safeguarding scenarios; final:8 and final:10 given a twist. Safeguarding questions left unchanged"
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "safeguarding-and-escalation",
+   "problem": "The takeaway tells every reader to ask directly and stay with the person. The under-18 clause that follows does not say an adult does those steps, so a 15-year-old revising from takeaways would handle a suicide mention alone. The lesson body says the opposite.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "safeguarding-and-escalation",
+   "problem": "The card is what a mentor reads in a crisis. 'Under 18' does not say whether the mentor or the mentee is meant (the later 'Under 18' row covers both), so an adult mentor with a child mentee may think the row is not theirs, and a young mentor may not see it applies to them.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "safeguarding-and-escalation",
+   "problem": "Nothing says what happens to the person at risk while the young mentor fetches help (stay in contact or call an adult over, do not end the call), or what to do if no named adult can be reached but danger is unclear. A child is told not to ask, yet to call emergency services only 'if anyone is in danger', a judgement left to them alone.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "safeguarding-and-escalation",
+   "problem": "Added section has no under-18 route: a young mentor whose concern is about the designated contact is sent to a board or protection service by themselves, against the course's rule that young mentors never hold a concern alone.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "mentoring-agreements:exercise",
+   "problem": "Example answer still promises unconditionally to say so, contradicting the corrected 'normally, unless that could put someone at more risk' wording elsewhere.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "confidentiality-and-its-limits:check:0",
+   "problem": "The keyed script, and the self-harm bullet 'tell them you are doing so', omit the risk exception that every other script now states.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The capstone requirement asks for 'ask directly about safety, stay with the person' with no statement that for young mentors the adult does these, so a design can meet it while telling children to do them.",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "safeguarding-and-escalation",
+   "problem": "The card's self-harm rows do not say what a young mentor does if no adult can be reached and there is no evident immediate danger; the lesson says to call emergency services, but the card is what is read in a crisis.",
+   "status": "fixed",
+   "change": "Card, both under-18 rows: tell the back-up or another trusted adult if the first adult can't be reached; call emergency services themselves if someone is in danger, or if self-harm is mentioned and no adult can be reached. Lesson text names the back-up too."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "safeguarding-and-escalation",
+   "problem": "The takeaway makes the adult steps read as following only from immediate danger; on any other mention of self-harm the adult should also ask directly.",
+   "status": "fixed",
+   "change": "Takeaway now says adults ask directly on any mention of self-harm."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "safeguarding-and-escalation",
+   "problem": "The disclosure steps give no pointer for a young mentor, who must pass the concern on straight away, not merely the same day. The section above and the card say so.",
+   "status": "fixed",
+   "change": "Added that a mentor under 18 tells the designated contact or a supervising adult straight away."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "safeguarding-and-escalation",
+   "problem": "The bullet reads as a choice between calling the adult and staying in contact.",
+   "status": "fixed",
+   "change": "Bullet now says stay in contact if safe and get the adult to join."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "final and module checks",
+   "problem": "A few wrong options can still be rejected on tone alone.",
+   "status": "fixed",
+   "change": "Replaced the 'Nothing: unlimited availability' option and its feedback with a plausible one. The other options are left: each states a real mistaken choice."
+  }
+ ],
+ "couldNotVerify": [
+  "Safeguarding wording still needs approval by a safeguarding lead",
+  "DuBois 2011 moderator tables not read; resource links not fetched"
+ ]
+}

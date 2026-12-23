@@ -1,0 +1,181 @@
+{
+ "course": "instructional-quality-reviews",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 25,
+  "educationalClarity": 20,
+  "practicalExercises": 15,
+  "assessmentQuality": 14,
+  "curriculumStructure": 10,
+  "capstoneQuality": 10,
+  "accessibilityPresentation": 5
+ },
+ "total": 99,
+ "rationale": {
+  "technicalAccuracy": "Severity, critical-criterion and sign-off rules now agree across lessons, checks and final; kappa, weighted-score and WCAG figures hold where checked.",
+  "educationalClarity": "One consistent rule for critical criteria, with concrete lessons and worked examples; summaries now carry the exception.",
+  "practicalExercises": "Strong sample-lesson thread and classify, reflect and audit tasks, and the fallback sample build is now in the capstone steps. The two code tasks are optional side skills.",
+  "assessmentQuality": "Keys match, and the final now tests continuous improvement and calibration. A few lesson check distractors are still easy to reject.",
+  "curriculumStructure": "Logical order over nine modules, and the closing review lesson now matches the module 8 rules.",
+  "capstoneQuality": "Detailed brief, timed milestones, rubric and tests that now allow for the practice-capstone route.",
+  "accessibilityPresentation": "Sample renders correctly through src/core/markdown.js, and tables and headings are clear."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 80,
+   "findings": {
+    "critical": 2,
+    "major": 4,
+    "minor": 3
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 88
+  },
+  {
+   "round": "check of the corrections",
+   "total": 99
+  }
+ ],
+ "contentHash": "67aa8c24643450e3",
+ "reviewedContentHash": "45b1fea75981da06",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "critical",
+   "where": "accessibility-and-udl-reviews:assessment:2",
+   "problem": "Ticks and crosses differ in shape, so colour is not the only visual cue and 1.4.1 Use of Color is not failed. The keyed answer says results are shown 'by colour alone (1.4.1)', which is false for this stem. A learner would log a wrong WCAG failure and miss the real question (whether the icons have a text alternative, 1.1.1).",
+   "status": "fixed",
+   "change": "Stem now says identical circles filled green or red, with no text or symbol."
+  },
+  {
+   "round": 1,
+   "severity": "critical",
+   "where": "severity-and-issue-logs:exercise",
+   "problem": "This rule contradicts the keys. In the template, Alignment, Accuracy and Accessibility are critical and must reach 3. The exercise keys 'Outcome 3 ... neither practised nor assessed', 'Practice 2 uses a paper form' and colour-only quiz feedback as Major, but each puts a critical criterion below Met, so by the rule each is Critical. A learner who applies the rule is marked wrong. The same conflict affects the Pellow Bay PB-11 row (Major, Alignment), the severity table example 'No practice for one outcome' (Major) and the Ravensholt Alignment row. Under the rule, even a 'minor error or unsourced claim' (Accuracy level 2) would be Critical.",
+   "status": "fixed",
+   "change": "Decoupled the scales instead of the suggested wording: severity is judged by effect on learners; a critical criterion below Met blocks a pass, and its findings must be verified, not accepted. Updated severity table, paragraph, takeaway, sign-off criteria, two explains and the capstone check."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "auditing-alignment:exercise",
+   "problem": "In content/courses/instructional-quality-reviews.js the blockquote lines of this template literal are indented 12 spaces. src/core/markdown.js only recognises a blockquote at column 0 (/^>\\s?/). Running markdown() on the prompt renders the whole sample lesson as one run-on paragraph with literal '>' characters. This is the sample that later exercises and the capstone fallback depend on.",
+   "status": "fixed",
+   "change": "Dedented the auditing-alignment exercise prompt. Guidance and modelAnswer render identically with or without indentation, so left."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "The offered practice capstone reviews the near-miss sample, which exists only as a text description inside an exercise prompt. There is nothing to scan, tab through or screen-read, and no drag activity for testers to try, so requirements 5 and 6 and the accessibility milestone cannot be met on the fallback route.",
+   "status": "fixed",
+   "change": "Practice capstone now starts by building the sample, defects included (about 90 extra minutes, stated)."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "course-evaluation-rubric-template",
+   "problem": "The levels are not exhaustive. A product with exactly one outcome unpractised or unassessed (the course's own sample: O3) fits no level: level 1 needs 'several', level 2 says 'All outcomes assessed', level 3 needs every outcome practised and assessed. Level 2 also ignores a missing practice. This is on the critical criterion of the template learners reuse in the capstone.",
+   "status": "fixed",
+   "change": "Level 2 now covers one outcome lacking practice or assessment; level 1 kept at several so keyed severities stay consistent; level 3 names verb level and conditions."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "alignment-and-accuracy-reviews:assessment:4",
+   "problem": "'accuracy' is rejected, although the course says 'Currency is part of accuracy' and what-quality-means:assessment:2 keys the same situation as Accuracy ('Accuracy includes currency').",
+   "status": "fixed",
+   "change": "Added 'accuracy' to accept list; explain updated."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "case-study-site-induction",
+   "problem": "The column is headed Dimension, but 'Delivery' and 'Consistency' (last row) are not among the course's seven dimensions.",
+   "status": "fixed",
+   "change": "Column renamed Area."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "case-studies-university-and-software",
+   "problem": "The findings explain only one of the two low items; the second is never resolved, which models leaving a signal uninvestigated.",
+   "status": "fixed",
+   "change": "Added the second item's cause and its rewrite."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "course",
+   "problem": "Many final items repeat earlier checks with a new setting: final:13 repeats building-a-quality-culture:check:0, final:2 repeats calibrating-reviewers:check:0, final:7 repeats heuristics-and-analytics:check:1, final:3 repeats auditing-alignment:check:0. Several distractors are implausible for an advanced audience (for example 'test it with friends instead so that no consent is needed'). The final measures recall of the pattern more than judgement.",
+   "status": "fixed",
+   "change": "Replaced the calibration and colour-alone repeats with two combined-judgement items; rewrote the ethics item's options. Lesson checks unchanged."
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "course-review",
+   "problem": "This is the rule the correction removed from severity-and-issue-logs, which now says severity rates harm and the rubric decides passing. A learner applying it would rate any finding behind a critical criterion as Critical, the option marked wrong in final:13.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "severity-and-issue-logs",
+   "problem": "The Minor row and the sign-off bullet 'Minor and Cosmetic findings are scheduled or closed with a reason' conflict with the new text that findings behind a critical criterion below Met, even Minor ones, must be fixed and verified (for example Accuracy rated 2 for minor errors).",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "reports-sign-off-and-re-review:check:0",
+   "problem": "The new exception is not carried into this explanation, final:12's explanation or the case-study-site-induction takeaway. The check's stem also does not say whether the two Majors sit behind a critical criterion, which now decides whether they may be accepted.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:2",
+   "problem": "The template's level 1 reads 'A task cannot be completed with assistive technology'; the case is keyboard operation, which need not involve assistive technology. The item also closely repeats the severity table example 'a quiz that cannot be completed with a keyboard'.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "course",
+   "problem": "After the two replacements, none of the 15 final items tests module 9 (maintenance, recurring findings) or calibration, while several test severity and sign-off.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "designing-review-rubrics:assessment:4",
+   "problem": "Several items have distractors that can be rejected without course knowledge (also course-evaluation-rubric-template:check:0 'Agree, because the deadline matters more than one criterion on one module.'), so they test little judgement at an advanced level.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The practice-capstone sample is allowed by requirement 1 but not by this milestone check or the first test case, and the 'developing' learner-testing level penalises colleague testers whom the brief suggests for the practice route.",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "quality-as-fitness-for-purpose:check:0; review-gates-and-continuous-review:check:0",
+   "problem": "Some lesson check distractors can be rejected without knowing the lesson, for example this one and \"Disagree, because the course should be judged mainly by how polished it looks.\" They do not test a real misconception.",
+   "status": "fixed",
+   "change": "Replaced the two weak distractors with plausible mistakes and matched their feedback."
+  }
+ ],
+ "couldNotVerify": [
+  "WCAG criteria and screen reader commands checked from knowledge, not re-fetched."
+ ]
+}

@@ -1,0 +1,435 @@
+{
+ "course": "computer-networks",
+ "reviewer": "AI review, by a reviewer separate from the one who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "full first review, then a check of the corrections by the same reviewer",
+ "scores": {
+  "technicalAccuracy": 24,
+  "educationalClarity": 19,
+  "practicalExercises": 14,
+  "assessmentQuality": 14,
+  "curriculumStructure": 9,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 5
+ },
+ "total": 94,
+ "rationale": {
+  "technicalAccuracy": "All 23 example outputs reproduce and every RFC-based correction agrees with the RFC text. No false statement found in the changed text.",
+  "educationalClarity": "Path MTU discovery is now taught, simplifications are flagged and the cwnd sketch matches its data. The troubleshooting lesson is now long.",
+  "practicalExercises": "All 14 solutions pass and every wrong version from the first review now fails. Two small test gaps remain, in split() and the HTTP parser.",
+  "assessmentQuality": "No key is wrong or ambiguous, distractors are better and select-all counts vary. Path MTU is assessed only in the short answer.",
+  "curriculumStructure": "Objectives now match practice and prerequisites are honest, except that the description promises both routing algorithms.",
+  "capstoneQuality": "Every ticket has an expected diagnosis and accepted layer, and requirements cover every function. Report quality still depends on self-marking.",
+  "accessibilityPresentation": "Consistent formatting; the misleading diagram is replaced and explained in text."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 82,
+   "findings": {
+    "critical": 0,
+    "major": 7,
+    "minor": 32
+   }
+  },
+  {
+   "round": "check of the corrections",
+   "total": 94,
+   "findings": {
+    "critical": 0,
+    "major": 0,
+    "minor": 3
+   }
+  }
+ ],
+ "contentHash": "b6795a0fec3b85a7",
+ "reviewedContentHash": "9a8bc914886b465c",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "firewalls-vpns-segmentation:exercise",
+   "problem": "The tests accept seriously wrong work. Executed: an evaluate() that never looks at the source address passes all six tests. So do four wrong shadowed() versions: ignoring the port, ignoring the protocol, requiring equal protocol and port (so 'any' and None never cover anything), and comparing with later rules as well as earlier ones. Source matching and shadowing are the point of the exercise.",
+   "status": "fixed",
+   "change": "Five tests added. Five mutants (source ignored; shadowed() ignoring port, protocol, any/None, or order) each fail one; solution and a rewritten solution pass; starter fails 6 of 11."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "congestion-control:exercise",
+   "problem": "Executed: a solution that sets cwnd = 1 on a timeout but never updates ssthresh passes every test. No test looks far enough past a timeout (the last one slices [11:20], stopping at cwnd 2). A solution without the max(..., 2) floor also passes. Halving ssthresh on timeout is half of the rule being taught.",
+   "status": "fixed",
+   "change": "Two tests added. Keeping ssthresh on timeout and dropping the floor of 2 now fail; expected values computed by program; rewritten solution passes."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "security-and-operations:assessment:5",
+   "problem": "Two of the four marking points use material no lesson teaches. A search of the course finds path MTU discovery only as a passing phrase in the IPv6 bullets, and never explains Packet Too Big / Fragmentation Needed being filtered. Do-not-fragment pings and MSS clamping appear only in this answer, and do-not-fragment pings again in capstone ticket 3. A learner who knew every lesson could not earn full marks.",
+   "status": "fixed",
+   "change": "Section on DF, ICMP 3/4, Packet Too Big, DF pings and MSS clamping added to the troubleshooting lesson, plus a key term. Checked against RFC 1191, RFC 4443 and the Linux ping manual; 1392+28=1420, 1420-40=1380."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "http-versions:exercise",
+   "problem": "The model parser (and the worked example, presented as following 'the rules of HTTP/1.1') trims whitespace before the colon, so 'Host : a' is accepted as Host. RFC 9112 section 5.1: 'A server MUST reject, with a response status code of 400' such a request, because the difference has caused security vulnerabilities. Executed: the solution also skips a line with no colon silently and lets a second, conflicting Content-Length overwrite the first. These are request-smuggling patterns, and the capstone reuses this parser. https://www.rfc-editor.org/rfc/rfc9112.html#section-5.1",
+   "status": "fixed",
+   "change": "RFC 9112 5.1 and 6.3 read: 400 for whitespace before the colon and for conflicting Content-Length. Exercise now returns null for no colon, empty name or whitespace in the name (prompt, hint, solution, tests). Lesson says what a real server must reject. Capstone requirement and milestone match."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "application-layer:assessment:5",
+   "problem": "The feedback is stated as an absolute rule that the current DNS specification no longer has. On a plain reading the key is defensible, since being busy is not the reason the RFC gives, but the option ('may keep a record well past its TTL') describes something resolvers are allowed to do. RFC 8767 updates RFC 1034/1035 so data can be kept beyond TTL expiry; if it cannot be refreshed, 'the record MAY be used as though it is unexpired', with a suggested stale limit of 1 to 3 days. A learner who knows serve-stale could fairly tick the option. https://www.rfc-editor.org/rfc/rfc8767.html#section-4",
+   "status": "fixed",
+   "change": "RFC 8767 section 4 read: 'the record MAY be used as though it is unexpired'. Option and feedback replaced; exception added to the lesson."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "caching-cdns-performance:exercise",
+   "problem": "This item truthfully fits two categories. The only cache allowed to store it, the browser, may 'Reuse without asking while fresh' for 300 seconds, by the lesson's own definition of max-age. The key accepts only 'Only the user's browser may store it', so a correct answer is marked wrong.",
+   "status": "fixed",
+   "change": "First category renamed 'Any cache may reuse it while fresh', so private, max-age=300 fits only one category."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "troubleshooting",
+   "problem": "Often untrue. Trailing asterisks only show where replies to the probes stop. A firewall or destination that ignores UDP or ICMP probes gives the same output while the service works on TCP 443. The same section warns that a failed ping does not prove a host is down, then states this without that caution, so a learner would blame a healthy hop. The reported last hop may also not be the faulty one, as the return path can differ.",
+   "status": "fixed",
+   "change": "Reworded; the method table and takeaway said the same and were corrected."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "course",
+   "problem": "The RFC Editor marks RFC 8446 'This RFC is now obsolete, see RFC 9846'. The TLS lesson's introduction ('version 1.3 is RFC 8446') repeats it. The protocol version and what the lesson teaches about it are unchanged. https://www.rfc-editor.org/info/rfc8446/",
+   "status": "fixed",
+   "change": "RFC Editor page: RFC 9846, July 2026, obsoletes RFC 8446. Resource and lesson updated."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "tls",
+   "problem": "Out of date as the only description. Cloudflare says the hybrid X25519MLKEM768 group is now preferred by most major browsers, and 2026 reports put it at about 70% of human HTTPS requests to its network. It combines X25519 with ML-KEM-768, whose public values are over 1,000 bytes. https://blog.cloudflare.com/automatic-key-exchange-for-origins/ ; https://technologychecker.io/blog/post-quantum-encryption-statistics (secondary source for the share)",
+   "status": "fixed",
+   "change": "Both passages now mention the post-quantum hybrid. No traffic share quoted, because it could not be confirmed."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "tls",
+   "problem": "The check can only ever print True, because the loop ends only on a trusted name. With an untrusted self-signed certificate (certs['bank.example'] = 'bank.example'), the exact case in this lesson's first question, the loop never ends. Confirmed with an iteration cap. A learner who tries it hangs the page.",
+   "status": "fixed",
+   "change": "The loop now stops at a self-signed certificate and shows a second chain, trusted: False. Output verified by running it."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "tls",
+   "problem": "Dated: in May 2023 the Chromium team announced it would replace the lock icon in Chrome's address bar with a neutral 'tune' icon, so learners using Chrome may see no padlock. https://blog.chromium.org/2023/05/an-update-on-lock-icon.html",
+   "status": "fixed",
+   "change": "Lesson now says https:// addresses. Warning retitled; it states only that Chrome announced the change in 2023, which the Chromium post supports."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "reliable-delivery:exercise",
+   "problem": "The model solution returns one packet too many in some exact cases because of floating-point error. Compared with exact fractions over 6,000 inputs it was wrong for 359, e.g. window_for_full(125, 10_000_000, 34) gives 342, not 341. The prompt asks for the smallest N. Tests also accept round() in place of ceil().",
+   "status": "fixed",
+   "change": "Model solution now multiplies first and divides once: 0 wrong in 18,900 comparisons with exact fractions. Hint explains it. Test (1500, 10e6, 5) == 6 rejects round(); the taught formula still passes."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "framing-and-error-detection:exercise",
+   "problem": "Executed: folding the carry only once at the end, a common checksum bug, passes every test. It gives 0xffff instead of 0xfffe for ffffffff0001.",
+   "status": "fixed",
+   "change": "Test added; the fold-once mutant fails it."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "routing-algorithms:exercise",
+   "problem": "The tests miss a tie between a direct link and a path through another neighbour. The starter fills in direct links first; building on it gives C: (3, 'C') for links {'B': 1, 'C': 3} and B's vector {'C': 2}, where the rule requires (3, 'B'). That version passes all five tests.",
+   "status": "fixed",
+   "change": "Test added; a version that fills in direct links first fails it."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "ipv4-and-cidr:exercise",
+   "problem": "same_subnet has only two tests, one True and one False. Executed: a function returning 'first two octets match and prefix < 24' passes.",
+   "status": "fixed",
+   "change": "Three tests added; the two-octet mutant fails them."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "ipv4-and-cidr",
+   "problem": "This stated objective is shown in three lines of the example but never practised or assessed: no exercise, check, assessment, final question or capstone task splits a block.",
+   "status": "fixed",
+   "change": "split(cidr, new_prefix) added to the exercise with two tests, one with host bits set."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "ports-sockets-udp:exercise",
+   "problem": "Only a length field larger than the data is tested. A parser that accepts a length field that is too small passes, though the prompt requires None.",
+   "status": "fixed",
+   "change": "Test added; a parser that accepts a length that is too small fails it."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "ethernet-switches-arp:exercise",
+   "problem": "Sorted output is required but never tested, because every test passes ports already in order. Executed: a solution without sorted() passes all five tests.",
+   "status": "fixed",
+   "change": "Test added; the unsorted version fails it."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "security-and-operations:assessment:1",
+   "problem": "The distractors are not credible. For a server full of SYN-RECV entries, the wrong options are a lower DNS TTL, turning off TLS and a larger MTU. final:12 does the same for ARP spoofing (SYN cookies, DNS TTL, MTU). A learner can answer by picking the only term from the right topic.",
+   "status": "fixed",
+   "change": "Distractors replaced in both questions with believable but wrong defences, each with feedback."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "http-versions:exercise",
+   "problem": "Only a two-part request line is tested. A solution that accepts four parts passes, though the prompt says exactly three.",
+   "status": "fixed",
+   "change": "Test added; the version accepting four parts fails it."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "http-versions",
+   "problem": "JavaScript string length counts UTF-16 units, not bytes. Executed: {\"text\":\"héllo\"} has length 16 but is 17 bytes in UTF-8. Content-Length counts octets, so a learner copying this gets the wrong value for any non-ASCII body.",
+   "status": "fixed",
+   "change": "Example counts bytes with TextEncoder; sentence added. Output unchanged and verified."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "http-versions",
+   "problem": "RFC 9112 section 6.3 defines this case: a request with neither Content-Length nor Transfer-Encoding has a body length of zero. The receiver does not guess; it treats the bytes that follow as the next request. https://www.rfc-editor.org/rfc/rfc9112.html#section-6.3",
+   "status": "fixed",
+   "change": "RFC 9112 6.3 item 7: body length is zero. Lesson and assessment explanation corrected."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "congestion-control",
+   "problem": "Not how standard receivers behave. RFC 9293 (section 3.8.6.3) and RFC 5681 (section 4.2) say receivers SHOULD delay ACKs, sending at least one per two full segments. With one MSS added per ACK, growth is then about 1.5 times per round trip. The simplification is not flagged here. https://www.rfc-editor.org/rfc/rfc5681.html#section-4.2",
+   "status": "fixed",
+   "change": "RFC 5681 4.2 confirmed. Lesson, key term and check feedback qualified."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "congestion-control",
+   "problem": "The lesson never says that CUBIC also does not halve. RFC 9438 section 4.6 sets its decrease factor to 0.7, so a learner checking cwnd with ss on Linux would see a different drop from the one taught as TCP's rule. https://www.rfc-editor.org/rfc/rfc9438.html#section-4.6",
+   "status": "fixed",
+   "change": "RFC 9438 4.6: factor 0.7. Sentence added."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "congestion-control",
+   "problem": "The cwnd sketch does not match the simulation it introduces. After the peak of 23 it slopes gradually through 16 to 8 instead of dropping to 11 and climbing to 16, and it dips below 16 between slow start and avoidance. The key event, an instant halving, is not visible.",
+   "status": "fixed",
+   "change": "Sketch redrawn by program from the simulation trace."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "tcp-connections",
+   "problem": "Randomness alone does not do this. RFC 9293 section 3.4.1 requires a clock-driven ISN, ISN = M + F(addresses, ports, secret): the clock M guards against old segments and the keyed function F makes values hard to guess. 'Its own random' ISN hides that. https://www.rfc-editor.org/rfc/rfc9293.html#section-3.4.1",
+   "status": "fixed",
+   "change": "RFC 9293 3.4.1: ISN = M + F(...). Lesson, key term and takeaway corrected."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "caching-cdns-performance",
+   "problem": "The model charges the DNS lookup at the round trip to the web server, but the lesson says it goes to the resolver, whose distance a CDN does not change. The CDN is therefore credited with a DNS saving. With a 10 ms resolver in both cases the totals are 270 ms and 60 ms, not 340 and 60, so 'more than five times sooner' becomes 4.5 times.",
+   "status": "fixed",
+   "change": "dns_rtt_ms parameter added (10 ms in both cases). Totals 270 and 60 ms by running it; diagram and text updated."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "network-attacks",
+   "problem": "This assumes each forgery picks an ID at random with repeats. An attacker simply sends different IDs, so 50,000 forgeries against one query succeed with probability 50,000/65,536 = 76.3%, not 53.4%. The formula understates the risk and the assumption is unstated.",
+   "status": "fixed",
+   "change": "Assumption stated and 50,000/65,536 = 76.3% added."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "firewalls-vpns-segmentation",
+   "problem": "The 'connection-tracking table' stores only remote address, local port and protocol. It omits the remote port and the inside address, so any packet from 198.51.100.7 to port 51234 on any inside host counts as established. The course taught the TCP 4-tuple in Module 3, and nothing says this is simplified.",
+   "status": "fixed",
+   "change": "Lesson now says the table is simplified and what a real one matches."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "troubleshooting:check:0",
+   "problem": "curl does not warn and carry on. It verifies the name by default and ends with error 60 unless given -k/--insecure. A learner will see a failed command, not a warning. https://curl.se/docs/sslcerts.html",
+   "status": "fixed",
+   "change": "curl documentation: the name is verified by default. Scenario, feedback and explanation corrected; --resolve shown."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "troubleshooting",
+   "problem": "Too absolute. A firewall that rejects rather than drops sends a TCP reset or an ICMP port-unreachable, which clients also report as 'Connection refused'. The check question and key term repeat it, so firewalls are ruled out too early.",
+   "status": "fixed",
+   "change": "Softened in the lesson, key term, check option, feedback, explanation and takeaway."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "troubleshooting",
+   "problem": "Contradicts the lesson's method and its key term, 'each passing test rules out everything beneath it'. A successful ping also shows that the link and physical layers carry packets.",
+   "status": "fixed",
+   "change": "Now 'layers 1 to 3 only, and only for small packets'; takeaway matches."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "foundations:assessment:2",
+   "problem": "The arithmetic is right for the numbers given, but 36,000 km is only the height of a geostationary satellite. A one-way trip between ground stations goes up and down, about 72,000 km or 240 ms. The question teaches half the real delay.",
+   "status": "fixed",
+   "change": "Reworded as an uplink; explanation adds the 120 ms trip down. The module assessment prompt changed 'one-way trip' to 'uplink'; it is not a lesson check."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "dns",
+   "problem": "The 63-byte label limit and 255-byte name limit (RFC 1035 section 2.3.4) are never stated. They explain why the top two bits are free to mark a pointer, and the exercise's encoder would emit a length byte of 192 or more that reads as a pointer. https://www.rfc-editor.org/rfc/rfc1035#section-2.3.4",
+   "status": "fixed",
+   "change": "RFC 1035 limits added to the lesson; exercise states labels are 1 to 63 bytes."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "socket-programming",
+   "problem": "The learner never writes one. The only exercise is framing, the lesson says sockets do not work in the browser, and it never invites running the example locally or changing it.",
+   "status": "fixed",
+   "change": "Objective changed and a local task added that uses frame() and deframe(). The task was tried on localhost in the sandbox."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "course",
+   "problem": "The stated knowledge prerequisites and the audience line mention only Python, but two graded exercises and an example need JavaScript (destructuring, reduce, for...of, unsigned shifts). The prerequisite course does include JavaScript, so this is a labelling gap.",
+   "status": "fixed",
+   "change": "JavaScript added to the knowledge prerequisites and audience."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Tickets 2 and 5 have no expected answer anywhere, and no ticket states which layer counts as correct. A firewall drop on TCP 5432 and an MTU black hole can each be argued at two layers, yet the rubric requires 'the correct layer', so learners cannot check their own diagnosis.",
+   "status": "fixed",
+   "change": "Test cases added for tickets 2 and 5 and for the accepted layer of all five; rubric accepts a layer the evidence supports."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "max_ping_payload is in the brief, a milestone and a test case, but not in the seven requirements. The milestones also never check the three-tests-per-function requirement.",
+   "status": "fixed",
+   "change": "Requirement and milestone check added."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "course",
+   "problem": "Nine of the eleven select-all questions have exactly three right answers, including every one with five options; the other two have two. None has one or all right, so the count is a usable clue.",
+   "status": "fixed",
+   "change": "Four questions changed: of 11 select-all questions, five now have three right answers, five have two and one has four."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "foundations:assessment:4",
+   "problem": "Equivalent answers such as total >> 0x10 were not accepted",
+   "status": "fixed",
+   "change": "Accepted answers extended."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "none",
+   "where": "application-layer:assessment:3",
+   "problem": "Reader's doubt that !I might not be accepted",
+   "status": "fixed",
+   "change": "Already accepted; no change."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "major",
+   "where": "application-layer:assessment:5",
+   "problem": "Reader's doubt about serve-stale",
+   "status": "fixed",
+   "change": "Settled with finding 4."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "network-attacks",
+   "problem": "Said real clients are 'refused' in a SYN flood, which clashes with the meaning of 'connection refused'",
+   "status": "fixed",
+   "change": "Now 'cannot connect'."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "ipv4-and-cidr:exercise",
+   "problem": "Both split() tests add exactly two bits, so a function that ignores new_prefix and always makes four subnets, subnets(prefixlen_diff=2), passes all ten tests. Executed.",
+   "status": "fixed",
+   "change": "Test split('10.0.0.0/8', 9) added. subnets(prefixlen_diff=2) passed before and now fails; the solution and a different correct solution pass."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "http-versions:exercise",
+   "problem": "The prompt rejects whitespace anywhere in a name, but only a space just before the colon is tested. A solution using name.endsWith(' ') passes all ten tests. Executed.",
+   "status": "fixed",
+   "change": "Test with 'Ho st: a' added. The name.endsWith(' ') version now fails; the solution and a regex solution pass."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "course",
+   "problem": "Missed in the first review. The learner implements only one distance-vector update. Dijkstra is a worked example and an ordering question, never written.",
+   "status": "fixed",
+   "change": "Confirmed that Dijkstra is only a worked example and an ordering question. Description now says the learner implements a distance-vector update and traces Dijkstra's algorithm."
+  }
+ ],
+ "executed": [
+  "All 23 code examples with an output block: every output matched",
+  "All 14 code-exercise solutions and starters against their tests; the predict exercise",
+  "At least two plausible wrong solutions and one correct alternative or reworking in most of the 14 code exercises, over 50 variants in all; no correct alternative was rejected. Socket-programming, packets-and-delay and troubleshooting caught every wrong variant tried",
+  "Every Python test proposed in the fixes: the model solution passes and each surviving wrong solution fails; the stricter HTTP parser passes all existing tests",
+  "window_for_full compared with exact fractions on 6,000 inputs",
+  "Independent recalculation of every subnet, containment, delay, BDP, utilisation, window, checksum, Diffie-Hellman, ping and capstone figure",
+  "Certificate-chain loop with a self-signed certificate and an iteration cap",
+  "Option length and select-all counts for all 84 questions",
+  "RFC Editor status of 19 RFCs, including RFC 8446 replacement RFC 9846"
+ ],
+ "notChecked": [
+  "curl, dig, traceroute, ss and ping output against live hosts: no network in the sandbox; curl behaviour is from its documentation",
+  "Cloudflare Radar post-quantum share: the page refused access (403), so secondary reports were used",
+  "Learner timings: only the capstone states one (720 minutes); it looks plausible but was not tested",
+  "How exercises render and run in the site itself"
+ ]
+}

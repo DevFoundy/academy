@@ -1,0 +1,177 @@
+{
+ "course": "git-and-github",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 25,
+  "educationalClarity": 20,
+  "practicalExercises": 15,
+  "assessmentQuality": 13,
+  "curriculumStructure": 10,
+  "capstoneQuality": 10,
+  "accessibilityPresentation": 5
+ },
+ "total": 98,
+ "rationale": {
+  "technicalAccuracy": "Raised from 24: final:3 now names git reset --hard and says what it restores and discards. The new reflog example and three new questions are correct by reading.",
+  "educationalClarity": "Raised from 18: the lesson now shows reflog output, explains HEAD@{1} and gives the recovery command with a warning before the exercise relies on it.",
+  "practicalExercises": "Raised from 14: the untrack guidance now covers a repository that already has a .gitignore.",
+  "assessmentQuality": "Raised from 12: three recall questions were replaced by scenarios that need a decision, with correct keys and specific feedback. Marks still lost for three finals that repeat earlier checks and one key that stands out by length.",
+  "curriculumStructure": "Five modules build logically from Git's model to publishing, with prerequisites met in order.",
+  "capstoneQuality": "Raised from 9: the history test case now includes a git grep step that can show leftover conflict markers.",
+  "accessibilityPresentation": "Consistent headings, tables and fenced blocks; diagrams are explained in prose."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 91,
+   "findings": {
+    "critical": 0,
+    "major": 2,
+    "minor": 7
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 92
+  },
+  {
+   "round": "check of the corrections",
+   "total": 98
+  }
+ ],
+ "contentHash": "2c85fb0b4db9c6fc",
+ "reviewedContentHash": "92e776d0ac1308b2",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "branches",
+   "problem": "Plain git stash does not save untracked files; they stay in the working tree. Ran on git 2.54: after git stash with one new file and one modified file, git status --short still shows '?? new'. A beginner expecting a clean tree would carry new files to the other branch.",
+   "status": "fixed",
+   "change": "Lesson uses git stash -u and explains plain stash; key term updated"
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "ignore-readme-licence",
+   "problem": "Omits that the commit made by git rm --cached records a deletion: anyone else who pulls it has their own copy of the file deleted from disk (reproduced with two clones: config.local.json is gone after git pull). The course presents this as the way to untrack local settings while 'keeping the file'.",
+   "status": "fixed",
+   "change": "Added paragraph; final question now tests it"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "pull-requests",
+   "problem": "In the flow the lesson teaches (push -u, then git pull, which does not prune), origin/<branch> still exists locally and -d succeeds with 'warning: deleting branch ... merged to refs/remotes/origin/..., but not yet merged to HEAD' (reproduced). The refusal appears only when there is no upstream ref, e.g. after git fetch --prune.",
+   "status": "fixed",
+   "change": "Rewrote sentence; also corrected 'merged anywhere' in branches lesson"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "secrets",
+   "problem": "Amending changes only the latest commit. If the secret went in two or more unpushed commits ago, removing it and amending leaves it in an earlier commit, which is then pushed.",
+   "status": "fixed",
+   "change": "Split latest-commit vs earlier-commit cases"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "remotes",
+   "problem": "ssh-keygen also asks for a passphrase (and asks before overwriting an existing key), and the first ssh -T asks to confirm the host's fingerprint. None is mentioned; a beginner is likely to type yes without checking or to overwrite an existing key.",
+   "status": "fixed",
+   "change": "Added all three"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The pull-requests lesson offers squash and rebase merging, but the capstone never says to use 'Create a merge commit'. Squashing or rebasing the second PR removes the resolution merge commit from main, failing requirement 7 and test case 4.",
+   "status": "fixed",
+   "change": "Milestone says Create a merge commit for both PRs"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The first milestone needs a LICENSE file before the GitHub repository exists, but the course only shows GitHub's web template button and never says where to get licence text for a local file.",
+   "status": "fixed",
+   "change": "Milestone points to choosealicense.com"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "ignore-readme-licence:exercise",
+   "problem": "The prompt allows 'any practice repository'; > overwrites an existing .gitignore.",
+   "status": "fixed",
+   "change": "Uses >>; guidance covers pre-existing file"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "course",
+   "problem": "final:6 repeats branches:check:0, final:3 repeats inspecting-changes:check:0 (git diff ____), and final:1, final:12 and final:13 closely repeat earlier checks. The final mostly retests recall instead of transfer.",
+   "status": "fixed",
+   "change": "Replaced git diff, switch -c and debug.log final questions with reflog, stash and teammate-pull scenarios"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:1",
+   "problem": "The final still largely repeats lesson checks: final:1 repeats how-git-thinks:check:1, final:2 how-git-thinks:check:0, final:7 merging:check:1, final:8 merge-conflicts:check:1, final:11 remotes:check:1, final:13 the secrets questions. It tests recall more than transfer.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:3",
+   "problem": "A plain (mixed) reset to the lost hash moves the branch back but leaves the working tree at the older state, so the files are not restored and show as modified. The lesson exercise uses --hard; the question and explanation never say so.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "ignore-readme-licence:exercise",
+   "problem": "The correction added the case of an existing .gitignore to the first bullet only. With an existing tracked .gitignore the commit shows no 'create mode' line.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "undoing-safely",
+   "problem": "The lesson body teaches reflog in two sentences, with no sample output, HEAD@{n} or recovery command; these appear only in the exercise guidance and model answer. The exercise and final:3 depend on them.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The only step is git log --oneline --graph, which cannot show whether files contain conflict markers.",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "final:11",
+   "problem": "Three of the replaced questions now test new decisions, but final:11 still repeats the remotes check on the same rejection message, final:8 the merge-conflicts check on the HEAD section, and final:13 the module 5 rotate-first questions. They test recall rather than transfer.",
+   "status": "fixed",
+   "change": "final:8 now asks which edited version keeps both changes. final:11 now asks what happens if you only fetch and push again. final:13 stays as a recall question: replacing it was not needed to meet the finding."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "final:10",
+   "problem": "The key is 99 characters; the other options are 55 to 65. It can be picked by length alone.",
+   "status": "fixed",
+   "change": "Key shortened to 59 characters; the longest distractor is 65."
+  }
+ ],
+ "couldNotVerify": [
+  "GitHub UI behaviour (SSH fingerprint page, Pages settings) was not checked against a live account. branch -d after a squash merge and a teammate's pull after rm --cached were reproduced with a local bare remote.",
+  "The third-round update was made by a second reviewer who checked only the changed passages and what they touch; the other lessons were not reread, so unchanged scores rest on the earlier full or delta review.",
+  "The new git commands were checked by reading only, because running shell examples from courses is not allowed; the corrector reports reproducing them on Git 2.54."
+ ]
+}

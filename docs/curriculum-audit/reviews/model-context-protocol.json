@@ -1,0 +1,231 @@
+{
+ "course": "model-context-protocol",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 25,
+  "educationalClarity": 20,
+  "practicalExercises": 14,
+  "assessmentQuality": 14,
+  "curriculumStructure": 10,
+  "capstoneQuality": 10,
+  "accessibilityPresentation": 5
+ },
+ "total": 98,
+ "rationale": {
+  "technicalAccuracy": "Up 1: x-mcp-header is now covered and matches the 2026-07-28 Streamable HTTP page. The new Python code and error claims matched runs with mcp 2.4.1; the TypeScript ones match the SDK documentation.",
+  "educationalClarity": "Up 2: designing-tools now shows annotations, bounds and an enum in code, and resources-and-prompts names the exception that gives -32602.",
+  "practicalExercises": "Up 1: the header and requestState tests now catch the incomplete solutions that passed before. All code solutions pass and all starters fail. One mark lost because no exercise uses a real SDK server.",
+  "assessmentQuality": "Up 1: final:3 now says it means the specification. All code questions run with their keyed answers. One mark lost because final:2 now repeats the answer of foundations:assessment:6.",
+  "curriculumStructure": "Up 1: the SDK techniques for tools and resources that the capstone needs are now taught in lessons.",
+  "capstoneQuality": "Up 2: the -32602 route is taught, the brief names working hooks for the stand-in user, and the audit milestone is clear. In a run through the SDK's HTTP app, state bound with bind_principal was refused for another user and for a changed amount.",
+  "accessibilityPresentation": "Unchanged: consistent headings, tables and labelled code."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 82,
+   "findings": {
+    "critical": 2,
+    "major": 5,
+    "minor": 6
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 90
+  },
+  {
+   "round": "check of the corrections",
+   "total": 98
+  }
+ ],
+ "contentHash": "06f0b8b327301781",
+ "reviewedContentHash": "204a4de177103209",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "critical",
+   "where": "first-typescript-server",
+   "problem": "The lesson says SDK v2 implements 2026-07-28 and presents this as a server for that revision (check:1 asks which package to use for a server that 'targets the 2026-07-28 specification'), but a server wired this way speaks only the legacy protocol. The SDK's own guide (https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/main/docs/migration/support-2026-07-28.md) says: 'Nothing in v2 puts a 2026-07-28 byte on the wire by default' and a McpServer connected directly to a StdioServerTransport 'serves only the 2025-era protocol'. A learner who copies this gets initialize, no server/discover and no per-request _meta, the opposite of what module 1 taught, and fails the capstone's '2026-07-28' target. Checked in documentation and source, not by installing the package.",
+   "status": "fixed",
+   "change": "Lesson server now uses createServer() with serveStdio(createServer). Callout, key term, check explanation, takeaway, comparison table, compatibility lesson and capstone brief changed to match."
+  },
+  {
+   "round": 1,
+   "severity": "critical",
+   "where": "first-typescript-server",
+   "problem": "The TypeScript Client defaults to versionNegotiation mode 'legacy': the 2025 initialize handshake with no probe (https://raw.githubusercontent.com/modelcontextprotocol/typescript-sdk/main/docs/protocol-versions.md, and the doc comment in packages/client/src/client/client.ts: \"The default is 'legacy'\"). So this client never sends a 2026-07-28 request, even to a modern server, and cannot connect to a modern-only one. The lesson never says so.",
+   "status": "fixed",
+   "change": "Client sets versionNegotiation mode auto and prints getProtocolEra(); expected output and an explanation added; compatibility lesson sentence corrected."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "first-python-server",
+   "problem": "The lesson lists this under what the SDK does on the wire. That is what the specification requires, but the Python SDK does not do it. Run with mcp 2.4.1 over stdio at 2026-07-28, tools/call for 'nope' returned {\"result\":{\"content\":[{\"text\":\"Unknown tool: nope\"...}],\"isError\":true,...}}, not a JSON-RPC error. Learners testing their Python server will see the opposite of the text.",
+   "status": "fixed",
+   "change": "Unknown-tool wording now separates the specification from each SDK; the claim of identical error rules corrected."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "first-python-server:exercise",
+   "problem": "The prompt calls this a pure-function version of what an SDK does, but the Python SDK deliberately hides the text of any exception except ToolError. Run with mcp 2.4.1: a tool raising ValueError('cannot divide by zero') returned only 'Error executing tool d'. The SDK's error-handling page explains that exception text may reveal server internals. The course never tells learners about this difference, so they will either leak internals in their own dispatcher or wonder why their ValueError message disappears.",
+   "status": "fixed",
+   "change": "ValueError and ToolError explained in the lesson and the exercise prompt."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "State bound only to user, method and expiry can be replayed with different arguments. The retry carries the tool arguments again. If the server acts on those arguments rather than on values inside the state, a caller can get confirmation for a 10.00 refund, then retry with the same valid state and amount 1000. The signature still verifies. The existing tamper test only edits the amount inside the state, so it misses this. An unchanged retry within the expiry could also refund twice, because signing does not make state single-use. The specification's MRTR page says servers SHOULD bind 'the method name and a digest of its salient parameters' and MUST enforce at-most-once use server-side where it matters. The MRTR lesson says both; the capstone requirement omits both.",
+   "status": "fixed",
+   "change": "Capstone state is now bound to user, method, a digest of tool name and arguments, and expiry, and is single use. Milestone, rubric and tests updated; MRTR example warns about changed arguments."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "The required build has no authenticated user. OAuth is only a stretch goal, and stdio carries no user identity, yet the requirements, two milestones and the cross-user test all need two distinct verified users. The brief doesn't say how to supply them, and a learner may take the user from a tool argument, which the course forbids.",
+   "status": "fixed",
+   "change": "Brief now takes the user from SUPPORT_USER (stdio) or a bearer-token table (HTTP), never from a tool argument."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "multi-round-trip-and-elicitation",
+   "problem": "No lesson shows how to return an input_required result with either SDK, though the capstone requires it for two tools. It is not guessable. In Python, a tool either declares a Resolve/Elicit dependency, and the SDK builds the input_required result, or returns InputRequiredResult itself (both ran with mcp 2.4.1; the two forms can't be mixed). MCPServer also seals request_state itself (py.sdk.modelcontextprotocol.io/handlers/multi-round-trip/). In TypeScript the handler returns inputRequired(...) and uses createRequestStateCodec. The course also never shows how to start a Streamable HTTP server with an SDK, which the capstone also requires.",
+   "status": "fixed",
+   "change": "Added 'With the SDKs' to the MRTR lesson and 'Serving over HTTP with the SDKs' to streamable-http, plus SDK links."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "resources-and-prompts",
+   "problem": "Percent-encoding is never taught, but resources-and-prompts:check:1 has the answer 'Decode and normalise the path' and features %2F. The worked method and the exercise do not decode: normpath('docs%2F..%2F..%2Fsecret') is unchanged and passes the containment check, which is unsafe if any later layer decodes it.",
+   "status": "fixed",
+   "change": "Percent-decoding taught; exercise, hints, explanation, takeaway and ordering question include the unquote step."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "clients-hosts-and-debugging",
+   "problem": "The specification makes this a server duty: servers MUST include caching hints on complete results of server/discover, tools/list, prompts/list, resources/list, resources/templates/list and resources/read. The course never says it is mandatory, and the dispatcher and resource exercises return list and read results without hints and without a note.",
+   "status": "fixed",
+   "change": "Caching hints described as required, in the lesson, two exercises and the operations table."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "multi-round-trip-and-elicitation",
+   "problem": "Understates the client rule. The elicitation page says clients MUST show the full URL to the user for examination before consent, and SHOULD highlight the domain.",
+   "status": "fixed",
+   "change": "Lesson says the client must show the full URL and get consent, and highlight the domain."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "clients-hosts-and-debugging",
+   "problem": "The current Inspector needs Node.js 22.23.4+, 24.22.1+ or 26.12.1+ (official Inspector page and the npm engines field), but the only Node version the course gives is 20 or later. A learner on Node 20 will be blocked, including Python learners using mcp dev, which needs npx.",
+   "status": "fixed",
+   "change": "Node.js versions 22.23.4+, 24.22.1+ and 26.12.1+ stated; mcp dev noted as needing Node and npx."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "streamable-http:exercise",
+   "problem": "The prompt doesn't say what to do with malformed Base64, and the model solution raises binascii.Error for a value such as =?base64?abcde?=, so a bad header would crash the check instead of returning 400.",
+   "status": "fixed",
+   "change": "Malformed Base64 now returns (400, -32020) in the prompt, solution, test and hint."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "final:12",
+   "problem": "The final repeats module items rather than testing transfer: final:12 repeats production:assessment:1, final:8 repeats multi-round-trip-and-elicitation:check:1, final:6 restates the header table already tested in transports-and-clients:assessment:4, and the tool-fingerprint answer appears in threat-model-tool-poisoning:check:1, security:assessment:5 and final:9.",
+   "status": "fixed",
+   "change": "final:8 and final:12 replaced with a changed-amount scenario and a header-trace diagnosis."
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "project",
+   "problem": "The course requires -32602 for a missing resource but never shows how to produce it with an SDK. In Python the obvious code gives a different code: with mcp 2.4.1 at 2026-07-28, a @mcp.resource(\"tickets://{id}\") function that raises ValueError for an unknown id returned -32603 'Error creating resource from template tickets://2'. Raising ResourceNotFoundError returned -32602 with the uri in data. That exception is not mentioned anywhere in the course, and the only exception lesson (designing-tools) covers ToolError and MCPError for tools. The first milestone check and the 'Missing ticket resource' test depend on it.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:3",
+   "problem": "The key holds for the specification only. The corrected first-python-server lesson now tells learners that the Python SDK returns an ordinary result with isError true for an unknown tool (confirmed by a run with mcp 2.4.1). The option does not say which it means, so a learner who remembers the lesson can reasonably leave it unticked and lose the mark.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The corrected brief says where the user comes from, but the course never shows how a tool reads the bearer token, or how to bind a stand-in user into SDK-protected requestState ('bind that yourself'). A search of the course finds no mention of the Python context's headers, bind_principal, token_verifier or TypeScript authInfo. The hooks exist: ctx.headers and RequestStateSecurity(bind_principal=...) in mcp 2.4.1, and authInfo passed to the createMcpHandler factory in the TypeScript HTTP guide.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "designing-tools",
+   "problem": "No code in the course sets a tool annotation or a schema bound in either SDK, although the capstone's first two requirements need both. Annotations appear only as a table and in prose; Field(ge=1, le=50) is mentioned once with no complete tool.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "streamable-http:exercise",
+   "problem": "The tests cover only tools/call and tools/list. A solution that handles Mcp-Name for tools/call alone and ignores params.uri passes all nine tests (run), so a learner is told an incomplete header check is right.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "multi-round-trip-and-elicitation:exercise",
+   "problem": "No test checks this rule. A solution that accepts extra dot-separated parts passes all seven tests (run).",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "A refund has no reply text; the check mixes up the two side-effecting tools, so it never tests that the reply body stays out of the log.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "clients-hosts-and-debugging",
+   "problem": "The course gives no example of an invalid definition a client must reject. On Streamable HTTP that is x-mcp-header: the transport page says clients MUST support it, MUST mirror the marked arguments into Mcp-Param-* headers and MUST exclude tools with an invalid annotation. The feature is never mentioned, though the headers lesson presents its table as the headers that mirror the body.",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "final:2",
+   "problem": "The rewritten question no longer repeats foundations:assessment:2, and its key is right. But its answer, -32022, is now the same as that of foundations:assessment:6 ('The server replies with error code ____ and lists its supported versions'), so one module item is still repeated. No module assessment or final question asks the learner to supply -32021.",
+   "status": "fixed",
+   "change": "Final question 2 now asks for -32021; prompt, accepted answers and explanation changed together, as the finding asks."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "course",
+   "problem": "This limit is stated openly, but it means no exercise asks the learner to run or change a real SDK server. The SDK samples are only read until the capstone, which then needs both transports, annotations, resources, elicitation and state binding at once. This was behind a mark I took off before without recording a finding.",
+   "status": "fixed",
+   "change": "Added a try-it-yourself step with the Inspector at the end of the worked example."
+  }
+ ],
+ "couldNotVerify": [
+  "TypeScript changes (ResourceNotFoundError, req.auth, ctx.http?.authInfo, listOrdersConfig) were checked against the TypeScript SDK documentation, not run: the package is not in this round's folder. The documentation says toNodeHandler forwards what the middleware sets, but the pages I read do not name req.auth.",
+  "HTTP runs used the Python SDK's app in process, not a live socket.",
+  "This round I read the changed parts and reran the code; I did not reread every unchanged lesson, which I had read in full in the previous round.",
+  "OWASP 2026 numbering was confirmed from search results citing the project's repository, not from the full document."
+ ]
+}

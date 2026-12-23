@@ -1,0 +1,464 @@
+{
+ "course": "cloudflare-workers-edge",
+ "reviewer": "AI review, by a reviewer separate from the one who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "full first review, then a check of the corrections by the same reviewer",
+ "scores": {
+  "technicalAccuracy": 23,
+  "educationalClarity": 19,
+  "practicalExercises": 14,
+  "assessmentQuality": 14,
+  "curriculumStructure": 9,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 5
+ },
+ "total": 93,
+ "rationale": {
+  "technicalAccuracy": "The Vary gap is closed: the text matches Cloudflare's docs, and the new caching code gave the right headers in all 24 origin orders. That code has two small gaps, with request methods and an existing Vary header.",
+  "educationalClarity": "The CORS and caching lessons now say how they fit together and point to each other. Missing helpers are printed.",
+  "practicalExercises": "All official solutions and 13 different correct ones pass, and the insecure or out-of-order solutions reported last time now fail. One loose check on credentials remains.",
+  "assessmentQuality": "Keys and feedback checked in the changed text are correct, the number of right answers varies, and the spelling slip is fixed.",
+  "curriculumStructure": "Sensible order, and SQL is now a stated prerequisite.",
+  "capstoneQuality": "Hashing, WWW-Authenticate, safe limit keys and a current test harness are now taught and required.",
+  "accessibilityPresentation": "Consistent headings, tables and labelled code; the stray authoring note is gone."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 80,
+   "findings": {
+    "critical": 0,
+    "major": 14,
+    "minor": 21
+   }
+  },
+  {
+   "round": "check of the corrections",
+   "total": 91,
+   "findings": {
+    "critical": 0,
+    "major": 1,
+    "minor": 4
+   }
+  },
+  {
+   "round": "second check",
+   "total": 93,
+   "findings": {
+    "critical": 0,
+    "major": 0,
+    "minor": 3
+   }
+  }
+ ],
+ "contentHash": "4d93266312f32f8b",
+ "reviewedContentHash": "5c0bd50b3c39fcc2",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "rate-limiting-and-abuse",
+   "problem": "The limiter is keyed by a header the client chooses and nothing checks. Changing X-Api-Key on each request gives a fresh counter every time, and all callers without a key share one bucket, so one of them can lock out the rest. Run in the Workers runtime with the lab limit of 3: eight requests with one key gave 200 three times, then 429; eight requests with a new key each time all gave 200. The Cloudflare binding page does list API keys as good keys, and its own sample also uses an unchecked userId, but a key only limits a caller who cannot change it. The lesson presents this as the pattern to copy and never says the key must be verified first.",
+   "status": "fixed",
+   "change": "Limiter rewritten: route cap, then a client lookup by hashed bearer key, then a limit keyed by the verified client ID; warning added about values the caller can change. Run in workerd: 200,200,200,429,429; second client 200; made-up keys 401; route cap 429s."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "testing-workers",
+   "problem": "unstable_dev() is deprecated. The Wrangler API page says so in a caution box and recommends createTestHarness() for integration tests (https://developers.cloudflare.com/workers/wrangler/api/). The lesson only says the API \"may change between Wrangler versions\", and the capstone depends on this pattern.",
+   "status": "fixed",
+   "change": "Example rewritten with createTestHarness (Wrangler API docs mark unstable_dev deprecated). Capstone suite ported in a temporary copy and passed 4/4 on Wrangler 4.173.1; the lesson block was also run as printed. Vitest section corrected to match Cloudflare's testing page."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "limits-and-pricing",
+   "problem": "Incomplete in a way that misleads. The limits page defines a subrequest as any request made with the Fetch API \"or to Cloudflare services like R2, KV, or D1\", with a separate Free limit of 1,000 for internal services (https://developers.cloudflare.com/workers/platform/limits/, Subrequests). It also says Cache API calls share the fetch quota. The table shows only 50 and the glossary repeats the narrow meaning, so a learner will think a loop of KV or D1 calls has no limit.",
+   "status": "fixed",
+   "change": "Definition, table, glossary, key term, worked example and two questions corrected from the limits page (50 plus 1,000 internal; Cache API shares the fetch quota)."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "cron-and-queues",
+   "problem": "The key term matches Cloudflare's delivery-guarantees page, but the lesson never says that retries run out. By default a message is retried three times and is then deleted unless a dead-letter queue is configured (https://developers.cloudflare.com/queues/configuration/batching-retries/, Delivery failure). The lifecycle lesson tells learners to use a queue for \"work that must happen, such as sending an email\", and this course has no mention of max_retries or dead-letter queues, so a learner will lose messages during an outage longer than the retries.",
+   "status": "fixed",
+   "change": "New section on max_retries and dead-letter queues, consumer config, key terms, takeaway, lifecycle lesson and an assessment option. Confirmed in the batching-retries and DLQ docs; config ran locally."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "validation-and-errors",
+   "problem": "The handler crashes on another valid JSON body: `null`. Run in Node with a D1 stand-in and in the Workers runtime, reading email from a `null` body threw \"Cannot read properties of null (reading 'email')\", which becomes a 500 instead of a 4xx. The exercise asks for a JSON-object check, but the sample handler has none, and capstone learners will copy the handler.",
+   "status": "fixed",
+   "change": "JSON-object check added to the handler. In workerd null and [] give 400, {\"email\":42} gives 422."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "validation-and-errors:exercise",
+   "problem": "The tests accept solutions that break the prompt. All of these passed 6 of 6: removing the 80-character limit; removing the null check (body `null` then throws, though the second hint warns about it); calling data.name.trim() with no type check (a numeric name crashes); returning body null for 400 and 415 although \"All error bodies must include `title` and `status`\".",
+   "status": "fixed",
+   "change": "Tests added for 80/81 characters, numeric name, null body, and title/status on 400 and 415. The five wrong solutions now fail."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "cors-and-security-headers",
+   "problem": "Breaks the lesson's own third rule, \"Send `Vary: Origin` whenever the response depends on the Origin header\". A response to a missing or refused origin carries no Vary, so a cache can store it and serve it to an allowed origin with no Allow-Origin header. The Fetch standard describes this exact failure (https://fetch.spec.whatwg.org/#cors-protocol-and-http-caches). The exercise requires `{}`: a solution that correctly returns only `Vary: Origin` fails four tests.",
+   "status": "fixed",
+   "change": "Refusals return only Vary: Origin in lesson, prompt, solution and tests; confirmed against the Fetch standard and in workerd."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "cors-and-security-headers:exercise",
+   "problem": "A solution that never sets Access-Control-Allow-Methods or Access-Control-Allow-Headers passes all 7 tests. Those headers are required by the prompt, and without Allow-Headers every JSON or Authorization preflight fails.",
+   "status": "fixed",
+   "change": "Test added for Allow-Methods and Allow-Headers, plus a prefix-match test."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "authentication-and-authorisation:exercise",
+   "problem": "Insecure or wrong answers pass 9 of 9 tests: a substring audience check (`aud && aud.includes(audience)`), which accepts aud \"my-api-other\" for audience \"api\"; returning 403 for every 401 case, because those tests check only reason; accepting exp as a string and treating the exact expiry second as valid; ignoring skew for nbf.",
+   "status": "fixed",
+   "change": "Tests added for exact audience, 401 status, string exp, exact-second expiry and nbf skew. The wrong solutions now fail."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "rate-limiting-and-abuse:exercise",
+   "problem": "A bucket whose updatedAt never advances passes all 7 tests, yet does not limit anything: the same elapsed time is credited on every call. In a run it allowed 20 of 20 requests within 20 ms with capacity 3. The prompt requires `updatedAt: now`, but nothing tests it. Omitting retryAfter when allowed also passes.",
+   "status": "fixed",
+   "change": "Tests added for updatedAt, single crediting of elapsed time and retryAfter 0. The non-advancing bucket now fails."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "caching-at-the-edge:exercise",
+   "problem": "Different requests can get the same cache key. Run: query {lang:\"en&page=2\"} and query {lang:\"en\", page:\"2\"} both return https://s/p?lang=en&page=2. With decoded values, an attacker can request ?lang=en%26page%3D2 and store that response under another page's key (cache poisoning). The lesson is about keys that do not mix content.",
+   "status": "fixed",
+   "change": "Names and values go through encodeURIComponent; collision test added; lesson explains cache poisoning."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "edge-storage:assessment:0",
+   "problem": "False. R2 is strongly consistent and supports conditional writes. The consistency page says that when clients race on PutObject with If-None-Match: * at most one succeeds, and that it is safe for \"create-once\" semantics (https://developers.cloudflare.com/r2/reference/consistency/). One object per seat with a conditional put would therefore stop a double sale; an unconditional put would not. Run on local R2: three concurrent puts to one key with that condition gave one success and two nulls. The answer key stays correct and the error is in one wrong option, so this is major, not critical.",
+   "status": "fixed",
+   "change": "Option now says a plain put, and the feedback says a conditional put could refuse the second sale (R2 consistency page)."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "secrets-and-environment",
+   "problem": "sha256Hex is never defined, and the course never shows crypto.subtle.digest or how to produce the hash that goes into .dev.vars. The capstone requires \"Store only a SHA-256 hash of the token as a secret\", so the central security task rests on something the lessons did not teach. b64urlToBytes in the JWT lesson is also undefined, so that function cannot be run as printed.",
+   "status": "fixed",
+   "change": "sha256Hex, b64urlToBytes and a token/hash Node command printed and run. problem() was also undefined; it is now printed."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "d1-sql-at-the-edge:exercise",
+   "problem": "The data cannot tell the two apart. The starter row and the insert both use clicks 1, so `clicks = excluded.clicks + 1`, the mistake this hint warns about, also gives 2 and matches the expected rows, as does a hard-coded `clicks = 2` (run on SQLite).",
+   "status": "fixed",
+   "change": "Blog starts at 5 clicks, expected 6. On SQLite excluded.clicks + 1 and a hard-coded 2 now give 2."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "rate-limiting-and-abuse",
+   "problem": "When the clock steps back, elapsed is 0 but updatedAt is set to the earlier time, so the same interval is credited again. Run with the reference solution: empty bucket at 5000 ms, a call at 1000 ms is refused, then a call at the original 5000 ms is allowed with 2 tokens left.",
+   "status": "fixed",
+   "change": "updatedAt is the later of now and the previous value, in lesson, prompt and solution; sequence test added. retryAfter wording clarified."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "local-dev-and-config:exercise",
+   "problem": "A solution that checks only SECRET and KEY, leaving out TOKEN and PASSWORD, passes all 5 tests.",
+   "status": "fixed",
+   "change": "AUTH_TOKEN and DbPassword added to the test."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "routing-request-response:exercise",
+   "problem": "Only the status is checked for POST and only the body for GET /api/users. A solution returning the wrong handler name for POST and status 204 for the list passes all 7 tests.",
+   "status": "fixed",
+   "change": "Status and handler are checked together in both tests."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "logging-and-observability:exercise",
+   "problem": "A solution that crashes on a null value, and one that redacts neither password nor secret, both pass all 5 tests. Arrays are copied unchanged, so {items:[{password:\"p\"}]} keeps the password in the log; the lesson does not mention this gap.",
+   "status": "fixed",
+   "change": "Arrays are now redacted; tests for null, password, secret and arrays; the lesson states the short helper's limit."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "caching-at-the-edge:exercise",
+   "problem": "Nothing tests the cookie rule: a solution that caches requests carrying a cookie passes all 6 tests, although serving one user's page to another is the lesson's main warning.",
+   "status": "fixed",
+   "change": "Cookie test added."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "cron-and-queues:exercise",
+   "problem": "A solution that lists a repeated ID only once in skipped passes all 5 tests, though the prompt says to list the IDs not applied in input order. No test has the same ID three times.",
+   "status": "fixed",
+   "change": "Test with one ID three times added."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "deployments-and-rollbacks:exercise",
+   "problem": "A solution without the lower bound returns v1 for bucket -1 and passes all 6 tests; so does one that accepts a fractional bucket such as 1.5, although the reference rejects it.",
+   "status": "fixed",
+   "change": "Test covers 100, -1 and 1.5; prompt says whole number."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "cors-and-security-headers",
+   "problem": "The wrapper is offered for \"any response\", with a one-year policy covering every subdomain. The table says the header applies to \"this host\" and does not explain includeSubDomains. On a Worker at the apex domain, any subdomain without HTTPS becomes unreachable for returning visitors for up to a year.",
+   "status": "fixed",
+   "change": "includeSubDomains removed and explained, with advice to start with a short max-age."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "authentication-and-authorisation",
+   "problem": "RFC 9110 section 15.5.2 says a server generating a 401 MUST send WWW-Authenticate (https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.2). The course enforces the matching rule for Allow on 405 but never mentions this header, in the lessons or the capstone.",
+   "status": "fixed",
+   "change": "WWW-Authenticate: Bearer added to the lesson, rate limit example, assessment fix and capstone (RFC 9110 15.5.2). A temporary copy of the capstone build passes with the header asserted; the copy in docs/course-production still lacks it and still uses unstable_dev."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "durable-objects",
+   "problem": "The course sets out to choose stores by consistency, but this is all it says about D1. It omits read replication: replicas can be arbitrarily out of date, and queries use them only through the Sessions API, which gives sequential consistency (https://developers.cloudflare.com/d1/best-practices/read-replication/). It also omits D1's conditional UPDATE ... WHERE ... RETURNING, the documented way to debit a balance atomically (https://developers.cloudflare.com/d1/best-practices/query-d1/), so learners may think only a Durable Object can prevent overselling.",
+   "status": "fixed",
+   "change": "D1 lesson gained a section on conditional UPDATE and read replicas (D1 docs); UPDATE run in workerd. KV text, storage table and flash-sale feedback aligned; the flash-sale match pair was replaced because D1 is now also a valid answer."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "d1-sql-at-the-edge",
+   "problem": "Too absolute. SQLite converts numeric-looking text to an integer (storing '42' gave typeof integer), and a STRICT table also rejects text; both were run on SQLite.",
+   "status": "fixed",
+   "change": "Reworded; '42' stored as integer and 'abc' as text on SQLite."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "d1-sql-at-the-edge",
+   "problem": "The statement is right, but most course code uses bare `?`, including the two-parameter query in the KV lesson and both statements in the batch example.",
+   "status": "fixed",
+   "change": "Multi-parameter statements converted to ?1, ?2; the text says a bare ? is used only for one value."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "caching-at-the-edge",
+   "problem": "The same docs note gives an exception: setting Cache-Control: private=Set-Cookie before cache.put() stores the response without that header (https://developers.cloudflare.com/workers/runtime-apis/cache/).",
+   "status": "fixed",
+   "change": "Exception added in the caching lesson, the auth lesson and the assessment feedback."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "performance-and-delivery:assessment:0",
+   "problem": "The symptom does not match the code. Run in the Workers runtime: the first request failed with 500, \"TypeError: Body has already been used\", and the second returned the full cached body. The cached copy is complete, and it is the client that gets the error, so a learner is told to look for a fault that does not occur.",
+   "status": "fixed",
+   "change": "Symptom and explanation rewritten. Run in workerd: first request 500 Body has already been used, second 200; with the fix both 200. The assessment prompt text changed (not a lesson check)."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "performance-and-delivery:assessment:2",
+   "problem": "Two orders are defensible. `versions upload` sends no traffic, as the lesson says, so uploading before the migration is just as safe.",
+   "status": "fixed",
+   "change": "Upload and small-percentage steps joined, so the migration must come first."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "testing-workers",
+   "problem": "Learners have no references file; this is an authoring note left in the text.",
+   "status": "fixed",
+   "change": "Parenthesis deleted."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "cors-and-security-headers:check:1",
+   "problem": "Browsers send `Origin: null` for sandboxed frames and some redirects, and new URL(\"null\") throws \"Invalid URL\" (run in Node). The function then crashes instead of returning false, and the fix keeps the problem.",
+   "status": "fixed",
+   "change": "Fix compares the whole origin; the sample uses URL.canParse so a null origin is refused instead of crashing. Prompt unchanged."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "rate-limiting-and-abuse",
+   "problem": "It omits the cost: anyone who knows an email address can use up that counter and keep the real owner from logging in.",
+   "status": "fixed",
+   "change": "Lockout risk and mitigation added."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "course",
+   "problem": "SQL is not a prerequisite, although the D1 lesson opens with \"If you know SQL from Databases and SQL\", its exercise uses upserts, and the capstone needs a schema with a CHECK constraint, which is named but never shown.",
+   "status": "fixed",
+   "change": "Basic SQL added to prerequisite knowledge (not to courses); CREATE TABLE with CHECK shown and run as a migration."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "edge-fundamentals:assessment:3",
+   "problem": "Some wrong options are ones nobody would pick, which makes the question easier than it looks. Others: \"Only run the suite at night when production is less busy\" (performance-and-delivery:assessment:6) and \"Enable nodejs_compat so the GDPR helpers are made available\" (final:11).",
+   "status": "fixed",
+   "change": "All three options replaced with believable mistakes, with new feedback."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "course",
+   "problem": "Nine of the ten select-all questions have exactly two right answers out of four, so a learner can stop reading after two. Only edge-security:assessment:3 differs.",
+   "status": "fixed",
+   "change": "Now 3,3,2,1,2,2,3,3,2,2 right answers across the ten questions."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "major",
+   "where": "authentication-and-authorisation",
+   "problem": "verifyJwtHS256 threw on malformed tokens",
+   "status": "fixed",
+   "change": "Returns null for bad base64url, bad JSON and non-object parts; throws only when the secret is missing. 16 token cases run in workerd."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "d1-sql-at-the-edge:check:0",
+   "problem": "Reader doubt: the answer is line 3 but the fix rewrote line 4",
+   "status": "fixed",
+   "change": "Fix and explanation now address line 3; prompt and code unchanged."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "edge-fundamentals:assessment:4",
+   "problem": "The migration file could be made before the config",
+   "status": "fixed",
+   "change": "Step now uses wrangler d1 migrations create, which needs the config."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "performance-and-delivery:assessment:4",
+   "problem": "Option on acknowledged messages was contestable against the retry docs",
+   "status": "fixed",
+   "change": "Replaced with an option on retries running out."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "info",
+   "where": "reader doubts",
+   "problem": "/cdn-cgi/local/scheduled and @cloudflare/vitest-plugin",
+   "status": "fixed",
+   "change": "Both confirmed in the current docs; no change."
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "caching-at-the-edge",
+   "problem": "Vary: Origin does not protect responses held in Cloudflare's own cache, and the course never says so. The CORS lesson tells learners that Vary stops a cached refusal from reaching an allowed origin, and this lesson then has them cache API responses with caches.default. Cloudflare's docs say \"By default, Cloudflare does not consider vary values in caching decisions\" (https://developers.cloudflare.com/cache/concepts/cache-control/). Run in the local Workers runtime with the course's corsHeaders: a request from https://evil.example filled the cache, and the next request from the allowed https://app.example.com got that copy, with no Access-Control-Allow-Origin, so a browser would block it. My first review missed this.",
+   "status": "fixed",
+   "change": "Cloudflare's cache-control page says Vary values are not considered by default. Caching lesson: added the rule and a section with cachedWithCors, which stores the response without CORS headers and adds them to a copy after every hit or miss. CORS lesson rule 3, its Vary key term and the final-assessment feedback now say Cloudflare's cache does not follow Vary: Origin by default. Proof in the local Workers runtime, using the course's own corsHeaders and cachedWithCors: two allowed origins, one refused origin and no origin, in all 24 orders (96 requests). Storing the headers gave 60 wrong answers; the course's code gave 0, with one shared entry each time. Not tested on Cloudflare's live network."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "cors-and-security-headers:exercise",
+   "problem": "An insecure solution still passes every test: `allowList.some((a) => a.includes(origin))`. For the list [\"https://app.example.com\"] it allows https://app.example.co, a different site, with credentials. A comparison that ignores case also passes, although the prompt says exactly.",
+   "status": "fixed",
+   "change": "Added tests for https://app.example.co and https://APP.example.com. The substring and ignore-case solutions passed the old tests and now fail; the reference and a differently written solution pass, and the starter fails."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "authentication-and-authorisation:exercise",
+   "problem": "No test covers the order. A solution that checks the role first passes all 14 tests and answers 403 forbidden for an expired or wrong-audience token that should get 401.",
+   "status": "fixed",
+   "change": "Added one test that starts with every claim wrong and corrects them one at a time, so it checks the whole stated order. A role-first solution passed the old tests and now fails; the reference and a differently written solution pass, and the starter fails."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "local-dev-and-config:exercise",
+   "problem": "A solution that accepts an empty name or main passes all 5 tests, though the prompt asks for a non-empty string.",
+   "status": "fixed",
+   "change": "Added a test for an empty name and main. A solution that accepts empty strings passed the old tests and now fails; the reference and a differently written solution pass, and the starter fails."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "http-services:assessment:1",
+   "problem": "Spelling: the usual form is uncacheable.",
+   "status": "fixed",
+   "change": "Changed to uncacheable; it was the only occurrence."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "caching-at-the-edge",
+   "problem": "New in this revision. cachedWithCors turns every request into a GET key and never checks the method. Run in the local Workers runtime: a POST after a GET to the same URL was answered from the cache without running the handler, and a POST sent first was stored and then served to a GET. The lesson does not say the function is for GET routes only.",
+   "status": "fixed",
+   "change": "cachedWithCors refuses any method except GET."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "caching-at-the-edge",
+   "problem": "New in this revision. set replaces a Vary header the response already has. Run in the local Workers runtime: a response built with Vary: Accept-Encoding came back with only Vary: Origin.",
+   "status": "fixed",
+   "change": "An existing Vary header is kept: the CORS value is appended."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "cors-and-security-headers:exercise",
+   "problem": "A solution that accepts any truthy value, such as the string \"false\", passes every test. It also passed in my last check, but I left it out of that report.",
+   "status": "fixed",
+   "change": "A test rejects a solution that treats the string 'false' as true."
+  }
+ ],
+ "needsHuman": [
+  "privacy-and-data-locality: warning that IP addresses, locations and device details are personal data under the GDPR (not changed)",
+  "privacy-and-data-locality: jurisdiction and residency claims, and choosing storage from the account record (not changed)",
+  "privacy-and-data-locality:exercise: guidance on retention, consent records and unsubscribes (not changed)",
+  "edge-security:assessment:6 and final:11: jurisdictions as the answer to an EU storage requirement (key unchanged; one wrong option in final:11 is new)"
+ ],
+ "executed": [
+  "All 12 JavaScript exercise solutions against their tests in Node 26 (sandboxed): all pass",
+  "At least two wrong solutions and one correct, differently written solution for each JavaScript exercise: every correct one passed, and the wrong ones that passed are in the findings",
+  "The SQL exercise solution, three wrong variants and one correct variant on SQLite (node:sqlite), plus column typing and STRICT",
+  "The sign-up handler, verifyJwtHS256 and corsHeaders from the lessons in Node, with stand-ins for D1 and helpers",
+  "In the Workers runtime through createTestHarness (Wrangler 4.173.1, already on this Mac, sandboxed, compatibility date 2026-12-01): the rate-limit key, caching without clone, reading a body twice, a null JSON body, D1 batch rollback, conditional R2 puts, and lesson code for the KV read and write, the Cache API, the Counter Durable Object, isAdmin and verifyJwtHS256 (with my versions of the missing helpers), the scheduled purge, and the queue producer and consumer. The lesson code worked",
+  "Counts of question types and right answers",
+  "Read all 90 question keys, options and feedback lines"
+ ],
+ "notChecked": [
+  "The author's full lab Worker and capstone reference build are not in the files, so claims about their test runs are unchecked. The Vitest plugin and unstable_dev examples were compared with the docs, not run",
+  "Deploy, rollback, jurisdiction and secret commands were not run (they need an account); most were compared with the docs",
+  "Behaviour that only appears on the real network, such as KV propagation, D1 replica lag, queue retries running out and rate-limit accuracy, was checked against the docs only",
+  "How the app shuffles options or grades the match exercise, where Durable Objects is the answer twice"
+ ]
+}

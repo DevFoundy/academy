@@ -1,0 +1,185 @@
+{
+ "course": "html-css-foundations",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 25,
+  "educationalClarity": 20,
+  "practicalExercises": 14,
+  "assessmentQuality": 14,
+  "curriculumStructure": 9,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 5
+ },
+ "total": 96,
+ "rationale": {
+  "technicalAccuracy": "Raised: the validator exercise files are now complete documents (checked by reading; the live validator was not run). No technical fault found.",
+  "educationalClarity": "Raised: the validator exercise no longer blurs fragment and document errors. Clear, well ordered explanations.",
+  "practicalExercises": "Raised: full documents and tighter CSS checks. CSS is still graded by text search, so an empty media rule passes (disclosed).",
+  "assessmentQuality": "Raised: the code question no longer shows its answer. Some module items revisit a lesson check closely.",
+  "curriculumStructure": "Unchanged: coherent progression with some repetition between lesson checks and module assessments.",
+  "capstoneQuality": "Unchanged: testable requirements and rubric; the required table for projects or experience is contrived.",
+  "accessibilityPresentation": "Plain language, clean formatting, tables and code well laid out."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 82,
+   "findings": {
+    "critical": 2,
+    "major": 3,
+    "minor": 6
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 92
+  },
+  {
+   "round": "check of the corrections",
+   "total": 96
+  }
+ ],
+ "contentHash": "023dfb0aeb8323a6",
+ "reviewedContentHash": "7d500d5fb64f9b23",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "critical",
+   "where": "responsive-accessible-quality:assessment:4",
+   "problem": "Wrong key: 'A heading outline that jumps from h1 to h4' keyed as something a zero-error page can have.",
+   "status": "fixed",
+   "change": "Replaced duplicate-id option with keyed 'click here' link text; heading skip is now a distractor; alt feedback and explain revised."
+  },
+  {
+   "round": 1,
+   "severity": "critical",
+   "where": "validating-and-testing",
+   "problem": "Lesson says the validator happily accepts a heading outline that skips from h1 to h5.",
+   "status": "fixed",
+   "change": "Removed the claim; added skipped heading levels to the list of errors found."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "box-model-and-layout:assessment:0",
+   "problem": "Two 50% columns question (and the box model lesson) does not name the layout method; flex items would shrink.",
+   "status": "fixed",
+   "change": "Question says floated; lesson says floated or inline-block."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "flexbox:exercise",
+   "problem": "CSS exercise checks are substring searches: broken work passes, some valid CSS fails.",
+   "status": "open",
+   "change": "Mitigated: all four CSS exercise prompts now say a pass does not prove the page works. Needs parsed-declaration checks in src/core/harness.js (out of scope)."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "responsive-design:exercise",
+   "problem": "No check for the fixed 600px grid column.",
+   "status": "fixed",
+   "change": "Added check for 'grid-template-columns: 600px' and named it in the prompt."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "selectors-and-the-cascade:exercise",
+   "problem": "Predict exercise repeats the worked example, answer already stated.",
+   "status": "fixed",
+   "change": "New .notice / p.notice / p rules; answer purple."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "landmarks-lists-and-links",
+   "problem": "'li is the only element allowed directly inside ul or ol' is inaccurate.",
+   "status": "fixed",
+   "change": "Added script/template exception."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "the-box-model",
+   "problem": "'width or height have no effect' on inline elements ignores replaced elements.",
+   "status": "fixed",
+   "change": "Added images exception."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "document-structure-and-headings:exercise",
+   "problem": "lang='fr', empty title and deleted 'Serves 8' still pass.",
+   "status": "fixed",
+   "change": "lang must be en; title must include Lemon (prompt updated); Serves 8 paragraph checked."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "keyboard-focus-and-motion:exercise",
+   "problem": "Button without type='button' passes.",
+   "status": "fixed",
+   "change": "Selector is main button[type=\"button\"]."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "final:10",
+   "problem": "Final scenario duplicates grid-layout check 1.",
+   "status": "fixed",
+   "change": "New settings-form label alignment scenario."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "validating-and-testing:exercise",
+   "problem": "Starter and solution have no doctype, html, head or title. Pasted into validator.w3.org, the model solution still reports errors (missing doctype, missing title), so a learner following the lesson's 'fix every error' cannot confirm their fix.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "web-and-semantic-html:assessment:2",
+   "problem": "The snippet shows the closing </nav> right below the blank, so the answer can be copied without knowing it.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "keyboard-focus-and-motion:exercise",
+   "problem": "Disclosed, but the motion check passes for any occurrence of 'prefers-reduced-motion' (including no-preference or an empty rule), and the outline check is bypassed by 'outline:none' without a space.",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "keyboard-focus-and-motion:exercise",
+   "problem": "The check is a text search, so an empty media rule passes without switching the animation off (the prompt discloses that a pass is not proof).",
+   "status": "fixed",
+   "change": "Added a check for 'animation: none'. Still a text search, as the prompt says; checking the computed animation needs an app change."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "course",
+   "problem": "Module items revisit lesson checks closely (validator scope is asked twice), so some add practice but little new evidence.",
+   "status": "fixed",
+   "change": "Validator question now uses a new scenario with new right options (narrow-screen layout, useless alt text)."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Projects or experience are not naturally tabular, which sits awkwardly with the lesson's advice to use tables only for tabular data.",
+   "status": "fixed",
+   "change": "Table is now asked for only for facts with real rows and columns, such as a project timeline; milestone wording matched."
+  }
+ ],
+ "couldNotVerify": [
+  "Live validator.w3.org output was not run; behaviour checked against the checker's source code."
+ ]
+}

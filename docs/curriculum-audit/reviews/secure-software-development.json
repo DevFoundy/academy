@@ -1,0 +1,326 @@
+{
+ "course": "secure-software-development",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 24,
+  "educationalClarity": 19,
+  "practicalExercises": 15,
+  "assessmentQuality": 14,
+  "curriculumStructure": 9,
+  "capstoneQuality": 10,
+  "accessibilityPresentation": 5
+ },
+ "total": 96,
+ "rationale": {
+  "technicalAccuracy": "Up from 22: the model policy now protects private notes (it passes all six matrix tests when run) and the EdDSA deprecation is stated. One mark lost because the new diagram shows a design that already contains a mitigation listed later.",
+  "educationalClarity": "Up from 18: a labelled data flow diagram, a working integration-test example and advice on logging denials were added. One mark lost because the diagram and the threat list below it disagree.",
+  "practicalExercises": "Up from 14: the log exercise now redacts session IDs and cookies. All seven solutions pass and every starter fails at least one test.",
+  "assessmentQuality": "Unchanged: keys and feedback are right and the length cues are gone, but a few distractors are still easy to dismiss.",
+  "curriculumStructure": "Unchanged: the prerequisite is corrected, but the audience line still asks only for reading Python.",
+  "capstoneQuality": "Up from 8: denial logging, HTTP tests, repeat registration and a JavaScript route are now covered consistently in the brief, requirements, checks and test cases.",
+  "accessibilityPresentation": "Unchanged: consistent formatting and plain language, and the new diagram has a description in words."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 86.5,
+   "findings": {
+    "critical": 0,
+    "major": 7,
+    "minor": 15
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 90
+  },
+  {
+   "round": "check of the corrections",
+   "total": 96
+  }
+ ],
+ "contentHash": "3e10bd18f9fdb06c",
+ "reviewedContentHash": "c0dadaea161de8fc",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "design-threat-modelling",
+   "problem": "Reading a stored token is information disclosure, not tampering: nothing in the store is modified. This is the lesson's worked example of STRIDE per element, so it teaches the wrong category for exactly the skill the assessments test.",
+   "status": "fixed",
+   "change": "Recategorised the bullet and added a true tampering example"
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "authorisation-models",
+   "problem": "The lesson's central policy is not deny-by-default for unknown actions: the owner line returns true for any action string. Run: can(owner, 'archive', ownNote) returns true although no rule mentions archive. The text says a new action with no rule is denied, and check:0 is keyed 'Nobody can archive until a rule allows it', which the Quillnote policy shown just above contradicts. The later exercise fixes this with an ACTIONS check but never explains the difference.",
+   "status": "fixed",
+   "change": "Added ACTIONS (read, edit, delete, share, to match the later matrix) and the check, plus a sentence explaining it"
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "object-level-authorisation",
+   "problem": "The row is then passed to can(user, \"read\", note), but the query does not fetch the columns the course's policy needs (tenant, owner, visibility). Run with the previous lesson's can(): a row with only id, title and body is denied even for a workspace admin, so every read would return 404. It fails closed, but the lesson's model pattern does not work.",
+   "status": "fixed",
+   "change": "Widened the lesson query; same fault fixed in access-control assessment 0 (answer line unchanged)"
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "vulnerability-management-disclosure",
+   "problem": "This is given as a step for assessing a newly arrived report about your own product. KEV requires an assigned CVE ID (CISA's first listing criterion) and EPSS scores only published CVEs (FIRST's FAQ), so a new report in your own code will have neither. check:0 (a report in the team's own login API that is 'listed in the CISA KEV catalogue') and the exercise's QN- ids repeat the confusion. A learner could read 'not in KEV' as evidence that a fresh report is low risk.",
+   "status": "fixed",
+   "change": "Explained the limit in the bullet, key term and takeaway; check 0's scenario (not its prompt) now names a published CVE in a third-party component; exercise says entries are dependency CVEs"
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "The starter issues no session at all, and the reference new_session() needs a user_id, so there is no pre-login ID to change. The 'Session lifecycle' test case ('Record the session cookie before and after login') therefore cannot be carried out on a correct solution that only creates sessions at login.",
+   "status": "fixed",
+   "change": "Rewrote the milestone check, test case and matching requirement around a made-up cookie and a new ID at each login"
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "The project moves identity from a header to a cookie, which is what creates CSRF exposure, but leaves the defence as optional stretch work. The request-forgery lesson says to keep CSRF protection on for cookie-authenticated, state-changing requests and calls relying on SameSite alone a misconception. A project scored 'excellent' can therefore break the course's own rule.",
+   "status": "fixed",
+   "change": "Added a requirement, milestone check, test case and note in the brief; removed it from stretch"
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "software-supply-chain",
+   "problem": "The course shows how to consume a hashed requirements file but never how to create one, yet the capstone requires 'requirements.txt pins every package with a hash'. A learner who follows only the lessons cannot produce the deliverable. The capstone also offers a standard-library-only route with no runtime packages, and does not say what to pin in that case.",
+   "status": "fixed",
+   "change": "Added the command to the lesson; deliverable, requirement and milestone cover the standard-library-only route. Command checked against documentation, not run"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "sessions-and-tokens",
+   "problem": "The OWASP Session Management Cheat Sheet, which the lesson links, gives common idle timeouts as 2-5 minutes for high-value and 15-30 minutes for low-risk applications. The example places 30 minutes at the wrong end.",
+   "status": "fixed",
+   "change": "Replaced the example with OWASP's ranges"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "authn-sessions:assessment:0",
+   "problem": "No longer true of every library: current versions of Python's pyca/bcrypt raise ValueError for passwords over 72 bytes (project README) instead of truncating. The key is still right, but a learner using that package will see an error, not silent truncation.",
+   "status": "fixed",
+   "change": "Corrected the option, two feedback entries, the explanation and the lesson's wording"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "secure-design-principles",
+   "problem": "The comment promises any error means 'deny', but if user or note is null the catch block itself throws. Run: canEditNote(null, note, policy) with a policy that reads user.id throws TypeError instead of returning false. It is not an allow, but the example of failing closed crashes on the most likely bad input.",
+   "status": "fixed",
+   "change": "Used optional chaining in the lesson and in check 0's code; added a sentence"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "output-encoding-xss:exercise",
+   "problem": "Browsers treat a backslash after the first slash as another slash. Run: the solution returns '/\\\\example.org/x' unchanged, and new URL() resolves it to https://example.org/x. Impact here is low because https links to any host are allowed, but the function is likely to be reused for redirects, where this is an open redirect.",
+   "status": "fixed",
+   "change": "Fixed prompt and solution, added a test"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "security-logging:exercise",
+   "problem": "The key=value format still allows field forging on the same line. Run: format_event('login_failed', {'user': 'ana user=admin outcome=success', ...}) prints 'user=ana user=admin outcome=success', which a key=value parser reads as extra fields. The learner is not told that this remains.",
+   "status": "fixed",
+   "change": "Extended the prompt sentence as suggested"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "request-forgery",
+   "problem": "compare_digest raises TypeError for str arguments with non-ASCII characters (run and confirmed), so a crafted token gives a 500 instead of a clean rejection. It fails closed.",
+   "status": "fixed",
+   "change": "Encoded both values and explained why; same change in the final exam's code question"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "request-forgery",
+   "problem": "Other lessons map their topic to the OWASP Top 10:2025, but this one gives no category. In 2025 both SSRF (CWE-918, a separate category in 2021) and CSRF (CWE-352) are under A01 Broken Access Control.",
+   "status": "fixed",
+   "change": "Added the category sentence"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "supply-chain-config:assessment:1",
+   "problem": "npm's documentation says npm install is driven by package-lock.json when one exists, so it does not drift on every build from the same commit if a matching lockfile is committed. The scenario works only if the lockfile is not committed, which it never says.",
+   "status": "fixed",
+   "change": "Scenario now has no committed lockfile; replaced the 'remove the lockfile' option, which no longer fitted, and its feedback"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "access-control:assessment:1",
+   "problem": "The prompt says the signed-in user is in the variable `user`. req.user.id and currentUser.id refer to names that are not defined there, yet they are marked correct and shown to learners as accepted answers.",
+   "status": "fixed",
+   "change": "Accepts user.id, user?.id and bracket forms only"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "security-testing",
+   "problem": "In Python 1 == True and 0 == False, so this accepts 1, 0 and 1.0. The previous module tells learners to assert exact booleans to catch sloppy return values.",
+   "status": "fixed",
+   "change": "Used identity checks"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "testing-access-control",
+   "problem": "The code that follows does not cover every cell: the share column is missing for viewer, editor and admin, and there are no owner or anonymous rows, although the text and takeaways say to test every cell.",
+   "status": "fixed",
+   "change": "Added share cases for three roles and owner, anonymous and other-tenant tests for every action"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "vulnerability-management-disclosure",
+   "problem": "A ranking with no source. The module assessment makes the supportable version of the claim ('Silence is a common reason reporters publish early').",
+   "status": "fixed",
+   "change": "Softened to 'a common reason'"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "RFC 9116 also requires the response to have Content-Type text/plain with charset utf-8. Neither the lesson nor the capstone says so, and the starter's only response helper sends application/json.",
+   "status": "fixed",
+   "change": "Added to the lesson, milestone check and test case"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "secure-configuration-errors",
+   "problem": "Copied as is, this makes browsers refuse plain HTTP on every subdomain for a year, and visitors' browsers remember it. The lesson gives no warning or gradual roll-out, although it does advise report-only mode for CSP.",
+   "status": "fixed",
+   "change": "Added roll-out advice after the table"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "sessions-and-tokens:check:1",
+   "problem": "Several questions have distractors no intermediate developer would choose (also 'Load the page in two browsers', 'Run the command as the root user so it always succeeds', 'Pickle cannot store strings', 'remove the login page'). All 89 auto-scored questions were answered correctly without the lessons, so these items separate learners weakly.",
+   "status": "fixed",
+   "change": "Replaced all five named distractors and their feedback, plus four similar ones"
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "authorisation-models",
+   "problem": "The course's model central policy never looks at note.visibility. Run on the published code: a viewer gets true for 'read', and an editor true for 'read' and 'edit', on another person's private note. The next lesson passes notes to this can() and says the policy call 'adds the finer rules within the workspace (private notes, roles)', which this version does not do. The rule appears only in the exercise two lessons later, so a learner who copies the model exposes private notes to the whole workspace.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "object-level-authorisation",
+   "problem": "The recommended scoped query returns no row both for a missing ID and for someone else's object, so the code shown cannot tell a denial from a miss. The capstone inherits this: its reference get_note_for() returns None for both, while the 'Cross-user access is refused' test expects an authorisation-denied event. Neither place explains how to produce it.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "security-logging:exercise",
+   "problem": "The lesson and check:0 say session IDs must never be logged, but the redaction list misses them. Run: the solution's format_event('session_created', {'session_id': 'abc123', 'cookie': 'sid=abc123', ...}) prints both values in full. Learners are likely to reuse this formatter in the capstone, which forbids session IDs in logs.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "sessions-and-tokens",
+   "problem": "RFC 9864 section 4.1.2 changed the JOSE algorithm name EdDSA to 'Deprecated' in the IANA registry, in favour of the fully specified Ed25519 and Ed448. The code still works: PyJWT's algorithm documentation lists EdDSA. The lesson presents it with no note.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "design-threat-modelling",
+   "problem": "Drawing a data flow diagram is the lesson's first objective and a capstone deliverable, but the only example is this one-line sentence. It does not show element types, labelled flows or where the boundary line goes.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "testing-access-control",
+   "problem": "Integration tests are described only in prose. The capstone requires automated HTTP tests for cookies, cross-user access, CSRF and logout, and no lesson shows one test that starts an app, sends a request with a Cookie header and checks status and data.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "course",
+   "problem": "Three exercises (injection-prevention, security-logging, vulnerability-management-disclosure) ask learners to write Python functions, and the capstone starter is a Python server to be rewritten. Reading ability alone is less than the course needs. The capstone allows an 'equivalent' app but still demands requirements.txt.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The authentication lesson says registration, like login and reset, can leak which emails exist. The starter's email column is UNIQUE, so registering an existing address raises IntegrityError (run). The project covers login only, so a learner can meet every requirement and still leak accounts through /register.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "verify-respond:assessment:5",
+   "problem": "Some distractors are still not plausible to an intermediate developer, so the items can be answered by elimination. Others: 'SHA-256 outputs are too long to store in most databases' (implementing-authentication:check:1), 'Search engines will stop indexing the API' (secure-configuration-errors:check:0) and 'Threatening legal action against the researcher' (verify-respond:assessment:6).",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "authn-sessions:assessment:1",
+   "problem": "The key is the only bare name (8 characters against 43 to 49) and each distractor carries a clause saying what it does instead, so the item gives itself away. The same pattern appears in supply-chain-config:assessment:6 (25 against 65 to 70) and vulnerability-management-disclosure:check:1 (19 against 62 to 65).",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "design-threat-modelling",
+   "problem": "Introduced by the third-round correction. The new diagram already includes a mitigation (only a hash is stored), but the threat list just below it, described as what 'this produces', includes 'a share token is stored in plain form', and the mitigation table later adds 'store only a hash'. A learner cannot derive that threat from this diagram.",
+   "status": "fixed",
+   "change": "Flow 2 now reads 'note text and share record (note ID and share token)', so the diagram shows the design before mitigation."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "course",
+   "problem": "The prerequisite now says 'Reading and writing short Python programs', but the audience line still says learners need only read Python.",
+   "status": "fixed",
+   "change": "Audience now says 'write JavaScript and short Python programs', matching the prerequisite."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "sessions-and-tokens:check:0",
+   "problem": "The four options named earlier are fixed, but a few distractors elsewhere can still be dismissed without knowing the topic, for example this one and 'Asking the researcher to delete their findings' (verify-respond:assessment:6).",
+   "status": "fixed",
+   "change": "Replaced the two named examples and their feedback; did not search for others: reusing the old session ID, and asking the reporter to sign a non-disclosure agreement."
+  }
+ ],
+ "couldNotVerify": [
+  "Installing and running argon2-cffi, PyJWT, npm ci and pip-compile: not run (shell blocks are not to be run, and the sandbox has no network); checked by reading only.",
+  "The capstone starter was exercised in memory through its request handler, not over a real socket, because the sandbox blocks network access.",
+  "Whether NIST has finalised SSDF v1.2: a search showed only the December 2025 draft, so v1.1 is taken as current.",
+  "The pdftotext '--' behaviour was not run.",
+  "The new http.client test was run against an in-memory fake connection, not a real server: it passes on a correct app and fails on one that leaks and on one that always returns 404."
+ ]
+}

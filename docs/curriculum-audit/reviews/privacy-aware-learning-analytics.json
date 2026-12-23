@@ -1,0 +1,206 @@
+{
+ "course": "privacy-aware-learning-analytics",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 25,
+  "educationalClarity": 20,
+  "practicalExercises": 15,
+  "assessmentQuality": 15,
+  "curriculumStructure": 10,
+  "capstoneQuality": 10,
+  "accessibilityPresentation": 5
+ },
+ "total": 100,
+ "rationale": {
+  "technicalAccuracy": "AI Act text verified earlier against 2026/1744; 68/68 JavaScript solution checks pass. Suppression marker is now neutral everywhere it was a label.",
+  "educationalClarity": "The small-cell, testable-requirement, SQL and dashboard passages now give one consistent label instruction.",
+  "practicalExercises": "Defaults checker now fails closed on null, with a test and matching debug fix; flow exercise states its scope for returns to learners.",
+  "assessmentQuality": "Audit explanation now includes time; changed debug item keeps the correct faulty line.",
+  "curriculumStructure": "Coherent progression from purpose to presentation with a revision lesson; nothing material found.",
+  "capstoneQuality": "Testable requirements and level-separating rubric; estimate raised to 1200 minutes, within the schema range.",
+  "accessibilityPresentation": "Plain language and clean formatting in what was read."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 84,
+   "findings": {
+    "critical": 0,
+    "major": 7,
+    "minor": 8
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 92
+  },
+  {
+   "round": "check of the corrections",
+   "total": 100
+  }
+ ],
+ "contentHash": "de5947eb435d79e3",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "ethics-review-at-risk-models",
+   "problem": "Outdated. Regulation (EU) 2026/1744 (Digital Omnibus on AI, in force 27 July 2026) deletes Article 10(5) and moves the rule to a new Article 4a, which also covers deployers of high-risk systems and providers and deployers of other AI systems (checked on EUR-Lex: 'paragraph 5 is deleted'). A college as deployer is affected.",
+   "status": "fixed",
+   "change": "Ethics lesson cites Article 4a and Regulation (EU) 2026/1744."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "gdpr-roles-and-lawful-basis",
+   "problem": "The dates have changed and the course never gives them: Regulation (EU) 2026/1744 moved Annex III high-risk obligations to 2 December 2027. A learner cannot tell whether the high-risk duties apply yet.",
+   "status": "fixed",
+   "change": "Added dates to the lawful-basis and ethics lessons; added resource for 2026/1744."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "testable-privacy-requirements:exercise",
+   "problem": "The solution and hint 1 use the plain lookup the same lesson warns against ('a plain lookup would also find inherited names such as \"constructor\"'). Run: minimiseEvent({type:'constructor'}, schema) throws 'allowed is not iterable' instead of returning null. No test covers it.",
+   "status": "fixed",
+   "change": "Own-property check in solution and hint; added test; lesson copy loop uses Object.hasOwn."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "encryption-retention-deletion:exercise",
+   "problem": "`in` walks the prototype chain: 'constructor' in {'raw-event':90} is true, the age is compared with a function, the comparison is false, and the record is kept forever. This is the exact failure the lesson and security-and-governance:assessment:3 (which says Object.hasOwn is needed) warn against.",
+   "status": "fixed",
+   "change": "Object.hasOwn in solution and hint; added test."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "access-function-and-audit-entries:exercise",
+   "problem": "The audit entry has no timestamp. access-control-and-audit requires 'the actor, the action, the resource, the time, and the declared purpose', and the capstone requirement lists time too. The lesson section 'What goes in the log entry' also omits it, so a learner copying this builds a log that cannot say when access happened.",
+   "status": "fixed",
+   "change": "Added now/at to lesson, worked example, prompt, starter, solution, test and check option."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "data-flow-diagrams:exercise",
+   "problem": "The rule flags personal data flowing INTO the college's own systems, because they carry no agreement. Test 'treats a missing agreement as no agreement' expects g3 (x-co to the larkspur system a) to be flagged, and in the lesson's own sketch the learner-browser-to-collector flow would be flagged. A controller does not need a processing agreement with itself.",
+   "status": "fixed",
+   "change": "Outside-organisation condition in prompt, solution, hint, lesson, takeaway, capstone; test expects g1; added inbound test."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "small-cell-suppression:exercise",
+   "problem": "The output also carries status 'primary' or 'secondary', which can reveal the value. Cells B=1, C=5, D=30, k=5: B is primary, C secondary, total 36, so B+C=6; secondary cells are at least k, so B=1 and C=5 exactly.",
+   "status": "fixed",
+   "change": "Exercise and lesson say send a single 'suppressed' label outside tests and logs, with the worked inference."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "worked-dpia-early-warning",
+   "problem": "The necessity decision rests on synthetic data, which cannot show how well a rule or model predicts real non-completion. The measure given (overlap with the learners the model flagged) also does not show the purpose is met. Learners would copy this as evidence for a real DPIA.",
+   "status": "fixed",
+   "change": "Evidence now pseudonymised course records (invented), measured against actual non-completion and false alarms."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "worked-dpia-early-warning",
+   "problem": "The model DPIA has no owner or review date per risk and no consultation section, although risk-scoring, impact-assessment:assessment:5 and the takeaway ('a scored residual risk with an owner') require owners and the DPIA process includes consultation.",
+   "status": "fixed",
+   "change": "Added Owner and Review columns and a Consultation paragraph."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "encryption-retention-deletion",
+   "problem": "The row gives a 3-year retention period and then 'Keep' as the end-of-life action, which contradicts itself.",
+   "status": "fixed",
+   "change": "End action is now review: delete, or keep only if confirmed anonymous."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "testable-privacy-requirements:exercise",
+   "problem": "The defaults checker fails open: a config with no retentionDays or minGroupSize passes both rules (undefined > 365 is false), which is the opposite of protective defaults.",
+   "status": "fixed",
+   "change": "Negated comparisons, prompt and lesson state missing settings violate; added test; debug question code matched."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "gdpr-roles-and-lawful-basis",
+   "problem": "Overstated. Recital 43 says consent 'should not provide a valid legal ground' in a specific case of clear imbalance where it is therefore unlikely to have been freely given. It is not an absolute bar, and the same wording appears as a keyed option.",
+   "status": "fixed",
+   "change": "Reworded lesson, option, explain, takeaway and model answer."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "principles-to-requirements:assessment:1",
+   "problem": "A 'select all' question with only one correct option (also safe-aggregates:assessment:3 and course-summary-and-revision:check:0), which misleads learners into ticking a second.",
+   "status": "fixed",
+   "change": "Each now has two correct options, with feedback and explain updated. No check prompt changed."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "final:6",
+   "problem": "Near-duplicate of data-inventory-and-mapping:assessment:3 (same function, same line, same fix), so the final tests recall of a seen item. final:10 likewise repeats safe-aggregates:assessment:2.",
+   "status": "fixed",
+   "change": "final:6 is now a k-threshold debug; final:10 is a differencing-attack fill."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "transparency-and-dashboards:assessment:5",
+   "problem": "'Name the audience' and 'Write the question and decision' are interchangeable in practice; the blind answer put audience first. Only one order is accepted.",
+   "status": "fixed",
+   "change": "Merged into one item; explain updated."
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "small-cell-suppression",
+   "problem": "The correction added 'Show every hidden cell as \"suppressed\"' because labels that separate primary from complementary cells allow reconstruction (B=1, C=5 example), but the Primary suppression section of the same lesson still says to display 'fewer than 5'. A marker 'fewer than 5' on B and a different marker on C is exactly the leak. The testable-privacy-requirements worked example and the dashboard lesson (\"fewer than 5 learners\") repeat the marker without limiting it to tables that have no total.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "access-function-and-audit-entries:check:0",
+   "problem": "The correction added the time to the lesson, option, prompt and solution, but this explanation still omits it.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "testable-privacy-requirements:exercise",
+   "problem": "null <= 365 is true in JavaScript, so retentionDays: null (a common way to write 'no limit' in JSON config) passes, although the lesson says the checker must fail closed. No test covers null.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "data-flow-diagrams:exercise",
+   "problem": "The new rule still flags personal data returned to the data subject, for example a flow from the larkspur app to a zone 'learner-device' showing learners their own progress. No agreement is needed with the learner.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Thirteen hours for seven deliverables, including a tested pipeline with keyed pseudonymisation and complementary suppression, a DPIA with six scored risks, a dashboard specification and a bias audit, is not realistic for most learners.",
+   "status": "fixed"
+  }
+ ],
+ "couldNotVerify": [
+  "SQL exercises were not run",
+  "UK commencement dates and FTC COPPA guidance (unchanged text) not rechecked"
+ ]
+}

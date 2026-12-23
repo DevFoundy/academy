@@ -1,0 +1,358 @@
+{
+ "course": "neural-networks-deep-learning",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "fresh full read",
+ "scores": {
+  "technicalAccuracy": 24,
+  "educationalClarity": 17,
+  "practicalExercises": 14,
+  "assessmentQuality": 13,
+  "curriculumStructure": 10,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 5
+ },
+ "total": 92,
+ "rationale": {
+  "technicalAccuracy": "All 22 demonstrated blocks reproduced the printed output exactly on numpy 2.5.5, scikit-learn 1.10.0 and torch 2.16.0. Formulas, parameter counts and output sizes check out; one point off for the overstated Adam convergence claim and the shape-as-derivation advice.",
+  "educationalClarity": "Clear progression, honest reading of noisy results and useful misconception sections, but the matrix gradients and P - Y are stated rather than derived although deriving them is a stated objective, and the convolution input gradient is silently omitted.",
+  "practicalExercises": "All 15 code solutions pass their own tests and every starter fails; the neural lab task behaves as described in simulation. One test rejects a reasonable epsilon-guarded solution.",
+  "assessmentQuality": "Every key was checked and none is wrong; distractors and feedback are specific. One final order question has two interchangeable steps under exact-match scoring, and one question is off by one in its wording.",
+  "curriculumStructure": "Modules build in a sound order, forward references are signposted, and attention is deliberately delegated to another course.",
+  "capstoneQuality": "Achievable from the course, with testable milestones, multi-seed ablation and a rubric that separates levels. Small gaps in the initial-loss range and the FGSM units when inputs are standardised.",
+  "accessibilityPresentation": "Consistent headings, text diagrams, tables and code output; no spelling or formatting faults found."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 83,
+   "findings": {
+    "critical": 1,
+    "major": 7,
+    "minor": 9
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 89
+  },
+  {
+   "round": "fresh full read by a reviewer who had not seen the course",
+   "total": 92
+  }
+ ],
+ "contentHash": "2c20d2dcc35f5524",
+ "reviewedContentHash": "3ad0e745c7f96643",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "critical",
+   "where": "reproducibility-debugging:check:0",
+   "problem": "Half of the keyed answer is false. At initialisation the network knows nothing about the labels, so misaligned labels give the same first loss as correct ones. Run on the digits (10 seeds, 64-64-10 He network): mean first loss 2.50 with true labels, 2.52 with permuted labels; with a small output layer, 2.303 with permuted labels. A learner would wrongly take a normal first loss as evidence that labels are aligned. The likeliest cause of 23.0 (10 x 2.30) with small weights, a summed loss, is not offered.",
+   "status": "fixed",
+   "change": "Keyed option is now about loss averaging and input scale. Label alignment is now a distractor (replacing the validation-set one) with feedback saying why it does not show in the first loss. Explanation rewritten. Prompt unchanged."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "reproducibility-debugging",
+   "problem": "Same error in the lesson body: a misaligned-label bug does not raise the loss at initialisation (runs above). The most common real cause, sum instead of mean reduction, is missing.",
+   "status": "fixed",
+   "change": "Lesson check 1 now names unscaled inputs, over-large weights and a summed loss, says it cannot detect misaligned labels, and gives the He-initialised starting range. It points to checks 3 and 4, not 2 to 4: overfitting 20 examples also succeeds with wrong labels, so check 2 does not detect them."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "sgd-momentum-adam",
+   "problem": "The run does not show this. Extending the lesson's own code past step 100 with the same lr=0.1 gives Adam losses of 4.6e-07 at step 150, 1.3e-09 at 200, 4.4e-22 at 500 and 1.7e-92 at 2,000: it settles, and at steps 150 and 200 it is ahead of momentum (1.4e-06 and 1.8e-08). Hovering at a fixed learning rate is real with noisy mini-batch gradients, but this bowl has no noise.",
+   "status": "fixed",
+   "change": "Paragraph now says Adam is behind at step 100 but would converge on this noiseless bowl, and that hovering comes from noisy mini-batch gradients."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "sgd-momentum-adam:check:1",
+   "problem": "The feedback cites the demonstration as evidence of hovering. Run for longer, the same code converges to 1.3e-09 by step 200, ahead of momentum. The option is true for mini-batch training but is not supported by the demonstration, and the question asks what the lesson supports.",
+   "status": "fixed",
+   "change": "Feedback now cites mini-batch noise, not the demonstration. The lesson text supports the option."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "architectures:assessment:3",
+   "problem": "False for the task as set. The input is the previous 48 readings, so a bidirectional RNN over that window reads only past values and leaks nothing. The distractor is therefore a legitimate, though slower, model, and the reason given for rejecting it is wrong.",
+   "status": "fixed",
+   "change": "Distractor now runs over the whole series including later hours, and its feedback explains when a bidirectional model does and does not leak."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "cnn-digits:exercise",
+   "problem": "The lesson's first objective is to implement the forward and backward pass of a convolutional layer, but the exercise only counts parameters, which convolution-from-scratch:check:0, final:8 and several dense-layer questions already test. No exercise or question asks for a convolutional backward pass.",
+   "status": "fixed",
+   "change": "Added conv_backward to the prompt, starter, solution, tests and hints; retitled the exercise."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "This acceptance test fails correct work most of the time. The spread comes from only three seeds. Simulating normal seed noise (200,000 trials), all three new runs fall within mean +/- one sample standard deviation 22% of the time, and even their mean does so only 66% of the time.",
+   "status": "fixed",
+   "change": "The test case now checks that the conclusion holds, and says to pool all six runs if it changes."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "The threshold rejects some correct backward passes. With the lesson's own rel_error (maximum over entries), a correct 64-8-10 ReLU network on 20 digits exceeded 1e-6 in 4 of 30 seeds at h = 1e-5 and in 17 of 30 at h = 1e-6, a step the lesson recommends. Causes are rounding on tiny gradients and ReLU kinks. At a 1e-5 threshold only 1 of 30 failed at h = 1e-5, with an error near 1, as a kink produces.",
+   "status": "fixed",
+   "change": "Threshold is 1e-5 with h = 1e-5 and a re-run rule for kinks, in the requirement, the milestone check and the test case. The gradient-checking lesson's rough guide now covers the range up to 1e-5."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "A correct network built with the course's own He output layer starts higher: 2.50 on average with pixels divided by 16 (up to 2.74 over 10 seeds) and about 3.0 with standardised inputs (up to 3.31). Learners may hunt for a bug that is not there.",
+   "status": "fixed",
+   "change": "Milestone check gives both ranges."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "This conflicts with the check that asks for test accuracy with its spread across seeds, which needs several test evaluations.",
+   "status": "fixed",
+   "change": "Milestone now evaluates the final configuration once per seed."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "normalisation",
+   "problem": "1e-5 is not a stable rate. In the lesson's code its loss jumps between 0.650 and 0.733 from step to step (steps 296 to 300) and is still 0.650 at step 1,000. Only 1e-6 is stable, and it has already levelled off at 0.602.",
+   "status": "fixed",
+   "change": "Sentence corrected. The '10,000 times larger' comparison was against the unstable 1e-4 rate, so it is now a million times the stable 1e-6 rate; the matching feedback in the final assessment is corrected too."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "chain-rule-computational-graphs",
+   "problem": "Contradicts cost-and-when-not, which says the backward pass costs roughly twice the forward pass (three times in total per training step).",
+   "status": "fixed",
+   "change": "Sentence now says about twice the forward pass, however many parameters there are."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "pytorch-from-numpy",
+   "problem": "By default PyTorch fills .grad only on leaf tensors such as parameters; intermediate results also have requires_grad=True, but their .grad stays None unless retain_grad() is called.",
+   "status": "fixed",
+   "change": "Table row now says leaf tensor."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "pytorch-from-numpy",
+   "problem": "The Module 2 network was a 2-16-2 net on make_moons. This is a 64-64-10 digits classifier with dropout and AdamW, so the comment sends learners to the wrong code.",
+   "status": "fixed",
+   "change": "Code comment corrected. Only the comment changed, so the output is unaffected."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "cost-and-when-not",
+   "problem": "Wrong as arithmetic: examples and epochs multiply compute, not parameters, and optimiser state adds memory, not compute. The lesson body has it right.",
+   "status": "fixed",
+   "change": "Takeaway rewritten to match the body."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "cost-and-when-not:check:0",
+   "problem": "The metric is never named. Fraud data is normally very imbalanced, so if learners read this as accuracy, as in the lesson, 0.91 could be worse than predicting 'no fraud' every time, and the feedback 'Both models perform well' cannot be judged.",
+   "status": "fixed",
+   "change": "Feedback and explanation now name suitable metrics. Prompt and scenario unchanged."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "evaluation-and-limitations:check:1",
+   "problem": "This tests memory of printed numbers, as cnn-digits:check:1 does; neither can be answered by reasoning, and both will be weak review cards.",
+   "status": "fixed",
+   "change": "Options in both checks are now conceptual, with the numbers moved to the feedback. Prompts unchanged."
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "gradient-checking",
+   "problem": "A kink does not affect one entry. It belongs to a unit's pre-activation, so it affects that unit's bias and every weight whose nudge (h times its input) crosses zero. Run: a correct 64-8-10 ReLU network, 20 digits, float64, h = 1e-5, 30 seeds. The one kinked seed (seed 9) had 22 failing entries: 21 in column 7 of W1, plus b1[7]. A learner who follows the text would take that pattern for a real bug.",
+   "status": "fixed",
+   "change": "Text now says a kink can affect the unit's bias and several weights in its column of W."
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "gradient-checking:check:0",
+   "problem": "The scenario cannot happen as written. If the pre-activation is 2e-6 and h = 1e-5, nudging that unit's bias by h also crosses zero, so b1 must show an error too, as must every weight whose input is larger than 0.2 in size. It teaches learners to expect a single bad entry. The key is still right.",
+   "status": "fixed",
+   "change": "Scenario, key, feedback and explanation describe one hidden unit's bias and column of weights."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Introduced by the correction to finding 7. The requirement and test case tell learners to suspect a kink only when an \"isolated\" or \"single\" entry fails, but the one kink failure in 30 correct networks produced 22 failing entries (21 in one W1 column and its bias). The 1e-5 threshold itself is sound.",
+   "status": "fixed",
+   "change": "Requirement, milestone and test case all refer to failures confined to one hidden unit."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "privacy-memorisation",
+   "problem": "Overclaims. The demonstration queries the model with the exact training image and reads its confidence in the planted label. That shows memorised labels, not recovery of a record from the parameters; nothing in the lesson reconstructs an input.",
+   "status": "fixed",
+   "change": "Claim narrowed to revealing the planted label to someone who queries with that record."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "losses-stable-softmax:check:1",
+   "problem": "In float64, numpy's default and the type this lesson uses, exp(104) is 1.5e45 and does not overflow, so even the naive softmax gives 0.88 and 0.12. It overflows only in float32 (checked in numpy). It also conflicts with networks-as-functions:assessment:1, which gives about 709 as the float64 limit.",
+   "status": "fixed",
+   "change": "Feedback now says float64 survives exp(104) and float32 overflows, which is correct."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "networks-as-functions:assessment:2",
+   "problem": "One keyed answer, adding the feature x1**2 + x2**2, changes the input width from 2 to 3, so the first layer's size is no longer the same. A careful learner could reject it for that reason.",
+   "status": "fixed",
+   "change": "Prompt now says 'the same hidden and output sizes', so the added input feature fits."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "reproducibility-debugging:exercise",
+   "problem": "Moving the lab's learning-rate slider does not reset the weights (src/labs/ai-lab.js), so the learner continues from a trained network and does not compare like with like. The result also needs interpreting: running the lab's code from fresh weights at the maximum rate of 4, loss rose on 91 to 176 of 400 epochs over 10 seeds, by up to 1.6, yet it ended lower than at 0.5. The task gives no guidance on that.",
+   "status": "fixed",
+   "change": "Task says to press Reset weights and asks about sudden jumps. Simulated the lab code: rate 4 gives 12 to 38 upward jumps yet a low final loss, as the task implies."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "normalisation",
+   "problem": "The third objective covers batch and layer normalisation and how they differ at inference, but layer normalisation is never computed in an example or exercise and no lesson check, module assessment or final question asks about it. The module assessment has no question on normalisation layers at all.",
+   "status": "fixed",
+   "change": "training-well:assessment:2 now tests layer versus batch normalisation correctly, and a takeaway covers it. Layer normalisation is still not computed in code, which the 'describe' objective does not require."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "architectures:assessment:4",
+   "problem": "The feedback gives no reason, so a learner who chose it learns nothing.",
+   "status": "fixed",
+   "change": "Feedback shows each layer's 2, 4, 8 and 16 steps. The separate 'how far back' wording is a new finding in this review."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "chain-rule-computational-graphs",
+   "problem": "The first objective is to draw a computation as a graph, but the lesson never shows one, and the course has no diagram or plot anywhere. Learning curves, feature maps and kernels sliding over an image are also described only in words and printed numbers.",
+   "status": "fixed",
+   "change": "Text diagrams of the graph and of the sliding kernel are present and correct. There are still no learning-curve plots."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "gradient-checking:check:1",
+   "problem": "The key can be guessed by length: 70 characters against 24 to 42 for the distractors. The same holds, less strongly, for backpropagation:assessment:3 (63 against 31 to 44), chain-rule-computational-graphs:check:1 (80 against 52 to 63) and privacy-memorisation:check:0 (100 against 47 to 68).",
+   "status": "fixed",
+   "change": "Keys in all four questions are now close in length to the longest distractor."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The requirement omits the FGSM result that the model-card milestone checks for, and allows a confusion matrix where the milestone asks for per-class accuracy. A learner working from the requirements alone would miss a check.",
+   "status": "fixed",
+   "change": "Requirement now includes per-class accuracy and an FGSM result, matching the milestone."
+  },
+  {
+   "round": 3,
+   "severity": "major",
+   "where": "final:10",
+   "problem": "Order question with two interchangeable steps. Fixing the folds and seeds (item 1) and defining the scaling pipeline (item 2) do not depend on each other; either can come first with an identical result. The scorer (src/core/scoring.js, case order) accepts only the exact sequence, so a learner who defines the pipeline first is marked wrong for a correct workflow, and the explanation gives no reason for that order.",
+   "status": "fixed",
+   "change": "Merged folds/seeds and scaling pipeline into one order item; four items remain."
+  },
+  {
+   "round": 3,
+   "severity": "major",
+   "where": "backprop-mlp-numpy",
+   "problem": "The lesson objective is \"Derive the gradients of a dense layer in matrix form\", and course objective 2 is \"Derive backpropagation with the chain rule\". The lesson states dW, db, dX and (P - Y) / n but derives none of them, and the exercise also hands over the formulas. The quoted sentence offers shape matching as a derivation, which it is not: the course's own bug in the next lesson (dZ1 = dH without the ReLU mask) has the right shape and is wrong, as is a missing 1/n.",
+   "status": "fixed",
+   "change": "Added entry-by-entry derivations of dW, db, dX and of p - y; shape matching is now called a check, not a proof. All gradients match finite differences to under 1e-8."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "normalisation:exercise",
+   "problem": "Exact float equality rejects a sensible solution. The lesson tells learners to guard against zero standard deviation, and its own check code writes `X_train.std(axis=0) + 1e-8`. A solution dividing by (sd + 1e-8) returns [0.0, 3.99999996] and fails (run).",
+   "status": "fixed",
+   "change": "Test now allows a tolerance of 1e-4 and checks the length, so sd + 1e-8 passes."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "sgd-momentum-adam",
+   "problem": "True for a few hundred steps only. Continuing the lesson's exact run (lr 0.1), the loss is about 1e-13 at step 300 and 1e-47 at step 1,000, but it later jumps back up repeatedly, to 0.2 between steps 3,000 and 10,000 and 0.04 after that, because s decays and the effective step grows. A learner who raises `steps` can see the claim fail.",
+   "status": "fixed",
+   "change": "Adam claim narrowed to a few hundred more steps, with later jumps noted; confirmed by running it."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "cnn-digits",
+   "problem": "The objective is to implement the forward and backward pass of a convolutional layer, but only the kernel and bias gradients are given. The gradient for the layer's input, needed as soon as two convolutions are stacked, is left out without saying so. It is unnecessary here only because the convolution is the first layer.",
+   "status": "fixed",
+   "change": "Added the input gradient dZ @ K.T with overlapping windows summed; checked against finite differences."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "architectures:assessment:4",
+   "problem": "The receptive field of 31 includes the current step, so the model sees 31 steps in all but only 30 steps back. The question asks \"how far back\", for which 31 is off by one. The sequence-models check asks the same idea correctly (\"Each output sees ____ time steps\").",
+   "status": "fixed",
+   "change": "Question now asks how many time steps each output sees, counting the current one."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The upper figure fits pixels divided by 16 (50 seeds, four widths: 2.3 to 3.05) but not standardised inputs, which the course also recommends and the capstone allows. With standardised digits and He initialisation the mean is about 3.0 and individual correct networks reached 3.4 to 3.9, so a learner may investigate a non-bug.",
+   "status": "fixed",
+   "change": "Milestone gives about 3.3 for pixels/16 and about 4 for standardised inputs; the debugging lesson now agrees. 200 random starts each gave maxima of 3.05 and 3.94."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The capstone allows standardised inputs but does not say in which units eps is measured. eps = 0.1 on standardised features is a different, per-pixel-varying change from 0.1 of the pixel range used in Module 5, so reported results cannot be interpreted or compared.",
+   "status": "fixed",
+   "change": "Requirement and milestone state eps as a fraction of the pixel range; the requirement says to apply FGSM before standardising."
+  },
+  {
+   "round": "blind answers",
+   "severity": "minor",
+   "where": "",
+   "problem": "same-number-right (added check)",
+   "status": "fixed",
+   "change": "Gradient-debugging question now has 2 right answers and the randomness question has 4."
+  }
+ ],
+ "couldNotVerify": [
+  "Demonstrated blocks are labelled Python 3.13; they were run on Python 3.12.16.",
+  "The GPU block, which the course marks as not run.",
+  "How the lab and questions look in a browser: the lab's training code was simulated in Node only."
+ ]
+}

@@ -1,0 +1,573 @@
+{
+ "course": "rest-api-design",
+ "reviewer": "AI review, by a reviewer separate from the one who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "full first review, then a check of the corrections by the same reviewer",
+ "scores": {
+  "technicalAccuracy": 24,
+  "educationalClarity": 19,
+  "practicalExercises": 14,
+  "assessmentQuality": 14,
+  "curriculumStructure": 9,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 5
+ },
+ "total": 94,
+ "rationale": {
+  "technicalAccuracy": "All earlier faults are gone. The joined service again passed the simultaneous, crash, replay, failed-save and cross-user tests, now on the course's own schema. Absolute-form targets work.",
+  "educationalClarity": "Text and code agree, and the lesson now says that refusals are not remembered and which 409 to retry. Some code still leans on later lessons (Lesson 14 on 15, Lesson 10 on 20), with labels.",
+  "practicalExercises": "All 12 solutions pass and the wrong versions from the first review are still rejected. The webhook order now has one defensible answer.",
+  "assessmentQuality": "Keys are right and nothing is asked before it is taught. Keys sit at 9/17/18/16, and the key is longest in 14 of 60 by at most 4 characters.",
+  "curriculumStructure": "Capacity is taught before the project needs it. The shared schema is now shown, but only in Lesson 15, after Lessons 10 to 14 have used the tables.",
+  "capstoneQuality": "Checks cover parallel seat sales and a failed save, and the schema gives a starting point. The build time was not tested.",
+  "accessibilityPresentation": "Clear headings, tables and labelled code. Not viewed in the app."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 77,
+   "findings": {
+    "critical": 2,
+    "major": 14,
+    "minor": 30
+   }
+  },
+  {
+   "round": "check of the corrections",
+   "total": 92,
+   "findings": {
+    "critical": 0,
+    "major": 1,
+    "minor": 4
+   }
+  },
+  {
+   "round": "second check",
+   "total": 94,
+   "findings": {
+    "critical": 0,
+    "major": 0,
+    "minor": 0
+   }
+  }
+ ],
+ "contentHash": "eb56fd870276c8d5",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "critical",
+   "where": "async-operations-webhooks",
+   "problem": "False, and it leads to events processed twice. (1) verifyWebhook accepts timestamps up to 300 s in the FUTURE as well as the past, so a signature stays valid for up to 600 s after first receipt. Run: first delivery at now=700 with t=1000 returned true; the same bytes at now=1299 with the ID expired returned true again. (2) The next section tells senders to retry with backoff and says 'The seen-ID check above doubles as deduplication.' A retry sent an hour later either keeps its old timestamp and is always rejected (run: false), so the event is lost, or is re-signed with a new timestamp and is accepted after the ID has expired (run: true), so it is processed twice. (3) seen.add(id) runs before the event is stored, so a crash between them loses the event, and a legitimate retry returns the same false as a forgery (run), which leads a receiver to answer 4xx and the sender to keep retrying.",
+   "status": "fixed",
+   "change": "Reproduced on the old code: a delivery dated 300 s ahead verified again 599 s later once its id had expired, and a genuine re-signed retry was refused. Verification now checks authenticity and freshness only; receiveWebhook stores event and id in one insert and answers 204 to repeats. Text, exercise items, check option, takeaway and capstone corrected. Joined service tested: same bytes twice, re-signed an hour and a day later, old signature an hour later (400), future-dated, forged, and killed before and after the store."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "pagination-filtering",
+   "problem": "The query does not deliver the lesson's claim that 'every page costs the same'. The OR stops SQLite seeking in the index. Run on 400,000 rows with an index on (starts_at, id): EXPLAIN QUERY PLAN gives 'SCAN events USING INDEX' for the course query and 'SEARCH events USING INDEX (starts_at>?)' without the OR. Time for a 20-row page at position 10 / 200,000 / 399,900: course 0.05 / 12.55 / 25.37 ms, plain predicate 0.04 / 0.03 / 0.04 ms, OFFSET 0.02 / 4.78 / 9.86 ms. Deep pages were slower than the OFFSET version it replaces.",
+   "status": "fixed",
+   "change": "EXPLAIN QUERY PLAN showed the old query as SCAN. WHERE conditions are now added only when they apply; the plan is SEARCH, and pages at row 10, 100,000 and 199,900 of 200,000 each took about 0.04 ms. The lesson shows both plans."
+  },
+  {
+   "round": 1,
+   "severity": "critical",
+   "where": "idempotency-keys",
+   "problem": "The catch also covers a failure of the UPDATE that records the result, after operation() has already booked. The key is then deleted and a retry books again. Run: with the UPDATE throwing 'database is locked' once, the retry returned 201 and the table had 2 bookings. The lesson's own text says 'Deleting the key there would allow a double charge', but the code does exactly that. node:sqlite's busy timeout defaults to 0 (https://nodejs.org/api/sqlite.html), so a locked database is a realistic cause. Critical because this is the lesson's core code, offered to 'make POST /bookings safe to retry', and copying it can charge a customer twice.",
+   "status": "fixed",
+   "change": "Reproduced on the old code: when saving the result failed, the retry made a second booking; after a crash every retry got 409. Key, booking and response now commit in one transaction. Tested in the joined service with SIGKILL before the commit and after it, a failed save, ten parallel copies, and two processes on one database: always one booking. The text now treats effects outside the database, such as card payments, separately."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "jwt-access-tokens",
+   "problem": "If JWT_SECRET is missing, the server silently trusts a key printed in the course. Run with NODE_ENV=production and JWT_SECRET unset: a token signed with 'dev-only-change-me' for sub 'victim' was accepted. Lesson 12 forbids this ('rather than silently falling back to a development value'), and this module does not use loadConfig. The value is also 18 bytes, while RFC 7518 section 3.2 requires an HS256 key of at least 256 bits (https://www.rfc-editor.org/rfc/rfc7518.html#section-3.2). Major, not critical, only because a code comment marks the key as local development only and the flaw needs a missing variable.",
+   "status": "fixed",
+   "change": "The old code fell back to a printed secret. The secret is now passed in from loadConfig, which refuses to start without one outside explicit development."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "privacy-and-logging",
+   "problem": "Same silent fallback, and here nothing guards it: loadConfig checks only JWT_SECRET. If the variable is missing in production, every pseudonym is an HMAC under a public key, so anyone with the logs can hash known user IDs or emails and reverse them, which is the attack the lesson says the key prevents.",
+   "status": "fixed",
+   "change": "The old code fell back to a printed key. createLogLine now requires a key and throws without one."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "testing-and-deploying",
+   "problem": "Only true for required fields. Run of assertMatchesContract with the Lesson 5 schema: a 201 with optional `note` renamed to `comment` passed; a 201 that leaked `userId` and `priceCents` passed; only the renamed required `eventId` failed. Response schemas leave additional properties open, so the test misses both renamed optional fields and leaked fields (API3:2023). (Ajv came from an installed fork, so the import line was adapted.)",
+   "status": "fixed",
+   "change": "The old test accepted a renamed optional field and a leaked userId. The contract test now rejects undocumented fields, and the text says which cases each layer catches."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "status-codes",
+   "problem": "The worked handler returns 500 for a client error. The body `null` is valid JSON, so body.title throws. Run: POST /events with `null` gave 500. PATCH /events/1 in Lesson 15 with body `null` also gave 500, because the patched value is null. The same lesson says 'never report a client error as `5xx`'. A request for the path `//` also gave 500 (new URL throws).",
+   "status": "fixed",
+   "change": "A null body gave 500 on the old handler; it now gives 422, and the lesson says why."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "method-semantics",
+   "problem": "Out of date as a full list. RFC 10008, The HTTP QUERY Method (Proposed Standard, June 2026), registers QUERY as safe, idempotent and cacheable, with request content (https://www.rfc-editor.org/rfc/rfc10008.html). The course says it is grounded in 'the current standards' but mentions QUERY only as an OpenAPI 3.2 feature, and Lesson 19 recommends a POST search endpoint to keep email addresses out of URLs, a case RFC 10008 section 4 addresses.",
+   "status": "fixed",
+   "change": "RFC 10008 confirmed at rfc-editor.org. QUERY added to the text, table, glossary, resources and the privacy lesson."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "object-level-authorization:exercise",
+   "problem": "The tests accept broken authorization. Three wrong solutions passed all 8 tests: admin check before the missing-booking check (returns 200 for a booking that does not exist); admins bypassing the scope check; and 'read' allowed with no bookings:read scope.",
+   "status": "fixed",
+   "change": "The wrong versions passed the old tests; four tests added, and all four wrong versions now fail."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "jwt-access-tokens:exercise",
+   "problem": "The tests accept insecure token checks. These passed all 11 tests: string `aud` compared with String.includes, so 'https://api.example.test.evil' matches; issuer compared with startsWith, so 'https://auth.example.test.evil' matches, although the prompt says 'exactly'; an empty `sub`; `now <= exp + leeway`; and leeway ignored for nbf.",
+   "status": "fixed",
+   "change": "Five wrong token checks passed the old tests; five tests added, and all now fail."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "boundary-validation:exercise",
+   "problem": "The tests accept a validator that breaks the stated rules. Each of these passed all 9 tests: seats 0 and negative seats allowed; eventId accepts any string, such as '7 OR 1=1'; note may be a number or object; a wrong code instead of 'invalid'; primitive bodies not handled. Lesson 4 uses 'seats is 0' as its standard 422 example.",
+   "status": "fixed",
+   "change": "Seven wrong validators passed the old tests; tests added or tightened, and all now fail."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "resource-design:assessment:1",
+   "problem": "Module 1 never teaches Cache-Control directives. They first appear in Lesson 17 (Module 5), and Lesson 1 says 'You will spend a whole lesson on this in Module 5'. The learner is scored on untaught material.",
+   "status": "fixed",
+   "change": "Replaced in place with a question on 201 and Location. The Cache-Control question moved to the end of the module 5 assessment, where it is taught."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "The capacity requirement is not taught. No lesson shows an atomic capacity check: Lesson 6 only says to 'check it after parsing and answer `409 Conflict`', which is the check-then-act race Lesson 15 warns about, and transactions are left to another course that is not a prerequisite.",
+   "status": "fixed",
+   "change": "Lesson 15 now teaches a capacity check inside the UPDATE, with tested code. Ten parallel requests for two seats gave two 201 and eight 409; two processes never oversold. A capstone check was added at the end of its milestone. The text warns that the PATCH handler does not yet stop capacity going below the seats booked."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "problem-details:exercise",
+   "problem": "Depends on key order. A correct body built in the order the course's own problem() helper uses (type, status, title) is rejected (run). The tests also pass a solution that omits title from event_full and both type and title from validation.",
+   "status": "fixed",
+   "change": "A correct body in another key order was rejected before and passes now. Missing title or type now fails."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "contract-first-openapi",
+   "problem": "The date is right, but 3.1.1 is not the current 3.1 patch: 3.1.2 was published on 19 September 2025 (https://spec.openapis.org/oas/v3.1.2.html). The note says only that 3.2.1 'is listed'; it was published on 10 September 2026 (https://spec.openapis.org/oas/v3.2.1.html).",
+   "status": "fixed",
+   "change": "Moved to 3.1.2, and the 3.2.1 date (10 September 2026) added, from the revision tables at spec.openapis.org."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "contract-first-openapi",
+   "problem": "The contract above it omits most errors the course says these operations return: 401 on both operations, and 400, 409, 413, 415 and 429 on POST /bookings. Lesson 20 then uses this document as the test oracle, where an undocumented 415 fails.",
+   "status": "fixed",
+   "change": "Error responses added to the contract and used by the joined tests; the lesson says what is still left out."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "boundary-validation",
+   "problem": "Not for unknown fields: the Zod code returns pointer \"\" with a keys list, while the exercise returns \"/status\" and the capstone milestone needs 'a pointer to the field'. Reusing the lesson code fails that check. Neither version escapes ~ and / in key names as RFC 6901 section 3 requires.",
+   "status": "fixed",
+   "change": "Reproduced: pointer was empty. Each unknown field now has its own escaped pointer."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "problem-details",
+   "problem": "Media types are case-insensitive (RFC 9110 section 8.3.1, https://www.rfc-editor.org/rfc/rfc9110.html#section-8.3.1). Run: Content-Type 'Application/JSON' got 415. The helper also accepts merge-patch on POST and plain JSON on PATCH.",
+   "status": "fixed",
+   "change": "Media type compared without case, and each handler names the type it accepts. Tested."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "jwt-access-tokens",
+   "problem": "The authentication scheme is case-insensitive (RFC 9110 section 11.1). Run: a valid token sent as 'bearer ...' got 401.",
+   "status": "fixed",
+   "change": "Scheme compared without case. Tested with 'bearer'."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "jwt-access-tokens",
+   "problem": "The code does not do this: `catch {` discards the error. With createRemoteJWKSet, a key-server outage would also be reported to clients as invalid_token.",
+   "status": "fixed",
+   "change": "The library's error code is logged, never the token. Failures that are not token faults are rethrown."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "jwt-access-tokens",
+   "problem": "Correct today, but its replacement, draft-ietf-oauth-rfc8725bis, is approved and in the RFC Editor queue (https://datatracker.ietf.org/doc/draft-ietf-oauth-rfc8725bis/).",
+   "status": "fixed",
+   "change": "Added that a revision of RFC 8725 is approved and in the RFC Editor queue."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "problem-details",
+   "problem": "send() writes the headers before serialising. If JSON.stringify throws, withErrors calls problem(), which throws ERR_HTTP_HEADERS_SENT. Run with a BigInt value: no response, and an unhandled rejection, which stops a Node process by default.",
+   "status": "fixed",
+   "change": "The body is built before the headers are written. Tested with a value JSON cannot hold, and with a failure after headers were sent."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "testing-and-deploying",
+   "problem": "In production a missing DB_PATH silently gives an in-memory database, so every booking disappears on restart. Run: loadConfig({NODE_ENV:'production', JWT_SECRET:'x'}) returned dbPath ':memory:'. This is under 'fail fast'.",
+   "status": "fixed",
+   "change": "Reproduced: production ran in memory without DB_PATH. It is now required outside explicit development."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "rate-limiting-and-cost",
+   "problem": "When cost is greater than capacity the request can never succeed, but the client is told to retry. Run with capacity 3 and cost 5: still 429 with Retry-After 2 after 1,000 s.",
+   "status": "fixed",
+   "change": "Reproduced: Retry-After 2 for a request that could never succeed. A cost above capacity now throws."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "http-caching",
+   "problem": "The function uses neither header, which breaks the lesson's rule to Vary on every header the response 'really' depends on, and Accept-Language splits the cache for nothing.",
+   "status": "fixed",
+   "change": "Vary removed from the function, and the text corrected. An optional version ETag and a sentence on using one ETag scheme were added."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "idempotency-keys",
+   "problem": "Not for this example. It hashes the output of parseCreateBooking, and Zod returns keys in schema order (run with Zod 4.6.7: input {seats, eventId} came back as {eventId, seats}).",
+   "status": "fixed",
+   "change": "Sentence corrected: Zod returns keys in schema order. Tested with reordered fields."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "final:2",
+   "problem": "RFC 9110 section 13.2.1 says preconditions are ignored if the response, before processing the content, would be something other than 2xx or 412. A wrong Content-Type is known from the headers, so 415 belongs before If-Match. The Module 1 ordering question also puts 415 first. Run of the Lesson 15 server: text/plain with a stale tag gave 412, not 415.",
+   "status": "fixed",
+   "change": "Steps and explanation now put the media type check with the other header checks. RFC 9110 section 13.2.1 read."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "object-level-authorization",
+   "problem": "PATCH /bookings/1 falls through to 404, and GET /exports in Lesson 16 does the same. Lesson 3 teaches 405 with Allow for a known path with an unsupported method.",
+   "status": "fixed",
+   "change": "Both servers now answer 405 with Allow. Both tested in the joined service."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "async-operations-webhooks",
+   "problem": "Checking the address and then calling fetch leaves two bypasses: DNS can change between the check and the connection, and a public URL can redirect to an internal one.",
+   "status": "fixed",
+   "change": "Text now says to connect to the checked address, check every delivery and not follow redirects."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "choosing-credentials",
+   "problem": "The course's main example uses X-API-Key, but no lesson shows a challenge for it. The capstone requires one, and the only challenge shown is Bearer.",
+   "status": "fixed",
+   "change": "Sentence added: API keys have no registered scheme, with an example challenge. Code sends it."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Impossible as written: with a stale ETag the first update also gets 412.",
+   "status": "fixed",
+   "change": "Now says both updates carry the same, initially current ETag."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "rest-constraints-in-practice",
+   "problem": "The two sides are meant to be the same request but use different IDs (9 and 981).",
+   "status": "fixed",
+   "change": "Both sides now use booking 981."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "method-semantics:exercise",
+   "problem": "Two wrong solutions pass: one stores a new nested member unmerged, so nulls inside it survive (RFC 7396 appendix A: {} patched with {\"a\":{\"bb\":{\"ccc\":null}}} gives {\"a\":{\"bb\":{}}}); the other spreads an array target into an object.",
+   "status": "fixed",
+   "change": "Tests added for new nested members and array targets; both wrong versions now fail."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "api-secrets:exercise",
+   "problem": "The tests accept a logger that leaks credentials. Two wrong solutions passed all 6 tests: one leaves the proxy-authorization header in clear, the other leaves the query parameters token, apikey and password in clear.",
+   "status": "fixed",
+   "change": "Tests added for Proxy-Authorization and every listed query parameter; both leaking versions now fail."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "object-level-authorization",
+   "problem": "The lesson code does not fit together, although the capstone says to 'Reuse and extend the code from the lessons'. authenticate (Lesson 10) returns { userId, scopes } and lookupApiKey (Lesson 12) returns { userId }, but this server reads user.id and user.role. Run with each plugged in: the owner got 404 for her own booking, and the admin route always gave 403. Nothing errors, so it looks like correct access control. lookupApiKey also returns null for a bad key, where this server expects authenticate to throw.",
+   "status": "fixed",
+   "change": "Reproduced by joining the files. Every authenticate function now returns {id, role, scopes}, the booking handler shows the authenticate and write-scope calls, and the bookings, idempotency, export and webhook code ran as one service with tokens and with API keys. Wrong-user requests: another user's booking or export gives the same 404 as a missing one; a reused key never returns another user's response."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "async-operations-webhooks:exercise",
+   "problem": "Two orders are safe. Checking the HMAC first and the timestamp second is equally safe, since nothing is acted on before both pass, but the prompt asks only for 'a safe order' and the key rejects it.",
+   "status": "fixed",
+   "change": "Prompt now asks for the cheapest check first, so one order is right. The first correction settled only part of this. The rest was filed again as a round 2 finding and settled there."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "rate-limiting-and-cost:exercise",
+   "problem": "The tests accept a limiter that can be bypassed by polling. A version that adds the refill on a rejected call without moving lastTime passed all 6 tests; at 1 token per 10 s and one call a second it allowed 15 requests in 60 s instead of 6. Rounding tokens down after each request also passes.",
+   "status": "fixed",
+   "change": "Two tests added; polling no longer gains tokens and leftover fractions are kept. Three wrong versions now fail."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "method-semantics",
+   "problem": "A patch parsed from {\"__proto__\":{\"isAdmin\":true}} sets the result's prototype. Run: result.isAdmin was true, in both the lesson code and the exercise solution. It does not pollute other objects, but a later check such as `if (user.isAdmin)` on the result would be fooled.",
+   "status": "fixed",
+   "change": "Reproduced: isAdmin was set through __proto__. The key is now skipped in the lesson, prompt, solution and tests."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "problem-details",
+   "problem": "Throwing inside `for await` destroys the request while the client is still sending, so the 413 is sometimes lost. Run on localhost with fetch, 40 tries per size: 1 of 40 failed at 100 KB, 13 at 500 KB, 2 at 2 MB and 0 at 8 MB, with ECONNRESET or EPIPE. RFC 9110 lets a server close the connection, but the capstone requires a 413 and a test for it would be flaky.",
+   "status": "fixed",
+   "change": "The handler now keeps the connection open for the 413. All 260 oversized requests, 17 KB to 8 MB, received it. The text warns that a proxy may differ."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "final:6",
+   "problem": "RFC 9068 also allows application/at+jwt, and the Lesson 10 exercise requires accepting it, so the option is not strictly true.",
+   "status": "fixed",
+   "change": "Option now reads 'at+jwt (or application/at+jwt)'."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "resource-modelling:exercise",
+   "problem": "The tests accept two wrong routers: one that leaves `route` out of the result, and one where /events/ matches /events/:eventId with an empty ID.",
+   "status": "fixed",
+   "change": "Tests added for the returned route and for an empty parameter; both wrong routers now fail."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "pagination-filtering:exercise",
+   "problem": "A solution that returns a next cursor when the last page is exactly full passes, so clients fetch an empty page.",
+   "status": "fixed",
+   "change": "Test added for an exactly full last page; the wrong version now fails."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "idempotency-keys:exercise",
+   "problem": "Only the empty string is tested. A solution that runs the operation for an undefined key passes.",
+   "status": "fixed",
+   "change": "Test added for an undefined key; the wrong version now fails."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "optimistic-concurrency:exercise",
+   "problem": "This rule is not tested. A solution that ignores if-none-match whenever if-match is present passes.",
+   "status": "fixed",
+   "change": "Test added with both headers; the wrong version now fails."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "http-caching:exercise",
+   "problem": "A solution whose 304 leaves out Cache-Control passes, although the lesson says to send the same caching headers on the 304.",
+   "status": "fixed",
+   "change": "The 304 test now checks Cache-Control; the wrong version now fails."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "authentication-authorization:assessment:6",
+   "problem": "Nearly the same question, key and options as status-codes:check:0 (Alice and booking 982), so it measures recall of an earlier item.",
+   "status": "fixed",
+   "change": "Replaced with a case where the caller may see the booking but not cancel it (403). Lesson 11 now states that rule."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "status-codes:check:0",
+   "problem": "Reader doubt: 403 is also defensible.",
+   "status": "fixed",
+   "change": "The scenario now says the API must not reveal other people's bookings. Check prompt unchanged."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "object-level-authorization:check:0",
+   "problem": "Reader doubt: the line with the missing check is arguable.",
+   "status": "fixed",
+   "change": "The explanation now says a later check would also work, and why scoping the query is better."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "contracts-and-validation:assessment:1",
+   "problem": "Reader doubt: the wording gave the answer away.",
+   "status": "fixed",
+   "change": "Reworded."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "final:4",
+   "problem": "Reader doubt: another option is also good practice.",
+   "status": "fixed",
+   "change": "Prompt now asks what is safe for clients already in use."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "final:6",
+   "problem": "Reader doubt: application/at+jwt is also allowed.",
+   "status": "fixed",
+   "change": "See finding 39."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "major",
+   "where": "module 3 api-keys code",
+   "problem": "A key carried no scopes, so it could not be used with the scope checks.",
+   "status": "fixed",
+   "change": "Scopes column added, with one sentence in Lesson 12."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "contract-first-openapi",
+   "problem": "The lesson said the contract was validated with a package that could not be found here.",
+   "status": "fixed",
+   "change": "Now says it was checked with Redocly's linter, which was run and reported no problem."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "verification claims",
+   "problem": "The original kit in docs/course-production/backend-cloud-verification/rest-api-design still holds the old code and tests.",
+   "status": "fixed",
+   "change": "Not edited, because only the course file is in scope. New tests are in the scratch folder work-rest-fix/tests."
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "async-operations-webhooks:exercise",
+   "problem": "Two orders are defensible, and only one is accepted. The signed timestamp is in the signature header (t=...), so it can be checked before the body is read. That is just as safe and cheaper, and the prompt asks for the cheapest check first. A learner who puts the timestamp step before the read-the-body step is marked wrong.",
+   "status": "fixed",
+   "change": "Confirmed: the timestamp is in the signature header, so it could be checked before the body was read. Item 1 now reads the header and the raw body together, item 6 names a worker, and the prompt asks for the cheaper check first and slow work after the answer. Every swap of neighbours is now wrong for a reason in the lesson body and the explanation: 1-2, the timestamp is in the header that step 1 reads; 2-3, the timestamp check is one subtraction and the HMAC hashes the whole body; 3-4, an unverified forged event could take a real id; 4-5, a crash after 2xx but before storing loses the event; 5-6, slow work before the answer makes the sender time out and retry. This is an exercise prompt, not a lesson check prompt."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "problem-details",
+   "problem": "New fault. An absolute-form request target (GET http://example.com/events/1 HTTP/1.1) now gives 404 on every lesson server; the same request in origin form gives 200, and the old code parsed the path correctly. RFC 9112 section 3.2.2: a server MUST accept the absolute-form.",
+   "status": "fixed",
+   "change": "Reproduced through the joined service with a raw socket: the absolute-form target was not matched, while /events/1 gave 200. parseUrl now adds the prefix only when the target starts with '/'. Absolute-form requests give 200, or 404 for a missing event; '*' gives 400; '//' does not cause a 500."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "idempotency-keys",
+   "problem": "The lesson does not say that this also covers business errors. Ran it: a 409 event-full answer is not stored, and the same key later returned 201 once seats were free. That is a reasonable policy, but it differs from the lesson's own rule 'return the result of the original request', so a reader may think errors are replayed.",
+   "status": "fixed",
+   "change": "Confirmed: a 409 for a full event was not stored, and the same key gave 201 once a seat was free, then replayed with one booking. The lesson now says that refusals are not stored and the same key is tried afresh."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "idempotency-keys",
+   "problem": "In the corrected code the only 409 from POST /bookings is 'Event is full'; an in-flight duplicate waits and is replayed. A client following this rule keeps retrying a sold-out event.",
+   "status": "fixed",
+   "change": "The client rule now says to retry a 409 only if its problem type says the original is still in progress, not if the event is full."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "optimistic-concurrency",
+   "problem": "The lessons now form one service that needs users(id, role), api_keys(scopes, key_hash, revoked), events(booked, version) and bookings tables, but their schema is never shown. I had to work out the columns from the queries to run the code.",
+   "status": "fixed",
+   "change": "One schema block added to Lesson 15 with users, api_keys, events and bookings. The joined service now creates its tables from that published block, and all 26 tests pass."
+  }
+ ],
+ "promptChanges": [
+  {
+   "where": "resource-design:assessment:1",
+   "why": "Tested material taught four modules later; question replaced (finding 11)."
+  },
+  {
+   "where": "authentication-authorization:assessment:6",
+   "why": "Near copy of an earlier check; question replaced (finding 45)."
+  },
+  {
+   "where": "contracts-and-validation:assessment:1",
+   "why": "Wording gave the answer away."
+  },
+  {
+   "where": "final:4",
+   "why": "Two options were defensible as worded."
+  },
+  {
+   "where": "performance-and-operations assessment, last question",
+   "why": "Moved here from module 1, unchanged."
+  }
+ ],
+ "needsHuman": [
+  {
+   "where": "privacy-and-logging, 'Deletion and access requests' and the retention passages",
+   "why": "Data protection law (erasure, access requests, retention). Not changed; needs a qualified reader."
+  }
+ ],
+ "executed": [
+  "All 12 coding exercises: model solutions passed; about 30 deliberately wrong or alternative solutions run against the tests",
+  "On localhost in the sandbox (Node 26.12.1): the servers from lessons 4, 11, 15, 16, 17 and 20 (lifecycle), 160 oversized-body requests, and the send/withErrors/readJson helpers from lesson 7",
+  "Lesson 10 and Lesson 12 authentication plugged into the Lesson 11 server",
+  "Called directly: API keys, header redaction, request log, merge patch, Zod 4.6.7 validation, deprecation headers, jose 6.3.1 verification, listEvents, withIdempotency, webhook signing, rate limiter, loadConfig",
+  "EXPLAIN QUERY PLAN and timings for the pagination query on 400,000 SQLite rows",
+  "The contract-test helper with an installed Ajv fork (@redocly/ajv), import line adapted",
+  "Option length, key position and select-all counts computed for every question",
+  "Checked online: relevant sections of RFC 6585, 7518, 9110, 9111, 9457, 9700, 9745 and 10008; the Idempotency-Key (-09), RateLimit (-12) and rfc8725bis drafts; OpenAPI 3.1.2 and 3.2.1; Node sqlite and deprecations pages"
+ ],
+ "notChecked": [
+  "OpenAPI validation with @readme/openapi-parser: not installed",
+  "Not opened online, checked from memory: RFC 5789, 6750, 7396, 8288, 8594, 9068, and the OWASP and Kubernetes pages",
+  "In-app rendering and the real exercise runner",
+  "Capstone: not built, so 780 minutes is untested"
+ ]
+}

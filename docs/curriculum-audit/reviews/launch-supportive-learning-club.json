@@ -1,0 +1,202 @@
+{
+ "course": "launch-supportive-learning-club",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "second full review",
+ "scores": {
+  "technicalAccuracy": 24,
+  "educationalClarity": 18,
+  "practicalExercises": 13,
+  "assessmentQuality": 13,
+  "curriculumStructure": 10,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 5
+ },
+ "total": 92,
+ "rationale": {
+  "technicalAccuracy": "Safeguarding steps, crisis lines, peer-tutoring, ZPD, Tuckman and Goodhart statements are sound. One point lost for the final:4 feedback that asserts an unstated fact and the loose description of the Guest study.",
+  "educationalClarity": "Clear objectives, templates, worked scenarios and failure cases in every lesson. Costs marks: the 7-of-11 sample finding misreports its evidence, the Eastgate layer example breaks its own one-layer rule, the Tariq safeguarding example contradicts itself, and revision prompt 2 asks for four safety documents where the course teaches three.",
+  "practicalExercises": "Varied, realistic tasks with useful guidance; the reworded match pairs work. The homework-club model answer miscounts its evidence on the skill being practised.",
+  "assessmentQuality": "All keys are right, and the rewritten distractors are plausible with one definite flaw each. Remaining: a wrong count of conditions in final:7, two keys and 13 padded wrong options that stand out by length, a fill item that rejects 'backup', and a few implausible options.",
+  "curriculumStructure": "Nine modules follow the real order of the work, each producing a dossier document, with links to deeper courses and a consolidating review.",
+  "capstoneQuality": "Testable requirements, milestones totalling the stated 35 hours, useful role-play tests and a fair simulation route. The proficient pilot level still omits the five-revision requirement.",
+  "accessibilityPresentation": "Plain language, labelled tables, templates and consistent formatting; no broken formatting found."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 89,
+   "findings": {
+    "critical": 0,
+    "major": 1,
+    "minor": 5
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 92
+  }
+ ],
+ "contentHash": "64ba082c02c0727d",
+ "reviewedContentHash": "8c7c8368c45db540",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "course",
+   "problem": "Many choice questions use distractors nobody would pick, so they can be answered from common sense without the lessons; an independent blind pass before reading any lesson agreed with 116 of 117 keys, and the one mismatch was answerer error. Other examples: 'Cancel the core sessions and run only the three new layers' (mentoring-challenges-and-showcases:check:0), 'Ask the founding members to stop making jokes' (final:6), 'Remove them from the team...' (measuring-and-sustaining:assessment:5). Absolute or extreme words appear in 57 of 249 distractors against 6 of 83 keys (script count). This is weak discrimination for a course labelled advanced.",
+   "status": "fixed",
+   "change": "Rewrote implausible distractors and their feedback as partial answers with one definite flaw, and shortened over-long keys. Key positions, ids and lesson check prompts are unchanged. The suggested replacement for co-organisers-and-roles:check:0 did not answer 'What does this situation show?' and was close to the old key, so a different distractor was written and the key now says 'someone outside the club'. Items changed for this finding and finding 4: start-with-a-need:check:0, making-sense-of-what-you-heard:check:0, purpose-and-people:assessment:0, designing-the-club:assessment:0, guidelines-for-your-club:check:0, club-safeguarding-plan:check:0, proportionate-risk-assessment:check:0, proportionate-risk-assessment:check:1, foundations-of-safety:assessment:2, recruiting-founding-members:check:0, recruiting-founding-members:check:1, onboarding-when-everyone-is-new:check:1, welcoming-first-members:assessment:0, welcoming-first-members:assessment:5, facilitating-peer-learning:check:0, mentoring-challenges-and-showcases:check:0, building-a-term-plan:check:0, session-design-and-term-plan:assessment:2, co-organisers-and-roles:check:0, volunteers-and-delegation:check:1, team-and-roles:assessment:0, planning-a-pilot:check:0, planning-a-pilot:check:1, iterating-from-feedback:check:0, iterating-from-feedback:check:1, running-a-pilot:assessment:0, running-a-pilot:assessment:2, a-small-set-of-healthy-indicators:check:0, sustainable-participation-for-members:check:0, sustaining-the-organisers:check:0, sustaining-the-organisers:check:1, measuring-and-sustaining:assessment:0, measuring-and-sustaining:assessment:2, measuring-and-sustaining:assessment:5, planning-the-launch:check:0, sustainable-community-management-strategy:check:0, review-from-idea-to-stewardship:check:1, launch-and-stewardship:assessment:0, launch-and-stewardship:assessment:2, final:0, final:3, final:5, final:6, final:7, final:8, final:9, final:11"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "club-safeguarding-plan",
+   "problem": "Outdated resource title. GOV.UK content API for this URL (checked 2026-12-23) gives the title 'Out-of-school settings: safeguarding guidance for providers', updated 2026-02-09.",
+   "status": "fixed",
+   "change": "Updated the resource title. The URL is unchanged. No other copy in the course."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "volunteers-and-delegation:exercise",
+   "problem": "The prompt asks for 'how they will be thanked' and the template has a Thanks and credit line, but the example answer in the guidance omits it, and the guidance bullet list never mentions recognition either.",
+   "status": "fixed",
+   "change": "Added specific thanks to the example answer and a matching guidance bullet."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Milestone check is weaker than the capstone requirement ('a runbook that someone else has tested'), the lesson ('A runbook nobody has tested is a hope, not a plan') and the Stand-in session test case. A learner passing the milestone can fail the requirement.",
+   "status": "fixed",
+   "change": "The milestone check now requires someone else to have tested it. The proficient level of the team rubric also allowed an untested runbook, so that was corrected too."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "final:7",
+   "problem": "Several final questions repeat earlier items almost unchanged, so they test recall of the same wording instead of transfer: final:7 repeats the three conditions of session-design-and-term-plan:assessment:1; final:6 repeats onboarding-when-everyone-is-new:check:0; final:9 repeats the volunteers-and-delegation welcome-email example.",
+   "status": "fixed",
+   "change": "Rewrote final:5, 6, 7, 9 and 11 with new situations that apply the same principles. The reviewer's scenario for final:7 (unreliable sessions) would have repeated mentoring-challenges-and-showcases:check:0, so the missing condition is now the owner. final:4 stays close to an earlier item on purpose, because it covers the safeguarding response. final:3 and final:13 also stay close to designing-the-club:assessment:3 and measuring-and-sustaining:assessment:0, as deliberate review of capacity and measurement."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "modality-and-access",
+   "problem": "Grammar: 'screen fatigue' is uncountable in this sense.",
+   "status": "fixed",
+   "change": "Changed to 'less screen fatigue'."
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "making-sense-of-what-you-heard:exercise",
+   "problem": "The model answer miscounts the evidence. In the five notes only one parent mentions changed methods ('I can't help my daughter with maths any more, the methods are different'); the other two parents talk about Thursdays and about a son who won't ask in front of others. The theme counts are wrong too: 'Parents can't help with current methods' is 1 person, not 2, and only one note is about not asking in front of others. The closing 'the parents who work late' is also one parent. The exercise is about counting people and not overclaiming from one person, so a learner who counts correctly is contradicted by the model.",
+   "status": "fixed",
+   "change": "Exercise model answer now counts one parent for changed methods, two people for calm and private help, and one parent for Thursdays. Finding 1 and the check-back follow. Prompt now allows two to four themes, as the model has four."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "making-sense-of-what-you-heard",
+   "problem": "The sample finding does not match its figure. The previous lesson says only two of Eastgate's eleven conversations were with people who had abandoned courses, and this lesson's own scenario says being stuck alone 'came up in seven of eleven conversations', not that seven people stopped because of it.",
+   "status": "fixed",
+   "change": "Sample finding now says being stuck alone came up in 7 of 11 conversations, matching the scenario."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:7",
+   "problem": "Introduced by the correction. The lesson mentoring-challenges-and-showcases lists four conditions; the fourth is 'it fits the term plan without crowding out the main activity'. 'All three' contradicts it, and the scenario says nothing about the fourth. The key is still right.",
+   "status": "fixed",
+   "change": "Explanation lists all four conditions and says the owner is missing."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:4",
+   "problem": "The scenario says only 'a member' of 'a university coding club'. It never says the member is an adult, and some university students are under 18, so the feedback states a fact the learner was not given.",
+   "status": "fixed",
+   "change": "Feedback now says 'If the member is an adult'."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "club-safeguarding-plan",
+   "problem": "The example contradicts itself: he 'does not ask questions', then asks one. The immediate-safety question is the one a volunteer must ask, so the model behaviour should be unambiguous.",
+   "status": "fixed",
+   "change": "Tariq 'does not press for details', so asking about immediate danger no longer contradicts it."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "review-from-idea-to-stewardship",
+   "problem": "Module 3, this lesson's own journey table and capstone requirement 3 give three safety foundations: guidelines, safeguarding plan and risk register. The fourth document in 'Four documents, four jobs' is the charter, which the table places under stage 2.",
+   "status": "fixed",
+   "change": "Revision prompt now asks about three safety documents and how the charter differs."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "foundations-of-safety:assessment:4",
+   "problem": "'Backup contact' is accepted but the natural answer 'backup' is not, although it fits 'should name a ____' equally well.",
+   "status": "fixed",
+   "change": "Added 'backup' and 'back-up' to the accepted answers."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The rubric rewording was meant to make 'proficient' meet the requirements, but this level still leaves out the requirement for 'at least five specific revisions each linked to evidence', so a dossier with two revisions could be rated proficient.",
+   "status": "fixed",
+   "change": "Proficient level now requires at least five revisions each linked to evidence."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "the-first-session:check:0",
+   "problem": "Length cue left after the rewrite: this key is 125 characters against 83 to 86 for the distractors. mission-and-charter:check:0 has the same fault (117 against 59 to 78). In 13 of the 83 single-answer items the reverse cue remains: one wrong option is over 1.4 times as long as any other, so it can be ruled out by length: start-with-a-need:check:1, listening-to-prospective-members:check:0, making-sense-of-what-you-heard:check:1, purpose-and-people:assessment:2, designing-the-club:assessment:0, recruiting-founding-members:check:1, facilitating-peer-learning:check:1, session-design-and-term-plan:assessment:0, volunteers-and-delegation:check:0 and check:1, running-pilot-sessions:check:0, planning-the-launch:check:1, review-from-idea-to-stewardship:check:0 (script count).",
+   "status": "fixed",
+   "change": "Shortened both long keys and the padded wrong option in all 13 listed items. No key changed."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "onboarding-when-everyone-is-new:check:0",
+   "problem": "A few implausible distractors remain in items the correction did not touch, so these can still be answered without the lesson. Others: planning-the-launch:check:1 ('soft launches need no communications plan at all') and welcoming-first-members:assessment:1 ('A request for the applicant's employer and salary').",
+   "status": "fixed",
+   "change": "Replaced the three implausible options and updated feedback where needed. Also shortened the onboarding key so it does not stand out by length."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "mentoring-challenges-and-showcases",
+   "problem": "The example breaks the rules it illustrates. The team then adds a share evening in the same term, and the term plan in building-a-term-plan lists both 'Challenge' and 'Showcase' in its Layer column. The lesson also requires each layer to have an owner, but only the share evening gets one (Sofia).",
+   "status": "fixed",
+   "change": "Layers are now added one after the other, the challenge is owned by Kofi, and the share evening starts after it ends. This matches the term plan."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "listening-to-prospective-members",
+   "problem": "Imprecise. The paper's abstract describes sixty interviews with women in two West African countries.",
+   "status": "fixed",
+   "change": "Study described as women in two West African countries."
+  },
+  {
+   "round": "blind answers",
+   "severity": "minor",
+   "where": "",
+   "problem": "purpose-and-people:assessment:4",
+   "status": "fixed",
+   "change": "Extra request. Each stage now names the output of the stage before it, and the prompt starts from the founders' first idea, so only one order works."
+  }
+ ],
+ "couldNotVerify": [
+  "Match and fill answers were checked by reading only, not in the running site.",
+  "That Contributor Covenant 3.0 is still the current version: the page loads, but the site was not checked for a newer release.",
+  "Wikipedia resource links were not opened."
+ ]
+}

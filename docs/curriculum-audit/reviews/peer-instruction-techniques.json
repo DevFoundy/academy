@@ -1,0 +1,311 @@
+{
+ "course": "peer-instruction-techniques",
+ "reviewer": "AI review, by a reviewer separate from the one who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "full first review, then a check of the corrections by the same reviewer",
+ "scores": {
+  "technicalAccuracy": 24,
+  "educationalClarity": 18,
+  "practicalExercises": 14,
+  "assessmentQuality": 14,
+  "curriculumStructure": 9,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 5
+ },
+ "total": 93,
+ "rationale": {
+  "technicalAccuracy": "Claims from Smith, Crouch and Mazur, Perez and Stanczak now match the sources, and findings are separated from conventions.",
+  "educationalClarity": "Examples now follow the course's own advice; the turn-taking rule still sits awkwardly with the warning that equal time is not equal hearing.",
+  "practicalExercises": "The order exercise has one answer and the simulation sample fits its vote.",
+  "assessmentQuality": "No false or two-way keys found; one model answer partly undercuts itself.",
+  "curriculumStructure": "Logical order, now with the founding studies.",
+  "capstoneQuality": "Two full cycles are required and requirements agree; the time plan has not been tested with learners.",
+  "accessibilityPresentation": "Clean and plain, with sound advice on cards, fingers and anonymity."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 80,
+   "findings": {
+    "critical": 1,
+    "major": 11,
+    "minor": 10
+   }
+  },
+  {
+   "round": "check of the corrections",
+   "total": 93,
+   "findings": {
+    "critical": 0,
+    "major": 0,
+    "minor": 1
+   }
+  }
+ ],
+ "contentHash": "a9bd8391d8e8a3ee",
+ "reviewedContentHash": "71cd73c346c023d0",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "critical",
+   "where": "what-peers-add:check:1",
+   "problem": "The key marks 'Discussion supplies correct knowledge even when nobody in the pair has it' as false, and the explanation says discussion cannot create knowledge nobody present has. The best-known experiment on this exact question found the opposite. Smith et al. 2009, Science 323:122-124, abstract: \"peer discussion enhances understanding, even when none of the students in a discussion group originally knows the correct answer\" (https://serc.carleton.edu/resources/40584.html; doi 10.1126/science.1165919). It tested this with a second, individually answered question on the same concept. The lesson body makes the same absolute claim ('Peers cannot supply knowledge that nobody in the conversation has').",
+   "status": "fixed",
+   "change": "Smith et al. 2009 abstract read on SERC (paper itself not read): 'even when none of the students in a discussion group originally knows the correct answer'. False option replaced, feedback, explanation and lesson body corrected; the text calls it a finding from one genetics course, not a guarantee."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "reading-vote-distributions",
+   "problem": "Same absolute claim as the critical finding, used here as the reason never to run discussion after a low vote. Smith et al. 2009, Science 323:122-124, abstract: \"peer discussion enhances understanding, even when none of the students in a discussion group originally knows the correct answer\" (https://serc.carleton.edu/resources/40584.html; doi 10.1126/science.1165919). The advice to give a hint first is sound (Crouch & Mazur 2001, Am. J. Phys. 69:970-977 (full text: https://ctne.fct.unl.pt/pluginfile.php/256/mod_data/content/4180/peer_instruction.pdf) says that below 35% too few may understand for a fruitful discussion without further guidance), but the stated reason is too strong.",
+   "status": "fixed",
+   "change": "Crouch & Mazur 2001 full text read: below 35% 'too few students may understand ... (at least without some further guidance from the instructor)'. Absolute reason softened in the mistakes list, table, exercise explanation, Question 3 of the worked example and check 0 feedback."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "reading-vote-distributions",
+   "problem": "False about where the bands come from. Crouch & Mazur 2001, Am. J. Phys. 69:970-977 (full text: https://ctne.fct.unl.pt/pluginfile.php/256/mod_data/content/4180/peer_instruction.pdf) reports an analysis of responses to all ConcepTests over a semester: correct answers rise substantially after discussion when 35% to 70% are right at first, and the improvement is largest near 50%. The lesson's 'about a third to about two-thirds' is close to that range. The bands are not strict cut-offs, but they are not merely practitioners' judgement. The course never mentions this study.",
+   "status": "fixed",
+   "change": "Crouch & Mazur 2001 full text read: number correct rises substantially when 35% to 70% are right at first, largest near 50%. Lesson now labels that a finding and the use of the figures as cut-offs a convention; table bands changed to 35/70. Objective, takeaway, key term, self-check and final question feedback aligned."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "the-peer-instruction-cycle:assessment:5",
+   "problem": "This key point requires a false statement and would mark down a learner who correctly says the bands come from research. Crouch & Mazur 2001, Am. J. Phys. 69:970-977 (full text: https://ctne.fct.unl.pt/pluginfile.php/256/mod_data/content/4180/peer_instruction.pdf) reports the 35%-70% range from a semester of data.",
+   "status": "fixed",
+   "change": "Same source. Key point and model answer rewritten."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "the-peer-instruction-cycle:assessment:5",
+   "problem": "Impossible. If answers are spread evenly across four options, 25% are correct, not 50%. The same error is in the lesson: 'A first vote of 50% spread evenly across four options might not be worth discussing.'",
+   "status": "fixed",
+   "change": "Arithmetic: an even spread over four options is 25%, not 50%. Model answer and lesson now use 40% correct with the rest scattered."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "reading-vote-distributions:check:0",
+   "problem": "'Hold discussion' normally means 'have a discussion', which is the opposite of the intended meaning ('hold off'). Read that way, the keyed option recommends what the explanation and the feedback on option 3 say not to do, so a learner who understood the lesson could reject it.",
+   "status": "fixed",
+   "change": "Wording can be read both ways. Option now 'Put discussion off, ...'."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "status-and-equity:exercise",
+   "problem": "The sample answer contradicts the case. The first vote was sorted bar 6, line chart 5, so the analyst's answer (bar) was the most popular and the manager's (line) was the less popular. Under the stated rule the manager speaks first, which is the status problem the move is meant to fix.",
+   "status": "fixed",
+   "change": "Case votes are bar 6, line 5, so the manager held the less popular answer. Sample answer now invites the analyst first."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "status-and-equity",
+   "problem": "Pairs can only follow this if you tell them which answer was less popular, before the revote. The course says not to: Voting methods advises describing the split in words and keeping the counts back, and voting-methods:check:1 marks showing the most popular answer as wrong. Perez et al. 2010 found students shown the class results were 30% more likely to switch from a less common to the most common answer (https://lifescied.org/doi/10.1187/cbe.09-11-0080). The rule also marks one partner as the minority. It recurs in the lesson's structures table, the designing-for-accountability exercise, final:4 and the model answer to facilitating-peer-discussion:assessment:5.",
+   "status": "fixed",
+   "change": "Pairs would need the counts the course says to withhold. Neutral uninterrupted turns used in the table, worked example, accountability exercise, module 5 short answer and final question 4."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "status-and-equity",
+   "problem": "The model example does what the same lesson warns against. She calls on a quiet, hesitant student in front of 24 people with no private check. Common mistakes says 'ask them privately whether you can call on them', and the module assessment and exercise both require agreement first. Learners copy worked examples.",
+   "status": "fixed",
+   "change": "Example contradicted the lesson's own common mistake. Dr Lindqvist now asks Jun privately, and the text says what happens if she declines."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "think-pair-share:exercise",
+   "problem": "More than one order is right. The announcement is fixed after 'Pairs discuss while the tutor listens in', but the worked example gives notice 'before the pair stage ends', which is during that step. Telling pairs before they start is just as good, and gives more notice. A learner who does so is marked wrong.",
+   "status": "fixed",
+   "change": "Two orders were defensible. Announcement merged into the discussion step."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "voting-methods",
+   "problem": "Online polls are not anonymous just because they are polls. In Zoom, anonymity is a box to tick when creating the poll; otherwise, with registration on, the report lists names and email addresses (https://www.cmu.edu/canvas/teachingonline/zoom/polls.html). The table also lists 'Anonymous' as a plain strength of response systems, and the exercise recommends a phone poll for sensitive topics. A trainer could promise anonymity while names are recorded.",
+   "status": "fixed",
+   "change": "CMU Zoom page read: anonymity is a box to tick, and with registration on the report lists names and emails. Table, text, matching exercise and scaling table corrected."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "Nothing sets a minimum number of full cycles. A learner can meet every requirement with four explain-and-move-on decisions and never run a discussion or revote, so the capstone need not show the objective 'Run a complete Peer Instruction cycle, including ... peer discussion, a revote'.",
+   "status": "fixed",
+   "change": "No minimum number of cycles was stated. Two full cycles now required in the brief, requirements, milestone checks and rubric."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "If every question worked, the learner has to invent a failure. The rubric's excellent level repeats the demand.",
+   "status": "fixed",
+   "change": "Requirement, rubric excellent and proficient levels now ask for the question that worked least well."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The brief asks for these notes 'for every ConcepTest'; the requirement asks for at least two in the whole record. A question explained without discussion may produce none.",
+   "status": "fixed",
+   "change": "Brief and requirement now both ask for at least two notes wherever discussion ran."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "piloting-and-revising",
+   "problem": "The worked example does this without comment: Tomás replaces option D after one run with six people (2, 3, 1, 0), although the exercise and module assessment wait for three runs.",
+   "status": "fixed",
+   "change": "Version 3 now says one run of six is weak evidence and he checks the chat first."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "what-peers-add:check:0",
+   "problem": "The feedback assumes a split, but almost every pair chose the heavy ball. A silent vote could equally show a shared misconception, where Module 2 advises a hint or demonstration first.",
+   "status": "fixed",
+   "change": "Feedback now covers both a split and a shared misconception."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "distractors-from-misconceptions",
+   "problem": "No learner reasoning is given beyond adding one, which is close to the 'Changing a number by one' the same lesson warns against. It is offered as a model distractor, with no source.",
+   "status": "fixed",
+   "change": "11 replaced by 8 (range(1, 10) counted without both ends) in the table and the anatomy exercise."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "when-peer-learning-fails",
+   "problem": "A link on a slide shows no padlock, only 'https'; the padlock belongs to an open page. Chrome also replaced the lock icon on desktop from version 117 in 2023 because people read it as 'trustworthy' (https://blog.chromium.org/2023/05/an-update-on-lock-icon.html), so many staff will not see one.",
+   "status": "fixed",
+   "change": "Chromium blog read: the lock icon was to be replaced because people read it as a sign of trust. Option, explanation and step 4 now refer to https. Dated as a 2023 announcement."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "think-pair-share",
+   "problem": "A ranking with no source. The originator, Frank Lyman, is not credited either, although the lessons name the originators of Peer Instruction, jigsaw and Complex Instruction.",
+   "status": "fixed",
+   "change": "Unsourced ranking removed; Frank Lyman, University of Maryland, credited (attribution seen in search results from several university pages, original not read)."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "jigsaw",
+   "problem": "Presents the benefit as settled. Five randomised experiments with 6th graders found no average learning gain (Stanczak et al. 2022, J. Educ. Psychol. 114:1461-1476; pooled effect .00, 95% CI -.10 to .09; https://serval.unil.ch/notice/serval:BIB_D5D165E7B07E), and a 2023 review reports highly variable effects (https://www.frontiersin.org/articles/10.3389/fpsyg.2023.1216437/full).",
+   "status": "fixed",
+   "change": "Stanczak et al. 2022 abstract read on HAL: ES 0.00, 95% CI -0.10 to 0.09. Added as a finding. The 2023 review was not read, so it is not cited."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "forming-groups",
+   "problem": "Unclear, in a club for ages 10 to 16: the second latecomer either pairs with an unnamed learner or with the adult helper. If the latter, it is one adult working with one child, and nothing is said about staying in view of others.",
+   "status": "fixed",
+   "change": "Each latecomer now joins a three to make a four, with a helper checking in on both groups in the main room."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "course",
+   "problem": "Five of the nine resources are Wikipedia pages and none is a study of Peer Instruction, although the course makes claims about when discussion works. The two errors about research above are what those studies would have corrected.",
+   "status": "fixed",
+   "change": "Crouch & Mazur, Smith, Perez and Stanczak added as resources and named where the lessons rely on them."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "voting-methods",
+   "problem": "The advice on hiding results gave no source",
+   "status": "fixed",
+   "change": "Perez et al. 2010 read on PMC: 30% more likely to switch from a less common to the most common answer. Added as a finding; describing the split in words is labelled a convention."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "the-cycle-step-by-step, reading-vote-distributions, forming-groups, peer-review-and-pair-programming, course-summary-and-next-steps",
+   "problem": "Working rules stated without saying whether they are findings",
+   "status": "fixed",
+   "change": "Thinking time, shape readings, pairs as default and 10 to 15 minute switches are labelled conventions or practical judgement. Spaced revision is labelled a finding, from general knowledge; its exact gaps a convenience."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "the-cycle-step-by-step",
+   "problem": "'Steps most often squeezed' was an unsourced frequency claim",
+   "status": "fixed",
+   "change": "Reworded to 'easy to squeeze' in the body and takeaway."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "writing-conceptests:assessment:3",
+   "problem": "Reader doubt: map and defensibility check could go in either order",
+   "status": "fixed",
+   "change": "Merged into one step."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "writing-conceptests:assessment:4",
+   "problem": "Reader doubt: other terms fit the blank",
+   "status": "fixed",
+   "change": "'implausible' and 'weak' now accepted."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "the-peer-instruction-cycle:assessment:4",
+   "problem": "Reader doubt: vote or response fit the blank",
+   "status": "fixed",
+   "change": "'vote', 'simultaneous vote' and 'response' now accepted."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "why-peer-learning-works:assessment:4",
+   "problem": "Reader doubt: several forms of commitment fit",
+   "status": "fixed",
+   "change": "No change: all the forms the reader named are already accepted."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "facilitating-peer-discussion:assessment:5",
+   "problem": "New. The question asks why equal speaking time does not solve status problems, and the model answer now offers as a remedy a turn rule that, as the lesson states it (one minute each), is equal speaking time. The lesson's own common mistake says equal time is not equal hearing. The lesson table and final:4 use the same rule, though final:4 pairs it with crediting a specific point.",
+   "status": "fixed",
+   "change": "Confirmed: one minute each is equal time, which the lesson's own common mistake says is not equal hearing. The turn rule now asks each partner to restate the other's reason before replying, in the lesson table, the worked example and the model answer. final:4 left as it is, because it already pairs turns with publicly crediting a specific point."
+  }
+ ],
+ "needsHuman": [
+  "forming-groups: worked example with children aged 10 to 16 and an adult volunteer helper",
+  "status-and-equity:check:0: staff training on safeguarding procedures (not changed)",
+  "project brief, 'Consent and privacy': under-18s, vulnerable participants, recording and the law (not changed)",
+  "distractors-from-misconceptions:check:0: medication dose conversion scenario (not changed)"
+ ],
+ "executed": [
+  "Python examples: list aliasing prints [1, 2, 3]; range(1, 10) runs 9 times; type(3/2) is float; the jacket ends at 79.20; doubling the top salary moves the mean, not the median; samples of 5 exceed a 180 cm average more often than samples of 50 (simulated)",
+  "JavaScript examples in Node: push on a const array works; map returns an array and forEach undefined; a zero-delay setTimeout callback runs last",
+  "Script over all 54 single-answer questions: key longest in 14, shortest in 11, mean key length 1.03 times the wrong options, key positions 10/12/13/19; the 14 select-all questions have 2 or 3 right answers",
+  "Vote totals in the worked examples checked by hand against stated group sizes",
+  "All nine resource links returned HTTP 200",
+  "Extracted and searched the full text of Crouch & Mazur 2001"
+ ],
+ "notChecked": [
+  "No coding exercises, so no tests to try wrong solutions against",
+  "Smith et al. 2009, Perez et al. 2010 and Stanczak et al. 2022: abstracts or listings only, not full papers",
+  "Origins of jigsaw (Aronson), Complex Instruction (Cohen and Lotan) and Mazur's account of his students: consistent with my knowledge, not checked against the original books",
+  "Whether poll tools other than Zoom record names by default; Zoom's own default setting was not confirmed",
+  "Whether 300 minutes is realistic, since the capstone was not run with learners"
+ ]
+}

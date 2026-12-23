@@ -1,0 +1,189 @@
+{
+ "course": "feedback-that-improves-learning",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 25,
+  "educationalClarity": 20,
+  "practicalExercises": 15,
+  "assessmentQuality": 15,
+  "curriculumStructure": 10,
+  "capstoneQuality": 10,
+  "accessibilityPresentation": 5
+ },
+ "total": 100,
+ "rationale": {
+  "technicalAccuracy": "Raised: the peer-assessment takeaway now matches the Double et al. evidence and the worked example matches the parser; earlier source checks stand.",
+  "educationalClarity": "Raised: the delay condition is now carried through the worked example, exercise, takeaway and application.",
+  "practicalExercises": "Raised: the fallback no longer reveals an answer; rerun in the sandbox, the solution passes all 5 tests and the starter fails the 3 rule tests.",
+  "assessmentQuality": "Raised: final:8 distractors are now plausible with matching feedback, and the three over-long keys were shortened.",
+  "curriculumStructure": "Six modules move logically from definition to systems with a useful summary and revision lesson; nothing that matters found.",
+  "capstoneQuality": "Raised: the uptake measure is now chosen with the baseline in milestone 1, and the milestone times total 395.",
+  "accessibilityPresentation": "Consistent headings, tables with headers, plain English; no problems found."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 84,
+   "findings": {
+    "critical": 0,
+    "major": 3,
+    "minor": 5
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 94
+  },
+  {
+   "round": "check of the corrections",
+   "total": 100
+  }
+ ],
+ "contentHash": "f3d845f6babdc762",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "immediate-or-delayed",
+   "problem": {
+    "quote": "- **It suits complex tasks.** In an essay or design project, commenting on every sentence as it is written can interrupt thinking.",
+    "problem": "The lesson leans on Shute (2008) for 'it depends' but never says what Shute recommends it depends on. Shute's Table 4 guidelines are: for difficult tasks use immediate feedback; for relatively simple tasks use delayed feedback (also: delay may aid transfer; delay for high-achieving learners). 'It suits complex tasks' presented next to that citation leads a learner to believe the opposite about difficulty. The lesson's reasoning concerns large whole-product tasks, which is different from 'difficult relative to the learner', and the two are not distinguished. Checked against the author's PDF of Shute (2008).",
+    "fix": "Retitle the bullet '**It can suit large, whole-product tasks for learners who can already manage them.**' and add under 'What the research says': 'Shute's (2008) own guidelines are to give immediate feedback for tasks that are difficult for the learner, and to consider delay for tasks that are relatively simple for them, for high-achieving learners, and where transfer is the aim. \"Difficult\" means difficult relative to the learner, not just long or open-ended.'"
+   },
+   "status": "fixed",
+   "change": "Added Shute's guidelines, retitled the bullet, reworded questions 2 and 3 of the case checklist and one classify item."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "course",
+   "problem": {
+    "quote": "[   ] Omar has a poor memory, so no study method will help him remember biology for a test",
+    "problem": "Many questions can be answered without the course: distractors are frequently absurd or absolute. 57 of 192 distractors contain all/always/never/only/every/no/none/nothing/remove/stop/entirely against 7 of 64 keys, and in 10 of 64 single-answer questions the key is the only option without such a word (for example what-the-research-says:check:0, timing-and-form:assessment:1, final:1).",
+    "fix": "Rewrite distractors in assessments and final as plausible positions a practitioner holds, without absolute wording (for this item: 'He studied too little, so a fourth reread would close the gap'). Keep lesson check prompts unchanged."
+   },
+   "status": "fixed",
+   "change": "Rewrote distractors and feedback in lesson checks, assessments and the final; no check prompt changed. This includes the uptake, effort-praise and Dunning-Kruger items."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": {
+    "quote": "A write-up of the pilot results that compares uptake evidence with what happened before, labels your conclusions as well supported or tentative, and names at least two limitations",
+    "problem": "The capstone requires a before/after comparison of uptake (also in rubric 'excellent' and the uptake test case), but no milestone has the learner record baseline uptake. Milestone 1 collects comments only, so most learners will reach the report with nothing to compare against.",
+    "fix": "Add to milestone collect-comments (keep its id): 'For the last task that received these comments, record how many learners acted on them (the baseline uptake), using the same measure you plan for the pilot; if you cannot, write down your estimate and label it as an estimate.' Add the check 'A baseline uptake figure or labelled estimate is recorded'."
+   },
+   "status": "fixed",
+   "change": "Added a baseline step and check to collect-comments (measured or labelled estimate) and aligned requirement, report milestone and rubric."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "automated-feedback-rules:exercise",
+   "problem": {
+    "quote": "Not quite. Rewrite both fractions with a common denominator, then add the numerators.",
+    "problem": "parseFraction rejects whole and mixed numbers and decimals, so a correct answer such as '1' for 1/2 + 1/2 (the prompt's own example item) or '1 1/10' returns GENERIC, whose message starts 'Not quite'. This contradicts the lesson's rules to check correctness first and to make no assumption in the fallback (run in node to confirm).",
+    "fix": "Either accept whole numbers in parseFraction (if parts.length === 1 and it is an integer, return [n, 1]) or change the fallback message to 'I could not match that answer. Check it is written as a fraction like 5/6, using a common denominator.' and say so in the prompt's limits."
+   },
+   "status": "fixed",
+   "change": "Whole numbers accepted; neutral fallback message; prompt states that mixed numbers and decimals are not read; added a test."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "grades-and-comments",
+   "problem": {
+    "quote": "Pupils who received comments alone kept up their interest and performance better than those in the other two conditions.",
+    "problem": "Butler's abstract reports an exception the lesson omits: high achievers who received grades maintained high interest and convergent-task performance when further grades were expected. Sample size and age (132 pupils, fifth and sixth grade, high or low achievers) are also omitted although the lesson asks the learner to judge generalisability.",
+    "fix": "Append: 'The study involved 132 fifth and sixth grade pupils. One exception: high achievers given grades kept up high interest while they expected further grades.'"
+   },
+   "status": "fixed",
+   "change": "Added the sample and the exception."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "emotion-trust-and-the-self",
+   "problem": {
+    "quote": "Praising effort can still be useful when it is specific and linked to strategy, but it is not a reliable route to large gains.",
+    "problem": "The evidence cited (Sisk et al. 2018; Yeager et al. 2019) concerns mindset correlations and mindset interventions, not the effect of praising effort. The inference to effort praise is not flagged, and check:1 builds on it.",
+    "fix": "Add before this sentence: 'These studies tested mindset measures and mindset programmes, not effort praise on its own, so applying them to praise is an inference.'"
+   },
+   "status": "fixed",
+   "change": "Flagged it as an inference."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "designing-peer-feedback",
+   "problem": {
+    "quote": "The peer feedback design principles here are reasoned design advice, not tested findings, so treat claims of large effects with caution.",
+    "problem": "The lesson leaves the learner thinking there is no direct evidence on peer feedback, supporting it only by analogy with tutoring. Direct experimental evidence exists, for example the Double, McGrane and Hopfenbeck (2020) meta-analysis of peer assessment, which found a positive effect on academic performance (not re-fetched in this review).",
+    "fix": "Add a labelled bullet: 'Established: a meta-analysis of experimental and quasi-experimental studies found that peer assessment had a small to moderate positive effect on academic performance (Double, McGrane & Hopfenbeck, 2020).'"
+   },
+   "status": "fixed",
+   "change": "Added an Established bullet and a resource; reworded the \"not tested findings\" bullet."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "final",
+   "problem": {
+    "quote": "A department head proudly reports that teachers now write an average of eight comments on every final exam script.",
+    "problem": "Several final items repeat an earlier lesson check with new surface details (final:0 and feedback-closes-a-gap:check:0; final:12 and automated-feedback-rules:check:0; final:11 and the rubric cases; final:7 and the uptake cases), so the final partly measures recall of the earlier item.",
+    "fix": "Replace two or three of these final items with questions that need a new judgement, for example choosing between two plausible redesigns that differ in one feature, or reading a short calibration table with cancelling errors."
+   },
+   "status": "fixed",
+   "change": "Replaced final questions 0, 7, 11 and 12 (0-based) with new-judgement questions; order and count unchanged."
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "automated-feedback-rules:exercise",
+   "problem": "Introduced by the corrections. 5/6 is the correct answer to 1/2 + 1/3, the item used in the lesson table and the tests. Running the solution, any unmatched answer to that item (7/9, empty, 1/, 0.8333) returns this message, so the fallback hands the learner the answer. It is in both starter and solution.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "designing-peer-feedback",
+   "problem": "The takeaway was not updated. The same lesson now labels as Established a meta-analysis finding a small to medium effect of peer assessment (Double et al. 2020, abstract g = 0.31, checked via Crossref).",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "immediate-or-delayed",
+   "problem": "The revised guidance allows delay only if the learner can already manage the task. These are new pharmacy assistants and the worked example gets next-day feedback without saying they can manage it. The classify item \"Students who are learning to check their own solutions before asking for help\" is keyed to delay without saying they can manage the task. The exercise explanation (\"Some delay can help where self-checking is a goal or the work needs to be judged as a whole\") also drops that condition.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "automated-feedback-rules",
+   "problem": "The whole-number correction was not carried into the worked example. Read plainly, it sends the answer 1 to the fallback, although parseFraction now accepts it and final:12 treats rejecting it as the bug. feedback-systems:assessment:2 step 1 (\"if it is not a valid fraction\") has the same gap.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The first milestone needs the pilot's uptake measure, but the learner only designs the action step in milestone 3 and writes the measure down in milestone 4. The added baseline work also leaves the first milestone at about 60 minutes.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:8",
+   "problem": "The distractors (Learning styles matching, Waiting for grades, Avoiding peer feedback) can be rejected without knowing Carless and Boud, so the item tests almost nothing and repeats feedback-learners-use:assessment:0.",
+   "status": "fixed"
+  }
+ ],
+ "couldNotVerify": [
+  "Studies not changed by the corrections (e.g. Rowland 2014, Pan & Rickard 2018, Wiliam et al. 2004) were judged from expertise, not re-read at source.",
+  "External resource links were not all opened."
+ ]
+}

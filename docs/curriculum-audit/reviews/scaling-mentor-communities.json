@@ -1,0 +1,276 @@
+{
+ "course": "scaling-mentor-communities",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 24,
+  "educationalClarity": 18,
+  "practicalExercises": 14,
+  "assessmentQuality": 12,
+  "curriculumStructure": 9,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 5
+ },
+ "total": 91,
+ "rationale": {
+  "technicalAccuracy": "Under-18 reporting now calls emergency services without waiting for an adult and agrees across the lesson and model summary; one point of stay-or-fetch wording remains for safeguarding review. No false statement found on rereading every module.",
+  "educationalClarity": "Clear, concrete lessons with scenarios and templates that state their limits.",
+  "practicalExercises": "Varied exercises with worked figures that check out (matching dry run, overload check, span of support); the model safeguarding summary is now within its word limit and the strong-answer list covers self-harm.",
+  "assessmentQuality": "The order item that gave away its position is now a sound scenario, the matching item matches the rule and several distractors are stronger (raised); others are still easy to dismiss.",
+  "curriculumStructure": "Nine modules in a logical build from scale through safeguarding to succession, ending in a review lesson.",
+  "capstoneQuality": "The legal-claim wording now agrees across brief, milestone and rubric; the brief and rubric still do not ask about under-18s.",
+  "accessibilityPresentation": "Consistent headings, tables and text templates; descriptive links."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 83,
+   "findings": {
+    "critical": 0,
+    "major": 7,
+    "minor": 10
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 90
+  },
+  {
+   "round": "check of the corrections",
+   "total": 91
+  }
+ ],
+ "contentHash": "5c7d551595bcfd62",
+ "reviewedContentHash": "6aa067b3631753ed",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "cohorts-and-group-mentoring",
+   "problem": "'All of these' are less individual attention, quieter members, sensitive topics and harder scheduling. A second mentor makes scheduling harder, does not make a sensitive topic private, and cost in mentor hours is doubled per group session, which the lesson never states. Check:1 option 0 feedback itself says each mentee does not get more attention.",
+   "status": "fixed",
+   "change": "Rewrote the co-mentoring sentence with the limits."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "waitlists-and-rematching:exercise",
+   "problem": "Step 2 passes a concern to the designated contact, then step 3 tells the mentor straight away. The lesson says the designated contact decides whether and how closing contact happens when there is a concern, and the circle example has the designated contact decide what the adult is told and when. A learner following the order could tip off the person concerned before advice arrives. Sana's scenario also replies to Paul without waiting for advice.",
+   "status": "fixed",
+   "change": "Exercise step and scenario now wait for the designated contact's advice."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "mentor-circles-and-peer-support",
+   "problem": "The next bullet and the template also send ordinary conduct concerns about colleagues to the coordinator, so there are two exceptions. A mentor told there is only one may treat a boundary breach that does not obviously show risk of harm as confidential. The supervision template ('except that if anything suggests someone may be at risk of harm') states the same single limit and omits conduct or policy breaches.",
+   "status": "fixed",
+   "change": "Circle, supervision lesson and both templates now state the same two exceptions."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "matching-systems:assessment:0",
+   "problem": "The keyed answer moves mentees out of existing matches without talking to the mentors or mentees first. This conflicts with the course: capacity check:0 feedback says moving a mentee 'disrupts a working match', the rematching lesson stresses the harm of abrupt endings, and sustainability assessment:0 treats acting before talking as wrong.",
+   "status": "fixed",
+   "change": "Keyed option and feedback rewritten."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "safeguarding-at-scale:assessment:3",
+   "problem": "Ambiguous order item. Danger is normally discovered by listening to the disclosure, so listen, then emergency call, then pass on is defensible and is what I answered blind. The key puts the emergency call before listening.",
+   "status": "fixed",
+   "change": "Item now reads 'Before anything else, and at any point'."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "recruiting-and-onboarding-mentors:assessment:3",
+   "problem": "The key puts shadowing after live role-play. The same course says onboarding includes 'an early, low-stakes first task, such as observing a drop-in session' with training sitting inside that welcome, so shadowing before role-play is supported by the lesson and marked wrong.",
+   "status": "fixed",
+   "change": "Removed the shadowing step and updated explain."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "course",
+   "problem": "Assessment is weak for an advanced course: many distractors are obviously wrong (for example this one, 'Open applications at midnight', 'Stop explaining matching altogether'). Answering blind from general knowledge, I agreed with the key on 115 of 120; 4 of the 5 misses need a table or term from the lesson or are the ambiguous order item.",
+   "status": "fixed",
+   "change": "Replaced the weakest distractors, and their feedback where needed; keys unchanged."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "mentor-circles-and-peer-support:check:0",
+   "problem": "Feedback is sound, but the full name has already been shared; neither the option nor the feedback tells the lead to ask members not to repeat or record it.",
+   "status": "fixed",
+   "change": "Feedback adds: do not repeat or note the name."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "matching-systems",
+   "problem": "The rule filters only on topic and capacity, although lesson 4.1 makes availability, format, language and conflicts of interest requirements that must be met. They are left to after-the-fact review.",
+   "status": "fixed",
+   "change": "Rule step 2 includes them; says the example assumes they are met."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "burnout-in-volunteer-mentors",
+   "problem": "WHO's ICD-11 note says burn-out refers specifically to the occupational context and should not be applied to experiences in other areas of life. The course extends it without saying WHO cautions against that.",
+   "status": "fixed",
+   "change": "Added WHO's caution."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "written-safeguarding-policy:exercise",
+   "problem": "The model one-page summary omits the course's own advice (lesson 6.2) to ask directly about safety when someone talks about self-harm or suicide. A summary for 14 to 17 year olds built from this model may lead a mentor to avoid asking.",
+   "status": "fixed",
+   "change": "Added the self-harm bullet to the model summary, with young mentors told to get an adult; the same under-18 rule added to the lesson."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "mentor-role-descriptions:exercise",
+   "problem": "The model answer is billed as a complete use of the template but omits the template's Safety line (never promise to keep a safety concern secret) and Checks line, both listed in 'What to include'.",
+   "status": "fixed",
+   "change": "Added both to the model answer."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "roles-and-decision-rights:exercise",
+   "problem": "The guidance expects learners to spot that skipping selection is a reason to refuse or renegotiate, but the model answer never says so.",
+   "status": "fixed",
+   "change": "Added the sentence after the table."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "programme-design-at-scale:assessment:1",
+   "problem": "Select-all item with a single correct option; the same happens in quality-and-support:assessment:1. The plural stem pushes learners to pick a second.",
+   "status": "fixed",
+   "change": "Both items now have two correct options."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "succession-and-continuity:assessment:4",
+   "problem": "Tests recall of a template's layout, not understanding; several other orders make an equally good handover.",
+   "status": "fixed",
+   "change": "Replaced with a scenario item."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Read literally, a plan that records which checks the host policy actually requires for each role would fail, although the lesson says 'Find out what is required for each role'.",
+   "status": "fixed",
+   "change": "Capstone check reworded."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "No rubric criterion assesses the training curriculum, one of the seven plan parts and a stated objective, so a weak curriculum is not separated from a strong one.",
+   "status": "fixed",
+   "change": "Added 'Mentor preparation' criterion."
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "written-safeguarding-policy:exercise",
+   "problem": "Unsettled: the model summary for a programme with 14 to 17-year-olds omits lesson 6.2's step to ask directly about safety and give a crisis line when someone mentions self-harm or suicide. 'Don't ask probing questions' could deter that question. The summary must stay under 150 words.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "mentor-supervision",
+   "problem": "The supervision template promises one exception, while mentor circles now state two, including conduct concerns about colleagues. A lead told of a boundary breach in supervision has promised more confidentiality than the circle norms allow.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "matching-systems:assessment:3",
+   "problem": "The lesson's rule now requires every requirement (availability, format, language, no conflict) to be met; this order item still states the old filter.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "safeguarding-at-scale:assessment:3",
+   "problem": "The corrected item announces its own position, so the first place needs no judgement.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The new check allows sourced legal statements, but the brief says to refer to policy and law rather than stating vetting schemes as fact, and the rubric marks stated legal requirements as developing. A plan naming the host's required check could pass one and fail the other.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "course",
+   "problem": "Many distractors are still obviously wrong (also 'Reduce training so new mentors can start sooner', final:0 'Accept immediately'), so advanced learners can pass without the lessons.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "contacts-vetting-and-records",
+   "problem": "Introduced by the under-18 paragraph: it makes a young mentor's emergency call conditional on failing to reach an adult, while step 1 and the model summary say to call if anyone is in immediate danger. Handing steps 2 to 5 to the adult also leaves open whether the young mentor stays while the adult comes.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "written-safeguarding-policy:exercise",
+   "problem": "With the added bullet the model summary is about 156 words, over the prompt's 'under 150 words'. The guidance's 'strong answer' list also does not mention this step, so learners cannot tell whether it is expected.",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "contacts-vetting-and-records",
+   "problem": "A young mentor who has phoned emergency services for someone who is with them or on their call cannot always meet this rule, and 'After the call, they get an adult' does not say whether to stay or leave. Neither branch says to stay in contact while summoning an adult, or to tell the person that help is being fetched; step 3 ('Don't leave them alone') is among the steps the young mentor hands over. In the exercise guidance, 'A mentor under 18 gets an adult, who takes over, and calls emergency services themselves' can also be read as the adult calling.",
+   "status": "fixed",
+   "change": "Young mentor's route rewritten: call emergency services without waiting when no adult is right there, stay on the line or nearby if safe, have an adult fetched meanwhile, tell the person. The 'never the only person' rule is gone. Exercise guidance split into two sentences and the model answer matched. A line now asks for the host's safeguarding lead to confirm the wording; that human check is still outstanding."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Riverside includes older students and the lessons teach extra protections for under-18 mentees and a different reporting route for under-18 mentors, but the brief, checklist and rubric never ask the outline to say whether anyone is under 18 or what then changes.",
+   "status": "fixed",
+   "change": "Capstone brief, requirement, safeguarding milestone, late-evening test case and rubric now ask whether mentees or mentors may be under 18 and what changes, including the young mentor's emergency rule. Policy outline template has a matching line."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "governance-and-distributed-leadership:assessment:1",
+   "problem": "Some distractors, here and in several other items, can be dismissed without having taken the course.",
+   "status": "fixed",
+   "change": "Replaced the quoted option and three other weak options in the same assessment with plausible half-practices, with feedback in step. The finding names no other items, so other modules were left alone."
+  },
+  {
+   "round": "blind answers",
+   "severity": "minor",
+   "where": "governance-and-distributed-leadership:assessment:1",
+   "problem": "The wrong options were the longest ones.",
+   "status": "fixed",
+   "change": "Shortened one wrong option."
+  }
+ ],
+ "couldNotVerify": [
+  "Unchanged lessons only sampled (delta review); external source links not re-fetched."
+ ]
+}

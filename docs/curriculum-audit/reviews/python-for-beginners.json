@@ -1,0 +1,122 @@
+{
+ "course": "python-for-beginners",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 25,
+  "educationalClarity": 20,
+  "practicalExercises": 15,
+  "assessmentQuality": 15,
+  "curriculumStructure": 10,
+  "capstoneQuality": 10,
+  "accessibilityPresentation": 5
+ },
+ "total": 100,
+ "rationale": {
+  "technicalAccuracy": "New split, dictionary-key and file claims run in CPython and hold; nothing false found in the lessons read.",
+  "educationalClarity": "Write mode, overwriting, f.write and the default read mode are now explained.",
+  "practicalExercises": "Self-check now says to restore 437 before checking, so correct code is not failed.",
+  "assessmentQuality": "Rewritten items are correct with matching feedback.",
+  "curriculumStructure": "Sound progression; nothing material.",
+  "capstoneQuality": "Numbers in brief, checks and test cases agree; realistic and testable.",
+  "accessibilityPresentation": "Clean formatting."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 93,
+   "findings": {
+    "critical": 0,
+    "major": 0,
+    "minor": 6
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 98
+  },
+  {
+   "round": "check of the corrections",
+   "total": 100
+  }
+ ],
+ "contentHash": "d748bb426b2268b8",
+ "reviewedContentHash": "194cb6fd98e0d3c2",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "dictionaries",
+   "problem": "A tuple that contains a list cannot be a key: {(1,[2]): 1} raises TypeError (unhashable type: 'list'), confirmed by running it.",
+   "status": "fixed",
+   "change": "Lesson says tuples of such values"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The capstone, its milestones and rubric refer to a 'main part' or 'main section', but no lesson explains how to separate it or mentions if __name__ == \"__main__\".",
+   "status": "fixed",
+   "change": "Project brief explains the main part and the __name__ guard"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "while-loops",
+   "problem": "The worked example of the while-loop lesson uses a for loop, so the lesson never shows a sentinel controlling a while loop.",
+   "status": "fixed",
+   "change": "Added sentence on when to use while"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "numbers-and-variables:exercise",
+   "problem": "The tests only compare final values, so typing hours = 7, minutes = 17, average_per_day = 62.4 passes all four, despite the stated rule.",
+   "status": "fixed",
+   "change": "Prompt tells the learner to check by changing total_minutes"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "working-with-text:assessment:0",
+   "problem": "Repeats parsing-lines:check:0 with the same string; final:9 likewise repeats the lesson's split(\" \") warning verbatim. Learners can pass by recall.",
+   "status": "fixed",
+   "change": "Module item uses \"x;;y;\".split(\";\"); final uses \"  hi all\".split(\" \") with feedback rewritten; outputs run in CPython"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "course",
+   "problem": "No lesson later teaches input() or reading a file with open(), so a learner who finishes cannot write a program that takes real data; open() appears only as a capstone stretch goal.",
+   "status": "fixed",
+   "change": "parsing-lines gained a section on open() (runnable example) and input()"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "numbers-and-variables:exercise",
+   "problem": "The tests expect the values for 437, so running with another number reports failures on correct code, and the prompt does not say so.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "parsing-lines",
+   "problem": "The new section uses write mode \"w\" and f.write without explaining either, and \"w\" silently replaces an existing study.txt on the learner's computer.",
+   "status": "fixed"
+  },
+  {
+   "round": "blind answers",
+   "severity": "minor",
+   "where": "working-with-text:assessment:4",
+   "problem": "Skipping empty words was keyed as needed, but the prompt gave no case that needs it.",
+   "status": "fixed",
+   "change": "The prompt now says a dash that stands alone must not be counted."
+  }
+ ],
+ "couldNotVerify": [
+  "Unchanged exercises were not rerun"
+ ]
+}

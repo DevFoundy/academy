@@ -1,0 +1,199 @@
+{
+ "course": "interactive-tutorial-authoring",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 25,
+  "educationalClarity": 20,
+  "practicalExercises": 15,
+  "assessmentQuality": 15,
+  "curriculumStructure": 10,
+  "capstoneQuality": 10,
+  "accessibilityPresentation": 5
+ },
+ "total": 100,
+ "rationale": {
+  "technicalAccuracy": "The repeated-Check behaviour now replies (run with a DOM stub) and the ICAP table and new sentence place selection under Active, matching the rest of the course.",
+  "educationalClarity": "The brief's evidence row now says who marks the typed sentence; explanations and the script description agree with the code.",
+  "practicalExercises": "The model brief and checklist no longer count selecting as Constructive; no remaining fault found.",
+  "assessmentQuality": "Weak distractors replaced with plausible ones and the passport key no longer gives the answer away; keys and feedback match.",
+  "curriculumStructure": "Outcomes, lessons and capstone line up; no remaining fault found.",
+  "capstoneQuality": "The rubric now has an Outcomes and alignment criterion that matches the brief's three tasks.",
+  "accessibilityPresentation": "Accessible script behaviour and guidance; real screen-reader output was not tested."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 83,
+   "findings": {
+    "critical": 0,
+    "major": 6,
+    "minor": 7
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 91
+  },
+  {
+   "round": "check of the corrections",
+   "total": 100
+  }
+ ],
+ "contentHash": "adb9a39fb52bd4e8",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "icap-framework",
+   "problem": "False. Chi & Wylie (2014) do not restrict who the partner is: it 'can be a peer, a teacher, a parent, or computer agent (assuming the computer agent responds in a content-relevant way)' (read from https://csi.asu.edu/wp-content/uploads/2018/01/ChiWylie2014ICAP.pdf). The lesson would make a designer rule out Interactive engagement with a conversational tutor, a live design choice in 2026.",
+   "status": "fixed",
+   "change": "Rewrote the Interactive sentence, the takeaway and the key-term definition."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "from-outcome-to-interaction",
+   "problem": "The designed interaction is selection only ('chooses Collect or Refuse, and for Refuse picks the rule'). Chi & Wylie state that selecting an answer from a menu is only Active because the learner does not generate a product (same PDF). The course's own definition of Constructive (generate output beyond what was presented) says the same, so the worked brief teaches learners to over-label menu choices as Constructive.",
+   "status": "fixed",
+   "change": "Worked brief now has learners type a one-sentence reason per refusal; decision, interaction, evidence and feedback rows updated to match."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "worked-build-accessible-question:exercise",
+   "problem": "Every press of Check counts, even with an unchanged selection. Run of the lesson script with a DOM stub: three presses (or Enter three times) on one wrong option gave attempts 1, then 2 with the worked example, then the question was abandoned, flagged for review and the answer revealed. Lesson conditions-and-triggers states the opposite design rule: a second press 'counts as another attempt only if the selection has changed'. Learners are told to copy this build for the capstone.",
+   "status": "fixed",
+   "change": "Added lastCounted guard, reset in render(), and one sentence of prose."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "timing-attempts-and-scoring",
+   "problem": "The course then uses exactly this design: the ShiftPal question has four options with three attempts (attempts-and-branching, worked build), and the capstone requires a third attempt for every question, including four-option ones. The lesson's own check answer allows only two attempts. A learner cannot tell which rule to follow.",
+   "status": "fixed",
+   "change": "Rewrote the attempt-limit paragraph."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "feedback-for-each-option:check:0",
+   "problem": "The keyed 'best' feedback gives away the full answer, against the same lesson's rule 'Do not give the full answer on a first wrong attempt if you want learners to try again' (a rule check:1 also tests). final:6's key ('...so it's £36.') does the same. The question does not say attempts are used up.",
+   "status": "fixed",
+   "change": "Rewrote both keyed options; check prompt unchanged."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "course",
+   "problem": "Many distractors are strawmen that can be rejected without the course, against its own warning that weak distractors make a question trivial. Others: \"That's a silly question; just keep going.\" (think-aloud-sessions:check:0), 'Move to the browser's address bar, ready for the next page' (keyboard-and-focus:check:1), 'A slide presentation exported as a video' (prototyping-and-tools:check:1). All 98 auto-scored items were answered correctly blind.",
+   "status": "fixed",
+   "change": "Replaced strawman distractors and their feedback across lesson, module and final items. Keys unchanged."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "tutorial-logic:assessment:3",
+   "problem": "Writing screen rules before the transition table, or the table before the rules, are both defensible; the capstone milestone lists them as 'variable table, completion rule and transition table first'. Only one order scores.",
+   "status": "fixed",
+   "change": "Merged into one ordered step; explain updated."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Forces variety for three outcomes, against choosing-interaction-types:assessment:2 ('repeat a type when it fits') and the lesson warning against one of every type for variety's sake.",
+   "status": "fixed",
+   "change": "Requirement now asks for a justified type per outcome, repeats allowed (weaker minimum than suggested fix, which still forced variety)."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The 'excellent' level requires a faster route for experienced learners, but 'Add diagnostic routing' is listed only as a stretch goal.",
+   "status": "fixed",
+   "change": "Reworded the excellent level."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The list omits criteria the course teaches: SC 1.2.5 (demo audio description), 3.3.2 and 2.5.8.",
+   "status": "fixed",
+   "change": "Added them to the capstone criteria list."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "keyboard-and-focus",
+   "problem": "No CSS is given. Without position rules, left/top are ignored and the empty buttons render as tiny blank boxes beside the image, not over the controls.",
+   "status": "fixed",
+   "change": "Added a style block to the snippet."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "timing-attempts-and-scoring",
+   "problem": "The warehouse ladder shows the answer after the second wrong attempt, so no question can be answered on a third or later try, yet the scoring rule and tests score 3, 4 and 6 tries.",
+   "status": "fixed",
+   "change": "Stated that tries carry over to the new label of the same type."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "state-and-variables",
+   "problem": "Later lessons call this 'step' (and count from 0 in the build), so code copied from here does not match nextStep.",
+   "status": "fixed",
+   "change": "Renamed currentStep to step, start value 0, in table and code."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "worked-build-accessible-question",
+   "problem": "Introduced by the correction. A second press of Check on the same option now does nothing at all: the status region is not rewritten, so a screen-reader or sighted user gets no response. Confirmed by a sandbox run. The course's own case study describes a learner who heard nothing and pressed again.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "feedback-that-teaches:assessment:0",
+   "problem": "The keyed best feedback supplies the answer in full. The same module teaches not to give the full answer on a first wrong attempt, and the two sibling items were rewritten for this reason. The scenario does not say attempts are used up.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "icap-framework",
+   "problem": "Chi and Wylie class choosing from a menu of given options as Active because nothing is generated. Limiting this to options that repeat the text suggests other selection tasks reach a higher mode.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "from-outcome-to-interaction",
+   "problem": "The revised brief collects a typed sentence but only shows a model reason for self-comparison, so the tutorial itself records no evidence that the rule was wrong.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "accessible-interactions:assessment:5",
+   "problem": "One of several distractors still rejectable without the course; others are \"It does not matter, as long as the feedback is visible\", \"Text stored as data is checked for factual errors by the browser.\" and \"Because accessibility rules require each status message to give a reason\".",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The rubric has six criteria and none judges whether the three to five outcomes are measurable and cover the three tasks, which the first requirement demands.",
+   "status": "fixed"
+  }
+ ],
+ "couldNotVerify": [
+  "The hotspot snippet was read, not rendered in a browser.",
+  "Screen-reader announcement behaviour was not tested with real assistive technology.",
+  "Chi and Wylie (2014) was not re-read by this reviewer; the menu-selection point relies on the quotation in the findings file and prior knowledge.",
+  "The unchanged middle lessons (interaction types, simulations, most of self-explanation) were only sampled."
+ ]
+}

@@ -1,0 +1,279 @@
+{
+ "course": "build-an-educational-tool-pilot",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 24,
+  "educationalClarity": 20,
+  "practicalExercises": 13,
+  "assessmentQuality": 13,
+  "curriculumStructure": 10,
+  "capstoneQuality": 10,
+  "accessibilityPresentation": 5
+ },
+ "total": 95,
+ "rationale": {
+  "technicalAccuracy": "Raised: fetch advice, breach timing and class-code labelling are fixed; one data-flow gap for single sign-on.",
+  "educationalClarity": "Raised: sign-in is now explained consistently across the access section, data model and integration lesson.",
+  "practicalExercises": "20 JavaScript and Python exercises run: each solution passes and each starter fails; the HTML exercise behaved the same under a replica of its checks. Access control still has no practice.",
+  "assessmentQuality": "Raised: named implausible distractors replaced; a length cue remains in two final items.",
+  "curriculumStructure": "Raised: access, sign-in and the capstone requirement now connect across modules.",
+  "capstoneQuality": "Raised: access requirement is in a milestone, a test case and the rubric, and the core path no longer needs stretch findings.",
+  "accessibilityPresentation": "Accessibility is taught and required, and formatting is clean."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 80,
+   "findings": {
+    "critical": 1,
+    "major": 10,
+    "minor": 8
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 89
+  },
+  {
+   "round": "check of the corrections",
+   "total": 95
+  }
+ ],
+ "contentHash": "eee239656e582076",
+ "reviewedContentHash": "13f6ec37a830b0c0",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "critical",
+   "where": "build-core-feature-with-tests:check:1",
+   "problem": "Keyed correct for 'Which make the core logic easier to test?'. Writing a regression test protects against the bug returning but does nothing to make logic easier to test; testability comes from design. A learner who selects only the pure-functions option is marked wrong (blind answer [2]).",
+   "status": "fixed",
+   "change": "Option 0 now passes inputs as arguments; feedback and explain updated; prompt unchanged."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "discovery-interviews-and-observation",
+   "problem": "The discovery lesson (and discovery:assessment:1) treats staff awareness as enough to interview children. Module 3 says interviews are evaluation activities needing parental consent plus the child's assent. A learner doing discovery first, as the course orders it, would interview pupils without either.",
+   "status": "fixed",
+   "change": "Added consent and assent to the lesson and assessment feedback."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "usability-and-readiness",
+   "problem": "The rehearsal puts real pupils on the tool before the readiness gate, but the gate is where 'DPIA signed off by the school', 'Safeguarding briefing completed' and 'Consent and withdrawal process live' are checked (quality-and-testing:assessment:5 orders rehearsal before gate). The same module says the tool processes personal data as soon as pupils use it.",
+   "status": "fixed",
+   "change": "Rehearsal needs school approvals first, or made-up accounts."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "lean-pilot-architecture:exercise",
+   "problem": "Real senders (fetch) are asynchronous. With an async send the solution's `!send(next)` sees a Promise, which is truthy, so every event is removed even when sending fails (run in node: queue length 0 after an async send returning false). Data loss is exactly what the outbox is meant to prevent, and the lesson never warns. It also never says a permanently rejected event would block the queue for good.",
+   "status": "fixed",
+   "change": "Added async, concurrent-flush and permanent-rejection note to the lesson."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "course",
+   "problem": "The course never says how a pupil is matched to learner-0042, how the teacher summary is restricted to that teacher, or how the API rejects requests from anyone who merely knows a class code. No lesson mentions API authorisation or teacher sign-in (searched), although the mini-DPIA relies on 'teacher view only' and the tool holds children's data. A learner could build a summary readable by any pupil with the code.",
+   "status": "fixed",
+   "change": "Added 'Who can see what' section and a capstone requirement."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "privacy-by-design-mini-dpia",
+   "problem": "COPPA binds operators of websites and online services (16 CFR 312.3), not schools. A tool builder reading this would think it is the school's law, when the duty may be their own. The amended COPPA rule (compliance date April 2026) is not mentioned.",
+   "status": "fixed",
+   "change": "Rewrote the US sentence."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "safeguarding-consent-ethics-procurement",
+   "problem": "The note is about AI that writes feedback or judges pupils' answers. AI Act Annex III point 3(b) also lists AI used to evaluate learning outcomes, including when they steer the learning process (checked at artificialintelligenceact.eu/annex/3). The narrower summary suggests a formative feedback tool is out of scope.",
+   "status": "fixed",
+   "change": "Replaced the narrow summary."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "pilot-design:assessment:2",
+   "problem": "The accepted answers need the identifier in 'amberMargin', which appears nowhere in the question or snippet. A logically correct answer with another reasonable name (for example threshold + margin, or !allGatesPass) is rejected; both were typed in the blind pass.",
+   "status": "fixed",
+   "change": "Variable names added to the prompt."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "evaluation:assessment:1",
+   "problem": "The accepted answers need the identifier in 'comparisonPost - comparisonPre', which appears nowhere in the question or snippet. A logically correct answer with another reasonable name (for example threshold + margin, or !allGatesPass) is rejected; both were typed in the blind pass.",
+   "status": "fixed",
+   "change": "Variable names added to the prompt."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "decisions-and-iteration:assessment:3",
+   "problem": "The accepted answers need the identifier in 'failedGates.length > 0', which appears nowhere in the question or snippet. A logically correct answer with another reasonable name (for example threshold + margin, or !allGatesPass) is rejected; both were typed in the blind pass.",
+   "status": "fixed",
+   "change": "Array described in the prompt."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "The core path skips deliverables 5 and 6 (usability test, pilot run), but the rubric row 'Quality assurance and pilot operations' has one scale requiring usability testing, monitoring, support and incident logging. A learner who follows the core path correctly can only be marked 'developing' on it.",
+   "status": "fixed",
+   "change": "Added core-path wording to all three levels."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "data-model-and-event-logging",
+   "problem": "Not true: the sample inventory lists learnerId, classCode, itemId, answerChoice and email. It has no sessionId, siteId, timestamp or correct.",
+   "status": "fixed",
+   "change": "Sentence now tells the learner to add them."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "data-model-and-event-logging",
+   "problem": "Other events serve 'misconception-summary', 'completion-rate' and 'teacher-uses-summary', none of which is an indicator in the logic model, while 'lessons-adapted' has no listed source. This contradicts the traceability rule being taught.",
+   "status": "fixed",
+   "change": "Serves may name an indicator, tool function or pilot question, each defined; objective, takeaway, key term, summary and requirement aligned."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "data-model-and-event-logging",
+   "problem": "The course's example codes, 7F-K2Q and 7F, contain the class name.",
+   "status": "fixed",
+   "change": "Now K7Q-M4X, including exercise test data."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "usability-and-readiness",
+   "problem": "The example code given, 7F-K2Q, contains none of O, 0, I or 1.",
+   "status": "fixed",
+   "change": "Rehearsal example uses 7O-I10."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "monitoring-and-incidents:exercise",
+   "problem": "A class with no sessions in a week produces no row, so the quietest class vanishes from the report. The worked example shows 8B with 0 as a row, and spotting non-use is the monitoring question.",
+   "status": "fixed",
+   "change": "Lesson says a real report starts from the class list."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "onboarding-training-and-support:exercise",
+   "problem": "Elsewhere the course says to tell the school about a possible breach immediately or without undue delay.",
+   "status": "fixed",
+   "change": "Changed to immediately in table and exercise."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "integration-and-feature-flags",
+   "problem": "A 50% hash rollout does not give halves with pilot numbers: for classes 7A to 7H the lesson's fnv1a puts 6 of 8 on for 'feedback-v2' and 2 of 8 for 'hints-ab' (run in node).",
+   "status": "fixed",
+   "change": "Added random-list assignment sentence."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "reporting-and-communication:assessment:3",
+   "problem": "Only 'indirect' is accepted; 'jigsaw' identification is an established term (used by the UK ICO) for exactly this definition.",
+   "status": "fixed",
+   "change": "Added 'jigsaw' to accept."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "onboarding-training-and-support:exercise",
+   "problem": "The correction changed the table and the pair to \"immediately\", but the explanation of the same exercise still says \"the same day\", contradicting both.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "monitoring-and-incidents",
+   "problem": "The data model now says class codes are random, such as K7Q-M4X, but this example, the usage exercise data and others still use form-group names (7F, 7G, 8B) as class codes, the exact thing the correction set out to remove.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "lean-pilot-architecture",
+   "problem": "The new access-control section introduces a per-pupil joining code that appears nowhere else: the integration lesson still says pupils sign in with a class code or single sign-on, and the data model and inventory have no joining code. It also checks class access only, not that a pupil writes under their own id.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The new requirement is not reflected in any milestone check, test case or rubric level, and no quiz or exercise practises it.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "lean-pilot-architecture",
+   "problem": "A fetch call resolves even for HTTP 401 or 500, so a send that returns the Response object is truthy and the event is still deleted. The advice does not say send must return response.ok and catch network errors.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The quality milestone says the usability test and rehearsal are stretch goals on the core path, yet this check still requires rated findings from them.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "monitoring-and-incidents:check:1",
+   "problem": "Several items have distractors no learner would choose (also \"Remove the school from the pilot\", \"A 90-page manual to read before the first lesson\", \"The tool's marketing plan\"), so they test little.",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "lean-pilot-architecture",
+   "problem": "The single sign-on route would give the server a school account identifier, but the data inventory, mini-DPIA extract and data model list only the joining code hash, and nothing says how a sign-on identity maps to learnerId.",
+   "status": "fixed",
+   "change": "Pilot sign-in is now the joining code. Single sign-on is described as another route whose identifier must be mapped to learnerId and added to the inventory, DPIA and data model."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Access control is now required and tested in the capstone, but no lesson check, quiz or exercise practises it.",
+   "status": "fixed",
+   "change": "Added a module quiz question on the server refusing another class's summary."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "final:0",
+   "problem": "The key is about three times as long as the other options and the only nuanced one, so it can be picked without the course. final:12 has the same cue, and a few distractors elsewhere remain implausible (for example 'A pilot does not need to follow privacy law').",
+   "status": "fixed",
+   "change": "final:0 and final:12 keys shortened and wrong options lengthened; privacy-law option made more plausible."
+  }
+ ],
+ "couldNotVerify": [
+  "Legal sources (FTC rule, AI Act annex) checked from knowledge, not reopened.",
+  "Teaching code blocks outside exercises were read, not executed.",
+  "The HTML exercise's checks were replicated in Python, not run through the app's DOM grader."
+ ]
+}

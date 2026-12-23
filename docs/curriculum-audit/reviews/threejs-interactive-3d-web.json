@@ -1,0 +1,530 @@
+{
+ "course": "threejs-interactive-3d-web",
+ "reviewer": "AI review, by a reviewer separate from the one who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "full first review, then a check of the corrections by the same reviewer",
+ "scores": {
+  "technicalAccuracy": 24,
+  "educationalClarity": 18,
+  "practicalExercises": 14,
+  "assessmentQuality": 14,
+  "curriculumStructure": 9,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 5
+ },
+ "total": 93,
+ "rationale": {
+  "technicalAccuracy": "Every fault raised so far is corrected and holds up when run. One frame-loop snippet leaves out the calls that make the marble's picture follow the simulation.",
+  "educationalClarity": "Accurate, well ordered and frank about gotchas. The two-axis steering, level cells and pause handling now join up as printed; the Module 4 frame loop still does not quite join the Module 2 one.",
+  "practicalExercises": "All 15 official solutions and the differently written correct ones pass; every rule-breaking solution from the first review now fails.",
+  "assessmentQuality": "The wrong key, the two-answer order question and the misfiled item are settled, with plausible distractors and little length cue.",
+  "curriculumStructure": "Tilt, hole detection and automated tests are now taught before the capstone, though the last lesson carries a lot.",
+  "capstoneQuality": "Requirements are taught, the time is realistic, and the unit tests and the browser script now run separately as described. It remains a large build for one capstone.",
+  "accessibilityPresentation": "Key handling, focus, inert menus, fallback text and announcements now agree with each other."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 75,
+   "findings": {
+    "critical": 1,
+    "major": 19,
+    "minor": 24
+   }
+  },
+  {
+   "round": "check of the corrections",
+   "total": 91,
+   "findings": {
+    "critical": 0,
+    "major": 1,
+    "minor": 7
+   }
+  },
+  {
+   "round": "second check",
+   "total": 93,
+   "findings": {
+    "critical": 0,
+    "major": 0,
+    "minor": 1
+   }
+  }
+ ],
+ "contentHash": "35b861945118db6e",
+ "reviewedContentHash": "7cae742abbf7ea5a",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "critical",
+   "where": "levels-from-data:check:0",
+   "problem": "Wrong key. In r187 the first render uploads the whole instanceMatrix array whether or not needsUpdate is set, so build code that calls setMatrixAt before the first draw and forgets the flag renders correctly. Run in headless Chrome with three 0.187.0: three instances set to x=-3,0,3 and drawn with no needsUpdate appeared at -3, 0 and 3, identical to the run with the flag. The flag only matters for changes made after a first draw. The feedback ('never uploaded, so instances keep identity transforms') and the first Common mistakes bullet teach the same falsehood. None of the other options is the cause either.",
+   "status": "fixed",
+   "change": "Chrome, three 0.187.0: three instances set before the first draw appear in place with and without needsUpdate; changes after a first draw are lost without it. Source: the InstancedMesh constructor fills identity matrices. Prompt kept; key is now setMatrixAt, needsUpdate is a distractor; options, feedback and explanation rewritten."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "levels-from-data",
+   "problem": "Same error as check:0: matrices set before the first draw are uploaded without the flag (run in Chrome, see check:0). Only later changes are lost.",
+   "status": "fixed",
+   "change": "Same proof. Mistake bullet, code comment, key term, takeaway and final-exam explanation corrected."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "levels-from-data",
+   "problem": "The lesson's own example level cannot be won. A flood fill from S that treats walls and holes as blocked, exactly as the lesson defines it further down, never reaches G, nor the gems at row 3 col 7 and row 5 col 4 (run in Node). Every route is cut by the holes at (1,7), (3,4) and (5,1). A learner who writes the recommended test sees the model level fail.",
+   "status": "fixed",
+   "change": "Flood fill: old goal unreachable. Fourth line is now #*.....*#. Won in headless Chrome by a tilt-only bot using the course's own blocks: levelComplete, 4/4 gems, 0 falls, 32.7 s game time."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "resize-and-pixel-ratio",
+   "problem": "Added to the project from lesson 1, as the lesson asks, the example does not work. Lesson 1's renderer.setSize(innerWidth, innerHeight) has already written inline width and height on the canvas, and inline styles beat '#stage canvas { width: 100% }'. Passing false later does not remove them. Run in Chrome: with the stage narrowed to 400x420 the buffer became 400x420 but the canvas stayed 800x600 on screen, so the picture is stretched and overflows.",
+   "status": "fixed",
+   "change": "Reproduced (400x420 stage, 800x600 canvas). Learner is told to delete the lesson 1 setSize line. Corrected blocks: canvas CSS size, buffer and stage all 400x420."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "resize-and-pixel-ratio",
+   "problem": "The canvas goes blank while the stage is being resized. ResizeObserver callbacks run after requestAnimationFrame callbacks and before paint, and setSize clears the drawing buffer, so the frame just drawn is wiped. Run in Chrome with a setAnimationLoop loop: on each resized frame the canvas pixel read just before paint was (0,0,0,0). Rendering at the end of the callback restored it.",
+   "status": "fixed",
+   "change": "Reproduced blank pixel. resize() now renders last; pixel alpha 255 on every resized frame. Same change in the CSS2D example."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "keyboard-pointer-actions",
+   "problem": "This window-level handler calls preventDefault on bound keys whatever has focus. Run in Chrome with the lesson's own bindings: Space on a focused Resume button no longer clicks it, and typing 'pad and' into a text input gives 'n'. It breaks the promise in html-hud-and-css2d that Enter, Space and Tab 'all work with no extra code', and naming a save file. It also ignores ctrlKey and metaKey, so it cancels page-cancellable shortcuts such as Ctrl/Cmd+P, +A and +D, against the lesson's own warning about browser shortcuts.",
+   "status": "fixed",
+   "change": "Handler skips Ctrl/Meta/Alt and focused controls, except Escape. Chrome: Space clicks Resume, text box receives 'pad and', Ctrl+A not prevented, A on canvas prevented, Escape latched. Module 5 now ignores other game keys off the playing screen."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "html-hud-and-css2d",
+   "problem": "Canvas fallback content depends on canvas support, not on WebGL. Run in Chrome with WebGL disabled: the renderer threw and the fallback text was not displayed. With WebGL working, the same sentence is in the accessibility tree inside the canvas, so a screen reader user can be told the game failed when it is running. The HTML standard says the element represents its fallback content where canvas support or scripting is disabled (https://html.spec.whatwg.org/multipage/canvas.html). Module 6 narrows this to 'very old browsers' but never corrects the text.",
+   "status": "fixed",
+   "change": "Fallback text not shown with WebGL disabled; now text true in both cases, canvas has an accessible name (seen in the accessibility tree), and a #no-webgl message exists in the markup. Glossary term, quiz feedback, Module 6 and capstone aligned."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "performance-budgets",
+   "problem": "The course never says to set renderer.shadowMap.enabled = true; a search of the whole file finds only autoUpdate and needsUpdate. It is off by default. Run in Chrome: with castShadow and receiveShadow set as in buildWalls there was no shadow; adding the one line produced it. The official guide calls it 'the first thing we need to do' (https://threejs.org/manual/pages/shadows.html). The capstone asks for a shadows setting.",
+   "status": "fixed",
+   "change": "Reproduced. shadowMap.enabled now opens the shadows section, plus a mistake bullet and a note in levels-from-data. sun.castShadow=false drops the extra pass (draw calls 5 to 3)."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "scenes-loading-disposal",
+   "problem": "The function leaks for the levels this course builds. InstancedMesh owns GPU buffers for instanceMatrix and instanceColor that are freed only by its own dispose() (https://threejs.org/docs/pages/InstancedMesh.html). Run in Chrome: four load, draw, disposeLevel cycles left 2, 4, 6, 8 live WebGL buffers, while info.memory.geometries read 0 each time; adding mesh.dispose() stopped the growth. So the recommended renderer.info.memory check cannot see the leak, and no later lesson mentions the call. The function also tests only sharedMaterials (never defined), so the 'shared tile geometry' recommended below it would be disposed.",
+   "status": "fixed",
+   "change": "disposeLevel rewritten with a shared Set, InstancedMesh.dispose and skeleton disposal. Chrome: live buffers constant at 4 and textures 0 over four cycles, shared assets never disposed. Rule repeated in levels-from-data; info.memory limit stated."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "collision-detection-response",
+   "problem": "A THREE.Ray has no end. Run in Node with three 0.187.0: a 0.2 m move aimed at a wall 10 m away returned a hit at x = 10. As written, a bullet hits everything ahead of it at once.",
+   "status": "fixed",
+   "change": "Ray to a wall 10 m ahead returns a hit at x=10. Distance check and box growth added."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "levels-from-data:exercise",
+   "problem": "The goal rule and the missing-start rule are untested. Solutions with no goal check at all, with missing starts accepted, or with neither rule pass all eight tests (run). A missing start is the failure the lesson warns about most.",
+   "status": "fixed",
+   "change": "Added missing start, missing goal, two goals, and exact wall order and coordinates. Altered solutions now fail."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "scenes-loading-disposal:exercise",
+   "problem": "Only a shared geometry is tested. A solution that disposes shared materials and shared textures repeatedly, and one that disposes a geometry listed in keep, both pass all five tests (run).",
+   "status": "fixed",
+   "change": "Added shared material, shared texture, kept geometry and kept texture tests. Also see extra: the official solution broke its own rule."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "resize-and-pixel-ratio:exercise",
+   "problem": "The only budget test has the answer 1, where sqrt(1) = 1. These wrong solutions pass (run): set the ratio to 1 when over budget; leave out Math.sqrt; compare area * ratio instead of area * ratio squared.",
+   "status": "fixed",
+   "change": "Budget test now expects 1.5; added the sqrt(2) case. All three wrong solutions fail."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "object3d-hierarchy:exercise",
+   "problem": "No test combines scale with a non-zero position, or scales z. A solution that translates before it scales, and one that never scales z, pass all five tests (run). The order scale, rotate, translate is the point of the exercise.",
+   "status": "fixed",
+   "change": "Added scale plus translation plus z test. Both wrong solutions fail."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "collision-detection-response:exercise",
+   "problem": "The centre-inside rule is untested: a solution without it sets position and velocity to NaN and passes. A solution that ignores y throughout, so a marble far above a wall still collides, also passes all five tests (run).",
+   "status": "fixed",
+   "change": "Added centre-inside and high-above tests. Both wrong solutions fail."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "loop-timing-scenes:assessment:4",
+   "problem": "Two orders are right. Hiding the overlay after the switch and then disposing level 1 leaks nothing and shows no blank frame, but is marked wrong. The lesson's enterLevel does not mention an overlay, so nothing taught settles it.",
+   "status": "fixed",
+   "change": "Two orders were valid. Dispose and hide merged into one step; explanation says either may come first."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "accessible-3d-games:exercise",
+   "problem": "Keyed 'Attention and interruptions', but the lesson defines aria-live as speech for screen readers, so 'Vision and reading' is the better answer and is marked wrong. W3C's Understanding page for status messages names blind and low vision screen reader users first (https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html). The exercise's own explanation says the item helps people who 'follow the game through a screen reader'.",
+   "status": "fixed",
+   "change": "aria-live item moved to Vision and reading. The suggested replacement (combined messages) would be ambiguous too, so used 'The level timer stops while any menu is open'."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "The course never shows a Playwright script, a node --test file or a window.__game hook; each is only named in the last lesson and the brief. Hole detection and turning tilt into acceleration are not taught either, and they are core rules. A learner cannot do these from the course, yet they are requirements, test cases and a rubric row.",
+   "status": "fixed",
+   "change": "Added tilt to acceleration (Module 2), hole test by tile (Module 5), and a node --test file, window.__game and a Playwright script (last lesson). All were extracted from the course and run: unit tests 2/2, smoke script passes, marble falls at the hole edge and respawns."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "raycaster-picking",
+   "problem": "Suggesting Tab as a game key contradicts keyboard-pointer-actions, which leaves Tab free so that keyboard users can move out of the game. Binding it risks a keyboard trap (https://www.w3.org/WAI/WCAG22/Understanding/no-keyboard-trap.html).",
+   "status": "fixed",
+   "change": "Tab replaced by Q and E, with Tab left for focus."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "object3d-hierarchy",
+   "problem": "The paragraph contradicts itself. getWorldPosition updates the object and its ancestors, as its last sentence says and as a run confirmed: a rotated sweep gave (4, 3, -3.2) with no manual update. The 'call it first' advice, and the takeaway 'update matrices first if you read before rendering', apply only to reading matrixWorld directly.",
+   "status": "fixed",
+   "change": "Source: getWorldPosition calls updateWorldMatrix(true, false). Paragraph, objective, mistake bullet and takeaway aligned."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "resize-and-pixel-ratio",
+   "problem": "In r187 setPixelRatio also calls setSize(_width, _height, false) at once (three.module.js), so the example resizes the buffer twice.",
+   "status": "fixed",
+   "change": "Source confirms setPixelRatio calls setSize. Text and code changed; called only when the ratio changed."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "render-loop-and-timer",
+   "problem": "With the THREE.Timer pattern just taught, a second update with the same timestamp gives a delta of 0 (run), so motion does not double. The cost is a duplicated update and render.",
+   "status": "fixed",
+   "change": "A second Timer update with the same timestamp gives delta 0. Bullet rewritten."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "render-loop-and-timer:exercise",
+   "problem": "Reading input before timer.update is equally correct, as neither uses the other, but it is marked wrong. The lesson never shows input in its frame callback.",
+   "status": "fixed",
+   "change": "Prompt now says to start with time, then input."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "scenes-cameras-renderers:assessment:0",
+   "problem": "Steps 4 and 5 need not happen in that order. In Chrome, rendering first and appending the canvas afterwards displayed the frame.",
+   "status": "fixed",
+   "change": "Render before append works. Prompt says 'the order this course uses'; explanation no longer claims necessity."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "collision-detection-response",
+   "problem": "Smaller steps make this rarer but do not handle it: once the centre is inside, the function returns false every step (run) and the marble is never pushed out.",
+   "status": "fixed",
+   "change": "Comment corrected; text gives the speed cap (move less than the radius per step) that prevents it."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "gamepad-and-pointer-lock",
+   "problem": "actions.press does not exist in the previous lesson's code, which has a pressed Set, or in the exercise's createActionMap.",
+   "status": "fixed",
+   "change": "Now pressed.add('pause')."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "keyboard-pointer-actions",
+   "problem": "Module 3 uses a variable named canvas that the learner's project does not have. Lesson 1 lets the renderer create its canvas, module 5 adds a second one as #game, and only module 6 shows new WebGLRenderer({ canvas }).",
+   "status": "fixed",
+   "change": "const canvas = renderer.domElement added at first use; Module 5 says to pass #game and delete appendChild."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "keyboard-pointer-actions:check:0",
+   "problem": "The question asks how to show the right letter, and neither the key nor the lesson says how to find it.",
+   "status": "fixed",
+   "change": "MDN: getLayoutMap is experimental and not in every browser. Lesson and explanation say how to find the letter, with a fallback."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "game-state-and-screens",
+   "problem": "The browser does not move focus between buttons with arrow keys; Tab does that. Arrow movement needs script.",
+   "status": "fixed",
+   "change": "Text now says Tab moves focus and arrow keys need code."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "html-hud-and-css2d",
+   "problem": "Labels cover the pause menu. CSS2DRenderer gives each label a z-index of 1 or more, and neither the label layer nor the menu sets one. Run in Chrome with the real renderer: the label was on top of the menu, even when the layer was inserted before the HUD.",
+   "status": "fixed",
+   "change": "zIndex 0 and insertion before the HUD. The menu covers the label in a headless screenshot."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "html-hud-and-css2d",
+   "problem": "aria-label is not allowed on a div with no role, and browsers and screen readers may ignore it. The dialog also claims aria-modal='true' although nothing makes the rest of the page inert, so Tab can leave it.",
+   "status": "fixed",
+   "change": "role=group on the HUD; inert on the canvas and HUD while the menu is open. Shift+Tab from the menu did not reach the canvas."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "accessible-3d-games",
+   "problem": "After the catch, renderer is null, and the course's loop calls renderer.setAnimationLoop and renderer.render, which would throw. The example shows no guard.",
+   "status": "fixed",
+   "change": "Guard added around setAnimationLoop, with a note about other uses. No exception with WebGL disabled."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "debugging-and-shipping",
+   "problem": "The code uses a static import, so every player downloads lil-gui. Only the panel is conditional.",
+   "status": "fixed",
+   "change": "Dynamic import inside the debug check."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "game-state-and-screens:exercise",
+   "problem": "A machine that runs the enter hook before it switches state passes every test (run).",
+   "status": "fixed",
+   "change": "Added test; enter-before-switch now fails."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "keyboard-pointer-actions:exercise",
+   "problem": "Not tested: a clear() that also empties the latched presses passes (run).",
+   "status": "fixed",
+   "change": "Added test; clearing latched presses now fails."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "html-hud-and-css2d:exercise",
+   "problem": "The lower z limit is not tested: a solution that checks only z <= 1 passes (run).",
+   "status": "fixed",
+   "change": "Added near-plane test; upper-limit-only solution fails."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "course",
+   "problem": "Out of date: r188 was released on 21 December 2026 (https://github.com/mrdoob/three.js/releases), npm latest is 0.188.0, and https://threejs.org/build/three.core.js says REVISION = '188'. The pin to 0.187.0 is still fine.",
+   "status": "fixed",
+   "change": "Did not check the r188 release itself; note now says the live site follows the newest release, which stays true."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "An internal note shown to learners, who cannot open that folder.",
+   "status": "fixed",
+   "change": "Sentence deleted."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Ten hours looks short for three inputs, nine screens and settings features, three designed levels, unit tests and a browser test, given that several parts are not taught. This is a judgement, not a measurement.",
+   "status": "fixed",
+   "change": "Set to 1200 minutes, the middle of the reviewer's range. A judgement, not a measurement. The course total rises to about 27.5 h, so the catalog needs rebuilding."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "procedural-animation-easing:exercise",
+   "problem": "No test checks an actual damped value. A damp that ignores lambda (1 - Math.exp(-dt)) and one that jumps to the target whenever dt > 0 both pass all seven tests (run). So does a tween that ignores its ease argument, because every test passes easeOutCubic.",
+   "status": "fixed",
+   "change": "Added value tests for damp (two lambdas) and a linear ease. Wrong solutions fail."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "gamepad-and-pointer-lock:exercise",
+   "problem": "Rejects a correct solution. Taking the direction with Math.atan2, Math.cos and Math.sin gives r.x of about 6e-17, so the 'full deflection' test fails (run). In the other direction, a solution with 0.95 - 0.15 hardcoded passes, because every test uses 0.15 and 0.95.",
+   "status": "fixed",
+   "change": "Tolerance added, plus a case with other limits. The atan2 solution passes; hardcoded limits fail."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "raycaster-picking:exercise",
+   "problem": "Every test uses groundY = 0. A solution that ignores groundY when it computes t passes (run).",
+   "status": "fixed",
+   "change": "Added groundY = 4 test; ignoring groundY fails."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "first-scene:exercise",
+   "problem": "y is never checked for a non-zero vector: a normalize that always returns y: 0 passes. So does an orbitPosition that ignores the sign of pitch (run).",
+   "status": "fixed",
+   "change": "normalize now checked on x, y and z; negative pitch test added. Wrong solutions fail."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "keyboard-pointer-actions",
+   "problem": "The page the lesson cites does not say this. It explains only that a canvas needs a tabindex to receive key events (https://threejs.org/manual/pages/tips.html).",
+   "status": "fixed",
+   "change": "Read the manual page: it only explains tabindex. Claim about a recommendation removed."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "major",
+   "where": "scenes-loading-disposal:exercise",
+   "problem": "The official solution disposed a kept material's texture when another material used it too, against its own prompt.",
+   "status": "fixed",
+   "change": "Solution fixed, prompt clarified, test and hint added."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "critical",
+   "where": "levels-from-data:check:0",
+   "problem": "Reader's doubt about needsUpdate.",
+   "status": "fixed",
+   "change": "Settled by finding 0."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "major",
+   "where": "loop-timing-scenes:assessment:4",
+   "problem": "Reader's doubt about dispose and overlay order.",
+   "status": "fixed",
+   "change": "Settled by finding 15."
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "debugging-and-shipping",
+   "problem": "New. The lesson tells learners to run plain 'node --test' and puts the Playwright script in test/. Node's runner executes every .js, .mjs and .cjs file under a folder named test, so it also runs the browser script. Run in Node 26 with the lesson's layout: the two unit tests passed, test/smoke.mjs was run as a third test and failed, and the command failed. It passes only when the browser is installed and the local server is up, so the capstone check 'node --test passes' breaks once the smoke script is added.",
+   "status": "fixed",
+   "change": "Script renamed to e2e/smoke.mjs, with the reason. Run headless in a project laid out as the course describes: node --test gives 2 pass, 0 fail; node e2e/smoke.mjs against python3 -m http.server 8000 exits 0. With the old layout and the server down, node --test fails. Playwright and three were local copies (nothing was installed), so the npm install, browser install and CDN steps were not run."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "debugging-and-shipping",
+   "problem": "New. The stepper caps steps and drops the backlog, so a long dt is mostly lost: with a 1/60 step and a cap of 5, advance(1) ran 5 of 60 steps (run). A test calling step(2) moves the game by 0.083 s.",
+   "status": "fixed",
+   "change": "step(dt) now loops over single fixed steps. step(1) at full tilt moved the marble 0.81 m, not five steps' worth."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "collision-detection-response",
+   "problem": "New. At exactly that speed the claim fails. Run with the lesson's resolver: a marble touching a wall at x = 0.75 and moving at 15 m/s lands with its centre on the face, the distance is 0, and the resolver returns false.",
+   "status": "fixed",
+   "change": "Wording changed to 'less than' and 'below 15 m/s'. Confirmed with three r187: contact at 15 m/s is not resolved, at 14.9 it is."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "game-state-and-screens",
+   "problem": "New text leaves a gap. Module 2 says fixed steps consume input actions, and no steps run while paused. Followed as written, Escape in the pause menu does not close it; it stays latched, and the first step after Resume pauses the game again. clear() keeps latched presses too. Reasoned from the code, not run.",
+   "status": "fixed",
+   "change": "The frame callback consumes pause and sends pause or resume; entering playing clears latched presses; the Module 2 table agrees. Headless: Escape alternates paused and playing, with no re-pause after resuming."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "fixed-step-gameplay",
+   "problem": "New. Module 3's readSteer returns one number for left and right, and its gamepad function returns { x, y }. With the printed code, steer.x is undefined and the acceleration is NaN. One sentence in Module 3 mentions the two-axis version but does not show it.",
+   "status": "fixed",
+   "change": "Module 3 now prints a two-axis readSteer returning { x, z }, and says how the gamepad's y maps to z. Run in the headless game: S gives { x: 0, z: 1 }."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "levels-from-data",
+   "problem": "buildWalls and the new tileAt need level.cells with a type, col and row, but the lesson's only parser, the exercise, returns walls, holes and gems with no cells. The new text says only 'if level.cells holds every cell'.",
+   "status": "fixed",
+   "change": "The lesson shows the lines that add cells to the exercise parser's result. The headless game was built from that parser; the level is still won, 4/4 gems, 0 falls."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "html-hud-and-css2d",
+   "problem": "Missed in my first review. For a point behind the camera, project() mirrors x and y: a point to the right and behind gave x = -0.86, against +0.86 in front (run). An arrow built as described points the wrong way.",
+   "status": "fixed",
+   "change": "Mirroring confirmed. The suggested test 'z above 1' is also true beyond the far plane, where nothing is mirrored (run), so the text tests the camera-space z instead."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "scenes-loading-disposal",
+   "problem": "Missed in my first review. GLTFLoader decodes textures with ImageBitmapLoader in most browsers, and the manual says ImageBitmap.close() must be called by the application, because Texture.dispose() can't (https://threejs.org/manual/pages/how-to-dispose-of-objects.html). The function never closes them.",
+   "status": "fixed",
+   "change": "Manual confirms ImageBitmap.close() is the application's job, and r187 GLTFLoader uses ImageBitmapLoader. Sentence added, with optional chaining for missing data. Not run: no model file."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "game-state-and-screens",
+   "problem": "Missed in my earlier checks. This frame loop replaces the Module 2 loop but drops savePreviousState() and syncVisuals(alpha), and the exercise's stepper calls neither. As printed the marble's mesh is never moved. If the learner adds only syncVisuals, prev stays at its first value and the mesh jumps between there and the real position on a 144 Hz display (run with the course's stepper).",
+   "status": "fixed",
+   "change": "The frame loop saves the previous state before each step and calls syncVisuals(alpha), and the lesson names the stepper."
+  }
+ ],
+ "needsHuman": [
+  {
+   "where": "html-hud-and-css2d and accessible-3d-games",
+   "why": "Canvas naming, fallback text, inert and dialog advice was checked only in Chrome's accessibility tree, not with a real screen reader."
+  }
+ ],
+ "executed": [
+  "All 15 coding exercises in Node 26: every official solution passes and every starter fails; at least two altered wrong solutions for each, and at least one differently written correct solution for each (one correct solution is rejected, in gamepad-and-pointer-lock)",
+  "three 0.187.0 in Node: signal tower positions, getWorldPosition, Ray.intersectBox, invisible raycast, clip duration, action caching, LoopOnce ending, MathUtils.damp, Timer, the lesson resolver",
+  "three 0.187.0 in headless Chrome (SwiftShader): instancing with and without needsUpdate, shadows with and without shadowMap.enabled, live GPU buffers after disposeLevel, lesson 1 plus lesson 3 resizing, blanking in ResizeObserver, lil-gui and mergeGeometries exports, the lesson keydown handler, accessibility tree, renderer failure with WebGL disabled, render before append, CSS2DRenderer label layer over the pause menu, as taught and as fixed",
+  "Flood fill of the example level; answer length and select-all counts",
+  "r187 source read for Timer, setPixelRatio, context loss, CSS2DRenderer visibility and InstancedMesh disposal"
+ ],
+ "notChecked": [
+  "Real gamepad, Pointer Lock and touch: no hardware, and headless only",
+  "Screen reader speech: only the Chrome accessibility tree was read",
+  "glTF loading and crossfades on a real model: no model file; the API calls were read, not run",
+  "Context loss and restore: source read, not run",
+  "Firefox and Safari behaviour",
+  "The capstone as a whole was not built; the time finding is a judgement",
+  "Manual and docs pages were read as served now (r188), not as they were at r187",
+  "Of the MDN and other non-three.js resource links, none was opened"
+ ]
+}

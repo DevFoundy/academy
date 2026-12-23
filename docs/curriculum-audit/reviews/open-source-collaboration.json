@@ -1,0 +1,400 @@
+{
+ "course": "open-source-collaboration",
+ "reviewer": "AI review, by a reviewer separate from the one who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "full first review, then a check of the corrections by the same reviewer",
+ "scores": {
+  "technicalAccuracy": 24,
+  "educationalClarity": 19,
+  "practicalExercises": 14,
+  "assessmentQuality": 14,
+  "curriculumStructure": 9,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 5
+ },
+ "total": 94,
+ "rationale": {
+  "technicalAccuracy": "The force-push, reflog, partial clone, AGPL, LGPL, Apache and Actions statements now match the manuals, licence texts and my runs. One incomplete statement about default files remains.",
+  "educationalClarity": "The lease lab and --force-if-includes no longer conflict, the model PR is possible, and the secret response order is consistent.",
+  "practicalExercises": "All 10 official solutions pass, all 11 wrong solutions from my review now fail, and the correct alternatives pass. The worktree setup lacks mkdir -p.",
+  "assessmentQuality": "The contradictory, ambiguous and incomplete questions are repaired. One final question's key still stands out by length.",
+  "curriculumStructure": "Logical order and correct cross-references; the worktree demonstration can now be run.",
+  "capstoneQuality": "The versioning criterion can now be shown with two releases, and labels are covered. Adding a CI badge is required but not taught.",
+  "accessibilityPresentation": "Clean structure and plain language; shortened output is now marked."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 83,
+   "findings": {
+    "critical": 0,
+    "major": 15,
+    "minor": 19
+   }
+  },
+  {
+   "round": "check of the corrections",
+   "total": 94,
+   "findings": {
+    "critical": 0,
+    "major": 0,
+    "minor": 4
+   }
+  }
+ ],
+ "contentHash": "372619700abf7929",
+ "reviewedContentHash": "69744236506338cf",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "how-open-source-works:assessment:0",
+   "problem": "Understates the duty in the one setting where engineers get it wrong. The scenario is a SaaS product built on a modified AGPL library. AGPL-3.0 section 13 requires offering 'the Corresponding Source of your version', and section 5(c) licenses 'the entire work, as a whole' (https://opensource.org/license/agpl-3-0). The FSF says linking a GPL-covered library makes a combined work and the licence covers 'the whole combination' (https://www.gnu.org/licenses/gpl-faq.html#GPLStaticVsDynamic). The lesson's own table says the same. A learner who acts on the key would publish only the library. The key is still the best option offered, so this is not rated as a wrong key.",
+   "status": "fixed",
+   "change": "AGPL key, feedback, explanation and lesson paragraph now cover code combined with the library. Proof: AGPL-3.0 s.13 ('Corresponding Source of your version') and s.5(c) ('the entire work, as a whole'); GPL FAQ GPLStaticVsDynamic."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "force-with-lease-and-sign-off",
+   "problem": "Wrong check. Git tests whether the remote-tracking tip is reachable from a REFLOG entry of the local branch (https://git-scm.com/docs/git-push), not from the branch's history. Run on Git 2.54: after an amend the remote tip was not an ancestor of HEAD, yet --force-with-lease --force-if-includes succeeded. As written, a learner would expect every push after a rebase to fail. The key term repeats the error ('requires the remote tip to be part of your local branch history').",
+   "status": "fixed",
+   "change": "Body and key term now describe the reflog check. Proof: git-push manual; Git 2.54 run: remote tip not an ancestor of HEAD after amend, yet lease + if-includes pushed."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "force-with-lease-and-sign-off",
+   "problem": "The lab's way of integrating a colleague's commit is refused by the option the lesson then recommends. I ran the lab and then pushed with --force-with-lease --force-if-includes after the cherry-pick: '! [rejected] fix/typo -> fix/typo (remote ref updated since checkout)'. The takeaway and contribution-workflow:assessment:1 both tell learners to add --force-if-includes. A learner who has done everything right is blocked, and may fall back to --force.",
+   "status": "fixed",
+   "change": "Lab kept; note added that a cherry-pick is refused and what to do. Proof: run gave 'remote ref updated since checkout', then lease alone succeeded; pull --rebase and merge cases passed."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "force-with-lease-and-sign-off:check:0",
+   "problem": "The key contradicts the prompt. The prompt says fetch printed nothing; an ordinary fetch that moves a tracking ref prints it (run: '891f854..d2d0828 fix/typo -> origin/fix/typo'). With no output, the usual reading is that this fetch changed nothing. The last option's feedback has to rescue the key with 'quiet settings or tools can hide them'.",
+   "status": "fixed",
+   "change": "Key, its feedback and last option's feedback rewritten; prompt unchanged. Proof: after an earlier quiet fetch a second fetch printed nothing and the lease push overwrote the commit."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "cherry-pick-and-reflog:check:1",
+   "problem": "A second defensible answer, with false feedback ('Your reflog only covers your own repository. The teammate's reflog might help, not yours'). If you had fetched those commits, your own reflog for the remote-tracking branch still lists them. Run: after the force push, `git reflog show origin/fix/typo` listed the overwritten commit as '@{1}: fetch origin'. This is a standard rescue after a bad force push, and the lesson defines the reflog as covering branches as well as HEAD.",
+   "status": "fixed",
+   "change": "Option and feedback replaced; body limit reworded with git reflog show origin/<branch>. Proof: run listed the overwritten tip at @{1}."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "dependencies-and-supply-chain",
+   "problem": "Under 'Reducing supply-chain risk' this presents a movable tag as equal to a commit SHA. GitHub's guidance says to pin to a commit SHA, and to a tag only if you trust the creator, because 'a tag can be moved or deleted if a bad actor gains access' (https://docs.github.com/en/actions/reference/security/secure-use). A major-version tag such as v4 is moved by design.",
+   "status": "fixed",
+   "change": "Full SHA is now the advice, tag only for a trusted publisher. Added GitHub's workflow dependency lockfile, which its secure-use page now ranks above SHA pinning."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "triage-and-saying-no",
+   "problem": "Editing does not remove an exploit from a public issue. GitHub: 'Anyone with read access to a repository can view a comment's edit history'; the revision must be deleted separately (https://docs.github.com/en/communities/moderating-comments-and-conversations/tracking-changes-in-a-comment). The lesson dependencies-and-supply-chain gives the same incomplete advice ('remove exploit details from the public thread').",
+   "status": "fixed",
+   "change": "Both lessons now say to delete the revision from the edit history. Proof: GitHub docs on tracking changes in a comment."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "monorepos-and-submodules",
+   "problem": "In this order the commands do not give the promised result ('without the whole repository on disk'). The clone checks out all of HEAD, fetching every current file, before sparse-checkout runs. Run on a local repository with 7 files: 7 blobs were present before and after `sparse-checkout set`; with --sparse on the clone, 2.",
+   "status": "fixed",
+   "change": "--sparse added and explained. Proof: local 7-file repo: 7 blobs without --sparse, 1 after clone and 4 after set with it."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "repository-scaffolding",
+   "problem": "Only if the label already exists. GitHub: 'If a label does not already exist in the repository, it will not be automatically added to the issue' (https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/syntax-for-issue-forms). needs-triage is not a default label and the course never says to create it, so the capstone test 'the created issue carries the labels defined in the form' fails with nothing to explain why.",
+   "status": "fixed",
+   "change": "Label creation added to the lesson, the .github defaults paragraph and the capstone milestone description. Proof: GitHub issue form syntax page."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "semver-changelogs-releases:exercise",
+   "problem": "The tests accept the central mistake. A solution that bumps once per commit passes all seven tests, but gives 1.2.0 for two features after 1.0.0 (correct: 1.1.0) and 1.5.1 for a feature followed by a fix after 1.4.2 (correct: 1.5.0). A second wrong solution that calls any '!' anywhere in a message breaking also passes all seven.",
+   "status": "fixed",
+   "change": "Two tests added. Per-commit bump and any-! solutions passed the old tests, fail the new; starter fails; official and a different correct solution pass."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "dependencies-and-supply-chain:exercise",
+   "problem": "The only lower-bound test uses ^1.4.2. A solution with no lower bound for ~ or for ^0.x passes every test, so ~1.4.2 accepts 1.4.1 and ^0.4.2 accepts 0.4.1, against the prompt's 'at least'.",
+   "status": "fixed",
+   "change": "Lower-bound test extended to ~ and ^0.x. No-lower-bound solution passed old, fails new; starter fails; two correct solutions pass."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "docs-as-code:exercise",
+   "problem": "The tests accept a link checker that never resolves paths. A solution that compares only the final file name with every file name in the repository passes all six tests, so it would call [x](wrong/folder/api.md) valid whenever any api.md exists. Skipping every target that starts with 'http' (such as http-client.md) also passes.",
+   "status": "fixed",
+   "change": "Two tests added. File-name-only and http-prefix solutions passed old, fail new; starter fails; two correct solutions pass."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "curating-commits:exercise",
+   "problem": "This test cannot see order: both fixups for A are the identical string 'fixup! A'. A solution that inserts each fixup directly after its target, reversing them, passes all five tests despite the rule 'after any earlier fixups or squashes'.",
+   "status": "fixed",
+   "change": "Squash-then-fixup order test added. Reversing solution passed old, fails new; starter fails; two correct solutions pass."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "troubleshooting-collaboration:exercise",
+   "problem": "One fixed order is marked, but the middle is not determined and differs from the lesson. The lesson's list goes straight from revoking to 'Remove it from the current code', and never mentions checking logs. A learner who follows the lesson and puts code removal second is marked wrong, though both steps can safely follow revocation in either order.",
+   "status": "fixed",
+   "change": "Log check added to the lesson as step 2, prevention as step 5; exercise prompt says to use the lesson's order."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "Cannot be shown with what is asked for. The requirement is 'at least one release' and the example is v1.0.0, which has no previous tag. The milestone check 'The version number is justified by the commit types since the previous tag' and the rubric line 'Version chosen correctly from Conventional Commits' then have nothing to assess.",
+   "status": "fixed",
+   "change": "Two releases required; brief, requirement, milestone, release test case and rubric agree."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "great-pull-requests",
+   "problem": "The model description describes an impossible bug. The cap is 20 and is applied first, so later rounding acts on at most 20 and cannot give 20.5. The course's late_fee() also has no rounding.",
+   "status": "fixed",
+   "change": "PR example now describes a possible bug: 45 days x 0.5 = 22.5 against a cap of 20."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "force-with-lease-and-sign-off",
+   "problem": "After a rewrite it also lists your own old commits, which is when the lesson uses it. In the lab it printed both 'Apply review suggestion' and the pre-amend 'Fix typo in README'.",
+   "status": "fixed",
+   "change": "Note added. Run: HEAD..origin/fix/typo listed both the new commit and the pre-amend one."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "force-with-lease-and-sign-off:check:0",
+   "problem": "The local git client makes this check, comparing your expected value with the ref the server advertises. A packet trace of a stale push showed the client sending no ref update before reporting '(stale info)'.",
+   "status": "fixed",
+   "change": "Feedback corrected. Packet trace: client sent only a flush packet, then reported stale info."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "cherry-pick-and-reflog:check:1",
+   "problem": "The feedback blames expiry, but a dropped stash leaves the reflog at once. Run: after git stash drop neither HEAD's reflog nor refs/stash listed it. The git-stash manual says dropped entries 'cannot be recovered through the normal safety mechanisms' and suggests git fsck (https://git-scm.com/docs/git-stash).",
+   "status": "fixed",
+   "change": "Feedback corrected. Run: after git stash drop no reflog entry and no refs/stash; git fsck --unreachable still found it."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "licences-in-depth",
+   "problem": "Section 4(b) has no 'significant' threshold: 'You must cause any modified files to carry prominent notices stating that You changed the files' (https://www.apache.org/licenses/LICENSE-2.0).",
+   "status": "fixed",
+   "change": "'Significant' removed. Proof: Apache-2.0 s.4(b)."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "licences-in-depth:exercise",
+   "problem": "BSD-3-Clause, one of the items, also forbids using the copyright holder's or contributors' names to endorse derived products without permission (https://opensource.org/license/bsd-3-clause).",
+   "status": "fixed",
+   "change": "BSD-3-Clause clause 3 added to the explanation; same overstatement ('only conditions') corrected in the compatibility lesson."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "licences-in-depth",
+   "problem": "Omits the LGPL condition that most often affects a shipped product: the combined work must let users modify the library and relink, through a shared library or relinkable application code, and must permit reverse engineering for debugging those changes (LGPL-3.0 section 4, https://opensource.org/license/lgpl-3-0).",
+   "status": "fixed",
+   "change": "LGPL modified-library condition added under the table. Proof: LGPL-3.0 s.4 and 4(d)(0)/(1)."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "licences-in-depth",
+   "problem": "The row also covers AGPL-3.0, whose combined works are licensed under the AGPL.",
+   "status": "fixed",
+   "change": "Now 'under the same licence'."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "licences-in-depth",
+   "problem": "The tables use the bare identifiers that the same lesson calls deprecated and ambiguous.",
+   "status": "fixed",
+   "change": "Family names used in the tables; also in the AGPL paragraph and the Apache-2.0 into GPLv3 bullet."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "repository-scaffolding",
+   "problem": "Too broad for the table above it, which includes LICENSE and the issue template folder (only .github/ISSUE_TEMPLATE/). The defaults section then says a .github repository covers files 'and so on' without the main exception: 'You cannot create a default license file' (https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/creating-a-default-community-health-file).",
+   "status": "fixed",
+   "change": "Locations narrowed and LICENSE stated as never inherited. README and CODEOWNERS not named, because the page text I read did not settle them. The first correction settled only part of this. The rest was filed again as a round 2 finding and settled there."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "rebase-versus-merge:check:1",
+   "problem": "The commits are rewritten: GitHub's rebase and merge 'Always updates the committer information and creates new commit SHAs' (https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/about-pull-request-merges). Another option's feedback in the same question says so.",
+   "status": "fixed",
+   "change": "Key, explanation and lesson sentence corrected; prompt unchanged. Proof: GitHub merge reference ('creates new commit SHAs')."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "dependencies-and-supply-chain",
+   "problem": "A private report starts with the status Triage; it becomes a draft when the maintainer clicks 'Accept and open as draft' (https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/fix-reported-vulnerabilities/manage-vulnerability-reports). The key term repeats this.",
+   "status": "fixed",
+   "change": "Body and key term now give the Triage status. Proof: GitHub docs on managing vulnerability reports."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "triage-and-saying-no:exercise",
+   "problem": "One category joins a public destination and a private one, so the exercise cannot tell whether a learner would send a vulnerability to public Discussions.",
+   "status": "fixed",
+   "change": "Category split in two, items re-keyed, explanation updated."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "codeowners-and-rulesets:exercise",
+   "problem": "A substring solution passes every test: tests/ then also matches unittests/, and *.md matches notes.mdx.",
+   "status": "fixed",
+   "change": "Test added for unittests/ and notes.mdx. Substring solution passed old, fails new; starter fails; two correct solutions pass."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "force-with-lease-and-sign-off:exercise",
+   "problem": "The exact-line rule and the misspelt trailer are not tested. message.includes('Signed-off-by: ' + author) passes everything, including a sentence that merely quotes a sign-off.",
+   "status": "fixed",
+   "change": "Whole-line and misspelt-trailer tests added. includes() solution passed old, fails new; starter fails; two correct solutions pass."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "governance-and-project-health:exercise",
+   "problem": "A solution that tests truthiness instead of None passes. It counts a reply at hour 0 as unanswered, a common Python slip.",
+   "status": "fixed",
+   "change": "Hour-0 reply test added. Truthiness solution passed old, fails new; starter fails; two correct solutions pass."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "licence-expressions-and-contributor-terms:exercise",
+   "problem": "The simplistic starter already passes 7 of the 8 tests, and a solution that handles only one parenthesised group passes all 8. Nested or repeated groups are untested, although 'parentheses override both'.",
+   "status": "fixed",
+   "change": "Repeated-group and nested-group tests added. One-group solution passed old, fails new; starter fails; two correct solutions pass."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "bisect-and-worktrees",
+   "problem": "The course says every Git demonstration runs in a throwaway practice repository, but this one has no setup and shows output from a 'shop' repository learners never create.",
+   "status": "fixed",
+   "change": "Setup added and output paths matched. Ran the commands: same output shape, unfinished file untouched."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "docs-as-code",
+   "problem": "The displayed output leaves out the separator lines, the File line and the failure summary that doctest prints, and is not marked as shortened, unlike other labs.",
+   "status": "fixed",
+   "change": "'Among the output:' added. Ran doctest: separators, File line and summary are also printed, exit status 1."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "advanced-git:assessment:1",
+   "problem": "Blind note: writing the script and starting bisect can go in either order",
+   "status": "fixed",
+   "change": "Module assessment prompt now says to prepare the script first (not a lesson check)."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "none",
+   "where": "sustainable-collaboration:assessment:2",
+   "problem": "Blind note: --init --recursive is equally valid",
+   "status": "fixed",
+   "change": "No change: already in the accept list."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "info",
+   "where": "cloudflare-workers-edge",
+   "problem": "tests/assessment-cues.test.mjs fails on that course only",
+   "status": "fixed",
+   "change": "Not touched; another editor's course. It names no fault in open-source-collaboration."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "bisect-and-worktrees",
+   "problem": "New. The block starts with a bare 'cd /tmp/oss-lab', without the mkdir -p used in the other labs. If the folder is missing, the cd fails, the next line still runs, and the repository is created wherever the learner happens to be.",
+   "status": "fixed",
+   "change": "Block now starts with mkdir -p /tmp/oss-lab && cd /tmp/oss-lab, like the other labs."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "repository-scaffolding",
+   "problem": "Still open in part. CODEOWNERS and README are in the lesson's file table but are not among the files GitHub supports as defaults (https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/creating-a-default-community-health-file). A maintainer could expect one CODEOWNERS file to cover every repository.",
+   "status": "fixed",
+   "change": "This settles earlier finding 24. README.md and CODEOWNERS named as not inherited. Proof: read GitHub's full supported-files table; neither is in it, and the page never mentions CODEOWNERS."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:6",
+   "problem": "Missed in my first review. The key is 127 characters and the longest wrong option 93, so it stands out.",
+   "status": "fixed",
+   "change": "Key shortened from 127 to 93 characters; meaning, feedback and explanation still agree."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Missed in my first review. The capstone requires a working CI badge, but neither this course nor git-and-github shows how to add one; this course only says when to use badges.",
+   "status": "fixed",
+   "change": "Badge steps added to the protection-and-ci milestone description. Proof: GitHub's 'Add a status badge' page."
+  }
+ ],
+ "needsHuman": [
+  "licences-in-depth: family table, LGPL paragraph, AGPL paragraph, classify explanation",
+  "licence-expressions-and-contributor-terms: MIT/BSD into GPL bullet",
+  "how-open-source-works:assessment:0: AGPL key, feedback and explanation (rests partly on the FSF's reading of linking)",
+  "triage-and-saying-no and dependencies-and-supply-chain: handling a publicly posted exploit",
+  "troubleshooting-collaboration: leaked secret steps"
+ ],
+ "executed": [
+  "Git 2.54.0, retyped by me in throwaway local repositories inside the sandbox: rebase, autosquash, rebase --exec, cherry-pick -x and reflog recovery, dropped stash, bisect run (steps 6, 9, 8, 7), worktree, shortlog, log -S, log -L, blame with ignore-revs, fork lab, lease lab with and without --force-if-includes, sign-off, SSH signing, submodule lab, partial and sparse clone, rejected push and conflicted rebase, tags and describe",
+  "Packet trace of a stale --force-with-lease push",
+  "All 10 coding exercises: official solution, starter, and 15 further solutions (11 wrong, 3 correct alternatives, 1 equivalent midpoint variant)",
+  "npm pkg get/set, offline lockfile creation (lockfileVersion 3) and the failing doctest (exit status 1)",
+  "Counts of key length, key position and select-all answers: the key is longest in 10 of 49 single-answer questions; select-all questions have 2 or 3 right answers. 41 of 49 keys are stored second, but the app shuffles options (src/core/scoring.js)",
+  "Licence texts read: AGPL-3.0, LGPL-3.0, Apache-2.0, BSD-3-Clause, and the GPL FAQ; 10 resource links returned HTTP 200"
+ ],
+ "notChecked": [
+  "The FSF licence list (gnu.org refused repeated requests), so its MPL-2.0 entry was not read. The Apache Software Foundation's own GPL compatibility page supports the GPLv2 and GPLv3 statements about Apache-2.0",
+  "Behaviour on GitHub itself: rulesets JSON import, issue form error display, Community Standards, code owner requests, Dependabot settings and the /contribute page; no repository was created",
+  "Whether a Dependabot group may use dependency-type with no patterns: the options reference did not settle it",
+  "The node_modules licence listing loop, git filter-repo, Git LFS and rerere were read but not run",
+  "Lesson time estimates: none appear in the lessons file. The 16-hour capstone looks plausible"
+ ]
+}

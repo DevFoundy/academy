@@ -1,0 +1,254 @@
+{
+ "course": "retrieval-augmented-generation",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 25,
+  "educationalClarity": 19,
+  "practicalExercises": 15,
+  "assessmentQuality": 15,
+  "curriculumStructure": 10,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 5
+ },
+ "total": 98,
+ "rationale": {
+  "technicalAccuracy": "Runnable snippets print what the text claims and sourced claims match their sources. Raised by one: lesson 12 now covers shared text lost through deduplication, including access-list changes.",
+  "educationalClarity": "Every lesson has a worked example, a named misconception and correct cross-references. Unchanged: lesson 12 now carries the deduplication warning, but nothing taught lets a learner find the other affected documents.",
+  "practicalExercises": "All 13 code solutions pass their tests and every starter fails at least one. Raised by one: the packer's budget simplification is now stated.",
+  "assessmentQuality": "Keys, debug lines and code blanks were checked and are right. Raised by one: the OWASP number item now tests embedding inversion, final:4 is unambiguous and the erasure explanation matches its options.",
+  "curriculumStructure": "Sound order from ingestion to operations; lesson cross-references are all correct; prerequisites are stated and met.",
+  "capstoneQuality": "Testable requirements, concrete test cases and a realistic time. Raised by one: rubric levels, stand-in guidance and the sync check are fixed. One mark off: erasure omits the evaluation set.",
+  "accessibilityPresentation": "Clear British English, consistent tables and code output shown as text; no formatting faults found."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 87,
+   "findings": {
+    "critical": 0,
+    "major": 6,
+    "minor": 10
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 94
+  },
+  {
+   "round": "check of the corrections",
+   "total": 98
+  }
+ ],
+ "contentHash": "6fffcdd69c7bafcf",
+ "reviewedContentHash": "5d2cc6186cb847ec",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "ingestion-and-provenance:exercise",
+   "problem": "Contradicts the lesson's own rule: 'If documents have different access lists, deduplicate only among documents with the same list.' The exercise and its solution key `seen` on the text hash alone. Run: indexing an HR-only document and then a staff document with the same paragraph returns [] for the staff document, so staff silently lose the text. Because `seen` holds hashes 'already indexed', re-running an unchanged document also returns [], which would lose chunks under lesson 12's delete-by-doc_id-and-reinsert update.",
+   "status": "fixed",
+   "change": "seen now holds (access groups, hash) pairs in prompt and solution; test, hint and rebuild/update advice added. Lesson also warns about deleting the document that holds the kept copy. The warning also covers editing the shared text out of that document. The warning also covers editing the shared text out of that document."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "The capstone requirement repeats the same omission. The corpus deliberately mixes public, manager and HR documents, so skipping duplicates regardless of access list can hide a public passage whose first copy was HR-only.",
+   "status": "fixed",
+   "change": "Requirement now limits deduplication to documents with the same access groups."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "The required pipeline ranks with BM25 + vector + RRF; a reranker is only a stretch goal. The obvious score to threshold is therefore the fused RRF score, which cannot signal relevance: it depends only on rank, so the top result scores at least 1/61 for any question, including unanswerable ones, and up to 2/61 when both lists agree. Neither the abstention lesson nor the RRF lesson warns about this.",
+   "status": "fixed",
+   "change": "Requirement names a relevance score, not RRF; warnings added to the abstention and RRF lessons. Lesson says to compute cosine for every fused candidate when there is no reranker. Lesson says to compute cosine for every fused candidate when there is no reranker."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "context-assembly:exercise",
+   "problem": "The helper is used on a title placed inside a double-quoted attribute but does not escape the double quote. Run on the reference solution: title `Notes\" updated=\"2099-01-01\" trust=\"official` renders `<source id=\"S1\" title=\"Notes\" updated=\"2099-01-01\" trust=\"official\">`. An untrusted document can forge its own date or trust metadata, which the course tells the model to use to settle conflicts.",
+   "status": "fixed",
+   "change": "Double quote escaped in starter and solution; test and lesson text added."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "citations-and-attribution",
+   "problem": "Showing an answer that failed its checks is failing open, not closed. In the high-stakes case the sentence addresses, the learner is told that displaying an unsupported claim is acceptable.",
+   "status": "fixed",
+   "change": "Lesson and check feedback now say withhold, then regenerate or show sources."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "ingestion-and-provenance:check:1",
+   "problem": "True only while positions do not move. IDs here are `doc_id#position`, so inserting a section at the top shifts every later ID: an old citation to `hr-leave#3` then resolves to different text. The course never states this limit.",
+   "status": "fixed",
+   "change": "Feedback limited to unchanged documents, correct option reworded, limit explained in lesson."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "embeddings-in-practice",
+   "problem": "Stated as absolute, but the Voyage 4 family, whose `voyage-4` is this lesson's example, was released with a shared embedding space across voyage-4-large, voyage-4, voyage-4-lite and voyage-4-nano (blog.voyageai.com/2026/01/15/voyage-4/). The advice remains a safe default.",
+   "status": "fixed",
+   "change": "Claim qualified in the lesson, check feedback and explanation, lesson 12 and the final question feedback."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "architecture-and-ingestion:assessment:2",
+   "problem": "With the course's `doc_id#position` format, a search on the bare document ID also matches other documents: prefix `hr-leave` matches `hr-leave-archive#0`, so the wrong chunks would be deleted.",
+   "status": "fixed",
+   "change": "Feedback says to include the separator."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "structural-chunking:exercise",
+   "problem": "The lesson says to keep code blocks whole, but this rule treats a `# comment` inside a fenced block as a heading. Run: a fenced block containing `# install deps` was split into two chunks, the second with path 'install deps'. The simplification is not disclosed and capstone learners will reuse the function on Markdown.",
+   "status": "fixed",
+   "change": "Simplification disclosed in the prompt."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "parent-child-and-measuring:exercise",
+   "problem": "The prompt says to return at most `maxParents` items, but the reference solution checks after pushing, so `maxParents = 0` never triggers the break and returns every parent.",
+   "status": "fixed",
+   "change": "Limit checked at loop start; test added. Empty parent text is now skipped, as the prompt says."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "index-freshness",
+   "problem": "The numbered steps start the backfill before dual-writing. A change made between those two moments can be missing from the new index. Nothing says to keep writing and deleting in the old index during the rollback window, without which a rollback serves stale or erased text.",
+   "status": "fixed",
+   "change": "Steps reordered: create, dual-write, backfill, evaluate, switch, keep in sync then delete. Order check, takeaway, model answer and key point match."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "production-operations",
+   "problem": "Lesson 13's template puts the instructions after the per-question sources, so they are not part of a repeated prefix and cannot benefit. The two lessons are never reconciled.",
+   "status": "fixed",
+   "change": "Lesson explains that instructions after sources are not cached and suggests the system prompt."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "production-operations",
+   "problem": "In a conversational assistant the same raw message ('what about contractors?') has different answers in different conversations. The lesson does not say which form of the question to key on.",
+   "status": "fixed",
+   "change": "Key uses the standalone question in conversations."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "ingestion-and-provenance",
+   "problem": "Too strong for the NFC form taught. NFC unifies canonically equivalent sequences only; Latin 'a' and Cyrillic 'а' stay different, as does the 'ﬁ' ligature often found in PDFs, which needs NFKC.",
+   "status": "fixed",
+   "change": "Wording corrected."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "grounded-generation:assessment:5",
+   "problem": "The lesson presents 'condensation (or query contextualisation)' as equivalent, but the accept list rejects 'contextualisation' and 'contextualization' on their own while accepting 'condensation' alone.",
+   "status": "fixed",
+   "change": "Six accepted spellings added."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Reviewer judgement: nine hours is short for an intermediate learner to write 25+ policies, label 40+ questions, and build ingestion, BM25, vector search, RRF, filters, packing, citation checks, sync, a cache, erasure, two evaluated configurations, five failure analyses and a threat model.",
+   "status": "fixed",
+   "change": "estimatedMinutes set to 1200."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "index-freshness",
+   "problem": "Not fully correct under the deduplication rule taught in lesson 2. If documents A and B share a paragraph and the same access list, only A's copy is indexed. Removing A, or editing the paragraph out of it, also removes B's only copy, while the hash comparison reports B as unchanged and skips it. Lesson 2 now warns about this, but lesson 12, where updates and removals are planned, does not.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Conflicts with lesson 2's corrected rule when the edited document held the kept copy of text shared with another document: a correct build must then re-ingest the other document too. The 'Incremental update' test case ('Only that document is re-processed') has the same problem.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The proficient level accepts missing a stated requirement (sync compares 'content hashes and access lists') and calls it minor. Lesson 12 and improving-retrieval:assessment:4 teach that this leaves a restricted document readable by the old group. The correction to the Grounding criterion removed the same kind of contradiction, but this one remains. The Security criterion's proficient level likewise accepts 'some derived stores are missed' although the erasure requirement names caches and logs.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "No guidance on what a stand-in must do. A template or extractive stub cannot meaningfully show an answer that presents both sides of a conflict, resist the injection, or give a useful faithfulness score, and word-count vectors largely repeat BM25, so the hybrid comparison means little. A learner without an API key cannot tell what will be accepted.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "context-assembly:exercise",
+   "problem": "The solution counts only the unescaped chunk text. Tags, IDs, titles and escaped characters also use tokens, so the rendered context can exceed the budget. The simplification is not disclosed and the capstone reuses this packer.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "evaluation-security-operations:assessment:5",
+   "problem": "Tests recall of a list position that changes between editions (it was LLM08 in 2025), not a skill in the objectives.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:4",
+   "problem": "The course uses 'length' for a vector's magnitude, and this prompt says 'normalised to length 1'. Read that way, halving every stored vector's length leaves rankings unchanged, which would make this option correct too. Only the word 'Truncating' points to dimensions.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "rag-security-and-privacy:check:1",
+   "problem": "The first clause answers an option that is not in the question, so it reads as unrelated.",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "index-freshness",
+   "problem": "Says what to do but not how to find those documents. make_records in lesson 2 skips a duplicate without recording which document it came from, so nothing in the pipeline as taught can list them.",
+   "status": "fixed",
+   "change": "Added how to record skipped duplicates at ingestion."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Missed in the first pass. Lesson 19 says erasure must also reach evaluation sets, and the capstone builds one over a corpus that includes a personal-data page, yet the requirement and the Security criterion's proficient level leave it out. The milestone check says 'any store', so the capstone is not consistent.",
+   "status": "fixed",
+   "change": "Added the evaluation set to the erasure requirement, the Security proficient level and the erasure test case."
+  }
+ ],
+ "couldNotVerify": [
+  "That a learner finishes the capstone in 1,200 minutes: a judgement, not testable here",
+  "The voyageai and anthropic calls were compared with current documentation, not executed (no network or keys)",
+  "The published OWASP PDF was not opened; entries were checked in the project's 2026/final source"
+ ]
+}

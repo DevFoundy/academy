@@ -1,0 +1,214 @@
+{
+ "course": "community-challenge-design",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 25,
+  "educationalClarity": 20,
+  "practicalExercises": 13,
+  "assessmentQuality": 14,
+  "curriculumStructure": 10,
+  "capstoneQuality": 10,
+  "accessibilityPresentation": 5
+ },
+ "total": 97,
+ "rationale": {
+  "technicalAccuracy": "The optional starter task is now presented as a rough comparison on applicable criteria only; no inaccuracy that matters found.",
+  "educationalClarity": "The starter task is carried into the evaluation template and capstone milestone.",
+  "practicalExercises": "Reflect tasks are strong, but the hint-ladder ordering repeats the taught list and some classify items are very easy (exercises unchanged).",
+  "assessmentQuality": "final:3, final:5 and final:6 are new situations with defensible keys and the cited throwaway options are replaced; final:7 still reuses classify items.",
+  "curriculumStructure": "Logical six-module sequence with summaries; the repeated final scenarios are replaced.",
+  "capstoneQuality": "Achievable, testable and well separated; the time wording is now clear.",
+  "accessibilityPresentation": "Well structured headings, tables and plain language."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 88,
+   "findings": {
+    "critical": 0,
+    "major": 2,
+    "minor": 9
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 90
+  },
+  {
+   "round": "check of the corrections",
+   "total": 97
+  }
+ ],
+ "contentHash": "0f09d9f612cc6f3e",
+ "reviewedContentHash": "2f5d569335e4f5a4",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "final:6",
+   "problem": "Several final questions repeat earlier items almost unchanged, so they test recall of an item already seen. final:6 is the five-rung ladder from scaffolding-the-challenge (body list and ordering exercise), final:9 repeats gamification-helps-and-backfires:check:0 (private view plus community total against leaderboard variants) and final:5 repeats tiers-and-entry-points:check:0.",
+   "status": "fixed",
+   "change": "final:5 is now a photography case about members with very little time, final:6 asks for the best next hint in a new cooking case, and final:9 weighs a volunteer-only board against private progress. None repeats the earlier item."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "review-challenge-design-pack:check:0",
+   "problem": "Many distractors are the exact mechanics the course has just condemned (streaks, leaderboards, prizes, public naming, investigating, keeping secrets), so the key can be picked by choosing the gentlest option without understanding. This pattern runs through the checks, module assessments and final.",
+   "status": "fixed",
+   "change": "A later pass replaced 41 wrong options in 28 questions with mistakes organisers really make."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "motivation-and-self-determination:exercise",
+   "problem": "One of the five messages, \"Great job, superstar!\", is not controlling. It is empty praise that carries no information, so the prompt is false for that pair and blurs the informational/controlling distinction being taught.",
+   "status": "fixed",
+   "change": "The prompt now says each message 'is either likely to feel controlling or tells the participant nothing useful', which covers the empty-praise pair."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "rest-and-wellbeing",
+   "problem": "The linked WHO statement says burn-out \"refers specifically to phenomena in the occupational context and should not be applied to describe experiences in other areas of life\". As the only resource in a lesson about participant wellbeing it invites exactly that misapplication.",
+   "status": "fixed",
+   "change": "The link is now labelled 'a definition for paid work only', and its note says not to apply the term to challenge participants."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "evaluating-by-learning-outcomes",
+   "problem": "The only baseline measure is self-rated confidence. Rubric levels on final work show attainment, not what was learned: experienced participants can reach \"proficient\" having learned nothing.",
+   "status": "fixed",
+   "change": "The Learning row now adds a short optional starter task scored on the rubric criteria that apply, as a rough comparison with the final work. The plan template and capstone milestone mention it too."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "feedback-judging-recognition:assessment:1",
+   "problem": "Common synonyms for this exact activity are rejected.",
+   "status": "fixed",
+   "change": "The accepted answers now include standardisation, standardization, norming and moderation."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The 450-minute estimate has no time for writing the pilot materials (checkpoint task, starter resource, hint ladder text) or for finding and scheduling three participants. The pilot also asks only for members' agreement, not for parental consent if a member is under 18.",
+   "status": "fixed",
+   "change": "The brief now allows about 2 hours for pilot materials and several days for recruiting, and requires parental or carer consent for under-18s. estimatedMinutes is 570, and the milestone times add up to 570."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The test case asks someone to act out a home-safety disclosure with no warning that the scenario may be distressing or that the person can decline. A pilot participant may have a real concern.",
+   "status": "fixed",
+   "change": "The steps now say to ask a co-organiser rather than a pilot participant, tell them the scenario in advance, let them decline, and say how a real concern will be handled."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "launch-comms-and-support",
+   "problem": "The accessibility checklist never names alt text, headings, contrast or keyboard access, the basics an organiser controls when writing a brief or sign-up form, and leaves them to external links.",
+   "status": "fixed",
+   "change": "The checklist now asks whether the brief, pages and forms use real headings, alt text and readable contrast, and work with a keyboard."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "review-challenge-design-pack",
+   "problem": "The self-check omits the under-18 and emergency safeguards that module 4 and the capstone require.",
+   "status": "fixed",
+   "change": "The self-check now asks what to do if someone is in immediate danger, whether under-18s may take part and which child-safeguarding rules apply."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "review-challenge-design-pack",
+   "problem": "\"them\" has no referent; the sentence about finding problems has lost its noun.",
+   "status": "fixed",
+   "change": "The sentence now reads 'A small pilot finds problems cheaply.'"
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "final:5",
+   "problem": "The correction meant to remove repeated items, but this is tiers-and-entry-points:check:1 again: three tiers, everyone must submit code, writers say there is nothing for them, and the key is to accept written explanations. A learner can answer from memory of the check.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "final:3",
+   "problem": "Near copy of the worked example in collaborative-or-competitive (Aisha and Tomás: most merged documentation changes wins, newcomers against experienced; redesigned to a shared getting-started goal with teams that pass a checklist). The key repeats the example's solution, so it tests recall, not transfer.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "course",
+   "problem": "Several distractors are still throwaway, so the key is found by elimination: also 'Post publicly in the main channel naming the reviewer' (peer-review-and-feedback:check:1), 'Nothing; being featured publicly is a reward' (celebrating-effort-and-growth:check:1), 'deliberately score the entry a little lower' (feedback-judging-recognition:assessment:5) and 'Add a prize for finishing on time' (running-and-evaluating:assessment:0).",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:6",
+   "problem": "final:6 has the same five rungs in the same form (question, pointer, blanked example, full example, person) as the lesson list, template and ordering exercise, so only the topic is new.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "evaluating-by-learning-outcomes",
+   "problem": "The added baseline is not in the evaluation plan template, the pilot steps or the capstone, which still show only before/after self-rating. The same rubric on a different, smaller task (with criteria such as 'Learning shown') is also only a rough comparison, which the text does not say.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The 2 hours are already inside estimatedMinutes (570) and the 165-minute milestone, so 'extra' suggests a learner should add them again.",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "scaffolding-the-challenge:exercise",
+   "problem": "The five hints follow the lesson's five-step ladder one for one, so the task tests memory of the list rather than judgement. In what-a-challenge-is-for and pitching-the-difficulty some classify items are obvious (a loop printing 1 to 10 against deploying a scalable web service).",
+   "status": "fixed",
+   "change": "Two obvious items in pitching-the-difficulty replaced with closer ones. The hint-ladder ordering task stays as a check of the sequence, because final:6 already asks for the best next hint from a participant's hint history. The what-a-challenge-is-for items stay."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "final:7",
+   "problem": "This final item repeats mechanics already sorted in dark-patterns-in-challenges:exercise (automatic enrolment with hidden opt-out, the 'No thanks' self-deprecating skip button), and the single healthy option is obvious.",
+   "status": "fixed",
+   "change": "Options replaced with unseen mechanics, including two borderline healthy ones. A fifth option was added so that the answer key did not change."
+  },
+  {
+   "round": "blind answers",
+   "severity": "major",
+   "where": "review-challenge-design-pack:check:0",
+   "problem": "Many distractors are the exact mechanics the course has just condemned (streaks, leaderboards, prizes, public naming, investigating, keeping secrets), so the key can be picked by choosing the gentlest option without understanding. This pattern runs through the checks, module assessments and final.",
+   "status": "fixed",
+   "change": "41 wrong options in 28 questions replaced with well-meant half-fixes, each with new feedback saying why it falls short. All three examples quoted in the first-review record are gone. One explanation (running-and-evaluating:assessment:1) updated to match its new option. Answer keys, ids and prompts unchanged. Options that are blunt but common mistakes, such as a no-shows list or announcing only the top three, stay."
+  },
+  {
+   "round": "blind answers",
+   "severity": "minor",
+   "where": "feedback-judging-recognition:assessment:2",
+   "problem": "A rewritten wrong option (matching reviews given and received) could be defended.",
+   "status": "fixed",
+   "change": "Now an option that withholds feedback, which the lesson rules out."
+  }
+ ],
+ "couldNotVerify": [
+  "Cited study figures checked from expertise only, not re-fetched."
+ ]
+}

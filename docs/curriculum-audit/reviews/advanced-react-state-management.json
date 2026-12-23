@@ -1,0 +1,269 @@
+{
+ "course": "advanced-react-state-management",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "fresh full read, rescored by the same reviewer after corrections",
+ "scores": {
+  "technicalAccuracy": 24,
+  "educationalClarity": 19,
+  "practicalExercises": 14,
+  "assessmentQuality": 14,
+  "curriculumStructure": 9,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 5
+ },
+ "total": 94,
+ "rationale": {
+  "technicalAccuracy": "The false fetchQuery/use() claim is corrected everywhere it appeared. The new promise cache was run on React 19.3.1, with and without StrictMode: one request per day, fallback clears, none on re-render or on returning to a day, one per retry. All 50 extracted files and the four model answers compile in strict TypeScript.",
+  "educationalClarity": "Bug-led explanations and refuted misconceptions throughout. The new section separates a promise cache from the query cache and says when to use each.",
+  "practicalExercises": "Nine graded JavaScript exercises plus four React write-it-yourself tasks with exact briefs and tests. Model answers pass, eight correct alternatives pass, and naive versions fail for the reason the guidance gives. The React tasks are self-checked, and Actions and optimistic updates are still practised only as plain functions before the capstone.",
+  "assessmentQuality": "All changed keys are right and the two replaced final questions test new faults. One fill question remains close to giving its answer away.",
+  "curriculumStructure": "Sound order, and React practice now appears in four of five modules. From Module 1 learners run Testing Library tests that are explained only in the last lesson.",
+  "capstoneQuality": "Testable requirements, late-response case and realistic time; retrying a cached query is now taught and referenced. Combining the pending-mutation list with the query cache, needed for exact counts when reservations overlap, is left to the learner.",
+  "accessibilityPresentation": "New prompts, code and callouts render correctly through the app's markdown function; examples keep labels, roles and announced states."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 86.5,
+   "findings": {
+    "critical": 0,
+    "major": 5,
+    "minor": 6
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 89
+  },
+  {
+   "round": "fresh full read, before its findings were corrected",
+   "total": 88,
+   "findings": {
+    "critical": 1,
+    "major": 1,
+    "minor": 4
+   }
+  },
+  {
+   "round": "rescore after those corrections, by the same reviewer",
+   "total": 94
+  }
+ ],
+ "contentHash": "4377226faee142c3",
+ "reviewedContentHash": "25a09a3bf43e8c53",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "classify-state",
+   "problem": "Followed literally without a router, this does not work: history.pushState fires no event and schedules no render, and nothing listens for popstate, so neither a filter click nor the Back button updates the board. Run on React 19.3.1 in jsdom: after pushState to ?category=bikes the component still showed 'all'. The capstone requires URL filters that survive Back, and no lesson shows the subscription (external-store only lists 'the URL' as a possible source).",
+   "status": "fixed",
+   "change": "classify-state now says a subscription is needed without a router. external-store has a new section with useBoardFilters.ts (type-checked), using push for choices and replace for keystrokes."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "classify-state",
+   "problem": "The lesson says search text lives in the URL and that the parsed filters are never copied into a second useState. An input controlled by this parsed q loses every trailing space as it is typed, so multi-word searches cannot be typed. Run: typing 'desk lamp' into such an input produced 'desklamp'. The capstone asks for exactly this input.",
+   "status": "fixed",
+   "change": "q is returned as typed; the lesson says to trim where you match. The repo spec's expected q changed from 'lamp' to ' lamp '."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "server-state-cache",
+   "problem": "Not true when a request for the key is already in flight. invalidate() calls fetchQuery, which returns the in-flight promise started before the mutation; its old response is then stored with a fresh updatedAt. Run: fetch starts (server 6), mutation makes it 5, invalidate(['slots']); result was 1 fetch and a cached value of 6 marked fresh for 30 s. The lesson lists 'cancelling an in-flight request when its query is invalidated' only as a library extra and never says the consequence is wrong data, while the capstone rubric demands that stale responses cannot overwrite newer ones.",
+   "status": "fixed",
+   "change": "invalidate drops matching in-flight requests and clears their isFetching flag (the suggested fix left it stuck when nothing observed the key); only the current request may write. Bullet and closing list updated."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "The course's query cache has no way to write data: createQueryClient returns only { get, fetchQuery, observe, invalidate, subscribe }. optimistic-rollback ('Optimism with a query cache') tells learners to 'write the optimistic value into the cache' and to restore a snapshot, but shows no code and no method that can do it. The capstone depends on it ('The capstone uses your version').",
+   "status": "fixed",
+   "change": "Added setData (which also drops an older request for the key), a mapping row, and a worked reserveSlot.ts in optimistic-rollback."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "optimistic-rollback",
+   "problem": "The preceding sentence says a settled request drops only its own change. useOptimistic does not work that way across clicks. Each click in ReserveButton starts its own async Action, and guesses are not removed one by one. Run on React 19.3.1 with 2 booked and two clicks: after the first request failed the alert appeared but the count stayed at 4; it became 3 only when the second request settled. The exercise's queue gives 3 immediately, so learners will expect the wrong thing.",
+   "status": "fixed",
+   "change": "Replaced the claim and described this case; points to the pending list in the exercise."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "reducers-state-machines",
+   "problem": "For useReducer, React still calls the component before bailing out. Run: three rejected events caused three extra calls of the component function; children and effects are what is skipped. The React useReducer reference carries the same caveat ('may still need to call your component before ignoring the result').",
+   "status": "fixed",
+   "change": "Corrected the bullet, the takeaway and the wording of the correct check option (skips the update). Check prompt unchanged."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "reducers-state-machines",
+   "problem": "A second browser tab has its own reducer state, so this reducer guards nothing across tabs; only the server can.",
+   "status": "fixed",
+   "change": "Removed the second-tab claim and said the server must check transitions too."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "effects-cleanup-races",
+   "problem": "SlotFeed resets state in an effect when day changes, which the previous lesson lists as unnecessary effect number 2: one commit shows Saturday's messages under the Sunday label. eslint-plugin-react-hooks' set-state-in-effect rule flags this and the synchronous setState({ status: \"loading\" }) in useFixerProfile, and its docs name 'Setting loading state synchronously' as a violation. The lesson does not acknowledge either.",
+   "status": "fixed",
+   "change": "Did not use the suggested key on SlotFeed: a StrictMode remount would change the connection log that the exercise and spec rely on. Messages carry their day and are filtered in render; useFixerProfile stores the result with its id and derives loading. Both explained."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "compound-controlled",
+   "problem": "If neither value nor defaultValue matches a tab (defaultValue defaults to \"\"), every tab gets tabIndex -1 and the tab list cannot be reached by keyboard. Run: `<Tabs>` with no props gave -1,-1. This is in a lesson that presents accessibility as built in.",
+   "status": "fixed",
+   "change": "TabsProps is now a union that requires defaultValue, or value with onValueChange. Added a warning that the value must match a tab."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "actions-forms",
+   "problem": "The error text is not linked to its field and sits outside any live region, so a screen reader user hears 'invalid' without the reason and is told nothing on submit. The capstone asks for announced error states and this form is the model learners will copy.",
+   "status": "fixed",
+   "change": "Linked all three messages with useId-based ids, added an announced count of fields to correct, and a short explanation."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "architecture-testing",
+   "problem": "Overclaims. tests/frontend-examples/specs/advanced-react-state-management.test.tsx has no test for, among others, the hydration double-invoke or overlapping optimistic updates (where the text is wrong).",
+   "status": "fixed",
+   "change": "Now says the main behavioural claims are checked by tests that run the lesson's own code."
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "server-state-cache",
+   "problem": "A failed background refetch throws away good data, which contradicts the lesson's own rule to show stale data while revalidating, and the closing list of what the minimal version leaves out does not mention it. Run on React 19.3.1: SlotCount shows '2 free places'; the fetcher starts failing; reserveSlot fails and its finally block invalidates; the panel becomes 'Could not load slots. offline'. The capstone's Optimistic rollback test case says 'Set the mock API to fail'. With a one-shot failure (the milestone's 'fail the next request') the refetch succeeds and the case passes; with a switch that stays on, the count is replaced by the error instead of returning to 2 of 4.",
+   "status": "fixed",
+   "change": "Rerun on React 19.3.1: a failed refetch keeps the data and shows '2 free places (could not refresh)'."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "actions-forms",
+   "problem": "Added by the corrections and not true for a repeated rejection. Submitting an empty form twice leaves the text at 'Not saved. Fields to correct: 3'; a MutationObserver on the status paragraph recorded 0 changes on the second submit, so a live region has nothing to announce. Repeating the same 'failed' message has the same problem.",
+   "status": "fixed",
+   "change": "Rerun with a MutationObserver: the second identical rejection now records 2 changes (cleared, then refilled); the text explains why."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "immutable-nested",
+   "problem": "False for the server-state caches this course teaches. TanStack Query's Query Invalidation guide contrasts itself with 'normalized caches', and the course's own cache stores one whole response per query key.",
+   "status": "fixed",
+   "change": "Text now says the entity adapter and Apollo normalise, while TanStack Query and the Module 4 cache store whole responses."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "memo-compiler",
+   "problem": "The React useMemo reference says useMemo is a performance optimisation, not a semantic guarantee: React may discard the cached value, which re-fires the effect, and it is better to build the object inside the effect. The lesson tells learners to rely on it for correctness and never gives this caveat; the takeaway, performance-and-scale:assessment:1 and the final:11 model answer repeat the wording.",
+   "status": "fixed",
+   "change": "Body, takeaway, assessment feedback and final:11 now treat useMemo as an optimisation whose cached value may be discarded, and prefer building the object inside the effect."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "classify-state",
+   "problem": "The pattern checks only the digits. parseFilters('?day=2026-13-45').day returns '2026-13-45', and formatting it with Intl.DateTimeFormat throws RangeError: Invalid time value, which is the later crash this parser is meant to prevent.",
+   "status": "fixed",
+   "change": "isDay rejects impossible dates; reran 2026-13-45 and 2026-02-31, both give null."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:7",
+   "problem": "The hook has a second fault that is not the key. The server snapshot also returns a new array on each call; hydrating it on React 19.3.1 logs 'The result of getServerSnapshot should be cached to avoid an infinite loop'. The prompt names getSnapshot, so line 4 is still the best answer, but the corrected hook would keep the line 5 fault.",
+   "status": "fixed",
+   "change": "The server snapshot line is gone; line 4 is the only fault and the key is right."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:2",
+   "problem": "The correction to reducers-state-machines (React may still call the component once before it bails out) was not carried through here or to that lesson's exercise prompt, which still says 'so React can skip the re-render'.",
+   "status": "fixed",
+   "change": "final:2 feedback and the reducers exercise prompt both say 'skip the update'."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "architecture-testing",
+   "problem": "The capstone requires tests for an optimistic rollback and a loading-to-success flow, and its rubric grades 'controlled async', but the only test shown has no pending request, and nothing shows a promise the test resolves or a findBy query. Test setup (Vitest with jsdom) is not mentioned either.",
+   "status": "fixed",
+   "change": "New 'Testing async work' section with ReserveButton.test.tsx, getBy/findBy explanation and jsdom setup; the test passes in my run."
+  },
+  {
+   "round": 3,
+   "severity": "critical",
+   "where": "suspense-use-errors",
+   "problem": "False for the cache this course builds. `fetchQuery` shares a promise only while the request is in flight; its `finally` deletes the entry, so the next call starts a new request and returns a new promise. Calling `use(client.fetchQuery(key, fetcher))` in a component therefore loops exactly like `use(fetch(...))`. Run on React 19.3.1 with the lesson's own queryCache.ts and a 20 ms fetcher: 28 requests in 600 ms and the fallback never went away. A capstone learner who combines Suspense with the cache is likely to try this. It is a passing mention, and the lesson's worked example (promise in parent state) is right, but the statement is false and the result is an endless request loop.",
+   "status": "fixed",
+   "change": "Corrected in the callout, check explanation, takeaway, assessment explanation, deduplication bullet and capstone. New cache rerun in the way that exposed the loop: 1 request, fallback clears; failure adds none; Try again adds exactly 1; a changed key adds 1; returning adds 0; same under StrictMode."
+  },
+  {
+   "round": 3,
+   "severity": "major",
+   "where": "transitions-deferred-activity:exercise",
+   "problem": "Two defensible answers. The lesson's table says 'You call the setter and the update is heavy' means useTransition, and the exercise's explanation says 'Use a transition when you own the setter of a heavy update'. The item does not say who owns the slider's state, so a learner applying the rule can pick useTransition and be marked wrong.",
+   "status": "fixed",
+   "change": "The item now says the chart receives the slider value as a prop, so useDeferredValue is the single best answer."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "might-not-need-effect",
+   "problem": "The model example of event logic has no failure path. If `onBook` rejects, the visitor sees nothing and the rejection is unhandled, which contradicts the rule taught in Module 4 that failures must be announced. The button also stays enabled during the request.",
+   "status": "fixed",
+   "change": "BookButton now catches the failure, announces it and is disabled while booking. Ran failure, then success."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "final:7",
+   "problem": "Near-duplicate of external-store:check:0: same question type, same faulty line number (4), same fault. The key-reset scenario is likewise asked three times (render-commit-identity:check:0, component-architecture:assessment:0, final:0). The final therefore re-tests recognition more than transfer.",
+   "status": "fixed",
+   "change": "final:7 is now the use(fetchQuery) fault: run, 27 requests in 600 ms, faulty line 2 is right. final:0 now tests an unstable key; its key and feedback are right."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "course",
+   "problem": "All nine code exercises are plain JavaScript functions. The learner is never asked to write or repair a React hook, effect, boundary or Action before the 16-hour capstone, although several objectives are 'Write effects that clean up...' and 'Use Actions, useActionState, useOptimistic'. The effects-cleanup-races lesson, for instance, practises only by ordering log lines.",
+   "status": "fixed",
+   "change": "Four React exercises added. Briefs match tests, the lessons supply what is needed, model answers pass, and correct alternatives pass (useReducer, two effects, versioned key, children composition). Stated starting results and the five-sample count are accurate."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The cache lesson's `SlotCount` shows an error with no retry, and the only retry taught (SlotsPanel) works by replacing a promise in state, not through the query cache the capstone requires. The learner has to work out how to retry a failed cached query.",
+   "status": "fixed",
+   "change": "Retrying bullet added and correct: status stays error with isFetching true, then the data appears. The capstone milestone points to it."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "component-architecture:assessment:3",
+   "problem": "The answer is one three-letter word, and the stem supplies most of it: it names `useSlotLabel` and says it contains no hook calls. It checks recall of a prefix, not the ability to apply the rule.",
+   "status": "fixed",
+   "change": "Replaced by a single-choice question about what to do with the misnamed function."
+  }
+ ],
+ "couldNotVerify": [
+  "React DevTools Memo badge and Performance Tracks display: checked in documentation or from knowledge only, not in a browser."
+ ]
+}

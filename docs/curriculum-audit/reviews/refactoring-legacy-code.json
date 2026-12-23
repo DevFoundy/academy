@@ -1,0 +1,431 @@
+{
+ "course": "refactoring-legacy-code",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "fresh full read",
+ "scores": {
+  "technicalAccuracy": 24,
+  "educationalClarity": 19,
+  "practicalExercises": 13,
+  "assessmentQuality": 13,
+  "curriculumStructure": 9,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 5
+ },
+ "total": 92,
+ "rationale": {
+  "technicalAccuracy": "All 28 JavaScript examples with a stated output reproduce it exactly on Node 26, and the golden-master script saves, compares and fails as described. The git bisect, blame, restore and log claims agree with the git documentation. The deductions are two small code slips: the sprout filter drops negative totals as well as zero, and the routing facade matches by bare prefix.",
+  "educationalClarity": "Each lesson opens with a concrete problem, shows a worked example, and says when not to use the technique. Cyclomatic complexity is the one idea a learner must apply (in the capstone) without being shown how to count it.",
+  "practicalExercises": "All eight code solutions pass and every starter fails at least one test. However, three exercises leave a stated threshold or the rounding rule untested, so wrong answers pass. The large-scale-change module has no code exercise, and Git is only simulated in exercises.",
+  "assessmentQuality": "I found no wrong key, the distractors are plausible and the feedback gives real reasons. All 13 multi-select questions have exactly three right answers out of five, one question omits a common correct expression, and one debug prompt misdescribes its bug.",
+  "curriculumStructure": "The order (understand, pin, refactor, debug, migrate, sustain) is sound and later lessons build on earlier ones. Large-scale change is practised only through matching, ordering and classifying.",
+  "capstoneQuality": "Every numeric test case that can be run on the original module was reproduced, and the Produce Week totals follow from the stated rules. The requirements are testable and the rubric separates levels. One worked figure in the brief uses the wrong baseline, and hand-counting complexity is allowed but not taught.",
+  "accessibilityPresentation": "Plain language, consistent formatting and short sections. The text diagrams are explained in the surrounding prose."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 79,
+   "findings": {
+    "critical": 1,
+    "major": 14,
+    "minor": 7
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 89
+  },
+  {
+   "round": "fresh full read by a reviewer who had not seen the course",
+   "total": 92
+  }
+ ],
+ "contentHash": "eb6d7d2b208a369c",
+ "reviewedContentHash": "80162f5455433375",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "critical",
+   "where": "reading-unfamiliar-code",
+   "problem": "The scratch recipe does not discard anything. Edits are never committed, so 'git switch main' carries them into the working tree of main, and 'git branch -D' deletes a branch that holds no work. Run in a scratch repository: after these commands 'git status' showed 'M a.js' on main with the scratch content. A learner would believe the code was thrown away and could commit it with the 'git commit -am' used later in the course.",
+   "status": "fixed",
+   "change": "Recipe, prose, key term and exercise item now use a disposable git worktree; added why a scratch branch alone is not enough."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "reading-unfamiliar-code",
+   "problem": "The lesson says the scratch branch is thrown away and only the notes are kept, then suggests storing the notes in that branch.",
+   "status": "fixed",
+   "change": "Notes are kept outside the scratch copy."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "git-bisect-and-history",
+   "problem": "The wrapper is in /tmp but the real check is a path inside the repository, contradicting the next paragraph. If the check is tracked and was added after the bug, old commits lack it, node exits 1 and they are marked bad. Run in a scratch repository: the bug was in the third commit, the check was added in the fifth, and bisect run named the second (unrelated) commit. The advice to call the function 'with a fixed clock (Module 2)' also fails on old commits that predate the injected clock.",
+   "status": "fixed",
+   "change": "The wrapper runs /tmp/check-birthday-bonus.js; prose explains why check files live outside the repository, how to load the code and why to replace the global Date; takeaway updated."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "final:6",
+   "problem": "The accept list rejects correct answers. 'Object.hasOwn(DAYS, service)' (standard since ES2022) and 'DAYS[service] !== undefined' both find sameDay (run with node: both true). The course's own simplifying-conditionals:check:0 says the undefined check accepts sameDay. Grading compares the text with whitespace removed, so both are marked wrong.",
+   "status": "fixed",
+   "change": "Replaced the item (see finding 21) with a saved setting of false and an accept list of 12 forms, all run successfully."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "simplifying-conditionals",
+   "problem": "'in' also matches inherited keys. With the lesson's table, deliveryDays(\"toString\") or (\"constructor\") returns a function instead of throwing (node: \"toString\" in DAYS is true). This is the behaviour change on unknown keys that the same paragraph warns against. The same pattern appears in the lesson code and in the fix for refactoring-mechanics:assessment:1.",
+   "status": "fixed",
+   "change": "Lesson code, prose, assessment fix line and VAT exercise solution and hint use Object.hasOwn; added an exercise test for inherited names."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "refactoring-mechanics:assessment:3",
+   "problem": "False. A caller that keeps the returned array sees later basket.add() calls with the original code, but not with a copy, and can also compare identity. Run with node: after a push the retained live array had length 2, the copy 1. A learner could correctly leave this option unticked and be marked wrong.",
+   "status": "fixed",
+   "change": "Option is now a copy given to callers that only read its length, with matching feedback; lesson warns that a copy can change behaviour for some callers."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "understanding-legacy-code:assessment:1",
+   "problem": "The question asks for reasons to postpone. This option is unkeyed, but its feedback argues for not refactoring, which supports selecting it. A learner who applies the lesson ('nobody will change it' is a reason to leave code) can reasonably tick it.",
+   "status": "fixed",
+   "change": "Option and feedback now describe frequently changed code with time set aside."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "understanding-legacy-code:assessment:3",
+   "problem": "Two lines are defensible. Adding a.postcode on line 4 (the return expression, next to a.country) is at least as natural as adding it to the parts array on line 3, and gives better address formatting. Only line 3 is accepted.",
+   "status": "fixed",
+   "change": "Fields are now a list, so only line 3 needs editing; ran before and after."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "large-scale-change:assessment:3",
+   "problem": "The defect is the order of lines 2 and 3. The lesson's own code fixes it by putting the killed check first, so a learner can reasonably click line 3 (the check in the wrong place) and be marked wrong.",
+   "status": "fixed",
+   "change": "Removed the separate killed line; ran before (true) and after (false)."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "logging-and-assertions",
+   "problem": "The worked example logs the customer's full postcode, which the same lesson warns against ('often full addresses or emails must not reach logs. Log an order id instead'), and the check's correct answer logs an order id instead. A full UK postcode identifies a very small group of households, so learners copying this put personal data in logs.",
+   "status": "fixed",
+   "change": "Logs the area letters and an order id; output re-run; the personal data rule now names full postcodes."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "expand-contract",
+   "problem": "The same staleness happens in the recommended order. While dual-write is rolling out, a new instance can write both columns and an old instance can then update only postcode. postal_code is not NULL, so the backfill skips it, and the contract step drops the only correct value.",
+   "status": "fixed",
+   "change": "Backfill uses IS DISTINCT FROM, with the MySQL form and the reason; common mistake updated."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "taming-data-and-state",
+   "problem": "The lesson motivates Money with (1.005).toFixed(2) giving 1.00, but Money.of(1.005) also gives 100 cents (node: 1.005*100 is 100.49999999999999). It also calls the change a refactoring without saying that totals can change, which final:5 says makes it not a refactoring.",
+   "status": "fixed",
+   "change": "Added both warnings: parse at the boundary, and a changed total is a behaviour change."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "landing-refactors",
+   "problem": "The model pull request is impossible as described: both functions call a one-argument tierMultiplier(tier), yet previewPoints keeps silver at 1.2 while calcPoints uses 1.25, with 'no behaviour change'. A learner doing the capstone who follows it would change preview results.",
+   "status": "fixed",
+   "change": "Sample pull request says previewPoints keeps an explicit silver rate."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "landing-refactors",
+   "problem": "The landing-refactors lesson gives the capstone's root cause verbatim ('getMonth is 0-based') in a sample commit message, using the capstone's own rewards functions. The capstone rubric grades reproducing, minimising and explaining that cause.",
+   "status": "fixed",
+   "change": "Replaced with a postcode fix; the pickaxe example that searched for getMonth now searches for Math.random."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "characterisation-tests",
+   "problem": "testing-debugging is only a draft syllabus (content/drafts.js, no file in content/courses), shown as 'In development' with no lessons. This lesson and scientific-debugging send learners there for material that does not exist, and the course prerequisites do not teach test runners.",
+   "status": "fixed",
+   "change": "Removed the link from both lessons and stated what is not covered."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Interaction with Double Points Tuesday, tier multipliers, coupons and the surprise bonus is not specified. 2 June 2026 is a Tuesday inside the 1 to 7 June test window, so correct solutions can give different results.",
+   "status": "fixed",
+   "change": "Added agreed Produce Week rules to the brief, a reference in the requirement, and a stacking test case; ran 25, 15, 50 and 30."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "sprout-and-wrap",
+   "problem": "In rename-and-wrap the old name now belongs to the wrapper, so a caller of the old name gets the new behaviour. The real risk is code that reaches the old body without the wrapper (internal calls to the renamed function, or a reference captured before reassigning).",
+   "status": "fixed",
+   "change": "Bullet now describes paths that reach the old body directly."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "simplifying-conditionals:check:1",
+   "problem": "The switch has three cases (free, pro, team), so enterprise is the fourth.",
+   "status": "fixed",
+   "change": "Now a fourth case. The check prompt is unchanged."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "refactoring-mechanics:assessment:4",
+   "problem": "'order.paid !== true' and 'order.paid != true' satisfy the prompt and are rejected.",
+   "status": "fixed",
+   "change": "Accept list widened to nine forms, all run."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "refactoring-mechanics:assessment:2",
+   "problem": "In the course's invoiceTotal the charge is 0 below an amount of 10, so 0.125 cannot arise, and Math.round(12.5) rounds up to 13.",
+   "status": "fixed",
+   "change": "Scenario uses the real 20.70 case instead of the suggested wording."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "small-safe-steps",
+   "problem": "'git restore --staged --worktree .' irreversibly discards every uncommitted change under the current directory, including unrelated work. No warning is given.",
+   "status": "fixed",
+   "change": "Added the warning and git status first."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "final",
+   "problem": "Several scored items repeat earlier ones almost unchanged (final:6 and this check, final:7 and the bisect commands, debugging assessment:1 and the bisect exit-code check, final:13 and the glossary), so they test recall rather than transfer.",
+   "status": "fixed",
+   "change": "Replaced those four with a saved false setting, an automated bisect with unbuildable commits, an object seam scenario and a -G search (checked in git)."
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "expand-contract:exercise",
+   "problem": "The prompt says 'Each step is deployed separately', so this item teaches one deployment that both stops the writes and drops the column. The lesson body says the opposite: 'Once that change has been deployed everywhere, remove it.' Run in SQLite: after the drop, a server still dual-writing fails with 'table c has no column named postcode'. This is the outage the lesson exists to prevent.",
+   "status": "fixed",
+   "change": "Dropping the column is now a separate last step, after the writes stop everywhere; the explanation agrees."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "expand-contract",
+   "problem": "If postcode is NOT NULL with no default, which is common for an address column, inserts fail as soon as new code stops writing it. Run in SQLite: 'NOT NULL constraint failed: c.postcode'. The lesson does not mention it.",
+   "status": "fixed",
+   "change": "The Contract section says to relax the NOT NULL constraint before the writes stop."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "small-safe-steps",
+   "problem": "The lesson's rule is one small change, run the tests, commit. The command block runs tests only after the first commit and shows the next two commits with no test run before them.",
+   "status": "fixed",
+   "change": "The command block now runs the tests before each of the three commits."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "small-safe-steps",
+   "problem": "Removing the old parameters is only the contract step. The whole sequence (accept both, migrate callers, remove the old form) is expand/contract, as Module 5 defines it.",
+   "status": "fixed",
+   "change": "The text now says 'Together, these steps are the expand/contract idea'."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "simplifying-conditionals:exercise",
+   "problem": "The lesson's key term defines a lookup table as 'An object or map'. A correct solution using `new Map([...])` fails the test `VAT_RATES.DE === 0.19`, because Map entries are not properties.",
+   "status": "fixed",
+   "change": "The prompt asks for a plain object called VAT_RATES; the solution passes all five tests."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "simplifying-conditionals:check:1",
+   "problem": "The correct option has 75 characters and the wrong ones have 32 to 45, so its length and detail give it away.",
+   "status": "fixed",
+   "change": "The option is now 'Replace the switches with one object per plan', similar in length to the others."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "landing-refactors",
+   "problem": "Too absolute. Renaming a function or changing its parameters, both taught as refactorings here, requires edits to the tests that call it. The capstone makes the correct distinction (changing how a test calls the code is fine, 'changing what it asserts is not').",
+   "status": "fixed",
+   "change": "Body, key term, check and explanation all refer to unchanged expected values, and allow edited calls."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "landing-refactors",
+   "problem": "This key term never appears in the lesson body or anywhere else in the course.",
+   "status": "fixed",
+   "change": "The term is introduced in 'Keep pull requests small'."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "characterisation-tests",
+   "problem": "The capstone requires a committed golden master of at least 100 cases compared on every run, but the course only describes this in one sentence. No example shows writing, reading or comparing the file; the worked example uses a fingerprint, which cannot show which case changed.",
+   "status": "fixed",
+   "change": "A Node script was added. Run here: it saves, exits 0 when unchanged, and prints the changed case and exits 1 otherwise."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The top rubric level contradicts the brief's rule that 'Passing a fixed clock or random source into an existing test is fine; changing what it asserts is not.' Milestone 2 requires that edit.",
+   "status": "fixed",
+   "change": "The rubric now says no pinned expected value changes, which agrees with the brief."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The test cases fix the clock to 12:00 local time, but the audit log stores toISOString(). Running the surprise-bonus case gave 'earn 1 60 2026-04-15T05:00:00.000Z' in one zone and a 03:00 timestamp with TZ=Asia/Tokyo. A learner who pins whole audit lines fails the milestone's TZ check with no hint why.",
+   "status": "fixed",
+   "change": "The UTC audit-log rule is in the Rules of engagement."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The brief puts the module at src/rewards.js but its README in a separate rewards/ folder. The course teaches, and working-sustainably:assessment:4 grades, that a module's documents live next to its code.",
+   "status": "fixed",
+   "change": "The hand-in list and requirements use src/README.md and src/DECISIONS.md, next to src/rewards.js."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "seams-and-dependencies",
+   "problem": "The lesson never says that a date-only string such as \"2026-06-01\" is parsed as UTC, although its own exercise relies on it and the capstone needs whole local days. Run with TZ=America/New_York: a window built with new Date(\"2026-06-01\") and new Date(\"2026-06-07\") includes the evening of 31 May and excludes midday on 7 June.",
+   "status": "fixed",
+   "change": "The seams lesson explains that date-only strings are read as midnight UTC."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Added by the correction to finding 15, and only true without a coupon. Run on the module with one produce item at 10, a fixed coupon of 5 and a bronze customer: normally 5 points, on a Tuesday inside the window (20 - 5) x 2 = 30, which is six times. Rounding down and flat bonuses also break the ratio.",
+   "status": "fixed",
+   "change": "The false 'four times' claim is gone and 40 is correct. The replacement sentence has a new, smaller fault: an ordinary Tuesday gives 20 points, not 10. That is reported in the new review."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "code-smells:check:1",
+   "problem": "The correct option has 26 characters and the wrong ones have 49 to 56, so it stands out by length.",
+   "status": "fixed",
+   "change": "The option is now 'Keep them separate, even though the code looks similar', in line with the others."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The comparison is wrong. On a Tuesday the existing Double Points rule already gives this customer 20 points: running the original calcPoints for a bronze customer, one item at 10, on Tuesday 2 June 2026 returns 20. A learner who pins today's behaviour will see 20, not 10. The figure 40 is correct.",
+   "status": "fixed",
+   "change": "Now 'instead of the usual Tuesday 20'."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "sprout-and-wrap",
+   "problem": "The stated requirement is to skip orders with a total of zero. This filter also stops emails for negative totals, such as refunds or credit notes, which the old code sent. That is an unrequested behaviour change in a course about avoiding them.",
+   "status": "fixed",
+   "change": "Filter is now o.total !== 0, so only zero totals are skipped. Printed output unchanged."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "strangler-fig-and-branch-by-abstraction",
+   "problem": "A bare prefix test also sends unrelated routes to the new system: \"/invoices-archive\".indexOf(\"/invoices\") === 0 is true. A learner who copies this would route unmigrated traffic to new code.",
+   "status": "fixed",
+   "change": "Facade matches the exact route or the route followed by a slash. Printed output unchanged."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "small-safe-steps:exercise",
+   "problem": "The tests do not check the boundary or the rounding the prompt asks for. A solution using `amount <= 10` and no rounding inside serviceCharge passes all six tests (run).",
+   "status": "fixed",
+   "change": "Test now checks 10, 20 and 33.33, and its name mentions rounding. The reviewer's wrong solution now fails."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "prioritising-debt-with-hotspots:exercise",
+   "problem": "The prompt says to ignore files with fewer than 5 commits, but no test needs a file with exactly 5 to be kept. A solution using `commits > 5` passes all three tests (run).",
+   "status": "fixed",
+   "change": "Added a test for a file with exactly 5 commits. 'commits > 5' now fails."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "seams-and-dependencies:exercise",
+   "problem": "The grace-period boundary is never tested: only days 4, 10 and 275 are used. A solution that changes `days <= 7` to `days <= 9` passes all four tests (run), although the prompt says the rules stay the same.",
+   "status": "fixed",
+   "change": "Added a test for days 7 and 8. 'days <= 9' now fails."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "course",
+   "problem": "Every one of the 13 multi-select questions in the course has exactly three correct options out of five (counted by script). A learner who notices can always pick three, which weakens \"select all that apply\".",
+   "status": "fixed",
+   "change": "Six of the eight module and final select-all questions changed by one option, with key, feedback and explanation in step. Three now have four right answers (postponing refactoring, which changes are refactorings, investigative logging) and three have two (characterisation tests, feature flags, hotspot analysis). No prompts changed. The five lesson checks and two others keep three."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "debugging-unfamiliar-code:assessment:3",
+   "problem": "The bug is not intermittent. commits[good] is known good whenever the loop ends, so the function always returns a good commit.",
+   "status": "fixed",
+   "change": "Prompt now says 'but it returns a good one instead'."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "final:6",
+   "problem": "The accepted list omits the equally common and correct `Object.keys(SAVED).indexOf(name) > -1`. The grader only strips whitespace and trailing semicolons in code answers, so this answer is marked wrong.",
+   "status": "fixed",
+   "change": "Added the '> -1' and '!= -1' forms to the accept list."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "prioritising-debt-with-hotspots",
+   "problem": "The capstone asks for the cyclomatic complexity of calcPoints \"as reported by a linter or counted by hand\", but no lesson says how to count it.",
+   "status": "fixed",
+   "change": "Added how to count cyclomatic complexity by hand, and that some linters count other constructs."
+  }
+ ],
+ "couldNotVerify": [
+  "The bash, git and SQL blocks were not run, because the task forbids running shell blocks. They were checked by reading, and the main git options against the git documentation.",
+  "SQL behaviour, including IS DISTINCT FROM and the MySQL equivalent, was judged from knowledge, not run on a database.",
+  "Attributions to Feathers, Beck and Cunningham were judged from knowledge; the books were not consulted.",
+  "This was not a blind review: answer keys were visible while the questions were read, as the task specified."
+ ]
+}

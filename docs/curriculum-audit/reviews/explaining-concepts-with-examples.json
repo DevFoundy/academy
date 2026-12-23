@@ -1,0 +1,372 @@
+{
+ "course": "explaining-concepts-with-examples",
+ "reviewer": "AI review, by a reviewer separate from the one who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "full first review, then a check of the corrections by the same reviewer",
+ "scores": {
+  "technicalAccuracy": 23,
+  "educationalClarity": 18,
+  "practicalExercises": 13,
+  "assessmentQuality": 13,
+  "curriculumStructure": 10,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 5
+ },
+ "total": 91,
+ "rationale": {
+  "technicalAccuracy": "Research statements now match the abstracts I read; one age range is unclear and one exercise explanation is still unhedged.",
+  "educationalClarity": "The example sets follow their own rule. Chen's sequence nearly does, and its key step has no reason.",
+  "practicalExercises": "Tree-mass, prime and bug-report tasks are sound. Points lost for the unhedged worked-example explanation and Chen's model, which learners copy.",
+  "assessmentQuality": "Keys right, better distractors, varied select-alls. Two right options stand out by length and the insect repair keeps 'tiny'.",
+  "curriculumStructure": "Sound order, with sources a learner can follow.",
+  "capstoneQuality": "Solo routes, honest time and consistent data. The three-essential-features rule clashes with lesson 2, and Chen's model still misses the Fading test at one step.",
+  "accessibilityPresentation": "Now covers describing slides and asking about formats; clean wording."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 81,
+   "findings": {
+    "critical": 0,
+    "major": 7,
+    "minor": 16
+   }
+  },
+  {
+   "round": "check of the corrections",
+   "total": 91,
+   "findings": {
+    "critical": 0,
+    "major": 0,
+    "minor": 8
+   }
+  }
+ ],
+ "contentHash": "393939333758118b",
+ "reviewedContentHash": "a54b9312f90d054e",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "concrete-to-abstract",
+   "problem": "Presented as settled ('Starting abstract gives learners a procedure with no meaning', and the takeaway repeats it). The transfer evidence is contested. Kaminski, Sloutsky & Heckler (2008, doi 10.1126/science.1154659) reported better transfer from generic symbols alone than from a concreteness fading sequence; in De Bock et al.'s (2011) replication, a two-step concrete-then-abstract sequence transferred worse than the reverse order; a circuits study by Johnson and colleagues also favoured abstract first for near transfer. McNeil & Fyfe (2012) and Fyfe et al. (2015), whose sequences are closer to the three-stage one taught here, favour fading. All summarised in https://link.springer.com/article/10.1007/s10648-020-09581-7, which questions how generalisable the sequence is. The lesson names no study and gives no hint of disagreement.",
+   "status": "fixed",
+   "change": "Added a paragraph saying the evidence is mixed, citing Fyfe et al. 2014 (for) and Kokkonen & Schalk 2021 (doubts); softened objective, intro, 'Why fade', check feedback and takeaway. Read both abstracts and the relevant 2021 sections. Did not repeat the reviewer's 'mainly school mathematics': the 2021 paper covers physics and biology too."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "why-worked-examples-help",
+   "problem": "Overclaims. The course contrasts worked examples only with problem solving that is never followed by teaching. A meta-analysis of 53 studies (166 comparisons) found a moderate advantage for problem solving FOLLOWED BY instruction over instruction first (Hedges' g 0.36, 95% CI 0.20 to 0.51), though for second to fifth graders and for domain-general skills it favoured instruction first: Sinha & Kapur 2021, https://doi.org/10.3102/00346543211019105. The takeaway 'Novices learn more from studying worked examples than from unguided problem solving' also drops the body text's 'often'.",
+   "status": "fixed",
+   "change": "Rewrote the claim and cited Sinha & Kapur 2021; restored 'often' in the takeaway and final:6. Abstract confirms 53 studies, g 0.36 for problem solving then instruction, and the reverse for grades 2 to 5."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "repairing-misconceptions:exercise",
+   "problem": "Not accurate, in a model answer whose purpose is to correct a misconception. Dry wood is about 50% carbon, 44% oxygen and 6% hydrogen, so carbon alone is about half; and the major component of a living tree is water (USDA Forest Service, https://research.fs.usda.gov/treesearch/42245). The question asks about 'a fully grown tree', not dry mass, so Learner 2's 'plus the water' is partly right, yet the sample files the whole answer as a misconception.",
+   "status": "fixed",
+   "change": "Question now asks about dry mass, defined in plain words; sample corrected (carbon and oxygen from CO2, hydrogen from water). Learner 2 credited for water; Learner 4 now uses one of the four categories; revision changes linked to learners. Composition checked in USDA Forest Service search results."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "analogies-and-where-they-break",
+   "problem": "The check fails by the course's own rules: 'it changes' does not show what learners believe, and the lesson accepts it as proof that the source is safe. The example is also the best-known trap in this analogy. Squeezing a hose makes the jet faster, so many people think the flow goes up, while the mapping needs volume flow to go DOWN through a narrow section (current is flow rate, not speed: https://isis2.cc.oberlin.edu/physics/dstyer/P111/CircuitFluidAnalogy.pdf). Learners who carry over the fast jet will predict that a resistor increases current.",
+   "status": "fixed",
+   "change": "Hose question replaced by half-closed tap and bucket; the jet-speed trap is stated."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "examples-non-examples-near-misses",
+   "problem": "The model breaks the rule it illustrates. This step changes two things (body and count), as its own sentence says, and the next changes body and loop type. Sam's fraction set jumps from a pizza to a rectangle in thirds to a number line in fifths. The lesson lists 'Changing several things between examples' as a mistake, and capstone milestone 2 checks 'No two consecutive examples differ in more than one incidental feature', so a learner copying the model fails.",
+   "status": "fixed",
+   "change": "Ade's set now changes one feature per step (six cases), as does Sam's fraction set. Capstone check kept."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "fading-and-completion-problems",
+   "problem": "Chen's model does not do this. From 22 to 37 the student goes from doing no divisions to doing four (9, 4, 2 and 1 divided by 2) as well as the reading. In the bug-report exercise, item 3 removes two sections at once (steps and expected result). The capstone 'Fading test' expects 'exactly one more step than the previous one', so the course's own sequence fails its own test.",
+   "status": "fixed",
+   "change": "Added 25 between 22 and 37, defined a repeated step as one part, and used the same wording in lesson, takeaway, requirement, milestone check, Fading test and rubric. Bug-report exercise now hands over exactly one section per task. Conversions worked by hand. The first correction settled only part of this. The rest was filed again as a round 2 finding and settled there."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "The five tests need up to three more people besides the learner: a colleague who knows the subject, a 'second person', and someone unfamiliar with the concept. None is in the requirements or the 180-minute plan, and the provided-case route exists for learners who have nobody. The analogy test is also weak: a person who does not know the concept can only repeat the limit sentence they have just been shown.",
+   "status": "fixed",
+   "change": "Near-miss, core and analogy tests have a solo route; analogy test rewritten; 20 minutes added (200 in total, breakdown sums to 200)."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Learner B's two answers do not follow one model. In question 1 'everything moves down one', so $E$1 became $E$2; in question 2 the same downward shift leaves $E$1 alone. The course defines a misconception by consistency, so this data undercuts the classification that requirement 6 grades, and no reference classification is given.",
+   "status": "fixed",
+   "change": "Learner B's second answer now follows B's rule. Reference classification added as a provided-case test, not beside the data, so it does not give the task away."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "repairing-misconceptions",
+   "problem": "Too strong as a claim about how misconceptions change. Text that states the misconception, says it is wrong and explains the right idea has a moderate positive effect without any demonstration (g = 0.41, 44 comparisons: https://link.springer.com/article/10.1007/s10648-021-09656-z).",
+   "status": "fixed",
+   "change": "Softened, and added what to do when no test is possible, citing Schroeder & Kucera 2022 (g = 0.41, 44 comparisons in the abstract)."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "why-worked-examples-help",
+   "problem": "Stated without qualification. In the 2023 meta-analysis of worked examples in mathematics (overall g = 0.48), conditions with self-explanation prompts did worse than those without: https://link.springer.com/article/10.1007/s10648-023-09745-1. Other research supports self-explanation, so the honest statement is mixed.",
+   "status": "fixed",
+   "change": "Now says the evidence is mixed: Bisra et al. 2018 (g = .55, for) and Barbieri et al. 2023 (prompts may not help worked examples). Both abstracts read."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "cognitive-load-in-explanations",
+   "problem": "The course never mentions blind, low-vision, deaf or dyslexic learners (a search of the text for 'accessib', 'blind', 'deaf', 'dyslex' and 'screen reader' finds nothing). Here that matters: the lesson recommends silent reading time and labels on diagrams. W3C advises speakers to say all the information on each slide, though not word for word: https://www.w3.org/WAI/teach-advocate/accessible-presentations/.",
+   "status": "fixed",
+   "change": "Added saying slide content in your own words, describing diagrams and asking about formats; W3C page read and linked."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "examples-non-examples-near-misses:exercise",
+   "problem": "By the lesson's definition, 100 lacks exactly one essential feature, the same one as 9 and 51 (it has other factors), so 'Near miss' is defensible. The sort rests on how prime a number looks, which the prompt does not say. The explanation also says 1 fails 'a different essential feature: it has only one factor', but the definition given is 'greater than 1', and that is what 1 fails.",
+   "status": "fixed",
+   "change": "Prompt defines near miss as a plausible mistake for a prime; 1 now fails because it is not greater than 1, in lesson and explanation."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "how-explanations-work:assessment:4",
+   "problem": "Rejects 'expert blind spot', the term used for exactly this in the course's own second resource, https://carpentries.github.io/instructor-training/04-expertise.html (which also uses 'expert awareness gap').",
+   "status": "fixed",
+   "change": "Accepts expert blind spot and expert awareness gap (both on the Carpentries page)."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "final:9",
+   "problem": "Rejects 'faded', a natural answer after a lesson on fading. The linked Carpentries memory episode defines 'faded examples' as fill-in-the-blank worked examples: https://carpentries.github.io/instructor-training/05-memory.html.",
+   "status": "fixed",
+   "change": "Accepts faded, faded problem and faded example (Carpentries memory page)."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "asking-learners-to-explain-back:check:1",
+   "problem": "As a model prompt it has no clean answer: a function that calls another function which calls it back is (mutually) recursive. The feedback treats it as a plain near miss.",
+   "status": "fixed",
+   "change": "Option says the other function never calls it back; same flaw corrected in the examples lesson, Leo's example and module 2 question 2 feedback."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "examples-non-examples-near-misses",
+   "problem": "In Scratch the sprite only moves round a square. Nothing is drawn unless the Pen extension is added and 'pen down' has run (https://scratch.mit.edu/discuss/post/4273524). A volunteer who projects this sees no square, and the side-by-side comparison depends on it.",
+   "status": "fixed",
+   "change": "Pen extension and 'pen down' added; check options no longer say the script draws."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "what-makes-explanations-land",
+   "problem": "Git does not record where a branch started. It keeps each commit's parents and works out the common ancestor when you merge (https://git-scm.com/docs/git-merge-base).",
+   "status": "fixed",
+   "change": "Now says git keeps the history of both lines and works out where they split (git merge-base docs)."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "analogies-and-where-they-break:check:0",
+   "problem": "'Nothing goes back by itself' is false for the many programs that autosave, which learners will have used.",
+   "status": "fixed",
+   "change": "Reply now allows for programs that save automatically."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Gives no rule for someone with no organisation, although the audience includes informal mentors and the first exercise uses 'my cousin, 15' as its learner. A parent or guardian is never mentioned.",
+   "status": "fixed",
+   "change": "Added a rule for people with no organisation. Listed for a human."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "examples-and-analogies:assessment:0",
+   "problem": "Several items repeat lesson text rather than test transfer. This one is the sample answer of the analogy exercise; repairing-misconceptions:check:0 is the case described in that lesson's 'Where this applies'; final:7 repeats fading-and-completion-problems:check:0; final:11 is Ade's loop near miss; and the Marta, Chen and Leo order questions test memory of the story.",
+   "status": "fixed",
+   "change": "New cases for module 2 questions 1 and 5, module 3 question 4, final:7 and final:11. repairing-misconceptions:check:0 and Leo's order check left alone because they are lesson checks."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "examples-and-analogies:assessment:2",
+   "problem": "Nobody would choose this. The same goes for 'Yes, that's why websites rarely change servers.' (final:4), 'Accept the answer: both programs repeat' (final:11) and 'Rehearse even more for a smoother demonstration' (worked-examples-and-scaffolding:assessment:2). They are also much shorter than the keys, which leaves three real options.",
+   "status": "fixed",
+   "change": "All four throwaway options replaced with believable mistakes and new feedback."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "what-makes-explanations-land:check:2",
+   "problem": "Six of the eight select-all questions have exactly two right answers out of four, and none has one or four, so 'pick two' is a good guess.",
+   "status": "fixed",
+   "change": "Two select-alls changed: one now has three right answers, one has one. The spread is one, two or three right (1/4/3 questions). A further change was undone because it broke the gate's limit on select-alls with one wrong option."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "course",
+   "problem": "Three of the nine resources are Wikipedia pages, and the lessons cite no study for cognitive load, worked examples, concreteness fading, learning styles, cognitive apprenticeship or the ten-minute attention claim, so learners cannot check the research statements.",
+   "status": "fixed",
+   "change": "Added primary or review sources to the course list and to six lessons; Wikipedia pages kept as extra background."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "analogies lesson, index sample, Leo's dolls",
+   "problem": "Limit sentences did not use the capstone's own form",
+   "status": "fixed",
+   "change": "Now 'This works for…; it stops working when…'. The index sample's weak second break (storage) was replaced."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "fading-and-completion-problems",
+   "problem": "45 is 101101, a palindrome, so the final problem could not reveal the reading-order error the group had just made",
+   "status": "fixed",
+   "change": "Changed to 44 (101100)."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "course-summary-and-next-steps",
+   "problem": "Leo's notes fall short of the capstone checks",
+   "status": "fixed",
+   "change": "Revision note has two changes tied to what Sofia said and a re-check; the lesson says the pack needs more than his notes."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "learning-styles statements",
+   "problem": "Called a myth outright, but a 2024 meta-analysis found g = 0.31",
+   "status": "fixed",
+   "change": "Now 'not well supported', citing Pashler 2008 and Clinton-Lisell & Litzinger 2024, whose authors advise against wide adoption."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "final:3 (blind note)",
+   "problem": "Length option was arguable",
+   "status": "fixed",
+   "change": "Replaced with an option about personal facts, which is clearly essential."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "none",
+   "where": "checking-and-repairing-understanding:assessment:5 (blind note)",
+   "problem": "Reader thought 'checking for understanding' fits",
+   "status": "fixed",
+   "change": "Rejected: it is broader than the prompt, which asks for restating, applying or predicting. The other variants were already accepted."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "none",
+   "where": "how-explanations-work:assessment:3 (blind note)",
+   "problem": "Borderline test might come before rewording",
+   "status": "fixed",
+   "change": "Rejected: the item says 'Test the rewritten statement', which fixes the order."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "fading-and-completion-problems",
+   "problem": "From 13 to 22 the student takes over two parts, the reading and the check, though the lesson says each problem 'hands over one more part'. The sale-price question (worked-examples-and-scaffolding:assessment:3) treats the check as a part of its own. Laid side by side, as the capstone's Fading test asks, Chen's sequence still fails at its first step.",
+   "status": "fixed",
+   "change": "Lesson, Fading test and milestone check now say that a check belonging to every problem is not counted as a part, so 13 to 22 hands over one part (the reading)."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "fading-and-completion-problems",
+   "problem": "The capstone requires a written reason for every step. No reason is ever given for reading upwards, the very step a third of the group gets wrong; Chen only points back to the arrow.",
+   "status": "fixed",
+   "change": "Reason for reading upwards added after the table. The first remainder on dividing by 2 is the ones digit."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Conflicts with lesson 2, which says most concepts have a small number of essential features and gives one for 'breaking change'. Ade's loop has one or two. A learner with such a concept must invent features. Missed in my first review.",
+   "status": "fixed",
+   "change": "Requirement now asks for every essential feature (often between one and four) and at least three incidental ones."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "asking-learners-to-explain-back:check:1",
+   "problem": "New: the right option is now 87 characters against 59 to 64, so it stands out.",
+   "status": "fixed",
+   "change": "Two wrong options lengthened so the right one no longer stands out; prompt unchanged."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "why-worked-examples-help",
+   "problem": "The abstract says second to fifth graders, a US label for ages of about 7 to 11. 'Year of school' differs by country, so readers elsewhere will take the wrong ages.",
+   "status": "fixed",
+   "change": "Now 'aged about 7 to 11', the usual ages for US second to fifth grade."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "why-worked-examples-help:exercise",
+   "problem": "Unhedged, and at odds with the lesson's new paragraph saying showing first 'is not the only good order'.",
+   "status": "fixed",
+   "change": "Explanation hedged to match the lesson."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:11",
+   "problem": "New: the repair keeps 'tiny' in the rule, an incidental feature of just the kind the course warns about.",
+   "status": "fixed",
+   "change": "Feedback replaces the whole rule and drops 'tiny'. 'Adult' added because larvae can differ."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:2",
+   "problem": "The right option is 104 characters; the others are 59 to 78. Missed in my first review.",
+   "status": "fixed",
+   "change": "Right option shortened."
+  }
+ ],
+ "needsHuman": [
+  "project brief, Consent and privacy: new rule on learners under 18 when there is no organisation (parent or guardian agrees and is nearby or on the call)"
+ ],
+ "executed": [
+  "Python: 5% compound interest for 3 and 10 years, binary of 13, 22, 37 and 45, percentage changes, reverse percentage, 23 x 14, 3 x 17: all match the lessons",
+  "Python in the sandbox: b = a then a = 7 leaves b at 5; recursive list sums give 12, 8 and 3",
+  "Node in the sandbox: 31 April 2026 rolls over to 1 May and 32 January to 1 February, as in the bug-report story",
+  "Script over all choice questions: option lengths, key positions and number of right answers",
+  "Loaded all nine resource links; read parts of the two Carpentries episodes, Deans for Impact, both Eberly Center pages and the worked-example page",
+  "Research claims compared with abstracts or search extracts and found fair: worked-example effect (Barbieri 2023), expertise reversal, including negative effects for experienced learners (Kalyuga, quoted on the linked Wikipedia page), split attention (Schroeder & Cenkci 2018, g = 0.63 for integrated designs; a later review by the same authors did not support the cognitive-load explanation), spacing (Cepeda 2006), no fixed ten-minute attention span (Bradbury 2016), learning styles (Pashler 2008; a 2024 meta-analysis found g = 0.31 but judged it too small and infrequent to act on), cognitive apprenticeship (Collins, Brown and Holum), backward fading as one common approach (Renkl and Atkinson; other studies favour forward fading), teach-back (AHRQ)",
+  "The course has no coding exercises or test suites, so there were no tests to try with wrong solutions"
+ ],
+ "notChecked": [
+  "Full text of the research papers: read abstracts or a review's summary only. Kaminski 2008, De Bock 2011, Johnson and McNeil & Fyfe 2012 come through the 2020 review",
+  "The hose, Scratch pen, wood composition, attention, split attention, spacing, learning styles, apprenticeship, fading and teach-back sources were read as search extracts, not in full",
+  "SUMIF and the copied cell references were checked by reasoning, not in a spreadsheet; the Scratch scripts were not run",
+  "How the page renders, including whether order questions are shuffled"
+ ]
+}

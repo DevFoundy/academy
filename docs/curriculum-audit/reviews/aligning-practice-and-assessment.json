@@ -1,0 +1,214 @@
+{
+ "course": "aligning-practice-and-assessment",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 25,
+  "educationalClarity": 20,
+  "practicalExercises": 15,
+  "assessmentQuality": 15,
+  "curriculumStructure": 10,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 5
+ },
+ "total": 99,
+ "rationale": {
+  "technicalAccuracy": "The rubrics lesson now gives levels points and says a total is compensatory, so the Angoff cut score can be computed; nothing that matters found.",
+  "educationalClarity": "The M2.2 matrix row now ends with practice under the tour conditions, following the course rule.",
+  "practicalExercises": "The fading exercise now uses a non-capstone outcome and its model answer is consistent with its stated conditions.",
+  "assessmentQuality": "The short task no longer repeats the item before it, and final:6 and final:10 are new cases with one defensible key each.",
+  "curriculumStructure": "Coherent backward-design sequence with a review lesson; the cited repetition in the final is removed.",
+  "capstoneQuality": "Level gaps are closed, but the rubric does not assess the required fading for two outcomes.",
+  "accessibilityPresentation": "Clear headings, tables and plain language."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 87,
+   "findings": {
+    "critical": 0,
+    "major": 4,
+    "minor": 10
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 92
+  },
+  {
+   "round": "check of the corrections",
+   "total": 99
+  }
+ ],
+ "contentHash": "baef2a4ce74eaa4b",
+ "reviewedContentHash": "511236ace151acee",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "performance-tasks",
+   "problem": "False for recall: a selected-response item gives the options, so it can only show recognition. The course itself teaches that 'recognising instead of producing' is a performance mismatch and rejects 'Recognition from memory' elsewhere. A learner following this table would assess a recall outcome with multiple choice.",
+   "status": "fixed",
+   "change": "split Recognise and Recall rows"
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "The Selected-response levels do not separate. An item set whose options differ by more than 10 characters but whose key is not the longest fails Excellent and matches neither Proficient nor Developing; so does a set with three over-long keys. The 10-character limit is never taught (the lesson says 'similar length'), and only 10 of the course's own 46 single/scenario items meet it; the bleach model answer's options run 46 to 73 characters.",
+   "status": "fixed",
+   "change": "replaced character limit with \"identifiable by length or detail\" and counted faults"
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "final:12",
+   "problem": "The model item breaks its own brief. The stem says the visitor has 'no fines', so D can be eliminated at once and is not the listed mistake (staff 'ignore fines', not invent them). C is also the only option that states the rule ('reference books cannot be borrowed'), the cue the course teaches learners to remove.",
+   "status": "fixed",
+   "change": "new stem and four options from the listed mistakes"
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "accessible-and-inclusive-assessment",
+   "problem": "The 'after' design replaces a supervised exam with an unsupervised 48-hour submission and says 'The standard did not move', with no authenticity check. The course's validity lesson (and validity:check:2) teaches that exactly this change lets others or AI produce the work and needs process evidence or a supervised component.",
+   "status": "fixed",
+   "change": "added oral follow-up with supervised alternative"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "selected-response-items:exercise",
+   "problem": "The model answer's key is the only option that carries the deciding rule. writing-assessment-items:assessment:0 names this a flaw ('it repeats the reasoning a learner should supply').",
+   "status": "fixed",
+   "change": "reworded key, no reason clause"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The second condition is redundant: the rubric has only Excellent, Proficient and Developing, so 'no criterion at Developing' already guarantees Alignment at Proficient or above. The rule does not do what it appears to (give alignment extra weight). The same wording recurs in the last milestone.",
+   "status": "fixed",
+   "change": "rule is now no criterion at Developing, in brief and milestone"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Alignment levels leave gaps: a design with all tasks matched but without separate criteria per outcome, or with two weights lacking reasons, fits no level. Under 'Performance task and rubric', Proficient also allows a one-version task bank although milestone 4 requires at least two.",
+   "status": "fixed",
+   "change": "added cases to Developing; removed one-version from Proficient"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "building-the-matrix",
+   "problem": "The lesson then says a safety outcome that must be met in full should be marked explicitly, and the capstone requires it, but the worked matrix never does so for M2.4.",
+   "status": "fixed",
+   "change": "added must-be-met note to M2.4 weight"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "building-the-matrix",
+   "problem": "M2.1 is performed 'using the object notes', yet its practice ends without the notes, against the scaffolding lesson's rule that the last practice matches the summative conditions.",
+   "status": "fixed",
+   "change": "added final practice with notes"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "writing-assessment-items:assessment:1",
+   "problem": "A multiple-choice item cannot show that someone stores a chemical; the course says producing and performing need performance tasks. The neighbouring item correctly uses 'Choose a safe storage location'.",
+   "status": "fixed",
+   "change": "outcome is now choosing a storage location"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "what-alignment-means",
+   "problem": "Backwash (washback) is an established term that predates Biggs's constructive alignment work (used by Elton, 1987, and in language testing); Biggs adopted it rather than coined it.",
+   "status": "fixed",
+   "change": "definition reworded; fill prompt says \"used\", left"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "purposes-of-assessment:assessment:3",
+   "problem": "The rubrics lesson comes two modules later, so learners have not seen it. writing-assessment-items:assessment:4 then repeats this ordering task almost unchanged.",
+   "status": "fixed",
+   "change": "replaced purposes order item with moderation across groups; forward reference removed"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "rubrics",
+   "problem": "Angoff averages produce a numeric cut score, but the next sentence turns it into a conjunctive rule ('no criterion at Not yet'), which averaging does not yield. 'Cut score' is not explained for a beginner audience.",
+   "status": "fixed",
+   "change": "explained cut score; criterion rule presented as separate"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "finding-and-fixing-gaps:exercise",
+   "problem": "All six tests compare JSON.stringify output, which depends on property order, so a correct solution that pushes { issue, outcome } fails every test that expects a result object.",
+   "status": "fixed",
+   "change": "tests compare [outcome, issue] pairs"
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "writing-assessment-items:assessment:1",
+   "problem": "assessment:0, immediately before it, now has the identical outcome and prints a repaired bleach item (locked cupboard key, shelf above preparation area, under sink with dishwasher tablets, decanted bottle in staff room). The model answer of assessment:1 is essentially those four options, so the writing task can be copied. The correction made the outcomes identical.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:6",
+   "problem": "Same scenario and solution as retrieval-and-spacing:check:0 (one long session, forgotten weeks later, short briefing slots, spaced no-notes questions). final:10 likewise repeats the reading-aloud case the accessibility lesson states outright. These test recall of an item already seen.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "building-the-matrix",
+   "problem": "The M2.2 row's own practice rehearses a single object, never adaptation across the whole observed tour, against the course's rule that the last practice matches the summative conditions. Only M2.1 was given a final step under tour conditions.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "rubrics",
+   "problem": "The rubrics in this course have only verbal levels (Not yet, Meets, Exceeds), so there is no score to add up; a beginner cannot apply the cut score to them. The text also does not say that a total score lets strength on one criterion offset another.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Rubric levels still leave gaps: one item failing the cover test with nothing else wrong fits no Selected-response level (Proficient requires every item to pass; Developing needs three faults). A rubric with fewer than four criteria fits no Performance task level.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "scaffolding-and-fading:exercise",
+   "problem": "The model answer gives a full fading sequence for a capstone outcome (M2.2), which the learner is then assessed on designing.",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "project",
+   "problem": "A requirement asks for a fading sequence for at least two outcomes, but no Practice design level mentions fading, so a plan with none can still be rated Excellent.",
+   "status": "fixed",
+   "change": "Excellent requires fading for at least two outcomes. Proficient covers fading for fewer than two."
+  }
+ ],
+ "couldNotVerify": [
+  "Citations checked from expertise, not re-fetched."
+ ]
+}

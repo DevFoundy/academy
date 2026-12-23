@@ -1,0 +1,254 @@
+{
+ "course": "clean-architecture-maintainable-code",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "fresh full read",
+ "scores": {
+  "technicalAccuracy": 23.5,
+  "educationalClarity": 18.5,
+  "practicalExercises": 13.5,
+  "assessmentQuality": 14.5,
+  "curriculumStructure": 9.5,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 4.5
+ },
+ "total": 93.0,
+ "rationale": {
+  "technicalAccuracy": "All 33 examples with stated output match when run; metrics, attributions, ESLint options and Action versions hold up. Small deductions for the architecture script's undocumented blind spots and the unvalidated HTTP handler.",
+  "educationalClarity": "Problem-first lessons, before/after code, costs and when-not-to sections throughout. The unlabelled Ruff commands and the handler that skips the taught boundary check cause minor confusion.",
+  "practicalExercises": "Every code exercise has a solution that passes its tests and a starter that does not, alongside varied sorting, matching and prediction tasks. One stated requirement (no mutation) is not properly tested, and the architecture script trips on co-located tests.",
+  "assessmentQuality": "Every key checked and correct; debug and code answers verified by running. Feedback explains each option. A few distractors are easy to dismiss.",
+  "curriculumStructure": "Clear progression from names to modules, architecture, testing and team practice, with later lessons using earlier ones. Pre-commit hooks are recommended but not shown.",
+  "capstoneQuality": "Testable requirements, milestone checks and a distinguishing rubric in a realistic 15 hours. It does not say where tests should live, which matters with the supplied checker.",
+  "accessibilityPresentation": "Consistent formatting, tables and glossary; the many text diagrams have surrounding prose but are harder to use with a screen reader."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 84,
+   "findings": {
+    "critical": 0,
+    "major": 7,
+    "minor": 7
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 89
+  },
+  {
+   "round": "fresh full read by a reviewer who had not seen the course",
+   "total": 93.0
+  }
+ ],
+ "contentHash": "d025fd39e271f7fb",
+ "reviewedContentHash": "d0965ca78a64c940",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "ports-and-adapters",
+   "problem": "False for most real JavaScript storage. The port and use case are synchronous, while common Node database and network clients (for example pg, or anything built on fetch) return promises. I ran the lesson's makeBookShift with an adapter whose methods are async: `if (!shift)` passes because a promise is truthy, then it throws \"Cannot read properties of undefined (reading 'length')\". The claim holds only for synchronous stores such as node:sqlite or localStorage. The words async, await and Promise (as a JavaScript type) appear nowhere in the course, yet fakes-and-contract-tests tells learners to run the synchronous contract against a real database, and the capstone stretch suggests a hosted service. A learner following this will have to rewrite every use case, fake and contract test.",
+   "status": "fixed",
+   "change": "Qualified the claim; added a section on synchronous and asynchronous ports with a runnable async version; added a takeaway, an await note in fakes-and-contract-tests, and guidance in the capstone brief, milestone check and stretch."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "sustaining-quality-over-time",
+   "problem": "The check misses the failure that opens the lesson, a developer importing the database client straight into a use case. A third-party package is not in the modules list, so its rank is undefined, `undefined > 1` is false and nothing is reported. Run with { name: 'borrowTool', layer: 'usecases', imports: ['pg'] }: result is an empty list. The text then promises that an import from an inner layer to an outer one fails the build, and the capstone asks learners to build this check.",
+   "status": "fixed",
+   "change": "Unlisted imports now rank as adapters; the sample imports pg and the stated output shows it caught; the reason is explained. The assessment debug question got the same fallback (answerLine 5 to 6)."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "tests-that-survive-change",
+   "problem": "This fake returns its stored object, the exact drift that the previous lesson says makes tests lie. It also makes the lesson's claim that Test B \"would fail if the behaviour actually broke\" false: I ran testB against a bookShift that pushes to shift.volunteers and never calls save, and it returned true.",
+   "status": "fixed",
+   "change": "The fake now copies in and out. v1 and v2 output is unchanged, and the never-saves version now fails Test B. The text says why the copies matter."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "error-handling-design",
+   "problem": "The model answer for not hiding errors hides one. Number('') is 0, so the row \"2026-12-01,,12\" is accepted as a shift starting at hour 0 (I ran it: ok true, start 0, end 12). The exercise hint in this same lesson warns about this trap.",
+   "status": "fixed",
+   "change": "Added a blank-field check and a note that Number(\"\") is 0. The row is now rejected; stated output is unchanged."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "modules-and-boundaries:assessment:1",
+   "problem": "Ambiguous and too strict. Nothing in the question says whether a member suspended until day 5 is suspended on day 5. `<=` is an equally defensible reading, and gives the same output for the shown call (day 6), but only `<` is accepted. The lesson never states the convention either; its example tests days 10 and 21 for a suspension until day 20.",
+   "status": "fixed",
+   "change": "The prompt now defines suspendedUntilDay as the last suspended day; explanation updated; convention stated in the lesson."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "errors-state-and-documentation:assessment:4",
+   "problem": "Items 3 and 4 are alternative branches of the validation step, not consecutive steps: one given input is either rejected or passed on. Putting the valid branch before the invalid one is equally right, but only one order is scored as correct.",
+   "status": "fixed",
+   "change": "Removed the invalid-input item, made the prompt about valid values, and explained the invalid branch in the explanation."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "automating-conventions",
+   "problem": "Lesson 3 (sustaining-quality-over-time) only names the rule; it never shows it configured. The course contains no ESLint configuration file, no CI workflow, no real import or export statement, and no way to get an import list from source files (every graph is a hand-written object). Yet a lesson objective is to run these tools locally and in CI, and capstone requirement 7 needs a check that fails on a real import. `npx eslint .` also fails in a project without a configuration file.",
+   "status": "fixed",
+   "change": "Added a starter eslint.config.mjs, a package.json script and a CI workflow to automating-conventions; a no-restricted-imports config and a script that reads imports from files to sustaining-quality-over-time. Ran both configs with ESLint 10.17 and the script on a small sample project: the bad imports are reported with exit code 1."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "functions-that-do-one-thing",
+   "problem": "The \"after\" version is not equivalent and the text does not say so: the log entry is gone, the fee is no longer returned, and the missing-loan case now throws instead of returning \"no loan\". Later lessons insist that refactoring preserves behaviour.",
+   "status": "fixed",
+   "change": "Added a paragraph saying it is a redesign and naming the three changes."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "comments-and-documentation",
+   "problem": "Not true: nothing keeps a name in step with what the code does. The names lesson itself lists keeping a name after its meaning has changed as a common mistake. The exercise explanation repeats the idea (\"says it better and cannot drift\").",
+   "status": "fixed",
+   "change": "Reworded in the lesson and in the exercise explanation."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "comments-and-documentation",
+   "problem": "The model JSDoc leaves out that the function mutates its `shift` argument, although the next paragraph says good JSDoc states side effects.",
+   "status": "fixed",
+   "change": "JSDoc now states the mutation."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "comments-and-documentation",
+   "problem": "Repeats the earlier sentence that Python has the same idea in docstrings, and sits under \"Tests as documentation\", where \"the same split\" has no clear referent.",
+   "status": "fixed",
+   "change": "Moved the docstring paragraph and code to the JSDoc section and removed the repeat."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "when-clean-architecture-is-overkill",
+   "problem": "Floating-point money and an uneven remainder give unfair shares. splitBill(1.15, five people) returns 0.27, 0.22, 0.22, 0.22, 0.22 instead of 0.23 each, because 1.15 * 100 is 114.99999999999999.",
+   "status": "fixed",
+   "change": "Now works in whole cents and gives 0.23 each; the printed output is unchanged."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "fakes-and-contract-tests",
+   "problem": "That course is only an outline: content/drafts.js lists testing-debugging with status draft, so a learner who follows the link finds no lessons.",
+   "status": "fixed",
+   "change": "Removed the link and reworded the sentence."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "final:5",
+   "problem": "Near copy of cohesion-coupling-information-hiding:check:1 (same module, field and answer). final:0 likewise repeats what-maintainable-means:assessment:0, and final:6 repeats the lesson's findCycle code. These test recall of the course's examples more than transfer.",
+   "status": "fixed",
+   "change": "Rewrote final:0 (file figures), final:5 (lapsed subscriptions) and final:6 (one import shared by two cycles; now a scenario question, answer checked by code)."
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "ports-and-adapters",
+   "problem": "The async version introduces a race the lesson never mentions. bookShift loads, checks capacity, then saves, with an await between each step. I ran the lesson's code with Promise.all([bookShift('s1','v1'), bookShift('s1','v2')]) on a shift with capacity 1: both calls returned { ok: true } and the stored list was ['v2'], so v1 was told the booking succeeded and it was lost. The demo awaits the calls one after another, which hides this. functions-that-do-one-thing mentions atomic operations that stop two workers taking the same item, but nothing connects that to this use case. The capstone suggests a hosted-service adapter.",
+   "status": "fixed",
+   "change": "Rerun: concurrent bookings at capacity 1 print 'true full v1'; five concurrent calls gave 3 ok and 3 stored, none lost. The text explains the gap and the atomic check in a real adapter."
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "sustaining-quality-over-time",
+   "problem": "Any file in a folder the script does not recognise becomes layer main, which may import anything, so the check passes silently. The course's own recommended layout in package-by-feature uses domain/, app/ and adapters/, not entities/ and usecases/. I ran the script on src/shifts/domain/rules.js importing ../adapters/store.js and pg, plus src/shifts/app/book-shift.js importing pg: it printed ok and exited 0. This is the same silent pass the lesson has just warned about for unlisted packages, and learners are pointed to this script for capstone requirement 7. The ESLint example just before it has the same gap: its files patterns match only entities/ and usecases/.",
+   "status": "fixed",
+   "change": "Rerun on the Module 3 layout: a bad app/ file fails with exit 1, an unknown lib/ folder stops the check, and ESLint reports both imports. Separate gaps for .mjs files and require() are in the new review."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "fakes-and-contract-tests:exercise",
+   "problem": "A solution that does exactly what the prompt asks is rejected. The contract only checks copies from findById. Changing findById alone to `byId.has(id) ? { ...byId.get(id) } : null` makes pantryContract return [], which I ran, but the third test then fails because it mutates an item returned by lowStock, a requirement stated in neither this prompt nor the contract. The second hint (copy on the way in and out) and the earlier ports-and-adapters exercise suggest it, so a learner can recover.",
+   "status": "fixed",
+   "change": "The prompt now says lowStock must return copies and that the contract does not check it yet."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "package-by-feature",
+   "problem": "It is four files in three folders. In the layout shown, the shifts service and the volunteers service are both in services/. The feedback in package-by-feature:check:0 repeats the miscount (\"Touching four folders for one feature\"): a loans controller, service and repository plus the members service are also three folders. The lesson and its exercise ask learners to count folders.",
+   "status": "fixed",
+   "change": "The body and the check:0 feedback both say four files in three folders."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "automating-conventions",
+   "problem": "The workflow cannot run as described. The course never tells learners to install ESLint and Prettier as development dependencies (a search finds no npm install or devDependencies), so after `npm ci` the check script has no prettier or eslint to run. Lesson 3 also says the architecture script's exit code makes CI fail, but never adds that script to the check command, so CI would not run it.",
+   "status": "fixed",
+   "change": "Install and lockfile step is present, and the architecture script is added to the check script."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "the-dependency-rule",
+   "problem": "save always adds a row, so this adapter cannot record a return. I borrowed a tool, saved { ...loan, returned: true } as the returnTool use case in clean-architecture:assessment:0 does, and borrowed again: the result was 'tool already on loan', because the original open row is still there. The lesson's own diagram lists returnTool as a use case of this core.",
+   "status": "fixed",
+   "change": "Rerun: after saving a returned loan, the tool can be borrowed again."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "sustaining-quality-over-time",
+   "problem": "The checker silently skips .mjs/.cjs files, and its import pattern does not match require(). Run on a small project: a use case importing ../adapters/sql-loans.js from a .mjs file, and one using require(\"../adapters/sql-loans.js\"), both printed \"ok\" with exit code 0. The text only warns that a comment or string can fool the match, not that real imports can be missed.",
+   "status": "fixed",
+   "change": "Script now reads .js, .mjs and .cjs files and matches require(). Run: both missed cases are now reported and exit 1. ESLint glob widened to match, with a note that the rule does not read require() calls, and a note that require() paths need the extension."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "sustaining-quality-over-time",
+   "problem": "Tests kept beside the code make the checker fail. A src/usecases/borrow.test.js importing node:test and an adapter was reported as two violations (run). The capstone asks for use-case tests with in-memory adapters plus this check, and never says where tests must live.",
+   "status": "fixed",
+   "change": "Added advice to keep tests outside src/, with the reason."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "the-dependency-rule",
+   "problem": "The main end-to-end example passes request values inwards unchecked, although Module 2 teaches validating at the HTTP boundary. Run with an empty body, it returns 201 and stores a loan with memberId undefined.",
+   "status": "fixed",
+   "change": "Handler returns 400 when memberId is missing or blank. Printed output unchanged."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "functional-core-imperative-shell:exercise",
+   "problem": "The prompt says \"Do not mutate the input\", but the only related test checks repeated output and items.length. A solution that changes a property of an item can pass.",
+   "status": "fixed",
+   "change": "Added a 'does not change the input' test. Solution passes; a mutating version fails."
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "automating-conventions",
+   "problem": "The block is introduced as the next step for a JavaScript project where only eslint and prettier were installed, yet it includes two Python Ruff commands with no note. A learner without Ruff gets a command-not-found error.",
+   "status": "fixed",
+   "change": "Ruff lines are now commented out under 'in a Python project instead, with Ruff installed'."
+  }
+ ],
+ "couldNotVerify": [
+  "The GitHub Actions workflow was not run; the v7 tags of checkout and setup-node were confirmed on their release pages.",
+  "Shell commands were read, not run, under the safety rule.",
+  "Historical attributions (McCabe, Parnas, Cockburn, Martin, Bernhardt, Meszaros) were checked from knowledge, not looked up."
+ ]
+}

@@ -1,0 +1,368 @@
+{
+ "course": "running-a-beginner-workshop",
+ "reviewer": "AI review, by a reviewer separate from the one who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "full first review, then a check of the corrections by the same reviewer",
+ "scores": {
+  "technicalAccuracy": 23,
+  "educationalClarity": 18,
+  "practicalExercises": 14,
+  "assessmentQuality": 14,
+  "curriculumStructure": 9,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 5
+ },
+ "total": 92,
+ "rationale": {
+  "technicalAccuracy": "Safeguarding, food, access and account advice agrees with the sources checked. Small gaps remain in collection and the ratio bands, and one formula step is incomplete.",
+  "educationalClarity": "Clear and concrete, and the child-safety passages now agree on exclusion and disclosure. The model session plan falls short of the course's own practice target.",
+  "practicalExercises": "Learners now write a plan, demonstrate, and write a task card and briefing, each with a rubric and a sample. One sample step is wrong.",
+  "assessmentQuality": "Keys are right and changed questions are unambiguous. One photo option lags behind the lesson.",
+  "curriculumStructure": "Sound sequence; the closing example is now feasible. The conduct lesson is dense.",
+  "capstoneQuality": "Both routes can be completed, time adds up, and requirements for children are testable. Its photo wording is looser than the lesson.",
+  "accessibilityPresentation": "Hearing, vision, colour, keyboard and screen-reader needs are covered and used in the exercises."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 83,
+   "findings": {
+    "critical": 1,
+    "major": 11,
+    "minor": 11
+   }
+  },
+  {
+   "round": "check of the corrections",
+   "total": 92,
+   "findings": {
+    "critical": 0,
+    "major": 0,
+    "minor": 7
+   }
+  }
+ ],
+ "contentHash": "ebc5c0898492993f",
+ "reviewedContentHash": "e39370f010fa50b0",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "critical",
+   "where": "conduct-boundaries-and-safeguarding:exercise",
+   "problem": "Unsafe model answer. The sample is for a club for ages 10 to 15, and it offers sending the child away as an alternative to calling a parent. A volunteer who copies it could put a ten-year-old out of the building unsupervised. The lesson's ladder ('Ask the person to leave') is written for adults, yet the lesson, the module assessment and the glossary never say it changes for children, although the course is aimed at club leads and librarians. NSPCC's model process for children is a reminder, then formal and final warnings with the incident recorded and parents or carers informed as appropriate; it has no step of simply sending the child away: https://learning.nspcc.org.uk/research-resources/templates/behaviour-codes-adults-children",
+   "status": "fixed",
+   "change": "Critical. The sample ladder now says a child is never sent out: they stop the activity and stay with a checked adult, in view of others, until a parent or carer collects them. NSPCC's behaviour-code page has no sending-away step. Same rule added to the lesson ladder (step 4 is adults only) and a warning, both enforcement-ladder definitions, takeaways, exercise guidance and rubric, handling-the-room-safely:assessment:3, final:10, and the capstone brief, requirement, milestone check and rubric."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "conduct-boundaries-and-safeguarding",
+   "problem": "This single bullet is all the lesson says about running a session with children. Missing: at least two adults present, how many adults are needed, a register with emergency contacts and medical or allergy information, parental consent, and what to do if a child is not collected. NSPCC recommends at least two adults, with minimum ratios of 1:8 for ages 9 to 12 and 1:10 for ages 13 to 18, and a risk assessment: https://learning.nspcc.org.uk/research-resources/briefings/recommended-adult-child-ratios-working-with-children. At least five worked examples or samples involve under-18s, and the capstone lets learners run one.",
+   "status": "fixed",
+   "change": "Added staffing, register, consent, collection and supervised breaks to the lesson, exercise and capstone. The organisation's or local authority's ratio comes first; the NSPCC figures (1:8 for ages 9-12, 1:10 for 13-18, at least two adults) were read on the NSPCC page and are linked where given and in the resources."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "conduct-boundaries-and-safeguarding",
+   "problem": "The route has one contact and no fallback. It does not say what to do if that person cannot be reached or is the subject of the concern. The 12-year-old scenario (check:1) happens at the end of the session and concerns an older relative, but neither the key nor its feedback says to get advice before the child goes home, possibly with that relative. UK statutory guidance for schools says an unavailable lead must not delay action, and points to senior leaders and children's social care: https://assets.publishing.service.gov.uk/media/6a9088e19a177a1decf97b01/Keeping_children_safe_in_education_2026_Part_one.pdf",
+   "status": "fixed",
+   "change": "Added the fallback (deputy, senior manager, child or adult protection service, police), advice before a child goes home, and not alerting the person concerned. check:1 key, feedback and explanation, assessment:4 and final:9 explanations match. The KCSIE PDF could not be read by our tools, so the wording is general and not attributed to it."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "conduct-boundaries-and-safeguarding:exercise",
+   "problem": "This says children whose families refused consent may still be photographed as long as the face is hidden. It contradicts the lesson ('do not photograph children without the permission your organisation requires') and assessment feedback about honouring opt-outs. NSPCC says to respect their wishes if they do not want a photo 'taken, used or shared': https://learning.nspcc.org.uk/online-safety/photographing-filming-children",
+   "status": "fixed",
+   "change": "Sample and lesson now say no photos at all of anyone without consent; child's agreement and written parental consent needed. Matches the NSPCC photography page."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "live-demonstration",
+   "problem": "The course's main help signal depends on colour, with no alternative. The worked example, the checkpoints and two assessments use green, orange, pink or 'help-colour' and 'done-colour' notes, but nothing says which pairs to avoid or what a participant who cannot see or place a note should do. The Carpentries page the course lists as a resource strongly advises against red and green because of colour blindness, and suggests other colours or shapes: https://carpentries.github.io/instructor-training/21-management.html",
+   "status": "fixed",
+   "change": "Added non-colour cues, blue and yellow, and another signal, citing the Carpentries page (read). 'Green notes' became 'done notes' in the live-demonstration lesson and opening-and-teaching:assessment:1."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "logistics-setup-and-accessibility",
+   "problem": "Contradicts the W3C checklist the lesson sends learners to. It says some people might need the audio electronically 'even in a small room', including people using assistive listening devices and remote captioners: https://www.w3.org/WAI/teach-advocate/accessible-presentations/. The table also offers captions only 'for any video'. It never mentions hearing loops, live captioning or sign language interpreting of the speaker, or checking that the chosen tool works with a keyboard or screen reader. The live-demonstration lesson does not say to describe what is on screen for people who cannot see it, which the same page requires.",
+   "status": "fixed",
+   "change": "Split seeing and hearing in the access table: microphone even in a small room, hearing loop, live captions, interpreter. Added a row for the taught tool and a live-demonstration practice on saying what is on screen. Matches the W3C page."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "logistics-setup-and-accessibility",
+   "problem": "Food allergy, the dangerous case, is never mentioned in the course. The model run sheet labels pizza only 'vegetarian, vegan and gluten-free', and the sample orders biscuits with no ingredients kept. FSA advice for community events is to keep packaging or an ingredients list so people can check, and to avoid cross-contamination: https://www.gov.uk/government/publications/providing-food-at-community-and-charity-events",
+   "status": "fixed",
+   "change": "Allergies, ingredient lists and separate allergen-free food added to the table, checklist, run sheet, exercise and capstone. Packaging and ingredient advice read on the FSA page."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "logistics-setup-and-accessibility:exercise",
+   "problem": "The sample is a spreadsheet workshop, and the course's version of that workshop has people entering their own household spending. On one shared account every participant can open everyone else's file, and the files stay there afterwards. Nobody would 'leave with' their own sheet either. The sample is also not a no-install fallback in the lesson's sense, because the main plan already uses the web version. Elsewhere the close asks people to show a neighbour their work, again with no warning about personal figures.",
+   "status": "fixed",
+   "change": "Shared account removed. Fallback is installed software with made-up figures, own copies and files deleted afterwards. Made-up figures added to the library examples; showing work is optional if it is personal."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "conduct-boundaries-and-safeguarding",
+   "problem": "Nothing warns leaders about age limits on online accounts, although the course uses web tools and code-hosting accounts with 8 to 16-year-olds in its examples. GitHub's terms bar anyone under 13, whatever a parent agrees to: https://docs.github.com/en/site-policy/github-terms/github-terms-of-service . Nor does it say what children should leave off a page they make about themselves. Setup only warns against accounts people 'did not expect'.",
+   "status": "fixed",
+   "change": "Added account age rules in the logistics lesson, with GitHub's under-13 rule read in its terms, and what children leave out of their work in the conduct lesson."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "course-summary-and-next-steps",
+   "problem": "The course's closing example, meant to show the whole method, is not feasible as written. Eighteen individually designed keyrings are printed in a 90-minute session, printing starts only after the third demo, people take turns, and the number of printers is never given. If the third practice begins around minute 55 and the close starts at 80, about 25 minutes remain. Even at an assumed 15 minutes a print, that is one print per machine, so nearly one printer per person. A learner choosing the capstone's suggested 'your first 3D print' would copy this. The safety note covers only 'hot nozzles', not ventilation, though Washington State's health department, for example, requires local exhaust ventilation for 3D printers in schools: https://doh.wa.gov/es/node/19761",
+   "status": "fixed",
+   "change": "Outcome is now a print-ready file in the queue; three printers stated, one print demonstrated, keyrings collected later. Safety rules add ventilation, moving parts and trained members only. The evaluation sample and capstone topic match. No print time is stated because none could be sourced."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "course",
+   "problem": "Several stated lesson objectives are never practised. 'Write one outcome statement', 'Write a minute-by-minute session plan', 'Brief helpers' and 'Write practice tasks with a clear target, a check and an extension' get only sorting, ordering or matching exercises. 'Apply the main practices of participatory live coding' gets a sort of eight statements. Learners first write a plan or do a demonstration in the graded capstone, with no model answer to compare against.",
+   "status": "fixed",
+   "change": "Session-arc, live-demonstration and hands-on-practice exercises are now reflect tasks with rubric and sample. Progress is stored by lesson id, so nothing saved is lost. The sample plan adds up to 90 minutes with 45 of practice."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "The brief allows a provided-case route for learners who cannot gather three people, but the 'run-the-workshop' milestone has no version for it. All three of its checks require a session the learner did not run, so they cannot honestly complete it.",
+   "status": "fixed",
+   "change": "Milestone description and all three checks now have a provided-case version; ids, count and order unchanged."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The workshop itself may last 120 minutes, so setup and clearing cannot fit in the same 120. The 45 minutes for a step sheet, layered tasks, save-point files and a helper briefing is also tight. The parts add up to 300, but the real total for a two-hour session is higher.",
+   "status": "fixed",
+   "change": "Now 90-120 minutes to run plus 45 to set up and clear, 75 for materials, 375 in total, about 210 on the provided-case route; estimatedMinutes 375. Added up by hand."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "designing-the-session-arc",
+   "problem": "False: three of the ten rows (the lists demo, the break and the image demo) show a dash. The plan also has no unplanned time, against the lesson's own advice to leave about a tenth.",
+   "status": "fixed",
+   "change": "Now 'Each practice row has a check'. Image practice ends at 1:10 with a five-minute buffer; practice total corrected to 37."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "designing-the-session-arc",
+   "problem": "Aisha's stated outcome includes a list. Dropping the list section cuts part of the outcome, which is the opposite of what a cut list is for.",
+   "status": "fixed",
+   "change": "The cut list now gives the list as a ready-made snippet, so the outcome is kept."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "running-hands-on-practice",
+   "problem": "Read literally, this tells helpers to move a learner's hands. That conflicts with the consent rule above it and is poor advice around children.",
+   "status": "fixed",
+   "change": "Reworded to pointing and asking while the learner types. Asking before touching a device was already in the helper list."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "logistics-setup-and-accessibility",
+   "problem": "Emergency arrangements stop at pointing out exits. The checklist never covers first aid, a head count, or how someone who cannot use the stairs would get out, although step-free entry is stressed.",
+   "status": "fixed",
+   "change": "Added an emergencies row (first aid, evacuation, head count, exit without stairs) and an item in the sample checklist."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "logistics-setup-and-accessibility",
+   "problem": "The sprint's outcome is an online pull request. An offline step sheet cannot deliver it, and one phone may not carry 20 people. The later lesson says to use a hotspot 'for your machine only if needed'.",
+   "status": "fixed",
+   "change": "Contingency is now local commits from the printed sheet, pairing for browser-editor users, and pushing in small groups over a tested hotspot. The later table was aligned."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "final:8",
+   "problem": "Leaves reporting optional. Telling the lead protects both the young person and the volunteer, and lets the club spot a pattern.",
+   "status": "fixed",
+   "change": "Telling the club lead is now part of the correct option, feedback and explanation."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "conduct-boundaries-and-safeguarding",
+   "problem": "The same five steps are given for children and adults. For an adult able to decide for themselves, their wishes and consent matter, though volunteers still pass concerns to their lead: https://www.scie.org.uk/safeguarding/adults/practice/sharing-information/",
+   "status": "fixed",
+   "change": "Added what to ask and explain to an adult, and that the safeguarding contact decides what follows. Consistent with the SCIE page (read)."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "conduct-boundaries-and-safeguarding",
+   "problem": "Recording is the rung after ejecting someone, so a learner following the ladder in order would record nothing at steps 2 and 3. The simulation (handling-the-room-safely:assessment:2) expects a record at step 3.",
+   "status": "fixed",
+   "change": "Recording is off the ladder and applies from step 2. Removed as an item from handling-the-room-safely:assessment:3."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "course-summary-and-next-steps:check:1",
+   "problem": "Stages 4 and 5 happen together ('as they arise'), so their order is arbitrary, and 5 does not depend on 4 in the way claimed.",
+   "status": "fixed",
+   "change": "Merged the two overlapping stages and rewrote the explanation; prompt unchanged."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "designing-the-session-arc:exercise",
+   "problem": "The 75-minute plan has no break, though the lesson lists 'No breaks' as a mistake and Bea's own opening announces one at 12:35.",
+   "status": "fixed",
+   "change": "The order exercise was replaced by the session-plan task (finding 10); the new task requires a break and the sample has one."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "planning-the-workshop:assessment:3",
+   "problem": "Blind reader's doubt: cutting scope before or after drafting the plan was partly judgement",
+   "status": "fixed",
+   "change": "Merged outcome and scope into one item"
+  },
+  {
+   "round": "found while correcting",
+   "severity": "major",
+   "where": "logistics-setup-and-accessibility; opening-the-workshop; planning-the-workshop:assessment:2",
+   "problem": "'Step out at any time' could let a child leave unsupervised",
+   "status": "fixed",
+   "change": "Under-18s tell a checked adult and stay supervised"
+  },
+  {
+   "round": "found while correcting",
+   "severity": "major",
+   "where": "conduct-boundaries-and-safeguarding worked example",
+   "problem": "Jun left the group to write notes and phone",
+   "status": "fixed",
+   "change": "Another checked adult stays with Leah and the group"
+  },
+  {
+   "round": "found while correcting",
+   "severity": "major",
+   "where": "closing-the-workshop",
+   "problem": "No handover for children",
+   "status": "fixed",
+   "change": "Checked adults stay until a parent or carer has collected every child"
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "conduct-boundaries-and-safeguarding",
+   "problem": "Length",
+   "status": "fixed",
+   "change": "Body is about 1,010 words, slightly over the 950 guide, because of the added safeguarding text"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "conduct-boundaries-and-safeguarding; closing-the-workshop",
+   "problem": "The collection rule is stricter here, in the warning box, glossary, takeaway, sample and capstone than in the lesson's own list, which says to 'Know who may collect each child'. It leaves out an authorised relative, and a 15 to 17-year-old who has written permission to travel home alone. NSPCC says parents decide when a child may travel unsupervised, and speaks of an 'authorised person': https://learning.nspcc.org.uk/research-resources/schools/dropping-off-and-picking-up-before-and-after-school . The same page says staff and volunteers should never take or transport an uncollected child home, which the lesson omits.",
+   "status": "fixed",
+   "change": "Every collection passage now says parent, carer or an adult the parent has named in advance. The Collection bullet, sample and closing lesson allow leaving alone only with the parent's written agreement and if policy allows. A child removed from an activity still waits to be collected. Added: never take a child home yourself."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "conduct-boundaries-and-safeguarding",
+   "problem": "Figures are right, but NSPCC's 4 to 8 band (one adult to six) is left out, and the course's own family morning takes children from age 8. Source: https://learning.nspcc.org.uk/research-resources/briefings/recommended-adult-child-ratios-working-with-children",
+   "status": "fixed",
+   "change": "Added one adult to six children aged 4 to 8, as on the NSPCC page."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "conduct-boundaries-and-safeguarding:check:2",
+   "problem": "This question is about young people, but still describes the older, weaker rule. The lesson now requires the child's agreement and a parent's written consent, which is opt-in. The capstone's consent paragraph also asks only for 'the permission that policy requires'. Neither is unsafe, but they do not match the lesson.",
+   "status": "fixed",
+   "change": "check:2 option and feedback and the project brief now require the child's agreement and written parental consent. Prompt and key unchanged."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "conduct-boundaries-and-safeguarding",
+   "problem": "The lesson covers adults at risk as well as children, but step 4 lets one be asked to leave alone, with no caution.",
+   "status": "fixed",
+   "change": "Step 4 now involves the host or safeguarding contact first if the person may be an adult at risk."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "designing-the-session-arc",
+   "problem": "The new buffer cut practice to 37 of 90 minutes (41%). The exercise in the same lesson says to revise a plan with less than half practice, and the capstone requires at least half, so the course's model plan fails both.",
+   "status": "fixed",
+   "change": "Retimed to 5 welcome, 15 demonstration, 45 practice, 5 break, 5 buffer, 5 catch-up, 10 close: 90 minutes, half of it practice."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "live-demonstration:exercise",
+   "problem": "As written the learner types =SUM and then selects cells with no opening bracket, which does not make a valid formula.",
+   "status": "fixed",
+   "change": "Sample now types =SUM( and the closing bracket."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "logistics-setup-and-accessibility",
+   "problem": "One quotation switches from 'I' to 'he'.",
+   "status": "fixed",
+   "change": "The quotation now stays in the first person."
+  }
+ ],
+ "promptChanges": [
+  {
+   "where": "handling-the-room-safely:assessment:3",
+   "note": "Module assessment, not a lesson check. Now says the workshop is for adults, because the last step must not apply to children"
+  }
+ ],
+ "needsHuman": [
+  "conduct-boundaries-and-safeguarding: ladder, adults-only step 4 and the 'Never send a child out' warning; key term, glossary (enforcement ladder, checked adult), takeaways",
+  "conduct-boundaries-and-safeguarding: staffing ratios and the NSPCC figures; register and consent; collection and uncollected children; supervised breaks; privacy",
+  "conduct-boundaries-and-safeguarding: photo consent for children",
+  "conduct-boundaries-and-safeguarding: disclosure steps, fallback contacts, advice before going home, and the paragraph on adults' wishes",
+  "conduct-boundaries-and-safeguarding: worked example (Leah), including contact with her parents",
+  "conduct-boundaries-and-safeguarding: exercise guidance, rubric and sample answer; check:1 option, feedback and explanation",
+  "handling-the-room-safely:assessment:3 and assessment:4 explanations",
+  "final:8 option, feedback and explanation; final:9 and final:10 explanations",
+  "logistics-setup-and-accessibility: allergies, emergencies, account ages, supervised breaks",
+  "opening-the-workshop: exercise guidance on under-18s stepping out",
+  "closing-the-workshop: collection of children",
+  "course-summary-and-next-steps: 3D-printer safety rules, teenagers with parents, and the safety check in the exercise guidance",
+  "project: brief (part 6, consent and privacy), safety requirement, opening-and-safety check and safety rubric",
+  "Collection, leaving alone and the ratio bands: conduct-boundaries-and-safeguarding, closing-the-workshop, glossary, handling-the-room-safely:assessment:3, final:10, project",
+  "Photo consent: conduct-boundaries-and-safeguarding:check:2, project",
+  "Asking an adult at risk to leave: conduct-boundaries-and-safeguarding"
+ ],
+ "executed": [
+  "Script over all single and scenario questions: 43 checked, key longest in 12 and shortest in 10, positions 12/11/12/8; multi-select key counts range from 2 to 4",
+  "Ran the lesson's print(totl) mistake in Python 3.12: NameError text matches",
+  "Added up all session timetables, the capstone time and the provided-case figures by hand",
+  "Opened all eleven resource links: seven checked by curl (all 200), and relevant parts read of the W3C page and the Carpentries feedback, live-coding and management pages",
+  "Confirmed the six linked Academy courses exist"
+ ],
+ "notChecked": [
+  "No coding exercises exist, so there were no tests to try wrong solutions against",
+  "Exercise types (sort, order, match) were read, not run in the app",
+  "3D print time per keyring: no source found; the 15 minutes used is an assumption",
+  "SCIE, FSA, GitHub, Washington State and Keeping children safe in education were read through search summaries, not the full documents",
+  "Law outside the UK on ratios, consent and reporting"
+ ]
+}

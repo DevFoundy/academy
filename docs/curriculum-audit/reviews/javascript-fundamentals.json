@@ -1,0 +1,193 @@
+{
+ "course": "javascript-fundamentals",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 25,
+  "educationalClarity": 20,
+  "practicalExercises": 14,
+  "assessmentQuality": 14,
+  "curriculumStructure": 10,
+  "capstoneQuality": 10,
+  "accessibilityPresentation": 5
+ },
+ "total": 98,
+ "rationale": {
+  "technicalAccuracy": "The server now tests the URL path before normalising it; path.win32 and path.posix runs both give index.html for / and keep encoded ../ inside the folder.",
+  "educationalClarity": "Precise explanations with misconception callouts; the new stand-in task and button-name paragraph are correct and match the code.",
+  "practicalExercises": "A new runnable loadBoth function and an ungraded await task close most of the async gap, but the tests cannot check what loadBoth returns.",
+  "assessmentQuality": "Keys, feedback and explanations match; graded awaited results are still not assessed, apart from a blank and a debug item.",
+  "curriculumStructure": "Well ordered, and the asynchronous objective now gets written practice before the capstone.",
+  "capstoneQuality": "Testable requirements and a levelled rubric; the supplied server now serves the root address on Windows by path simulation.",
+  "accessibilityPresentation": "Clear headings and code; the task list now gives each button a task-specific name and exposes the done state."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 82,
+   "findings": {
+    "critical": 0,
+    "major": 4,
+    "minor": 10
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 89
+  },
+  {
+   "round": "check of the corrections",
+   "total": 98
+  }
+ ],
+ "contentHash": "bbde36f447ee3389",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "delegation-and-state",
+   "problem": "The only renderTask taught (lesson the-dom) sets li.textContent to the title and creates no buttons. This lesson's HTML, delegated listener (button[data-action]) and focus code (`[data-id] button`) all need Done and Delete buttons. A learner who assembles the shown code loses both buttons on the first render (read from the two snippets).",
+   "status": "fixed",
+   "change": "Added a renderTask with data-id and Done/Delete buttons to the delegation lesson."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "final:9",
+   "problem": "False. The option limits names to 20 characters and <img src=x onerror=alert(1)> is 28 characters (the-dom:check:0 feedback says so itself). Checked with node: length 28.",
+   "status": "fixed",
+   "change": "Rewrote the option feedback."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "errors-and-debugging:exercise",
+   "problem": "Hidden requirement. The prompt asks only for 'the RangeError's message' and never fixes its wording. Run: the model solution with the message 'Enter a whole number between 1 and 99' fails the test 'checkQuantity reports the RangeError message'.",
+   "status": "fixed",
+   "change": "Test compares against parseQuantity's own message."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "course",
+   "problem": "No runnable exercise has the learner write async, await, then, catch on a promise or Promise.all: event-loop is a predict exercise, this one is synchronous, modules is classify. The test harness evaluates checks synchronously. The capstone requirements need no promise or fetch (fetch is only a stretch goal). The skill 'Write asynchronous code with promises, async/await and fetch' is therefore never practised; assessment code blanks only ask for the word await.",
+   "status": "fixed",
+   "change": "Capstone now requires loading deck.json with fetch, await, response.ok and an error state; brief, milestone, test case, rubric and stretch updated. Runner left unchanged, so there is still no graded async coding exercise."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "closures:exercise",
+   "problem": "Rejects a correct answer. Run: the model solution with reset() written before next() fails 'the count is not exposed as a property'. The prompt does not prescribe method order.",
+   "status": "fixed",
+   "change": "Test no longer depends on method order."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "final:3",
+   "problem": "The accept list misses ordinary forms. The grader only strips whitespace and trailing semicolons, so `function () { handleClick(); }`, `(e) => { handleClick(e) }` and `(evt) => handleClick(evt)` are marked wrong.",
+   "status": "fixed",
+   "change": "Added the ordinary function and arrow forms."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "working-with-data:assessment:3",
+   "problem": "Not marked caseSensitive, so 'Parse' or 'PARSE' is accepted although JSON.Parse does not exist. The two other code-name fills (preventDefault, cardId) are case sensitive.",
+   "status": "fixed",
+   "change": "caseSensitive: true."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "where-javascript-runs",
+   "problem": "Outdated. Node.js 25 and later ship Web Storage globals. Run on Node 26.12.1: typeof sessionStorage is 'object'; localStorage exists but needs --localstorage-file and is undefined without it (warning says so). This also affects the classify item on localStorage and the final:7-style 'browser only' framing.",
+   "status": "fixed",
+   "change": "Updated table, added a note, replaced the classify item with history.back() and updated its explain."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "modules-and-organising-code",
+   "problem": "Incomplete for current Node: a .js file using import with no package.json now runs, because module syntax is detected automatically. Run on Node 26.12.1 printed the expected output.",
+   "status": "fixed",
+   "change": "Rewrote the sentence."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Two likely bugs are neither taught nor mentioned. A document keydown listener also fires while typing digits in the add-card form, and Enter on a focused Next button triggers both the keydown handler and the button's click, skipping a card.",
+   "status": "fixed",
+   "change": "Extended the keyboard requirement."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "async-modules-and-errors:assessment:0",
+   "problem": "Identical to the lesson snippet, which prints its answer in the comment '// Output: start, end, promise, timeout'. It tests recall, not prediction. functions-in-depth:assessment:4 likewise repeats the lesson's map(parseInt) line with its output.",
+   "status": "fixed",
+   "change": "New order question and new parseInt question."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "event-loop-and-promises",
+   "problem": "The Promise constructor and resolve/reject are never explained; 'Callbacks for later' and the forgotten-return bug are described with no code.",
+   "status": "fixed",
+   "change": "Added explanation and two short code examples."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "errors-and-debugging:check:0",
+   "problem": "Garbled wording ('the value's binding').",
+   "status": "fixed",
+   "change": "Reworded."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "events-and-forms:exercise",
+   "problem": "The script checks are substring matches: a script containing only a comment with 'addEventListener submit preventDefault textContent' passes all four.",
+   "status": "fixed",
+   "change": "Tightened the match strings, stated the script is not run and added a self-check list. A comment containing those strings can still pass."
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "project",
+   "problem": "On Windows, normalize(\"/\") returns a backslash, so path === \"/\" is false, readFile is given the folder itself, and http://localhost:8000 answers \"Not found\". Confirmed with path.win32.normalize in a sandbox run; the brief tells learners to open exactly that address.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "async-await-and-fetch:exercise",
+   "problem": "No runnable exercise asks the learner to write async, await or Promise.all, although writing asynchronous code is a listed skill; the capstone is the first place they do it.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "delegation-and-state",
+   "problem": "The added renderTask gives every item buttons named only \"Done\" and \"Delete\", and a finished task is shown only by the is-done class, so a screen-reader user cannot tell which task a button acts on or whether it is done.",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "async-await-and-fetch:exercise",
+   "problem": "The loadBoth tests check only that a promise is returned and both calls start; an implementation that resolves to an array, or returns the unawaited promises, passes all eight tests (run). The prompt says so, but the learner can pass with a wrong result.",
+   "status": "open",
+   "change": "Needs the app's test runner to await promises, a change in src. The prompt already tells learners the tests do not check the returned values."
+  }
+ ],
+ "couldNotVerify": [
+  "The DOM, focus and keyboard behaviour in the lessons and capstone was read, not run in a browser.",
+  "The Windows server fault was reproduced with Node's path.win32 functions, not on a Windows machine.",
+  "Several unchanged lessons in modules 2 and 3 were not re-read."
+ ]
+}

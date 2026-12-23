@@ -1,0 +1,222 @@
+{
+ "course": "motivation-and-learner-agency",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 24,
+  "educationalClarity": 19,
+  "practicalExercises": 13,
+  "assessmentQuality": 13,
+  "curriculumStructure": 9,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 5
+ },
+ "total": 92,
+ "rationale": {
+  "technicalAccuracy": "The choice-overload passage now reports Iyengar and Lepper against the Scheibehenne meta-analysis and labels it Contested; the utility-value limit is stated (raised). Module 1, mindset, self-regulation, diagnosis and myths lessons reread; no false statement found.",
+  "educationalClarity": "Calibration answer now sits with its prompt, and the choice objective and heading match the text (raised).",
+  "practicalExercises": "Each lesson read has a fitting activity with feedback, though the classification items are easy and the leaderboard code task practises arithmetic more than design.",
+  "assessmentQuality": "final:6 is now a distinct forethought case and assessment:5 states the limit (raised); many distractors are still easy to dismiss and one module item repeats a lesson exercise.",
+  "curriculumStructure": "Theory, levers, agency then practice is a logical order with a useful summary lesson.",
+  "capstoneQuality": "The Established label is now defined to cover single studies honestly; brief, milestones and rubric unchanged.",
+  "accessibilityPresentation": "Clear headings, tables and descriptive links."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 79,
+   "findings": {
+    "critical": 0,
+    "major": 7,
+    "minor": 8
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 88
+  },
+  {
+   "round": "check of the corrections",
+   "total": 92
+  }
+ ],
+ "contentHash": "d208d2966ab2aa62",
+ "reviewedContentHash": "c510ed2d98ed2431",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "goals-and-goal-structures",
+   "problem": "It is a tested finding, reported in the very paper the lesson cites. Locke & Latham (2002, p. 708) name task complexity as a moderator and describe Winters and Latham (1996): on a complex task, a specific difficult learning goal led to significantly higher performance than the alternatives, and a performance goal was the fault. The lesson also omits task complexity, the paper's third named moderator beside commitment and feedback.",
+   "status": "fixed",
+   "change": "Rewrote the caution as task complexity plus the tested finding, added an Established bullet, removed the 'not tested' sentence."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "choice-and-autonomy-support",
+   "problem": "Contradicted by the main meta-analysis on choice, which the course never mentions. Patall, Cooper & Robinson (2008, Psychological Bulletin 134:270) found that choice enhanced intrinsic motivation, and that the effect was STRONGER for instructionally irrelevant choices than for choices of activity, task version or instructionally relevant options (also stronger with 2 to 4 successive choices and for children). The same claim recurs as 'If not, it is decoration', 'trivial choices are decoration' and the misconception '\"Any choice counts.\"'. The lesson instead supports choice advice with discovery-learning studies, which are about guidance, not choice.",
+   "status": "fixed",
+   "change": "Removed 'rarely changes', 'decoration' and 'Any choice counts'; added the study, an Established bullet, a resource; marked guidance studies as not about choice."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "diagnosing-motivation-problems",
+   "problem": "Overstates the study. The abstract (PubMed 19965759) says the intervention increased interest and course grades 'for students with low success expectations'; it does not report a benefit for everyone that was merely larger for them. The course then recommends the task to high-expectancy learners (Beth: 'she may gain less than others would'; final:0 Year 9 pupil who 'could pass easily'). The same 'especially' wording is in motivation-in-practice:assessment:2, its feedback, assessment:5 explain (no qualifier at all), final:0 explain and the capstone brief.",
+   "status": "fixed",
+   "change": "Corrected lesson, Beth example, Established bullet, assessment option, feedback and explain, capstone brief and final explain."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "rewards-and-overjustification",
+   "problem": "Omits the two moderators that matter most to this school-education audience. The Deci, Koestner & Ryan (1999) abstract states: 'Tangible rewards tended to be more detrimental for children than college students, and verbal rewards tended to be less enhancing for children than college students.' The meta-analysis also found that controllingly worded praise does not enhance. Neither appears in the lesson, motivation-myths or the check feedback, so teachers are left to expect praise to work on pupils as on adults.",
+   "status": "fixed",
+   "change": "Added age and wording paragraph, qualified the Established bullet in myths and the check feedback."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "agency-and-self-regulation:assessment:4",
+   "problem": "Partly false. Kruger and Dunning (1999) did report that top-quartile performers underestimated their percentile rank (about the 86th percentile actual, about the 68th estimated). What is overreach is 'always'. A learner would conclude that the original study found no underestimation by experts; the lesson text also mentions only the lowest performers.",
+   "status": "fixed",
+   "change": "Fixed assessment feedback; added the top-performer sentence to the calibration lesson."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "The three labels do not cover the supports the capstone asks for. The course itself calls much of its practical advice 'reasoned advice, not a tested finding' (limited choice, treating diagnosis as a hypothesis) or 'reasoning from the theory' (reducing cost). A learner who reduces a cost must call it Established, Contested or Unsupported, and 'Unsupported' collides with 'none relying on the myths' and the rubric's 'rely on myths' as a developing-level fault.",
+   "status": "fixed",
+   "change": "Added a fourth label to requirement and milestone, defined all four in the brief."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "course",
+   "problem": "The final largely repeats earlier items with a changed setting, so it measures recall of the item pattern rather than transfer: final:2 = self-efficacy check:0; final:4 = goals check:0; final:6 = the Tariq item (agency assessment:1); final:8 = choice check:0; final:9 = motivation-in-practice assessment:1; final:10 = assessment:4; final:11 = diagnosing check:1. Many distractors are also strawmen ('Gamification always works', 'a fixed trait that no amount of practice or feedback is going to change'); all 60 items were answered correctly without reading the lessons.",
+   "status": "fixed",
+   "change": "Replaced the four suggested final items with two-idea items (one uses a predicted/actual table) and replaced three strawman distractors."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "A main problem of cost or expectancy has no SDT term, and belonging or autonomy has no expectancy-value term, so the milestone and the 'excellent' diagnosis level demand a double description that often cannot be made accurately.",
+   "status": "fixed",
+   "change": "Now 'expectancy-value terms, SDT terms or both'."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "No rubric row assesses this requirement (two sources, consent, no names); only the instrument, diagnosis, supports, trial and reflection are graded.",
+   "status": "fixed",
+   "change": "Added 'Evidence gathering and ethics' criterion."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "rewards-and-overjustification",
+   "problem": "The paragraph is garbled: this sentence about tasks nobody would choose is followed by 'That is why the popular slogan \"rewards always backfire\" is labelled Unsupported: the course's own evidence shows rewards that do not backfire', which does not follow from it.",
+   "status": "fixed",
+   "change": "Rewritten."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "rewards-and-overjustification",
+   "problem": "Omits that the children were selected because they already showed high interest in drawing, which is the condition under which the finding applies.",
+   "status": "fixed",
+   "change": "Added that the children already showed interest."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "course-summary-and-revision",
+   "problem": "Run-on sentence with stacked 'while ..., so ..., while ...'.",
+   "status": "fixed",
+   "change": "Split into two sentences."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "course-summary-and-revision",
+   "problem": "The guide says to check the lesson, but no lesson gives this answer, so the learner cannot check it.",
+   "status": "fixed",
+   "change": "Added the check at the end of the revision guide."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "final:3",
+   "problem": "The feedback for 'Version B will lead the children to read less' does not say why Version B carries less risk; it talks about rewards not being needed.",
+   "status": "fixed",
+   "change": "Feedback now says why Version B carries less risk."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "course",
+   "problem": "Resources omit studies the course relies on and tests: Locke and Latham (2002), Lepper et al. (1973), Ames (1992), Kerr (1975), Dignath and Büttner (2008), Hacker et al. (2000), Kruger and Dunning (1999), Mueller and Dweck (1998), Yeager et al. (2019). Learners cannot check them.",
+   "status": "fixed",
+   "change": "Added nine listed studies plus Patall to Resources."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "choice-and-autonomy-support",
+   "problem": "Choice overload has been tested directly (Iyengar and Lepper, 2000) and meta-analysed with mixed results (Scheibehenne et al., 2010). It is contested, not untested. The same claim opens 'When choice and freedom backfire'.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "motivation-in-practice:assessment:5",
+   "problem": "The correction of the Hulleman and Harackiewicz overstatement missed this explanation: the gain was reported for students with low expectations of success.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "course-summary-and-revision",
+   "problem": "Introduced by the correction: no calibration prompt with these numbers is in Module 3. It is the 'Module 3' bullet of this lesson's own revision guide, and the answer now sits under 'Recommended next courses', in plain view.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The lessons label single studies Established, e.g. Winters and Latham (1996) on learning goals and Hulleman and Harackiewicz (2009), so learners cannot apply the new definition consistently.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "choice-and-autonomy-support",
+   "problem": "The revised section says small and decorative choices also raise intrinsic motivation, so the objective and the heading 'Meaningful choice versus trivial choice' no longer match what is taught.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:6",
+   "problem": "Near copy of agency-and-self-regulation:assessment:1 (Tariq): same profile and same answer, so it tests recognition.",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "what-drives-motivation:assessment:3",
+   "problem": "Repeats the continuum ordering exercise in the self-determination lesson, with the same six types, so the module assessment only tests recall of an answer just practised.",
+   "status": "fixed",
+   "change": "Replaced the repeated ordering question with a new quoted reason; the learner identifies the regulation type (introjected)."
+  }
+ ],
+ "couldNotVerify": [
+  "Original study texts not fetched; claims checked from knowledge plus DOI metadata."
+ ]
+}

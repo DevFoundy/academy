@@ -1,0 +1,182 @@
+{
+ "course": "misconception-diagnosis",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 25,
+  "educationalClarity": 20,
+  "practicalExercises": 15,
+  "assessmentQuality": 14,
+  "curriculumStructure": 10,
+  "capstoneQuality": 10,
+  "accessibilityPresentation": 5
+ },
+ "total": 99,
+ "rationale": {
+  "technicalAccuracy": "Chi and colleagues' account is now attributed and marked contested wherever stated; bug arithmetic, code output and the checking-plan figures hold.",
+  "educationalClarity": "The transfer example now uses a genuinely new context (mass) and states what the small gap can and cannot show.",
+  "practicalExercises": "Classify, match, order, predict, reflect and code tasks fit the lessons; the code task is clearly marked optional.",
+  "assessmentQuality": "Keys and feedback hold and many weak distractors were replaced; a few remain.",
+  "curriculumStructure": "Clear path from diagnosis to intervention, checking and inventory.",
+  "capstoneQuality": "The tests now include a check of the intervention's required parts.",
+  "accessibilityPresentation": "Tables, headings and code blocks are clear."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 91,
+   "findings": {
+    "critical": 0,
+    "major": 2,
+    "minor": 8
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 90
+  },
+  {
+   "round": "check of the corrections",
+   "total": 99
+  }
+ ],
+ "contentHash": "9db33851ab17e9de",
+ "reviewedContentHash": "a8666a1cf79766e7",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "why-misconceptions-persist",
+   "problem": "The evidence label is overstated. Chi et al.'s ontological-category account is an influential theory that is actively disputed, e.g. Gupta, Hammer and Redish (2010), 'The case for dynamic models of learners' ontologies in physics', https://doi.org/10.1080/10508406.2010.491751, argue that learners and experts move between substance and process descriptions. A learner would cite the category explanation as settled. The science-misconceptions lesson repeats the Established label.",
+   "status": "fixed",
+   "change": "Label now Contested in why-misconceptions-persist and science-misconceptions; Gupta added to course resources; Chi resource note hedged."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "checking-that-change-lasts",
+   "problem": "The worked example compares a single transfer item (7 of 28) with four-item patterns (2 and 5 of 28) as if they measured the same thing, and at a different time (same day). One answer cannot show a pupil 'matches longer is larger', which contradicts lesson 1.1 ('never from one answer'). The example is presented as careful interpretation.",
+   "status": "fixed",
+   "change": "Transfer row is now four length comparisons three weeks later; interpretation reworded."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "two-tier-items-and-confidence",
+   "problem": "The definition is skewed. The effect is that errors made with high confidence are more likely to be corrected after feedback than low-confidence errors (Metcalfe 2017 abstract: 'corrected more readily'). Conditioning on 'errors that are corrected' loses the comparison. The glossary, key terms and finding-misconceptions:assessment:5 repeat it.",
+   "status": "fixed",
+   "change": "Redefined in lesson, misconception bullet, evidence list, key term, quiz feedback and explain, takeaway and fill stem (a module assessment item)."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "distractors-from-known-errors",
+   "problem": "The model item has the clue the lesson warns about: only the correct option A says 'multiplied by the unit rate', so a test-wise learner can pick it without knowing the three errors.",
+   "status": "fixed",
+   "change": "All four options now share the form units x rate; error mapping unchanged."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "bridging-analogies-and-contrasting-cases",
+   "problem": "The spring, plank and table sequence is John Clement's bridging-analogy work, which was tested with high-school physics classes (Clement, 1993, Journal of Research in Science Teaching, https://doi.org/10.1002/tea.3660301007). It is neither credited nor described as tested.",
+   "status": "fixed",
+   "change": "Credited with a limited-transfer caveat; lesson resource added."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "programming-misconceptions",
+   "problem": "The sentence covers Python as well as JavaScript, but in Python every value is an object, including integers. The visible difference comes from mutability.",
+   "status": "fixed",
+   "change": "Sentence now refers to values that can be changed in place, such as arrays or lists."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "refutation-texts",
+   "problem": "For passphrases, strength comes from the number of words chosen at random from a large list, not from character length, because attackers guess word by word. The worked text teaches the wrong reason.",
+   "status": "fixed",
+   "change": "Sentence reworded."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "Contrasting cases and bridging analogies are taught in module 4 and used in the course's own decimal example, but the capstone and rubric reject them, even for the suggested decimals topic.",
+   "status": "fixed",
+   "change": "Added contrasting cases and bridging analogy to the deliverable list, requirement, milestone description and check, and rubric."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "final:4",
+   "problem": "Ambiguous: it can be read as labels shown to learners on the options, which would be a serious flaw, so leaving it unticked is defensible.",
+   "status": "fixed",
+   "change": "Option now says the answer key records the mapping."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "diagnostic-practice:assessment:5",
+   "problem": "Only 'parallel' is accepted. 'Isomorphic' is the standard research term for the same thing and is rejected.",
+   "status": "fixed",
+   "change": "Added 'isomorphic' and 'isomorphic item' to accept."
+  },
+  {
+   "round": 2,
+   "severity": "major",
+   "where": "checking-that-change-lasts",
+   "problem": "The same example says she taught with a metre stick, so lengths are the taught context, not a new one. 'For others it holds only in the lesson's context' therefore contradicts the data (more errors on lengths than on plain numbers). A 7 against 5 difference in 28 pupils is also too small to carry the claim.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "why-misconceptions-persist",
+   "problem": "The evidence sections now call this account Contested, but this takeaway, the course-summary text and check:1 ('some ideas sit in the wrong category') and domain-cases:assessment:4 explain still state it as fact.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "distractors-from-known-errors",
+   "problem": "B ('250 units x (30p + 50p)') is visibly longer than the rest, and '250 units' and 'x 30p' are the majority features, so a test-wise learner can assemble A by convergence without knowing the errors.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "distractor-analysis",
+   "problem": "An intermediate learning-science course asks for JavaScript with no note that the exercise is optional for non-programmers.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "two-tier-items-and-confidence:check:1",
+   "problem": "Several checks use distractors that can be rejected without course knowledge (also final:2 'learning style mismatch'), so they test little at intermediate level.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The four test cases check the key, fresh items, the tally and the report, but none checks that the intervention has the parts its chosen method requires.",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "cognitive-conflict-and-poe:check:1; where-misconceptions-come-from:check:0",
+   "problem": "A few check distractors can still be rejected without the lesson, for example this one and \"drawing whatever happens to come to mind\".",
+   "status": "fixed",
+   "change": "Replaced the two weak distractors with plausible mistakes and matched their feedback."
+  }
+ ],
+ "couldNotVerify": [
+  "Named studies (Gupta et al., Clement, Metcalfe) checked from knowledge and the settlement notes, not re-fetched."
+ ]
+}

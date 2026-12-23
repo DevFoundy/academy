@@ -1,0 +1,416 @@
+{
+ "course": "postgresql-engineering",
+ "reviewer": "AI review, by a reviewer separate from the one who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "full first review, then a check of the corrections by the same reviewer",
+ "scores": {
+  "technicalAccuracy": 24,
+  "educationalClarity": 19,
+  "practicalExercises": 13,
+  "assessmentQuality": 14,
+  "curriculumStructure": 10,
+  "capstoneQuality": 9,
+  "accessibilityPresentation": 5
+ },
+ "total": 94,
+ "rationale": {
+  "technicalAccuracy": "The index advice, expand-contract, PITR, views under RLS, partition keys and REPACK are now correct, and lesson SQL gave the stated results on 17.5. One command fails on partitioned tables.",
+  "educationalClarity": "Clear explanations with honest limits, a database per lesson, and a plain account of what was run where. The new material makes a few paragraphs dense.",
+  "practicalExercises": "The index and retry exercises now reject the reported wrong answers. The upsert exercise still passes work that never adds quantities, and the retry tests accept one over-broad rule.",
+  "assessmentQuality": "Every key is defensible, distractors are real SQL where it matters, and orders are unique. final:9 stays close to an earlier lesson check.",
+  "curriculumStructure": "Sensible progression from architecture to operations. Views under RLS and the partitioning limit on exclusion constraints now fill the earlier gaps.",
+  "capstoneQuality": "Checks, test cases and rubric agree with the lessons, and the conflicting stretch goal is gone. Point-in-time recovery is planned in writing, with a real run only as a stretch.",
+  "accessibilityPresentation": "Consistent headings, tables and labelled code. No formatting faults found."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 81,
+   "findings": {
+    "critical": 1,
+    "major": 16,
+    "minor": 19
+   }
+  },
+  {
+   "round": "check of the corrections",
+   "total": 94,
+   "findings": {
+    "critical": 0,
+    "major": 0,
+    "minor": 3
+   }
+  }
+ ],
+ "contentHash": "7e800dc83f637b65",
+ "reviewedContentHash": "3ffc9b8f58f462ff",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "critical",
+   "where": "index-strategies",
+   "problem": "Unsafe if followed. An index that enforces uniqueness can sit at idx_scan = 0 for ever while doing essential work. Run on PostgreSQL 17.5: a partial unique index like the course's own accounts_live_email rejected a duplicate (23505) and pg_stat_user_indexes still showed idx_scan = 0. It was made with CREATE UNIQUE INDEX, so it is not protected by a constraint and DROP INDEX succeeds silently, after which duplicates get in. The counter is also local to one server, so an index used only on a read replica shows zero on the primary, and it restarts when statistics are reset. The takeaway repeats the advice (\"drop the idle ones\"), as does the capstone rubric (\"unused or redundant indexes are removed\"). View definition: https://www.postgresql.org/docs/current/monitoring-stats.html",
+   "status": "fixed",
+   "change": "Proved on PGlite 17.5: unique partial index rejected a duplicate with idx_scan 0, and DROP INDEX then let duplicates in. Rewrote the advice, query (shows enforces_a_rule), objective, takeaway, capstone milestone and rubric."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "safe-migrations",
+   "problem": "The stated condition is not enough. Step 1 deployed code that writes both columns, and no step stops those writes. If the column is dropped when nothing reads it but the application still writes it, every INSERT and UPDATE that names it fails. That is the outage the pattern exists to avoid.",
+   "status": "fixed",
+   "change": "Switch now keeps dual writes; Contract stops reads and writes (and drops NOT NULL) before the drop. Key term updated."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "schema-engineering:assessment:3",
+   "problem": "The graded order goes from \"reads only display_name\" to dropping fullname. The dual-write code from step 2 is never retired, so the drop would break writes. Same fault as the lesson.",
+   "status": "fixed",
+   "change": "Order now has a read-new/write-both step and a stop-using-fullname step before the drop. Going straight to new-only code would also break old instances during rollout."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "safe-migrations:exercise",
+   "problem": "Two faults. (1) The key sets lock_timeout and then runs CREATE INDEX CONCURRENTLY in the same session on a busy 40-million-row table. A concurrent build must wait for older transactions to finish (https://www.postgresql.org/docs/current/sql-createindex.html), those waits are lock waits, and lock_timeout aborts any implicit lock wait over the limit (https://www.postgresql.org/docs/current/runtime-config-client.html). One transaction older than 3 seconds therefore cancels the build and leaves an INVALID index. (2) The order is not unique but is graded as a single order: the index on clinic_id does not depend on the constraint and could be built before or after it, and it is not needed for VALIDATE.",
+   "status": "fixed",
+   "change": "Confirmed in the lock_timeout and CREATE INDEX docs. Index first, own session, lock_timeout 0; prompt says so. Fixed the same fault in the lesson's code, final:2 fix and capstone milestone. All lesson SQL, including CREATE INDEX CONCURRENTLY, was run on PGlite 0.4.3 (it fails on 0.3.16 with XX000, a build limit). The timeout itself needs two sessions: docs only."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "modelling-patterns:exercise",
+   "problem": "False. The verify query only looks for type = 'index' with a WHERE ... deleted_at IS NULL clause. Run in SQLite: a plain, non-unique CREATE INDEX ... WHERE deleted_at IS NULL passes, and so does a unique partial index on id instead of email. Both allow duplicate live emails, the very bug the exercise is about.",
+   "status": "fixed",
+   "change": "Verify now needs a UNIQUE partial index whose only column is email. Run in SQLite: plain index, index on id, (email, deleted_at), no index and starter all rejected; solution and a differently written one pass."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "mvcc-isolation:exercise",
+   "problem": "The tests accept wrong work. Run: a wrapper that retries every error except 23505 passes all five tests, although the prompt says to rethrow any other error immediately. A wrapper that never passes the attempt number to attempt(), and one that rethrows the first error rather than the last, also pass all five.",
+   "status": "fixed",
+   "change": "Added three tests. Each of the reviewer's three wrong wrappers now fails one; solution and a recursive version pass; starter fails."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "data-types:check:0",
+   "problem": "The arithmetic is wrong. 10:00+02 is 08:00 UTC, which is 17:00 in Tokyo. Someone in Tokyo who reads a bare 10:00 as local time is seven hours early, not two hours late. Two hours late fits only a reader who takes 10:00 as UTC. A question about time zones must get the time zones right.",
+   "status": "fixed",
+   "change": "10:00+02 is 08:00 UTC, 17:00 in Tokyo. Scenario now says seven hours early. Prompt unchanged."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "pooling-partitioning",
+   "problem": "This key says a tenant can never have two events at the same instant. Run on PostgreSQL 17.5: inserting a login and a click for one tenant with now() in one statement fails with 23505. now() is fixed for a whole transaction, so any batch hits this. The text then presents the key as the model to follow (\"That is why the key above is ...\").",
+   "status": "fixed",
+   "change": "Duplicate key 23505 reproduced. Key is now (tenant_id, id uuid, created_at); ran on 17.5, pruning and final count unchanged."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "This conflicts with the project's central requirement and nothing warns the learner. Run on 17.5: an exclusion constraint on (tenant_id WITH =, during WITH &&) on a table partitioned by starts_at fails with 0A000 \"unique constraint on partitioned table must include all partitioning columns\". Adding starts_at WITH = is accepted but only stops bookings with identical starts, so overlaps get through. No lesson mentions the limit.",
+   "status": "fixed",
+   "change": "0A000 reproduced; PostgreSQL 17 release notes confirm the equality rule. Stretch goal now uses an audit table; limit added to the lesson."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "roles-rls",
+   "problem": "The example breaks soft delete. Run on 17.5 with the lesson's tenant policy plus a RESTRICTIVE policy USING (deleted_at IS NULL): the application's UPDATE ... SET deleted_at = now() WHERE id = 1 fails with 42501 \"new row violates row-level security policy\". Limiting the policy to FOR SELECT fails in the same way.",
+   "status": "fixed",
+   "change": "42501 reproduced for ALL and FOR SELECT policies. Changed the example and added the warning."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "roles-rls",
+   "problem": "The section on what RLS does not do leaves out views, the likeliest leak in this design. By default a view applies the policies of its owner (https://www.postgresql.org/docs/current/sql-createview.html). Run on 17.5 with forced RLS and no tenant set: app_user saw 0 rows in the table but both tenants' rows through a view created by the superuser. The course itself recommends views for application reads (live_accounts, \"one safe place to read from\") and runs its setup as a superuser.",
+   "status": "fixed",
+   "change": "Reproduced: owner's view leaked 2 rows, security_invoker view 0. Published example run with the lesson's seed: leaky view 3 rows, security_invoker view 0, and 2 with tenant 7 set. Added section, takeaway and milestone check."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "backups-privacy",
+   "problem": "These steps do not start a point-in-time recovery. The documentation requires a recovery.signal file in the data directory, and calls restore_command the one thing you absolutely must specify (https://www.postgresql.org/docs/current/continuous-archiving.html). Neither is named anywhere in the course. The default recovery_target_action is pause (https://www.postgresql.org/docs/current/runtime-config-wal.html), so the server then waits, read-only, which is also unexplained. The capstone asks for a PITR plan and, as a stretch, a real recovery.",
+   "status": "fixed",
+   "change": "Confirmed in the continuous archiving and WAL settings docs. Added restore_command, recovery.signal, pause and resume to lesson, takeaway and assessment 4. Commands not run (needs a server)."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "row-locks-queues:exercise",
+   "problem": "These steps cannot promise that. If a worker sends the email and dies before marking the job done, or is merely slower than the reaper's timeout, the reaper re-queues the job and it is processed twice. The pattern is at-least-once. The lesson never says that jobs must be idempotent, so learners will send duplicate emails or payments.",
+   "status": "fixed",
+   "change": "Prompt now promises claim-once only; at-least-once and idempotency added to lesson, explanation and takeaway."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "vacuum-statistics",
+   "problem": "The note sends the learner away for the one fact that matters, and the exercise guidance then gets it wrong by saying REPACK on 19 \"rewrites the table under an ACCESS EXCLUSIVE lock\". The release notes headline REPACK (CONCURRENTLY), which repacks without blocking reads and writes. It holds SHARE UPDATE EXCLUSIVE for most of the work and ACCESS EXCLUSIVE only for the final swap (https://www.postgresql.org/docs/current/sql-repack.html).",
+   "status": "fixed",
+   "change": "Confirmed in the REPACK page and release notes for 19. Note and guidance corrected."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "psql-and-tooling",
+   "problem": "This publishes a superuser database, with a password printed in a public course, on every network interface. Docker's documentation: \"Publishing container ports is insecure by default\" (https://docs.docker.com/engine/network/port-publishing/). The comment says \"local server\", so the learner has no reason to suspect it.",
+   "status": "fixed",
+   "change": "Confirmed in Docker docs. Bound to 127.0.0.1 with a comment. Not run."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "backups-privacy:exercise",
+   "problem": "In a privacy lesson for a clinic system, the exercise treats copying a customer's production data to a developer's laptop as normal, against the lesson's own rules on minimising and on tracking copies. It also does not fit the shared-table design the course recommends: there one tenant has no tables of its own, and pg_dump has no row filter. The lesson's claim that dumps are the standard tool for \"per-tenant exports\" has the same problem.",
+   "status": "fixed",
+   "change": "Item replaced; per-tenant export claim replaced with COPY (SELECT ...), run on PGlite."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "course",
+   "problem": "Lessons reuse table names with different columns, and nothing tells the learner to use a fresh database for each. I ran every lesson's CREATE TABLE in one database: safe-migrations (customers), upsert-returning-lateral (visits), explain-analyze (appointments) and pooling-partitioning (events) fail with \"already exists\", and index-strategies reuses bookings from constraints-advanced. A learner following along is stopped several times. The sentence is also untrue as written: two lessons say their two-session examples were not executed.",
+   "status": "fixed",
+   "change": "Added one-database-per-lesson advice; run claim now covers single-session examples on 17 or 19, since edits were run on 17.5."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "concurrency-security-operations:assessment:5",
+   "problem": "\"Query stats\" is mostly wrong. pg_stat_statements replaces constants with symbols such as $1 (https://www.postgresql.org/docs/current/pgstatstatements.html), so a key passed as a literal is not normally shown. The real exposures are the server log and pg_stat_activity. The key stays right because of the logs. The lesson makes the same claim (\"`pg_stat_statements` query text\").",
+   "status": "fixed",
+   "change": "Confirmed in pg_stat_statements docs. Option and lesson now say logs or pg_stat_activity."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "upsert-returning-lateral:exercise",
+   "problem": "Only the final totals are checked. Run: INSERT ... VALUES (1,15),(2,4), and DO UPDATE SET qty = 15, both pass without adding anything.",
+   "status": "fixed",
+   "change": "Prompt tightened and verify now counts recorded deliveries with total_changes(), so VALUES (1,15),(2,4) fails; multi-row alternative passes. A hard-coded SET qty = 15 still passes: result-only grading can't see it. The first correction settled only part of this. The rest was filed again as a round 2 finding and settled there."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "constraints-advanced",
+   "problem": "Not true of UNIQUE and PRIMARY KEY. A non-deferrable unique constraint is checked row by row. Run: UPDATE u SET p = p + 1 on values 1, 2, 3 fails with 23505, and succeeds when the constraint is DEFERRABLE INITIALLY IMMEDIATE. This is the very reordering case the paragraph mentions.",
+   "status": "fixed",
+   "change": "Reproduced 23505 on p = p + 1. Text and key term corrected."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "constraints-advanced:exercise",
+   "problem": "The lesson's foreign key does not enforce this. Run: teams 1 and 2 both took player 10, who belongs to team 1, as captain. It checks only that the player exists.",
+   "status": "fixed",
+   "change": "Reproduced. Item reworded, and the lesson says what the key does not prove."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "ctes-recursive",
+   "problem": "The lesson's guard hides cycles. Run on a 3-row cycle: the query returned 3 rows with no sign of a problem. The feedback in ctes-recursive:check:1 (\"makes the bad data visible\") repeats the claim.",
+   "status": "fixed",
+   "change": "Reproduced silent stop. Added a CYCLE query, run on a clean and a cyclic table; corrected UNION paragraph, feedback and explanation."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "final:10",
+   "problem": "Leaves out run_after <= now(), which the lesson's query has. A job re-queued for a later retry would be claimed at once.",
+   "status": "fixed",
+   "change": "Added run_after <= now()."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "explain-analyze",
+   "problem": "The table does not have 3,333 pages. The plan's own cost, 4167 = pages + 200,000 x 0.0125, gives 1,667, and my run on 17.5 showed shared hit=1667. The figure shown counts buffer hits, so a page can be counted more than once, yet the lesson says it \"counts 8 kB pages\". I could not run 19 to see why it doubles.",
+   "status": "fixed",
+   "change": "relpages 1667 on 17.5. Buffers now defined as accesses in body, key term and exercise; the 3,333 output from 19 is kept."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "index-strategies",
+   "problem": "clinic_id is also g % 20, so every booked row belongs to clinic 0. The query for clinic 3 matches nothing (run: 2,500 booked rows, 0 for clinic 3), and all dates end on 4 February 2026, so starts_at > now() matches nothing either.",
+   "status": "fixed",
+   "change": "Reproduced 0 booked rows for clinic 3. Data changed to g % 19 and now()-based dates; plans rerun."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "index-strategies",
+   "problem": "Leaves out B-tree skip scan, documented for current versions (https://www.postgresql.org/docs/current/indexes-multicolumn.html), which can make this index useful when there are few distinct clinics.",
+   "status": "fixed",
+   "change": "Added skip scan note, confirmed in docs."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "performance:assessment:3",
+   "problem": "Only partly true for ordinary tables. A slot blocks removal of user-table rows through xmin; a logical slot normally holds only catalog_xmin, which affects system catalogues (https://www.postgresql.org/docs/current/view-pg-replication-slots.html). The feedback describes retained WAL, a different problem.",
+   "status": "fixed",
+   "change": "Confirmed in pg_replication_slots docs. Option, feedback, lesson and exercise guidance corrected."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "psql-and-tooling:check:1",
+   "problem": "The course's own commands do this. The shell expands psql \"$DATABASE_URL\" and pg_dump \"$DATABASE_URL\" before running them, so the full URI, password included, is in the process arguments.",
+   "status": "fixed",
+   "change": "Added ~/.pgpass advice and permissions."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "psql-and-tooling",
+   "problem": "Only two flags do this and only two are explained. -f just names the file.",
+   "status": "fixed",
+   "change": "Changed to two flags."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "jsonb",
+   "problem": "jsonb numbers are stored as PostgreSQL numeric and are exact. Run: 0.1 + 0.2 from jsonb equals 0.3. The point holds for timestamptz and for a fixed precision and scale.",
+   "status": "fixed",
+   "change": "Reworded in body, exercise and takeaway."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "mvcc-isolation",
+   "problem": "Leaves out that the protection covers only transactions that are themselves Serializable. A Read Committed transaction changing the same rows can still break the rule.",
+   "status": "fixed",
+   "change": "Added the all-transactions rule."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "architecture",
+   "problem": "Too absolute: the postgres_fdw extension supplied with PostgreSQL lets a query join a table in another database as a foreign table.",
+   "status": "fixed",
+   "change": "Added the postgres_fdw exception."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "modelling-patterns",
+   "problem": "The example trigger fires on UPDATE only, so inserting or deleting a price leaves no audit row.",
+   "status": "fixed",
+   "change": "Added the UPDATE-only note."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "advanced-querying:assessment:1",
+   "problem": "The question asks \"Which query returns\", and three options are SQL while the right one is a sentence, so it stands out.",
+   "status": "fixed",
+   "change": "All four options are now SQL of similar shape, each run on PGlite: one correct, one error, one single row, one with ties."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The course never shows how to load globals.sql. In the same cluster its CREATE ROLE statements fail because the roles exist. Forced RLS also makes pg_dump stop with an error unless its role can bypass RLS (https://www.postgresql.org/docs/current/app-pgdump.html), which is not mentioned.",
+   "status": "fixed",
+   "change": "Confirmed in pg_dump and pg_dumpall docs. Added load order, new cluster and BYPASSRLS to lesson and capstone. Commands not run."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "final:8",
+   "problem": "The final repeats module items almost unchanged: this is vacuum-statistics:check:0, and final:9 is mvcc-isolation:check:1 with practitioners for doctors. Both test recall of an earlier answer.",
+   "status": "fixed",
+   "change": "Replaced final:8 with an applied scenario on a blocked vacuum."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "modelling-patterns",
+   "problem": "live_accounts view recommended without the RLS caveat",
+   "status": "fixed",
+   "change": "Added a pointer to Module 5."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "vacuum-statistics:check:0",
+   "problem": "Option feedback denied any link between replication and dead rows",
+   "status": "fixed",
+   "change": "Feedback corrected; prompt unchanged."
+  },
+  {
+   "round": "found while correcting",
+   "severity": "minor",
+   "where": "blind notes",
+   "problem": "UNION also stops the two-person cycle when only ids are carried",
+   "status": "fixed",
+   "change": "No change: the option asks for the most robust fix, and its feedback already says UNION can stop some cycles."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "upsert-returning-lateral:exercise",
+   "problem": "The check still passes answers that ignore the instruction. Run in SQLite: DO UPDATE SET qty = 15 on the third insert, REPLACE INTO stock_levels VALUES (1, 15), and INSERTs plus UPDATE ... SET qty = qty + 5 all pass, because the quantities are fixed and the row-change count is still three.",
+   "status": "fixed",
+   "change": "Reproduced, then replaced the exercise with random quantities. In SQLite, 200 runs each: solution and an unqualified variant always pass; starter, qty = 15, overwrite, DO NOTHING, REPLACE and GROUP BY never pass."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "mvcc-isolation:exercise",
+   "problem": "A wrapper that retries every code starting with 40 passes all eight tests. That includes 40003 (statement completion unknown), where the work may already have committed, so a blind retry can apply it twice.",
+   "status": "fixed",
+   "change": "Added 40003. A wrapper retrying every 40xxx code now fails; solution and a recursive version pass; starter fails."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "index-strategies",
+   "problem": "On a partitioned table this fails. Run on 17.5: 'cannot drop partitioned index \"t_i\" concurrently', and the index on one partition cannot be dropped because the parent index requires it. Partitioning is taught two lessons later in the same module.",
+   "status": "fixed",
+   "change": "Reproduced on PGlite 17.5: concurrent drop refused on the parent, and the partition's index can't be dropped alone; a plain DROP INDEX on the parent works. Note added."
+  }
+ ],
+ "promptChanges": [
+  {
+   "where": "final:8",
+   "note": "Question replaced (finding 35). No lesson check prompt changed."
+  }
+ ],
+ "needsHuman": [
+  {
+   "where": "modelling-patterns",
+   "note": "Bullet that soft-deleted personal data may conflict with a legal erasure request. Not changed."
+  },
+  {
+   "where": "backups-privacy",
+   "note": "Privacy section: minimising, retention, and personal data left in backups. Not changed, except where pgcrypto keys can be exposed."
+  }
+ ],
+ "executed": [
+  "Every lesson sql block that PGlite supports, in order, one new database per lesson, on two PGlite builds (0.3.16 and 0.4.3, both PostgreSQL 17.5). Results matched the lesson text except the 3,333 buffer figure. CREATE INDEX CONCURRENTLY ran on 0.4.3 only.",
+  "All lessons' CREATE TABLE statements in one database, to find name clashes.",
+  "Extra PostgreSQL tests: row-by-row unique checks, restrictive soft-delete policy, views under RLS, partition key duplicates, exclusion constraints on partitioned tables, idx_scan of a unique index, captain foreign key, cycle guard, jsonb numeric.",
+  "The four SQL exercises in SQLite (node:sqlite) with starter, solution, wrong and alternative answers, using my own comparison of result rows rather than the site's.",
+  "The JavaScript retry exercise with solution, starter, three wrong solutions and one alternative."
+ ],
+ "notChecked": [
+  "PostgreSQL 19 and 18 behaviour by running it: only 17.5 was available, so 18 and 19 claims were checked against the documentation.",
+  "Two-session timelines (lost update, write skew, SKIP LOCKED, deadlock, lock queue, CONCURRENTLY with lock_timeout): checked by reasoning and the documentation, not run.",
+  "pg_stat_statements query: the extension was not available in these builds.",
+  "psql, Docker, pg_dump, pg_basebackup, PITR and PgBouncer commands: not run; read against the documentation where cited.",
+  "Whether 12 hours for the capstone is realistic: judged by reading only. Lesson time estimates were not in the file."
+ ]
+}

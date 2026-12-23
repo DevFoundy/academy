@@ -1,0 +1,153 @@
+{
+ "course": "intro-to-ai",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 23,
+  "educationalClarity": 19,
+  "practicalExercises": 13,
+  "assessmentQuality": 14,
+  "curriculumStructure": 10,
+  "capstoneQuality": 10,
+  "accessibilityPresentation": 5
+ },
+ "total": 94,
+ "rationale": {
+  "technicalAccuracy": "Changed: the low-temperature sentence is fixed, but the new neural-lab explanation gives a false reason for the 2-neuron failure.",
+  "educationalClarity": "Cross-reference fixed; the new worked example's pass criteria cannot be met as written for unanswerable questions.",
+  "practicalExercises": "Lowered: the last neural-lab step now asks learners to explain results with that false reason.",
+  "assessmentQuality": "Raised: implausible distractors replaced with half-right ones; one new one contradicts its stem.",
+  "curriculumStructure": "Five modules build from definitions through training and evaluation to generative AI and oversight, with accurate forward and back references overall.",
+  "capstoneQuality": "Raised: Lesson 5.3 now teaches judging a sample of outputs and the requirement points to it.",
+  "accessibilityPresentation": "Clear headings, tables and code blocks in plain language; lab steps allow typed input as well as clicking."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 91,
+   "findings": {
+    "critical": 0,
+    "major": 3,
+    "minor": 2
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 94
+  },
+  {
+   "round": "check of the corrections",
+   "total": 94
+  }
+ ],
+ "contentHash": "ca8fa40479aba2a0",
+ "reviewedContentHash": "34189b3975352010",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "sampling-and-hallucination",
+   "problem": "False. Only temperature 0 / greedy decoding always picks the top token. The same lesson says that at 0.5 'apple' is only about 66%, so other tokens are picked a third of the time; its lab samples at 0.2 and below-1 settings.",
+   "status": "fixed",
+   "change": "Rewrote the warning: temperature 0 picks the most likely continuation (hosted services may vary slightly); low temperatures do so most of the time. Kept the following sentences."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "The brief invites generative and non-classification projects ('summarising meeting notes, or answering staff questions from an internal handbook', book reordering), but requirements, the define-success milestone ('The base rate of the positive class'), the training/validation/test requirement and the rubric assume a yes/no classifier. A learner who picks a suggested summariser cannot meet them, and the course teaches no measure for generated text beyond the RAG retrieval/faithfulness split.",
+   "status": "fixed",
+   "change": "Added generative and non-classification alternatives to requirements, milestone checks, three test cases and the two affected rubric rows."
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "training-with-gradient-descent:exercise",
+   "problem": "The lab cannot show a single-layer network: every option has a hidden layer (2, 4, 8 or 16). The failure seen with 2 hidden neurons (77-88% over 30 seeds at learning rate 0.5, against 100% with 8) is not the Minsky-Papert limit, since a 2-hidden-neuron network can represent XOR. Learners will conclude that 2 hidden neurons behaves like a single-layer perceptron.",
+   "status": "fixed",
+   "change": "Rewrote step 5. Do not revert to the suggested claim that a 2-neuron solution exists and training merely fails to find it: true only for four-corner XOR, not this lab's four-quadrant point cloud."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "bias-privacy-oversight",
+   "problem": "'Inference' was defined throughout as running a trained model; here it means drawing conclusions about a person.",
+   "status": "fixed",
+   "change": "Bullet now begins 'Inferred attributes'."
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "course",
+   "problem": "Several distractors can be rejected without the course (this one; 'It is not AI, because its output is a single number'; 'free chatbots delete each conversation as soon as the chat ends' is stronger). All 63 auto-scored items were answered correctly blind.",
+   "status": "fixed",
+   "change": "Replaced the regulator distractor with the reviewer's wording and matching feedback; replaced the 'single number' distractor with a more plausible one and updated its feedback."
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "sampling-and-hallucination",
+   "problem": "Overstated. The lesson defines low temperature as anything below 1; near 1 the distribution barely changes, so if the top token holds well under half the probability it is still not picked most of the time.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "training-with-gradient-descent:exercise",
+   "problem": "Lesson 1.3 mentions single-layer limits but not XOR or straight boundaries; that explanation is in Lesson 3.1.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "training-with-gradient-descent:exercise",
+   "problem": "The learner is asked to explain a capacity limit (too few hidden neurons versus none) that no lesson teaches, and gets nothing to check the answer against. The 2-neuron result itself is right (87.5% at best over 40 seeds; 8 neurons reach 100%).",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "course",
+   "problem": "Many distractors are dismissible without the course (also 'The model keeps a hidden copy of the gender column inside its parameters', 'Go ahead: free chatbots delete each conversation as soon as the chat ends'), so auto-scored questions discriminate weakly.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The capstone now allows generative projects, but no lesson practises judging a sample of generated outputs (sample choice, criteria, share judged correct); the course teaches only the RAG retrieval/faithfulness split.",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "major",
+   "where": "training-with-gradient-descent:exercise",
+   "problem": "False. The quadrants of x*y>0 are separated by exactly two edges, the two axes. Two hidden neurons fail because the single output neuron only adds their two signals, and no weighted sum of two monotone edges gives 'same side or opposite sides'. Learners are told to repeat the wrong reason. The error follows the wording suggested in the earlier review.",
+   "status": "fixed",
+   "change": "Lab explanation rewritten; checked by training the lab network"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "grounding-with-retrieval",
+   "problem": "For a question the handbook does not answer there is no cited passage, so read as written those outputs cannot pass.",
+   "status": "fixed",
+   "change": "Pass rule split by answerable and unanswerable questions"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "bias-privacy-oversight:check:0",
+   "problem": "Errors shared equally contradict the stem's 'treat men and women differently', so the option is dismissible without the lesson.",
+   "status": "fixed",
+   "change": "Wrong option and its feedback replaced"
+  }
+ ],
+ "couldNotVerify": [
+  "External links and cited studies were not re-opened",
+  "Python and JavaScript exercises were not re-run (unchanged); only the neural lab's model code was run",
+  "Labs not tried in a browser"
+ ]
+}

@@ -1,0 +1,238 @@
+{
+ "course": "databases-sql",
+ "reviewer": "AI review, by a reviewer separate from the ones who corrected the course. Not a human expert review.",
+ "date": "2026-12-23",
+ "scoreBasis": "check of the corrections after a full second review",
+ "scores": {
+  "technicalAccuracy": 25,
+  "educationalClarity": 20,
+  "practicalExercises": 14,
+  "assessmentQuality": 15,
+  "curriculumStructure": 10,
+  "capstoneQuality": 10,
+  "accessibilityPresentation": 5
+ },
+ "total": 99,
+ "rationale": {
+  "technicalAccuracy": "Corrected claims hold: typeof/STRICT CHECK, SQLite 3.53.0 ALTER TABLE (checked against the release log), predict answer 12, group-by data claim.",
+  "educationalClarity": "Clear, well sequenced explanations with dialect notes.",
+  "practicalExercises": "Raised: the schema checker and the Desk gap are fixed; the filter task is close to the worked example and still accepts one unfixed order of the conditions.",
+  "assessmentQuality": "Raised: the duplicated book-author practice is gone, the COUNT item accepts the equivalent answers, and transaction boundaries are now assessed.",
+  "curriculumStructure": "Logical progression through five modules.",
+  "capstoneQuality": "Raised: foreign keys are switched on per script and the double-loan check accepts a trigger.",
+  "accessibilityPresentation": "Headings, tables and code blocks are clear."
+ },
+ "history": [
+  {
+   "round": "first review",
+   "total": 79,
+   "findings": {
+    "critical": 1,
+    "major": 9,
+    "minor": 6
+   }
+  },
+  {
+   "round": "second full review",
+   "total": 95
+  },
+  {
+   "round": "check of the corrections",
+   "total": 99
+  }
+ ],
+ "contentHash": "88e8d6e12f42ac8a",
+ "reviewedContentHash": "e1969c8da39b1d8b",
+ "changedAfterReview": "Small corrections for the findings marked below were made after this review. The audit lead read each one; the reviewer did not rescore them.",
+ "findings": [
+  {
+   "round": 1,
+   "severity": "critical",
+   "where": "constraints",
+   "problem": "False. SQLite orders any TEXT value above any number, so 'twelve' >= 0 is true and the CHECK passes. Run (SQLite 3.54.1) against the shop dataset: INSERT INTO products(name,category,price,stock) VALUES('x','Pens','twelve','lots') succeeds, storing both as text. A learner following this believes the column is protected, and it is exactly the 'twelve' in the price column example of lesson 1.1.",
+   "status": "fixed",
+   "change": "Lesson now says so and gives the typeof CHECK or STRICT"
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "changing-and-designing:assessment:1",
+   "problem": "The keyed fix, price REAL NOT NULL CHECK (price >= 0), still accepts price = 'abc' in the ordinary SQLite table shown, so the corrected table does not enforce the stated rule either (same run as the CHECK finding). The keyed line is still the right one to click.",
+   "status": "fixed",
+   "change": "Debug table ends ') STRICT;'; explanation updated; key line unchanged"
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "constraints",
+   "problem": "Outdated. SQLite 3.53.0 (2026-04-09) lets ALTER TABLE add and remove NOT NULL and CHECK constraints (https://www.sqlite.org/releaselog/3_53_0.html and lang_altertable.html; ADD CONSTRAINT ... CHECK and ALTER COLUMN ... SET NOT NULL both ran on 3.54.1). The in-browser lab's sql.js 1.13.0 bundles an older SQLite, so the statement only matches the lab.",
+   "status": "fixed",
+   "change": "ALTER TABLE paragraph rewritten"
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "constraints:exercise",
+   "problem": "The checker accepts wrong answers. It only looks for the three words anywhere in the CREATE TABLE text. Run through the app's compareSqlResults: a table with rating INTEGER CHECK (rating > 0) and no NOT NULL on rating is marked correct although it accepts NULL and 100.",
+   "status": "fixed",
+   "change": "verify inserts invalid rows and checks FK via pragma"
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "transactions:exercise",
+   "problem": "The exercise on transactions passes without a transaction. The solution with BEGIN and COMMIT removed is marked correct, and so is one with BEGIN and no COMMIT, because verify reads on the same connection and sees uncommitted rows (both run through compareSqlResults).",
+   "status": "fixed",
+   "change": "verify runs BEGIN; COMMIT so an open transaction errors; prompt says BEGIN itself cannot be seen. Runner (src/) not changed, so a solution with neither BEGIN nor COMMIT still passes"
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "course",
+   "problem": "Many graded exercises are answered word for word in their own lesson body, so they test copying, not writing SQL: filtering-rows (the parenthesised gift filter), group-by-having (the whole 'Repeat customers' query), inner-joins (the CS310 three-table query), left-joins (the COUNT(e.id) query), modifying-data (the Pens UPDATE, shown twice), indexes (the CREATE INDEX statement), transactions (the lesson's example is the same order 9 transaction, statement for statement), and the null-values predict exercise, whose answer 8 is stated in the text above it.",
+   "status": "fixed",
+   "change": "Changed exercises: filtering-rows, group-by-having, inner-joins, left-joins, modifying-data, indexes, transactions, null-values"
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "subqueries-and-case",
+   "problem": "CASE and WITH are taught and named in the lesson objectives and course objectives, but no exercise, check, module assessment or final question ever asks the learner to read or write either one. Scalar and IN subqueries are likewise never assessed: module 3's assessment and the final contain no subquery question.",
+   "status": "fixed",
+   "change": "Module fill replaced by CASE order question; final gained a WITH question"
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "schema-design:exercise",
+   "problem": "The lesson's objectives are modelling relationships and removing redundancy, but its only exercise is a join with SUM, repeating module 3. No schema is designed or normalised before the capstone.",
+   "status": "fixed",
+   "change": "Now creates authors, books, book_authors; verify checks FKs and composite key"
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "course",
+   "problem": "The final assessment barely tests the course's main objective of writing queries. Its only code item is filling in IN; there is no item requiring the learner to write or complete a join, GROUP BY or HAVING query, and several items repeat earlier ones (join overcount, NULL with <>).",
+   "status": "fixed",
+   "change": "final: NULL scenario replaced by COUNT(column) code item; join overcount replaced by GROUP BY/HAVING order item"
+  },
+  {
+   "round": 1,
+   "severity": "major",
+   "where": "project",
+   "problem": "The same setup tells Windows users to unzip the command-line tools, but their default terminal, PowerShell, does not support < input redirection (the '<' operator is reserved), so the build step fails.",
+   "status": "fixed",
+   "change": "Build command uses .read argument"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "transactions",
+   "problem": "True in SQLite and MySQL, not in PostgreSQL, where an error aborts the transaction and COMMIT rolls everything back. The course says it flags such differences.",
+   "status": "fixed",
+   "change": "Sentence added"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "aggregate-functions",
+   "problem": "SQLite documents the same bare-column behaviour for MIN as for MAX: the value comes from the row holding the minimum.",
+   "status": "fixed",
+   "change": "Sentence reworded"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "indexes",
+   "problem": "This implies LIKE 'notebook%' would use one. In SQLite's default settings it does not: with an index on products(name), EXPLAIN QUERY PLAN for name LIKE 'Desk%' shows SCAN products (3.54.1), because LIKE is case-insensitive and the index is not.",
+   "status": "fixed",
+   "change": "Sentence added"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "indexes:exercise",
+   "problem": "verify only tests that the SQL contains 'student_id', so CREATE INDEX idx_enrollments_student ON enrollments (course_id, student_id), which cannot be used to look up by student, is marked correct.",
+   "status": "fixed",
+   "change": "Exercise moved to order_items(product_id); verify uses pragma_index_info"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "constraints:check:1",
+   "problem": "The question never says a student with id 3 exists; the lesson's table shows only ids 1, 2 and 6, so the learner has to remember the dataset.",
+   "status": "fixed",
+   "change": "Duplicate-id option uses id 1 (Amara)"
+  },
+  {
+   "round": 1,
+   "severity": "minor",
+   "where": "project",
+   "problem": "In the schema the brief describes, borrowing is a single INSERT into loans (availability is derived from open loans), so there are no partial changes to leave and the required transaction demonstrates nothing.",
+   "status": "fixed",
+   "change": "Added hand-over transaction to requirement, milestone, test case, rubric"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "schema-design:check:0",
+   "problem": "Introduced by the correction to finding 7: the new exercise in the same lesson uses this exact scenario and its prompt names the junction table book_authors with both foreign keys, so the check is answered by the text next to it and tests recall of the prompt, not modelling.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "schema-design:exercise",
+   "problem": "The checker does not test 'required' or 'primary key': a solution with no NOT NULL on the link columns, or with UNIQUE(book_id, author_id) in place of PRIMARY KEY, passes (run on the shop dataset).",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "filtering-rows:exercise",
+   "problem": "The only Desk product costs 10 or more, so WHERE category = 'Accessories' AND price < 10 passes; the Desk half of the condition is never tested (run on the shop dataset).",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "transactions:exercise",
+   "problem": "A script with neither BEGIN nor COMMIT still passes. The limit is now disclosed, but the exercise's main skill, atomicity, is not graded.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "final:3",
+   "problem": "Only o.id and o.customer_id are accepted. o.status, o.ordered_on and DISTINCT o.id give the identical result and are marked wrong (run on the shop dataset).",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The build commands run each script as a separate one-shot session, where foreign keys are off by default. The brief says to run PRAGMA foreign_keys = ON at the top of each session but never says to put it in data.sql, so orphaned sample rows load without error although the sample-data check asks for foreign keys enabled.",
+   "status": "fixed"
+  },
+  {
+   "round": 2,
+   "severity": "minor",
+   "where": "project",
+   "problem": "The requirement offers the partial unique index only 'for example'; a correct trigger-based rule raises a different error and would fail this milestone check.",
+   "status": "fixed"
+  },
+  {
+   "round": 3,
+   "severity": "minor",
+   "where": "filtering-rows:exercise",
+   "problem": "The exercise is almost the lesson's worked example (Pens or Accessories under 20, with the parenthesised fix shown) with one category swapped, so the learner can copy the answer. The checker also passes the unfixed precedence bug with the categories swapped (category = 'Notebooks' OR category = 'Pens' AND price < 20), because both notebooks are already under 20.",
+   "status": "fixed",
+   "change": "Exercise is now Notebooks or Accessories with fewer than 40 in stock. Run in SQLite on the shop rows: both orders without parentheses, each category alone, the limit alone and '<= 40' all give a different result from the solution. The suggested Pens or Notebooks with stock > 10 was not used because a later module question has the same categories, column and bug. Title, prompt, starter, solution and last hint changed together."
+  }
+ ],
+ "couldNotVerify": [
+  "Graders replicated with Python sqlite3 3.53.1 rather than the app's sql.js 1.13.0; nothing was run in a browser.",
+  "Capstone shell commands checked by reading only."
+ ]
+}
