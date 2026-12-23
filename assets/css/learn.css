@@ -220,17 +220,17 @@
 /* ---------- layout stability: keep the footer below the fold while views load, on every page */
 main { min-height: calc(100vh - var(--header-h)); }
 
-/* ---------- guest access: what is open, what needs sign-in */
+/* ---------- guest access and the course-complete screen */
 .cur-module a.is-locked { color: var(--muted); }
 .cur-module .tick svg { width: 0.7rem; height: 0.7rem; }
-.cur-access { display: block; margin-top: 0.15rem; font: 600 0.7rem/1.3 var(--font-mono); color: var(--muted); }
 .access-note { max-width: 62ch; padding-left: 0.9rem; border-left: 3px solid var(--orange); }
-.access-tag { justify-self: start; margin-top: 0.3rem; padding: 0.2rem 0.45rem; border: 1px solid var(--line); border-radius: 3px; font: 600 0.72rem/1.3 var(--font-mono); color: var(--muted); }
-.access-tag.is-open { color: var(--success); background: var(--success-soft); border-color: color-mix(in srgb, var(--success) 40%, transparent); }
 .auth-card > .label svg { width: 15px; height: 15px; }
-.auth-card .auth-back { margin: 1.4rem 0 1.2rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
-.auth-back h2 { font-size: var(--step-1); }
-.btn-google[aria-disabled="true"] { opacity: 0.75; cursor: progress; }
+:is(.btn-google, .btn-primary)[aria-disabled="true"] { opacity: 0.75; cursor: progress; }
+.auth-card .complete-title { margin: 0.6rem 0 0.8rem; font-size: var(--step-3); }
+.complete-actions { display: grid; gap: 0.7rem; margin-top: 1.4rem; }
+.complete-actions .btn { width: 100%; min-height: 48px; justify-content: center; }
+.complete-actions [role="status"]:not(:empty) { margin-top: 0.7rem; }
+[data-result] > .course-complete { margin-bottom: 1.6rem; }
 .account-grid .btn-google { gap: 0.7rem; margin: 0.4rem 0 0.8rem; background: var(--surface); border: 1px solid var(--line-strong); color: var(--ink); }
 
 /* one-time offer to save guest progress; part of the page, never on top of it */

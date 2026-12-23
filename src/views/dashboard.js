@@ -20,7 +20,7 @@ function lessonTitle(entry, lessonId) {
   return null;
 }
 
-export default function dashboard({ main, store, query, setTitle, guest }) {
+export default function dashboard({ main, store, query, setTitle }) {
   setTitle("My learning");
   const tab = TABS.some(([id]) => id === query.tab) ? query.tab : "overview";
   const state = store.get();
@@ -49,17 +49,16 @@ export default function dashboard({ main, store, query, setTitle, guest }) {
           ? `<div class="dash-courses">${inProgress
               .map(({ entry, c }) => {
                 const p = courseProgress(entry, c);
-                const next = resumeLesson(entry, c, { guest });
+                const next = resumeLesson(entry, c);
                 const t = lessonTitle(entry, next);
-                const openDone = guest && !!c.lessons[next]; // every lesson open to guests is finished
                 return `<article class="dash-course card-flat">
                 <div class="dash-cover">${coverSvg({ id: entry.id, school: entry.school, title: entry.title, label: entry.hours ? formatHours(entry.hours) : LEVEL_LABEL[entry.level] })}</div>
                 <div class="dash-info">
                   <h3><a href="#/course/${entry.id}">${esc(entry.title)}</a></h3>
-                  <p class="small muted">${openDone ? "Module 1 lessons finished. Sign in for the rest." : `Next: ${esc(t?.lesson || "")}`}${c.lastAt ? ` · last studied ${timeAgo(c.lastAt)}` : ""}</p>
+                  <p class="small muted">Next: ${esc(t?.lesson || "")}${c.lastAt ? ` · last studied ${timeAgo(c.lastAt)}` : ""}</p>
                   <div class="row small">${progressBar(p.lessonPercent, `${entry.title} lessons`)}<span>${p.lessonsDone}/${p.lessonsTotal} lessons</span></div>
                 </div>
-                <a class="btn btn-sm" href="#/learn/${entry.id}/${next}">${openDone ? "Review" : "Resume"} ${arrow}</a>
+                <a class="btn btn-sm" href="#/learn/${entry.id}/${next}">Resume ${arrow}</a>
               </article>`;
               })
               .join("")}</div>`

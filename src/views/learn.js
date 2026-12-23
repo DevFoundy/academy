@@ -4,7 +4,7 @@
  */
 import { $, $$, esc, icon, toast, debounce, formatMinutes, plural, timeAgo } from "../core/dom.js";
 import { CATALOG_BY_ID, loadCourse, CourseNotFound } from "../data/loader.js";
-import { findLesson, lessonNeighbours, courseProgress, resumeLesson, certificateStatus, guestCanOpen } from "../core/progress.js";
+import { findLesson, lessonNeighbours, courseProgress, resumeLesson, certificateStatus, courseFinished } from "../core/progress.js";
 import { lessonMinutes } from "../core/schema.js";
 import { markdown, inline } from "../core/markdown.js";
 import { gradeAssessment } from "../core/scoring.js";
@@ -12,6 +12,7 @@ import { questionHtml, wireQuestions, readResponse, showFeedback, lockQuestion }
 import { exerciseHtml, mountExercise } from "../components/exercises.js";
 import { breadcrumbs, progressBar, arrow } from "../components/ui.js";
 import { openNote } from "../core/open-edits.js";
+import { courseCompleteHTML, wireCourseComplete } from "../components/course-complete.js";
 import * as account from "../services/account.js";
 
 async function getCourse(id, main) {
@@ -49,11 +50,10 @@ function watchAccess(redraw) {
   });
 }
 
-function curriculum(course, cstate, current, guest = false) {
+function curriculum(course, cstate, current) {
   const prog = courseProgress(course, cstate);
-  const needsSignIn = (kind, id) => guest && !guestCanOpen(course, { kind, id });
-  const item = (href, label, done, isCurrent, extra = "", locked = false, why = "locked") =>
-    `<li><a href="${href}"${isCurrent ? ' aria-current="page"' : ""} class="${locked ? "is-locked" : ""}"><span class="tick${done ? " is-done" : ""}" aria-hidden="true">${done ? icon.check : locked ? icon.lock : ""}</span><span class="cur-label">${label}${done ? '<span class="sr-only"> (completed)</span>' : ""}${locked ? `<span class="sr-only"> (${why})</span>` : ""}</span>${extra}</a></li>`;
+  const item = (href, label, done, isCurrent, extra = "", locked = false) =>
+    `<li><a href="${href}"${isCurrent ? ' aria-current="page"' : ""} class="${locked ? "is-locked" : ""}"><span class="tick${done ? " is-done" : ""}" aria-hidden="true">${done ? icon.check : locked ? icon.lock : ""}</span><span class="cur-label">${label}${done ? '<span class="sr-only"> (completed)</span>' : ""}${locked ? `<span class="sr-only"> (locked)</span>` : ""}</span>${extra}</a></li>`;
   return `
   <div class="cur-head">
     <a class="cur-course" href="#/course/${course.id}">${esc(course.title)}</a>
@@ -64,22 +64,21 @@ function curriculum(course, cstate, current, guest = false) {
     .map((m, mi) => {
       const containsCurrent = m.lessons.some((l) => l.id === current) || current === `assess:${m.id}`;
       const done = m.lessons.filter((l) => cstate?.lessons?.[l.id]).length;
-      const signIn = needsSignIn("assessment", m.id);
-      return `<li class="cur-module"><details${containsCurrent ? " open" : ""}><summary><span class="cur-num">${String(mi + 1).padStart(2, "0")}</span><span>${esc(m.title)}${signIn ? '<span class="cur-access">Needs sign-in</span>' : ""}</span><span class="muted small">${done}/${m.lessons.length}</span></summary><ol>
-        ${m.lessons.map((l) => item(`#/learn/${course.id}/${l.id}`, esc(l.title), !!cstate?.lessons?.[l.id], l.id === current, "", signIn, "needs sign-in")).join("")}
-        ${item(`#/learn/${course.id}/assessment/${m.id}`, "Module assessment", !!cstate?.assessments?.[m.id]?.passed, current === `assess:${m.id}`, "", signIn, "needs sign-in")}
+      return `<li class="cur-module"><details${containsCurrent ? " open" : ""}><summary><span class="cur-num">${String(mi + 1).padStart(2, "0")}</span><span>${esc(m.title)}</span><span class="muted small">${done}/${m.lessons.length}</span></summary><ol>
+        ${m.lessons.map((l) => item(`#/learn/${course.id}/${l.id}`, esc(l.title), !!cstate?.lessons?.[l.id], l.id === current)).join("")}
+        ${item(`#/learn/${course.id}/assessment/${m.id}`, "Module assessment", !!cstate?.assessments?.[m.id]?.passed, current === `assess:${m.id}`)}
       </ol></details></li>`;
     })
     .join("")}
   </ol>
   <ol class="cur-end">
-    ${item(`#/learn/${course.id}/project`, `Capstone: ${esc(course.project.title)}`, prog.milestonesDone === prog.milestonesTotal, current === "project", "", needsSignIn("project"), "needs sign-in")}
-    ${item(`#/learn/${course.id}/assessment/final`, "Final assessment", !!cstate?.assessments?.final?.passed, current === "assess:final", "", guest || !finalUnlocked(course, cstate), guest ? "needs sign-in" : "locked")}
-    ${item(`#/certificate/${course.id}`, "Certificate", !!cstate?.completedAt, false, "", guest || (!certificateStatus(course, cstate).eligible && !cstate?.completedAt), guest ? "needs sign-in" : "locked")}
+    ${item(`#/learn/${course.id}/project`, `Capstone: ${esc(course.project.title)}`, prog.milestonesDone === prog.milestonesTotal, current === "project")}
+    ${item(`#/learn/${course.id}/assessment/final`, "Final assessment", !!cstate?.assessments?.final?.passed, current === "assess:final", "", !finalUnlocked(course, cstate))}
+    ${item(`#/certificate/${course.id}`, "Certificate", !!cstate?.completedAt, false, "", !courseFinished(course, cstate))}
   </ol></nav>`;
 }
 
-function shell(main, course, cstate, current, centre, side, guest = false) {
+function shell(main, course, cstate, current, centre, side) {
   main.innerHTML = `
   <div class="learn" data-learn>
     <div class="learn-bar">
@@ -87,7 +86,7 @@ function shell(main, course, cstate, current, centre, side, guest = false) {
       <span class="learn-bar-title">${esc(course.title)}</span>
       ${side ? `<button class="btn btn-ghost btn-sm" type="button" data-toggle="side" aria-controls="learn-side" aria-expanded="false">${icon.note} Notes &amp; tools</button>` : ""}
     </div>
-    <aside class="learn-nav" id="learn-nav" aria-label="Course curriculum">${curriculum(course, cstate, current, guest)}</aside>
+    <aside class="learn-nav" id="learn-nav" aria-label="Course curriculum">${curriculum(course, cstate, current)}</aside>
     <article class="learn-main">${centre}</article>
     ${side ? `<aside class="learn-side" id="learn-side" aria-label="Lesson tools">${side}</aside>` : ""}
     <div class="learn-scrim" data-scrim hidden></div>
@@ -168,10 +167,10 @@ function mountSavePrompt(anchor, store) {
 
 /* ---------------------------------------------------------------- views */
 
-export async function resume({ main, params, store, navigate, guest }) {
+export async function resume({ main, params, store, navigate }) {
   const course = await getCourse(params.course, main);
   if (!course) return;
-  navigate(`#/learn/${course.id}/${resumeLesson(course, store.course(course.id), { guest })}`, { replace: true });
+  navigate(`#/learn/${course.id}/${resumeLesson(course, store.course(course.id))}`, { replace: true });
 }
 
 export async function lesson({ main, params, store, setTitle, navigate, guest, background }) {
@@ -230,7 +229,7 @@ export async function lesson({ main, params, store, setTitle, navigate, guest, b
         <a class="btn ${done ? "btn-primary" : ""}" href="${nextHref}" data-next>${done ? "" : "Complete & "}continue<span class="sr-only">: ${esc(nextLabel)}</span> ${arrow}</a>
       </div>
     </nav>
-    <p class="small muted lesson-next-hint">Up next: ${esc(nextLabel)}. ${guest ? "Every lesson in this module is open, so take them in any order." : "You can move between lessons freely — completing a lesson only records your progress."}</p>`;
+    <p class="small muted lesson-next-hint">Up next: ${esc(nextLabel)}. You can move between lessons freely — completing a lesson only records your progress.</p>`;
 
   const resources = [...(l.resources || []), ...course.resources.slice(0, 4)];
   const side = `
@@ -253,7 +252,7 @@ export async function lesson({ main, params, store, setTitle, navigate, guest, b
       <ul class="resource-list small">${resources.map((r) => `<li><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.title)} ↗</a>${r.note ? `<span class="muted">${esc(r.note)}</span>` : ""}</li>`).join("")}</ul>
     </div>`;
 
-  const learn = shell(main, course, cstate, l.id, centre, side, guest);
+  const learn = shell(main, course, cstate, l.id, centre, side);
   const cleanups = [];
   if (wantsSavePrompt(store)) cleanups.push(mountSavePrompt($(".lesson-head", learn), store));
 
@@ -300,15 +299,18 @@ export async function lesson({ main, params, store, setTitle, navigate, guest, b
   });
 
   // Complete
+  /** True when this finished the course for a guest, who is taken to the congratulations screen. */
   const markDone = (val) => {
     store.setLessonComplete(course.id, l.id, val);
-    maybeCompleteCourse(course, store);
+    if (!maybeCompleteCourse(course, store) || !isGuest()) return false;
+    navigate(`#/certificate/${course.id}`);
+    return true;
   };
   const paintProgress = (now) => {
     const b = $("[data-complete]", learn);
     b.setAttribute("aria-pressed", String(now));
     b.innerHTML = now ? `${icon.check} Completed` : "Mark as complete";
-    $("#learn-nav", learn).innerHTML = curriculum(course, store.course(course.id), l.id, isGuest());
+    $("#learn-nav", learn).innerHTML = curriculum(course, store.course(course.id), l.id);
   };
   cleanups.push(
     watchAccess(() => {
@@ -318,13 +320,13 @@ export async function lesson({ main, params, store, setTitle, navigate, guest, b
   );
   $("[data-complete]", learn).addEventListener("click", (e) => {
     const now = e.currentTarget.getAttribute("aria-pressed") !== "true";
-    markDone(now);
+    if (markDone(now)) return;
     paintProgress(now);
     if (now && wantsSavePrompt(store)) cleanups.push(mountSavePrompt($(".lesson-next-hint", learn), store));
     toast(now ? "Lesson marked complete" : "Marked as not complete");
   });
-  $("[data-next]", learn).addEventListener("click", () => {
-    if (!store.course(course.id)?.lessons?.[l.id]) markDone(true);
+  $("[data-next]", learn).addEventListener("click", (e) => {
+    if (!store.course(course.id)?.lessons?.[l.id] && markDone(true)) e.preventDefault();
   });
 
   // Side tabs
@@ -394,15 +396,16 @@ function noteAccess(store, courseId, lessonId) {
   };
 }
 
+/** Record the completion if the course has just been finished. Returns true when it has. */
 export function maybeCompleteCourse(course, store) {
   const cstate = store.course(course.id);
-  if (!cstate?.completedAt && certificateStatus(course, cstate).eligible) {
-    store.markCourseComplete(course.id);
-    toast(`Course complete! Your certificate for “${course.title}” is ready.`, { timeout: 7000 });
-  }
+  if (cstate?.completedAt || !certificateStatus(course, cstate).eligible) return false;
+  store.markCourseComplete(course.id);
+  if (!isGuest()) toast(account.canClaim() ? `Course complete! You can claim your certificate for “${course.title}”.` : `Course complete! You've finished “${course.title}”.`, { timeout: 7000 });
+  return true;
 }
 
-export async function assessment({ main, params, store, setTitle, guest }) {
+export async function assessment({ main, params, store, setTitle }) {
   const course = await getCourse(params.course, main);
   if (!course) return;
   const isFinal = params.module === "final";
@@ -451,9 +454,9 @@ export async function assessment({ main, params, store, setTitle, guest }) {
       <div class="assess-submit"><button class="btn btn-primary" type="submit">Submit answers</button><span class="small muted" data-unanswered aria-live="polite"></span></div>
     </form>
     <div data-result></div>`;
-  const learn = shell(main, course, cstate, `assess:${id}`, centre, null, guest);
+  const learn = shell(main, course, cstate, `assess:${id}`, centre, null);
   const cleanups = [wantsSavePrompt(store) && mountSavePrompt($(".lesson-head", learn), store)];
-  const drawNav = () => ($("#learn-nav", learn).innerHTML = curriculum(course, store.course(course.id), `assess:${id}`, isGuest()));
+  const drawNav = () => ($("#learn-nav", learn).innerHTML = curriculum(course, store.course(course.id), `assess:${id}`));
   cleanups.push(watchAccess(drawNav));
   const form = $("[data-assessment]", learn);
   wireQuestions(form);
@@ -478,31 +481,33 @@ export async function assessment({ main, params, store, setTitle, guest }) {
     });
     $('[type="submit"]', form).disabled = true;
     store.recordAssessment(course.id, id, result, `${course.title}: ${isFinal ? "Final assessment" : m.title}`);
-    maybeCompleteCourse(course, store);
+    const congratulate = maybeCompleteCourse(course, store) && isGuest();
     const nextModule = !isFinal && course.modules[mi + 1];
     const nextHref = isFinal ? `#/certificate/${course.id}` : nextModule ? `#/learn/${course.id}/${nextModule.lessons[0].id}` : `#/learn/${course.id}/project`;
-    const nextLabel = isFinal ? "View certificate status" : `${isGuest() ? "Sign in to " : ""}${nextModule ? `${isGuest() ? "start" : "Start"} module ${mi + 2}` : `${isGuest() ? "open" : "Go to"} the capstone project`}`;
+    const nextLabel = isFinal ? "View certificate status" : nextModule ? `Start module ${mi + 2}` : "Go to the capstone project";
     const wrong = result.results.map((r, i) => (r.scored && !r.correct ? i + 1 : null)).filter(Boolean);
-    $("[data-result]", learn).innerHTML = `
+    // Shown with the results, not instead of them: the answers and explanations stay readable.
+    $("[data-result]", learn).innerHTML = `${congratulate ? courseCompleteHTML(course, { heading: "h2" }) : ""}
       <section class="assess-result ${result.passed ? "is-pass" : "is-fail"}" role="status" tabindex="-1">
         <div class="ring" style="--p:${result.percent}" data-label="${result.percent}%"></div>
         <div>
           <h2>${result.passed ? "Passed" : "Not passed yet"} — ${result.correct} of ${result.total} correct</h2>
           <p>${result.passed ? "Well done. Review any questions you missed below; explanations are shown under each one." : `You need ${Math.round(passMark * 100)}% to pass. Read the explanations for questions ${wrong.join(", ")}, revisit the related lessons, then try again.`}</p>
-          <div class="actions">${result.passed ? `<a class="btn btn-primary" href="${nextHref}">${nextLabel} ${arrow}</a>` : ""}<button class="btn btn-outline" type="button" data-retry>Retake assessment</button>${wrong.length ? `<button class="btn btn-ghost" type="button" data-jump="${wrong[0]}">Review first missed question</button>` : ""}</div>
+          <div class="actions">${result.passed && !congratulate ? `<a class="btn btn-primary" href="${nextHref}">${nextLabel} ${arrow}</a>` : ""}<button class="btn btn-outline" type="button" data-retry>Retake assessment</button>${wrong.length ? `<button class="btn btn-ghost" type="button" data-jump="${wrong[0]}">Review first missed question</button>` : ""}</div>
         </div>
       </section>`;
-    const res = $(".assess-result", learn);
+    if (congratulate) cleanups.push(wireCourseComplete(learn, course));
+    const res = $(congratulate ? ".complete-title" : ".assess-result", learn);
     res.scrollIntoView({ block: "center" });
     res.focus({ preventScroll: true });
-    $("[data-retry]", learn).addEventListener("click", async () => cleanups.push(await assessment({ main, params, store, setTitle, guest: isGuest() })));
+    $("[data-retry]", learn).addEventListener("click", async () => cleanups.push(await assessment({ main, params, store, setTitle })));
     $("[data-jump]", learn)?.addEventListener("click", (ev) => qels[Number(ev.currentTarget.dataset.jump) - 1].scrollIntoView({ block: "center" }));
     drawNav();
   });
   return () => cleanups.forEach((fn) => fn && fn());
 }
 
-export async function project({ main, params, store, setTitle }) {
+export async function project({ main, params, store, setTitle, navigate }) {
   const course = await getCourse(params.course, main);
   if (!course) return;
   const p = course.project;
@@ -543,14 +548,14 @@ export async function project({ main, params, store, setTitle }) {
     ${p.stretch?.length ? `<section><h2>Stretch goals</h2><ul>${p.stretch.map((s) => `<li>${inline(s)}</li>`).join("")}</ul></section>` : ""}
     <section class="cert-status card-flat">
       <h2>Certificate status</h2>
-      ${cert.eligible || cstate?.completedAt ? `<p>You've met every completion requirement.</p><a class="btn btn-primary" href="#/certificate/${course.id}">Get your certificate ${arrow}</a>` : `<p>To receive a certificate:</p><ul>${cert.missing.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`}
+      ${courseFinished(course, cstate) ? `<p>You've met every completion requirement.</p><a class="btn btn-primary" href="#/certificate/${course.id}">Get your certificate ${arrow}</a>` : `<p>To receive a certificate:</p><ul>${cert.missing.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`}
     </section>`;
     const learn = shell(main, course, cstate, "project", centre, null);
     learn.addEventListener("change", (e) => {
       const box = e.target.closest("[data-ms]");
       if (!box) return;
       store.setMilestone(course.id, box.dataset.ms, box.checked);
-      maybeCompleteCourse(course, store);
+      if (maybeCompleteCourse(course, store) && isGuest()) return navigate(`#/certificate/${course.id}`);
       const y = window.scrollY;
       render();
       window.scrollTo({ top: y });

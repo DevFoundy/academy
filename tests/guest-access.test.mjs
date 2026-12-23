@@ -1,15 +1,16 @@
 /*
- * Guest access: the policy, guest persistence, the migration question, and who
- * owns the data while sign-in is still being confirmed. Drives the real
+ * Guest access: open courses, guest persistence, moving guest progress into an
+ * account, claiming certificates, and who owns the data while sign-in is still being confirmed. Drives the real
  * services/account.js with a stand-in for the Firebase SDK (no network).
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { guestCanOpen, resumeLesson } from "../src/core/progress.js";
+import { resumeLesson, certificateStatus } from "../src/core/progress.js";
 import { createStore, STORAGE_KEY, HOLDING_KEY, SESSION_KEY, LEGACY_KEY, accountKey } from "../src/core/store.js";
 import { linkedKey, dirtyKey } from "../src/core/sync-engine.js";
 import { progressFingerprint } from "../src/core/state.js";
-import { PUBLISHED, CATALOG, loadCourse } from "../src/data/loader.js";
+import { checkFingerprint } from "../src/core/certificate.js";
+import { loadCourse } from "../src/data/loader.js";
 
 /* ----------------------------------------------------------------- helpers */
 function memoryStorage(seed = {}) {
@@ -43,6 +44,16 @@ function fakeFirebase({ docs = new Map(), session = undefined } = {}) {
     onAuth(authApi.currentUser);
   };
   const snap = (id) => ({ exists: () => docs.has(id), data: () => structuredClone(docs.get(id)), metadata: { hasPendingWrites: false } });
+  // Awards follow firestore.rules (tests/rules checks the rules themselves).
+  const write = (id, v) => {
+    const [uid, kind, courseId] = id.split("/");
+    if (kind === "awards") {
+      const c = docs.get(uid)?.state.courses[courseId];
+      if (authApi.currentUser?.uid !== uid || !c?.completedAt || !c.assessments.final?.passed) throw Object.assign(new Error("denied"), { code: "permission-denied" });
+      v = { ...v, issuedAt: 1_700_000_000_000 };
+    }
+    docs.set(id, structuredClone(v));
+  };
   return {
     docs,
     say,
@@ -59,15 +70,21 @@ function fakeFirebase({ docs = new Map(), session = undefined } = {}) {
             onAuth = fn;
             if (session !== undefined) queueMicrotask(() => say(session));
           },
+          reauthenticateWithPopup: async () => {},
+          deleteUser: async () => {},
           signOut: async () => {
             if (self.failSignOut) throw new Error("no");
             say(null);
           },
         },
         firestore: {
-          doc: (_db, _col, id) => id,
+          doc: (_db, _col, ...path) => path.join("/"), // users/ana → "ana", users/ana/awards/c1 → "ana/awards/c1"
+          collection: (_db, _col, ...path) => path.join("/"),
           serverTimestamp: () => 0,
-          runTransaction: async (_db, fn) => fn({ get: async (id) => snap(id), set: (id, v) => docs.set(id, structuredClone(v)) }),
+          runTransaction: async (_db, fn) => fn({ get: async (id) => snap(id), set: (id, v) => write(id, v) }),
+          getDocFromServer: async (id) => ({ ...snap(id), data: () => ({ ...docs.get(id), issuedAt: { toMillis: () => docs.get(id).issuedAt } }) }),
+          getDocsFromServer: async (prefix) => ({ docs: [...docs.keys()].filter((k) => k.startsWith(`${prefix}/`)).map((ref) => ({ ref })) }),
+          deleteDoc: async (id) => void docs.delete(id),
           onSnapshot: (id, cb) => (queueMicrotask(() => cb(snap(id))), () => {}),
         },
       };
@@ -97,53 +114,23 @@ async function openPage(storage, { firebase, waitMs = 60_000, loader } = {}) {
 }
 const done = (store, course, lesson) => !!store.course(course)?.lessons?.[lesson];
 
-/* ------------------------------------------------------------------ policy */
-const course = {
-  id: "c",
-  status: "published",
-  modules: [
-    { id: "m1", lessons: [{ id: "a" }, { id: "b" }] },
-    { id: "m2", lessons: [{ id: "c" }] },
-  ],
-};
+/** Everything a learner does to finish a course. `lessons`: only these ones. */
+function study(store, course, { lessons, rest = true } = {}) {
+  for (const m of course.modules) for (const l of m.lessons) if (!lessons || lessons(l)) store.setLessonComplete(course.id, l.id);
+  if (!rest) return;
+  for (const id of [...course.modules.map((m) => m.id), "final"]) store.recordAssessment(course.id, id, { percent: 90, passed: true }, id);
+  for (const m of course.project.milestones) store.setMilestone(course.id, m.id, true);
+}
+const real = await loadCourse("ai-assisted-development");
 
-test("policy: guests can open the whole first module and nothing after it", () => {
-  const open = (kind, id) => guestCanOpen(course, { kind, id });
-  assert.ok(open("lesson", "a") && open("lesson", "b") && open("assessment", "m1") && open("resume"));
-  for (const [kind, id] of [["lesson", "c"], ["assessment", "m2"], ["assessment", "final"], ["project"], ["certificate"]]) assert.equal(open(kind, id), false, `${kind} ${id || ""}`);
+/* ------------------------------------------------------------------ courses */
+test("resume: guests carry on into later modules like everyone else", () => {
+  const course = { modules: [{ id: "m1", lessons: [{ id: "a" }, { id: "b" }] }, { id: "m2", lessons: [{ id: "c" }] }] };
+  const doneM1 = { lessons: { a: {}, b: {} }, lastLesson: "b" };
+  assert.equal(resumeLesson(course, doneM1), "c");
+  assert.equal(resumeLesson(course, null), "a");
 });
 
-test("policy: pages that don't exist are left to the page's own 'not found'", () => {
-  assert.equal(guestCanOpen(undefined, { kind: "project" }), true);
-  assert.equal(guestCanOpen({ ...course, status: "draft" }, { kind: "project" }), true);
-  assert.equal(guestCanOpen(course, { kind: "lesson", id: "nope" }), true);
-  assert.equal(guestCanOpen(course, { kind: "assessment", id: "nope" }), true);
-});
-
-test("policy: every published course has an open first module, and the catalogue agrees with the full course", async () => {
-  assert.ok(PUBLISHED.length > 0);
-  for (const entry of PUBLISHED) {
-    const full = await loadCourse(entry.id);
-    for (const c of [entry, full]) {
-      c.modules.forEach((m, i) => {
-        for (const l of m.lessons) assert.equal(guestCanOpen(c, { kind: "lesson", id: l.id }), i === 0, `${c.id}/${l.id}`);
-        assert.equal(guestCanOpen(c, { kind: "assessment", id: m.id }), i === 0, `${c.id} assessment ${m.id}`);
-      });
-    }
-  }
-  assert.ok(CATALOG.filter((c) => c.status !== "published").every((c) => guestCanOpen(c, { kind: "lesson", id: "x" })));
-});
-
-test("resume: guests always land on a lesson they can open; members are unaffected", () => {
-  const at = (lastLesson, ...lessons) => ({ lastLesson, lessons: Object.fromEntries(lessons.map((l) => [l, {}])) });
-  for (const c of [null, at("a"), at("a", "a"), at("b", "a", "b"), at("c", "a"), at("c", "a", "b", "c"), at("gone")]) {
-    assert.ok(guestCanOpen(course, { kind: "lesson", id: resumeLesson(course, c, { guest: true }) }));
-  }
-  assert.equal(resumeLesson(course, at("a", "a"), { guest: true }), "b");
-  assert.equal(resumeLesson(course, at("b", "a", "b")), "c");
-});
-
-/* ------------------------------------------------------------------ guests */
 test("guest: progress is saved in this browser and is there after a reload", async () => {
   const storage = memoryStorage();
   const one = await openPage(storage, { firebase: fakeFirebase({ session: null }) });
@@ -174,18 +161,18 @@ test("guest: sign-in blocked or never answering doesn't stop learning", async ()
 });
 
 /* --------------------------------------------------------------- migration */
-test("sign-in with guest progress: yes adds it to the account and empties the guest bucket", async () => {
+test("sign-in moves guest progress into the account by itself and empties the guest bucket", async () => {
   const storage = memoryStorage({ [STORAGE_KEY]: savedState("c1", "guest-lesson") });
   const cloudState = JSON.parse(savedState("c1", "cloud-lesson"));
   const firebase = fakeFirebase({ session: null, docs: new Map([["ana", { schema: 2, rev: 4, state: cloudState }]]) });
   const { account, store } = await openPage(storage, { firebase });
+  let transfers = 0;
+  account.onTransfer(() => transfers++);
   await settle();
   firebase.say("ana");
   await settle();
-  assert.equal(account.syncStatus().auth, "needs-migration");
-  assert.equal(firebase.docs.get("ana").rev, 4, "nothing is uploaded before the learner answers");
-  await account.resolveMigration(true);
-  await settle();
+  assert.equal(account.syncStatus().auth, "signed-in");
+  assert.equal(transfers, 1, "the learner is told once");
   assert.equal(store.key(), accountKey("ana"));
   assert.ok(done(store, "c1", "guest-lesson") && done(store, "c1", "cloud-lesson"), "both sides kept");
   const cloud = firebase.docs.get("ana");
@@ -194,20 +181,19 @@ test("sign-in with guest progress: yes adds it to the account and empties the gu
   assert.equal(storage.getItem(STORAGE_KEY), null);
 });
 
-test("sign-in with guest progress: no keeps it as guest data, out of the account, and comes back on sign-out", async () => {
+test("guest progress someone chose to keep separate in an earlier version stays separate until they add to it", async () => {
   const guest = savedState("c1", "guest-lesson");
-  const storage = memoryStorage({ [STORAGE_KEY]: guest });
+  const answer = `kept-separate:${progressFingerprint(JSON.parse(guest))}`;
+  const storage = memoryStorage({ [STORAGE_KEY]: guest, [linkedKey("ana")]: answer });
   const firebase = fakeFirebase({ session: null });
   const { account, store } = await openPage(storage, { firebase });
   await settle();
   firebase.say("ana");
   await settle();
-  await account.resolveMigration(false);
-  await settle();
   assert.ok(!done(store, "c1", "guest-lesson"));
   assert.ok(!firebase.docs.get("ana").state.courses.c1);
-  store.setLessonComplete("c1", "mine");
   assert.equal(storage.getItem(STORAGE_KEY), guest, "guest bucket untouched");
+  store.setLessonComplete("c1", "mine");
 
   const { unsynced } = await account.signOut();
   await settle();
@@ -218,43 +204,34 @@ test("sign-in with guest progress: no keeps it as guest data, out of the account
   assert.ok(firebase.docs.get("ana").state.courses.c1.lessons.mine, "uploaded before leaving");
   assert.equal(storage.getItem(accountKey("ana")), null, "the account's copy is gone from this device");
 
-  // Signing in again with the same guest progress doesn't ask again…
-  firebase.say("ana");
-  await settle();
-  assert.equal(account.syncStatus().auth, "signed-in");
-  await account.signOut();
-  // …but progress made since then is offered, not stranded.
   store.setLessonComplete("c1", "newer-guest-lesson");
   firebase.say("ana");
   await settle();
-  assert.equal(account.syncStatus().auth, "needs-migration");
+  assert.ok(done(store, "c1", "newer-guest-lesson") && done(store, "c1", "mine"), "progress made since then isn't stranded");
 });
 
-test("guest progress made after an earlier 'yes' is offered again", async () => {
+test("guest progress made after signing out moves over at the next sign-in", async () => {
   const storage = memoryStorage({ [STORAGE_KEY]: savedState("c1", "first") });
   const firebase = fakeFirebase({ session: null });
   const { account, store } = await openPage(storage, { firebase });
   await settle();
   firebase.say("ana");
   await settle();
-  await account.resolveMigration(true);
   await account.signOut();
   store.setLessonComplete("c1", "second");
   firebase.say("ana");
   await settle();
-  assert.equal(account.syncStatus().auth, "needs-migration");
-  await account.resolveMigration(true);
   assert.ok(done(store, "c1", "first") && done(store, "c1", "second"));
 });
 
-test("an answer saved by an earlier version isn't asked again on reload, but is at the next sign-in", async () => {
+test("an undated 'keep separate' answer still holds on reload, but not at the next sign-in", async () => {
   const seed = { [STORAGE_KEY]: savedState("c1", "guest"), [accountKey("ana")]: savedState("c1", "mine"), [linkedKey("ana")]: "kept-separate", [SESSION_KEY]: "ana" };
   const reload = await openPage(memoryStorage(seed), { firebase: fakeFirebase({ session: "ana" }) });
   await settle();
-  assert.equal(reload.account.syncStatus().auth, "signed-in");
+  assert.ok(!done(reload.store, "c1", "guest"));
   const fresh = await openPage(memoryStorage({ ...seed, [SESSION_KEY]: "none" }), { firebase: fakeFirebase({ session: "ana" }) });
   await settle();
-  assert.equal(fresh.account.syncStatus().auth, "needs-migration");
+  assert.ok(done(fresh.store, "c1", "guest") && done(fresh.store, "c1", "mine"));
 });
 
 test("a theme change alone doesn't count as new guest progress", () => {
@@ -279,7 +256,6 @@ test("full browser storage: guest progress is not deleted when the merged copy c
   const firebase = fakeFirebase({ session: "ana" });
   const { account } = await openPage(storage, { firebase });
   await settle();
-  await account.resolveMigration(true);
   await settle();
   assert.equal(storage.getItem(STORAGE_KEY), guest);
 });
@@ -448,7 +424,7 @@ test("pressing Sign out twice shares one sign-out and keeps work that couldn't u
   assert.ok(JSON.parse(storage.getItem(accountKey("ana"))).courses.c1.lessons.unsynced);
 });
 
-test("sign-in with guest lab work: yes adds to the account's lab work, never replaces it", async () => {
+test("sign-in with guest lab work adds to the account's lab work, never replaces it", async () => {
   const versions = Array.from({ length: 10 }, (_, i) => ({ parts: { objective: `v${i}` }, at: i + 1 }));
   const state = { version: 2, labs: { prompt: { current: {}, versions, updatedAt: 1000 }, sql: { solved: { q1: true }, updatedAt: 1000 } } };
   const firebase = fakeFirebase({ session: null, docs: new Map([["ana", { schema: 2, rev: 4, state }]]) });
@@ -458,7 +434,6 @@ test("sign-in with guest lab work: yes adds to the account's lab work, never rep
   store.saveLab("sql", { solved: { q2: true } });
   firebase.say("ana");
   await settle();
-  await account.resolveMigration(true);
   const { labs } = firebase.docs.get("ana").state;
   assert.equal(labs.prompt.versions.length, 10);
   assert.deepEqual(labs.sql.solved, { q1: true, q2: true });
@@ -471,4 +446,101 @@ test("legacy progress is only ever imported into the guest bucket", () => {
   store.useBucket(accountKey("ana")); // signed in while the lesson map was loading
   assert.equal(store.migrateFromLegacy({ "1-1": "x" }), null);
   assert.deepEqual(store.get().courses, {});
+});
+
+/* ------------------------------------------------------------ certificates */
+test("a guest finishes a course, signs in, and claims the certificate without repeating anything", async () => {
+  const storage = memoryStorage();
+  const firebase = fakeFirebase({ session: null });
+  const { account, store } = await openPage(storage, { firebase });
+  await settle();
+  study(store, real);
+  assert.ok(certificateStatus(real, store.course(real.id)).eligible, "the whole course can be finished as a guest");
+
+  assert.equal(account.canClaim(), false);
+  await assert.rejects(account.claimCertificate({ course: real, name: "Guest" }), { code: "academy/sign-in-required" });
+  store.saveCertificate({ courseId: real.id, id: "x" });
+  assert.deepEqual(store.get().certificates, {}, "a certificate is never written to guest data");
+  assert.equal(firebase.docs.size, 0);
+
+  firebase.say("ana");
+  await settle();
+  assert.equal(account.canClaim(), true);
+  const cert = await account.claimCertificate({ course: real, name: " Ana ", hours: 5 });
+  assert.equal(cert.name, "Ana");
+  assert.equal(cert.kind, "account");
+  assert.equal(cert.issuedAt, 1_700_000_000_000, "the server's date");
+  assert.ok(await checkFingerprint(cert));
+  assert.equal(store.get().certificates[real.id].id, cert.id);
+  assert.equal(firebase.docs.get(`ana/awards/${real.id}`).id, cert.id);
+
+  const again = await account.claimCertificate({ course: real, name: "Someone else" });
+  assert.deepEqual(again, cert, "one certificate per course: claiming again returns the first");
+});
+
+test("progress split between the account and this browser adds up to a finished course", async () => {
+  const cloud = memoryStorage();
+  study(createStore(cloud), real, { lessons: (l) => l.id !== real.modules[0].lessons[0].id });
+  const firebase = fakeFirebase({ session: null, docs: new Map([["ana", { schema: 2, rev: 3, state: JSON.parse(cloud.getItem(STORAGE_KEY)) }]]) });
+  const { account, store } = await openPage(memoryStorage(), { firebase });
+  await settle();
+  store.setLessonComplete(real.id, real.modules[0].lessons[0].id);
+  firebase.say("ana");
+  await settle();
+  assert.ok((await account.claimCertificate({ course: real, name: "Ana" })).id);
+});
+
+test("an unfinished course can't be claimed, by the page or by asking the server directly", async () => {
+  const firebase = fakeFirebase({ session: "ana" });
+  const { account, store } = await openPage(memoryStorage(), { firebase });
+  await settle();
+  study(store, real, { rest: false });
+  await assert.rejects(account.claimCertificate({ course: real, name: "Ana" }), { code: "academy/not-finished" });
+  assert.ok(![...firebase.docs.keys()].some((k) => k.includes("awards")));
+});
+
+test("a finished course that gained a lesson since can still be claimed", async () => {
+  const firebase = fakeFirebase({ session: "ana" });
+  const { account, store } = await openPage(memoryStorage(), { firebase });
+  await settle();
+  study(store, real, { lessons: (l) => l.id !== real.modules[0].lessons[0].id });
+  store.markCourseComplete(real.id);
+  assert.ok((await account.claimCertificate({ course: real, name: "Ana" })).id);
+});
+
+test("a refused claim issues nothing, keeps the completion, and works when tried again", async () => {
+  const firebase = fakeFirebase({ session: "ana" });
+  const { account, store } = await openPage(memoryStorage(), { firebase });
+  await settle();
+  study(store, real);
+  const set = firebase.docs.set;
+  firebase.docs.set = function (id, v) {
+    if (id.includes("awards")) throw Object.assign(new Error("denied"), { code: "permission-denied" });
+    return set.call(this, id, v);
+  };
+  await assert.rejects(account.claimCertificate({ course: real, name: "Ana" }), { code: "academy/not-issued" });
+  assert.deepEqual(store.get().certificates, {});
+  assert.ok(store.course(real.id).completedAt);
+  firebase.docs.set = set;
+  assert.ok((await account.claimCertificate({ course: real, name: "Ana" })).id);
+});
+
+test("certificates issued before are kept as they were", async () => {
+  const old = { id: "DFA-AAAAA-BBBBB-CCCCC", courseId: "c1", courseTitle: "C", name: "Ana", issuedAt: 5, skills: [], kind: "self-issued", fingerprint: "f" };
+  const state = JSON.parse(savedState("c1", "a"));
+  state.certificates = { c1: old };
+  const firebase = fakeFirebase({ session: "ana", docs: new Map([["ana", { schema: 2, rev: 1, state }]]) });
+  const { store } = await openPage(memoryStorage(), { firebase });
+  await settle();
+  assert.deepEqual(store.get().certificates.c1, old);
+});
+
+test("deleting the account deletes its certificate records too", async () => {
+  const firebase = fakeFirebase({ session: "ana" });
+  const { account, store } = await openPage(memoryStorage(), { firebase });
+  await settle();
+  study(store, real);
+  await account.claimCertificate({ course: real, name: "Ana" });
+  await account.deleteAccount();
+  assert.equal(firebase.docs.size, 0);
 });

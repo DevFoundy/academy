@@ -73,9 +73,9 @@ export default function accountPage({ main, store, setTitle }) {
           : accounts
             ? `<section class="card" aria-labelledby="sync-h">
         <h2 id="sync-h">Sign in</h2>
-        <p class="small">Sign in for later modules, capstone projects, final assessments and certificates, and to carry on from any device. It's free, and there's no new password to remember.</p>
+        <p class="small">Sign in to claim certificates and to carry on from any device. It's free, and there's no new password to remember.</p>
         ${signInHTML()}
-        <p class="small muted">${n.started ? "We'll ask before adding this browser's guest progress to your account." : "Labs and the first module of every course are open without an account."}</p>
+        <p class="small muted">${n.started ? "Progress saved in this browser moves into your account when you sign in." : "Every course and lab is open without an account."}</p>
       </section>`
             : `<section class="card" aria-labelledby="sync-h">
         <h2 id="sync-h">Sync across devices</h2>

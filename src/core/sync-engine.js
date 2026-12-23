@@ -221,11 +221,11 @@ export function createSyncEngine({ store, backend, storage = globalThis.localSto
     isDirty,
 
     /**
-     * Does this browser's guest bucket hold progress `forUid` hasn't been asked
-     * about? Asked again only for guest progress made since the last answer.
+     * Does this browser's guest bucket hold progress to move into `forUid`?
+     * Not if it is what they chose to keep separate when earlier versions asked.
      * `returning`: the learner was already signed in when the page loaded.
      */
-    guestNeedsDecision(forUid, { returning = false } = {}) {
+    hasNewGuestProgress(forUid, { returning = false } = {}) {
       const guest = store.peekBucket(STORAGE_KEY);
       if (!guest || !hasProgress(guest)) return false;
       const answer = get(linkedKey(forUid));

@@ -22,15 +22,15 @@ export default function about({ main }) {
       ${
         account.isConfigured()
           ? `<h2 id="access">What you can use without an account</h2>
-      <p>All the labs, and the whole first module of every published course: its lessons, exercises and assessment. Your progress is saved in this browser, and <a href="#/dashboard">My learning</a> shows it.</p>
-      <p>Later modules, capstone projects, final assessments and certificates need a free sign-in with Google, so that longer work is saved to an account and follows you between devices. If you've already started as a guest, we ask whether to add that progress to your account.</p>`
+      <p>Everything you need to learn: every lab, and every published course from the first lesson to the capstone project and final assessment. Your progress is saved in this browser, and <a href="#/dashboard">My learning</a> shows it.</p>
+      <p>Certificates need a free account, because each one is recorded in it. Signing in also lets your progress follow you between devices. Progress you've already made as a guest moves into your account when you sign in, so you never repeat a course to get its certificate.</p>`
           : ""
       }
       <h2>What runs where</h2>
       <p>Everything runs in your browser. Code exercises execute in sandboxed Web Workers: Python via Pyodide and SQL via SQLite compiled to WebAssembly. No learner code runs on our servers. The Prompt Lab's analysis is a transparent local checklist, not an AI model.</p>
       <h2 id="certificates">Certificates</h2>
-      <p>When you complete a course (every lesson, every assessment passed, all capstone milestones checked) you can issue a certificate with your chosen name, the completion date, the skills covered and a unique ID.</p>
-      <p>Certificates are <strong>self-issued completion records</strong>. They are generated in your browser and include your self-reported project milestones, so they are not independently verified. DevFoundy Academy is not an accredited institution and is not affiliated with any university or professional body. <a href="#/verify">Read how verification works</a>.</p>
+      <p>When you complete a course (every lesson, every assessment passed, all capstone milestones checked) you can sign in and claim a certificate with your chosen name, the completion date, the skills covered and a unique ID.</p>
+      <p>Certificates are <strong>completion records</strong> kept in your account. They rely on answers marked in your browser and on self-reported project milestones, so they are not independently verified. DevFoundy Academy is not an accredited institution and is not affiliated with any university or professional body. <a href="#/verify">Read how verification works</a>.</p>
       <h2>Privacy</h2>
       <p>There are no advertising or analytics trackers. Guest progress stays in your browser and is not uploaded. The Python and SQL runtimes are downloaded from the jsDelivr CDN the first time you use them; your code never leaves your device. ${account.isConfigured() ? "Signing in syncs your progress to a private record that only you can read." : ""} You can export or delete your data at any time from <a href="#/account">Account and data</a>.</p>
     </section>
