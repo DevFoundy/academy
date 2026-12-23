@@ -8,13 +8,13 @@ export default {
     "Follow a message down the protocol stack and across the Internet: delays and throughput, Ethernet and ARP, IP addressing and routing, UDP and TCP, DNS and HTTP, TLS, and a practical method for diagnosing network faults.",
   description: `Every web page, video call and software update is a stream of small packets that cross dozens of links and devices, each run by a different protocol. This course opens up that machinery. You will see what each layer adds, why it exists, and what it costs in delay, bandwidth or complexity.
 
-You start with the physics: how long a packet takes to cross a link, why bandwidth and latency are different things, and how a frame survives bit errors. Then you climb the stack. You will subnet IPv4 networks with Python's \`ipaddress\` module, implement longest-prefix match and the two classic routing algorithms, and calculate why stop-and-wait wastes a fast link. You will trace TCP's handshake and congestion window, build a DNS query byte by byte, and parse HTTP messages.
+You start with the physics: how long a packet takes to cross a link, why bandwidth and latency are different things, and how a frame survives bit errors. Then you climb the stack. You will subnet IPv4 networks with Python's \`ipaddress\` module, implement longest-prefix match and a distance-vector update, trace Dijkstra's algorithm, and calculate why stop-and-wait wastes a fast link. You will trace TCP's handshake and congestion window, build a DNS query byte by byte, and parse HTTP messages.
 
 The final module covers security and operations: what TLS protects, how common attacks work and are stopped, and a step-by-step method for diagnosing faults with \`ping\`, \`traceroute\`, \`dig\` and \`curl\`. The capstone brings it together in a Python diagnostics toolkit and a written fault report.`,
   school: "cs",
   track: "Core Computer Science",
   level: "intermediate",
-  audience: "Learners who can write Python functions and want a university-level understanding of how computer networks and the Internet work.",
+  audience: "Learners who can write Python functions, can follow basic JavaScript and want a university-level understanding of how computer networks and the Internet work.",
   updated: "2026-12",
   tags: ["networking", "tcp/ip", "routing", "subnetting", "tcp", "dns", "http", "tls"],
   skills: [
@@ -38,6 +38,7 @@ The final module covers security and operations: what TLS protects, how common a
     courses: ["programming-fundamentals", "python-for-beginners"],
     knowledge: [
       "Write Python functions using loops, lists, dictionaries and string methods",
+      "Read and write basic JavaScript functions, arrays and string methods",
       "Comfortable with school algebra, powers of two and converting between bits and bytes",
     ],
   },
@@ -47,7 +48,7 @@ The final module covers security and operations: what TLS protects, how common a
     { title: "RFC 9293: Transmission Control Protocol", url: "https://www.rfc-editor.org/rfc/rfc9293", note: "The current consolidated TCP specification" },
     { title: "RFC 1035: Domain Names — Implementation and Specification", url: "https://www.rfc-editor.org/rfc/rfc1035", note: "DNS message format and record types" },
     { title: "An overview of HTTP (MDN)", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview", note: "Clear guide to HTTP messages, connections and versions" },
-    { title: "RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3", url: "https://www.rfc-editor.org/rfc/rfc8446", note: "The TLS 1.3 handshake and record protocol" },
+    { title: "RFC 9846: The Transport Layer Security (TLS) Protocol Version 1.3", url: "https://www.rfc-editor.org/rfc/rfc9846", note: "The TLS 1.3 handshake and record protocol; replaced RFC 8446 in 2026" },
   ],
   glossary: [
     { term: "Packet switching", definition: "Sending data as independent packets that share links on demand, instead of reserving a dedicated path for each conversation." },
@@ -499,6 +500,7 @@ Step by step: 0x0001 + 0xf203 = 0xf204. Adding 0xf4f5 gives 0x1e6f9, which overf
               { name: "header with checksum filled in verifies to 0", check: "internet_checksum(bytes.fromhex('45000073000040004011b861c0a80001c0a800c7')) == 0" },
               { name: "odd length is padded on the right", check: "internet_checksum(bytes([1])) == 0xfeff" },
               { name: "empty data", check: "internet_checksum(b'') == 0xffff" },
+              { name: "a fold that carries again is folded again", check: "internet_checksum(bytes.fromhex('ffffffff0001')) == 0xfffe" },
             ],
             hints: [
               "Build each word as (data[i] << 8) | data[i + 1].",
@@ -675,6 +677,7 @@ def switch(frames, ports):
               { name: "reply goes to the learned port", check: "switch([(1, 'a', 'b'), (2, 'b', 'a')], [1, 2, 3]) == [[2, 3], [1]]" },
               { name: "broadcast floods even when learned", check: "switch([(2, 'b', 'a'), (1, 'a', 'ff:ff:ff:ff:ff:ff')], [1, 2, 3]) == [[1, 3], [2, 3]]" },
               { name: "same-port destination is filtered", check: "switch([(1, 'a', 'x'), (1, 'b', 'a')], [1, 2]) == [[2], []]" },
+              { name: "flooded ports are sorted", check: "switch([(1, 'a', 'b')], [3, 1, 2]) == [[2, 3]]" },
               { name: "a host that moves is relearned", check: "switch([(1, 'a', 'z'), (3, 'a', 'z'), (2, 'b', 'a')], [1, 2, 3]) == [[2, 3], [1, 2], [3]]" },
             ],
             hints: [
@@ -754,8 +757,8 @@ def switch(frames, ports):
           },
           {
             type: "scenario",
-            scenario: "A 1,000-byte packet crosses a 2 Mbit/s satellite link with 36,000 km of propagation path each way. Signals travel at 3 x 10^8 m/s in space.",
-            prompt: "Which delay is larger for this one-way trip, and by roughly how much?",
+            scenario: "A ground station sends a 1,000-byte packet over a 2 Mbit/s uplink to a geostationary satellite 36,000 km away. Signals travel at 3 x 10^8 m/s in space.",
+            prompt: "Which delay is larger on this uplink, and by roughly how much?",
             options: [
               "Transmission, at 4 ms, against 1.2 ms of propagation",
               "Propagation, at 120 ms, against 4 ms of transmission",
@@ -769,7 +772,7 @@ def switch(frames, ports):
               "The two delays come from different formulas and here differ by a factor of 30.",
               "Both numbers are off by a factor of 10: 8,000 bits at 2 Mbit/s is 4 ms, and propagation is 120 ms.",
             ],
-            explain: "Propagation delay d / s = 120 ms dwarfs transmission delay L / R = 4 ms on a long satellite hop.",
+            explain: "Propagation delay d / s = 120 ms dwarfs transmission delay L / R = 4 ms on the way up. The trip back down to another ground station adds about another 120 ms.",
           },
           {
             type: "multi",
@@ -794,7 +797,7 @@ def switch(frames, ports):
             prompt: "Complete the end-around carry step of the Internet checksum.",
             language: "python",
             code: "total = 0\nfor word in words:\n    total += word\n    total = (total & 0xFFFF) + (____)\nchecksum = ~total & 0xFFFF",
-            accept: ["total >> 16", "total>>16", "total // 65536", "total // 0x10000"],
+            accept: ["total >> 16", "total>>16", "total >> 0x10", "total>>0x10", "total // 65536", "total//65536", "total // 0x10000", "total//0x10000"],
             explain: "Shifting right by 16 extracts the carry bits above the low 16 bits; adding them back is the one's complement end-around carry.",
           },
           {
@@ -931,7 +934,9 @@ Network address = address AND mask. Broadcast = network OR the inverted mask. \`
             title: "A subnet calculator",
             prompt: `Write \`subnet_info(cidr)\` using the \`ipaddress\` module. It takes a string such as \`"192.168.10.77/26"\` (host bits may be set) and returns a dict with string values for \`"network"\` (in CIDR form), \`"netmask"\`, \`"broadcast"\`, \`"first"\` and \`"last"\` (the first and last usable hosts), and an int for \`"usable"\`. You may assume the prefix is between /8 and /30.
 
-Also write \`same_subnet(a, b, prefix)\` that returns \`True\` when addresses \`a\` and \`b\` are in the same subnet of the given prefix length.`,
+Also write \`same_subnet(a, b, prefix)\` that returns \`True\` when addresses \`a\` and \`b\` are in the same subnet of the given prefix length.
+
+Finally, write \`split(cidr, new_prefix)\` that divides the block into equal subnets of length \`new_prefix\` and returns them in order as a list of CIDR strings. Host bits may be set here too. You may assume \`new_prefix\` is at least as long as the block's own prefix.`,
             starter: `import ipaddress
 
 
@@ -942,6 +947,10 @@ def subnet_info(cidr):
 
 def same_subnet(a, b, prefix):
     return a.split(".")[:3] == b.split(".")[:3]
+
+
+def split(cidr, new_prefix):
+    return [cidr]
 `,
             solution: `import ipaddress
 
@@ -961,6 +970,11 @@ def subnet_info(cidr):
 def same_subnet(a, b, prefix):
     net_a = ipaddress.ip_network(f"{a}/{prefix}", strict=False)
     return ipaddress.ip_address(b) in net_a
+
+
+def split(cidr, new_prefix):
+    net = ipaddress.ip_network(cidr, strict=False)
+    return [str(sub) for sub in net.subnets(new_prefix=new_prefix)]
 `,
             tests: [
               { name: "/26 example", check: "subnet_info('192.168.10.77/26') == {'network': '192.168.10.64/26', 'netmask': '255.255.255.192', 'broadcast': '192.168.10.127', 'first': '192.168.10.65', 'last': '192.168.10.126', 'usable': 62}" },
@@ -968,11 +982,18 @@ def same_subnet(a, b, prefix):
               { name: "/30 point-to-point link has 2 hosts", check: "subnet_info('10.1.2.3/30')['first'] == '10.1.2.1' and subnet_info('10.1.2.3/30')['usable'] == 2" },
               { name: "same /22, different third octet", check: "same_subnet('10.20.0.5', '10.20.3.9', 22) is True" },
               { name: "different /26 in the same /24", check: "same_subnet('192.168.10.77', '192.168.10.130', 26) is False" },
+              { name: "neighbouring /22 blocks are different", check: "same_subnet('10.20.3.9', '10.20.4.1', 22) is False" },
+              { name: "same /26", check: "same_subnet('192.168.10.77', '192.168.10.100', 26) is True" },
+              { name: "same /8, different second octet", check: "same_subnet('10.1.0.1', '10.2.0.1', 8) is True" },
+              { name: "splits a /22 into four /24s", check: "split('10.20.0.0/22', 24) == ['10.20.0.0/24', '10.20.1.0/24', '10.20.2.0/24', '10.20.3.0/24']" },
+              { name: "splits a /26 into /28s, host bits set", check: "split('192.168.10.77/26', 28) == ['192.168.10.64/28', '192.168.10.80/28', '192.168.10.96/28', '192.168.10.112/28']" },
+              { name: "splits a /8 into two /9s", check: "split('10.0.0.0/8', 9) == ['10.0.0.0/9', '10.128.0.0/9']" },
             ],
             hints: [
               "ipaddress.ip_network(cidr, strict=False) rounds the address down to its network.",
               "Network objects have .netmask, .broadcast_address, .network_address and .num_addresses; you can add 1 to an address object.",
               "For same_subnet, build the network from a and the prefix, then test whether ip_address(b) is in it.",
+              "For split, a network object's .subnets(new_prefix=...) method yields the smaller networks; convert each one with str().",
             ],
           },
           check: [
@@ -1356,6 +1377,7 @@ Return a dict mapping every reachable destination to a tuple \`(cost, next_hop)\
               { name: "a cheaper path via a neighbour wins", check: "dv_update('A', {'B': 1, 'C': 4}, {'B': {'B': 0, 'C': 2}})['C'] == (3, 'B')" },
               { name: "learns destinations it has no link to", check: "dv_update('A', {'B': 1, 'C': 4}, {'B': {'D': 5}, 'C': {'D': 1}})['D'] == (5, 'C')" },
               { name: "ties go to the alphabetically smaller neighbour", check: "dv_update('A', {'C': 2, 'B': 2}, {'B': {'D': 3}, 'C': {'D': 3}})['D'] == (5, 'B')" },
+              { name: "a tie with a direct link also goes to the smaller neighbour", check: "dv_update('A', {'B': 1, 'C': 3}, {'B': {'B': 0, 'C': 2}})['C'] == (3, 'B')" },
               { name: "routes back to itself are ignored", check: "dv_update('A', {'B': 1}, {'B': {'A': 1, 'E': 2}}) == {'A': (0, 'A'), 'B': (1, 'B'), 'E': (3, 'B')}" },
             ],
             hints: [
@@ -1391,15 +1413,15 @@ Return a dict mapping every reachable destination to a tuple \`(cost, next_hop)\
                 "BGP advertisements carry the list of autonomous systems on the path",
                 "BGP always picks the route with the fewest router hops",
                 "OSPF is used inside one organisation's network",
-                "RIP floods every link's cost to all routers in the network",
+                "RIP routers send their distance vectors only to neighbours",
               ],
-              answers: [0, 1, 3],
+              answers: [0, 1, 3, 4],
               feedback: [
                 "Correct: OSPF is the standard example of link-state routing.",
                 "Correct: BGP is a path-vector protocol, and the AS path is used to detect loops.",
                 "Incorrect: BGP chooses by policy, such as business relationships, not by hop count alone.",
                 "Correct: OSPF is an interior protocol; BGP connects separate autonomous systems.",
-                "Incorrect: flooding link costs is link-state behaviour. RIP is distance vector and only tells its neighbours its own distance vector.",
+                "Correct: RIP is distance vector. Flooding link costs to every router is link-state behaviour.",
               ],
               explain: "OSPF computes least-cost paths inside a network; BGP exchanges policy-driven path-vector routes between networks.",
             },
@@ -1793,6 +1815,7 @@ def parse_udp(datagram):
               { name: "empty payload is valid", check: "parse_udp(bytes.fromhex('1f90c35000080000')) == {'src_port': 8080, 'dst_port': 50000, 'length': 8, 'checksum': 0, 'payload': b''}" },
               { name: "too short returns None", check: "parse_udp(bytes.fromhex('cf080035')) is None" },
               { name: "length mismatch returns None", check: "parse_udp(bytes.fromhex('cf080035000e005a68656c6c6f')) is None" },
+              { name: "a length field that is too small returns None", check: "parse_udp(bytes.fromhex('cf080035000c005a68656c6c6f')) is None" },
             ],
             hints: [
               "The format string '!HHHH' unpacks four big-endian unsigned 16-bit numbers from 8 bytes.",
@@ -1947,9 +1970,8 @@ def utilisation(packet_bytes, rate_bps, rtt_ms, window=1):
 
 
 def window_for_full(packet_bytes, rate_bps, rtt_ms):
-    t = packet_bytes * 8 / rate_bps
-    rtt = rtt_ms / 1000
-    return math.ceil((rtt + t) / t)
+    # (RTT + t) / t = 1 + RTT / t; one division at the end avoids rounding drift
+    return 1 + math.ceil(rtt_ms * rate_bps / (packet_bytes * 8 * 1000))
 `,
             tests: [
               { name: "stop-and-wait on a long fast link", check: "abs(utilisation(1000, 1e9, 30) - 0.000266596) < 1e-8" },
@@ -1957,10 +1979,12 @@ def window_for_full(packet_bytes, rate_bps, rtt_ms):
               { name: "utilisation is capped at 1", check: "utilisation(1000, 1e9, 30, 10000) == 1.0" },
               { name: "window that fills the 1 Gbit/s, 30 ms path", check: "window_for_full(1000, 1e9, 30) == 3751" },
               { name: "a slow, short link needs a small window", check: "window_for_full(1500, 10e6, 2) == 3" },
+              { name: "a part packet rounds up, not to the nearest", check: "window_for_full(1500, 10e6, 5) == 6" },
             ],
             hints: [
               "Convert the RTT to seconds before mixing it with t.",
               "Utilisation reaches 1 when N x t >= RTT + t, so N = ceil((RTT + t) / t).",
+              "That formula is right, but floating-point error can push an exact answer up by one. (RTT + t) / t equals 1 + RTT / t, so you can multiply everything out first and divide once: 1 + ceil(rtt_ms * rate_bps / (packet_bytes * 8000)).",
             ],
           },
           check: [
@@ -2018,7 +2042,7 @@ def window_for_full(packet_bytes, rate_bps, rtt_ms):
 
 TCP numbers **bytes**, not packets. Each segment's sequence number is the number of its first data byte. The acknowledgement number is the **next byte the receiver expects**. So if a segment starts at byte 4001 and carries 100 bytes, the reply is "ACK 4101".
 
-Each side picks its own random **initial sequence number** (ISN) at the start. A random start makes it hard for an off-path attacker to guess valid numbers and inject data. It also stops segments from an old connection being mistaken for part of a new one.
+Each side picks its own **initial sequence number** (ISN) at the start. RFC 9293 builds it from two parts. A steadily increasing clock helps keep segments from an old connection from being mistaken for part of a new one. A keyed hash of the addresses and ports, using a secret, makes the number hard for an off-path attacker to guess, so they cannot easily inject data.
 
 ## The three-way handshake
 
@@ -2089,7 +2113,7 @@ client ACK      seq=4102  ack=10462 len=0
 Follow the numbers. The client's 100-byte request occupies bytes 4001 to 4100, so the server acknowledges 4101. The server's 1,460-byte response occupies 9001 to 10460, so the client's next ACK is 10461. Each FIN consumes one number, giving the final ACKs of 4102 and 10462. Here the server combined its ACK of the client's FIN with its own FIN, which is common; it could also send them as two segments.`,
           keyTerms: [
             { term: "Three-way handshake", definition: "SYN, SYN-ACK, ACK: the exchange that opens a TCP connection and synchronises sequence numbers." },
-            { term: "Initial sequence number", definition: "The randomly chosen starting sequence number for each direction of a TCP connection." },
+            { term: "Initial sequence number", definition: "The hard-to-predict starting sequence number for each direction of a TCP connection." },
             { term: "Flow control", definition: "Limiting the sender so it does not overflow the receiver's buffer, using the receive window." },
             { term: "TIME_WAIT", definition: "The state a TCP endpoint stays in after closing, so late segments and a lost final ACK are handled safely." },
           ],
@@ -2139,7 +2163,7 @@ Follow the numbers. The client's 100-byte request occupies bytes 4001 to 4100, s
           ],
           takeaways: [
             "TCP numbers bytes; the ACK number is the next byte expected. SYN and FIN each use one number.",
-            "The three-way handshake costs one round trip before data and synchronises random initial sequence numbers.",
+            "The three-way handshake costs one round trip before data and synchronises hard-to-guess initial sequence numbers.",
             "The receive window protects the receiver and caps throughput at one window per RTT.",
             "TCP is a byte stream without message boundaries; applications must frame their own messages.",
           ],
@@ -2162,7 +2186,7 @@ Classic TCP gets no message from the network that says "congested". It infers co
 
 ## Slow start
 
-A new connection does not know the path's capacity. It starts with a small cwnd and adds one MSS for every ACK it receives. Every segment in a window produces an ACK, so the window **doubles every round trip**. Despite the name, slow start grows exponentially. It continues until cwnd reaches the **slow-start threshold** (ssthresh), or a loss occurs.
+A new connection does not know the path's capacity. It starts with a small cwnd and adds one MSS for every ACK it receives. If every segment is acknowledged, the window **doubles every round trip**. Receivers that delay ACKs, as RFC 5681 recommends, make growth somewhat slower; this course uses doubling. Despite the name, slow start grows exponentially. It continues until cwnd reaches the **slow-start threshold** (ssthresh), or a loss occurs.
 
 ## Congestion avoidance: additive increase
 
@@ -2174,16 +2198,19 @@ Above ssthresh, TCP grows cautiously: about **one MSS per round trip**. This is 
 - **Timeout.** No ACKs at all for a whole timeout period suggests serious congestion. TCP sets ssthresh to half the window, drops cwnd to one segment and starts slow start again.
 
 \`\`\`text
-cwnd
- 23 |           *
-    |         **  *
- 16 |    *  **     *   **  loss by 3 dup ACKs: halve
-    |      *        **     timeout: back to 1
-  8 |   *                *
-  4 |  *                      *
-  1 | *                    *
-    +------------------------------------- RTT
-      slow start | avoidance | recovery | slow start
+cwnd (segments)
+ 22-24 |                     * *
+ 19-21 |               * * *
+ 16-18 |         * * *                     *
+ 13-15 |                             * * *
+ 10-12 |                         * *
+  7-9  |       *                                   *
+  4-6  |     *                                   *
+  1-3  | * *                                 * *
+       +--------------------------------------------- RTT
+         1       5            12          18      22
+ RTTs 1-5 slow start, 6-12 avoidance, 12 three dup ACKs: 23 halves to 11,
+ 13-18 avoidance, 18 timeout: back to 1, then slow start again
 \`\`\`
 
 ## Fairness
@@ -2211,7 +2238,7 @@ RTT 50: flow A  44, flow B  29, gap  15
 RTT 60: flow A  54, flow B  39, gap  15
 \`\`\`
 
-The gap shrinks from 60 to 30 to 15, halving at each loss. The fairness has a catch: a flow with a shorter RTT completes more additive-increase steps per second, so it takes a larger share. Linux's default algorithm, CUBIC, grows its window as a function of time since the last loss partly for this reason.
+The gap shrinks from 60 to 30 to 15, halving at each loss. The fairness has a catch: a flow with a shorter RTT completes more additive-increase steps per second, so it takes a larger share. Linux's default algorithm, CUBIC, grows its window as a function of time since the last loss partly for this reason. It also cuts the window to 70% on loss, not 50%. The rules in this lesson are those of classic (Reno) TCP.
 
 :::warning Misconception: "packet loss means the network is broken"
 For classic TCP, occasional loss is the *signal* that the sender has found the capacity limit. A flow that never sees loss is usually limited by something else, such as the receive window or the application. The trouble starts when loss is frequent, or when it comes from radio noise rather than congestion, because TCP then backs off when it did not need to.
@@ -2270,7 +2297,7 @@ RTT 22: cwnd  8 ########
 
 RTTs 1 to 5 double: 1, 2, 4, 8, 16. At 16 the window meets ssthresh, so it grows by 1 per RTT up to 23. The loss in RTT 12 sets ssthresh to 23 // 2 = 11 and cwnd to 11. Growth resumes linearly to 16. The timeout in RTT 18 sets ssthresh to 8 and cwnd to 1, and slow start begins again, this time stopping at 8.`,
           keyTerms: [
-            { term: "Slow start", definition: "The phase in which cwnd doubles every round trip, from a small start until ssthresh or a loss." },
+            { term: "Slow start", definition: "The phase in which cwnd roughly doubles every round trip, from a small start until ssthresh or a loss." },
             { term: "ssthresh", definition: "Slow-start threshold: the cwnd value at which TCP switches from slow start to additive increase." },
             { term: "AIMD", definition: "Additive increase, multiplicative decrease: add about one MSS per RTT, halve on loss." },
             { term: "Fast retransmit", definition: "Resending a segment as soon as three duplicate ACKs arrive, without waiting for the timer." },
@@ -2315,6 +2342,8 @@ RTTs 1 to 5 double: 1, 2, 4, 8, 16. At 16 the window meets ssthresh, so it grows
               { name: "three duplicate ACKs halve the window", check: "simulate(7, 8, {5: '3dupack'}) == [1, 2, 4, 8, 9, 4, 5]" },
               { name: "timeout restarts slow start", check: "simulate(8, 8, {5: '3dupack', 6: '3dupack', 7: 'timeout'}) == [1, 2, 4, 8, 9, 4, 2, 1]" },
               { name: "the worked example", check: "simulate(22, 16, {12: '3dupack', 18: 'timeout'})[11:20] == [23, 11, 12, 13, 14, 15, 16, 1, 2]" },
+              { name: "a timeout also halves ssthresh", check: "simulate(24, 16, {12: '3dupack', 18: 'timeout'})[17:] == [16, 1, 2, 4, 8, 9, 10]" },
+              { name: "ssthresh never drops below 2", check: "simulate(3, 8, {1: '3dupack'}) == [1, 2, 3]" },
             ],
             hints: [
               "Record cwnd first, then look up the event for this round.",
@@ -2353,7 +2382,7 @@ RTTs 1 to 5 double: 1, 2, 4, 8, 16. At 16 the window meets ssthresh, so it grows
               ],
               answers: [0, 1, 3],
               feedback: [
-                "True: one MSS per ACK means the window doubles each RTT.",
+                "True: with an ACK for every segment, as this lesson assumes, adding one MSS per ACK doubles the window each RTT.",
                 "True: a timeout drops cwnd to 1, while three duplicate ACKs only halve it.",
                 "False: that is flow control, through the receive window. Congestion control protects the network.",
                 "True: multiplicative decrease halves the gap between flows at every loss.",
@@ -2489,7 +2518,7 @@ Each step can cost one round trip, so a cold lookup may take several round trips
 
 Every record carries a **TTL** (time to live) in seconds. Resolvers cache answers, and referrals, for that long. The second user who asks for \`www.example.org\` within the TTL gets an answer from the cache in one short round trip. Caching is what makes DNS fast and keeps load off the root and TLD servers.
 
-The trade-off is freshness. If the operator changes the address, resolvers holding the old record keep serving it until its TTL expires. Long TTLs mean fast, cheap lookups but slow changes. Short TTLs allow quick changes but cause more queries. Operators planning a move often lower the TTL a day in advance.
+The trade-off is freshness. If the operator changes the address, resolvers holding the old record keep serving it until its TTL expires. Long TTLs mean fast, cheap lookups but slow changes. Short TTLs allow quick changes but cause more queries. Operators planning a move often lower the TTL a day in advance. There is one exception: a resolver that cannot reach the authoritative servers may serve expired data for a limited time (RFC 8767).
 
 :::warning Misconception: "DNS changes propagate across the Internet"
 Nothing is pushed out when a record changes. Each resolver simply keeps its cached copy until the TTL runs out and then asks again. "Waiting for propagation" really means waiting for caches around the world to expire.
@@ -2508,7 +2537,7 @@ Nothing is pushed out when a record changes. Each resolver simply keeps its cach
 
 ## The message format
 
-DNS usually travels over UDP port 53, one datagram each way. It falls back to TCP when a response is too large. A message starts with a 12-byte **header**: a 16-bit ID that matches answers to questions, a flags field, and four counts (questions, answers, authority records, additional records). A **name** is encoded as a series of labels, each preceded by its length byte and ended by a zero byte, so \`example.com\` becomes \`07 example 03 com 00\`. The flags value \`0x0100\` sets **RD** (recursion desired). A response sets the top bit, **QR**. To save space, a response can replace a repeated name with a two-byte **pointer** whose top two bits are 1 and whose other 14 bits give the offset where the name already appears.
+DNS usually travels over UDP port 53, one datagram each way. It falls back to TCP when a response is too large. A message starts with a 12-byte **header**: a 16-bit ID that matches answers to questions, a flags field, and four counts (questions, answers, authority records, additional records). A **name** is encoded as a series of labels, each preceded by its length byte and ended by a zero byte, so \`example.com\` becomes \`07 example 03 com 00\`. A label is at most 63 bytes and a whole name at most 255, so the top two bits of a length byte are always 0. The flags value \`0x0100\` sets **RD** (recursion desired). A response sets the top bit, **QR**. To save space, a response can replace a repeated name with a two-byte **pointer**, recognisable because its top two bits are 1, whose other 14 bits give the offset where the name already appears.
 
 ## Worked example
 
@@ -2561,7 +2590,7 @@ The query is 29 bytes: a 12-byte header, a 13-byte encoded name and 4 bytes of t
             title: "Build a DNS query",
             prompt: `Write \`encode_name(name)\` and \`build_query(qid, name, qtype=1)\`.
 
-- \`encode_name\` returns the DNS wire form of a name: for each label, a length byte then the ASCII label, ending with a zero byte. Ignore one trailing dot if present.
+- \`encode_name\` returns the DNS wire form of a name: for each label, a length byte then the ASCII label, ending with a zero byte. Ignore one trailing dot if present. You may assume every label is 1 to 63 bytes long.
 - \`build_query\` returns the full query bytes: a 12-byte header (ID \`qid\`, flags \`0x0100\`, 1 question, 0 answers, 0 authority, 0 additional), then the encoded name, then the 16-bit type and class 1 (IN). All numbers are big-endian.`,
             starter: `import struct
 
@@ -2668,7 +2697,7 @@ Content-Length: 16
 {"text":"hello"}                  <- body, exactly 16 bytes
 \`\`\`
 
-\`Host\` is required in HTTP/1.1, so one server address can host many sites. \`Content-Length\` tells the receiver where the body ends. Without it, or the alternative \`Transfer-Encoding: chunked\`, the receiver cannot tell where a request body stops and the next message begins on a shared connection. A response has the same shape with a **status line**, such as \`HTTP/1.1 200 OK\`.
+\`Host\` is required in HTTP/1.1, so one server address can host many sites. \`Content-Length\` tells the receiver where the body ends. Without it, or the alternative \`Transfer-Encoding: chunked\`, a request is taken to have no body, so any body bytes would be misread as the start of the next request. A response has the same shape with a **status line**, such as \`HTTP/1.1 200 OK\`.
 
 ## Persistent connections and head-of-line blocking
 
@@ -2720,7 +2749,7 @@ function parseRequest(raw) {
   const headers = {};
   for (const line of head.slice(1)) {
     const colon = line.indexOf(":");
-    headers[line.slice(0, colon).trim().toLowerCase()] = line.slice(colon + 1).trim();
+    headers[line.slice(0, colon).toLowerCase()] = line.slice(colon + 1).trim();
   }
   const body = raw.slice(split + 4);
   return { method, target, version, headers, body };
@@ -2729,8 +2758,9 @@ function parseRequest(raw) {
 const req = parseRequest(raw);
 console.log(req.method, req.target, req.version);
 console.log(req.headers);
-console.log("body bytes:", req.body.length, "declared:", Number(req.headers["content-length"]));
-console.log("total request bytes:", raw.length);
+const byteLength = (text) => new TextEncoder().encode(text).length;
+console.log("body bytes:", byteLength(req.body), "declared:", Number(req.headers["content-length"]));
+console.log("total request bytes:", byteLength(raw));
 \`\`\`
 
 \`\`\`output
@@ -2744,7 +2774,7 @@ body bytes: 16 declared: 16
 total request bytes: 115
 \`\`\`
 
-Splitting at the *first* colon matters: a header such as \`Host: localhost:8080\` contains a second colon inside its value. The whole request is 115 bytes, and the body's 16 bytes match \`Content-Length\`. In HTTP/2 the same request would travel as a compressed HEADERS frame and a DATA frame, with no text request line at all.`,
+Splitting at the *first* colon matters: a header such as \`Host: localhost:8080\` contains a second colon inside its value. The example keeps error handling out of the way, but a real server must be strict: it must answer 400 to a request with whitespace between a header name and its colon, or with conflicting \`Content-Length\` values. When two servers read such a request differently, attackers can smuggle a hidden request past one of them. The whole request is 115 bytes, and the body's 16 bytes match \`Content-Length\`, which counts bytes, not characters: \`é\` is one character but two bytes in UTF-8. In HTTP/2 the same request would travel as a compressed HEADERS frame and a DATA frame, with no text request line at all.`,
           keyTerms: [
             { term: "Request line", definition: "The first line of an HTTP/1.1 request: method, target and version." },
             { term: "Persistent connection", definition: "A TCP connection reused for several HTTP requests, the default in HTTP/1.1." },
@@ -2760,7 +2790,7 @@ Splitting at the *first* colon matters: a header such as \`Host: localhost:8080\
 
 Return \`{ method, target, version, headers, body }\`, where \`headers\` maps **lowercase** names to trimmed values (split each header at its **first** colon) and \`body\` is everything after the first empty line (\`""\` if none).
 
-Return \`null\` if there is no empty line ending the headers, or if the request line does not have exactly three parts.`,
+Return \`null\` if there is no empty line ending the headers, if the request line does not have exactly three parts, or if any header line has no colon, an empty name or whitespace in its name (as in \`Host : a\`).`,
             starter: `function parseRequest(raw) {
   const lines = raw.split("\\n");
   const [method, target, version] = lines[0].split(" ");
@@ -2777,8 +2807,9 @@ Return \`null\` if there is no empty line ending the headers, or if the request 
   const headers = {};
   for (const line of lines.slice(1)) {
     const colon = line.indexOf(":");
-    if (colon === -1) continue;
-    headers[line.slice(0, colon).trim().toLowerCase()] = line.slice(colon + 1).trim();
+    const name = line.slice(0, colon);
+    if (colon < 1 || /\\s/.test(name)) return null;
+    headers[name.toLowerCase()] = line.slice(colon + 1).trim();
   }
   return { method, target, version, headers, body: raw.slice(end + 4) };
 }
@@ -2790,11 +2821,16 @@ Return \`null\` if there is no empty line ending the headers, or if the request 
               { name: "body is returned", check: "parseRequest('POST /n HTTP/1.1\\r\\nContent-Length: 5\\r\\n\\r\\nhello').body === 'hello'" },
               { name: "missing blank line gives null", check: "parseRequest('GET / HTTP/1.1\\r\\nHost: a\\r\\n') === null" },
               { name: "bad request line gives null", check: "parseRequest('GET /\\r\\nHost: a\\r\\n\\r\\n') === null" },
+              { name: "four-part request line gives null", check: "parseRequest('GET / x HTTP/1.1\\r\\nHost: a\\r\\n\\r\\n') === null" },
+              { name: "space before the colon gives null", check: "parseRequest('GET / HTTP/1.1\\r\\nHost : a\\r\\n\\r\\n') === null" },
+              { name: "space inside a header name gives null", check: "parseRequest('GET / HTTP/1.1\\r\\nHo st: a\\r\\n\\r\\n') === null" },
+              { name: "header line without a colon gives null", check: "parseRequest('GET / HTTP/1.1\\r\\nHost: a\\r\\nbad line\\r\\n\\r\\n') === null" },
+              { name: "empty header name gives null", check: "parseRequest('GET / HTTP/1.1\\r\\n: a\\r\\n\\r\\n') === null" },
             ],
             hints: [
               "Find the end of the headers with raw.indexOf('\\r\\n\\r\\n'); everything after it (+4 characters) is the body.",
               "Split the head on '\\r\\n'; the first line is the request line.",
-              "Use line.indexOf(':') to find the first colon, then slice the name and value around it.",
+              "Use line.indexOf(':') to find the first colon, then slice the name and value around it. Trim only the value, and check the name before you store it.",
             ],
           },
           check: [
@@ -2821,15 +2857,15 @@ Return \`null\` if there is no empty line ending the headers, or if the request 
               prompt: "Which statements about HTTP/3 are correct? Select all that apply.",
               options: [
                 "It runs over QUIC, which runs over UDP",
-                "TLS 1.3 is part of the QUIC handshake",
+                "It leaves out TLS to save a round trip",
                 "It changes HTTP methods and status codes",
                 "A loss stalls only the streams it affects",
                 "It opens a new TCP connection per stream",
               ],
-              answers: [0, 1, 3],
+              answers: [0, 3],
               feedback: [
                 "Correct: QUIC is a UDP-based transport.",
-                "Correct: QUIC integrates TLS 1.3, so transport and encryption are set up together.",
+                "Incorrect: QUIC builds TLS 1.3 into its handshake, so transport and encryption are set up together in one round trip.",
                 "Incorrect: HTTP semantics are shared by all versions; only the wire format and transport change.",
                 "Correct: QUIC streams are delivered independently, so one lost packet does not block unrelated streams.",
                 "Incorrect: HTTP/3 does not use TCP at all; its streams share one QUIC connection over UDP.",
@@ -2848,7 +2884,7 @@ Return \`null\` if there is no empty line ending the headers, or if the request 
           id: "socket-programming",
           title: "Socket programming and message framing",
           objectives: [
-            "Write a minimal TCP echo server and client with Python's socket module",
+            "Trace, run and adapt a minimal TCP echo server and client in Python",
             "Explain why reads from a TCP socket do not match the sender's writes",
             "Implement length-prefixed message framing that handles partial data",
           ],
@@ -2936,7 +2972,7 @@ The application must add its own **framing**. Two common designs:
 
 A common choice is a 4-byte big-endian unsigned length: \`struct.pack("!I", len(msg))\`. The format \`!I\` allows messages up to 2^32 - 1 bytes. A careful receiver also sets a smaller maximum, so a corrupt or malicious length cannot make it reserve gigabytes. The cost of framing is small: 4 bytes per message, and a buffer that holds partial data between reads.
 
-In this course's exercises, sockets are not available in the browser. So you will write the framing logic as pure functions over \`bytes\`, which is also how you would unit-test it in a real project.`,
+In this course's exercises, sockets are not available in the browser. So you will write the framing logic as pure functions over \`bytes\`, which is also how you would unit-test it in a real project. Then try both parts together on your own computer: save the echo program, run it, and change the client to send two messages with your \`frame\`. Have the server collect bytes in a buffer, call \`deframe\` and answer each complete message.`,
           keyTerms: [
             { term: "Listening socket", definition: "A socket that waits for incoming connections; accept() returns a new socket for each one." },
             { term: "Loopback address", definition: "127.0.0.1 (::1 in IPv6): an address that delivers traffic back to the same machine." },
@@ -3046,28 +3082,28 @@ A browser opening a fresh HTTPS connection to a new site typically needs:
 4. The **HTTP request and response**: one round trip plus the server's processing time.
 
 \`\`\`text
-client                                   server   (RTT = 80 ms)
-  |-- DNS query --> resolver --> answer  |   80 ms
+client                                   server   (RTT = 80 ms, resolver 10 ms)
+  |-- DNS query --> resolver --> answer  |   10 ms
   |-- SYN ---------------------------->  |
   |<------------------------- SYN-ACK -- |   80 ms
   |-- TLS ClientHello ---------------->  |
   |<-------------- ServerHello ... ---  |   80 ms
   |-- GET / -------------------------->  |
   |<--------------- 200 OK (+20 ms) ---  |  100 ms
-  first byte after about 340 ms
+  first byte after about 270 ms
 \`\`\`
 
 HTTP/3 over QUIC merges the transport and TLS handshakes into one round trip, which saves one RTT on every new connection.
 
 ## Worked example
 
-Compare a user 80 ms away from the origin server with the same user 10 ms away from a nearby CDN server. The server needs 20 ms to produce the response.
+Compare a user 80 ms away from the origin server with the same user 10 ms away from a nearby CDN server. The DNS resolver is 10 ms away in both cases, and the server needs 20 ms to produce the response.
 
 \`\`\`python
-def time_to_first_byte(rtt_ms, server_ms, dns_cached=False, tls=True):
+def time_to_first_byte(rtt_ms, server_ms, dns_rtt_ms=10, dns_cached=False, tls=True):
     steps = []
     if not dns_cached:
-        steps.append(("DNS lookup", rtt_ms))
+        steps.append(("DNS lookup", dns_rtt_ms))
     steps.append(("TCP handshake", rtt_ms))
     if tls:
         steps.append(("TLS 1.3 handshake", rtt_ms))
@@ -3079,17 +3115,17 @@ for label, rtt in [("origin far away", 80), ("CDN edge nearby", 10)]:
     total = sum(ms for _, ms in steps)
     print(f"{label}: " + " + ".join(f"{ms}" for _, ms in steps) + f" = {total} ms")
 
-reused = time_to_first_byte(80, 20, dns_cached=True)[-1][1]
+reused = time_to_first_byte(80, server_ms=20, dns_cached=True)[-1][1]
 print(f"next request on the same connection: {reused} ms")
 \`\`\`
 
 \`\`\`output
-origin far away: 80 + 80 + 80 + 100 = 340 ms
+origin far away: 10 + 80 + 80 + 100 = 270 ms
 CDN edge nearby: 10 + 10 + 10 + 30 = 60 ms
 next request on the same connection: 100 ms
 \`\`\`
 
-Line by line: far away, 80 + 80 + 80 + (80 + 20) = 340 ms. Near a CDN edge, 10 + 10 + 10 + (10 + 20) = 60 ms. Same bandwidth, same server speed, but the first byte arrives more than five times sooner. Once the connection is open, later requests on it cost only the last step, 100 ms, which is why connection reuse matters so much. This simple model ignores the extra round trips that TCP slow start adds to large responses, which also shrink when the RTT does.
+Line by line: far away, 10 + 80 + 80 + (80 + 20) = 270 ms. Near a CDN edge, 10 + 10 + 10 + (10 + 20) = 60 ms. Same bandwidth, same server speed, but the first byte arrives in less than a quarter of the time. The DNS step stays the same, because a CDN does not move your resolver. Once the connection is open, later requests on it cost only the last step, 100 ms, which is why connection reuse matters so much. This simple model ignores the extra round trips that TCP slow start adds to large responses, which also shrink when the RTT does.
 
 ## HTTP caching: not asking at all
 
@@ -3124,20 +3160,20 @@ The trade-off of caching in general is **staleness**. Every cache trades the cos
             title: "What may a cache do with this response?",
             prompt: "Classify each response by how a browser or CDN cache may treat it.",
             categories: [
-              "Reuse without asking while fresh",
+              "Any cache may reuse it while fresh",
               "Store, but revalidate before every use",
               "Only the user's browser may store it",
               "Must not be stored by any cache",
             ],
             items: [
-              { text: "app.3f9a1c.js with Cache-Control: public, max-age=31536000", category: "Reuse without asking while fresh" },
-              { text: "A news home page with Cache-Control: max-age=60", category: "Reuse without asking while fresh" },
+              { text: "app.3f9a1c.js with Cache-Control: public, max-age=31536000", category: "Any cache may reuse it while fresh" },
+              { text: "A news home page with Cache-Control: max-age=60", category: "Any cache may reuse it while fresh" },
               { text: "A price list with Cache-Control: no-cache and an ETag", category: "Store, but revalidate before every use" },
               { text: "A user's dashboard with Cache-Control: private, max-age=300", category: "Only the user's browser may store it" },
               { text: "A bank statement with Cache-Control: no-store", category: "Must not be stored by any cache" },
               { text: "A one-time login token response with Cache-Control: no-store", category: "Must not be stored by any cache" },
             ],
-            explain: "max-age sets a freshness lifetime; no-cache allows storage but forces revalidation; private restricts storage to the user's own browser; no-store forbids storage entirely.",
+            explain: "max-age sets a freshness lifetime for any cache allowed to store the response; no-cache allows storage but forces revalidation; private restricts storage to the user's own browser; no-store forbids storage entirely.",
           },
           check: [
             {
@@ -3214,7 +3250,7 @@ The trade-off of caching in general is **staleness**. Every cache trades the cos
             answer: 1,
             feedback: [
               "Routers do not read HTTP headers; they forward IP packets.",
-              "Correct. On a persistent connection, the receiver must know where one message ends and the next begins.",
+              "Correct. On a persistent connection, the receiver must know where one message ends and the next begins. A request with neither header is taken to have no body.",
               "TCP computes its checksum over each segment's bytes; it never reads HTTP headers.",
               "Segment boundaries are invisible to HTTP and may differ from the sender's writes.",
             ],
@@ -3255,7 +3291,7 @@ The trade-off of caching in general is **staleness**. Every cache trades the cos
               "A record change is pushed to all resolvers within seconds",
               "Lowering a TTL before a migration shortens the stale period",
               "Caching reduces the load on root and TLD servers",
-              "A busy resolver may keep a record well past its TTL",
+              "A TTL counts the routers a DNS reply may cross",
             ],
             answers: [0, 2, 3],
             feedback: [
@@ -3263,7 +3299,7 @@ The trade-off of caching in general is **staleness**. Every cache trades the cos
               "Incorrect: DNS has no push; resolvers refresh only when their cached copy expires.",
               "Correct: with a shorter TTL, old copies expire sooner after the change.",
               "Correct: cached referrals mean resolvers rarely need to ask the root or TLD servers.",
-              "Incorrect: a resolver must discard or refresh a record once its TTL expires, however busy it is.",
+              "Incorrect: that is the TTL field of an IP packet. A DNS TTL is a caching lifetime in seconds.",
             ],
             explain: "DNS relies on TTL-limited caching for speed and scale; changes take effect as caches expire.",
           },
@@ -3283,7 +3319,7 @@ The trade-off of caching in general is **staleness**. Every cache trades the cos
             "Describe the TLS 1.3 handshake at a conceptual level",
             "Explain how a certificate chain lets a browser trust a server it has never met",
           ],
-          body: `Every packet you send crosses networks you do not control: a café's Wi-Fi, your provider's routers, links between countries. Anyone on that path can read or change unprotected traffic. **TLS** (Transport Layer Security; version 1.3 is RFC 8446) is the protocol behind the padlock in the browser. It runs on top of TCP, or inside QUIC, and gives a connection three guarantees.
+          body: `Every packet you send crosses networks you do not control: a café's Wi-Fi, your provider's routers, links between countries. Anyone on that path can read or change unprotected traffic. **TLS** (Transport Layer Security; version 1.3 is specified in RFC 9846, which replaced RFC 8446) is the protocol behind \`https://\` addresses. It runs on top of TCP, or inside QUIC, and gives a connection three guarantees.
 
 ## The three guarantees
 
@@ -3297,7 +3333,7 @@ The trade-off of caching in general is **staleness**. Every cache trades the cos
 
 ## Agreeing on a key in public
 
-The trick is **Diffie-Hellman key exchange**. Each side picks a private random number, sends a public value derived from it, and combines its own private number with the other side's public value. Both arrive at the same secret, but an eavesdropper who sees only the public values cannot compute it in practice. In TLS 1.3 every full handshake uses a fresh exchange, usually with an elliptic-curve group. So even if the server's long-term key leaks later, recorded old sessions stay secret. This property is called **forward secrecy**.
+The trick is **Diffie-Hellman key exchange**. Each side picks a private random number, sends a public value derived from it, and combines its own private number with the other side's public value. Both arrive at the same secret, but an eavesdropper who sees only the public values cannot compute it in practice. In TLS 1.3 every full handshake uses a fresh exchange, usually with an elliptic-curve group, often combined with a post-quantum method. So even if the server's long-term key leaks later, recorded old sessions stay secret. This property is called **forward secrecy**.
 
 ## The TLS 1.3 handshake
 
@@ -3325,18 +3361,18 @@ A **certificate** binds a public key to a name, such as \`www.example.org\`, for
 
 Servers usually send their own certificate plus one or more **intermediate** certificates. Root keys are kept offline, and intermediates do the day-to-day signing. If an intermediate is compromised, it can be revoked without replacing roots on billions of devices.
 
-:::warning Misconception: "the padlock means the site is safe"
-The padlock means the connection is encrypted and the server proved it controls the name in the address bar. It says nothing about whether the site is honest. A phishing site at a look-alike name can hold a perfectly valid certificate for *its* name. TLS also does not hide which server you connect to from your network: the IP address is always visible, and so is the requested name in most deployments.
+:::warning Misconception: "a secure connection means the site is safe"
+Some browsers show a padlock for HTTPS; in 2023 Chrome announced a neutral settings icon in its place. Either way, HTTPS means the connection is encrypted and the server proved it controls the name in the address bar. It says nothing about whether the site is honest. A phishing site at a look-alike name can hold a perfectly valid certificate for *its* name. TLS also does not hide which server you connect to from your network: the IP address is always visible, and so is the requested name in most deployments.
 :::
 
 ## Worked example
 
-The program shows each guarantee in miniature, using only the standard library. The Diffie-Hellman numbers are a classic textbook example and far too small to be secure. Real TLS uses elliptic-curve groups with keys of about 256 bits.
+The program shows each guarantee in miniature, using only the standard library. The Diffie-Hellman numbers are a classic textbook example and far too small to be secure. Real TLS usually uses an elliptic-curve group such as X25519, with keys of about 256 bits. Many browsers and servers now combine it with the post-quantum ML-KEM, so that traffic recorded today stays safe from future quantum computers.
 
 \`\`\`python
 import hmac, hashlib
 
-# 1. Key agreement: textbook Diffie-Hellman with tiny numbers (real TLS uses huge ones)
+# 1. Key agreement: textbook Diffie-Hellman with tiny numbers, for illustration only
 p, g = 23, 5
 a, b = 6, 15                       # private values, never sent
 A, B = pow(g, a, p), pow(g, b, p)  # public values, sent in the clear
@@ -3358,15 +3394,14 @@ certs = {
     "www.example.org": "Example Issuing CA",
     "Example Issuing CA": "Example Root CA",
     "Example Root CA": "Example Root CA",       # roots sign themselves
+    "bank.example": "bank.example",             # an attacker's self-signed certificate
 }
 trust_store = {"Example Root CA"}
-name, chain = "www.example.org", []
-while True:
-    chain.append(name)
-    if name in trust_store:
-        break
-    name = certs[name]
-print(" -> ".join(chain), "| trusted:", chain[-1] in trust_store)
+for name in ("www.example.org", "bank.example"):
+    chain = [name]
+    while chain[-1] not in trust_store and certs[chain[-1]] != chain[-1]:
+        chain.append(certs[chain[-1]])         # move up to the issuer
+    print(" -> ".join(chain), "| trusted:", chain[-1] in trust_store)
 \`\`\`
 
 \`\`\`output
@@ -3375,9 +3410,10 @@ shared secret: 2 2
 tag prefix: 2efedf4d1e1e0264
 forged tag accepted? False
 www.example.org -> Example Issuing CA -> Example Root CA | trusted: True
+bank.example | trusted: False
 \`\`\`
 
-Step 1: 5^6 mod 23 = 8 and 5^15 mod 23 = 19 travel in the clear. Each side raises the other's value to its own private number: 19^6 mod 23 = 2 and 8^15 mod 23 = 2. Step 2: unlike the Internet checksum, an attacker who changes the record cannot produce a valid tag without the key. Step 3: the chain ends at a root in the trust store. A real browser also verifies each signature, the dates and the name. The cost of all this is one handshake round trip, some CPU for the public-key operations and a little per-record overhead. Hardware AES support makes the symmetric part cheap on modern processors.`,
+Step 1: 5^6 mod 23 = 8 and 5^15 mod 23 = 19 travel in the clear. Each side raises the other's value to its own private number: 19^6 mod 23 = 2 and 8^15 mod 23 = 2. Step 2: unlike the Internet checksum, an attacker who changes the record cannot produce a valid tag without the key. Step 3: the first chain ends at a root in the trust store. The self-signed certificate for \`bank.example\` leads only to itself, so it is not trusted. A real browser also verifies each signature, the dates and the name. The cost of all this is one handshake round trip, some CPU for the public-key operations and a little per-record overhead. Hardware AES support makes the symmetric part cheap on modern processors.`,
           keyTerms: [
             { term: "Forward secrecy", definition: "Past sessions stay secret even if a server's long-term private key is later stolen, because each session used fresh key-exchange values." },
             { term: "AEAD", definition: "Authenticated encryption with associated data: encrypts and produces an integrity tag in one operation." },
@@ -3475,7 +3511,7 @@ A resolver accepts the first response whose question and 16-bit query ID match a
 
 ## SYN floods
 
-A TCP server that receives a SYN allocates state for the half-open connection and replies with a SYN-ACK. An attacker sends huge numbers of SYNs from forged source addresses and never completes the handshake. The server's queue of half-open connections fills, and real clients are refused.
+A TCP server that receives a SYN allocates state for the half-open connection and replies with a SYN-ACK. An attacker sends huge numbers of SYNs from forged source addresses and never completes the handshake. The server's queue of half-open connections fills, and real clients cannot connect.
 
 **Defence.** **SYN cookies** encode the connection details into the server's initial sequence number, a value that is cryptographically checked. The server keeps no state until the final ACK returns with that number plus one. Linux supports SYN cookies and uses them when its SYN queue overflows.
 
@@ -3518,7 +3554,7 @@ print(f"amplification x{response // request}: "
 amplification x50: 100 Mbit/s becomes 5000 Mbit/s
 \`\`\`
 
-Each forgery has a 1 in 2^16 = 65,536 chance if only the ID is random. The chance that at least one of n forgeries succeeds is 1 - (1 - 1/65,536)^n. With 50,000 forgeries that is over 50%, which is very achievable. Randomising the source port multiplies the search space by up to another 65,536, cutting the odds to about a thousandth of a percent. The amplification line uses illustrative sizes: a 60-byte request that triggers a 3,000-byte response multiplies an attacker's 100 Mbit/s into 5 Gbit/s aimed at the victim, which is why open resolvers are dangerous to everyone else.`,
+Each forgery has a 1 in 2^16 = 65,536 chance if only the ID is random. If each forgery guesses at random, the chance that at least one of n succeeds is 1 - (1 - 1/65,536)^n. With 50,000 forgeries that is over 50%, which is very achievable. An attacker who never repeats an ID does better still: 50,000 / 65,536 is about 76%. Randomising the source port multiplies the search space by up to another 65,536, cutting the odds to about a thousandth of a percent. The amplification line uses illustrative sizes: a 60-byte request that triggers a 3,000-byte response multiplies an attacker's 100 Mbit/s into 5 Gbit/s aimed at the victim, which is why open resolvers are dangerous to everyone else.`,
           keyTerms: [
             { term: "Man-in-the-middle", definition: "An attacker positioned between two parties who can read, change or relay their traffic." },
             { term: "Cache poisoning", definition: "Inserting a forged record into a DNS resolver's cache so that it gives wrong answers to many users." },
@@ -3666,7 +3702,7 @@ for pkt in packets:
 198.51.100.7  tcp 51234 -> allow (established)
 \`\`\`
 
-The second line reveals a bug. The lab host 10.66.4.2 reached SSH because rule 2 (all of 10.0.0.0/8) matched before the deny in rule 3. Its DNS packet was blocked, because by then the deny came first. The fix is to move the specific deny above the broad allows. The fourth packet shows default deny working: SSH from the Internet matches no rule. The last packet is a reply on a connection the firewall already tracks, so it passes without needing a rule.`,
+The second line reveals a bug. The lab host 10.66.4.2 reached SSH because rule 2 (all of 10.0.0.0/8) matched before the deny in rule 3. Its DNS packet was blocked, because by then the deny came first. The fix is to move the specific deny above the broad allows. The fourth packet shows default deny working: SSH from the Internet matches no rule. The last packet is a reply on a connection the firewall already tracks, so it passes without needing a rule. The table here is simplified: a real one matches the protocol, both addresses and both ports, so only the right inside host and port gets the reply.`,
           keyTerms: [
             { term: "Default deny", definition: "A firewall policy that drops everything not explicitly allowed." },
             { term: "Stateful firewall", definition: "A firewall that tracks connections and automatically allows packets belonging to established ones." },
@@ -3734,6 +3770,11 @@ def shadowed(rules):
               { name: "protocol must match", check: "evaluate([('allow', 'udp', '0.0.0.0/0', 53)], ('tcp', '192.0.2.1', 53)) == 'deny'" },
               { name: "finds the shadowed deny", check: "shadowed([('allow', 'tcp', '10.0.0.0/8', 22), ('deny', 'tcp', '10.66.0.0/16', 22), ('allow', 'udp', '10.0.0.0/8', 53)]) == [1]" },
               { name: "a narrower earlier rule does not shadow", check: "shadowed([('deny', 'any', '10.66.0.0/16', None), ('allow', 'tcp', '10.0.0.0/8', 22)]) == []" },
+              { name: "the source address must match", check: "evaluate([('allow', 'tcp', '10.0.0.0/8', 22)], ('tcp', '203.0.113.9', 22)) == 'deny'" },
+              { name: "a rule for another port does not shadow", check: "shadowed([('allow', 'tcp', '10.0.0.0/8', 22), ('deny', 'tcp', '10.66.0.0/16', 80)]) == []" },
+              { name: "a rule for another protocol does not shadow", check: "shadowed([('allow', 'tcp', '10.0.0.0/8', 53), ('deny', 'udp', '10.66.0.0/16', 53)]) == []" },
+              { name: "'any' and None cover every protocol and port", check: "shadowed([('deny', 'any', '10.20.0.0/16', None), ('allow', 'tcp', '10.20.5.0/24', 5432)]) == [1]" },
+              { name: "a later, broader rule does not shadow", check: "shadowed([('allow', 'tcp', '10.66.0.0/16', 22), ('deny', 'tcp', '10.0.0.0/8', 22)]) == []" },
             ],
             hints: [
               "In evaluate, skip a rule as soon as one field fails to match; return the action of the first rule that survives all three checks.",
@@ -3791,7 +3832,7 @@ def shadowed(rules):
  7  application  curl -v https://site      HTTP status, TLS errors
  4  transport    ss -tlnp, curl, nc        listening? reachable?
  -  names        dig site / nslookup site  resolves correctly?
- 3  network      ping ip, traceroute ip    route, loss, where it stops
+ 3  network      ping ip, traceroute ip    route, loss, last reply
  2  link         ip link, ip neigh         link up? gateway MAC known?
  1  physical     cable, Wi-Fi signal       lights, association
 \`\`\`
@@ -3816,7 +3857,7 @@ rtt min/avg/max/mdev = 12.4/24.8/48.9/17.1 ms
 
 Sequence 2 is missing, and one reply took four times longer than the others: loss and jitter, often a sign of congestion or a weak Wi-Fi link. Remember that many hosts and firewalls block ICMP, so a failed ping on its own does not prove a host is down.
 
-**traceroute** lists the routers on the path, using the TTL trick from Module 2. Asterisks at one hop followed by normal hops just mean that router does not answer probes. Asterisks from some hop *to the end* show where packets stop.
+**traceroute** lists the routers on the path, using the TTL trick from Module 2. Asterisks at one hop followed by normal hops just mean that router does not answer probes. Asterisks from some hop *to the end* mean that no more replies came back. Packets may stop there, or a firewall or the destination may be ignoring the probes. Confirm with a test of the real service, such as \`curl\`.
 
 **dig** queries DNS directly and shows the status, the answer and its TTL.
 
@@ -3829,7 +3870,7 @@ www.example.org.   3600   IN   A   192.0.2.80
 
 \`NXDOMAIN\` means the name does not exist; \`SERVFAIL\` means the resolver could not get an answer, for example because the authoritative servers are broken. Running \`dig @another-resolver\` compares answers.
 
-**curl -v** shows each stage of an HTTP request: the resolved address, the TCP connection, the TLS handshake and certificate, then the request (lines starting \`>\`) and the response (\`<\`). A connection that is *refused* means the host answered but nothing listens on that port. A connection that *times out* suggests packets are being dropped, often by a firewall.
+**curl -v** shows each stage of an HTTP request: the resolved address, the TCP connection, the TLS handshake and certificate, then the request (lines starting \`>\`) and the response (\`<\`). A connection that is *refused* usually means the host answered but nothing listens on that port. A firewall set to reject can look the same, so check with \`ss\` on the server. A connection that *times out* suggests packets are being dropped, often by a firewall.
 
 **ss** lists sockets on the local machine. \`ss -tlnp\` shows listening TCP sockets and their processes:
 
@@ -3842,8 +3883,21 @@ LISTEN  0       511     0.0.0.0:443         0.0.0.0:*          nginx
 The database listens only on \`127.0.0.1\`, so other machines cannot reach it, however the firewall is set. The web server listens on every interface.
 
 :::warning Misconception: "if ping works, the network is fine"
-Ping tests ICMP between two IP addresses, nothing more. DNS, a firewall rule for one port, an MTU problem that only affects large packets, a service bound to the wrong address or an expired certificate can all break an application while ping succeeds. Ping clears layer 3 only.
+Ping tests ICMP between two IP addresses, nothing more. DNS, a firewall rule for one port, an MTU problem that only affects large packets, a service bound to the wrong address or an expired certificate can all break an application while ping succeeds. Ping clears layers 1 to 3 only, and only for small packets.
 :::
+
+## Finding a path MTU problem
+
+A link's MTU is the largest packet it can carry. TCP senders usually set the IPv4 **DF** (don't fragment) bit. A router that meets a packet too big for the next link then drops it and reports back: ICMP type 3, code 4 ("fragmentation needed") in IPv4, or **Packet Too Big** in ICMPv6. The sender switches to smaller packets. This is **path MTU discovery**.
+
+If a firewall blocks those messages, the sender never learns. Small packets pass, full-size ones vanish and large transfers stall: a **path MTU black hole**. To find the limit on Linux, ping with DF set and vary the payload size:
+
+\`\`\`text
+$ ping -M do -s 1392 host    replies: 1392 + 8 ICMP + 20 IPv4 = 1,420 bytes fits
+$ ping -M do -s 1400 host    fails:   1400 + 28 = 1,428 bytes is too big
+\`\`\`
+
+Here the path MTU is at least 1,420 bytes and below 1,428. Fix it by lowering the tunnel interface's MTU, or by **clamping** the TCP maximum segment size (MSS): a router or VPN device rewrites the MSS that each side announces in its SYN. For IPv4, MSS = MTU - 40 (20 bytes of IP header and 20 of TCP), so an MTU of 1,420 needs an MSS of 1,380.
 
 ## Worked example
 
@@ -3883,7 +3937,8 @@ A useful **fault report** has four parts: the **symptom** as users saw it, the *
           keyTerms: [
             { term: "Bottom-up troubleshooting", definition: "Testing layers in order from physical upward, so each passing test rules out everything beneath it." },
             { term: "NXDOMAIN", definition: "A DNS response code meaning the queried name does not exist." },
-            { term: "Connection refused", definition: "The target host replied with a TCP reset because nothing is listening on that port." },
+            { term: "Connection refused", definition: "An active rejection, usually a TCP reset from a host with nothing listening on that port; a firewall set to reject can cause it too." },
+            { term: "Path MTU black hole", definition: "A path where oversized packets are dropped and the ICMP messages reporting it are blocked, so large transfers stall." },
             { term: "Fault report", definition: "A write-up giving the symptom, the evidence, the diagnosis and the verified fix." },
           ],
           exercise: {
@@ -3934,7 +3989,7 @@ def parse_ping(text):
           check: [
             {
               type: "scenario",
-              scenario: "A user cannot open https://intranet.example.org. You find: ping 10.1.1.20 (the intranet server's IP) succeeds; dig intranet.example.org returns status NXDOMAIN; curl -v https://10.1.1.20 connects and completes a TLS handshake but warns that the certificate name does not match.",
+              scenario: "A user cannot open https://intranet.example.org. You find: ping 10.1.1.20 (the intranet server's IP) succeeds; dig intranet.example.org returns status NXDOMAIN; curl -v https://10.1.1.20 connects, receives the server's certificate, then stops with an error because the certificate name does not match.",
               prompt: "Which layer is at fault?",
               options: [
                 "Network: the route to the server is broken",
@@ -3945,35 +4000,35 @@ def parse_ping(text):
               answer: 2,
               feedback: [
                 "Ping to the server's IP works, so routing is fine.",
-                "curl connected and completed TLS, so port 443 is listening.",
-                "Correct. NXDOMAIN shows the name is missing from DNS, while everything below works by IP. The certificate warning is expected, because curl was given an IP address instead of the name.",
-                "The server answers TLS normally; nothing points to the application itself failing.",
+                "curl connected and received a certificate, so port 443 is listening.",
+                "Correct. NXDOMAIN shows the name is missing from DNS, while everything below works by IP. The certificate error is expected, because curl was given an IP address instead of the name. A better test is curl --resolve intranet.example.org:443:10.1.1.20 https://intranet.example.org, which keeps the name.",
+                "The server presents its certificate as usual; curl stopped before sending a request, so there is no sign of an application error.",
               ],
-              explain: "Testing by IP first isolates DNS: the network, the port and TLS all work, but the name does not exist in DNS.",
+              explain: "Testing by IP first isolates DNS: the network works and the port answers with a certificate, but the name does not exist in DNS.",
             },
             {
               type: "single",
               prompt: "curl to a server's port 8080 fails immediately with 'Connection refused'. What does that tell you?",
               options: [
-                "The host is up but has no listener on 8080",
+                "The host most likely has no listener on 8080",
                 "A firewall silently dropped the SYN somewhere on the path",
                 "The server's name could not be resolved by the DNS resolver",
                 "The TLS certificate presented by the server has expired",
               ],
               answer: 0,
               feedback: [
-                "Correct. A refusal is the host's TCP stack replying with a reset; check ss -tlnp on the server.",
+                "Correct. A refusal is usually the host's TCP stack replying with a reset. A firewall set to reject can look the same, so confirm with ss -tlnp on the server.",
                 "A silent drop produces a timeout after a delay, not an immediate refusal.",
                 "A DNS failure stops curl before it connects, with a 'could not resolve host' error.",
                 "Certificate problems appear after the TCP connection succeeds, during the TLS handshake.",
               ],
-              explain: "Refused means a reset came back from the host: reachable, but no listener. Timeouts point to drops on the path.",
+              explain: "Refused means something actively rejected the connection, usually a host with no listener on that port. Timeouts point to drops on the path.",
             },
           ],
           takeaways: [
             "Troubleshoot bottom-up and test by IP before name to separate network faults from DNS faults.",
-            "ping clears layer 3 only; traceroute shows where packets stop; dig shows DNS status and TTLs.",
-            "curl -v reveals the connect, TLS and HTTP stages; 'refused' means no listener, a timeout suggests drops.",
+            "ping clears layers 1 to 3 only; traceroute shows which routers reply; dig shows DNS status and TTLs.",
+            "curl -v reveals the connect, TLS and HTTP stages; 'refused' usually means no listener, a timeout suggests drops.",
             "A fault report records the symptom, evidence, diagnosis and verified fix.",
           ],
         },
@@ -4005,16 +4060,16 @@ def parse_ping(text):
             prompt: "What is the most suitable immediate defence on the server?",
             options: [
               "Enable SYN cookies so half-open connections need no state",
-              "Lower the DNS TTL so clients find a new address sooner",
-              "Turn off TLS to reduce the CPU cost of each request",
-              "Increase the MTU so each packet carries more data",
+              "Block every source address that appears in SYN-RECV",
+              "Drop all incoming SYN packets until the flood ends",
+              "Keep half-open connections for longer before giving up",
             ],
             answer: 0,
             feedback: [
               "Correct. This is a SYN flood; SYN cookies stop the half-open backlog from filling.",
-              "Moving the server does not stop a flood aimed at whatever address it uses.",
-              "These connections never reach TLS; the handshake itself is not completing.",
-              "MTU has nothing to do with half-open TCP connections.",
+              "The source addresses are probably forged, so the list never ends and you may block real users.",
+              "Every new client starts with a SYN, so this would finish the attacker's job by refusing everyone.",
+              "Holding entries for longer fills the queue sooner. The aim is to hold less state, not more.",
             ],
             explain: "Many SYN-RECV entries from varied sources indicate a SYN flood. SYN cookies remove the per-connection state it exhausts.",
           },
@@ -4023,14 +4078,14 @@ def parse_ping(text):
             prompt: "Which statements about firewalls are correct? Select all that apply.",
             options: [
               "With first match, a broad allow above a narrow deny can shadow it",
-              "Default deny allows only explicitly permitted traffic",
+              "Default deny blocks only traffic that a rule names",
               "NAT provides the same protection as a stateful firewall",
               "Stateful firewalls let replies to established connections in",
             ],
-            answers: [0, 1, 3],
+            answers: [0, 3],
             feedback: [
               "Correct: the earlier rule decides first, so the deny never fires.",
-              "Correct: anything not matched by an allow rule is dropped.",
+              "Incorrect: that describes default allow. With default deny, anything not matched by an allow rule is dropped.",
               "Incorrect: NAT drops unmapped inbound packets as a side effect, but it is not a policy engine and is easily bypassed.",
               "Correct: connection tracking admits reply packets without broad rules.",
             ],
@@ -4092,7 +4147,8 @@ For each ticket, the report states the symptom, the evidence (including toolkit 
       "gateway_ok returns True only when the gateway address lies inside the host's own subnet",
       "route implements longest-prefix match that does not depend on table order and returns None when nothing matches",
       "internet_checksum handles odd-length data and returns 0 when run over an IPv4 header that contains a correct checksum",
-      "parse_http_request splits headers at the first colon, lowercases names, keeps the body and returns None for a missing blank line or a malformed request line",
+      "parse_http_request splits headers at the first colon, lowercases names, keeps the body and returns None for a missing blank line, a malformed request line, or a header line with no colon or with whitespace in its name",
+      "max_ping_payload returns the MTU minus 28 bytes",
       "Each toolkit function has at least three unit tests, including edge cases",
       "The fault report covers all five tickets with symptom, evidence, layer at fault, fix and verification",
     ],
@@ -4121,8 +4177,9 @@ For each ticket, the report states the symptom, the evidence (including toolkit 
         description: "Implement internet_checksum, parse_http_request and max_ping_payload with tests.",
         checks: [
           "The IPv4 header test case gives 0xb1e6, and verifies to 0 once the checksum is inserted",
-          "A request without the blank line returns None",
+          "A request without the blank line returns None, and so does one with the header line 'Host : a'",
           "max_ping_payload(1500) returns 1472",
+          "Every toolkit function, including those from the earlier milestones, has at least three passing unit tests",
         ],
       },
       {
@@ -4171,6 +4228,21 @@ For each ticket, the report states the symptom, the evidence (including toolkit 
         steps: "Evaluate the ticket 4 rule list with first-match semantics for a TCP packet from 10.20.5.17 to port 5432.",
         expected: "Denied by rule 2: the broad deny for 10.20.0.0/16 shadows the later allow for 10.20.5.0/24. Moving the allow above the deny fixes it.",
       },
+      {
+        name: "Resolver fault (ticket 2)",
+        steps: "Compare the two dig results in ticket 2 with the successful ping to 198.51.100.20.",
+        expected: "The network path works, and the name resolves through 192.0.2.54, so the fault is with resolver 192.0.2.53 or the laptop's choice of it. Repair that resolver or configure a working one. Verify that a plain dig portal.example.org returns NOERROR with 198.51.100.20 and that the site opens by name.",
+      },
+      {
+        name: "Loopback listener (ticket 5)",
+        steps: "Read the ss line in ticket 5 together with the immediate 'Connection refused'.",
+        expected: "The database listens only on 127.0.0.1, so the host rejects connections to its other addresses. Set the database to listen on the server's internal address and restrict access with the firewall. Verify that ss -tlnp shows the new address and that an application server can connect.",
+      },
+      {
+        name: "Accepted layer for each ticket",
+        steps: "Compare the layer named in each part of your report with this list.",
+        expected: "1: network (host addressing). 2: application (DNS name resolution). 3: network (tunnel MTU). 4: network or transport (a firewall rule that filters on address and port). 5: transport or application (the service's listening address). Another layer is acceptable when your evidence supports it.",
+      },
     ],
     rubric: [
       {
@@ -4192,7 +4264,7 @@ For each ticket, the report states the symptom, the evidence (including toolkit 
       {
         criterion: "Diagnosis",
         levels: {
-          excellent: "All five tickets are assigned to the correct layer with a clear chain of reasoning from the evidence, including why other layers are ruled out.",
+          excellent: "All five tickets are assigned to an accepted layer, or to another layer that the evidence supports, with a clear chain of reasoning from the evidence, including why other layers are ruled out.",
           proficient: "At least four tickets are diagnosed correctly with reasonable justification.",
           developing: "Diagnoses are guesses, or they contradict the evidence.",
         },
@@ -4273,14 +4345,14 @@ For each ticket, the report states the symptom, the evidence (including toolkit 
         prompt: "Which pairs of routing protocol and description are correct? Select all that apply.",
         options: [
           "OSPF: link state, Dijkstra inside one network",
-          "RIP: distance vector with 16 as infinity",
+          "RIP: link state, flooding costs to all routers",
           "BGP: shortest-hop routing inside a LAN",
           "BGP: policy-based path vector between ASes",
         ],
-        answers: [0, 1, 3],
+        answers: [0, 3],
         feedback: [
           "Correct: OSPF floods link state and runs Dijkstra inside an autonomous system.",
-          "Correct: RIP is a distance-vector protocol that treats 16 as unreachable.",
+          "Incorrect: RIP is a distance-vector protocol. Its routers send vectors to neighbours and treat 16 as unreachable.",
           "Incorrect: BGP connects autonomous systems and chooses routes by policy, not hops on a LAN.",
           "Correct: BGP carries AS paths and applies operator policy.",
         ],
@@ -4378,15 +4450,15 @@ For each ticket, the report states the symptom, the evidence (including toolkit 
         options: [
           "SYN cookies on the default gateway",
           "ARP inspection on the switches",
-          "A longer DNS TTL on internal records",
-          "A larger MTU on the office network",
+          "DNSSEC on the internal resolver",
+          "A stateful firewall at the edge",
         ],
         answer: 1,
         feedback: [
           "SYN cookies protect against SYN floods, not ARP forgery.",
           "Correct. The switch drops ARP replies whose address pairing does not match its trusted records.",
-          "DNS TTLs affect DNS caching; ARP spoofing does not involve DNS.",
-          "MTU size has no bearing on ARP validation.",
+          "DNSSEC lets a resolver detect forged DNS records. ARP replies are not DNS and are never checked by it.",
+          "ARP stays inside the local network, so forged replies between hosts never reach the edge firewall.",
         ],
         explain: "ARP spoofing exploits unauthenticated ARP replies; dynamic ARP inspection validates them at the switch.",
       },

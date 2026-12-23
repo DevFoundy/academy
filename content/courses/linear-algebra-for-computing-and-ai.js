@@ -10,7 +10,7 @@ export default {
 
 You start with vectors as lists of numbers and build, one idea at a time, to first-year university level: Gaussian elimination, rank and the rank–nullity theorem, determinants, orthogonal projections, the normal equations, QR, eigenvalues, the spectral theorem for symmetric matrices and the SVD. Key results are proved; where a theorem is quoted without proof, the lesson says so.
 
-Every lesson has a worked example, NumPy code with its real output, plain-Python versions of the algorithms, common mistakes, and practice problems with full solutions. The capstone asks you to compress and analyse a small dataset with the SVD and PCA and to fit a regression by least squares.`,
+Every lesson has a worked example, code with its real output, common mistakes, and practice problems with full solutions. You write the core algorithms yourself in plain Python: matrix multiplication, elimination, rank, projection, Gram–Schmidt, PageRank and the first principal component. The capstone asks you to compress and analyse a small dataset with the SVD and PCA and to fit a regression by least squares.`,
   school: "cs",
   track: "Mathematics",
   level: "intermediate",
@@ -40,6 +40,7 @@ Every lesson has a worked example, NumPy code with its real output, plain-Python
       "Coordinates and graphs in two dimensions, and Pythagoras' theorem",
       "Basic trigonometry: sine and cosine of an angle",
       "Writing Python functions with loops and lists",
+      "NumPy basics help but are not required: lesson 1 introduces shapes, slicing, axis and broadcasting",
     ],
   },
   resources: [
@@ -177,19 +178,33 @@ print(a.shape, (a + b).shape)
 (4,) (4,)
 \`\`\`
 
-To see the images, run this locally with matplotlib installed:
+Read as an image, the blend is a mid-grey picture in which the diagonal is still clearly brighter.
+
+## The NumPy you need
+
+Later lessons store tables and matrices as two-dimensional arrays. These are the ideas they rely on:
 
 \`\`\`python
-# not-run
-import matplotlib.pyplot as plt
-fig, axes = plt.subplots(1, 3)
-for ax, img, name in zip(axes, [a, b, blend], ["a", "b", "0.7a + 0.3b"]):
-    ax.imshow(img.reshape(2, 2), cmap="gray", vmin=0, vmax=255)
-    ax.set_title(name)
-plt.show()
+T = np.array([[1, 2, 3], [4, 5, 6]])
+print(T.shape, T[1, 0], T[:, 2], T[0, :2])
+print(T.mean(axis=0), T.mean(axis=1))
+print(T - T.mean(axis=0))
+print(T / T.sum(axis=1, keepdims=True))
 \`\`\`
 
-You will see three tiny 2 × 2 pictures: a bright diagonal, a dim anti-diagonal, and a mid-grey blend in which the diagonal is still clearly brighter.
+\`\`\`text
+(2, 3) 4 [3 6] [1 2]
+[2.5 3.5 4.5] [2. 5.]
+[[-1.5 -1.5 -1.5]
+ [ 1.5  1.5  1.5]]
+[[0.1667 0.3333 0.5   ]
+ [0.2667 0.3333 0.4   ]]
+\`\`\`
+
+- **Shape and slicing.** \`T.shape\` is (rows, columns), \`T[1, 0]\` is one entry, \`T[:, 2]\` a whole column and \`T[0, :2]\` the first two entries of a row.
+- **Axis.** \`axis=0\` runs down the rows and gives one result per column; \`axis=1\` gives one result per row. \`keepdims=True\` keeps those row results as a column, here of shape (2, 1).
+- **Broadcasting.** NumPy lines shapes up from the right and stretches any size 1 (or missing) to fit. So subtracting a shape (3,) array acts on every row, and dividing by a (2, 1) array scales each row.
+- **Building arrays.** \`np.column_stack([u, v])\` makes u and v the columns of a matrix, \`.T\` swaps rows and columns, and \`np.random.default_rng(0)\` creates a repeatable random generator.
 
 ## Common mistakes
 
@@ -276,6 +291,7 @@ def blend(a, b, t):
               { name: "blends two images half and half", check: "blend([200, 50], [0, 100], 0.5) == [100.0, 75.0]" },
               { name: "blend with t = 1 returns a", check: "blend([3, 4], [9, 9], 1) == [3, 4]" },
               { name: "rejects vectors of different lengths", check: "__import__('unittest').TestCase().assertRaises(ValueError, add, [1, 2], [1, 2, 3]) is None" },
+              { name: "rejects a longer first vector too", check: "__import__('unittest').TestCase().assertRaises(ValueError, add, [1, 2, 3], [1, 2]) is None" },
             ],
             hints: ["Compare len(u) and len(v) before zipping.", "blend can be written as add(scale(t, a), scale(1 - t, b))."],
           },
@@ -560,7 +576,7 @@ is c₁ = c₂ = … = cₖ = 0. Otherwise they are **linearly dependent**: some
 
 **Proof.** If, say, v₁ = a₂v₂ + … + aₖvₖ, then 1·v₁ − a₂v₂ − … − aₖvₖ = **0** is a combination with a non-zero coefficient, so the list is dependent. Conversely, suppose c₁v₁ + … + cₖvₖ = **0** with some cⱼ ≠ 0. Move every other term to the right and divide by cⱼ: vⱼ = −(1/cⱼ) Σᵢ≠ⱼ cᵢvᵢ, so vⱼ is a combination of the others. ∎
 
-So dependence means **redundancy**: at least one vector adds nothing to the span. In data, dependent features carry duplicated information. A dataset with height in centimetres and height in inches has two columns where one is 2.54 times the other; a column "total = part A + part B" next to columns A and B is another example. Module 3 shows that such redundancy makes some calculations, such as regression, break down.
+So dependence means **redundancy**: at least one vector adds nothing to the span. In data, dependent features carry duplicated information. A dataset with height in centimetres and height in inches has two columns where one is 2.54 times the other; a column "total = part A + part B" next to columns A and B is another example. Module 4 shows that such redundancy makes some calculations, such as regression, break down.
 
 Two quick tests cover small cases. Two vectors are dependent exactly when one is a scalar multiple of the other. Any list containing **0** is dependent, since 1·**0** = **0** is a non-trivial combination. Module 3 proves a third fact we will use now and then: more than n vectors in ℝⁿ are always dependent.
 
@@ -791,7 +807,7 @@ True
             type: "order",
             prompt: "Put the steps of the Cauchy–Schwarz proof in order.",
             items: [
-              "Handle v = 0 separately: both sides are zero",
+              "Settle v = 0, where both sides are zero, and assume v ≠ 0 in every later step",
               "Note that ‖u − tv‖² ≥ 0 for every real t",
               "Expand to ‖u‖² − 2t(u · v) + t²‖v‖² ≥ 0",
               "Substitute the minimising value t = (u · v)/‖v‖²",
@@ -1019,6 +1035,7 @@ def predict(X, w):
               { name: "identity leaves x unchanged", check: "matvec([[1, 0], [0, 1]], [7, -3]) == [7, -3]" },
               { name: "batch predictions", check: "predict([[85, 3, 40], [120, 4, 10], [60, 2, 25]], [3, 20, -1]) == [275, 430, 195]" },
               { name: "rejects mismatched shapes", check: "__import__('unittest').TestCase().assertRaises(ValueError, matvec, [[1, 2], [3, 4]], [1, 2, 3]) is None" },
+              { name: "rejects a vector that is too short", check: "__import__('unittest').TestCase().assertRaises(ValueError, matvec, [[1, 2, 3]], [1, 2]) is None" },
             ],
             hints: ["Each output entry is the dot product of one row with x.", "Check every row's length before computing."],
           },
@@ -1068,7 +1085,7 @@ Because AB ≠ BA, algebra you learned for numbers can fail. For example (A + B)
 
 ## Cost, and why order of evaluation matters
 
-Each entry of an m × n by n × p product needs n multiplications, so the product costs m·n·p multiplications. Associativity says the bracketing does not change the answer, but it can change the cost enormously. For a chain A(Bx) with 1000 × 1000 matrices, computing Bx then A(Bx) costs 2 × 10⁶ multiplications, while forming AB first costs 10⁹. Deep learning frameworks and NumPy's \`multi_dot\` pick bracketings for this reason.
+Each entry of an m × n by n × p product needs n multiplications, so the product costs m·n·p multiplications. Associativity says the bracketing does not change the answer, but it can change the cost enormously. For a chain A(Bx) with 1000 × 1000 matrices, computing Bx then A(Bx) costs 2 × 10⁶ multiplications, while forming AB first costs 10⁹. Python evaluates \`A @ B @ x\` from left to right, which is the slow order here, so write \`A @ (B @ x)\` or let NumPy's \`np.linalg.multi_dot\` choose the bracketing.
 
 ## Why neural networks need non-linearities
 
@@ -1196,6 +1213,7 @@ False
               { name: "worked example BA differs", check: "matmul([[3, 0], [1, -1]], [[1, 2], [0, 1]]) == [[3, 6], [1, 1]]" },
               { name: "non-square shapes", check: "matmul([[1, 2, 3]], [[1], [0], [-1]]) == [[-2]]" },
               { name: "2 x 3 times 3 x 2", check: "matmul([[1, 0, 2], [0, 1, 1]], [[1, 1], [2, 0], [0, 3]]) == [[1, 7], [2, 3]]" },
+              { name: "2 x 3 times 3 x 4", check: "matmul([[1, 2, 3], [4, 5, 6]], [[1, 0, 0, 1], [0, 1, 0, 1], [0, 0, 1, 1]]) == [[1, 2, 3, 6], [4, 5, 6, 15]]" },
               { name: "rejects mismatched shapes", check: "__import__('unittest').TestCase().assertRaises(ValueError, matmul, [[1, 2]], [[1, 2]]) is None" },
             ],
             hints: ["Entry (i, j) is the dot product of row i of A with column j of B.", "Column j of B is [B[k][j] for k in range(len(B))]."],
@@ -1904,6 +1922,8 @@ def solve(A, b):
               { name: "exact fractions", check: "solve([[2, 1], [1, 3]], [1, 0]) == [Fraction(3, 5), Fraction(-1, 5)]" },
               { name: "practice problem 2", check: "solve([[1, 2, -1], [2, -1, 1], [-1, 1, 2]], [3, 4, 1]) == [2, 1, 1]" },
               { name: "singular matrix raises ValueError", check: "__import__('unittest').TestCase().assertRaises(ValueError, solve, [[1, 2], [2, 4]], [3, 6]) is None" },
+              { name: "pivot two rows down", check: "solve([[0, 0, 1], [0, 1, 0], [1, 0, 0]], [1, 2, 3]) == [3, 2, 1]" },
+              { name: "leaves the caller's lists unchanged", check: "(lambda A, b: (solve(A, b), A, b)[1:] == ([[0, 1], [1, 1]], [2, 5]))([[0, 1], [1, 1]], [2, 5])" },
             ],
             hints: [
               "Build the augmented rows as Fractions first, so every later division is exact.",
@@ -2125,6 +2145,7 @@ def rank(A):
               { name: "column with no pivot", check: "rank([[0, 1, 2], [0, 2, 5]]) == 2" },
               { name: "dependent rows 1..9", check: "rank([[1, 2, 3], [4, 5, 6], [7, 8, 9]]) == 2" },
               { name: "zero matrix", check: "rank([[0, 0], [0, 0]]) == 0" },
+              { name: "needs a row swap", check: "rank([[0, 1], [1, 0]]) == 2" },
             ],
             hints: ["Keep two counters: the column c you are scanning and the row r where the next pivot goes.", "If no entry at or below row r in column c is non-zero, skip the column."],
           },
@@ -2578,6 +2599,22 @@ Let a ≠ **0** and let b be any vector. We want the point p = t·a on the line 
 (b − t a) · a = 0   ⟹   t = (a · b) / (a · a)   ⟹   p = ((a · b) / (a · a)) a
 \`\`\`
 
+Here is the picture, turned so that the line through a is horizontal:
+
+\`\`\`text
+            b
+           /|
+          / |
+         /  |
+        /   |  e = b − p
+       /    |
+      /    _|
+     /    | |
+    0-------p---------> line through a
+\`\`\`
+
+The slanted side runs from the origin 0 to b. The point p lies on the line directly below b, and the vertical side e meets the line at a right angle. Any other point of the line is further from b.
+
 **Why the orthogonal choice is closest.** For any other point y = s·a on the line, b − y = (b − p) + (p − y). The first part is orthogonal to a and the second is a multiple of a, so they are orthogonal to each other and Pythagoras gives
 
 \`\`\`text
@@ -2652,7 +2689,7 @@ True
 2 2.0
 \`\`\`
 
-The trace of P (the sum of its diagonal) equals 2, the dimension of the plane; that is true of every projection matrix, as Module 5 explains. To see the geometry, run this locally:
+The trace of P (the sum of its diagonal) equals 2, the dimension of the plane; that is true of every projection matrix, as Module 5 explains. To draw the same picture for a = (3, 1) and b = (1, 2), run this locally:
 
 \`\`\`python
 # not-run
@@ -2744,8 +2781,8 @@ def residual(b, a):
     return [x - y for x, y in zip(b, project(b, a))]
 `,
             tests: [
-              { name: "worked example onto (1, 1, 1)", check: "project([2, 3, 4], [1, 1, 1]) == [3.0, 3.0, 3.0]" },
-              { name: "practice problem 1", check: "project([4, 2], [1, 1]) == [3.0, 3.0] and residual([4, 2], [1, 1]) == [1.0, -1.0]" },
+              { name: "worked example onto (1, 1, 1)", check: "len(project([2, 3, 4], [1, 1, 1])) == 3 and all(abs(x - y) < 1e-9 for x, y in zip(project([2, 3, 4], [1, 1, 1]), [3, 3, 3]))" },
+              { name: "practice problem 1", check: "len(residual([4, 2], [1, 1])) == 2 and all(abs(x - y) < 1e-9 for x, y in zip(project([4, 2], [1, 1]) + residual([4, 2], [1, 1]), [3, 3, 1, -1]))" },
               { name: "residual is orthogonal to a", check: "abs(sum(x * y for x, y in zip(residual([1, 2, 3], [1, 1, 0]), [1, 1, 0]))) < 1e-12" },
               { name: "scaling a does not change the projection", check: "all(abs(x - y) < 1e-12 for x, y in zip(project([1, 2, 3], [2, 2, 0]), project([1, 2, 3], [1, 1, 0])))" },
               { name: "zero vector raises ValueError", check: "__import__('unittest').TestCase().assertRaises(ValueError, project, [1, 2], [0, 0]) is None" },
@@ -2876,7 +2913,7 @@ You will see five points rising to the right, the fitted line through them, and 
 - **Forgetting the column of ones.** Without it the line is forced through the origin.
 - **Minimising vertical distances and calling them perpendicular.** Least squares measures errors in y only; PCA (lesson 18) measures perpendicular distances.
 - **Inverting AᵀA explicitly.** Forming AᵀA squares the sensitivity of the problem to rounding. For serious work use \`lstsq\` or QR (lesson 14).
-- **Assuming a unique answer with duplicated features.** Dependent columns make AᵀA singular.
+- **Assuming a unique answer with duplicated features.** Dependent columns make AᵀA singular, but do not count on an error message: rounding often hides the dependence, and \`inv\` or \`solve\` then returns meaningless coefficients silently. First check that \`np.linalg.matrix_rank(A)\` equals the number of columns.
 
 ## Practice problems
 
@@ -3191,7 +3228,7 @@ def qr(columns):
           },
           {
             type: "scenario",
-            scenario: "An analyst fits a regression with an intercept, a 'price in pounds' column and a 'price in pence' column (exactly 100 times the first), using `np.linalg.inv(A.T @ A) @ A.T @ y`. NumPy raises a singular-matrix error.",
+            scenario: "An analyst fits a regression with an intercept, a 'price in pounds' column and a 'price in pence' column (exactly 100 times the first), using `np.linalg.inv(A.T @ A) @ A.T @ y`. On this data NumPy raises a singular-matrix error.",
             prompt: "What is the best explanation and fix?",
             options: [
               "The columns are dependent; drop one price column",
@@ -3206,7 +3243,7 @@ def qr(columns):
               "The intercept is independent of the price columns; the dependence is between the two price columns.",
               "Precision does not create independence; a lower precision makes rounding worse.",
             ],
-            explain: "Dependent columns give A a non-trivial null space, so AᵀA is singular. Remove the redundant column (or use lstsq, which returns the minimum-norm solution).",
+            explain: "Dependent columns give A a non-trivial null space, so AᵀA is singular. Remove the redundant column (or use lstsq, which returns the minimum-norm solution). Do not rely on the error: rounding often hides exact dependence, and inv then returns meaningless coefficients silently. Check the rank of the design matrix with np.linalg.matrix_rank first.",
           },
           {
             type: "fill",
@@ -3492,7 +3529,7 @@ PageRank, the idea behind Google's original ranking, imagines a surfer who follo
 G = d M + ((1 − d)/n) J        (J is the all-ones matrix)
 \`\`\`
 
-G has all entries positive, so Perron–Frobenius gives a unique steady state, found by power iteration.
+G has all entries positive, so Perron–Frobenius gives a unique steady state, found by power iteration. This assumes every page has at least one outgoing link. For a page with none, fill its column of M with 1/n, as if the surfer jumps to a random page; otherwise that column sums to 0 and the ranks no longer sum to 1.
 
 ## Worked example
 
@@ -3611,6 +3648,7 @@ C ranks highest: three pages link to it. A is close behind because C's only link
               { name: "ranks sum to 1", check: "abs(sum(pagerank([[0, 0, 1, 0], [0.5, 0, 0, 0], [0.5, 1, 0, 1], [0, 0, 0, 0]])) - 1) < 1e-9" },
               { name: "weather chain steady state with d = 1", check: "all(abs(a - b) < 1e-9 for a, b in zip(pagerank([[0.9, 0.5], [0.1, 0.5]], d=1), [5 / 6, 1 / 6]))" },
               { name: "symmetric cycle gives equal ranks", check: "all(abs(r - 1 / 3) < 1e-9 for r in pagerank([[0, 0, 1], [1, 0, 0], [0, 1, 0]]))" },
+              { name: "one step when iters = 1", check: "all(abs(a - b) < 1e-12 for a, b in zip(pagerank([[0.9, 0.5], [0.1, 0.5]], d=1, iters=1), [0.7, 0.3]))" },
             ],
             hints: ["Each new entry is d times row i of M dotted with x, plus (1 − d)/n.", "Rebuild the whole list x on every iteration."],
           },
@@ -3671,7 +3709,7 @@ so the signs of the eigenvalues control the signs of the form:
 - **Positive semidefinite**: xᵀAx ≥ 0 for every x ⟺ every λᵢ ≥ 0.
 - **Indefinite**: some eigenvalues positive and some negative.
 
-For example AᵀA is always positive semidefinite, since xᵀAᵀAx = ‖Ax‖² ≥ 0, and it is positive definite exactly when A has independent columns. Positive definite Hessians mark the minima of loss functions, a link developed in [Calculus for Machine Learning](#/course/calculus-for-machine-learning).
+For example AᵀA is always positive semidefinite, since xᵀAᵀAx = ‖Ax‖² ≥ 0, and it is positive definite exactly when A has independent columns. Where the gradient is zero, a positive definite Hessian marks a local minimum of a loss function, a link developed in [Calculus for Machine Learning](#/course/calculus-for-machine-learning).
 
 The same formula answers an optimisation question. Over unit vectors (y₁² + … + yₙ² = 1, because Q preserves length), xᵀAx is a weighted average of the eigenvalues, so **its maximum is the largest eigenvalue**, reached at its eigenvector, and its minimum is the smallest. PCA in the next lesson is this fact applied to a covariance matrix.
 
@@ -3701,8 +3739,8 @@ print(Q * np.sqrt(5))             # columns (1, −2) and (2, 1), scaled by √5
 print(np.allclose(Q @ np.diag(lam) @ Q.T, A), np.allclose(Q.T @ Q, np.eye(2)))
 
 angles = np.linspace(0, 2 * np.pi, 3601)
-X = np.stack([np.cos(angles), np.sin(angles)])
-forms = np.einsum("ij,ik,kj->j", X, A, X)
+X = np.stack([np.cos(angles), np.sin(angles)])   # puts the two arrays in as rows
+forms = (X * (A @ X)).sum(axis=0)   # xᵀAx for each column x of X
 print(round(forms.max(), 4), round(forms.min(), 4))
 \`\`\`
 
@@ -3832,7 +3870,7 @@ Multiplying out gives A as a sum of rank-one pieces, ordered by importance:
 A = σ₁u₁v₁ᵀ + σ₂u₂v₂ᵀ + … + σᵣuᵣvᵣᵀ
 \`\`\`
 
-Keeping the first k terms gives Aₖ. The **Eckart–Young theorem** (quoted) says Aₖ is the best rank-k approximation of A, and the squared error, summed over all entries, is σₖ₊₁² + … + σᵣ². For an m × n greyscale image, Aₖ needs k(m + n + 1) numbers instead of mn. When the singular values decay quickly, a small k keeps most of the picture.
+Keeping the first k terms gives Aₖ. The **Eckart–Young theorem** (quoted) says Aₖ is the best rank-k approximation of A, and the squared error, summed over all entries, is σₖ₊₁² + … + σᵣ². For an m × n greyscale image, Aₖ needs k(m + n + 1) numbers instead of mn, which saves space only while k < mn/(m + n + 1). When the singular values decay quickly, a small k keeps most of the picture.
 
 ## Principal component analysis
 
@@ -3840,7 +3878,7 @@ PCA finds the directions along which a dataset varies most. Put n data points as
 
 The SVD of X gives them directly: if X = UΣVᵀ, then C = VΣᵀΣVᵀ/(n − 1), so the principal components are the columns of V and the variance along component i is σᵢ²/(n − 1). The **explained variance ratio** of component i is σᵢ² / Σⱼ σⱼ². To reduce the data to k dimensions, keep the scores XVₖ, the coordinates along the first k components.
 
-Libraries use the SVD of X rather than forming C, for the same reason that QR beats the normal equations. PCA's first component minimises squared **perpendicular** distances to a line, unlike least squares.
+Working from the SVD of X is more accurate than forming C, for the same reason that QR beats the normal equations. Libraries trade accuracy against speed: by default, scikit-learn's PCA forms the covariance matrix when there are fewer than 1,000 features and more than 10 times as many rows, and uses an SVD otherwise. PCA's first component minimises squared **perpendicular** distances to a line, unlike least squares.
 
 ## Worked example
 
@@ -3859,60 +3897,87 @@ Libraries use the SVD of X rather than forming C, for the same reason that QR be
 
 ## In code
 
-Low-rank compression of a synthetic 60 × 60 "image", then a scree table for a dataset of 200 points with 5 features driven by 2 hidden factors:
+Low-rank compression of a synthetic 60 × 60 "image". The code builds each Aₖ, measures its relative error directly, and compares that with the error predicted from the discarded singular values:
 
 \`\`\`python
 import numpy as np
 
 x = np.linspace(-1, 1, 60)
-X, Y = np.meshgrid(x, x)
+X, Y = np.meshgrid(x, x)          # the x and y value of every pixel
+# (X > 0.3) counts as 1 where true and 0 elsewhere
 img = np.exp(-4 * (X ** 2 + Y ** 2)) + 0.5 * (X > 0.3) + 0.3 * np.sin(6 * Y)
-s = np.linalg.svd(img, compute_uv=False)
-print(" k  storage  relative error")
+U, s, Vt = np.linalg.svd(img, full_matrices=False)
+print(" k  storage  measured  predicted")
 for k in (1, 2, 3):
-    err = np.sqrt((s[k:] ** 2).sum() / (s ** 2).sum())
-    print(f"{k:2d}  {k * (60 + 60 + 1):7d}  {err:.4f}")
+    A_k = U[:, :k] * s[:k] @ Vt[:k]
+    measured = np.linalg.norm(img - A_k) / np.linalg.norm(img)
+    predicted = np.sqrt((s[k:] ** 2).sum() / (s ** 2).sum())
+    print(f"{k:2d}  {k * (60 + 60 + 1):7d}  {measured:8.4f}  {predicted:9.4f}")
 print("full storage:", 60 * 60)
+\`\`\`
 
+\`\`\`text
+ k  storage  measured  predicted
+ 1      121    0.3031     0.3031
+ 2      242    0.1729     0.1729
+ 3      363    0.0000     0.0000
+full storage: 3600
+\`\`\`
+
+\`U[:, :k] * s[:k]\` scales column i of U by σᵢ, so the product is UₖΣₖVₖᵀ. The image is three separable pieces (a blob, a step and stripes), each of rank one, so its rank is 3 and k = 3 is exact. Photographs are not exactly low-rank, but their singular values decay quickly.
+
+Next, PCA on 200 points with 5 features driven by 2 hidden factors. The last lines repeat it on standardised columns (each divided by its standard deviation), which is what you need when units differ:
+
+\`\`\`python
 rng = np.random.default_rng(42)
 factors = rng.normal(size=(200, 2))
 data = factors @ np.array([[2, 1, 0, 1, 3], [0, 1, 2, -1, 1]]) + 0.3 * rng.normal(size=(200, 5))
 Xc = data - data.mean(axis=0)
-sv = np.linalg.svd(Xc, compute_uv=False)
+sv, Vt_pca = np.linalg.svd(Xc, full_matrices=False)[1:]
 ratio = sv ** 2 / (sv ** 2).sum()
 print("PC  explained  cumulative")
 for i, (r, c) in enumerate(zip(ratio, np.cumsum(ratio)), start=1):
     print(f"{i:2d}  {r:9.4f}  {c:10.4f}  " + "#" * int(round(40 * r)))
+
+scores = Xc @ Vt_pca[:2].T
+C = Xc.T @ Xc / (len(Xc) - 1)
+top = np.linalg.eigh(C)[1][:, -1]
+print(scores.shape, np.allclose(scores.var(axis=0, ddof=1), sv[:2] ** 2 / 199))
+print("same direction as eigh:", np.isclose(abs(top @ Vt_pca[0]), 1))
+
+Z = Xc / data.std(axis=0, ddof=1)
+sz = np.linalg.svd(Z, compute_uv=False)
+print("standardised ratios:", np.round(sz ** 2 / (sz ** 2).sum(), 4))
 \`\`\`
 
 \`\`\`text
- k  storage  relative error
- 1      121  0.3031
- 2      242  0.1729
- 3      363  0.0000
-full storage: 3600
 PC  explained  cumulative
  1     0.7538      0.7538  ##############################
  2     0.2338      0.9875  #########
- 3     0.0046      0.9921  
- 4     0.0042      0.9963  
+ 3     0.0046      0.9921
+ 4     0.0042      0.9963
  5     0.0037      1.0000
+(200, 2) True
+same direction as eigh: True
+standardised ratios: [0.6106 0.372  0.0076 0.0068 0.003 ]
 \`\`\`
 
-The image is three separable pieces (a blob, a step and stripes), each of rank one, so its rank is 3 and k = 3 is exact. Photographs are not exactly low-rank, but their singular values decay quickly. The scree table shows the elbow after two components, matching the two hidden factors; the remaining components are noise.
+The scree table shows the elbow after two components, matching the two hidden factors; the remaining components are noise. Each row of \`scores\` places one data point in the plane of the first two components, and the first component matches the top eigenvector of C up to sign.
 
 \`\`\`python
 # not-run
 import matplotlib.pyplot as plt
-U, s, Vt = np.linalg.svd(img)
-fig, axes = plt.subplots(1, 4)
+fig, axes = plt.subplots(1, 5, figsize=(15, 3))
 for ax, k in zip(axes, (1, 2, 3, 60)):
     ax.imshow(U[:, :k] * s[:k] @ Vt[:k], cmap="gray")
     ax.set_title(f"k = {k}")
+axes[4].scatter(scores[:, 0], scores[:, 1])
+axes[4].set_xlabel(f"PC1 ({ratio[0]:.0%})")
+axes[4].set_ylabel(f"PC2 ({ratio[1]:.0%})")
 plt.show()
 \`\`\`
 
-Run locally, this shows the pieces of the image appearing one at a time; k = 3 already matches the original.
+Run locally, this shows the pieces of the image appearing one at a time; k = 3 already matches the original. The last panel plots the first two scores, with each axis labelled by its share of the variance.
 
 ## Common mistakes
 
@@ -3973,18 +4038,77 @@ Run locally, this shows the pieces of the image appearing one at a time; k = 3 a
             },
           ],
           exercise: {
-            type: "order",
-            title: "PCA, step by step",
-            prompt: "Put the steps of PCA through the SVD in order.",
-            items: [
-              "Arrange the data with one row per observation",
-              "Subtract the mean of each column",
-              "Compute the SVD X = UΣVᵀ of the centred matrix",
-              "Compute explained variance ratios σᵢ² / Σσⱼ²",
-              "Choose k from the scree table",
-              "Project onto the first k columns of V to get the scores XVₖ",
+            type: "code",
+            language: "python",
+            title: "PCA and rank-one approximation from scratch",
+            prompt: `Write the core of PCA with the standard library only. Matrices are lists of rows, one row per observation.
+
+- \`standardise(rows)\` subtracts each column's mean and divides by its sample standard deviation (divide the sum of squares by n − 1). Assume no column is constant.
+- \`scores(X, v)\` returns the list of dot products of each row of X with v, that is Xv.
+- \`first_component(X, iters=500)\` returns the unit eigenvector of XᵀX with the largest eigenvalue, for X already centred. Use power iteration (lesson 16): compute w = Xv, then Xᵀw, then normalise. Start from v = (1, 2, …, n), not from all ones: for negatively correlated columns, all ones can be orthogonal to the answer. Any fixed start can fail in this way, for example this one when the answer is along (2, −1). Real code starts from a random vector.
+- \`rank_one(X, v)\` returns (Xv)vᵀ as a list of rows. When v is the first component, Xv = σ₁u₁, so this is the best rank-one approximation of X.`,
+            starter: `import math
+
+
+def standardise(rows):
+    pass
+
+
+def scores(X, v):
+    pass
+
+
+def first_component(X, iters=500):
+    pass
+
+
+def rank_one(X, v):
+    pass
+`,
+            solution: `import math
+
+
+def standardise(rows):
+    n = len(rows)
+    cols = list(zip(*rows))
+    means = [sum(c) / n for c in cols]
+    sds = [math.sqrt(sum((x - m) ** 2 for x in c) / (n - 1)) for c, m in zip(cols, means)]
+    return [[(x - m) / s for x, m, s in zip(row, means, sds)] for row in rows]
+
+
+def scores(X, v):
+    return [sum(x * y for x, y in zip(row, v)) for row in X]
+
+
+def first_component(X, iters=500):
+    v = [float(j + 1) for j in range(len(X[0]))]
+    for _ in range(iters):
+        w = scores(X, v)
+        v = [sum(wi * row[j] for wi, row in zip(w, X)) for j in range(len(v))]
+        length = math.sqrt(sum(x * x for x in v))
+        v = [x / length for x in v]
+    return v
+
+
+def rank_one(X, v):
+    return [[s * x for x in v] for s in scores(X, v)]
+`,
+            tests: [
+              { name: "standardises with n − 1", check: "all(abs(x - y) < 1e-9 for x, y in zip(sum(standardise([[1, 10], [2, 30], [3, 20]]), []), [-1, -1, 0, 1, 1, 0]))" },
+              { name: "scores are the products Xv", check: "scores([[1, 2, 3], [4, 5, 6]], [1, 0, -1]) == [-2, -2]" },
+              { name: "worked example direction, up to sign", check: "(lambda v: abs(sum(x * x for x in v) - 1) < 1e-9 and abs(abs(v[0]) - 0.8507) < 1e-4 and abs(v[0] * v[1] - 0.4472) < 1e-4)(first_component([[-2, -1], [-1, -1], [0, 0], [1, 1], [2, 1]]))" },
+              { name: "negatively correlated columns", check: "(lambda v: abs(v[0] * v[1] + 0.5) < 1e-9 and abs(v[0] ** 2 - 0.5) < 1e-9)(first_component([[-1, 1], [0, 0], [1, -1]]))" },
+              { name: "three columns", check: "(lambda v: len(v) == 3 and all(abs(x * y - p * q) < 1e-9 for x, p in zip(v, [1 / 3, 2 / 3, 2 / 3]) for y, q in zip(v, [1 / 3, 2 / 3, 2 / 3])))(first_component([[1, 2, 2], [-1, -2, -2]]))" },
+              { name: "keeps iterating when convergence is slow", check: "(lambda v: abs(v[0]) < 1e-9 and abs(abs(v[1]) - 1) < 1e-9)(first_component([[0.9, 0], [-0.9, 0], [0, 1], [0, -1]]))" },
+              { name: "scores carry the top variance 3.4271", check: "(lambda X: abs(sum(t * t for t in scores(X, first_component(X))) / 4 - 3.4271) < 1e-4)([[-2, -1], [-1, -1], [0, 0], [1, 1], [2, 1]])" },
+              { name: "rank-one squared error is the discarded σ₂²", check: "(lambda X: abs(sum((x - y) ** 2 for p, q in zip(X, rank_one(X, first_component(X))) for x, y in zip(p, q)) - (7 - 45 ** 0.5)) < 1e-9)([[-2, -1], [-1, -1], [0, 0], [1, 1], [2, 1]])" },
+              { name: "rebuilds a 2 × 3 matrix of rank one", check: "(lambda X, Y: [len(row) for row in Y] == [3, 3] and all(abs(x - y) < 1e-9 for p, q in zip(X, Y) for x, y in zip(p, q)))([[1, 2, 2], [-1, -2, -2]], rank_one([[1, 2, 2], [-1, -2, -2]], [1 / 3, 2 / 3, 2 / 3]))" },
             ],
-            explain: "Centre first, decompose, read off the variance shares, choose how many components to keep, and only then project.",
+            hints: [
+              "zip(*rows) gives the columns of a list of rows.",
+              "Entry j of Xᵀw is the sum over rows of w[i] × X[i][j].",
+              "Row i of (Xv)vᵀ is v multiplied by the i-th score.",
+            ],
           },
           takeaways: [
             "Every matrix factors as A = UΣVᵀ; σᵢ = √λᵢ(AᵀA) and the number of non-zero σᵢ is the rank.",
@@ -4004,17 +4128,17 @@ Run locally, this shows the pieces of the image appearing one at a time; k = 3 a
           },
           {
             type: "scenario",
-            scenario: "A data team runs PCA on centred sensor data. The singular values of the centred data matrix are 10, 5, 2 and 1. Their rule is to keep the fewest components that explain at least 95% of the variance.",
+            scenario: "A data team runs PCA on centred sensor data. The singular values of the centred data matrix are 8, 6, 3 and 1. Their rule is to keep the fewest components that explain at least 95% of the variance.",
             prompt: "How many components do they keep?",
-            options: ["Just 1", "3 of them", "2", "All 4"],
+            options: ["1", "2", "3", "All 4"],
             answer: 2,
             feedback: [
-              "One component explains 100/130 ≈ 76.9%, below 95%.",
-              "Three components explain about 99.2%, but two already pass the 95% rule.",
-              "Correct. The squares are 100, 25, 4 and 1 (total 130); two components explain 125/130 ≈ 96.2%.",
-              "Keeping every component explains 100% but does no reduction, and fewer already pass.",
+              "One component explains 64/110 ≈ 58.2%, below 95%.",
+              "Two components explain 100/110 ≈ 90.9%, which would pass a 90% rule but not 95%.",
+              "Correct. The squares are 64, 36, 9 and 1 (total 110); three components explain 109/110 ≈ 99.1%, and two are not enough.",
+              "You get this by adding the singular values themselves (17/18 ≈ 94.4% for three). Variance uses their squares, and three components already pass.",
             ],
-            explain: "Variance is proportional to σᵢ², not σᵢ. Cumulative shares: 76.9%, 96.2%, 99.2%, 100%.",
+            explain: "Variance is proportional to σᵢ², not σᵢ. Cumulative shares: 58.2%, 90.9%, 99.1%, 100%.",
           },
           {
             type: "multi",
@@ -4102,10 +4226,10 @@ Work in Python with NumPy (and matplotlib for figures). To show you understand t
 
 The Academy cannot inspect your files; use the milestones' checks and the test cases to verify your own work.`,
     requirements: [
-      "Compute the SVD of the image matrix and, for k = 1, 5, 20 and 50 (or up to the rank), report the storage k(m + n + 1), the relative error ‖A − Aₖ‖/‖A‖ computed directly (here ‖·‖ is the square root of the sum of the squared entries), and the same error predicted from the discarded singular values",
-      "Implement matmul, exact Gaussian elimination (with Fractions and row swaps) and Gram–Schmidt in the standard library only, and show that each agrees with NumPy on your data to within 1e-9",
+      "Compute the SVD of the image matrix and, for k = 1, 5, 20 and 50 (or up to the rank), report the storage k(m + n + 1), the break-even mn/(m + n + 1) above which truncation saves nothing, the relative error ‖A − Aₖ‖/‖A‖ computed directly (here ‖·‖ is the square root of the sum of the squared entries), and the same error predicted from the discarded singular values",
+      "Implement matmul, exact Gaussian elimination (with Fractions and row swaps) and Gram–Schmidt in the standard library only, and show that each agrees with NumPy on your standardised data to within 1e-9 (for Gram–Schmidt, up to the sign of each column)",
       "Run PCA on the centred (and, if units differ, standardised) table: print a scree table of explained variance ratios, choose the smallest k explaining at least 90% of the variance, and plot the first two principal component scores",
-      "Fit a least squares linear regression predicting one column from the others with an intercept, using the normal equations, QR (solving Rx̂ = Qᵀb) and np.linalg.lstsq, and show the three coefficient vectors agree to within 1e-8",
+      "Fit a least squares linear regression predicting one column from the others with an intercept. Standardise every column first (subtract its mean, divide by its standard deviation, and leave out constant columns), then fit using the normal equations, QR (solving Rx̂ = Qᵀb) and np.linalg.lstsq, and show the three coefficient vectors agree to within 1e-8. Report the fit in the original units as well",
       "Verify the geometry of the regression: the residual vector is orthogonal to every column of the design matrix and the residuals sum to zero",
       "Write a report that interprets each result, names one limitation (for example outliers, units or a rank-deficient design) and states which numbers were checked and how",
     ],
@@ -4113,7 +4237,7 @@ The Academy cannot inspect your files; use the milestones' checks and the test c
       {
         id: "data-and-tools",
         title: "Data loaded and plain-Python tools verified",
-        description: "Load the image as a 2-D float array and the table as a 2-D array. Write matmul, Gaussian elimination with Fractions and Gram–Schmidt, and test them before using them on real data.",
+        description: "Load the image as a 2-D float array and the table as a 2-D array. Write matmul, Gaussian elimination with Fractions and Gram–Schmidt, and test them before using them on real data. Convert NumPy arrays with .tolist() before passing them to your plain-Python functions: a Fraction built from a NumPy integer keeps a 64-bit numerator, which can overflow and give wrong answers.",
         checks: [
           "matmul on two random integer matrices equals NumPy's @ exactly",
           "Your elimination solver returns the exact Fraction solution of a 3 × 3 system you can check by substitution, and raises an error on a singular matrix",
@@ -4135,7 +4259,7 @@ The Academy cannot inspect your files; use the milestones' checks and the test c
         title: "Principal component analysis of the table",
         description: "Centre (and standardise if needed) the table, compute its SVD, and read off principal components and explained variance.",
         checks: [
-          "Column means of the centred matrix are all within 1e-12 of zero",
+          "Each column mean of the centred matrix is zero to within 1e-12 times the largest absolute value in the original column",
           "The variances σᵢ²/(n − 1) add up to the trace of the covariance matrix",
           "The first principal direction equals the top eigenvector of the covariance matrix up to sign (absolute dot product above 0.999999)",
           "A scatter plot of the first two scores is labelled with the percentage of variance each component explains",
@@ -4144,11 +4268,11 @@ The Academy cannot inspect your files; use the milestones' checks and the test c
       {
         id: "regression",
         title: "Least squares regression three ways",
-        description: "Build the design matrix with a column of ones, fit the model three ways and check the geometry of the solution.",
+        description: "Build the design matrix with a column of ones, fit the model three ways and check the geometry of the solution. Standardise the columns first: raw columns on very different scales make AᵀA ill-conditioned, and correct code can then miss these tolerances. To return to original units, multiply each slope by (standard deviation of the output) / (standard deviation of that input), then set the intercept to ȳ minus the sum of slope × input mean.",
         checks: [
-          "Normal equations, QR and lstsq coefficients agree to within 1e-8",
+          "On the standardised columns, normal equations, QR and lstsq coefficients agree to within 1e-8. A larger gap signals nearly dependent columns: check the rank and discuss it in the report",
           "The maximum absolute entry of Aᵀr is below 1e-8 times the largest entry of AᵀA",
-          "Your own Gaussian elimination solves the normal equations exactly in Fractions and matches the floating-point answer to 1e-9",
+          "Your own Gaussian elimination solves the same normal equations exactly in Fractions and matches the floating-point answer to 1e-9",
         ],
       },
       {
@@ -4185,7 +4309,7 @@ The Academy cannot inspect your files; use the milestones' checks and the test c
       },
       {
         name: "Plain-Python elimination matches NumPy",
-        steps: "Solve the normal equations with your Fraction-based solver, convert to float, and compare with `np.linalg.solve(A.T @ A, A.T @ b)`.",
+        steps: "For the standardised regression, pass `(A.T @ A).tolist()` and `(A.T @ b).tolist()` to your Fraction-based solver, convert the solution to float, and compare with `np.linalg.solve(A.T @ A, A.T @ b)`.",
         expected: "The largest absolute difference is below 1e-9.",
       },
     ],
@@ -4227,7 +4351,7 @@ The Academy cannot inspect your files; use the milestones' checks and the test c
     stretch: [
       "Implement a randomised SVD (multiply by a random matrix, orthonormalise with your Gram–Schmidt, then take a small SVD) and compare its error and speed with the full SVD",
       "Add ridge regression, minimising ‖Ax − b‖² + α‖x‖², by solving (AᵀA + αI)x = Aᵀb, and explain why the matrix is always invertible for α > 0",
-      "Compute PageRank for a small link graph you build from your own bookmarks or a wiki, using your power iteration code",
+      "Compute PageRank for a small link graph you build from your own bookmarks or a wiki, using your power iteration code (fill the column of any page with no outgoing links with 1/n first)",
     ],
   },
   final: {
@@ -4335,7 +4459,7 @@ The Academy cannot inspect your files; use the milestones' checks and the test c
         prompt: "Put the steps of fitting y ≈ c₀ + c₁t₁ + c₂t₂ by least squares in order.",
         items: [
           "Build the design matrix with a column of ones and columns t₁ and t₂",
-          "Check that the columns are linearly independent",
+          "Check that the columns are linearly independent, before computing any products",
           "Form AᵀA and Aᵀy",
           "Solve AᵀAx̂ = Aᵀy",
           "Compute the residuals y − Ax̂ and check they are orthogonal to the columns",

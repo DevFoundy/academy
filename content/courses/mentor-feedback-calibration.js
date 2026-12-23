@@ -89,7 +89,7 @@ You will practise through fictional case studies drawn from a coding bootcamp's 
     {
       title: "Fleiss's kappa (Wikipedia)",
       url: "https://en.wikipedia.org/wiki/Fleiss%27_kappa",
-      note: "A kappa statistic for more than two raters",
+      note: "A chance-corrected statistic for more than two raters, related to but different from Cohen's kappa",
     },
     {
       title: "Rubric (academic) (Wikipedia)",
@@ -250,13 +250,15 @@ None of these is wrong. Problems arise when you use one while believing you are 
 
 Many mentors notice a pattern: when a draft comes back with both a mark and comments, learners look at the mark first, and often look no further. A high mark suggests there is nothing to fix. A low mark can trigger disappointment that makes the comments hard to read. Either way, the comments do less work than you intended.
 
+Research gives this some support, with limits. A [meta-analysis by Koenka and colleagues](https://scholars.duke.edu/publication/1427115) (2021) found that learners who received grades had poorer achievement and less optimal motivation than learners who received comments. Compared with no feedback at all, grades helped achievement but harmed motivation. That is evidence about grades *compared with* comments. It does not prove that a grade beside a comment stops it being read, so check what happens with your own learners.
+
 A practical response is to **separate them in time**. Return comments on drafts without a mark, and ask the learner to act on them before any grade is given. Where your programme requires a grade at the same time, put the comments first and ask for a written response to them before the learner sees the grade.
 
 ## Worked example: a writing centre tutorial
 
 *The case studies in this course are fictional.* Halden University's Writing Centre employs postgraduate tutors to give feedback on undergraduate essays before submission. Amira, a second-year history student, brings a draft arguing that railway expansion changed rural labour.
 
-**First response.** Her tutor, Daniel, writes at the end: "Great effort! This is roughly a 2:1. Some paragraphs are a bit weak." Amira feels encouraged, changes a few words, and submits. Her final mark is lower than "roughly a 2:1", and she cannot tell which paragraphs were weak or why.
+**First response.** Her tutor, Daniel, writes at the end: "Great effort! This is roughly a 2:1. Some paragraphs are a bit weak." (A 2:1, or upper second, is the second-highest UK degree class.) Amira feels encouraged, changes a few words, and submits. Her final mark is lower than "roughly a 2:1", and she cannot tell which paragraphs were weak or why.
 
 Daniel's response contained praise ("Great effort"), a grade ("roughly a 2:1") and a vague judgement ("a bit weak"). It contained no goal, no evidence and no next step.
 
@@ -576,7 +578,7 @@ More comments do not mean more learning. A learner who receives twenty comments 
 - point out one thing to **keep doing**, with the reason.
 
 :::tip The "one pattern, not every instance" rule
-If the same problem appears eight times, comment fully on one instance, then write "the same issue appears in five other places; find and fix them". Finding them is useful practice, and your comment stays short.
+If the same problem appears eight times, comment fully on one instance, then write "the same issue appears in seven other places; find and fix them". Finding them is useful practice, and your comment stays short.
 :::
 
 ## Worked example: an apprenticeship progress review
@@ -922,7 +924,7 @@ In a writing centre, tutors can quote a sentence and name the criterion it does 
               options: [
                 "\"Thanks for checking. It's a small thing and the content is good, so let's not hold the merge up over headings.\"",
                 "\"Please read the style guide again more carefully, especially the parts about headings and structure, and make sure your document follows it.\"",
-                "\"Must fix: sections 2 and 4 put level-3 headings straight under the title, so the contents page skips a level. The style guide asks for level 2; change both.\"",
+                "\"Must fix: sections 2 and 4 put level-3 headings straight under the title. The style guide asks for level 2, or the contents page skips a level; change both.\"",
                 "\"No problem, I'll fix the heading levels myself before merging, so you don't need to change anything. Thanks for the contribution!\"",
               ],
               answer: 2,
@@ -943,7 +945,7 @@ In a writing centre, tutors can quote a sentence and name the criterion it does 
                 "Impact: why it matters",
                 "Action: what the learner should do next",
               ],
-              explain: "Starting with a located observation lets the learner find the issue. The criterion and impact explain why it matters, and the action gives the next step.",
+              explain: "Starting with a located observation lets the learner find the issue. The criterion and impact explain why it matters, and the action gives the next step. This order is the course's convention; what matters most is that the parts are there.",
             },
             {
               type: "single",
@@ -1740,7 +1742,7 @@ An anchor without notes invites raters to copy the wrong feature. Annotations sh
 3. **Sort by agreement.** Where all four mentors agreed, the project becomes a candidate *typical* anchor for that level and criterion. Where they split across a boundary, it becomes a candidate *boundary* anchor.
 4. **Discuss the boundaries.** For each split, the mentors read the descriptor aloud, point to evidence and agree a level. One discussion reveals that "edge cases" means different things to different mentors, so they add a definition to the rubric.
 5. **Annotate.** Each anchor gets notes in descriptor language, including why it is not one level higher or lower.
-6. **Test with a fresh rater.** A new mentor, who has not seen the discussion, scores the anchors using only the rubric and annotations. Her scores match on all but one, which prompts a clearer annotation.
+6. **Test with a fresh rater and fresh work.** A new mentor, who has not seen the discussion, gets the rubric and annotated anchors. She scores three projects from the pool that were not chosen as anchors. Her scores match the agreed levels on all but one criterion, which prompts a clearer annotation. Asking her to place the anchors themselves would prove nothing, because the annotations give the level away.
 7. **Store and date.** The anchors are stored with the rubric version and a review date, because a change to the brief can make an anchor misleading.
 
 ## Common mistakes
@@ -1782,9 +1784,9 @@ An apprenticeship team can keep annotated anchor portfolios for each competency.
               "Sort samples into candidate typical anchors (agreement) and boundary anchors (split decisions)",
               "Discuss each boundary case against the descriptors and agree a level",
               "Annotate each anchor in descriptor language, including why it is not a level higher or lower",
-              "Test the anchors with a rater who was not in the discussion, then store them with a version and review date",
+              "Have a rater who was not in the discussion use the anchors to score other work, then store them with a version and review date",
             ],
-            explain: "Consent and anonymisation come first. Independent scoring reveals which samples are typical and which sit on boundaries. Discussion settles the boundaries, annotation links the work to the descriptors, and a fresh-rater test checks that the anchors communicate the standard without the discussion.",
+            explain: "Consent and anonymisation come first. Independent scoring reveals which samples are typical and which sit on boundaries. Discussion settles the boundaries, annotation links the work to the descriptors, and a fresh rater scoring work that is not in the set checks that the anchors communicate the standard without the discussion.",
           },
           check: [
             {
@@ -2271,18 +2273,18 @@ Group drift is harder to see than individual drift, because the team still agree
 
 ## Detecting drift with control samples
 
-The simplest detection tool is a **control sample**: a piece of work whose level has already been agreed, often an anchor, mixed into the marking without being labelled.
+The simplest detection tool is a **control sample**: a piece of work whose level has already been agreed, mixed into the marking without being labelled. The raters being checked must not have seen it before. If they remember an anchor or a sample they discussed, their score tests memory, not their standard.
 
 - **During a session**, include one or two control samples in each batch. If a rater scores a known level 3 as a 2 late in the day, that is a signal to take a break or re-read the anchors.
 - **Between sessions**, rescore a few samples from an earlier session. If today's scores differ from the earlier ones, the standard has moved.
-- **Across terms**, have the team score last year's anchors again. If the team now places a level 3 anchor at level 2, the team has drifted, or the anchors no longer fit the brief. Either way, it needs discussion.
+- **Across terms**, have the team score a few pieces from last year with their agreed levels hidden. If the team now places a level 3 piece at level 2, the team has drifted, or the piece no longer fits the brief. Either way, it needs discussion. A match proves less if raters remember the piece.
 
 ## Worked example: three weeks of lab reports
 
 *Fictional case.* At Halden University, six teaching assistants mark 300 first-year computing lab reports over three weeks, using a four-level analytic rubric. The module convenor, Dr Okafor, plans for drift from the start.
 
-1. **Before marking.** All six mark the same five reports independently, discuss them against the anchors, and record agreed levels. These five become control samples.
-2. **During marking.** Each assistant's batches of twenty include one control sample, chosen at random and not labelled. Assistants record how long they have been marking when they score each batch.
+1. **Before marking.** All six mark the same five reports independently, discuss them against the anchors, and record agreed levels. Separately, Dr Okafor and two experienced markers agree levels for five other reports that the assistants have not seen. These become the control samples.
+2. **During marking.** Each assistant has 50 reports, in five batches of ten. One control sample is added to each batch, not labelled, and nobody gets the same one twice. Assistants record how long they have been marking when they score each batch.
 3. **Week 1 check.** One assistant, Lucas, scores a control sample agreed at level 3 as level 2 at the end of a four-hour session, and another agreed at level 3 correctly at the start of the next. He switches to two-hour sessions with a break.
 4. **Week 2 check.** All six assistants score the "analysis" criterion of two controls one level higher than agreed. In discussion, they realise that after many reports with no analysis at all, any analysis has started to look good. They re-read the level 2 and 3 anchors and rescore the week 2 reports on that criterion.
 5. **After marking.** Each assistant rescores five reports from their first batch. Scores mostly match, and the changes that do appear are recorded in the calibration log.
@@ -2290,7 +2292,8 @@ The simplest detection tool is a **control sample**: a piece of work whose level
 ## Common mistakes
 
 - **Calibrating once and assuming it lasts.** A single calibration at the start of a long marking period controls the start, not the end.
-- **Treating high agreement as proof of accuracy.** A team can drift together. Check against fixed anchors, not just against each other.
+- **Treating high agreement as proof of accuracy.** A team can drift together. Check against unfamiliar work with agreed levels, not just against each other.
+- **Using a control that raters remember.** An anchor they have studied, or a sample they discussed, will look stable even if their standard has moved.
 - **Ignoring fatigue.** Long sessions are a predictable cause of drift. Plan breaks and shorter sessions rather than relying on willpower.
 - **Changing the standard silently.** Sometimes a team rightly decides that a descriptor needs reinterpreting. That is a decision, not drift, but only if it is discussed, recorded in the log and applied to all work, including work already marked.
 
@@ -2312,7 +2315,7 @@ Drift matters wherever judgements are spread over time: apprenticeship assessors
             },
             {
               term: "Control sample",
-              definition: "A piece of work with an agreed level, mixed unlabelled into marking to check whether raters' standards have moved.",
+              definition: "A piece of work with an agreed level that raters have not seen before, mixed unlabelled into marking to check whether their standards have moved.",
             },
           ],
           exercise: {
@@ -2329,13 +2332,13 @@ Drift matters wherever judgements are spread over time: apprenticeship assessors
 - Specific, plausible effects linked to circumstances ("I'm more lenient with learners I have mentored for a long time"; "I get harsher after two hours"), not a generic list.
 - A real source of evidence, or a concrete plan to gather it, such as rescoring five earlier pieces blind or comparing scores on shared samples.
 - Procedures that match the effects: criterion-by-criterion scoring for halo, anchors at the extremes for central tendency, breaks and control samples for drift, anonymising or second marking for expectation and similarity effects.
-- A team-level drift check that compares against fixed anchors or control samples, not just against each other.
+- A team-level drift check that compares against work with fixed, agreed levels that raters do not already know, not just against each other.
 
 **Mini-rubric**
 
 | Level | Description |
 |---|---|
-| Strong | Names specific effects and circumstances, identifies evidence, matches each effect to a procedure, and proposes an anchor-based team drift check |
+| Strong | Names specific effects and circumstances, identifies evidence, matches each effect to a procedure, and proposes a team drift check against agreed levels |
 | Developing | Names effects but gives generic safeguards ("be more careful"), or relies only on peer agreement to detect drift |
 | Not yet | Claims to have no rater effects, or lists effects without safeguards |
 
@@ -2344,7 +2347,7 @@ Drift matters wherever judgements are spread over time: apprenticeship assessors
 - Likely effects: expectation effects with apprentices I have visited many times; harsher scoring at the end of long sign-off days.
 - Evidence: rescore three portfolios I signed off last quarter without looking at my original decisions; compare with a colleague's second marking.
 - Procedures: second marking of a sample for apprentices I have known longest; no more than three portfolios per session, with an anchor review at the start of each.
-- Team drift check: each quarter, all assessors score two anchor portfolios unlabelled, and we compare with the agreed levels.`,
+- Team drift check: each quarter, all assessors score two unlabelled portfolios they have not seen before. The quality lead and an assessor from another team have already agreed the levels, and we compare.`,
           },
           check: [
             {
@@ -2364,7 +2367,7 @@ Drift matters wherever judgements are spread over time: apprenticeship assessors
                 "High agreement shows mentors agree with each other, not with the standard. Replacing the anchor without discussion may lock in an unintended shift.",
                 "Drift is usually gradual and shared, not one person's fault. Looking for someone to blame makes mentors defensive.",
               ],
-              explain: "Group drift hides behind high agreement. Scoring fixed anchors is how you detect it, and the response is a recorded team decision.",
+              explain: "Group drift hides behind high agreement. Scoring work with a fixed, agreed level is how you detect it, and the response is a recorded team decision.",
             },
             {
               type: "single",
@@ -2382,13 +2385,13 @@ Drift matters wherever judgements are spread over time: apprenticeship assessors
                 "A single senior rater's score is not an agreed level, and seniority does not guarantee accuracy.",
                 "Correct. Because its level is already agreed, a different score signals drift.",
               ],
-              explain: "Control samples are known-level pieces of work used to check whether raters' standards have moved during or between sessions.",
+              explain: "Control samples are pieces of work with agreed levels, unfamiliar to the raters being checked, used to check whether raters' standards have moved during or between sessions.",
             },
           ],
           takeaways: [
             "Drift is gradual and invisible from inside, so plan to detect it.",
-            "Group drift hides behind high agreement; check against fixed anchors.",
-            "Use control samples, shorter sessions and rescoring to catch drift early.",
+            "Group drift hides behind high agreement; check against work with fixed, agreed levels.",
+            "Use control samples that raters have not seen, shorter sessions and rescoring to catch drift early.",
             "A deliberate reinterpretation is a decision, not drift, if it is discussed, recorded and applied to all work.",
           ],
         },
@@ -2479,11 +2482,11 @@ Drift matters wherever judgements are spread over time: apprenticeship assessors
           {
             type: "short",
             prompt: "A colleague argues: \"We don't need to recalibrate mid-term. Our agreement scores have stayed high all term.\" In three or four sentences, explain what this argument misses and what you would do.",
-            modelAnswer: "High agreement shows that mentors are consistent with each other, not that they are still applying the original standard. A whole team can drift together, for example by informally reinterpreting a descriptor or adapting to a strong or weak cohort. To check, I would have the team score a few anchors or control samples with agreed levels, unlabelled, and compare with those levels. If the team has shifted, we would discuss why, record the decision and recalibrate.",
+            modelAnswer: "High agreement shows that mentors are consistent with each other, not that they are still applying the original standard. A whole team can drift together, for example by informally reinterpreting a descriptor or adapting to a strong or weak cohort. To check, I would have the team score a few unlabelled control samples they have not seen before, and compare with the agreed levels. If the team has shifted, we would discuss why, record the decision and recalibrate.",
             keyPoints: [
               "Agreement measures consistency between raters, not accuracy against the standard",
               "Group drift can happen while agreement stays high",
-              "Check against fixed anchors or control samples with agreed levels",
+              "Check against unfamiliar control samples with agreed levels",
               "Discuss and record any shift, then recalibrate",
             ],
           },
@@ -2575,7 +2578,7 @@ Writing centres use calibration to align tutors' advice before term. Bootcamps c
               "Prepare anonymised samples covering the full range, plus the rubric and anchors",
               "Each rater scores every sample independently, with a reason pointing to evidence",
               "Reveal all scores simultaneously",
-              "Measure agreement before discussion",
+              "Measure agreement from the revealed scores, before discussion",
               "Discuss the largest disagreements first, with reference to evidence and descriptors",
               "Agree levels, clarifications and new anchors",
               "Rescore comparable samples independently and measure agreement again",
@@ -2683,7 +2686,20 @@ Step by step:
 
 ## Three or more raters
 
-With more than two raters, compare every **pair** and pool the comparisons. Three raters form three pairs (A–B, A–C, B–C). With six samples, that is 3 × 6 = 18 comparisons. Suppose A–B agree exactly on 4 samples, A–C on 3 and B–C on 5. Average pairwise exact agreement is (4 + 3 + 5) ÷ 18 = 12 ÷ 18, about **67%**. Do the same for adjacent agreement. You can also report how many samples had **all raters** at the same level, which is a stricter measure.
+With more than two raters, compare every **pair** and pool the comparisons. Three raters form three pairs (A–B, A–C, B–C), so six samples give 3 × 6 = 18 comparisons per criterion. Here are three mentors' levels, in the order A, B, C:
+
+| Sample | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Testing | 3, 3, 3 | 2, 2, 2 | 4, 4, 4 | 2, 2, 3 | 1, 2, 2 | 1, 3, 3 |
+| Clarity | 2, 2, 2 | 3, 3, 2 | 4, 3, 3 | 1, 1, 1 | 2, 3, 4 | 3, 3, 3 |
+| Total difference | 0 | 2 | 2 | 2 | 6 | 4 |
+
+1. **Exact, testing.** A–B match on 4 samples, A–C on 3 and B–C on 5: 12 ÷ 18, about **67%**.
+2. **Adjacent, testing.** Only two comparisons are more than one level apart (A–B and A–C on sample 6): 16 ÷ 18, about **89%**.
+3. **Clarity.** Exact is 11 ÷ 18, about 61%. Adjacent is 17 ÷ 18, about 94%.
+4. **Overall.** Pool both criteria: exact (12 + 11) ÷ 36, about **64%**; adjacent (16 + 17) ÷ 36, about **92%**.
+5. **All raters agree.** On testing, samples 1, 2 and 3: 3 of 6. This is a stricter measure.
+6. **What to discuss first.** The bottom row adds the differences for every pair on both criteria. Sample 5 comes first, then sample 6.
 
 Four raters form six pairs and five raters form ten. The general rule is n × (n − 1) ÷ 2 pairs for n raters.
 
@@ -2850,7 +2866,7 @@ Kappa can look surprisingly low when almost all work falls into one category. Su
 
 ### Beyond two raters and two categories
 
-For ordered levels (1 to 4), a **weighted kappa** gives partial credit for near misses, so a 2-versus-3 disagreement counts less than a 1-versus-4. For more than two raters, **Fleiss' kappa** extends the idea. For most mentor teams, pairwise percentage agreement plus one carefully explained kappa for the key decision is enough.
+For ordered levels (1 to 4), a **weighted kappa** gives partial credit for near misses, so a 2-versus-3 disagreement counts less than a 1-versus-4. For more than two raters, **Fleiss' kappa** is a related statistic that also corrects for chance. It uses pooled category rates, so it is not simply Cohen's kappa for more people, and it ignores the order of levels. For most mentor teams, pairwise percentage agreement plus one carefully explained kappa for the key decision is enough.
 
 ## Common mistakes
 
@@ -3245,7 +3261,7 @@ Strong reactions are normal, particularly when work is tied to someone's identit
 - **Offer a pause.** "Shall we stop here and pick up tomorrow? The feedback will keep." A learner who is overwhelmed cannot process detail.
 - **Follow up.** Send a short written summary, and check in.
 
-If a learner's distress seems out of proportion, persistent or linked to things beyond the work, you are not their counsellor. Notice, be kind, and signpost to the support your organisation offers (Module 7).
+If a learner's distress seems out of proportion, persistent or linked to things beyond the work, you are not their counsellor. Notice, be kind, and signpost to the support your organisation offers. If anything suggests that they or someone else may be at risk of harm, tell your designated safeguarding person the same day, and contact the emergency services first if there is immediate danger (Module 7).
 
 ## Worked example: a new graduate pushes back
 
@@ -3369,10 +3385,10 @@ Open-source maintainers face pushback in public review threads, apprenticeship a
               feedback: [
                 "Yes. Reassure the person, not the work.",
                 "Yes. A learner who is overwhelmed cannot take in detail, and the feedback will keep.",
-                "Yes. Notice and signpost; you are not their counsellor.",
+                "Yes. Notice and signpost; you are not their counsellor. If they may be at risk of harm, also tell your designated person the same day.",
                 "No. Retracting the feedback to ease the moment removes the problem from the conversation, not from the work.",
               ],
-              explain: "Acknowledge emotion, offer a pause, reassure the person without retracting the feedback, and signpost to support when distress goes beyond the work.",
+              explain: "Acknowledge emotion, offer a pause, reassure the person without retracting the feedback, and signpost to support when distress goes beyond the work. A possible risk of harm goes to your designated person the same day.",
             },
           ],
           takeaways: [
@@ -3677,7 +3693,7 @@ The assessor, Grace, recognises a dual relationship. It cannot be avoided, becau
 3. **Add an independent check.** For portfolio evidence that relies on Marta's witness statements, Grace asks for supporting artefacts (tickets, commits) and second-marks a sample.
 4. **Give Leon another route.** Grace tells Leon he can raise concerns about his mentoring directly with her, without going through Marta.
 
-Six months later, Leon tells Grace that he had been reluctant to admit difficulties in mentoring sessions in case it affected his performance review. The separate route meant the problem was caught early.
+Six weeks later, Leon tells Grace that he had been reluctant to admit difficulties in mentoring sessions in case it affected his performance review. The separate route meant the problem was caught early.
 
 ## Common mistakes
 
@@ -3803,7 +3819,7 @@ Bootcamps whose mentors work for hiring partners, open-source projects where mai
 You cannot promise absolute confidentiality. Most mentoring programmes expect mentors to share some information:
 
 - **Progress information** with programme staff, such as whether a learner is on track.
-- **Concerns about safety**, for the learner or others, with the person your organisation designates (next lesson).
+- **Concerns about safety**, for the learner or others, with the person your organisation designates, the same day (next lesson).
 - **Information the law requires you to share**, which varies by country and setting.
 
 What you should keep private is everything else: personal details shared in confidence, a learner's opinions about others, and anything not needed by the people you share with. The principle is **need to know**: share the minimum necessary, with the people who need it, for a legitimate purpose.
@@ -3812,7 +3828,7 @@ What you should keep private is everything else: personal details shared in conf
 
 Learners should hear the limits *before* they disclose anything, not afterwards. A short statement at the first meeting works:
 
-> "What we talk about stays between us, with two exceptions. I share your progress with the programme team so they can support you. And if I'm worried that you or someone else might be at risk of harm, I have to pass that on to the person responsible for safeguarding. If that ever happens, I'll tell you first wherever I can."
+> "I keep what you tell me private where I can, but I can't promise to keep it secret. There are three things I have to share. I share your progress with the programme team so they can support you. If I'm worried that you or someone else might be at risk of harm, I pass that on the same day to the person responsible for safeguarding. And I have to share anything the law requires me to. I'll tell you first if it's safe to do so and doesn't delay getting help."
 
 ## Records and calibration
 
@@ -3835,16 +3851,17 @@ Where and when you communicate is also a boundary.
 
 A volunteer, Jonah, receives a friend request on a personal social media account from Amy, a 15-year-old member, followed by a message: "Can I message you here? It's easier. I have a question about my game but also something else I don't want to say in the group."
 
-1. **He does not accept the request or reply on the personal account.**
-2. **He tells the club coordinator the same day**, as the policy asks, including the "something else" phrase.
-3. **At the next session,** with the coordinator's agreement, Jonah tells Amy in a quiet but visible corner of the room: "I can't chat on my personal account, it's a club rule that keeps everyone safe. I'm happy to help with your game here or in the club chat. You mentioned something else. If you want to talk about it, I or Sam, our coordinator, will listen, and I'll explain what we'd have to do with anything worrying."
-4. **The coordinator records the contact** and decides with the club's safeguarding lead whether any follow-up is needed.
+1. **He does not accept the request or reply on the personal account.** He keeps the message, because its exact words matter.
+2. **He tells the club's safeguarding lead and the coordinator, Sam, the same day**, including the "something else" phrase. He does not wait to find out what it means. If the message had suggested that anyone was in immediate danger, he would have contacted the emergency services first.
+3. **The safeguarding lead decides the response that day.** She records the contact and decides who will speak to Amy, how soon and by which approved route. Nobody mentions the "something else" in the group chat.
+4. **Amy hears back that day.** The lead first checks that the contact number in the club's records is safe to use. She and Sam then phone Amy together and log the call, so it is not private one-to-one contact. Sam thanks Amy and offers a time to talk before Saturday. He explains that he can't promise to keep a worry about safety secret. The lead also decides whether and when to tell a parent or carer, because that is not always safe.
+5. **At the next session,** Jonah tells Amy in a quiet but visible corner of the room: "I can't chat on my personal account. It's a club rule that keeps everyone safe. I'm happy to help with your game here or in the club chat."
 
-Amy asks her game question in the club chat. Some weeks later she speaks to the coordinator about the other matter, which is handled under the club's safeguarding procedure.
+Amy asks her game question in the club chat. She tells Sam about the other matter when they talk, and he passes it to the safeguarding lead the same day.
 
 ## Common mistakes
 
-- **Promising secrecy.** "This stays between us, I promise" is a promise you may have to break, which damages trust more than an honest explanation.
+- **Promising secrecy.** "This stays between us" is a promise you may have to break, which damages trust more than an honest explanation.
 - **Explaining limits only after a disclosure.** Learners should hear the limits before they decide what to share.
 - **Oversharing in team meetings.** Calibration and mentor meetings need learners' work, not their life stories.
 - **Drifting onto personal channels.** It usually starts with convenience. Keep contact on approved platforms.
@@ -3872,16 +3889,16 @@ Online cohorts, apprenticeships, writing centres and open-source mentoring schem
             prompt: `Write the agreement you would give a learner at your first mentoring meeting. Check your organisation's policy first, if it has one.
 
 1. A confidentiality statement in plain language: what stays private, what you share, with whom, and why.
-2. What you will do if you ever have to share something, including telling the learner first wherever possible.
+2. What you will do if you ever have to share something, including telling the learner first where that is safe and does not delay a safety concern.
 3. The channels you will use, and the ones you will not.
 4. Your response times and availability.
 5. Any additional rules if you mentor children or young people.
 6. One sentence on how you will handle learners' work and stories in team calibration meetings.`,
             guidance: `**What a strong answer contains**
 
-- A statement a learner could understand in one reading, with no promise of absolute secrecy.
-- Named exceptions: progress sharing with the programme, safety concerns passed to a designated person, and legal obligations, described without claiming one country's law applies everywhere.
-- A commitment to tell the learner before sharing wherever it is safe and possible.
+- A statement a learner could understand in one reading, with no promise of secrecy.
+- Named exceptions: progress sharing with the programme, safety concerns passed to a designated person the same day, and legal obligations, described without claiming one country's law applies everywhere.
+- A commitment to tell the learner before sharing, where that is safe and does not delay a safety concern.
 - Specific approved channels and an explicit list of channels you will not use, such as personal phone numbers or social media.
 - Realistic response times that protect your own time.
 - For work with minors: no private one-to-one messaging, use of group or logged channels, and reference to your organisation's policy and the law where you work.
@@ -3893,11 +3910,11 @@ Online cohorts, apprenticeships, writing centres and open-source mentoring schem
 |---|---|
 | Strong | Plain-language statement with clear limits, specific channels and times, minors' rules where relevant, and a calibration privacy commitment, all aligned with organisational policy |
 | Developing | Clear on some limits but vague on channels or times, or omits calibration |
-| Not yet | Promises total confidentiality, or uses personal channels |
+| Not yet | Promises secrecy, leaves out safety concerns, or uses personal channels |
 
 **Sample answer outline (online bootcamp mentor)**
 
-- "What you tell me stays between us, except that I share your progress with the programme team, and if I'm worried about your safety or someone else's, I'll pass that to our welfare lead. I'll tell you first if I can."
+- "I keep what you tell me private where I can, but I can't promise to keep it secret. I share your progress with the programme team. If I'm worried about your safety or someone else's, I'll pass that to our welfare lead the same day. I also have to share anything the law requires me to. I'll tell you first if that's safe and doesn't delay getting help."
 - Channels: the bootcamp's chat workspace and video tool; not my phone, not personal social media.
 - Times: weekdays 9 to 5; replies within one working day.
 - Calibration: I share only anonymised work, with your permission, and never your personal circumstances.`,
@@ -3927,22 +3944,22 @@ Online cohorts, apprenticeships, writing centres and open-source mentoring schem
               prompt: "A 14-year-old member of your coding club asks to message you on a personal messaging app. What should you do?",
               options: [
                 "Agree, as long as you both talk only about coding and keep the conversation professional at all times",
-                "Decline, explain you only use the club's approved group channels, and tell the coordinator",
+                "Decline, explain you only use the club's approved group channels, and tell the coordinator the same day",
                 "Ignore the request and say nothing to anyone, so that it doesn't become a bigger issue",
                 "Agree, but delete the messages afterwards so that nothing personal is kept on your own phone",
               ],
               answer: 1,
               feedback: [
                 "Private one-to-one channels with a minor are a safeguarding risk whatever the topic, and most organisations forbid them.",
-                "Correct. Approved, visible channels protect the young person and you, and the coordinator can decide, under your organisation's policy, whether anything else is needed.",
+                "Correct. Approved, visible channels protect the young person and you, and the coordinator can act quickly if anything else is needed. If the request hints at a worry, tell the safeguarding lead that day too.",
                 "Ignoring it leaves the young person without a clear answer and leaves the organisation unaware of a possible concern.",
                 "Deleting messages removes the record that protects everyone and makes the contact look secretive.",
               ],
-              explain: "With children and young people, keep contact on approved, visible channels and tell the responsible person about requests to move elsewhere.",
+              explain: "With children and young people, keep contact on approved, visible channels and tell the responsible person the same day about requests to move elsewhere.",
             },
           ],
           takeaways: [
-            "Never promise absolute confidentiality; explain its limits before learners disclose.",
+            "Never promise secrecy; explain the limits of confidentiality before learners disclose.",
             "Share on a need-to-know basis, and follow your organisation's policy and the law where you work.",
             "Use approved channels and agreed response times; avoid private one-to-one messaging with minors.",
             "Keep learners' personal circumstances out of calibration, and anonymise work samples.",
@@ -3959,7 +3976,7 @@ Online cohorts, apprenticeships, writing centres and open-source mentoring schem
           body: `Mentoring builds trust, and trust means that learners sometimes tell mentors about serious things: abuse, exploitation, self-harm, threats or a situation that makes them unsafe. These are **safeguarding concerns**. The Supporting Struggling Learners course covers safeguarding in general. This lesson covers what is specific to mentoring, and the effect such work can have on you.
 
 :::warning Policies and laws differ
-What counts as a safeguarding concern, who you must tell and how quickly, and the differences between children and adults, all depend on your organisation and your country. Follow your organisation's policy and the law where you work. If your organisation has no policy, ask who is responsible before you start mentoring.
+What counts as a safeguarding concern, who you must tell and how quickly, and the differences between children and adults, all depend on your organisation and your country. Follow your organisation's policy and the law where you work. If your organisation has no policy, ask who is responsible before you start mentoring. Whatever the policy says, never leave a possible concern about a child until the next day.
 :::
 
 ## Your role: notice, listen, record, refer
@@ -3971,17 +3988,18 @@ A mentor is not an investigator, counsellor or diagnostician. Your job is to:
 - **Record** what you saw and heard, factually.
 - **Refer** to the designated person (often called a safeguarding lead or welfare officer) through your organisation's procedure.
 
-You do not need to be certain. If you are worried, pass it on. The designated person decides what happens next.
+You do not need to be certain. If you are worried, pass it on the same day. The designated person decides what happens next. If you cannot reach them, or the concern is about them, contact their deputy, your local child or adult protection service, or the police that day.
 
 ## Responding to a disclosure
+
+**At any point, if someone is in immediate danger, contact the emergency services first.** Then tell the designated person. Otherwise:
 
 1. **Stay calm and listen.** Let the learner speak. Do not interrupt or press for detail.
 2. **Do not investigate.** Avoid leading questions ("Did he hit you?"). If you need to clarify, use open prompts such as "Tell me more" or "What happened next?", and keep them few.
 3. **Reassure without promising.** "You were right to tell me." Do not promise secrecy or outcomes you cannot guarantee.
 4. **Explain what happens next.** "I need to pass this on to our safeguarding lead, who can help. I'll tell you what I'm doing."
-5. **Act on immediate danger.** If someone is in immediate danger, contact the emergency services as your policy directs.
-6. **Record promptly.** Write down what was said, in the learner's own words where possible, with the date, time and what you did. Record facts, not your interpretations.
-7. **Refer the same day,** or within the time your policy sets, through the official route. Do not discuss it with other mentors or in calibration meetings.
+5. **Record promptly.** Write down what was said, in the learner's own words where possible, with the date, time and what you did. Record facts, not your interpretations. Do not let writing it up delay the referral.
+6. **Refer the same day,** or sooner if your policy says so, through the official route. Do not discuss it with other mentors or in calibration meetings.
 
 ## Worked example: a disclosure in an apprenticeship review
 
@@ -3989,7 +4007,7 @@ You do not need to be certain. If you are worried, pass it on. The designated pe
 
 Grace stays calm and says, "Thank you for telling me. That sounds really hard." She does not ask who made the threat or press for detail. She asks, "Are you safe right now?" Leon says he is, for tonight.
 
-She explains: "I need to pass this on to our safeguarding lead so we can get you the right support. I won't share it more widely than that." Leon agrees.
+She explains: "I need to pass this on to our safeguarding lead so we can look at what support you need. I'll only tell them. They may need to involve other people to keep you safe, and they'll talk to you about that where they can." Leon agrees. Under Brightwater's policy, Grace would have to refer it even if he did not.
 
 Straight after the call, Grace writes down what Leon said in his words, the time and what she told him. She calls the safeguarding lead within the hour, as Brightwater's policy requires, and submits the written record. The lead contacts Leon that afternoon and puts him in touch with support services. Grace's role from then on is to support his learning, including agreeing extensions, and to pass on any further concerns.
 
@@ -4005,7 +4023,7 @@ Hearing difficult disclosures, supporting struggling learners and carrying many 
 ## Common mistakes
 
 - **Investigating.** Asking for details or questioning others can harm the learner and any later process.
-- **Waiting for certainty.** Holding back because you are "not sure it's serious enough" can leave someone at risk. Refer and let the designated person judge.
+- **Waiting for certainty.** Holding back because you are "not sure it's serious enough" can leave someone at risk. Refer the same day and let the designated person judge.
 - **Diagnosing.** Saying "I think you're depressed" is outside your role. Notice, be kind and signpost.
 - **Carrying it alone.** Keeping a disclosure to yourself out of loyalty helps no one and can harm you.
 
@@ -4029,16 +4047,16 @@ Bootcamp mentors, apprenticeship assessors, writing centre tutors and open-sourc
           exercise: {
             type: "order",
             title: "Respond to a disclosure",
-            prompt: "A learner discloses during a mentoring session that they are being harmed. No one is in immediate danger. Put a mentor's response in a sensible order. (If anyone is in immediate danger, contacting emergency services as your policy directs comes first.)",
+            prompt: "A learner discloses during a mentoring session that they are being harmed. No one is in immediate danger. Put a mentor's response in a sensible order. (If anyone is in immediate danger, contacting the emergency services comes first.)",
             items: [
               "Stay calm and listen without interrupting or pressing for detail",
               "Reassure them that they were right to tell you, without promising secrecy",
               "Explain that you need to pass it to the designated person, and what will happen next",
               "Write down what was said, in their words, with the date, time and what you did",
-              "Refer to the designated person through your organisation's procedure, within the time it sets",
+              "Refer to the designated person through your organisation's procedure, the same day",
               "Seek a debrief or support for yourself, without sharing details beyond the procedure",
             ],
-            explain: "Listening comes first, so the learner can say what they need to. Reassurance without false promises keeps trust. Explaining next steps prepares them for the referral. A prompt factual record supports the designated person, and the referral puts the concern where it can be acted on. Looking after yourself afterwards is part of doing this work sustainably.",
+            explain: "Listening comes first, so the learner can say what they need to. Reassurance without false promises keeps trust. Explaining next steps prepares them for the referral. A prompt factual record supports the designated person, and the same-day referral puts the concern where it can be acted on. Looking after yourself afterwards is part of doing this work sustainably.",
           },
           check: [
             {
@@ -4056,9 +4074,9 @@ Bootcamp mentors, apprenticeship assessors, writing centre tutors and open-sourc
                 "Investigating is not your role. Detailed questioning can distress the learner and harm any later process.",
                 "This is advice and practical help outside your role, and acting on it without specialist support could increase the learner's risk.",
                 "You may leave someone at risk, and if you later need to share it, you will have broken a promise. Policies on adults differ, so check yours, but never promise secrecy before you know what you will hear.",
-                "The learner is heard, thanked and not judged, and the concern reaches the designated person, who is trained to help. Being honest about what you must do keeps as much trust as possible. Whether and how the learner is supported then depends on your organisation's procedure and the law where you work.",
+                "The learner is heard, thanked and not judged, and the concern reaches the designated person the same day. If they are not safe now, emergency services come first. Being honest about what you must do keeps as much trust as possible. Whether and how the learner is supported then depends on your organisation's procedure and the law where you work.",
               ],
-              explain: "Notice, listen, record and refer. Do not promise secrecy, investigate or advise beyond your role; follow your organisation's policy and the law where you work.",
+              explain: "Notice, listen, record and refer the same day. If anyone is in immediate danger, contact the emergency services first. Do not promise secrecy, investigate or advise beyond your role; follow your organisation's policy and the law where you work.",
             },
             {
               type: "multi",
@@ -4081,7 +4099,8 @@ Bootcamp mentors, apprenticeship assessors, writing centre tutors and open-sourc
           ],
           takeaways: [
             "Your safeguarding role is to notice, listen, record and refer, not to investigate or diagnose.",
-            "Never promise secrecy; explain what you will do and refer through the official route.",
+            "Never promise secrecy; explain what you will do and refer through the official route the same day.",
+            "If anyone is in immediate danger, contact the emergency services first.",
             "Follow your organisation's policy and the law where you work, and know your designated person in advance.",
             "Protect your own wellbeing with debriefs, time boundaries and a clear sense of scope.",
           ],
@@ -4160,9 +4179,9 @@ Bootcamp mentors, apprenticeship assessors, writing centre tutors and open-sourc
               "Investigating is not the mentor's role and can cause harm.",
               "Correct. The designated person decides what happens next.",
               "Safeguarding concerns may need to be passed on without consent, depending on policy and law.",
-              "If you are worried, refer; the designated person judges seriousness.",
+              "If you are worried, refer the same day; the designated person judges seriousness.",
             ],
-            explain: "Mentors notice, listen, record and refer. They do not investigate or decide alone whether a concern is serious enough.",
+            explain: "Mentors notice, listen, record and refer the same day. They do not investigate or decide alone whether a concern is serious enough.",
           },
           {
             type: "order",
@@ -4179,9 +4198,9 @@ Bootcamp mentors, apprenticeship assessors, writing centre tutors and open-sourc
           {
             type: "short",
             prompt: "A new volunteer mentor asks why they should not just promise learners total confidentiality, since it would make learners trust them more. In three or four sentences, explain your answer.",
-            modelAnswer: "A promise of total confidentiality is one you may have to break, for example if a learner discloses that they or someone else is at risk, or when the programme needs progress information. Breaking a promise does more damage to trust than explaining the limits honestly at the start. Learners who know the limits can choose what to share, and if you do have to pass something on, they are not betrayed. The details depend on your organisation's policy and the law where you work, so check them before you start.",
+            modelAnswer: "A promise of total confidentiality is one you may have to break, for example if a learner discloses that they or someone else is at risk, when the programme needs progress information, or when the law requires you to share something. Breaking a promise does more damage to trust than explaining the limits honestly at the start. Learners who know the limits can choose what to share, and if you do have to pass something on, they are not betrayed. The details depend on your organisation's policy and the law where you work, so check them before you start.",
             keyPoints: [
-              "You may have to share safeguarding concerns or progress information",
+              "You may have to share safeguarding concerns, progress information or anything the law requires",
               "Breaking a promise damages trust more than honest limits",
               "Explaining limits first lets learners make informed choices",
               "Follow your organisation's policy and the law where you work",
@@ -4215,7 +4234,7 @@ New mentors bring standards from elsewhere: their own education, a previous empl
 2. **Study the annotated anchors,** typical and boundary, for each level.
 3. **Score a practice set** of samples whose levels the team has already agreed, independently, then compare with the agreed levels and discuss every difference with an experienced mentor.
 4. **Co-mark live work.** The new mentor and an experienced mentor score the same live submissions independently and compare before results are released.
-5. **Readiness check.** The new mentor scores a fresh set of agreed samples. The team decides in advance what counts as ready, for example: most scores match the agreed level, none are two or more levels away, and every pass/not yet decision is correct. Set this locally; there is no universal threshold.
+5. **Readiness check.** The new mentor scores a fresh set of agreed samples. The team decides in advance what counts as ready, for example: on each criterion, most scores match the agreed level, none are two or more levels away, and every pass/not yet decision is correct. Set this locally; there is no universal threshold.
 6. **Independent scoring with second marking,** of all or most of the new mentor's work at first, tapering as agreement is shown.
 7. **Join regular calibration** with the whole team.
 
@@ -4240,10 +4259,10 @@ Recalibration sessions can be shorter than the first: five or six samples, chose
 1. **She writes down what was informal.** The calibration log from two years of sessions becomes a short "how we read the rubric" document, with links to anchors.
 2. **She builds a practice set.** Ten past projects with agreed levels on all four criteria, permissions confirmed and anonymised.
 3. **She pairs each new mentor with an original mentor** for co-marking during their first capstone round.
-4. **She agrees a readiness check with the team** before anyone takes it: on ten fresh agreed samples, no score two or more levels from the agreed level, and every pass/not yet decision correct.
+4. **She agrees a readiness check with the team** before anyone takes it: on ten fresh agreed samples, at least eight of the ten scores on each criterion at the agreed level (a figure this team chose), no score two or more levels away, and every pass/not yet decision correct.
 5. **She schedules recalibration** before each capstone round, using five samples, at least two of them boundary cases from the previous round.
 
-In the first round, two of the ten new mentors do not meet the readiness check. Both have a pattern: they score testing one level higher than agreed. Their co-marking partners walk them through the testing anchors, and both meet the check two weeks later. Without the check, their lenient testing scores would have reached learners.
+In the first round, two of the ten new mentors do not meet the readiness check. Both have a pattern: they score testing one level higher than agreed on most samples. Their co-marking partners walk them through the testing anchors, and both meet the check two weeks later. Without the check, their lenient testing scores would have reached learners.
 
 ## Common mistakes
 
@@ -4347,7 +4366,7 @@ Universities onboarding new teaching assistants each term, apprenticeship provid
 |---|---|
 | Each mentor's distribution of levels, compared with the team's | Severity, leniency, central tendency |
 | Pass/not yet rates by mentor | Leniency or severity at the decision that matters most |
-| Scores on unlabelled control samples over time | Individual and group drift |
+| Scores on unlabelled, unfamiliar control samples over time | Individual and group drift |
 | Exact and adjacent agreement in second marking, by criterion | Criteria that need clarifying |
 | A sample of written comments checked against the feedback guide | Whether feedback quality is holding up |
 | Learner queries or appeals, by mentor and criterion | Places where results or feedback are unclear |
@@ -4358,7 +4377,7 @@ Interpret with care. Mentors may be assigned different groups of learners, so a 
 
 **Quality-assurance (QA) sampling** means second-marking a planned selection of already-marked work. A **risk-based** sample focuses effort where errors matter most:
 
-- **all** decisions near the pass line;
+- **all** decisions near the pass line. Define "near" narrowly in advance, for example work the first marker flags as borderline, plus work that passed or failed by one level on a single criterion. Do not rely on flags alone, because a lenient marker rarely flags a doubtful pass. If your definition catches most of the work, tighten it;
 - **more** of the work of new mentors, and of any mentor whose monitoring data stands out;
 - a **random** sample of everything else, so every mentor's work has some chance of review.
 
@@ -4382,7 +4401,7 @@ Silent overruling teaches the first mentor nothing and hides the problem.
 
 **Quarter 1: baseline.** The quality lead, Femi, runs a calibration session on eight anonymised portfolio extracts. Before discussion, average pairwise exact agreement is 55% and adjacent agreement 90%. Most exact disagreements sit at the gateway boundary. After discussion and rescoring a fresh set, exact agreement rises to 75%. The log records three descriptor clarifications.
 
-**Quarter 2: monitoring.** Femi sets up a spreadsheet: each assessor's gateway-ready rate, scores on two control extracts per month, and a monthly random sample of five feedback reports checked against the feedback guide. One assessor's gateway-ready rate is noticeably higher than the team's. QA sampling of his boundary decisions finds that he accepts manager witness statements without supporting artefacts. The discrepancies are discussed with him, a clarification already in the log is re-emphasised, and two apprentices' results are reviewed through the formal process.
+**Quarter 2: monitoring.** Femi sets up a spreadsheet: each assessor's gateway-ready rate, scores on two unfamiliar control extracts per month (levels agreed in advance by Femi and an outside assessor), and a monthly random sample of five feedback reports checked against the feedback guide. One assessor's gateway-ready rate is noticeably higher than the team's. QA sampling of his boundary decisions finds that he accepts manager witness statements without supporting artefacts. The discrepancies are discussed with him, a clarification already in the log is re-emphasised, and two apprentices' results are reviewed through the formal process.
 
 **Quarter 3: drift.** Control-extract scores show the whole team placing a level 3 extract at level 2 more often. In a short recalibration, the assessors realise that a strong cohort had raised their expectations. They re-anchor on the agreed extracts and record the decision.
 
@@ -4406,7 +4425,7 @@ Any team that makes repeated judgements about learners' work over time, from a w
             },
             {
               term: "Risk-based sample",
-              definition: "A QA sample weighted towards decisions where errors matter most, such as pass-line decisions and new mentors' work.",
+              definition: "A QA sample weighted towards decisions where errors matter most, such as those near the pass line and new mentors' work.",
             },
             {
               term: "Blind second marking",
@@ -4425,8 +4444,8 @@ Any team that makes repeated judgements about learners' work over time, from a w
 5. Explain how you will share findings without creating a league table.`,
             guidance: `**What a strong answer contains**
 
-- Measures that match specific risks: level distributions for severity, leniency and central tendency; control samples for drift; criterion-level agreement for unclear descriptors; a check of comment quality.
-- A risk-based sample that includes all pass-line decisions, extra coverage of new mentors and a random element, with blind second marking where agreement is measured.
+- Measures that match specific risks: level distributions for severity, leniency and central tendency; unfamiliar control samples for drift; criterion-level agreement for unclear descriptors; a check of comment quality.
+- A risk-based sample that defines "near the pass line" narrowly and includes all of those decisions, extra coverage of new mentors and a random element, with blind second marking where agreement is measured.
 - A discrepancy process of discussion, a third marker if needed, a log entry, recalibration input and correction of results through the formal process.
 - A realistic review rhythm with named triggers for recalibration.
 - A plan for sharing team-level patterns and private individual feedback, not rankings.
@@ -4441,8 +4460,8 @@ Any team that makes repeated judgements about learners' work over time, from a w
 
 **Sample answer outline (six mentors, 120 projects)**
 
-- Measures: level distribution per mentor per criterion; pass rate per mentor; two control projects per marking week; five comments per mentor checked against the feedback guide.
-- QA sample: every project within one level of the pass line (blind second marking), 50% of new mentors' work, and a random 10% of the rest.
+- Measures: level distribution per mentor per criterion; pass rate per mentor; two control projects per marking week, with agreed levels and new to the mentors; five comments per mentor checked against the feedback guide.
+- QA sample, all marked blind: every project the first marker flags as borderline or that passed or failed by one level on a single criterion; half of a new mentor's other work; and a random 10% of the rest. Illustrative count: 36 near the line, 8 of the new mentor's other 16 projects and 7 of the remaining 68 make 51 of 120, a little over 40%.
 - Discrepancies: both markers discuss; a third marker if unresolved; log entry; boundary cases go into the next calibration set.
 - Review: fortnightly 20-minute data check by the lead and one mentor; recalibrate if control scores shift by a level for two weeks running or a criterion's exact agreement falls noticeably.
 - Sharing: team-level charts at meetings; individual patterns discussed privately.`,
@@ -4768,11 +4787,11 @@ Choose a kind of work your mentors already judge, such as pull requests, short r
 
 1. **Rubric with anchors.** An analytic rubric of three to five criteria with four levels, written in observable, quality-based language, plus at least one annotated anchor for each level of at least one criterion, including at least one boundary anchor.
 2. **Round 1 scores and "before" agreement.** Every mentor scores every sample independently and blind. You calculate average pairwise exact and adjacent agreement for each criterion and overall, and count the samples on which all mentors agreed exactly.
-3. **Calibration session.** You facilitate a session using the protocol from Module 5: simultaneous reveal, discussing the largest disagreements first with reference to evidence and descriptors, agreeing levels and clarifications.
+3. **Calibration session.** You facilitate a session using the protocol from Module 5: simultaneous reveal, discussing the largest disagreements first with reference to evidence and descriptors, agreeing levels and clarifications. To rank the samples, add up the level differences between every pair of mentors across all criteria. If two samples tie, put the one with the larger single difference first.
 4. **Round 2 scores and "after" agreement.** Mentors score fresh, comparable samples (preferred), or, if you have no more samples, rescore the samples *not discussed* in the session a few days later without seeing their earlier scores. You calculate the same measures again.
 5. **Feedback guide.** One or two pages: your team's agreed rules for comments (for example the four-part anatomy, priority labels, one feedforward action), with at least two before-and-after example comments.
 6. **Calibration log.** Every decision, clarification, new anchor and open question ("to be confirmed", with an owner).
-7. **Reflective report** (about 1,000 to 1,500 words). Agreement before and after, with definitions and sample sizes; which rater effects you saw; what changed and why; the limits of your evidence; and what you would do next.
+7. **Reflective report** (about 1,000 to 1,500 words). Agreement before and after, with definitions and sample sizes; which rater effects you looked for, and whether each is present, absent or impossible to judge from your sample; what changed and why; the limits of your evidence; and what you would do next.
 
 ### Definitions to use
 
@@ -4803,7 +4822,7 @@ These six fictional bug reports were written by learners on a software testing c
 If you use the provided samples:
 
 - **Anchors.** Do not use the six samples as anchors, because mentors would then know their levels before scoring blind. Instead, write four short bug reports of your own about a *different* bug (for example, a broken password-reset link), one for each level of the steps-to-reproduce criterion, annotate them, and give them to mentors with the rubric.
-- **Rounds.** Score all six in round 1, discuss the three with the largest disagreements in the session, and measure "after" agreement by having mentors rescore the other three a few days later, without seeing their round 1 scores.
+- **Rounds.** Score all six in round 1, discuss the three with the largest total disagreement in the session (ranked as above), and measure "after" agreement by having mentors rescore the other three a few days later, without seeing their round 1 scores.
 - **Like-for-like comparison.** Report round 1 agreement for those same three undiscussed samples next to their round 2 agreement, as well as the round 1 figure for all six.
 - **Limitation to name.** The undiscussed samples are the ones with the least disagreement in round 1, so there is little room for agreement to rise, and any rise may partly reflect discussion of similar samples rather than changed judgement. Say this in your report.
 
@@ -4817,7 +4836,7 @@ You are collecting information about real people, both the learners whose work y
 
 ### Time
 
-Plan for about **720 minutes (12 hours)** in total, spread over two to three weeks: planning, recruiting mentors and getting consent about 60 minutes; building or adapting the rubric about 90 minutes; selecting and anonymising samples and preparing anchors about 75 minutes; briefing mentors and coordinating round 1 scoring about 60 minutes; calculating "before" agreement about 45 minutes; running the calibration session about 90 minutes; coordinating round 2 and calculating "after" agreement about 60 minutes; writing the feedback guide about 75 minutes; writing up the calibration log about 45 minutes; and writing the reflective report about 120 minutes. Your mentors will each need about two hours of their own time.`,
+Plan for about **720 minutes (12 hours)** in total, spread over two to three weeks: planning, recruiting mentors and getting consent about 60 minutes; building or adapting the rubric about 90 minutes; selecting and anonymising samples and preparing anchors about 75 minutes; briefing mentors and coordinating round 1 scoring about 60 minutes; calculating "before" agreement about 45 minutes; running the calibration session about 90 minutes; coordinating round 2 and calculating "after" agreement about 60 minutes; writing the feedback guide about 75 minutes; writing up the calibration log about 45 minutes; and writing the reflective report about 120 minutes. Your mentors will each need about two and a half hours if you use the short provided samples. If each sample takes ten minutes and round 2 uses six fresh ones, allow up to four hours. Tell them before they agree to take part.`,
     requirements: [
       "The rubric has three to five criteria with four levels each, written in observable, quality-based language with no counting descriptors and no double-barrelled criteria",
       "At least one criterion has an annotated anchor for each level, including at least one boundary anchor, with annotations that use the descriptor's language and say why the sample is not a level higher or lower",
@@ -4825,7 +4844,7 @@ Plan for about **720 minutes (12 hours)** in total, spread over two to three wee
       "Average pairwise exact and adjacent agreement are calculated correctly before and after calibration, per criterion and overall, using the definitions in the brief, with the number of mentors, samples and comparisons stated",
       "The calibration session follows the protocol (simultaneous reveal, largest disagreements first, evidence and descriptor references), and every decision, clarification, new anchor and open question is recorded in the calibration log",
       "The feedback guide states the team's agreed rules for comments and includes at least two before-and-after example comments",
-      "The reflective report interprets the agreement figures honestly, names at least two rater effects observed, discusses the limits of the evidence, and proposes next steps; consent was obtained and all people are anonymised",
+      "The reflective report interprets the agreement figures honestly, examines the score tables for at least two rater effects and says, with evidence, whether each is present, absent or cannot be judged from this sample, discusses the limits of the evidence, and proposes next steps; consent was obtained and all people are anonymised",
     ],
     milestones: [
       {
@@ -4856,7 +4875,7 @@ Plan for about **720 minutes (12 hours)** in total, spread over two to three wee
         checks: [
           "You hold all scores before any mentor has seen another's",
           "Your agreement table shows each pair's comparisons, and the totals add up (for example, 18 comparisons per criterion for three mentors and six samples)",
-          "You have listed the samples with the largest disagreements in order",
+          "You have ranked the samples by total pairwise level difference across all criteria",
         ],
       },
       {
@@ -4882,10 +4901,10 @@ Plan for about **720 minutes (12 hours)** in total, spread over two to three wee
       {
         id: "reflective-report",
         title: "Write the reflective report",
-        description: "Interpret the results, name the rater effects you observed, discuss limitations and propose next steps.",
+        description: "Interpret the results, examine the scores for rater effects, discuss limitations and propose next steps.",
         checks: [
           "The report gives exact and adjacent agreement before and after, with definitions and sample sizes",
-          "At least two rater effects are named, each with evidence from your score tables",
+          "At least two rater effects are examined, each judged present, absent or impossible to judge, with evidence from your score tables",
           "The report names at least two limitations, such as sample size or memory effects, and at least two next steps",
         ],
       },
@@ -4898,13 +4917,13 @@ Plan for about **720 minutes (12 hours)** in total, spread over two to three wee
       },
       {
         name: "Fresh-rater anchor test",
-        steps: "Give your annotated anchors, with levels hidden, and the rubric to someone who did not take part. Ask them to place each anchor.",
-        expected: "They place every typical anchor at its agreed level, and any boundary anchor no more than one level away, using the annotations to explain their choice.",
+        steps: "Give the rubric and your annotated anchors to someone who did not take part. Add two or three samples they have not seen, whose levels your team has agreed (samples discussed in the session will do), without showing those levels. Ask them to score the samples on the criterion your anchors cover.",
+        expected: "Each score is at the agreed level, or within one level for a boundary sample, and they can name the anchor that guided them.",
       },
       {
         name: "Log usability test",
-        steps: "Give the calibration log and rubric to someone who was not in the session, together with one sample that was discussed. Ask them to score it using the log.",
-        expected: "They reach the level recorded in the log and can point to the log entry that guided them.",
+        steps: "Choose a sample that was not discussed in the session but raises an issue the log clarifies. Once all round 2 scores are in, and not before, agree its level with your team. Leave that level out of the log. Give the sample, log and rubric to someone who was not in the session, and ask them to score it.",
+        expected: "They reach the agreed level and can point to the log entry that guided them.",
       },
       {
         name: "Feedback guide test",
@@ -4948,8 +4967,8 @@ Plan for about **720 minutes (12 hours)** in total, spread over two to three wee
       {
         criterion: "Reflection, ethics and next steps",
         levels: {
-          excellent: "Names rater effects with evidence, reflects honestly on the facilitator's own role, documents consent and anonymisation, and proposes a realistic ongoing programme (onboarding, recalibration, monitoring)",
-          proficient: "Names rater effects and proposes next steps; consent and anonymisation documented",
+          excellent: "Examines at least two rater effects with evidence and does not claim more than the sample supports, reflects honestly on the facilitator's own role, documents consent and anonymisation, and proposes a realistic ongoing programme (onboarding, recalibration, monitoring)",
+          proficient: "Examines two rater effects, with some evidence for each conclusion, and proposes next steps; consent and anonymisation documented",
           developing: "Descriptive account with little analysis, or consent and anonymisation not addressed",
         },
       },
@@ -4957,7 +4976,7 @@ Plan for about **720 minutes (12 hours)** in total, spread over two to three wee
     estimatedMinutes: 720,
     stretch: [
       "Convert one criterion's scores into pass/not yet decisions and calculate Cohen's kappa for each pair of mentors before and after calibration, explaining any difference from percentage agreement",
-      "Run a short follow-up four to six weeks later with two control samples to check for drift",
+      "Run a short follow-up four to six weeks later with two control samples that have agreed levels and are new to your mentors, to check for drift",
       "Write a one-page onboarding route for a new mentor joining your team, using your anchors and log",
     ],
   },
@@ -5073,22 +5092,22 @@ Plan for about **720 minutes (12 hours)** in total, spread over two to three wee
       },
       {
         type: "single",
-        prompt: "Two mentors make pass/not yet decisions on 20 projects. Observed agreement is 0.80, and expected chance agreement, from each mentor's own pass rates, is 0.50. What is Cohen's kappa?",
-        options: ["0.60", "0.80", "0.30", "0.375"],
+        prompt: "Two mentors make pass/not yet decisions on 30 projects. Both say pass on 14. Only Mentor A says pass on 4, and only Mentor B says pass on 2. Both say not yet on 10. What is Cohen's kappa, to two decimal places?",
+        options: ["0.59", "0.80", "0.29", "0.37"],
         answer: 0,
         feedback: [
-          "Correct. (0.80 − 0.50) ÷ (1 − 0.50) = 0.30 ÷ 0.50 = 0.60.",
-          "0.80 is observed agreement, before adjusting for chance.",
-          "0.30 is only the top line (po − pe).",
-          "0.375 comes from dividing 0.30 by 0.80 (po); the bottom line should be 1 − pe, which is 0.50.",
+          "Correct. po is 0.80 and pe is about 0.507, so kappa is 0.293 ÷ 0.493, about 0.59.",
+          "0.80 is observed agreement (24 ÷ 30), before adjusting for chance.",
+          "0.29 is only the top line (po − pe). You still need to divide by 1 − pe.",
+          "0.37 comes from dividing 0.293 by 0.80 (po); the bottom line should be 1 − pe, about 0.493.",
         ],
-        explain: "kappa = (po − pe) ÷ (1 − pe). Here the mentors achieved 60% of the possible improvement over chance.",
+        explain: "po = (14 + 10) ÷ 30 = 0.80. A passes 18 of 30 (0.60) and B passes 16 of 30 (0.533), so pe = (0.60 × 0.533) + (0.40 × 0.467), about 0.507. kappa = (0.80 − 0.507) ÷ (1 − 0.507), about 0.59.",
       },
       {
         type: "fill",
-        prompt: "Two mentors score ten samples on a four-level scale. They match exactly on 5 and are one level apart on 3. Using this course's definition (within one level, including exact matches), their adjacent agreement is ____ percent.",
-        accept: ["80", "80%", "80 %", "80.0"],
-        explain: "Adjacent agreement includes exact matches: (5 + 3) ÷ 10 = 0.8, or 80%. Exact agreement is 50%.",
+        prompt: "Two mentors score 20 samples on a four-level scale. They match exactly on 11 and are one level apart on 6. Using this course's definition (within one level, including exact matches), their adjacent agreement is ____ percent.",
+        accept: ["85", "85%", "85 %", "85.0"],
+        explain: "Adjacent agreement includes exact matches: (11 + 6) ÷ 20 = 0.85, or 85%. Exact agreement is 55%.",
       },
       {
         type: "order",
@@ -5096,7 +5115,7 @@ Plan for about **720 minutes (12 hours)** in total, spread over two to three wee
         items: [
           "Score samples independently and blind",
           "Reveal all scores simultaneously",
-          "Measure agreement before discussion",
+          "Measure agreement from the revealed scores, before discussion",
           "Discuss the largest disagreements with reference to evidence and descriptors",
           "Agree levels, clarifications and anchors",
           "Rescore comparable samples and measure agreement again",
@@ -5129,14 +5148,14 @@ Plan for about **720 minutes (12 hours)** in total, spread over two to three wee
         prompt: "What is the most appropriate response?",
         options: [
           "Reply straight away and promise to keep anything they tell you private, so they feel safe opening up",
-          "Reply on the approved platform (or use the urgent route if anyone may be in danger), explain confidentiality limits and refer any concern",
+          "Reply on the approved platform, explain privacy limits and refer concerns (emergency services first if in danger)",
           "Ignore the message, since it came through the wrong channel and contact must stay on approved platforms",
           "Reply on social media straight away to make sure the learner feels supported, then move to the platform later",
         ],
         answer: 1,
         feedback: [
           "This is a promise you may not be able to keep, which damages trust if you later have to pass something on.",
-          "The learner gets a brief reply on the course's approved platform the next working day and is offered a conversation there, the limits of confidentiality are clear before any disclosure, and any concern reaches the designated person. If the message suggests someone may be in immediate danger, follow your policy's urgent route instead.",
+          "The learner gets a brief, prompt reply on the course's approved platform and is offered a conversation there, the limits of confidentiality are clear before any disclosure, and any concern reaches the designated person the same day. If the message suggests someone is in immediate danger, contact the emergency services first.",
           "The learner may have something serious to say, and silence may stop them seeking help again.",
           "Moving into personal channels late at night weakens boundaries for both of you and removes the protections of approved platforms.",
         ],
@@ -5158,7 +5177,7 @@ Plan for about **720 minutes (12 hours)** in total, spread over two to three wee
           "Yes. Listen, do not interrogate.",
           "Yes. Referral puts the concern where it can be acted on.",
         ],
-        explain: "Mentors notice, listen, record and refer. They do not investigate, and they follow their organisation's policy and the law where they work.",
+        explain: "Mentors notice, listen, record and refer the same day, and contact the emergency services first if anyone is in immediate danger. They do not investigate, and they follow their organisation's policy and the law where they work.",
       },
       {
         type: "scenario",
